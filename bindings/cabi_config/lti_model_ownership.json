@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/lti_model_ownership.f90",
+  "module": "scifort_lti_model_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_lti_model_ownership",
+  "header_guard": "SCIFORT_LTI_MODEL_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_box_continuous": "Internal Fortran ownership type; C uses opaque handles.",
+    "fb_owned_type_continuous": "Internal Fortran ownership type; C uses opaque handles.",
+    "fb_owned_box_discrete": "Internal Fortran ownership type; C uses opaque handles.",
+    "fb_owned_type_discrete": "Internal Fortran ownership type; C uses opaque handles."
+  },
+  "subroutines": {
+    "continuous_create": {
+      "symbol": "scifort_lti_model_continuous_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native continuous model value.",
+      "argument_docs": {
+        "handle": "owning model slot",
+        "status": "zero success; allocation failure 8"
+      },
+      "opaque_handles": {
+        "handle": {
+          "type": "clti_model",
+          "release_symbol": "scifort_lti_model_continuous_destroy"
+        }
+      }
+    },
+    "continuous_destroy": {
+      "symbol": "scifort_lti_model_continuous_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native continuous model value.",
+      "argument_docs": {
+        "handle": "owning model slot",
+        "status": "zero success; allocation failure 8"
+      },
+      "opaque_handles": {
+        "handle": {
+          "type": "clti_model",
+          "release_symbol": "scifort_lti_model_continuous_destroy"
+        }
+      }
+    },
+    "discrete_create": {
+      "symbol": "scifort_lti_model_discrete_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native discrete model value.",
+      "argument_docs": {
+        "handle": "owning model slot",
+        "status": "zero success; allocation failure 8"
+      },
+      "opaque_handles": {
+        "handle": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "discrete_destroy": {
+      "symbol": "scifort_lti_model_discrete_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native discrete model value.",
+      "argument_docs": {
+        "handle": "owning model slot",
+        "status": "zero success; allocation failure 8"
+      },
+      "opaque_handles": {
+        "handle": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/lti_model_ownership_generated.f90",
+    "header": "include/scifort_generated_lti_model_ownership.h",
+    "coverage": "bindings/cabi_config/lti_model_ownership_coverage.json",
+    "shape_documentation": "docs/lti_model_ownership_shapes.md"
+  }
+}

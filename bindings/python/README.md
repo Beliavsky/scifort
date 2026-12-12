@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [continuous/discrete model interfaces](../../docs/lti_models_c_api.md) add
+86 generated raw methods for owned LTI models, cross-provider discretization,
+simulation, frequency responses, interconnections, reduction and Gramians.
+
 The [filter-design interfaces](../../docs/filter_design_c_api.md) provide 121
 generated raw methods and `api.signal` convenience methods for FIR/IIR design,
 prototypes, frequency transforms, responses and TF/ZPK/SOS conversion. The facade

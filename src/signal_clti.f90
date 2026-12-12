@@ -100,111 +100,123 @@ module scifort_signal_clti
 
 contains
 
-    function clti_tf_real(num,den) result(out)
-        real(dp), intent(in) :: num(:) !! analog numerator, descending powers of s
-        real(dp), intent(in) :: den(:) !! analog denominator, descending powers of s
+    recursive function clti_tf_real(num,den) result(out)
+        !! nn=size(num)>=1; nd=size(den)>=1; polynomial lengths are independent.
+        !! Realization conversion has separate properness requirements.
+        real(dp), intent(in) :: num(:) !! shape (nn); analog numerator, descending powers of s
+        real(dp), intent(in) :: den(:) !! shape (nd); analog denominator, descending powers of s
         type(clti_system) :: out
         out%core = dlti_tf(num,den)
     end function clti_tf_real
 
-    function clti_tf_complex(num,den) result(out)
-        complex(dp), intent(in) :: num(:) !! analog numerator, descending powers of s
-        complex(dp), intent(in) :: den(:) !! analog denominator, descending powers of s
+    recursive function clti_tf_complex(num,den) result(out)
+        !! nn=size(num)>=1; nd=size(den)>=1; polynomial lengths are independent.
+        !! Realization conversion has separate properness requirements.
+        complex(dp), intent(in) :: num(:) !! shape (nn); analog numerator, descending powers of s
+        complex(dp), intent(in) :: den(:) !! shape (nd); analog denominator, descending powers of s
         type(clti_system) :: out
         out%core = dlti_tf(num,den)
     end function clti_tf_complex
 
-    function clti_zpk_real(z,p,k) result(out)
-        real(dp), intent(in) :: z(:) !! real Laplace-plane zeros
-        real(dp), intent(in) :: p(:) !! real Laplace-plane poles
+    recursive function clti_zpk_real(z,p,k) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        real(dp), intent(in) :: z(:) !! shape (nz); real Laplace-plane zeros
+        real(dp), intent(in) :: p(:) !! shape (np); real Laplace-plane poles
         real(dp), intent(in) :: k !! real gain
         type(clti_system) :: out
         out%core = dlti_zpk(z,p,k)
     end function clti_zpk_real
 
-    function clti_zpk_complex(z,p,k) result(out)
-        complex(dp), intent(in) :: z(:) !! complex Laplace-plane zeros
-        complex(dp), intent(in) :: p(:) !! complex Laplace-plane poles
+    recursive function clti_zpk_complex(z,p,k) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (nz); complex Laplace-plane zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); complex Laplace-plane poles
         complex(dp), intent(in) :: k !! complex gain
         type(clti_system) :: out
         out%core = dlti_zpk(z,p,k)
     end function clti_zpk_complex
 
-    function clti_zpk_real_complex_gain(z,p,k) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function clti_zpk_real_complex_gain(z,p,k) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        real(dp), intent(in) :: z(:) !! shape (nz); real zeros
+        real(dp), intent(in) :: p(:) !! shape (np); real poles
         complex(dp), intent(in) :: k !! complex gain
         type(clti_system) :: out
         out%core = dlti_zpk(z,p,k)
     end function clti_zpk_real_complex_gain
 
-    function clti_zpk_complex_real_gain(z,p,k) result(out)
-        complex(dp), intent(in) :: z(:) !! complex zeros
-        complex(dp), intent(in) :: p(:) !! complex poles
+    recursive function clti_zpk_complex_real_gain(z,p,k) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (nz); complex zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); complex poles
         real(dp), intent(in) :: k !! real gain
         type(clti_system) :: out
         out%core = dlti_zpk(z,p,k)
     end function clti_zpk_complex_real_gain
 
-    function clti_ss_real(a,b,c,d) result(out)
-        real(dp), intent(in) :: a(:,:) !! state generator (n,n)
-        real(dp), intent(in) :: b(:,:) !! input map (n,nu)
-        real(dp), intent(in) :: c(:,:) !! output map (ny,n)
-        real(dp), intent(in) :: d(:,:) !! direct feedthrough (ny,nu)
+    recursive function clti_ss_real(a,b,c,d) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state generator
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input map
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output map
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); direct feedthrough
         type(clti_system) :: out
         out%core = dlti_ss(a,b,c,d)
     end function clti_ss_real
 
-    function clti_ss_complex(a,b,c,d) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state generator (n,n)
-        complex(dp), intent(in) :: b(:,:) !! input map (n,nu)
-        complex(dp), intent(in) :: c(:,:) !! output map (ny,n)
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough (ny,nu)
+    recursive function clti_ss_complex(a,b,c,d) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state generator
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input map
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output map
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); direct feedthrough
         type(clti_system) :: out
         out%core = dlti_ss(a,b,c,d)
     end function clti_ss_complex
 
-    integer function clti_status(self) result(status)
+    recursive integer function clti_status(self) result(status)
         class(clti_system), intent(in) :: self !! continuous system
         status = self%core%status
     end function clti_status
 
-    integer function clti_ninputs(self) result(n)
+    recursive integer function clti_ninputs(self) result(n)
         class(clti_system), intent(in) :: self !! continuous system
         n = self%core%ninputs()
     end function clti_ninputs
 
-    integer function clti_noutputs(self) result(n)
+    recursive integer function clti_noutputs(self) result(n)
         class(clti_system), intent(in) :: self !! continuous system
         n = self%core%noutputs()
     end function clti_noutputs
 
-    integer function clti_nstates(self) result(n)
+    recursive integer function clti_nstates(self) result(n)
         class(clti_system), intent(in) :: self !! continuous system
         n = self%core%nstates()
     end function clti_nstates
 
-    function clti_to_ss(self) result(out)
+    recursive function clti_to_ss(self) result(out)
         class(clti_system), intent(in) :: self !! source system
         type(clti_system) :: out
         out%core = self%core%to_ss()
     end function clti_to_ss
 
-    function clti_to_tf(self) result(out)
+    recursive function clti_to_tf(self) result(out)
         class(clti_system), intent(in) :: self !! source SISO system
         type(clti_system) :: out
         out%core = self%core%to_tf()
     end function clti_to_tf
 
-    function clti_to_zpk(self) result(out)
+    recursive function clti_to_zpk(self) result(out)
         class(clti_system), intent(in) :: self !! source SISO system
         type(clti_system) :: out
         out%core = self%core%to_zpk()
     end function clti_to_zpk
 
-    function clti_freqresp(self,w,n) result(out)
+    recursive function clti_freqresp(self,w,n) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
         class(clti_system), intent(in) :: self !! analog SISO system
-        real(dp), optional, intent(in) :: w(:) !! frequencies in rad/s
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); frequencies in rad/s
         integer, optional, intent(in) :: n !! automatic log-frequency grid size
         type(frequency_response) :: out
         if (self%status() /= clti_success) return
@@ -219,9 +231,11 @@ contains
         end select
     end function clti_freqresp
 
-    function clti_bode(self,w,n) result(out)
+    recursive function clti_bode(self,w,n) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
         class(clti_system), intent(in) :: self !! analog SISO system
-        real(dp), optional, intent(in) :: w(:) !! angular frequencies, rad/s
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, optional, intent(in) :: n !! logarithmic-grid size
         type(bode_result) :: out
         if (self%status() /= clti_success) return
@@ -236,13 +250,18 @@ contains
         end select
     end function clti_bode
 
-    function clti_freqresp_mimo(self,w,n,solver,inputs,outputs) result(out)
+    recursive function clti_freqresp_mimo(self,w,n,solver,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
+        !! Present selections have nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! One-based channel indices must be in range; repetitions/reordering are permitted.
+        !! Absent optional selections include all channels.
         class(clti_system), intent(in) :: self !! analog system
-        real(dp), optional, intent(in) :: w(:) !! angular frequencies, rad/s
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, optional, intent(in) :: n !! automatic grid size
         character(*), optional, intent(in) :: solver !! direct/hessenberg/schur/auto
-        integer, optional, intent(in) :: inputs(:) !! one-based input selection
-        integer, optional, intent(in) :: outputs(:) !! one-based output selection
+        integer, optional, intent(in) :: inputs(:) !! shape (nsi); one-based input selection
+        integer, optional, intent(in) :: outputs(:) !! shape (nso); one-based output selection
         type(mimo_frequency_response) :: out
         type(clti_system) :: ss
         ss = self%to_ss()
@@ -251,13 +270,18 @@ contains
             solver=solver,inputs=inputs,outputs=outputs)
     end function clti_freqresp_mimo
 
-    function clti_bode_mimo(self,w,n,solver,inputs,outputs) result(out)
+    recursive function clti_bode_mimo(self,w,n,solver,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
+        !! Present selections have nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! One-based channel indices must be in range; repetitions/reordering are permitted.
+        !! Absent optional selections include all channels.
         class(clti_system), intent(in) :: self !! analog system
-        real(dp), optional, intent(in) :: w(:) !! angular frequencies, rad/s
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); angular frequencies, rad/s
         integer, optional, intent(in) :: n !! automatic grid size
         character(*), optional, intent(in) :: solver !! direct/hessenberg/schur/auto
-        integer, optional, intent(in) :: inputs(:) !! one-based input selection
-        integer, optional, intent(in) :: outputs(:) !! one-based output selection
+        integer, optional, intent(in) :: inputs(:) !! shape (nsi); one-based input selection
+        integer, optional, intent(in) :: outputs(:) !! shape (nso); one-based output selection
         type(mimo_bode_result) :: out
         type(clti_system) :: ss
         ss = self%to_ss()
@@ -266,11 +290,15 @@ contains
             solver=solver,inputs=inputs,outputs=outputs)
     end function clti_bode_mimo
 
-    function clti_output_complex_matrix(self,u,t,x0,interp) result(out)
+    recursive function clti_output_complex_matrix(self,u,t,x0,interp) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! size(t)=nt; times must be finite, nonnegative, strictly increasing and equally spaced.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(clti_system), intent(in) :: self !! analog system
-        complex(dp), intent(in) :: u(:,:) !! samples by input channel
-        real(dp), intent(in) :: t(:) !! nonnegative, equally spaced time grid
-        complex(dp), optional, intent(in) :: x0(:) !! initial continuous state
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); samples by input channel
+        real(dp), intent(in) :: t(:) !! shape (nt); nonnegative, equally spaced time grid
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial continuous state
         logical, optional, intent(in) :: interp !! linear (default) or zero-order hold
         type(continuous_simulation_result) :: out
         type(clti_system) :: ss
@@ -279,42 +307,57 @@ contains
         out = lsim(ss%core%a,ss%core%b,ss%core%c,ss%core%d,u,t,x0,interp)
     end function clti_output_complex_matrix
 
-    function clti_output_real_matrix(self,u,t,x0,interp) result(out)
+    recursive function clti_output_real_matrix(self,u,t,x0,interp) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! size(t)=nt; times must be finite, nonnegative, strictly increasing and equally spaced.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(clti_system), intent(in) :: self !! analog system
-        real(dp), intent(in) :: u(:,:) !! sampled inputs, time first
-        real(dp), intent(in) :: t(:) !! nonnegative equally spaced times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nu); sampled inputs, time first
+        real(dp), intent(in) :: t(:) !! shape (nt); nonnegative equally spaced times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         logical, optional, intent(in) :: interp !! linear or stepwise input
         type(continuous_simulation_result) :: out
         out = self%output_complex_matrix(cmplx(u,0.0_dp,dp),t,x0,interp)
     end function clti_output_real_matrix
 
-    function clti_output_complex_vector(self,u,t,x0,interp) result(out)
+    recursive function clti_output_complex_vector(self,u,t,x0,interp) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! size(t)=nt; times must be finite, nonnegative, strictly increasing and equally spaced.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(clti_system), intent(in) :: self !! SISO analog system
-        complex(dp), intent(in) :: u(:) !! sampled scalar input
-        real(dp), intent(in) :: t(:) !! uniformly spaced times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); sampled scalar input
+        real(dp), intent(in) :: t(:) !! shape (nt); uniformly spaced times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         logical, optional, intent(in) :: interp !! interpolation policy
         type(continuous_simulation_result) :: out
         if (self%ninputs() /= 1) return
         out = self%output_complex_matrix(reshape(u,[size(u),1]),t,x0,interp)
     end function clti_output_complex_vector
 
-    function clti_output_real_vector(self,u,t,x0,interp) result(out)
+    recursive function clti_output_real_vector(self,u,t,x0,interp) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! size(t)=nt; times must be finite, nonnegative, strictly increasing and equally spaced.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(clti_system), intent(in) :: self !! SISO analog system
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! uniformly spaced times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); uniformly spaced times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         logical, optional, intent(in) :: interp !! interpolation policy
         type(continuous_simulation_result) :: out
         if (self%ninputs() /= 1) return
         out = self%output_complex_matrix(reshape(cmplx(u,0.0_dp,dp),[size(u),1]),t,x0,interp)
     end function clti_output_real_vector
 
-    function clti_step(self,t,x0,n) result(out)
+    recursive function clti_step(self,t,x0,n) result(out)
+        !! ns is the state count of the state-space realization; size(x0)=ns when present.
+        !! Without t the sample count n must be positive.
+        !! When present, nt=size(t)>=1; finite nonnegative response times strictly increase.
         class(clti_system), intent(in) :: self !! analog system
-        real(dp), optional, intent(in) :: t(:) !! response sampling times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); response sampling times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         integer, optional, intent(in) :: n !! automatic grid size
         type(continuous_response_result) :: out
         type(clti_system) :: ss
@@ -323,10 +366,13 @@ contains
         out = step(ss%core%a,ss%core%b,ss%core%c,ss%core%d,t,x0,n)
     end function clti_step
 
-    function clti_impulse(self,t,x0,n) result(out)
+    recursive function clti_impulse(self,t,x0,n) result(out)
+        !! ns is the state count of the state-space realization; size(x0)=ns when present.
+        !! Without t the sample count n must be positive.
+        !! When present, nt=size(t)>=1; finite nonnegative response times strictly increase.
         class(clti_system), intent(in) :: self !! analog system
-        real(dp), optional, intent(in) :: t(:) !! response sampling times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); response sampling times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         integer, optional, intent(in) :: n !! automatic grid size
         type(continuous_response_result) :: out
         type(clti_system) :: ss
@@ -335,7 +381,7 @@ contains
         out = impulse(ss%core%a,ss%core%b,ss%core%c,ss%core%d,t,x0,n)
     end function clti_impulse
 
-    function clti_to_discrete(self,dt,method,alpha) result(out)
+    recursive function clti_to_discrete(self,dt,method,alpha) result(out)
         class(clti_system), intent(in) :: self !! analog system
         real(dp), intent(in) :: dt !! positive sampling interval in seconds
         character(*), optional, intent(in) :: method !! zoh, foh, impulse, gbt and variants
@@ -350,7 +396,7 @@ contains
         out = dlti_ss(disc%a,disc%b,disc%c,disc%d,dt)
     end function clti_to_discrete
 
-    logical function clti_stable(self,tol) result(ok)
+    recursive logical function clti_stable(self,tol) result(ok)
         ! Continuous stability requires strictly negative real pole parts.
         class(clti_system), intent(in) :: self !! analog system
         real(dp), optional, intent(in) :: tol !! nonnegative real-part margin
@@ -385,28 +431,28 @@ contains
         ok = all(real(zp%poles,dp) < -margin)
     end function clti_stable
 
-    function clti_series(self,other) result(out)
+    recursive function clti_series(self,other) result(out)
         class(clti_system), intent(in) :: self !! downstream system
         class(clti_system), intent(in) :: other !! upstream system
         type(clti_system) :: out
         out%core = self%core%series(other%core)
     end function clti_series
 
-    function clti_parallel(self,other) result(out)
+    recursive function clti_parallel(self,other) result(out)
         class(clti_system), intent(in) :: self !! first parallel system
         class(clti_system), intent(in) :: other !! second parallel system
         type(clti_system) :: out
         out%core = self%core%parallel(other%core)
     end function clti_parallel
 
-    function clti_append(self,other) result(out)
+    recursive function clti_append(self,other) result(out)
         class(clti_system), intent(in) :: self !! first independent system
         class(clti_system), intent(in) :: other !! second independent system
         type(clti_system) :: out
         out%core = self%core%append(other%core)
     end function clti_append
 
-    function clti_feedback(self,controller,sign) result(out)
+    recursive function clti_feedback(self,controller,sign) result(out)
         class(clti_system), intent(in) :: self !! plant
         class(clti_system), intent(in) :: controller !! feedback controller
         integer, optional, intent(in) :: sign !! negative (-1) or positive (+1)
@@ -414,34 +460,36 @@ contains
         out%core = self%core%feedback(controller%core,sign)
     end function clti_feedback
 
-    function clti_select_io(self,inputs,outputs) result(out)
+    recursive function clti_select_io(self,inputs,outputs) result(out)
+        !! nsi=size(inputs)>=1; nso=size(outputs)>=1; both selections are required.
+        !! One-based channel indices must be in range; repetitions/reordering are permitted.
         class(clti_system), intent(in) :: self !! MIMO analog system
-        integer, intent(in) :: inputs(:) !! selected one-based inputs
-        integer, intent(in) :: outputs(:) !! selected one-based outputs
+        integer, intent(in) :: inputs(:) !! shape (nsi); selected one-based inputs
+        integer, intent(in) :: outputs(:) !! shape (nso); selected one-based outputs
         type(clti_system) :: out
         out%core = self%core%select_io(inputs,outputs)
     end function clti_select_io
 
-    function clti_minreal(self,tol) result(out)
+    recursive function clti_minreal(self,tol) result(out)
         class(clti_system), intent(in) :: self !! analog state-space system
         real(dp), optional, intent(in) :: tol !! rank tolerance
         type(clti_system) :: out
         out%core = self%core%minreal(tol)
     end function clti_minreal
 
-    function clti_controllability(self) result(matrix)
+    recursive function clti_controllability(self) result(matrix)
         class(clti_system), intent(in) :: self !! continuous system
         complex(dp), allocatable :: matrix(:,:) !! Kalman controllability matrix
         matrix = self%core%controllability()
     end function clti_controllability
 
-    function clti_observability(self) result(matrix)
+    recursive function clti_observability(self) result(matrix)
         class(clti_system), intent(in) :: self !! continuous system
         complex(dp), allocatable :: matrix(:,:) !! Kalman observability matrix
         matrix = self%core%observability()
     end function clti_observability
 
-    subroutine clti_cayley_proxy(self,proxy)
+    recursive subroutine clti_cayley_proxy(self,proxy)
         ! The generalized bilinear map converts a Hurwitz A to a Schur A_d.
         ! With M = I - h*A/2, the exact Gramian-preserving realization is
         ! A_d = M**(-1)*(I + h*A/2), B_d = sqrt(h)*M**(-1)*B,
@@ -473,7 +521,7 @@ contains
             mapped%c*sqrt(step),ss%core%d)
     end subroutine clti_cayley_proxy
 
-    function clti_gramians(self,tol,max_iter) result(out)
+    recursive function clti_gramians(self,tol,max_iter) result(out)
         ! Solve the continuous Lyapunov equations using exact Cayley
         ! equivalence and the discrete-time doubling solver.
         ! The H2 norm is finite only for strictly proper systems (D=0).
@@ -520,7 +568,7 @@ contains
         out%status = clti_success
     end function clti_gramians
 
-    function clti_balanced_truncate(self,order,tol) result(out)
+    recursive function clti_balanced_truncate(self,order,tol) result(out)
         ! Use Cayley-equivalent Gramians for a square-root balancing basis.
         ! IMPORTANT: apply the projections to the *continuous* A, B and C,
         ! rather than mapping a truncated discrete A back with Tustin.

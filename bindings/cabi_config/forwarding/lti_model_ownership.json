@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "module": "scifort_lti_model_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "continuous": {
+      "source": "src/signal_clti.f90",
+      "module": "scifort_signal_clti",
+      "type": "clti_system",
+      "create": "continuous_create",
+      "destroy": "continuous_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/signal_dlti.f90",
+          "module": "scifort_signal_dlti",
+          "type": "dlti_system"
+        }
+      ]
+    },
+    "discrete": {
+      "source": "src/signal_dlti.f90",
+      "module": "scifort_signal_dlti",
+      "type": "dlti_system",
+      "create": "discrete_create",
+      "destroy": "discrete_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/lti_model_ownership.f90"
+}

@@ -64,7 +64,11 @@ class ObjectPreconditionTests(unittest.TestCase):
                     'procedure,public::code,spawn\nprocedure,private::prepared'),
                 self.text.replace('class(counter),intent(in)::self !! unchanged caller value',
                     'class(counter),intent(inout)::self !! unchanged caller value'),
-                self.text.replace('type(counter)::out\n out=self','type(counter),allocatable::out\n out=self')):
+                self.text.replace('type(counter)::out\n out=self','type(counter),allocatable::out\n out=self'),
+                self.text.replace('type(counter)::out\n out=self','type(counter)::out\n allocatable::out\n out=self'),
+                self.text.replace('type(counter)::out\n out=self','type(counter)::out\n pointer::out\n out=self'),
+                self.text.replace('type(counter)::out\n out=self','type(counter)::out\n dimension::out(1)\n out=self'),
+                self.text.replace(' value=self%result_status',' pointer::value\n value=self%result_status')):
             self.native.write_text(text,encoding='ascii')
             with self.assertRaises(ValueError):self.emit()
         self.native.write_text(self.text,encoding='ascii');self.emit()

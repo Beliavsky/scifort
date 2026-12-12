@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5026 |
+| exports | 5116 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3728 |
+| array_adapters | 3814 |
 | elementwise | 1192 |
-| python | 4920 |
+| python | 5006 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3141,6 +3141,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_lomax_probability_bridge | lomax_pdf | scifort_lomax_pdf_f64 | scifort_lomax_pdf_vec_f64 |  | scifort_lomax_pdf_elementwise_f64 | lomax.pdf |
 | scifort_lomax_probability_bridge | lomax_ppf | scifort_lomax_ppf_f64 | scifort_lomax_ppf_vec_f64 |  | scifort_lomax_ppf_elementwise_f64 | lomax.ppf |
 | scifort_lomax_probability_bridge | lomax_sf | scifort_lomax_sf_f64 | scifort_lomax_sf_vec_f64 |  | scifort_lomax_sf_elementwise_f64 | lomax.sf |
+| scifort_lti_model_ownership | continuous_create |  |  | scifort_lti_model_continuous_create |  | lti_model_ownership.continuous_create |
+| scifort_lti_model_ownership | continuous_destroy |  |  | scifort_lti_model_continuous_destroy |  | lti_model_ownership.continuous_destroy |
+| scifort_lti_model_ownership | discrete_create |  |  | scifort_lti_model_discrete_create |  | lti_model_ownership.discrete_create |
+| scifort_lti_model_ownership | discrete_destroy |  |  | scifort_lti_model_discrete_destroy |  | lti_model_ownership.discrete_destroy |
+| scifort_lti_model_ownership | fb_owned_box_continuous |  |  |  |  |  |
+| scifort_lti_model_ownership | fb_owned_box_discrete |  |  |  |  |  |
+| scifort_lti_model_ownership | fb_owned_type_continuous |  |  |  |  |  |
+| scifort_lti_model_ownership | fb_owned_type_discrete |  |  |  |  |  |
 | scifort_mathieu_values_bridge | values_mathieu_a |  |  | scifort_mathieu_a_f64 |  | mathieu_values.mathieu_a |
 | scifort_mathieu_values_bridge | values_mathieu_a_array |  |  | scifort_mathieu_a_array_f64 |  | mathieu_values.mathieu_a_array |
 | scifort_mathieu_values_bridge | values_mathieu_b |  |  | scifort_mathieu_b_f64 |  | mathieu_values.mathieu_b |
@@ -4074,6 +4082,42 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_bilinear_bridge | bilinear_real |  |  | scifort_signal_bilinear_bilinear_real |  | signal_bilinear.bilinear_real |
 | scifort_signal_bilinear_bridge | bilinear_zpk_complex_gain |  |  | scifort_signal_bilinear_bilinear_zpk_complex_gain |  | signal_bilinear.bilinear_zpk_complex_gain |
 | scifort_signal_bilinear_bridge | bilinear_zpk_real_gain |  |  | scifort_signal_bilinear_bilinear_zpk_real_gain |  | signal_bilinear.bilinear_zpk_real_gain |
+| scifort_signal_clti_bridge | append |  |  | scifort_signal_clti_append |  | signal_clti.append |
+| scifort_signal_clti_bridge | bode |  |  | scifort_signal_clti_bode |  | signal_clti.bode |
+| scifort_signal_clti_bridge | bode_mimo |  |  | scifort_signal_clti_bode_mimo |  | signal_clti.bode_mimo |
+| scifort_signal_clti_bridge | clti_ss_complex |  |  | scifort_signal_clti_clti_ss_complex |  | signal_clti.clti_ss_complex |
+| scifort_signal_clti_bridge | clti_ss_real |  |  | scifort_signal_clti_clti_ss_real |  | signal_clti.clti_ss_real |
+| scifort_signal_clti_bridge | clti_tf_complex |  |  | scifort_signal_clti_clti_tf_complex |  | signal_clti.clti_tf_complex |
+| scifort_signal_clti_bridge | clti_tf_real |  |  | scifort_signal_clti_clti_tf_real |  | signal_clti.clti_tf_real |
+| scifort_signal_clti_bridge | clti_zpk_complex |  |  | scifort_signal_clti_clti_zpk_complex |  | signal_clti.clti_zpk_complex |
+| scifort_signal_clti_bridge | clti_zpk_complex_real_gain |  |  | scifort_signal_clti_clti_zpk_complex_real_gain |  | signal_clti.clti_zpk_complex_real_gain |
+| scifort_signal_clti_bridge | clti_zpk_real |  |  | scifort_signal_clti_clti_zpk_real |  | signal_clti.clti_zpk_real |
+| scifort_signal_clti_bridge | clti_zpk_real_complex_gain |  |  | scifort_signal_clti_clti_zpk_real_complex_gain |  | signal_clti.clti_zpk_real_complex_gain |
+| scifort_signal_clti_bridge | controllability |  |  | scifort_signal_clti_controllability |  | signal_clti.controllability |
+| scifort_signal_clti_bridge | feedback |  |  | scifort_signal_clti_feedback |  | signal_clti.feedback |
+| scifort_signal_clti_bridge | freqresp |  |  | scifort_signal_clti_freqresp |  | signal_clti.freqresp |
+| scifort_signal_clti_bridge | freqresp_mimo |  |  | scifort_signal_clti_freqresp_mimo |  | signal_clti.freqresp_mimo |
+| scifort_signal_clti_bridge | get_status |  |  | scifort_signal_clti_get_status |  | signal_clti.get_status |
+| scifort_signal_clti_bridge | gramians |  |  | scifort_signal_clti_gramians |  | signal_clti.gramians |
+| scifort_signal_clti_bridge | impulse |  |  | scifort_signal_clti_impulse |  | signal_clti.impulse |
+| scifort_signal_clti_bridge | minreal |  |  | scifort_signal_clti_minreal |  | signal_clti.minreal |
+| scifort_signal_clti_bridge | ninputs |  |  | scifort_signal_clti_ninputs |  | signal_clti.ninputs |
+| scifort_signal_clti_bridge | noutputs |  |  | scifort_signal_clti_noutputs |  | signal_clti.noutputs |
+| scifort_signal_clti_bridge | nstates |  |  | scifort_signal_clti_nstates |  | signal_clti.nstates |
+| scifort_signal_clti_bridge | observability |  |  | scifort_signal_clti_observability |  | signal_clti.observability |
+| scifort_signal_clti_bridge | output_complex_matrix |  |  | scifort_signal_clti_output_complex_matrix |  | signal_clti.output_complex_matrix |
+| scifort_signal_clti_bridge | output_complex_vector |  |  | scifort_signal_clti_output_complex_vector |  | signal_clti.output_complex_vector |
+| scifort_signal_clti_bridge | output_real_matrix |  |  | scifort_signal_clti_output_real_matrix |  | signal_clti.output_real_matrix |
+| scifort_signal_clti_bridge | output_real_vector |  |  | scifort_signal_clti_output_real_vector |  | signal_clti.output_real_vector |
+| scifort_signal_clti_bridge | parallel |  |  | scifort_signal_clti_parallel |  | signal_clti.parallel |
+| scifort_signal_clti_bridge | select_io |  |  | scifort_signal_clti_select_io |  | signal_clti.select_io |
+| scifort_signal_clti_bridge | series |  |  | scifort_signal_clti_series |  | signal_clti.series |
+| scifort_signal_clti_bridge | stable |  |  | scifort_signal_clti_stable |  | signal_clti.stable |
+| scifort_signal_clti_bridge | step |  |  | scifort_signal_clti_step |  | signal_clti.step |
+| scifort_signal_clti_bridge | to_discrete |  |  | scifort_signal_clti_to_discrete |  | signal_clti.to_discrete |
+| scifort_signal_clti_bridge | to_ss |  |  | scifort_signal_clti_to_ss |  | signal_clti.to_ss |
+| scifort_signal_clti_bridge | to_tf |  |  | scifort_signal_clti_to_tf |  | signal_clti.to_tf |
+| scifort_signal_clti_bridge | to_zpk |  |  | scifort_signal_clti_to_zpk |  | signal_clti.to_zpk |
 | scifort_signal_cont2discrete_bridge | cont2discrete_ss_complex |  |  | scifort_signal_cont2discrete_ss_complex |  | signal_cont2discrete.cont2discrete_ss_complex |
 | scifort_signal_cont2discrete_bridge | cont2discrete_ss_real |  |  | scifort_signal_cont2discrete_ss_real |  | signal_cont2discrete.cont2discrete_ss_real |
 | scifort_signal_cont2discrete_bridge | cont2discrete_tf_complex |  |  | scifort_signal_cont2discrete_tf_complex |  | signal_cont2discrete.cont2discrete_tf_complex |
@@ -4156,6 +4200,52 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_detrending_bridge | detrend_real_1d |  |  | scifort_signal_detrending_detrend_real_1d |  | signal_detrending.detrend_real_1d |
 | scifort_signal_detrending_bridge | detrend_real_2d |  |  | scifort_signal_detrending_detrend_real_2d |  | signal_detrending.detrend_real_2d |
 | scifort_signal_detrending_bridge | detrend_real_3d |  |  | scifort_signal_detrending_detrend_real_3d |  | signal_detrending.detrend_real_3d |
+| scifort_signal_dlti_bridge | append |  |  | scifort_signal_dlti_append |  | signal_dlti.append |
+| scifort_signal_dlti_bridge | bode |  |  | scifort_signal_dlti_bode |  | signal_dlti.bode |
+| scifort_signal_dlti_bridge | bode_mimo |  |  | scifort_signal_dlti_bode_mimo |  | signal_dlti.bode_mimo |
+| scifort_signal_dlti_bridge | controllability |  |  | scifort_signal_dlti_controllability |  | signal_dlti.controllability |
+| scifort_signal_dlti_bridge | dlti_ss_complex |  |  | scifort_signal_dlti_dlti_ss_complex |  | signal_dlti.dlti_ss_complex |
+| scifort_signal_dlti_bridge | dlti_ss_real |  |  | scifort_signal_dlti_dlti_ss_real |  | signal_dlti.dlti_ss_real |
+| scifort_signal_dlti_bridge | dlti_tf_complex |  |  | scifort_signal_dlti_dlti_tf_complex |  | signal_dlti.dlti_tf_complex |
+| scifort_signal_dlti_bridge | dlti_tf_real |  |  | scifort_signal_dlti_dlti_tf_real |  | signal_dlti.dlti_tf_real |
+| scifort_signal_dlti_bridge | dlti_zpk_complex |  |  | scifort_signal_dlti_dlti_zpk_complex |  | signal_dlti.dlti_zpk_complex |
+| scifort_signal_dlti_bridge | dlti_zpk_complex_real_gain |  |  | scifort_signal_dlti_dlti_zpk_complex_real_gain |  | signal_dlti.dlti_zpk_complex_real_gain |
+| scifort_signal_dlti_bridge | dlti_zpk_real |  |  | scifort_signal_dlti_dlti_zpk_real |  | signal_dlti.dlti_zpk_real |
+| scifort_signal_dlti_bridge | dlti_zpk_real_complex_gain |  |  | scifort_signal_dlti_dlti_zpk_real_complex_gain |  | signal_dlti.dlti_zpk_real_complex_gain |
+| scifort_signal_dlti_bridge | feedback |  |  | scifort_signal_dlti_feedback |  | signal_dlti.feedback |
+| scifort_signal_dlti_bridge | freqresp |  |  | scifort_signal_dlti_freqresp |  | signal_dlti.freqresp |
+| scifort_signal_dlti_bridge | freqresp_mimo |  |  | scifort_signal_dlti_freqresp_mimo |  | signal_dlti.freqresp_mimo |
+| scifort_signal_dlti_bridge | get_status |  |  | scifort_signal_dlti_get_status |  | signal_dlti.get_status |
+| scifort_signal_dlti_bridge | gramians |  |  | scifort_signal_dlti_gramians |  | signal_dlti.gramians |
+| scifort_signal_dlti_bridge | impulse |  |  | scifort_signal_dlti_impulse |  | signal_dlti.impulse |
+| scifort_signal_dlti_bridge | minreal |  |  | scifort_signal_dlti_minreal |  | signal_dlti.minreal |
+| scifort_signal_dlti_bridge | ninputs |  |  | scifort_signal_dlti_ninputs |  | signal_dlti.ninputs |
+| scifort_signal_dlti_bridge | noutputs |  |  | scifort_signal_dlti_noutputs |  | signal_dlti.noutputs |
+| scifort_signal_dlti_bridge | nstates |  |  | scifort_signal_dlti_nstates |  | signal_dlti.nstates |
+| scifort_signal_dlti_bridge | observability |  |  | scifort_signal_dlti_observability |  | signal_dlti.observability |
+| scifort_signal_dlti_bridge | output_complex_matrix |  |  | scifort_signal_dlti_output_complex_matrix |  | signal_dlti.output_complex_matrix |
+| scifort_signal_dlti_bridge | output_complex_vector |  |  | scifort_signal_dlti_output_complex_vector |  | signal_dlti.output_complex_vector |
+| scifort_signal_dlti_bridge | output_real_matrix |  |  | scifort_signal_dlti_output_real_matrix |  | signal_dlti.output_real_matrix |
+| scifort_signal_dlti_bridge | output_real_vector |  |  | scifort_signal_dlti_output_real_vector |  | signal_dlti.output_real_vector |
+| scifort_signal_dlti_bridge | parallel |  |  | scifort_signal_dlti_parallel |  | signal_dlti.parallel |
+| scifort_signal_dlti_bridge | sampling_interval |  |  | scifort_signal_dlti_sampling_interval |  | signal_dlti.sampling_interval |
+| scifort_signal_dlti_bridge | select_io |  |  | scifort_signal_dlti_select_io |  | signal_dlti.select_io |
+| scifort_signal_dlti_bridge | series |  |  | scifort_signal_dlti_series |  | signal_dlti.series |
+| scifort_signal_dlti_bridge | stable |  |  | scifort_signal_dlti_stable |  | signal_dlti.stable |
+| scifort_signal_dlti_bridge | step |  |  | scifort_signal_dlti_step |  | signal_dlti.step |
+| scifort_signal_dlti_bridge | stored_a |  |  | scifort_signal_dlti_stored_a |  | signal_dlti.stored_a |
+| scifort_signal_dlti_bridge | stored_b |  |  | scifort_signal_dlti_stored_b |  | signal_dlti.stored_b |
+| scifort_signal_dlti_bridge | stored_c |  |  | scifort_signal_dlti_stored_c |  | signal_dlti.stored_c |
+| scifort_signal_dlti_bridge | stored_d |  |  | scifort_signal_dlti_stored_d |  | signal_dlti.stored_d |
+| scifort_signal_dlti_bridge | stored_denominator |  |  | scifort_signal_dlti_stored_denominator |  | signal_dlti.stored_denominator |
+| scifort_signal_dlti_bridge | stored_gain |  |  | scifort_signal_dlti_stored_gain |  | signal_dlti.stored_gain |
+| scifort_signal_dlti_bridge | stored_numerator |  |  | scifort_signal_dlti_stored_numerator |  | signal_dlti.stored_numerator |
+| scifort_signal_dlti_bridge | stored_poles |  |  | scifort_signal_dlti_stored_poles |  | signal_dlti.stored_poles |
+| scifort_signal_dlti_bridge | stored_representation |  |  | scifort_signal_dlti_stored_representation |  | signal_dlti.stored_representation |
+| scifort_signal_dlti_bridge | stored_zeros |  |  | scifort_signal_dlti_stored_zeros |  | signal_dlti.stored_zeros |
+| scifort_signal_dlti_bridge | to_ss |  |  | scifort_signal_dlti_to_ss |  | signal_dlti.to_ss |
+| scifort_signal_dlti_bridge | to_tf |  |  | scifort_signal_dlti_to_tf |  | signal_dlti.to_tf |
+| scifort_signal_dlti_bridge | to_zpk |  |  | scifort_signal_dlti_to_zpk |  | signal_dlti.to_zpk |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
 | scifort_signal_ellipap_bridge | ellipap |  |  | scifort_signal_ellipap_ellipap |  | signal_ellipap.ellipap |

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3728,
+    "array_adapters": 3814,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5026,
-    "python": 4920,
+    "exports": 5116,
+    "python": 5006,
     "scalar": 1192
   },
   "procedures": [
@@ -22002,6 +22002,58 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_lti_model_continuous_create",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "continuous_create",
+      "python": "lti_model_ownership.continuous_create"
+    },
+    {
+      "array_adapter": "scifort_lti_model_continuous_destroy",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "continuous_destroy",
+      "python": "lti_model_ownership.continuous_destroy"
+    },
+    {
+      "array_adapter": "scifort_lti_model_discrete_create",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "discrete_create",
+      "python": "lti_model_ownership.discrete_create"
+    },
+    {
+      "array_adapter": "scifort_lti_model_discrete_destroy",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "discrete_destroy",
+      "python": "lti_model_ownership.discrete_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C uses opaque handles.",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "fb_owned_box_continuous",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C uses opaque handles.",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "fb_owned_box_discrete",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C uses opaque handles.",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "fb_owned_type_continuous",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C uses opaque handles.",
+      "module": "scifort_lti_model_ownership",
+      "procedure": "fb_owned_type_discrete",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_mathieu_a_f64",
       "module": "scifort_mathieu_values_bridge",
       "procedure": "values_mathieu_a",
@@ -28509,6 +28561,222 @@
       "python": "signal_bilinear.bilinear_zpk_real_gain"
     },
     {
+      "array_adapter": "scifort_signal_clti_append",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "append",
+      "python": "signal_clti.append"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_bode",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "bode",
+      "python": "signal_clti.bode"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_bode_mimo",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "bode_mimo",
+      "python": "signal_clti.bode_mimo"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_ss_complex",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_ss_complex",
+      "python": "signal_clti.clti_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_ss_real",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_ss_real",
+      "python": "signal_clti.clti_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_tf_complex",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_tf_complex",
+      "python": "signal_clti.clti_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_tf_real",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_tf_real",
+      "python": "signal_clti.clti_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_zpk_complex",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_zpk_complex",
+      "python": "signal_clti.clti_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_zpk_complex_real_gain",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_zpk_complex_real_gain",
+      "python": "signal_clti.clti_zpk_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_zpk_real",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_zpk_real",
+      "python": "signal_clti.clti_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_clti_zpk_real_complex_gain",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "clti_zpk_real_complex_gain",
+      "python": "signal_clti.clti_zpk_real_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_controllability",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "controllability",
+      "python": "signal_clti.controllability"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_feedback",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "feedback",
+      "python": "signal_clti.feedback"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_freqresp",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "freqresp",
+      "python": "signal_clti.freqresp"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_freqresp_mimo",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "freqresp_mimo",
+      "python": "signal_clti.freqresp_mimo"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_get_status",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "get_status",
+      "python": "signal_clti.get_status"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_gramians",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "gramians",
+      "python": "signal_clti.gramians"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_impulse",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "impulse",
+      "python": "signal_clti.impulse"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_minreal",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "minreal",
+      "python": "signal_clti.minreal"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_ninputs",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "ninputs",
+      "python": "signal_clti.ninputs"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_noutputs",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "noutputs",
+      "python": "signal_clti.noutputs"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_nstates",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "nstates",
+      "python": "signal_clti.nstates"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_observability",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "observability",
+      "python": "signal_clti.observability"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_output_complex_matrix",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "output_complex_matrix",
+      "python": "signal_clti.output_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_output_complex_vector",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "output_complex_vector",
+      "python": "signal_clti.output_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_output_real_matrix",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "output_real_matrix",
+      "python": "signal_clti.output_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_output_real_vector",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "output_real_vector",
+      "python": "signal_clti.output_real_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_parallel",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "parallel",
+      "python": "signal_clti.parallel"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_select_io",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "select_io",
+      "python": "signal_clti.select_io"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_series",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "series",
+      "python": "signal_clti.series"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_stable",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "stable",
+      "python": "signal_clti.stable"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_step",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "step",
+      "python": "signal_clti.step"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_to_discrete",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "to_discrete",
+      "python": "signal_clti.to_discrete"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_to_ss",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "to_ss",
+      "python": "signal_clti.to_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_to_tf",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "to_tf",
+      "python": "signal_clti.to_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_clti_to_zpk",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "to_zpk",
+      "python": "signal_clti.to_zpk"
+    },
+    {
       "array_adapter": "scifort_signal_cont2discrete_ss_complex",
       "module": "scifort_signal_cont2discrete_bridge",
       "procedure": "cont2discrete_ss_complex",
@@ -28999,6 +29267,282 @@
       "module": "scifort_signal_detrending_bridge",
       "procedure": "detrend_real_3d",
       "python": "signal_detrending.detrend_real_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_append",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "append",
+      "python": "signal_dlti.append"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_bode",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "bode",
+      "python": "signal_dlti.bode"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_bode_mimo",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "bode_mimo",
+      "python": "signal_dlti.bode_mimo"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_controllability",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "controllability",
+      "python": "signal_dlti.controllability"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_ss_complex",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_ss_complex",
+      "python": "signal_dlti.dlti_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_ss_real",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_ss_real",
+      "python": "signal_dlti.dlti_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_tf_complex",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_tf_complex",
+      "python": "signal_dlti.dlti_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_tf_real",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_tf_real",
+      "python": "signal_dlti.dlti_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_zpk_complex",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_zpk_complex",
+      "python": "signal_dlti.dlti_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_zpk_complex_real_gain",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_zpk_complex_real_gain",
+      "python": "signal_dlti.dlti_zpk_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_zpk_real",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_zpk_real",
+      "python": "signal_dlti.dlti_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_dlti_zpk_real_complex_gain",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "dlti_zpk_real_complex_gain",
+      "python": "signal_dlti.dlti_zpk_real_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_feedback",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "feedback",
+      "python": "signal_dlti.feedback"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_freqresp",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "freqresp",
+      "python": "signal_dlti.freqresp"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_freqresp_mimo",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "freqresp_mimo",
+      "python": "signal_dlti.freqresp_mimo"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_get_status",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "get_status",
+      "python": "signal_dlti.get_status"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_gramians",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "gramians",
+      "python": "signal_dlti.gramians"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_impulse",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "impulse",
+      "python": "signal_dlti.impulse"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_minreal",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "minreal",
+      "python": "signal_dlti.minreal"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_ninputs",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "ninputs",
+      "python": "signal_dlti.ninputs"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_noutputs",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "noutputs",
+      "python": "signal_dlti.noutputs"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_nstates",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "nstates",
+      "python": "signal_dlti.nstates"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_observability",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "observability",
+      "python": "signal_dlti.observability"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_output_complex_matrix",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "output_complex_matrix",
+      "python": "signal_dlti.output_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_output_complex_vector",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "output_complex_vector",
+      "python": "signal_dlti.output_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_output_real_matrix",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "output_real_matrix",
+      "python": "signal_dlti.output_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_output_real_vector",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "output_real_vector",
+      "python": "signal_dlti.output_real_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_parallel",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "parallel",
+      "python": "signal_dlti.parallel"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_sampling_interval",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "sampling_interval",
+      "python": "signal_dlti.sampling_interval"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_select_io",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "select_io",
+      "python": "signal_dlti.select_io"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_series",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "series",
+      "python": "signal_dlti.series"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stable",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stable",
+      "python": "signal_dlti.stable"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_step",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "step",
+      "python": "signal_dlti.step"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_a",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_a",
+      "python": "signal_dlti.stored_a"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_b",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_b",
+      "python": "signal_dlti.stored_b"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_c",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_c",
+      "python": "signal_dlti.stored_c"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_d",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_d",
+      "python": "signal_dlti.stored_d"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_denominator",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_denominator",
+      "python": "signal_dlti.stored_denominator"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_gain",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_gain",
+      "python": "signal_dlti.stored_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_numerator",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_numerator",
+      "python": "signal_dlti.stored_numerator"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_poles",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_poles",
+      "python": "signal_dlti.stored_poles"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_representation",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_representation",
+      "python": "signal_dlti.stored_representation"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_stored_zeros",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "stored_zeros",
+      "python": "signal_dlti.stored_zeros"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_to_ss",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "to_ss",
+      "python": "signal_dlti.to_ss"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_to_tf",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "to_tf",
+      "python": "signal_dlti.to_tf"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_to_zpk",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "to_zpk",
+      "python": "signal_dlti.to_zpk"
     },
     {
       "array_adapter": "scifort_signal_dpss_dpss",

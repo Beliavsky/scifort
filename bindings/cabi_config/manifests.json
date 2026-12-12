@@ -620,5 +620,8 @@
   "signal_abcd_normalize.json",
   "signal_matrix_exp.json",
   "signal_cont2discrete.json",
-  "signal_lti_frequency.json"
+  "signal_lti_frequency.json",
+  "lti_model_ownership.json",
+  "signal_clti.json",
+  "signal_dlti.json"
 ]

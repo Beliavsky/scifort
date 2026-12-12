@@ -117,32 +117,36 @@ module scifort_signal_dlti
 
 contains
 
-    pure logical function valid_dt(dt) result(ok)
+    recursive pure logical function valid_dt(dt) result(ok)
         real(dp), intent(in) :: dt !! sample interval
         ok = ieee_is_finite(dt) .and. dt > 0.0_dp
     end function valid_dt
 
-    pure logical function finite_vector(values) result(ok)
+    recursive pure logical function finite_vector(values) result(ok)
         complex(dp), intent(in) :: values(:) !! complex entries
         ok = all(ieee_is_finite(real(values,dp))) .and. all(ieee_is_finite(aimag(values)))
     end function finite_vector
 
-    pure logical function finite_matrix(values) result(ok)
+    recursive pure logical function finite_matrix(values) result(ok)
         complex(dp), intent(in) :: values(:,:) !! complex entries
         ok = all(ieee_is_finite(real(values,dp))) .and. all(ieee_is_finite(aimag(values)))
     end function finite_matrix
 
-    function dlti_tf_real(num,den,dt) result(sys)
-        real(dp), intent(in) :: num(:) !! numerator coefficients
-        real(dp), intent(in) :: den(:) !! denominator coefficients
+    recursive function dlti_tf_real(num,den,dt) result(sys)
+        !! nn=size(num)>=1; nd=size(den)>=1; polynomial lengths are independent.
+        !! Realization conversion has separate properness requirements.
+        real(dp), intent(in) :: num(:) !! shape (nn); numerator coefficients
+        real(dp), intent(in) :: den(:) !! shape (nd); denominator coefficients
         real(dp), optional, intent(in) :: dt !! sample interval, default 1
         type(dlti_system) :: sys
         sys = dlti_tf_complex(cmplx(num,0.0_dp,dp),cmplx(den,0.0_dp,dp),dt)
     end function dlti_tf_real
 
-    function dlti_tf_complex(num,den,dt) result(sys)
-        complex(dp), intent(in) :: num(:) !! numerator in descending z powers
-        complex(dp), intent(in) :: den(:) !! denominator in descending z powers
+    recursive function dlti_tf_complex(num,den,dt) result(sys)
+        !! nn=size(num)>=1; nd=size(den)>=1; polynomial lengths are independent.
+        !! Realization conversion has separate properness requirements.
+        complex(dp), intent(in) :: num(:) !! shape (nn); numerator in descending z powers
+        complex(dp), intent(in) :: den(:) !! shape (nd); denominator in descending z powers
         real(dp), optional, intent(in) :: dt !! positive sample interval
         type(dlti_system) :: sys
         real(dp) :: timestep
@@ -172,36 +176,40 @@ contains
         sys%status = dlti_success
     end function dlti_tf_complex
 
-    function dlti_zpk_real(z,p,k,dt) result(sys)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function dlti_zpk_real(z,p,k,dt) result(sys)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        real(dp), intent(in) :: z(:) !! shape (nz); real zeros
+        real(dp), intent(in) :: p(:) !! shape (np); real poles
         real(dp), intent(in) :: k !! real gain
         real(dp), optional, intent(in) :: dt !! sample interval
         type(dlti_system) :: sys
         sys = dlti_zpk_complex(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp),dt)
     end function dlti_zpk_real
 
-    function dlti_zpk_real_complex_gain(z,p,k,dt) result(sys)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function dlti_zpk_real_complex_gain(z,p,k,dt) result(sys)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        real(dp), intent(in) :: z(:) !! shape (nz); real zeros
+        real(dp), intent(in) :: p(:) !! shape (np); real poles
         complex(dp), intent(in) :: k !! complex gain
         real(dp), optional, intent(in) :: dt !! sample interval
         type(dlti_system) :: sys
         sys = dlti_zpk_complex(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),k,dt)
     end function dlti_zpk_real_complex_gain
 
-    function dlti_zpk_complex_real_gain(z,p,k,dt) result(sys)
-        complex(dp), intent(in) :: z(:) !! complex zeros
-        complex(dp), intent(in) :: p(:) !! complex poles
+    recursive function dlti_zpk_complex_real_gain(z,p,k,dt) result(sys)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (nz); complex zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); complex poles
         real(dp), intent(in) :: k !! real gain
         real(dp), optional, intent(in) :: dt !! sample interval
         type(dlti_system) :: sys
         sys = dlti_zpk_complex(z,p,cmplx(k,0.0_dp,dp),dt)
     end function dlti_zpk_complex_real_gain
 
-    function dlti_zpk_complex(z,p,k,dt) result(sys)
-        complex(dp), intent(in) :: z(:) !! complex zeros
-        complex(dp), intent(in) :: p(:) !! complex poles
+    recursive function dlti_zpk_complex(z,p,k,dt) result(sys)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        complex(dp), intent(in) :: z(:) !! shape (nz); complex zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); complex poles
         complex(dp), intent(in) :: k !! complex gain
         real(dp), optional, intent(in) :: dt !! sample interval
         type(dlti_system) :: sys
@@ -220,22 +228,24 @@ contains
         sys%status = dlti_success
     end function dlti_zpk_complex
 
-    function dlti_ss_real(a,b,c,d,dt) result(sys)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function dlti_ss_real(a,b,c,d,dt) result(sys)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), optional, intent(in) :: dt !! sample interval
         type(dlti_system) :: sys
         sys = dlti_ss_complex(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),dt)
     end function dlti_ss_real
 
-    function dlti_ss_complex(a,b,c,d,dt) result(sys)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function dlti_ss_complex(a,b,c,d,dt) result(sys)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), optional, intent(in) :: dt !! sample interval
         type(dlti_system) :: sys
         real(dp) :: timestep
@@ -259,7 +269,7 @@ contains
         sys%status = dlti_success
     end function dlti_ss_complex
 
-    integer function dlti_ninputs(self) result(count)
+    recursive integer function dlti_ninputs(self) result(count)
         class(dlti_system), intent(in) :: self !! system
         count = 0
         if (self%status /= dlti_success) return
@@ -270,7 +280,7 @@ contains
         end if
     end function dlti_ninputs
 
-    integer function dlti_noutputs(self) result(count)
+    recursive integer function dlti_noutputs(self) result(count)
         class(dlti_system), intent(in) :: self !! system
         count = 0
         if (self%status /= dlti_success) return
@@ -281,7 +291,7 @@ contains
         end if
     end function dlti_noutputs
 
-    integer function dlti_nstates(self) result(count)
+    recursive integer function dlti_nstates(self) result(count)
         class(dlti_system), intent(in) :: self !! system
         type(dlti_system) :: ss
         count = 0
@@ -294,7 +304,7 @@ contains
         end if
     end function dlti_nstates
 
-    function dlti_to_ss(self) result(out)
+    recursive function dlti_to_ss(self) result(out)
         class(dlti_system), intent(in) :: self !! original system
         type(dlti_system) :: out
         type(state_space_result) :: converted
@@ -317,7 +327,7 @@ contains
         out = dlti_ss(converted%a,converted%b,converted%c,converted%d,dt=self%dt)
     end function dlti_to_ss
 
-    function dlti_to_tf(self) result(out)
+    recursive function dlti_to_tf(self) result(out)
         class(dlti_system), intent(in) :: self !! original system
         type(dlti_system) :: out
         type(filter_tf_result) :: converted
@@ -345,7 +355,7 @@ contains
         end select
     end function dlti_to_tf
 
-    function dlti_to_zpk(self) result(out)
+    recursive function dlti_to_zpk(self) result(out)
         class(dlti_system), intent(in) :: self !! original system
         type(dlti_system) :: out
         type(filter_zpk_result) :: converted
@@ -369,9 +379,11 @@ contains
         out = dlti_zpk(converted%zeros,converted%poles,converted%gain,dt=self%dt)
     end function dlti_to_zpk
 
-    function dlti_freqresp(self,w,n,whole) result(out)
+    recursive function dlti_freqresp(self,w,n,whole) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
         class(dlti_system), intent(in) :: self !! system
-        real(dp), optional, intent(in) :: w(:) !! angular frequencies in rad/sample
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); angular frequencies in rad/sample
         integer, optional, intent(in) :: n !! automatic grid size
         logical, optional, intent(in) :: whole !! whole unit circle
         type(frequency_response) :: out
@@ -387,9 +399,11 @@ contains
         end select
     end function dlti_freqresp
 
-    function dlti_bode(self,w,n) result(out)
+    recursive function dlti_bode(self,w,n) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
         class(dlti_system), intent(in) :: self !! system
-        real(dp), optional, intent(in) :: w(:) !! rad/sample grid
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); rad/sample grid
         integer, optional, intent(in) :: n !! automatic grid size
         type(bode_result) :: out
         if (self%status /= dlti_success) return
@@ -404,14 +418,19 @@ contains
         end select
     end function dlti_bode
 
-    function dlti_freqresp_mimo(self,w,n,whole,solver,inputs,outputs) result(out)
+    recursive function dlti_freqresp_mimo(self,w,n,whole,solver,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
+        !! Present selections have nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! One-based channel indices must be in range; repetitions/reordering are permitted.
+        !! Absent optional selections include all channels.
         class(dlti_system), intent(in) :: self !! system
-        real(dp), optional, intent(in) :: w(:) !! radians per sample
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); radians per sample
         integer, optional, intent(in) :: n !! automatic grid size
         logical, optional, intent(in) :: whole !! use whole unit circle
         character(*), optional, intent(in) :: solver !! direct, hessenberg, schur, auto
-        integer, optional, intent(in) :: inputs(:) !! selected input channels, one-based
-        integer, optional, intent(in) :: outputs(:) !! selected output channels, one-based
+        integer, optional, intent(in) :: inputs(:) !! shape (nsi); selected input channels, one-based
+        integer, optional, intent(in) :: outputs(:) !! shape (nso); selected output channels, one-based
         type(mimo_frequency_response) :: out
         type(dlti_system) :: ss
         if (self%status /= dlti_success) return
@@ -421,13 +440,18 @@ contains
             solver=solver,inputs=inputs,outputs=outputs)
     end function dlti_freqresp_mimo
 
-    function dlti_bode_mimo(self,w,n,solver,inputs,outputs) result(out)
+    recursive function dlti_bode_mimo(self,w,n,solver,inputs,outputs) result(out)
+        !! When present, nw=size(w)>=0; empty explicit frequency grids are permitted.
+        !! Without w, the automatic frequency count n must be positive.
+        !! Present selections have nsi=size(inputs)>=1 and nso=size(outputs)>=1.
+        !! One-based channel indices must be in range; repetitions/reordering are permitted.
+        !! Absent optional selections include all channels.
         class(dlti_system), intent(in) :: self !! system
-        real(dp), optional, intent(in) :: w(:) !! radians per sample
+        real(dp), optional, intent(in) :: w(:) !! shape (nw); radians per sample
         integer, optional, intent(in) :: n !! automatic grid size
         character(*), optional, intent(in) :: solver !! direct, hessenberg, schur, auto
-        integer, optional, intent(in) :: inputs(:) !! selected input channels, one-based
-        integer, optional, intent(in) :: outputs(:) !! selected output channels, one-based
+        integer, optional, intent(in) :: inputs(:) !! shape (nsi); selected input channels, one-based
+        integer, optional, intent(in) :: outputs(:) !! shape (nso); selected output channels, one-based
         type(mimo_bode_result) :: out
         type(dlti_system) :: ss
         if (self%status /= dlti_success) return
@@ -437,11 +461,16 @@ contains
             solver=solver,inputs=inputs,outputs=outputs)
     end function dlti_bode_mimo
 
-    function dlti_output_complex_matrix(self,u,t,x0) result(out)
+    recursive function dlti_output_complex_matrix(self,u,t,x0) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! When t is present, size(t)=nt>=2; finite times must strictly increase.
+        !! The final input time must be nonnegative; output rows may differ from nt.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(dlti_system), intent(in) :: self !! system
-        complex(dp), intent(in) :: u(:,:) !! inputs as (samples,channels)
-        real(dp), optional, intent(in) :: t(:) !! input timestamps
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); inputs as (samples,channels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); input timestamps
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         if (self%status /= dlti_success) return
         if (size(u,2) /= self%ninputs()) return
@@ -455,39 +484,58 @@ contains
         end select
     end function dlti_output_complex_matrix
 
-    function dlti_output_real_matrix(self,u,t,x0) result(out)
+    recursive function dlti_output_real_matrix(self,u,t,x0) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! When t is present, size(t)=nt>=2; finite times must strictly increase.
+        !! The final input time must be nonnegative; output rows may differ from nt.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(dlti_system), intent(in) :: self !! system
-        real(dp), intent(in) :: u(:,:) !! real inputs as (samples,channels)
-        real(dp), optional, intent(in) :: t(:) !! input timestamps
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nu); real inputs as (samples,channels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); input timestamps
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         out = self%output_complex_matrix(cmplx(u,0.0_dp,dp),t,x0)
     end function dlti_output_real_matrix
 
-    function dlti_output_complex_vector(self,u,t,x0) result(out)
+    recursive function dlti_output_complex_vector(self,u,t,x0) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! When t is present, size(t)=nt>=2; finite times must strictly increase.
+        !! The final input time must be nonnegative; output rows may differ from nt.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(dlti_system), intent(in) :: self !! system
-        complex(dp), intent(in) :: u(:) !! SISO input samples
-        real(dp), optional, intent(in) :: t(:) !! input timestamps
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); SISO input samples
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); input timestamps
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         if (self%ninputs() /= 1) return
         out = self%output_complex_matrix(reshape(u,[size(u),1]),t,x0)
     end function dlti_output_complex_vector
 
-    function dlti_output_real_vector(self,u,t,x0) result(out)
+    recursive function dlti_output_real_vector(self,u,t,x0) result(out)
+        !! ns and nu are state/input counts of the state-space realization.
+        !! nt=size(u,1)>=1; vector input requires nu=1.
+        !! When t is present, size(t)=nt>=2; finite times must strictly increase.
+        !! The final input time must be nonnegative; output rows may differ from nt.
+        !! When present, size(x0)=ns>=0; an empty state vector is permitted for no states.
         class(dlti_system), intent(in) :: self !! system
-        real(dp), intent(in) :: u(:) !! real SISO input samples
-        real(dp), optional, intent(in) :: t(:) !! input timestamps
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), intent(in) :: u(:) !! shape (nt); real SISO input samples
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); input timestamps
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         out = self%output_complex_vector(cmplx(u,0.0_dp,dp),t,x0)
     end function dlti_output_real_vector
 
-    function dlti_step(self,n,t,x0) result(out)
+    recursive function dlti_step(self,n,t,x0) result(out)
+        !! ns is the state count of the state-space realization; size(x0)=ns when present.
+        !! Without t the sample count n must be positive.
+        !! When present, nt=size(t)>=2; times are finite and strictly increasing.
+        !! The final time must be nonnegative; the output count follows the sampling interval.
         class(dlti_system), intent(in) :: self !! system
         integer, optional, intent(in) :: n !! response sample count (default 100)
-        real(dp), optional, intent(in) :: t(:) !! response times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); response times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         type(discrete_response_result) :: out
         if (self%status /= dlti_success) return
         select case (self%representation)
@@ -500,11 +548,15 @@ contains
         end select
     end function dlti_step
 
-    function dlti_impulse(self,n,t,x0) result(out)
+    recursive function dlti_impulse(self,n,t,x0) result(out)
+        !! ns is the state count of the state-space realization; size(x0)=ns when present.
+        !! Without t the sample count n must be positive.
+        !! When present, nt=size(t)>=2; times are finite and strictly increasing.
+        !! The final time must be nonnegative; the output count follows the sampling interval.
         class(dlti_system), intent(in) :: self !! system
         integer, optional, intent(in) :: n !! response sample count (default 100)
-        real(dp), optional, intent(in) :: t(:) !! response times
-        complex(dp), optional, intent(in) :: x0(:) !! initial state
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); response times
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state
         type(discrete_response_result) :: out
         if (self%status /= dlti_success) return
         select case (self%representation)
@@ -517,7 +569,7 @@ contains
         end select
     end function dlti_impulse
 
-    function dlti_series(self,other) result(out)
+    recursive function dlti_series(self,other) result(out)
         ! Cascade: the signal passes through OTHER first, then SELF.
         ! This matches scipy.signal.StateSpace multiplication self*other.
         class(dlti_system), intent(in) :: self !! downstream discrete system
@@ -550,7 +602,7 @@ contains
         out = dlti_ss(aa,bb,cc,dd,dt=self%dt)
     end function dlti_series
 
-    function dlti_parallel(self,other) result(out)
+    recursive function dlti_parallel(self,other) result(out)
         ! Sum two systems driven by the same input channels.
         class(dlti_system), intent(in) :: self !! first parallel system
         class(dlti_system), intent(in) :: other !! second parallel system
@@ -583,7 +635,7 @@ contains
     end function dlti_parallel
 
 
-    function dlti_append(self,other) result(out)
+    recursive function dlti_append(self,other) result(out)
         ! Independent systems in block diagonal form, retaining all I/O channels.
         class(dlti_system), intent(in) :: self !! first system
         class(dlti_system), intent(in) :: other !! second system
@@ -620,11 +672,13 @@ contains
         out = dlti_ss(aa,bb,cc,dd,self%dt)
     end function dlti_append
 
-    function dlti_select_io(self,inputs,outputs) result(out)
+    recursive function dlti_select_io(self,inputs,outputs) result(out)
+        !! nsi=size(inputs)>=1; nso=size(outputs)>=1; both selections are required.
+        !! One-based channel indices must be in range; repetitions/reordering are permitted.
         ! Select and/or reorder I/O channels; indices are one-based.
         class(dlti_system), intent(in) :: self !! original system
-        integer, intent(in) :: inputs(:) !! requested input channels
-        integer, intent(in) :: outputs(:) !! requested output channels
+        integer, intent(in) :: inputs(:) !! shape (nsi); requested input channels
+        integer, intent(in) :: outputs(:) !! shape (nso); requested output channels
         type(dlti_system) :: out
         type(dlti_system) :: ss
 
@@ -638,11 +692,12 @@ contains
             ss%d(outputs,inputs),dt=self%dt)
     end function dlti_select_io
 
-    subroutine invert_complex_matrix(a,inverse,ok)
+    recursive subroutine invert_complex_matrix(a,inverse,ok)
+        !! n=size(a,1)>=0; the empty inverse is permitted.
         ! Pivoted Gauss-Jordan inversion. This is used only for the small
         ! algebraic-loop matrix I - sign*Dk*Dp, not for state propagation.
-        complex(dp), intent(in) :: a(:,:) !! square matrix
-        complex(dp), intent(out) :: inverse(:,:) !! inverse, if successful
+        complex(dp), intent(in) :: a(:,:) !! shape (n,n); square matrix
+        complex(dp), intent(out) :: inverse(:,:) !! shape (n,n); inverse, if successful
         logical, intent(out) :: ok !! false if singular or nonfinite
         complex(dp), allocatable :: work(:,:), temp_row(:), temp_inv(:)
         complex(dp) :: pivot, multiplier
@@ -689,7 +744,7 @@ contains
         ok = finite_matrix(inverse)
     end subroutine invert_complex_matrix
 
-    function dlti_feedback(self,controller,sign) result(out)
+    recursive function dlti_feedback(self,controller,sign) result(out)
         ! Closed loop from the plant's external input r to plant output y:
         !     u = r + sign * K*y,       y = P*u.
         ! sign=-1 (default) is negative feedback. P is (ny,nu), K is (nu,ny).
@@ -745,7 +800,7 @@ contains
         if (out%status /= dlti_success) out%status = dlti_numerical_failure
     end function dlti_feedback
 
-    function dlti_controllability(self) result(matrix)
+    recursive function dlti_controllability(self) result(matrix)
         ! [B, AB, A^2 B, ..., A^(n-1) B].
         class(dlti_system), intent(in) :: self !! discrete system
         complex(dp), allocatable :: matrix(:,:) !! n by n*nu
@@ -766,7 +821,7 @@ contains
         end do
     end function dlti_controllability
 
-    function dlti_observability(self) result(matrix)
+    recursive function dlti_observability(self) result(matrix)
         ! [C; CA; CA^2; ...; CA^(n-1)].
         class(dlti_system), intent(in) :: self !! discrete system
         complex(dp), allocatable :: matrix(:,:) !! n*ny by n
@@ -787,14 +842,15 @@ contains
         end do
     end function dlti_observability
 
-    subroutine doubling_gramian(a,q,tol,max_iter,w,iterations,ok)
+    recursive subroutine doubling_gramian(a,q,tol,max_iter,w,iterations,ok)
+        !! n=size(a,1)>=0; empty extents are permitted.
         ! Compute W = A W A^H + Q by Smith's doubling recurrence.
         ! Repeated squaring requires O(log horizon) matrix products.
-        complex(dp), intent(in) :: a(:,:) !! stable transition matrix
-        complex(dp), intent(in) :: q(:,:) !! positive semidefinite right-hand side
+        complex(dp), intent(in) :: a(:,:) !! shape (n,n); stable transition matrix
+        complex(dp), intent(in) :: q(:,:) !! shape (n,n); positive semidefinite right-hand side
         real(dp), intent(in) :: tol !! scaled error tolerance
         integer, intent(in) :: max_iter !! maximum doubling passes
-        complex(dp), intent(out) :: w(:,:) !! Gramian on success
+        complex(dp), intent(out) :: w(:,:) !! shape (n,n); Gramian on success
         integer, intent(out) :: iterations !! number of passes
         logical, intent(out) :: ok !! convergence status
         complex(dp), allocatable :: power(:,:), increment(:,:)
@@ -827,7 +883,7 @@ contains
         end do
     end subroutine doubling_gramian
 
-    function dlti_gramians(self,tol,max_iter) result(out)
+    recursive function dlti_gramians(self,tol,max_iter) result(out)
         ! Infinite-horizon discrete Gramians, and H2 norm from an impulse.
         ! Requires an asymptotically stable realization (including hidden modes).
         class(dlti_system), intent(in) :: self !! system to analyze
@@ -880,10 +936,12 @@ contains
     end function dlti_gramians
 
 
-    function orthonormal_range(x,tol) result(q)
+    recursive function orthonormal_range(x,tol) result(q)
+        !! nr=size(x,1)>=0; nc=size(x,2)>=0; empty extents are permitted.
+        !! The allocated result has nr rows and the numerical rank as its column count.
         ! Column-pivoted, twice-reorthogonalized modified Gram-Schmidt.
         ! Only numerical ranks well separated from the tolerance are reliable.
-        complex(dp), intent(in) :: x(:,:) !! input columns
+        complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); input columns
         real(dp), intent(in) :: tol !! relative rank cutoff
         complex(dp), allocatable :: q(:,:) !! orthonormal basis for range(X)
         complex(dp), allocatable :: work(:,:), basis(:,:), col(:)
@@ -923,7 +981,7 @@ contains
         q = basis(:,:r)
     end function orthonormal_range
 
-    function dlti_minreal(self,tol) result(out)
+    recursive function dlti_minreal(self,tol) result(out)
         ! Numerically minimal controllable/observable realization (Kalman
         ! decomposition). Transfers are preserved to the specified rank cutoff.
         ! This is not approximate balanced model-order reduction.
@@ -977,12 +1035,13 @@ contains
         if (out%status /= dlti_success) out%status = dlti_numerical_failure
     end function dlti_minreal
 
-    subroutine hermitian_jacobi(a,values,vectors,ok)
+    recursive subroutine hermitian_jacobi(a,values,vectors,ok)
+        !! n=size(a,1)>=0; empty eigensystems are permitted.
         ! Complex Hermitian Jacobi diagonalization, with no external LAPACK.
         ! Each plane rotation first makes the off-diagonal entry real.
-        complex(dp), intent(in) :: a(:,:) !! Hermitian input matrix
-        real(dp), intent(out) :: values(:) !! eigenvalues, decreasing order
-        complex(dp), intent(out) :: vectors(:,:) !! orthonormal eigenvectors
+        complex(dp), intent(in) :: a(:,:) !! shape (n,n); Hermitian input matrix
+        real(dp), intent(out) :: values(:) !! shape (n); eigenvalues, decreasing order
+        complex(dp), intent(out) :: vectors(:,:) !! shape (n,n); orthonormal eigenvectors
         logical, intent(out) :: ok !! convergence and finite-input flag
         complex(dp), allocatable :: h(:,:)
         complex(dp) :: phase, hp, hq, vp, vq
@@ -1072,7 +1131,7 @@ contains
         ok = all(ieee_is_finite(values)) .and. finite_matrix(vectors)
     end subroutine hermitian_jacobi
 
-    function dlti_balanced_truncate(self,order,tol) result(out)
+    recursive function dlti_balanced_truncate(self,order,tol) result(out)
         ! Stable square-root balanced truncation. For a minimal realization,
         ! ||G-Gr||_infinity <= 2*sum(hsv(order+1:)).
         ! This algorithm forms the SVD through an eigensystem of H^H*H;
@@ -1200,7 +1259,7 @@ contains
         end if
     end function dlti_balanced_truncate
 
-    logical function dlti_stable(self,tol) result(ok)
+    recursive logical function dlti_stable(self,tol) result(ok)
         class(dlti_system), intent(in) :: self !! system
         real(dp), optional, intent(in) :: tol !! subtract from unit-circle threshold
         type(dlti_system) :: zpk

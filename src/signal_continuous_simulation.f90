@@ -62,18 +62,19 @@ module scifort_signal_continuous_simulation
 
 contains
 
-    pure logical function finite_matrix(v) result(ok)
+    recursive pure logical function finite_matrix(v) result(ok)
         complex(dp), intent(in) :: v(:,:) !! matrix values
         ok = all(ieee_is_finite(real(v,dp))) .and. all(ieee_is_finite(aimag(v)))
     end function finite_matrix
 
-    pure logical function finite_vector(v) result(ok)
+    recursive pure logical function finite_vector(v) result(ok)
         complex(dp), intent(in) :: v(:) !! vector values
         ok = all(ieee_is_finite(real(v,dp))) .and. all(ieee_is_finite(aimag(v)))
     end function finite_vector
 
-    pure logical function valid_time(t,uniform) result(ok)
-        real(dp), intent(in) :: t(:) !! nonnegative strictly increasing times
+    recursive pure logical function valid_time(t,uniform) result(ok)
+        !! nt=size(t)>=1; uniform selects whether equal spacing is required.
+        real(dp), intent(in) :: t(:) !! shape (nt); nonnegative strictly increasing times
         logical, intent(in) :: uniform !! require uniform intervals
         real(dp) :: dt
         integer :: nt
@@ -92,11 +93,12 @@ contains
         ok = .true.
     end function valid_time
 
-    pure logical function valid_system(a,b,c,d) result(ok)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough
+    recursive pure logical function valid_system(a,b,c,d) result(ok)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); direct feedthrough
         integer :: n, ni, no
         n = size(a,1)
         ni = size(b,2)
@@ -110,14 +112,16 @@ contains
     ! Compute x(t+dt) = Ad*x(t) + Bleft*u(t) + Bright*u(t+dt).
     ! The block exponential gives exact propagation for piecewise constant
     ! inputs or inputs interpolated linearly between consecutive samples.
-    subroutine transition(a,b,dt,interp,ad,bleft,bright,info)
-        complex(dp), intent(in) :: a(:,:) !! continuous state matrix
-        complex(dp), intent(in) :: b(:,:) !! continuous input matrix
+    recursive subroutine transition(a,b,dt,interp,ad,bleft,bright,info)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=0; empty extents are permitted.
+        !! Allocated outputs have these shapes on successful info.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); continuous state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); continuous input matrix
         real(dp), intent(in) :: dt !! interval length, nonnegative
         logical, intent(in) :: interp !! linear if true, zero-order hold otherwise
-        complex(dp), allocatable, intent(out) :: ad(:,:) !! state transition
-        complex(dp), allocatable, intent(out) :: bleft(:,:) !! left input weight
-        complex(dp), allocatable, intent(out) :: bright(:,:) !! right input weight
+        complex(dp), allocatable, intent(out) :: ad(:,:) !! shape (ns,ns); state transition
+        complex(dp), allocatable, intent(out) :: bleft(:,:) !! shape (ns,nu); left input weight
+        complex(dp), allocatable, intent(out) :: bright(:,:) !! shape (ns,nu); right input weight
         integer, intent(out) :: info !! exponential status
         complex(dp), allocatable :: augmented(:,:), ex(:,:)
         integer :: n, ni, j
@@ -154,11 +158,14 @@ contains
     ! Select SciPy-style default response times when t is absent. The slowest
     ! exponential mode sets a seven-time-constant range; purely imaginary
     ! and zero eigenvalues use a unit time constant. For n=1 return t=0.
-    subroutine response_time_grid(a,t,n,grid,info)
-        complex(dp), intent(in) :: a(:,:) !! continuous state matrix
-        real(dp), intent(in), optional :: t(:) !! explicit response times
+    recursive subroutine response_time_grid(a,t,n,grid,info)
+        !! ns=size(a,1)>=0; square a is required for automatic grid selection.
+        !! If t is present, nt=size(t)>=1 and ng=nt; otherwise ng=n (default 100)>=1.
+        !! Supplied times must be finite, nonnegative and strictly increasing.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); continuous state matrix
+        real(dp), intent(in), optional :: t(:) !! shape (nt); explicit response times
         integer, intent(in), optional :: n !! number of automatic samples (default 100)
-        real(dp), allocatable, intent(out) :: grid(:) !! selected response times
+        real(dp), allocatable, intent(out) :: grid(:) !! shape (ng); selected response times
         integer, intent(out) :: info !! continuous_sim_* status
         complex(dp), allocatable :: coeff(:), factors(:,:), prod(:,:), poles(:)
         complex(dp) :: ck
@@ -263,13 +270,17 @@ contains
         info = continuous_sim_success
     end subroutine response_time_grid
 
-    function response_auto_core(a,b,c,d,t,x0,is_impulse,n) result(out)
-        complex(dp), intent(in) :: a(:,:) !! continuous state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough
-        real(dp), intent(in), optional :: t(:) !! response time grid, automatic if absent
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function response_auto_core(a,b,c,d,t,x0,is_impulse,n) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! When present, nt=size(t); otherwise n must be positive.
+        !! Finite nonnegative response times strictly increase; nt>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); continuous state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); direct feedthrough
+        real(dp), intent(in), optional :: t(:) !! shape (nt); response time grid, automatic if absent
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         logical, intent(in) :: is_impulse !! true for an impulse, false for step
         integer, intent(in), optional :: n !! automatic time grid length
         type(continuous_response_result) :: out
@@ -284,14 +295,18 @@ contains
         out = response_core(a,b,c,d,selected,x0,is_impulse)
     end function response_auto_core
 
-    function lsim_core(a,b,c,d,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix (n,n)
-        complex(dp), intent(in) :: b(:,:) !! input matrix (n,nin)
-        complex(dp), intent(in) :: c(:,:) !! output matrix (nout,n)
-        complex(dp), intent(in) :: d(:,:) !! direct feedthrough (nout,nin)
-        complex(dp), intent(in) :: u(:,:) !! sample-major input (nt,nin)
-        real(dp), intent(in) :: t(:) !! equally spaced times starting at or after zero
-        complex(dp), intent(in), optional :: x0(:) !! state at t=0
+    recursive function lsim_core(a,b,c,d,u,t,x0,interp) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! nt=size(u,1)>=1.
+        !! size(t)=nt; finite nonnegative times are equally spaced and strictly increase.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix (n,n)
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix (n,nin)
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix (nout,n)
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); direct feedthrough (nout,nin)
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); sample-major input (nt,nin)
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced times starting at or after zero
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); state at t=0
         logical, intent(in), optional :: interp !! true: FOH (default); false: ZOH
         type(continuous_simulation_result) :: out
         complex(dp), allocatable :: ad(:,:), bl(:,:), br(:,:), initial(:)
@@ -343,13 +358,17 @@ contains
         out%status = continuous_sim_success
     end function lsim_core
 
-    function response_core(a,b,c,d,t,x0,is_impulse) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in) :: t(:) !! strictly increasing, nonnegative times
-        complex(dp), intent(in), optional :: x0(:) !! initial state at time zero
+    recursive function response_core(a,b,c,d,t,x0,is_impulse) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! Finite nonnegative response times strictly increase; nt>=1.
+        !! nt=size(t)>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in) :: t(:) !! shape (nt); strictly increasing, nonnegative times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state at time zero
         logical, intent(in) :: is_impulse !! true: Dirac impulse; false: unit step
         type(continuous_response_result) :: out
         complex(dp), allocatable :: states(:,:), ad(:,:), bl(:,:), br(:,:)
@@ -486,14 +505,18 @@ contains
         end if
     end function lsim_ss_real
 
-    function lsim_ss_complex(a,b,c,d,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        complex(dp), intent(in) :: u(:,:) !! input samples, time first
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function lsim_ss_complex(a,b,c,d,u,t,x0,interp) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! nt=size(u,1)>=1.
+        !! size(t)=nt; finite nonnegative times are equally spaced and strictly increase.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); input samples, time first
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         logical, intent(in), optional :: interp !! linear interpolation by default
         type(continuous_simulation_result) :: out
         out = lsim_core(a,b,c,d,u,t,x0,interp)
@@ -613,25 +636,33 @@ contains
         end if
     end function impulse_ss_real
 
-    function step_ss_complex(a,b,c,d,t,x0,n) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function step_ss_complex(a,b,c,d,t,x0,n) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! When present, nt=size(t); otherwise n must be positive.
+        !! Finite nonnegative response times strictly increase; nt>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         out = response_auto_core(a,b,c,d,t,x0,.false.,n)
     end function step_ss_complex
 
-    function impulse_ss_complex(a,b,c,d,t,x0,n) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function impulse_ss_complex(a,b,c,d,t,x0,n) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! When present, nt=size(t); otherwise n must be positive.
+        !! Finite nonnegative response times strictly increase; nt>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         out = response_auto_core(a,b,c,d,t,x0,.true.,n)

@@ -1,0 +1,3274 @@
+{
+  "generated_symbol_count": 46,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "other",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "other": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "append",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_append"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_phase",
+        "out_phase_used1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_phase1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_phase1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "bode",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_bode"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_magnitude",
+        "out_magnitude_used1",
+        "out_magnitude_used2",
+        "out_magnitude_used3",
+        "out_phase",
+        "out_phase_used1",
+        "out_phase_used2",
+        "out_phase_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "dimension_order": [
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_magnitude1",
+        "n_out_magnitude2",
+        "n_out_magnitude3",
+        "n_out_phase1",
+        "n_out_phase2",
+        "n_out_phase3"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_magnitude1": 0,
+        "n_out_magnitude2": 0,
+        "n_out_magnitude3": 0,
+        "n_out_phase1": 0,
+        "n_out_phase2": 0,
+        "n_out_phase3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "procedure": "bode_mimo",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_magnitude1": {
+            "argument": "out_magnitude",
+            "axis": 1
+          },
+          "n_out_magnitude2": {
+            "argument": "out_magnitude",
+            "axis": 2
+          },
+          "n_out_magnitude3": {
+            "argument": "out_magnitude",
+            "axis": 3
+          },
+          "n_out_phase1": {
+            "argument": "out_phase",
+            "axis": 1
+          },
+          "n_out_phase2": {
+            "argument": "out_phase",
+            "axis": 2
+          },
+          "n_out_phase3": {
+            "argument": "out_phase",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_bode_mimo"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "controllability",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_controllability"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_ss_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_ss_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_ss_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_ss_real"
+      ]
+    },
+    {
+      "arguments": [
+        "num",
+        "den",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "complex_arrays": {
+        "den": "interleaved_f64",
+        "num": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_num1",
+        "n_den1"
+      ],
+      "dimensions": {
+        "n_den1": 0,
+        "n_num1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_tf_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_den1": {
+            "argument": "den",
+            "axis": 1
+          },
+          "n_num1": {
+            "argument": "num",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_den1": 0,
+          "n_num1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "den": [
+          "n_den1"
+        ],
+        "num": [
+          "n_num1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_tf_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "num",
+        "den",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_num1",
+        "n_den1"
+      ],
+      "dimensions": {
+        "n_den1": 0,
+        "n_num1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_tf_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_den1": {
+            "argument": "den",
+            "axis": 1
+          },
+          "n_num1": {
+            "argument": "num",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_den1": 0,
+          "n_num1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "den": [
+          "n_den1"
+        ],
+        "num": [
+          "n_num1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_tf_real"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1"
+      ],
+      "dimensions": {
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_zpk_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_zpk_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "complex_arrays": {
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1"
+      ],
+      "dimensions": {
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_zpk_complex_real_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_zpk_complex_real_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_p1"
+      ],
+      "dimensions": {
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_zpk_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_zpk_real"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_dt",
+        "dt",
+        "destination",
+        "status"
+      ],
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1"
+      ],
+      "dimensions": {
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dt": "has_dt"
+      },
+      "procedure": "dlti_zpk_real_complex_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_dlti_zpk_real_complex_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "controller",
+        "has_sign",
+        "sign",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "controller": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "sign": "has_sign"
+      },
+      "procedure": "feedback",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_feedback"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "procedure": "freqresp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_freqresp"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_w",
+        "w",
+        "has_n",
+        "n",
+        "has_whole",
+        "whole",
+        "has_solver",
+        "solver",
+        "has_inputs",
+        "inputs",
+        "has_outputs",
+        "outputs",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "out_response_used2",
+        "out_response_used3",
+        "status"
+      ],
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      },
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_w1",
+        "n_inputs1",
+        "n_outputs1",
+        "n_out_frequencies1",
+        "n_out_response1",
+        "n_out_response2",
+        "n_out_response3"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_out_response2": 0,
+        "n_out_response3": 0,
+        "n_outputs1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "inputs": "has_inputs",
+        "outputs": "has_outputs",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver",
+        "whole": "has_whole"
+      },
+      "procedure": "freqresp_mimo",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_out_response2": {
+            "argument": "out_response",
+            "axis": 2
+          },
+          "n_out_response3": {
+            "argument": "out_response",
+            "axis": 3
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0,
+          "n_outputs1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_freqresp_mimo"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_get_status"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_tol",
+        "tol",
+        "has_max_iter",
+        "max_iter",
+        "out_wc",
+        "out_wc_used1",
+        "out_wc_used2",
+        "out_wo",
+        "out_wo_used1",
+        "out_wo_used2",
+        "out_h2_norm",
+        "out_iterations",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_wc": "interleaved_f64",
+        "out_wo": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_out_wc1",
+        "n_out_wc2",
+        "n_out_wo1",
+        "n_out_wo2"
+      ],
+      "dimensions": {
+        "n_out_wc1": 0,
+        "n_out_wc2": 0,
+        "n_out_wo1": 0,
+        "n_out_wo2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_iter": "has_max_iter",
+        "tol": "has_tol"
+      },
+      "procedure": "gramians",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_wc1": {
+            "argument": "out_wc",
+            "axis": 1
+          },
+          "n_out_wc2": {
+            "argument": "out_wc",
+            "axis": 2
+          },
+          "n_out_wo1": {
+            "argument": "out_wo",
+            "axis": 1
+          },
+          "n_out_wo2": {
+            "argument": "out_wo",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_wc1": 0,
+          "n_out_wc2": 0,
+          "n_out_wo1": 0,
+          "n_out_wo2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_wc": [
+          "n_out_wc1",
+          "n_out_wc2"
+        ],
+        "out_wo": [
+          "n_out_wo1",
+          "n_out_wo2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_gramians"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "impulse",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_impulse"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_tol",
+        "tol",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "procedure": "minreal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_minreal"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "ninputs",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_ninputs"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "noutputs",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_noutputs"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "nstates",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_nstates"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "observability",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_observability"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "u",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "output_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_output_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "u",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "output_complex_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_output_complex_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "u",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "output_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_output_real_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "u",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "output_real_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_output_real_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "other": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "parallel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_parallel"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampling_interval",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_sampling_interval"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "inputs",
+        "outputs",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_inputs1",
+        "n_outputs1"
+      ],
+      "dimensions": {
+        "n_inputs1": 0,
+        "n_outputs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "select_io",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inputs1": {
+            "argument": "inputs",
+            "axis": 1
+          },
+          "n_outputs1": {
+            "argument": "outputs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_select_io"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "other": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "series",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_series"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_tol",
+        "tol",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "procedure": "stable",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stable"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "step",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_step"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_a",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_a"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_b",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_b"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_c",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_c"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1",
+        "capacity2"
+      ],
+      "dimensions": {
+        "capacity1": 0,
+        "capacity2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "capacity2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_d"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1"
+      ],
+      "dimensions": {
+        "capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_denominator",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_denominator"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "status"
+      ],
+      "complex_scalars": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1"
+      ],
+      "dimensions": {
+        "capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_numerator",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_numerator"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1"
+      ],
+      "dimensions": {
+        "capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_poles",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_poles"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_representation",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_representation"
+      ]
+    },
+    {
+      "arguments": [
+        "model",
+        "value",
+        "used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "capacity1"
+      ],
+      "dimensions": {
+        "capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "model": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "stored_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_stored_zeros"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "to_ss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_to_ss"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "to_tf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_to_tf"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "to_zpk",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_to_zpk"
+      ]
+    }
+  ],
+  "public_api_count": 46,
+  "source": "src/c_api/generated/signal_dlti_bridge.f90",
+  "source_sha256": "a3b8b97db9248dcf1275367fcdf06ca8c7cc489ba016b25c3a4ba51facc3b023"
+}

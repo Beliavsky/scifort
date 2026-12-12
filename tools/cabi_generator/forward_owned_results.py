@@ -38,6 +38,15 @@ def readonly_method(method, label, config, root, types):
     return node, method
 
 
+def ordinary_result(node, name):
+    """Reject separate attributes omitted by the declaration-only inventory."""
+    for statement in walk(node):
+        if type(statement).__name__ in ('Pointer_Stmt', 'Allocatable_Stmt',
+                'Dimension_Stmt', 'Target_Stmt', 'Save_Stmt', 'External_Stmt'):
+            if re.search(r'\b'+re.escape(name)+r'\b', str(statement).lower()):
+                raise ValueError('reviewed method result must be an ordinary scalar')
+
+
 def completion_lines(completion, label, tree, config, root, types, actual='fb_result'):
     """Validate a public integer component or a no-extra-input status method."""
     if not isinstance(completion, dict) or set(completion) not in ({'component'}, {'method'}):
@@ -51,19 +60,13 @@ def completion_lines(completion, label, tree, config, root, types, actual='fb_re
     suffix = node.content[0].items[3]
     if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
         raise ValueError('owned result status method needs an explicit result')
+    ordinary_result(node, str(suffix.items[0]).lower())
     result = discover.declarations(node).get(str(suffix.items[0]).lower())
     if result is None:
         prefix = node.content[0].items[0]
         specs = [p for p in (prefix.items if prefix else ()) if isinstance(p,F.Intrinsic_Type_Spec)]
         if len(specs) != 1:
             raise ValueError('owned result status method needs a declared integer result')
-        # Reject separate result attributes on a typed-prefix function too.
-        name = str(suffix.items[0]).lower()
-        for stmt in walk(node):
-            if type(stmt).__name__ in ('Pointer_Stmt','Allocatable_Stmt','Dimension_Stmt',
-                                       'Target_Stmt','Save_Stmt','External_Stmt'):
-                if re.search(r'\b'+re.escape(name)+r'\b',str(stmt).lower()):
-                    raise ValueError('owned result status must be a plain integer scalar')
         result = dict(type=str(specs[0]).lower(), rank=0, attributes=[])
     if result['type'] != 'integer' or result['rank'] or result['attributes']:
         raise ValueError('owned result status method must return a plain default integer scalar')
@@ -95,6 +98,7 @@ def preconditions(entry, tree, config, root, types, objects):
             suffix = node.content[0].items[3]
             if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
                 raise ValueError('precondition method needs an explicit ordinary native result')
+            ordinary_result(node, str(suffix.items[0]).lower())
             result = discover.declarations(node).get(str(suffix.items[0]).lower())
             policy = types[label]['policy']
             if (result is None or result['rank'] or result['attributes']

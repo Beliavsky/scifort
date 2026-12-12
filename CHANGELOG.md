@@ -1,3 +1,25 @@
+## 2026-12-12 - Generated continuous/discrete native model interfaces
+
+- Add 70 native model entry points, 12 read-only stored-value properties and
+  four shared create/destroy operations to the generated C and Python APIs.
+- Share model ownership across continuous/discrete providers for conversion,
+  simulation, frequency response, interconnections, reduction and Gramians.
+- Guard unsafe native array results with reviewed read-only state-space
+  preparation, preserving invalid/improper/zero-state model behavior.
+- Document constrained native arrays and make the reviewed simulation closure
+  recursive without changing numerical arithmetic.
+- Add checked/optimized native regression, analytic reference, C/C++, rollback,
+  lifetime, capacity and concurrency coverage. Nested balanced-truncation model
+  results remain pending owning-result transport.
+
+## 2026-12-12 - Reviewed object preconditions for generated native calls
+
+- Add project-independent direct status and read-only preparation checks before
+  evaluating native procedures with unsafe failure results.
+- Validate public method signatures, exact result types and completion fields;
+  preserve caller-owned objects using invocation-local preparation values.
+- Add checked/optimized C11/C++11/Python and concurrent regression tests.
+
 ## 2026-12-12 - Shared ownership for generated native model interfaces
 
 - Add a project-independent ownership registry so separate generated providers

@@ -1,5 +1,8 @@
 # Generated state-space and discretization interfaces
 
+The [owned model interfaces](lti_models_c_api.md) build continuous/discrete
+objects around these representations, with shared handles across providers.
+
 The [LTI frequency guide](lti_frequency_c_api.md) covers frequency/Bode sweeps
 and reusable MIMO frequency plans built from these representations.
 

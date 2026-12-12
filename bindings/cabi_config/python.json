@@ -32735,6 +32735,466 @@
           "n_w1": 0
         }
       }
+    },
+    "lti_model_ownership": {
+      "manifests": [
+        "bindings/cabi_config/lti_model_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "signal_clti": {
+      "manifests": [
+        "bindings/cabi_config/signal_clti.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "freqresp": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "bode": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "freqresp_mimo": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "bode_mimo": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "output_real_vector": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "output_complex_vector": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "output_real_matrix": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "output_complex_matrix": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "step": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "controllability": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "observability": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "gramians": {
+          "n_out_wc1": 0,
+          "n_out_wc2": 0,
+          "n_out_wo1": 0,
+          "n_out_wo2": 0
+        }
+      },
+      "dimension_defaults": {
+        "freqresp": {
+          "n_w1": 0
+        },
+        "bode": {
+          "n_w1": 0
+        },
+        "freqresp_mimo": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "bode_mimo": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "output_real_vector": {
+          "n_x01": 0
+        },
+        "output_complex_vector": {
+          "n_x01": 0
+        },
+        "output_real_matrix": {
+          "n_x01": 0
+        },
+        "output_complex_matrix": {
+          "n_x01": 0
+        },
+        "step": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse": {
+          "n_t1": 0,
+          "n_x01": 0
+        }
+      },
+      "input_names": {
+        "get_status": {
+          "self": "model"
+        },
+        "nstates": {
+          "self": "model"
+        },
+        "ninputs": {
+          "self": "model"
+        },
+        "noutputs": {
+          "self": "model"
+        },
+        "to_ss": {
+          "self": "model"
+        },
+        "to_tf": {
+          "self": "model"
+        },
+        "to_zpk": {
+          "self": "model"
+        },
+        "freqresp": {
+          "self": "model"
+        },
+        "bode": {
+          "self": "model"
+        },
+        "freqresp_mimo": {
+          "self": "model"
+        },
+        "bode_mimo": {
+          "self": "model"
+        },
+        "output_real_vector": {
+          "self": "model"
+        },
+        "output_complex_vector": {
+          "self": "model"
+        },
+        "output_real_matrix": {
+          "self": "model"
+        },
+        "output_complex_matrix": {
+          "self": "model"
+        },
+        "step": {
+          "self": "model"
+        },
+        "impulse": {
+          "self": "model"
+        },
+        "to_discrete": {
+          "self": "model"
+        },
+        "stable": {
+          "self": "model"
+        },
+        "series": {
+          "self": "model"
+        },
+        "parallel": {
+          "self": "model"
+        },
+        "append": {
+          "self": "model"
+        },
+        "feedback": {
+          "self": "model"
+        },
+        "select_io": {
+          "self": "model"
+        },
+        "minreal": {
+          "self": "model"
+        },
+        "controllability": {
+          "self": "model"
+        },
+        "observability": {
+          "self": "model"
+        },
+        "gramians": {
+          "self": "model"
+        }
+      }
+    },
+    "signal_dlti": {
+      "manifests": [
+        "bindings/cabi_config/signal_dlti.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "freqresp": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "bode": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_phase1": 0
+        },
+        "freqresp_mimo": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_out_response2": 0,
+          "n_out_response3": 0
+        },
+        "bode_mimo": {
+          "n_out_frequencies1": 0,
+          "n_out_magnitude1": 0,
+          "n_out_magnitude2": 0,
+          "n_out_magnitude3": 0,
+          "n_out_phase1": 0,
+          "n_out_phase2": 0,
+          "n_out_phase3": 0
+        },
+        "output_real_vector": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "output_complex_vector": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "output_real_matrix": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "output_complex_matrix": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "step": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "controllability": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "observability": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "gramians": {
+          "n_out_wc1": 0,
+          "n_out_wc2": 0,
+          "n_out_wo1": 0,
+          "n_out_wo2": 0
+        },
+        "stored_numerator": {
+          "capacity1": 0
+        },
+        "stored_denominator": {
+          "capacity1": 0
+        },
+        "stored_zeros": {
+          "capacity1": 0
+        },
+        "stored_poles": {
+          "capacity1": 0
+        },
+        "stored_a": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "stored_b": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "stored_c": {
+          "capacity1": 0,
+          "capacity2": 0
+        },
+        "stored_d": {
+          "capacity1": 0,
+          "capacity2": 0
+        }
+      },
+      "dimension_defaults": {
+        "freqresp": {
+          "n_w1": 0
+        },
+        "bode": {
+          "n_w1": 0
+        },
+        "freqresp_mimo": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "bode_mimo": {
+          "n_w1": 0,
+          "n_inputs1": 0,
+          "n_outputs1": 0
+        },
+        "output_real_vector": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "output_complex_vector": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "output_real_matrix": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "output_complex_matrix": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse": {
+          "n_t1": 0,
+          "n_x01": 0
+        }
+      },
+      "input_names": {
+        "to_tf": {
+          "self": "model"
+        },
+        "to_zpk": {
+          "self": "model"
+        },
+        "to_ss": {
+          "self": "model"
+        },
+        "freqresp": {
+          "self": "model"
+        },
+        "bode": {
+          "self": "model"
+        },
+        "freqresp_mimo": {
+          "self": "model"
+        },
+        "bode_mimo": {
+          "self": "model"
+        },
+        "output_real_vector": {
+          "self": "model"
+        },
+        "output_complex_vector": {
+          "self": "model"
+        },
+        "output_real_matrix": {
+          "self": "model"
+        },
+        "output_complex_matrix": {
+          "self": "model"
+        },
+        "step": {
+          "self": "model"
+        },
+        "impulse": {
+          "self": "model"
+        },
+        "ninputs": {
+          "self": "model"
+        },
+        "noutputs": {
+          "self": "model"
+        },
+        "nstates": {
+          "self": "model"
+        },
+        "stable": {
+          "self": "model"
+        },
+        "series": {
+          "self": "model"
+        },
+        "parallel": {
+          "self": "model"
+        },
+        "append": {
+          "self": "model"
+        },
+        "select_io": {
+          "self": "model"
+        },
+        "feedback": {
+          "self": "model"
+        },
+        "controllability": {
+          "self": "model"
+        },
+        "observability": {
+          "self": "model"
+        },
+        "gramians": {
+          "self": "model"
+        },
+        "minreal": {
+          "self": "model"
+        }
+      }
     }
   },
   "reduction_facades": {

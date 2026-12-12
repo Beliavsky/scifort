@@ -94,25 +94,30 @@ module scifort_signal_discrete_simulation
 
 contains
 
-    pure logical function finite_matrix(v) result(ok)
+    recursive pure logical function finite_matrix(v) result(ok)
         complex(dp), intent(in) :: v(:,:) !! values to validate
         ok = all(ieee_is_finite(real(v, dp))) .and. all(ieee_is_finite(aimag(v)))
     end function finite_matrix
 
-    pure logical function finite_vector(v) result(ok)
+    recursive pure logical function finite_vector(v) result(ok)
         complex(dp), intent(in) :: v(:) !! values to validate
         ok = all(ieee_is_finite(real(v, dp))) .and. all(ieee_is_finite(aimag(v)))
     end function finite_vector
 
-    function simulate_core(a,b,c,d,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix (n,n)
-        complex(dp), intent(in) :: b(:,:) !! input matrix (n,nin)
-        complex(dp), intent(in) :: c(:,:) !! output matrix (nout,n)
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix (nout,nin)
-        complex(dp), intent(in) :: u(:,:) !! input samples (nin samples in columns)
+    recursive function simulate_core(a,b,c,d,u,dt,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! nt=size(u,1)>=1.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix (n,n)
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix (n,nin)
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix (nout,n)
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix (nout,nin)
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); input samples (nin samples in columns)
         real(dp), intent(in) :: dt !! positive sampling period
-        real(dp), optional, intent(in) :: t(:) !! input sampling times, strictly increasing
-        complex(dp), optional, intent(in) :: x0(:) !! initial state vector
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); input sampling times, strictly increasing
+        complex(dp), optional, intent(in) :: x0(:) !! shape (ns); initial state vector
         type(discrete_simulation_result) :: out
         complex(dp), allocatable :: inputs(:,:)
         integer :: ns, ni, no, nin, nt, i, j, pos
@@ -205,15 +210,20 @@ contains
         end if
     end function dlsim_ss_real
 
-    function dlsim_ss_complex(a,b,c,d,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        complex(dp), intent(in) :: u(:,:) !! input samples
+    recursive function dlsim_ss_complex(a,b,c,d,u,dt,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! nt=size(u,1)>=1.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sampling times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sampling times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         out = simulate_core(a,b,c,d,u,dt,t,x0)
     end function dlsim_ss_complex
@@ -343,15 +353,19 @@ contains
         out = simulate_core(ss%a,ss%b,ss%c,ss%d,reshape(u,[size(u),1]),dt,t,x0)
     end function dlsim_zpk_complex
 
-    function response_core(a,b,c,d,dt,n,t,x0,impulse) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function response_core(a,b,c,d,dt,n,t,x0,impulse) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! When present, nt=size(t); otherwise n must be positive.
+        !! A supplied t requires nt>=2, finite increasing times, and t(nt)>=0.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! sample count, default 100
-        real(dp), intent(in), optional :: t(:) !! input times overriding n
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times overriding n
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         logical, intent(in) :: impulse !! true for impulse, false for step
         type(discrete_response_result) :: out
         type(discrete_simulation_result) :: sim
@@ -404,15 +418,19 @@ contains
         end if
     end function dstep_ss_real
 
-    function dstep_ss_complex(a,b,c,d,dt,n,t,x0) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function dstep_ss_complex(a,b,c,d,dt,n,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! When present, nt=size(t); otherwise n must be positive.
+        !! A supplied t requires nt>=2, finite increasing times, and t(nt)>=0.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_response_result) :: out
         out = response_core(a,b,c,d,dt,n,t,x0,.false.)
     end function dstep_ss_complex
@@ -436,15 +454,19 @@ contains
         end if
     end function dimpulse_ss_real
 
-    function dimpulse_ss_complex(a,b,c,d,dt,n,t,x0) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function dimpulse_ss_complex(a,b,c,d,dt,n,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
+        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
+        !! When present, nt=size(t); otherwise n must be positive.
+        !! A supplied t requires nt>=2, finite increasing times, and t(nt)>=0.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_response_result) :: out
         out = response_core(a,b,c,d,dt,n,t,x0,.true.)
     end function dimpulse_ss_complex

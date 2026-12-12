@@ -1,0 +1,2315 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_dlti_bridge.f90",
+  "module": "scifort_signal_dlti_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_dlti",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_DLTI_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "dlti_tf_real": {
+      "symbol": "scifort_signal_dlti_dlti_tf_real",
+      "dimensions": [
+        {
+          "name": "n_num1",
+          "minimum": 0
+        },
+        {
+          "name": "n_den1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "num": [
+          "n_num1"
+        ],
+        "den": [
+          "n_den1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_tf.",
+      "argument_docs": {
+        "num": "numerator coefficients",
+        "den": "denominator coefficients",
+        "dt": "sample interval, default 1",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_tf_complex": {
+      "symbol": "scifort_signal_dlti_dlti_tf_complex",
+      "dimensions": [
+        {
+          "name": "n_num1",
+          "minimum": 0
+        },
+        {
+          "name": "n_den1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "num": [
+          "n_num1"
+        ],
+        "den": [
+          "n_den1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_tf.",
+      "argument_docs": {
+        "num": "numerator in descending z powers",
+        "den": "denominator in descending z powers",
+        "dt": "positive sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_zpk_real": {
+      "symbol": "scifort_signal_dlti_dlti_zpk_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_zpk.",
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "real gain",
+        "dt": "sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_zpk_complex": {
+      "symbol": "scifort_signal_dlti_dlti_zpk_complex",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_zpk.",
+      "argument_docs": {
+        "z": "complex zeros",
+        "p": "complex poles",
+        "k": "complex gain",
+        "dt": "sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_zpk_real_complex_gain": {
+      "symbol": "scifort_signal_dlti_dlti_zpk_real_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_zpk.",
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "complex gain",
+        "dt": "sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_zpk_complex_real_gain": {
+      "symbol": "scifort_signal_dlti_dlti_zpk_complex_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_zpk.",
+      "argument_docs": {
+        "z": "complex zeros",
+        "p": "complex poles",
+        "k": "real gain",
+        "dt": "sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_ss_real": {
+      "symbol": "scifort_signal_dlti_dlti_ss_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_ss.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "dlti_ss_complex": {
+      "symbol": "scifort_signal_dlti_dlti_ss_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model dlti_ss.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sample interval",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_dt": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dt": "has_dt"
+      }
+    },
+    "to_tf": {
+      "symbol": "scifort_signal_dlti_to_tf",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model to_tf.",
+      "argument_docs": {
+        "self": "original system",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "to_zpk": {
+      "symbol": "scifort_signal_dlti_to_zpk",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model to_zpk.",
+      "argument_docs": {
+        "self": "original system",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "to_ss": {
+      "symbol": "scifort_signal_dlti_to_ss",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model to_ss.",
+      "argument_docs": {
+        "self": "original system",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "freqresp": {
+      "symbol": "scifort_signal_dlti_freqresp",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model freqresp.",
+      "argument_docs": {
+        "self": "system",
+        "w": "angular frequencies in rad/sample",
+        "n": "automatic grid size",
+        "whole": "whole unit circle",
+        "out_frequencies": "output angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer responses",
+        "out_response_used1": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "bode": {
+      "symbol": "scifort_signal_dlti_bode",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1"
+        ],
+        "out_phase": [
+          "n_out_phase1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model bode.",
+      "argument_docs": {
+        "self": "system",
+        "w": "rad/sample grid",
+        "n": "automatic grid size",
+        "out_frequencies": "output angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_phase": "unwrapped degrees",
+        "out_phase_used1": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "freqresp_mimo": {
+      "symbol": "scifort_signal_dlti_freqresp_mimo",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_response3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1",
+          "n_out_response2",
+          "n_out_response3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model freqresp_mimo.",
+      "argument_docs": {
+        "self": "system",
+        "w": "radians per sample",
+        "n": "automatic grid size",
+        "whole": "use whole unit circle",
+        "solver": "direct, hessenberg, schur, auto",
+        "inputs": "selected input channels, one-based",
+        "outputs": "selected output channels, one-based",
+        "out_frequencies": "output angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex transfer responses",
+        "out_response_used1": "used result extent",
+        "out_response_used2": "used result extent",
+        "out_response_used3": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_whole": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "whole": "has_whole",
+        "solver": "has_solver"
+      },
+      "logical_inputs": {
+        "whole": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "bode_mimo": {
+      "symbol": "scifort_signal_dlti_bode_mimo",
+      "dimensions": [
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_frequencies1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_magnitude3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_phase3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_magnitude": [
+          "n_out_magnitude1",
+          "n_out_magnitude2",
+          "n_out_magnitude3"
+        ],
+        "out_phase": [
+          "n_out_phase1",
+          "n_out_phase2",
+          "n_out_phase3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model bode_mimo.",
+      "argument_docs": {
+        "self": "system",
+        "w": "radians per sample",
+        "n": "automatic grid size",
+        "solver": "direct, hessenberg, schur, auto",
+        "inputs": "selected input channels, one-based",
+        "outputs": "selected output channels, one-based",
+        "out_frequencies": "output angular frequencies",
+        "out_frequencies_used1": "used result extent",
+        "out_magnitude": "decibels",
+        "out_magnitude_used1": "used result extent",
+        "out_magnitude_used2": "used result extent",
+        "out_magnitude_used3": "used result extent",
+        "out_phase": "unwrapped degrees",
+        "out_phase_used1": "used result extent",
+        "out_phase_used2": "used result extent",
+        "out_phase_used3": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_w": "zero absent; one present",
+        "has_n": "zero absent; one present",
+        "has_solver": "zero absent; one present",
+        "has_inputs": "zero absent; one present",
+        "has_outputs": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "inputs": "has_inputs",
+        "outputs": "has_outputs"
+      },
+      "optional_scalars": {
+        "n": "has_n",
+        "solver": "has_solver"
+      },
+      "character_inputs": {
+        "solver": {
+          "auto": 0,
+          "direct": 1,
+          "hessenberg": 2,
+          "schur": 3
+        }
+      }
+    },
+    "output_real_vector": {
+      "symbol": "scifort_signal_dlti_output_real_vector",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model output_real_vector.",
+      "argument_docs": {
+        "self": "system",
+        "u": "real SISO input samples",
+        "t": "input timestamps",
+        "x0": "initial state",
+        "out_t": "output times",
+        "out_t_used1": "used result extent",
+        "out_y": "output samples; time, output and experiment axes as applicable",
+        "out_y_used1": "used result extent",
+        "out_y_used2": "used result extent",
+        "out_x": "state history, samples by state",
+        "out_x_used1": "used result extent",
+        "out_x_used2": "used result extent",
+        "out_zf": "final SOS states; absent for model state-space simulation",
+        "out_zf_used1": "used result extent",
+        "out_zf_used2": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "output_complex_vector": {
+      "symbol": "scifort_signal_dlti_output_complex_vector",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model output_complex_vector.",
+      "argument_docs": {
+        "self": "system",
+        "u": "SISO input samples",
+        "t": "input timestamps",
+        "x0": "initial state",
+        "out_t": "output times",
+        "out_t_used1": "used result extent",
+        "out_y": "output samples; time, output and experiment axes as applicable",
+        "out_y_used1": "used result extent",
+        "out_y_used2": "used result extent",
+        "out_x": "state history, samples by state",
+        "out_x_used1": "used result extent",
+        "out_x_used2": "used result extent",
+        "out_zf": "final SOS states; absent for model state-space simulation",
+        "out_zf_used1": "used result extent",
+        "out_zf_used2": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "output_real_matrix": {
+      "symbol": "scifort_signal_dlti_output_real_matrix",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model output_real_matrix.",
+      "argument_docs": {
+        "self": "system",
+        "u": "real inputs as (samples,channels)",
+        "t": "input timestamps",
+        "x0": "initial state",
+        "out_t": "output times",
+        "out_t_used1": "used result extent",
+        "out_y": "output samples; time, output and experiment axes as applicable",
+        "out_y_used1": "used result extent",
+        "out_y_used2": "used result extent",
+        "out_x": "state history, samples by state",
+        "out_x_used1": "used result extent",
+        "out_x_used2": "used result extent",
+        "out_zf": "final SOS states; absent for model state-space simulation",
+        "out_zf_used1": "used result extent",
+        "out_zf_used2": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "output_complex_matrix": {
+      "symbol": "scifort_signal_dlti_output_complex_matrix",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model output_complex_matrix.",
+      "argument_docs": {
+        "self": "system",
+        "u": "inputs as (samples,channels)",
+        "t": "input timestamps",
+        "x0": "initial state",
+        "out_t": "output times",
+        "out_t_used1": "used result extent",
+        "out_y": "output samples; time, output and experiment axes as applicable",
+        "out_y_used1": "used result extent",
+        "out_y_used2": "used result extent",
+        "out_x": "state history, samples by state",
+        "out_x_used1": "used result extent",
+        "out_x_used2": "used result extent",
+        "out_zf": "final SOS states; absent for model state-space simulation",
+        "out_zf_used1": "used result extent",
+        "out_zf_used2": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "step": {
+      "symbol": "scifort_signal_dlti_step",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model step.",
+      "argument_docs": {
+        "self": "system",
+        "n": "response sample count (default 100)",
+        "t": "response times",
+        "x0": "initial state",
+        "out_t": "output times",
+        "out_t_used1": "used result extent",
+        "out_y": "output samples; time, output and experiment axes as applicable",
+        "out_y_used1": "used result extent",
+        "out_y_used2": "used result extent",
+        "out_y_used3": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_n": "zero absent; one present",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "impulse": {
+      "symbol": "scifort_signal_dlti_impulse",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model impulse.",
+      "argument_docs": {
+        "self": "system",
+        "n": "response sample count (default 100)",
+        "t": "response times",
+        "x0": "initial state",
+        "out_t": "output times",
+        "out_t_used1": "used result extent",
+        "out_y": "output samples; time, output and experiment axes as applicable",
+        "out_y_used1": "used result extent",
+        "out_y_used2": "used result extent",
+        "out_y_used3": "used result extent",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_n": "zero absent; one present",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "ninputs": {
+      "symbol": "scifort_signal_dlti_ninputs",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model ninputs.",
+      "argument_docs": {
+        "self": "system",
+        "value": "native result; matrix outputs require exact extents",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "noutputs": {
+      "symbol": "scifort_signal_dlti_noutputs",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model noutputs.",
+      "argument_docs": {
+        "self": "system",
+        "value": "native result; matrix outputs require exact extents",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "nstates": {
+      "symbol": "scifort_signal_dlti_nstates",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model nstates.",
+      "argument_docs": {
+        "self": "system",
+        "value": "native result; matrix outputs require exact extents",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stable": {
+      "symbol": "scifort_signal_dlti_stable",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model stable.",
+      "argument_docs": {
+        "self": "system",
+        "tol": "subtract from unit-circle threshold",
+        "value": "native result; matrix outputs require exact extents",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_tol": "zero absent; one present"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    },
+    "series": {
+      "symbol": "scifort_signal_dlti_series",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model series.",
+      "argument_docs": {
+        "self": "downstream discrete system",
+        "other": "upstream discrete system",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "other": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "parallel": {
+      "symbol": "scifort_signal_dlti_parallel",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model parallel.",
+      "argument_docs": {
+        "self": "first parallel system",
+        "other": "second parallel system",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "other": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "append": {
+      "symbol": "scifort_signal_dlti_append",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model append.",
+      "argument_docs": {
+        "self": "first system",
+        "other": "second system",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "other": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "select_io": {
+      "symbol": "scifort_signal_dlti_select_io",
+      "dimensions": [
+        {
+          "name": "n_inputs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_outputs1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "inputs": [
+          "n_inputs1"
+        ],
+        "outputs": [
+          "n_outputs1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model select_io.",
+      "argument_docs": {
+        "self": "original system",
+        "inputs": "requested input channels",
+        "outputs": "requested output channels",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "feedback": {
+      "symbol": "scifort_signal_dlti_feedback",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model feedback.",
+      "argument_docs": {
+        "self": "plant P",
+        "controller": "feedback system K",
+        "sign": "-1 (negative) or +1 (positive)",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_sign": "zero absent; one present"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "controller": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "sign": "has_sign"
+      }
+    },
+    "controllability": {
+      "symbol": "scifort_signal_dlti_controllability",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model controllability.",
+      "argument_docs": {
+        "self": "discrete system",
+        "values": "native result; matrix outputs require exact extents",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "observability": {
+      "symbol": "scifort_signal_dlti_observability",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model observability.",
+      "argument_docs": {
+        "self": "discrete system",
+        "values": "native result; matrix outputs require exact extents",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "gramians": {
+      "symbol": "scifort_signal_dlti_gramians",
+      "dimensions": [
+        {
+          "name": "n_out_wc1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_wc2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_wo1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_wo2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_wc": [
+          "n_out_wc1",
+          "n_out_wc2"
+        ],
+        "out_wo": [
+          "n_out_wo1",
+          "n_out_wo2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model gramians.",
+      "argument_docs": {
+        "self": "system to analyze",
+        "tol": "default 1e-12",
+        "max_iter": "default 60",
+        "out_wc": "controllability Gramian",
+        "out_wc_used1": "used result extent",
+        "out_wc_used2": "used result extent",
+        "out_wo": "observability Gramian",
+        "out_wo_used1": "used result extent",
+        "out_wo_used2": "used result extent",
+        "out_h2_norm": "native H2 norm",
+        "out_iterations": "doubling iteration count",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_tol": "zero absent; one present",
+        "has_max_iter": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "max_iter": "has_max_iter"
+      }
+    },
+    "minreal": {
+      "symbol": "scifort_signal_dlti_minreal",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native model minreal.",
+      "argument_docs": {
+        "self": "original system",
+        "tol": "relative rank tolerance, default 1e-10",
+        "destination": "live destination model; unchanged on failure",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_tol": "zero absent; one present"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    },
+    "sampling_interval": {
+      "symbol": "scifort_signal_dlti_sampling_interval",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model dt.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native dt",
+        "status": "zero success; 9 invalid handle/capacity"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "get_status": {
+      "symbol": "scifort_signal_dlti_get_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model status.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native status",
+        "status": "zero success; 9 invalid handle/capacity"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "stored_representation": {
+      "symbol": "scifort_signal_dlti_stored_representation",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model representation.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native representation",
+        "status": "zero success; 9 invalid handle/capacity"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "stored_numerator": {
+      "symbol": "scifort_signal_dlti_stored_numerator",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model numerator.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native numerator",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_denominator": {
+      "symbol": "scifort_signal_dlti_stored_denominator",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model denominator.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native denominator",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_zeros": {
+      "symbol": "scifort_signal_dlti_stored_zeros",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model zeros.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native zeros",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_poles": {
+      "symbol": "scifort_signal_dlti_stored_poles",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model poles.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native poles",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_gain": {
+      "symbol": "scifort_signal_dlti_stored_gain",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model gain.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native gain",
+        "status": "zero success; 9 invalid handle/capacity"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "stored_a": {
+      "symbol": "scifort_signal_dlti_stored_a",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model a.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native a",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_b": {
+      "symbol": "scifort_signal_dlti_stored_b",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model b.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native b",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_c": {
+      "symbol": "scifort_signal_dlti_stored_c",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model c.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native c",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    },
+    "stored_d": {
+      "symbol": "scifort_signal_dlti_stored_d",
+      "dimensions": [
+        {
+          "name": "capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity1",
+          "capacity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read the stored discrete model d.",
+      "argument_docs": {
+        "model": "live discrete model",
+        "value": "copied native d",
+        "status": "zero success; 9 invalid handle/capacity",
+        "used1": "used result extent",
+        "used2": "used result extent"
+      },
+      "opaque_handles": {
+        "model": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_num1": "caller extent",
+    "n_den1": "caller extent",
+    "n_z1": "caller extent",
+    "n_p1": "caller extent",
+    "n_a1": "caller extent",
+    "n_a2": "caller extent",
+    "n_b1": "caller extent",
+    "n_b2": "caller extent",
+    "n_c1": "caller extent",
+    "n_c2": "caller extent",
+    "n_d1": "caller extent",
+    "n_d2": "caller extent",
+    "n_w1": "caller extent",
+    "n_out_frequencies1": "caller extent",
+    "n_out_response1": "caller extent",
+    "n_out_magnitude1": "caller extent",
+    "n_out_phase1": "caller extent",
+    "n_inputs1": "caller extent",
+    "n_outputs1": "caller extent",
+    "n_out_response2": "caller extent",
+    "n_out_response3": "caller extent",
+    "n_out_magnitude2": "caller extent",
+    "n_out_magnitude3": "caller extent",
+    "n_out_phase2": "caller extent",
+    "n_out_phase3": "caller extent",
+    "n_u1": "caller extent",
+    "n_t1": "caller extent",
+    "n_x01": "caller extent",
+    "n_out_t1": "caller extent",
+    "n_out_y1": "caller extent",
+    "n_out_y2": "caller extent",
+    "n_out_x1": "caller extent",
+    "n_out_x2": "caller extent",
+    "n_out_zf1": "caller extent",
+    "n_out_zf2": "caller extent",
+    "n_u2": "caller extent",
+    "n_out_y3": "caller extent",
+    "n_values1": "caller extent",
+    "n_values2": "caller extent",
+    "n_out_wc1": "caller extent",
+    "n_out_wc2": "caller extent",
+    "n_out_wo1": "caller extent",
+    "n_out_wo2": "caller extent",
+    "capacity1": "caller output capacity",
+    "capacity2": "caller output capacity"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/lti_model_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_dlti_generated.f90",
+    "header": "include/scifort_generated_signal_dlti.h",
+    "coverage": "bindings/cabi_config/signal_dlti_coverage.json",
+    "shape_documentation": "docs/signal_dlti_shapes.md"
+  }
+}

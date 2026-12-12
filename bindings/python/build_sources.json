@@ -183,6 +183,7 @@
     "likelihood_bridge",
     "likelihood_nd",
     "linalg",
+    "lti_model_ownership",
     "lu_complex",
     "lu_real",
     "mathieu_values",
@@ -374,12 +375,14 @@
     "signal_analytic_nd",
     "signal_bessel_design",
     "signal_bilinear",
+    "signal_clti",
     "signal_cont2discrete",
     "signal_convolution",
     "signal_convolution2d",
     "signal_convolution_nd",
     "signal_design",
     "signal_detrending",
+    "signal_dlti",
     "signal_dpss",
     "signal_ellipap",
     "signal_elliptic",
@@ -2565,6 +2568,14 @@
       "src/c_api/lomax_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/lti_model_ownership.f90": [
+      "src/signal_clti.f90",
+      "src/signal_dlti.f90"
+    ],
+    "src/c_api/generated/lti_model_ownership_generated.f90": [
+      "src/c_api/generated/lti_model_ownership.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/lu_complex_generated.f90": [
       "src/kinds.f90",
       "src/linalg_lu.f90"
@@ -3558,6 +3569,18 @@
       "src/c_api/generated/signal_bilinear_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_clti_bridge.f90": [
+      "src/c_api/generated/lti_model_ownership.f90",
+      "src/kinds.f90",
+      "src/signal_clti.f90",
+      "src/signal_continuous_simulation.f90",
+      "src/signal_design.f90",
+      "src/signal_lti_frequency.f90"
+    ],
+    "src/c_api/generated/signal_clti_generated.f90": [
+      "src/c_api/generated/signal_clti_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_cont2discrete_bridge.f90": [
       "src/kinds.f90",
       "src/signal_cont2discrete.f90"
@@ -3604,6 +3627,18 @@
     ],
     "src/c_api/generated/signal_detrending_generated.f90": [
       "src/c_api/generated/signal_detrending_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_dlti_bridge.f90": [
+      "src/c_api/generated/lti_model_ownership.f90",
+      "src/kinds.f90",
+      "src/signal_design.f90",
+      "src/signal_discrete_simulation.f90",
+      "src/signal_dlti.f90",
+      "src/signal_lti_frequency.f90"
+    ],
+    "src/c_api/generated/signal_dlti_generated.f90": [
+      "src/c_api/generated/signal_dlti_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_dpss_bridge.f90": [
@@ -5914,10 +5949,26 @@
       "src/kinds.f90",
       "src/signal_frequency_transforms.f90"
     ],
+    "src/signal_clti.f90": [
+      "src/kinds.f90",
+      "src/signal_cont2discrete.f90",
+      "src/signal_continuous_simulation.f90",
+      "src/signal_design.f90",
+      "src/signal_dlti.f90",
+      "src/signal_lti_frequency.f90",
+      "src/signal_state_space.f90",
+      "src/signal_zpk_conversion.f90"
+    ],
     "src/signal_cont2discrete.f90": [
       "src/kinds.f90",
       "src/signal_state_space.f90",
       "src/signal_zpk_conversion.f90"
+    ],
+    "src/signal_continuous_simulation.f90": [
+      "src/kinds.f90",
+      "src/signal_analog.f90",
+      "src/signal_cont2discrete.f90",
+      "src/signal_state_space.f90"
     ],
     "src/signal_convolve.f90": [
       "src/kinds.f90",
@@ -5938,6 +5989,19 @@
     ],
     "src/signal_detrend.f90": [
       "src/kinds.f90"
+    ],
+    "src/signal_discrete_simulation.f90": [
+      "src/kinds.f90",
+      "src/signal_sos.f90",
+      "src/signal_state_space.f90"
+    ],
+    "src/signal_dlti.f90": [
+      "src/kinds.f90",
+      "src/signal_design.f90",
+      "src/signal_discrete_simulation.f90",
+      "src/signal_lti_frequency.f90",
+      "src/signal_state_space.f90",
+      "src/signal_zpk_conversion.f90"
     ],
     "src/signal_dpss.f90": [
       "src/kinds.f90"
@@ -8011,6 +8075,7 @@
     "scifort_c_api_generated_logser": "src/c_api/generated/logser_generated.f90",
     "scifort_c_api_generated_loguniform": "src/c_api/generated/loguniform_generated.f90",
     "scifort_c_api_generated_lomax": "src/c_api/generated/lomax_generated.f90",
+    "scifort_c_api_generated_lti_model_ownership": "src/c_api/generated/lti_model_ownership_generated.f90",
     "scifort_c_api_generated_lu_complex": "src/c_api/generated/lu_complex_generated.f90",
     "scifort_c_api_generated_lu_real": "src/c_api/generated/lu_real_generated.f90",
     "scifort_c_api_generated_mathieu_values": "src/c_api/generated/mathieu_values_generated.f90",
@@ -8238,12 +8303,14 @@
     "scifort_c_api_generated_signal_analytic_nd": "src/c_api/generated/signal_analytic_nd_generated.f90",
     "scifort_c_api_generated_signal_bessel_design": "src/c_api/generated/signal_bessel_design_generated.f90",
     "scifort_c_api_generated_signal_bilinear": "src/c_api/generated/signal_bilinear_generated.f90",
+    "scifort_c_api_generated_signal_clti": "src/c_api/generated/signal_clti_generated.f90",
     "scifort_c_api_generated_signal_cont2discrete": "src/c_api/generated/signal_cont2discrete_generated.f90",
     "scifort_c_api_generated_signal_convolution": "src/c_api/generated/signal_convolution_generated.f90",
     "scifort_c_api_generated_signal_convolution2d": "src/c_api/generated/signal_convolution2d_generated.f90",
     "scifort_c_api_generated_signal_convolution_nd": "src/c_api/generated/signal_convolution_nd_generated.f90",
     "scifort_c_api_generated_signal_design": "src/c_api/generated/signal_design_generated.f90",
     "scifort_c_api_generated_signal_detrending": "src/c_api/generated/signal_detrending_generated.f90",
+    "scifort_c_api_generated_signal_dlti": "src/c_api/generated/signal_dlti_generated.f90",
     "scifort_c_api_generated_signal_dpss": "src/c_api/generated/signal_dpss_generated.f90",
     "scifort_c_api_generated_signal_ellipap": "src/c_api/generated/signal_ellipap_generated.f90",
     "scifort_c_api_generated_signal_elliptic": "src/c_api/generated/signal_elliptic_generated.f90",
@@ -8700,6 +8767,7 @@
     "scifort_loguniform_probability_bridge": "src/c_api/loguniform_probability_bridge.f90",
     "scifort_lomax": "src/stats/lomax.f90",
     "scifort_lomax_probability_bridge": "src/c_api/lomax_probability_bridge.f90",
+    "scifort_lti_model_ownership": "src/c_api/generated/lti_model_ownership.f90",
     "scifort_math": "src/math.f90",
     "scifort_mathieu": "src/special/mathieu.f90",
     "scifort_mathieu_values_bridge": "src/c_api/mathieu_values_bridge.f90",
@@ -8834,8 +8902,11 @@
     "scifort_signal_bessel_design_bridge": "src/c_api/generated/signal_bessel_design_bridge.f90",
     "scifort_signal_bilinear": "src/signal_bilinear.f90",
     "scifort_signal_bilinear_bridge": "src/c_api/generated/signal_bilinear_bridge.f90",
+    "scifort_signal_clti": "src/signal_clti.f90",
+    "scifort_signal_clti_bridge": "src/c_api/generated/signal_clti_bridge.f90",
     "scifort_signal_cont2discrete": "src/signal_cont2discrete.f90",
     "scifort_signal_cont2discrete_bridge": "src/c_api/generated/signal_cont2discrete_bridge.f90",
+    "scifort_signal_continuous_simulation": "src/signal_continuous_simulation.f90",
     "scifort_signal_convolution2d_bridge": "src/c_api/generated/signal_convolution2d_bridge.f90",
     "scifort_signal_convolution_bridge": "src/c_api/generated/signal_convolution_bridge.f90",
     "scifort_signal_convolution_nd_bridge": "src/c_api/generated/signal_convolution_nd_bridge.f90",
@@ -8846,6 +8917,9 @@
     "scifort_signal_design_bridge": "src/c_api/generated/signal_design_bridge.f90",
     "scifort_signal_detrend": "src/signal_detrend.f90",
     "scifort_signal_detrending_bridge": "src/c_api/generated/signal_detrending_bridge.f90",
+    "scifort_signal_discrete_simulation": "src/signal_discrete_simulation.f90",
+    "scifort_signal_dlti": "src/signal_dlti.f90",
+    "scifort_signal_dlti_bridge": "src/c_api/generated/signal_dlti_bridge.f90",
     "scifort_signal_dpss": "src/signal_dpss.f90",
     "scifort_signal_dpss_bridge": "src/c_api/generated/signal_dpss_bridge.f90",
     "scifort_signal_ellipap": "src/signal_ellipap.f90",
@@ -9520,6 +9594,8 @@
     "src/c_api/generated/logser_generated.f90": "d7c86e73ca82e4334986c3e6be558469bb89e46ae3048b9cec7a0c31536b53da",
     "src/c_api/generated/loguniform_generated.f90": "6b9f6daae76bb833ee14abc9f5fbd0b128ceeec24788fc4dcddb920ee65e414a",
     "src/c_api/generated/lomax_generated.f90": "33745217be745e174003d607223e54009e0fe590b8bfda737ceb7843eaebfb31",
+    "src/c_api/generated/lti_model_ownership.f90": "bb0dd8c6c58ff63cdc01ce8a13b7029531f2871c4544024c1f855f7c8c384207",
+    "src/c_api/generated/lti_model_ownership_generated.f90": "134b4dd81c23c84f597c6f49e1f4e4b17bc4bb14e4da7be63c9da3e9e1c20e79",
     "src/c_api/generated/lu_complex_generated.f90": "638eb018d458b6c691cc18281c4ce05acff8095436ecc6a3c08c16daaeb59ee5",
     "src/c_api/generated/lu_real_generated.f90": "77c73891a4cf110c8ff30e5bf6d1b80eb84bad07efb874ce2e29ba20f93fdda4",
     "src/c_api/generated/mathieu_values_generated.f90": "5bfaf45603e3121408c8191430127144dd4f3e053c94e65a17a5a5bb4e407e89",
@@ -9756,6 +9832,8 @@
     "src/c_api/generated/signal_bessel_design_generated.f90": "4b58af7a51d951b18ed05af5ef2d38dd0916bfce8a4fbb33968634a623223dd6",
     "src/c_api/generated/signal_bilinear_bridge.f90": "c06b054ffc26db1895dc3d7e8b3da36b282e2cce92cf421d4cf6b36e2056f95b",
     "src/c_api/generated/signal_bilinear_generated.f90": "bdf31b273aed929349a7d04a04423dc8f0a4352bd34ec45ac4b7b6519254bfd2",
+    "src/c_api/generated/signal_clti_bridge.f90": "cd83850efcc785e9b739d37121c6f6caea8c618dfc0d4fb2a9c3bdf4ac05389a",
+    "src/c_api/generated/signal_clti_generated.f90": "6f4c599cd51da3523119c849e4c0c0da357ac572aff421a2e3f3ea050686bf05",
     "src/c_api/generated/signal_cont2discrete_bridge.f90": "305ac284f7c08eae1c49ff3e38e8d15fa4422edb7500745ad78c8266cdf0068d",
     "src/c_api/generated/signal_cont2discrete_generated.f90": "d7cbd4fc919ffe0814d6f00500e9b1b614009f2ce4e81192319a83678d746f7a",
     "src/c_api/generated/signal_convolution2d_bridge.f90": "0b7168342cbddec98803ba770f1b8452f534e302df33ebde87ce16fbb5630975",
@@ -9768,6 +9846,8 @@
     "src/c_api/generated/signal_design_generated.f90": "adc30fa0d3de2c85c0745505432b4b3f3b6e1fea62d15cbb03156c3a473faade",
     "src/c_api/generated/signal_detrending_bridge.f90": "bd7469ed657e6c187da8ab1a9178f58dfaf3027d62538ad8fcf9bb245bd8f3dd",
     "src/c_api/generated/signal_detrending_generated.f90": "a79541f630284aab03673b1ff43bc71e8d6319c00b313a1f20cd5cee7cb985c0",
+    "src/c_api/generated/signal_dlti_bridge.f90": "a3b8b97db9248dcf1275367fcdf06ca8c7cc489ba016b25c3a4ba51facc3b023",
+    "src/c_api/generated/signal_dlti_generated.f90": "6eae7de8c936a2c71461f53d7a6bb1cbb54000f8f72132794e6382b9aa6350c9",
     "src/c_api/generated/signal_dpss_bridge.f90": "6097ecff1c3270c01f1a8f59ad4f101aa4eec03d7ef443243a1d5fbdfebd86de",
     "src/c_api/generated/signal_dpss_generated.f90": "ba1a73c7667461361b5274ba2cb4d151975e27d75fb02efcb5bd29c9c77679f4",
     "src/c_api/generated/signal_ellipap_bridge.f90": "ca0882621e9b93b2120b731d5c44585104a29d4e34e273df00ef6dc7bbb6d784",
@@ -10202,12 +10282,16 @@
     "src/signal_analog_sos.f90": "74e2cdbaddd019a81e012b5a11bfaca0befd8f6ce688922ac447f9c9ff9d2667",
     "src/signal_bessel_design.f90": "fb7fe307676b707dd87597cfd6727f454a58df960682fc9f5fe904f464123bb4",
     "src/signal_bilinear.f90": "60ab097c443f76e0d81d79a861277187f60da478b8e95db425c88b40e73aab7f",
+    "src/signal_clti.f90": "3a81cbe86018ae30dcce47e357e271950c9137b4cd81e544d8c1923ddce31994",
     "src/signal_cont2discrete.f90": "d4e80765c847a0bd82db11310c624f89ff01a2169fad981699463ecb6d8adb32",
+    "src/signal_continuous_simulation.f90": "7dbfbdc168c409cafb42a54983ffe2d1bf531a21934d9f914c21a162bca2f260",
     "src/signal_convolve.f90": "734296e716af66c65e7daea7d137938c2af2210f03cc5109414f7e110263d965",
     "src/signal_convolve2d.f90": "5c504c11eb705e561f57498e7c03ebce12629735ee83f4785f0c823495c64cec",
     "src/signal_convolve_nd.f90": "2f9b63cc2fb4b3b50449090e419e9faccba87db2c7ae0597e37535b284da1de8",
     "src/signal_design.f90": "8e7ed10eeef9b777aa0f6888cd075d34348ec0e6d3a99c1530f6b83d39b4f120",
     "src/signal_detrend.f90": "b62c1ad3bb42ca23b3f87b56949c5b30877d3e4704f1b09ff7082f4962ae11f2",
+    "src/signal_discrete_simulation.f90": "7d3621ca0390d72ce010d3d841d6b301977ce89fbc5079741bc58e997b636932",
+    "src/signal_dlti.f90": "73c452721cbcdac7649d057f0e34bc3062c84a4d7013df153f174df11b6cf29c",
     "src/signal_dpss.f90": "84df2f23795d05516548c4119749288e905ab014f4ce560bee65dc22e16230fa",
     "src/signal_ellipap.f90": "3653ff4dfa376cc190cf1b12d7c04b83212281a2ae287432cf4e8f0ba220ff7b",
     "src/signal_elliptic.f90": "c21caa835ca3f539b357ff01459fd39342966496247c263014a3b6f97af5a299",
@@ -11380,6 +11464,21 @@
     "src/c_api/generated/logser_generated.f90",
     "src/c_api/generated/loguniform_generated.f90",
     "src/c_api/generated/lomax_generated.f90",
+    "src/signal_analog_design.f90",
+    "src/signal_design.f90",
+    "src/signal_analog.f90",
+    "src/signal_zpk_conversion.f90",
+    "src/signal_state_space.f90",
+    "src/signal_cont2discrete.f90",
+    "src/signal_continuous_simulation.f90",
+    "src/signal_lfilter.f90",
+    "src/signal_sos.f90",
+    "src/signal_discrete_simulation.f90",
+    "src/signal_lti_frequency.f90",
+    "src/signal_dlti.f90",
+    "src/signal_clti.f90",
+    "src/c_api/generated/lti_model_ownership.f90",
+    "src/c_api/generated/lti_model_ownership_generated.f90",
     "src/c_api/generated/lu_complex_generated.f90",
     "src/c_api/generated/lu_real_generated.f90",
     "src/special/mathieu.f90",
@@ -11686,11 +11785,6 @@
     "src/c_api/score_batch_bridge.f90",
     "src/c_api/generated/score_batch_generated.f90",
     "src/c_api/generated/semicircular_generated.f90",
-    "src/signal_analog_design.f90",
-    "src/signal_design.f90",
-    "src/signal_analog.f90",
-    "src/signal_zpk_conversion.f90",
-    "src/signal_state_space.f90",
     "src/signal_abcd_normalize.f90",
     "src/c_api/generated/signal_abcd_normalize_bridge.f90",
     "src/c_api/generated/signal_abcd_normalize_generated.f90",
@@ -11718,7 +11812,8 @@
     "src/c_api/generated/signal_bessel_design_generated.f90",
     "src/c_api/generated/signal_bilinear_bridge.f90",
     "src/c_api/generated/signal_bilinear_generated.f90",
-    "src/signal_cont2discrete.f90",
+    "src/c_api/generated/signal_clti_bridge.f90",
+    "src/c_api/generated/signal_clti_generated.f90",
     "src/c_api/generated/signal_cont2discrete_bridge.f90",
     "src/c_api/generated/signal_cont2discrete_generated.f90",
     "src/signal_fftconvolve.f90",
@@ -11736,6 +11831,8 @@
     "src/signal_detrend.f90",
     "src/c_api/generated/signal_detrending_bridge.f90",
     "src/c_api/generated/signal_detrending_generated.f90",
+    "src/c_api/generated/signal_dlti_bridge.f90",
+    "src/c_api/generated/signal_dlti_generated.f90",
     "src/c_api/generated/signal_dpss_bridge.f90",
     "src/c_api/generated/signal_dpss_generated.f90",
     "src/signal_ellipap.f90",
@@ -11745,8 +11842,6 @@
     "src/c_api/generated/signal_elliptic_generated.f90",
     "src/c_api/generated/signal_fftconvolution_bridge.f90",
     "src/c_api/generated/signal_fftconvolution_generated.f90",
-    "src/signal_lfilter.f90",
-    "src/signal_sos.f90",
     "src/signal_filtfilt_gust.f90",
     "src/signal_filtfilt.f90",
     "src/signal_filtfilt_nd.f90",
@@ -11785,7 +11880,6 @@
     "src/c_api/generated/signal_inverse_stream_generated.f90",
     "src/c_api/generated/signal_inverse_stream_multi_bridge.f90",
     "src/c_api/generated/signal_inverse_stream_multi_generated.f90",
-    "src/signal_lti_frequency.f90",
     "src/c_api/generated/signal_lti_frequency_bridge.f90",
     "src/c_api/generated/signal_lti_frequency_generated.f90",
     "src/c_api/generated/signal_matrix_exp_bridge.f90",
