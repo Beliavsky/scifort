@@ -78,7 +78,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -268,6 +268,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         args.append(dict(name=output,type='integer',rank=0,shape='',intent='out',optional=False,attributes=['intent(out)']))
     function=isinstance(node,F.Function_Subprogram)
     result=None
+    result_capacity=None
     record=None
     character_result=None
     owned_result=None
@@ -325,10 +326,22 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if result:
             output=generate.identifier(entry.get('result_argument','value'))
             if output in {a['name'] for a in args} or output==status:raise ValueError('result buffer must be a new argument')
+            if 'result_capacity' in entry:
+                if not result['rank'] or set(result['attributes'])!={'allocatable'}:
+                    raise ValueError('result_capacity requires an allocated numeric array function result')
+                if not isinstance(entry['result_capacity'],dict) or entry['result_capacity'].get('allow_unallocated') is not False:
+                    raise ValueError('function result capacities require allocated results on every native return')
+                selected=[dict(result,name=output,optional=False,attributes=['intent(out)','allocatable'])]
+                result_capacity=forward_capacity.prepare({output:entry['result_capacity']},selected,config,dtype)
+                if any(a['name'] in {b['name'] for b in args}|{output,status} for a in selected[1:]):
+                    raise ValueError('result capacity sizes must have unique new names')
+                args.extend(selected[1:])
             result=dict(result,name=output,intent='out',optional=False,attributes=['intent(out)'])
             args.append(result)
     elif 'result_argument' in entry or 'result_record' in entry:
         raise ValueError('result policies are function-only')
+    if 'result_capacity' in entry and result_capacity is None:
+        raise ValueError('result_capacity requires an allocated numeric array function result')
     if record_argument:
         if 'owned_fields' in entry['output_record']:
             raise ValueError('owned record fields currently require a function result')
@@ -389,7 +402,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
     lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']+preconditions['declarations']+optional_copies['declarations']
-    temporary='fb_result'
+    temporary=result_capacity['actuals'][result['name']] if result_capacity else 'fb_result'
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
     if record:lines+=record['declarations']
@@ -398,6 +411,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+'=0']
     initial=list(capacity['initial'])
+    if result_capacity:initial+=result_capacity['initial']
     if character_result:initial+=['        '+result['name']+'=0']
     if completion:initial+=['        '+completion['argument']+'=-1']
     for n,reason in initialized.items():
@@ -507,7 +521,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if completion:
         codes=','.join(str(v) for v in completion['completed'])
         lines+=['        '+completion['argument']+'='+status,'        if (any('+status+'==['+codes+'])) '+status+'=0']
-    if result and result['rank']:
+    if result and result['rank'] and not result_capacity:
         status_code=str(config['invalid_status'])
         lines+=['        if ('+status+'/=0) return',
                 '        '+status+'='+status_code,
@@ -518,6 +532,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines+=forward_character.finish(character_result,temporary,result['name'],status,config['invalid_status'])
     if callbacks['adapters']:
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
+    if result_capacity:lines+=result_capacity['finish']
     if record:lines+=record['finish']
     if owned_result:lines+=owned_result
     lines+=capacity['finish']

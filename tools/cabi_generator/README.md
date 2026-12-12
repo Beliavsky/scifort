@@ -1,5 +1,34 @@
 # C ABI generator prototype
 
+## Capacity buffers for allocated function results
+
+A numeric allocated-array function result can opt into caller capacities:
+
+```json
+"result_argument": "values",
+"result_capacity": {"sizes": ["values_used1"], "allow_unallocated": false}
+```
+
+Provide one distinct new integer size output per native result axis, document
+each output, and configure the result's dimensions as capacities in the C and
+Python policies. The native function is called once. On native success, the
+generated bridge publishes its allocated result extents, checks every capacity,
+then copies into the leading result section. Insufficient capacity returns the
+configured invalid status with the required extents available; no result prefix
+is copied. Native failure preserves its status and leaves used extents zero.
+Complex C outputs retain the existing publish-on-success contract.
+
+The native function must return an allocated array, including an allocated empty
+array on failure; `allow_unallocated` must be false. Scalar, fixed explicit-shape,
+record and owned results cannot use this protocol. Existing exact-size result
+contracts remain unchanged unless explicitly opted in. The protocol composes
+with synchronous array-function callbacks and native optional inputs.
+
+`test_forward_result_capacity.py` checks integer/real/complex rank-one and rank-two
+results, oversized/undersized/empty capacities, native failures and used extents
+with checked/optimized Fortran, C11/C++11 and Python. The allocated-callback tests
+also check result capacities with callback exceptions, reentry and concurrency.
+
 ## Scalar-driven allocated callback vectors
 
 A forwarding entry can adapt a native non-pure function callback with 1 through

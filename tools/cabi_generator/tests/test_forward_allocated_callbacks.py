@@ -87,6 +87,15 @@ class ForwardAllocatedCallbackTests(unittest.TestCase):
         self.native.write_text(provider(),encoding='ascii');self.emit()
 
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
+    def test_capacity_result_callback_interaction(self):
+        for entry in self.bridge['entries']:
+            entry['result_capacity']=dict(sizes=['used'],allow_unallocated=False)
+            entry['argument_docs']['used']='native result length'
+            self.config['subroutines'][entry['name']]['argument_docs']['used']='native result length'
+        self.emit()
+        self.test_checked_optimized_c_cpp_python()
+
+    @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
     def test_checked_optimized_c_cpp_python(self):
         outputs=self.python_outputs();outputs.update(generate.generate(self.config,self.root))
         for path,text in outputs.items():
@@ -95,7 +104,7 @@ class ForwardAllocatedCallbackTests(unittest.TestCase):
         header=outputs[self.root/'adapter.h']
         params={symbol:re.findall(r'\barg_(\w+)\b',args)
                 for symbol,args in re.findall(r'void (\w+)\(([^;]+)\);',header)}
-        values=dict(count='2.5',scale='4',func='map',context='&calls',n='3',y='y',status='&status')
+        values=dict(count='2.5',scale='4',func='map',context='&calls',n='3',y='y',used='&used',status='&status')
         call='example_apply_real('+','.join(values[n] for n in params['example_apply_real'])+');'
         values.update(func='fail')
         fail='example_apply_real('+','.join(values[n] for n in params['example_apply_real'])+');'
@@ -109,6 +118,7 @@ static int fail(int n,const double*x,int m,double*y,void*p){
  (*(int*)p)++; if(n && m) y[0]=x[1]; return 1;
 }
 int main(void){int calls=0,status=0;double y[3]={0};
+'''+('int used=0;\n' if 'used' in params['example_apply_real'] else '')+'''
 '''+call+'''
 if(status || calls!=1 || y[0]!=4 || y[2]!=12) return 1;
 y[0]=-7;y[1]=-7;y[2]=-7;
@@ -146,6 +156,7 @@ for cat in ('real','complex'):
    return np.arange(n)*v[1]*(1+1j if cat=='complex' else 1)
   r=method(count,3.,func=callback,n=n)
   assert r.status==0 and len(seen)==1,r
+  if 'used' in r.outputs:assert r.outputs['used']==n
   np.testing.assert_array_equal(seen[0],[count,3.])
   np.testing.assert_array_equal(r.outputs['y'],np.arange(n)*3*(1+1j if cat=='complex' else 1))
   r=method(count,3.,n=n)

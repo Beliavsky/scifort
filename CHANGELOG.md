@@ -1,3 +1,12 @@
+## 2026-12-12 - Allocated function result capacities
+
+- Add an opt-in generated capacity/used-extent protocol for allocated numeric
+  function results, preserving existing exact-size contracts.
+- Validate every capacity before copying, report required extents on undersized
+  buffers, and preserve native failure statuses.
+- Test integer/real/complex results and composition with allocated callbacks in
+  checked/optimized native, C11/C++11 and Python clients.
+
 ## 2026-12-12 - Scalar-driven allocated callback generation
 
 - Add a project-independent forwarding protocol for real scalar inputs and
