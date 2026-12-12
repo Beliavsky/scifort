@@ -1,3 +1,13 @@
+## Signal buffer-view lifetimes and mixed-filter state omission
+
+The mixed lfilter optional-state branches, executable pointer nullification,
+recursive call-chain declarations and direct/concurrent regressions are original
+MIT maintenance code. They preserve the existing numerical kernels and avoid
+implicit saved pointer associations at native array-buffer boundaries. The
+compiler's parsed output confirmed implicit SAVE for declaration-initialized
+local pointers even in a recursive procedure. No external numerical source,
+coefficients or new implementation dependency is introduced.
+
 ## Generated optional rank-dispatch members
 
 Optional-array presence inspection, fixed/coupled-rank pointer reconstruction,

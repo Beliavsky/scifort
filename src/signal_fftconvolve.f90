@@ -1346,12 +1346,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        real(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        real(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        real(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1389,12 +1392,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        complex(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1432,12 +1438,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        real(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1475,12 +1484,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        complex(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1518,12 +1530,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        real(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        real(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        real(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1561,12 +1576,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        complex(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1604,12 +1622,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        real(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input
@@ -1647,12 +1668,15 @@ contains
         character(*), optional, intent(in) :: mode !! full (default), same, valid
         integer, optional, intent(in) :: axes(:) !! shape (k); one-based axes, default all
         integer, optional, intent(out) :: status !! zero for success
-        complex(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
         real(dp) :: nanval
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = convolution_status_invalid_input

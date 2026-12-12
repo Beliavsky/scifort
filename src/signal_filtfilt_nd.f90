@@ -32,7 +32,7 @@ module scifort_signal_filtfilt_nd
     end interface sosfiltfilt_nd
     public :: filtfilt_nd, sosfiltfilt_nd
 contains
-    pure logical function nd_valid_padding(n, taps, padtype, padlen) result(ok)
+    pure recursive logical function nd_valid_padding(n, taps, padtype, padlen) result(ok)
         integer, intent(in) :: n !! extent of the filtered axis
         integer, intent(in) :: taps !! default padding unit (3 times this)
         character(len=*), optional, intent(in) :: padtype !! odd, even, constant or none
@@ -58,7 +58,7 @@ contains
     ! Gustafsson does not need a steady-state solution or any signal padding.
     ! These checks also apply when the array has zero outer channels, and
     ! prevent such cases from silently accepting invalid filter parameters.
-    pure logical function nd_valid_gust_real(b, a, n, irlen) result(ok)
+    pure recursive logical function nd_valid_gust_real(b, a, n, irlen) result(ok)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         integer, intent(in) :: n !! extent of filtered axis
@@ -74,7 +74,7 @@ contains
         ok = .true.
     end function nd_valid_gust_real
 
-    pure logical function nd_valid_gust_complex(b, a, n, irlen) result(ok)
+    pure recursive logical function nd_valid_gust_complex(b, a, n, irlen) result(ok)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         integer, intent(in) :: n !! extent of filtered axis
@@ -95,7 +95,7 @@ contains
     ! With a contiguous assumed-rank actual, this reproduces the same
     ! column-major striding used for arbitrary-rank lfilter_nd/sosfilt_nd.
     ! A line occupies addresses outer*block + inner + 1 + sample*stride.
-    subroutine filtfilt_nd_real(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_real(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
@@ -106,8 +106,8 @@ contains
         integer, optional, intent(in) :: axis !! one-based axis, default last
         character(len=*), optional, intent(in) :: method !! 'pad' (default) or 'gust'
         integer, optional, intent(in) :: irlen !! positive impulse response length for gust
-        real(dp), pointer :: xin(:) => null()
-        real(dp), pointer :: yout(:) => null()
+        real(dp), pointer :: xin(:)
+        real(dp), pointer :: yout(:)
         real(dp), allocatable :: line(:)
         real(dp), allocatable :: filtered(:)
         real(dp), allocatable :: steady(:)
@@ -115,6 +115,9 @@ contains
         character(len=:), allocatable :: mode
         integer :: dims(rank(x)), ax, taps, n, code, k
         integer(int64) :: stride, block, outer, i, j, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = filtfilt_status_invalid_input
@@ -183,7 +186,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end subroutine filtfilt_nd_real
 
-    subroutine filtfilt_nd_complex(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_complex(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
@@ -194,8 +197,8 @@ contains
         integer, optional, intent(in) :: axis !! one-based axis, default last
         character(len=*), optional, intent(in) :: method !! 'pad' (default) or 'gust'
         integer, optional, intent(in) :: irlen !! positive impulse response length for gust
-        complex(dp), pointer :: xin(:) => null()
-        complex(dp), pointer :: yout(:) => null()
+        complex(dp), pointer :: xin(:)
+        complex(dp), pointer :: yout(:)
         complex(dp), allocatable :: line(:)
         complex(dp), allocatable :: filtered(:)
         complex(dp), allocatable :: steady(:)
@@ -203,6 +206,9 @@ contains
         character(len=:), allocatable :: mode
         integer :: dims(rank(x)), ax, taps, n, code, k
         integer(int64) :: stride, block, outer, i, j, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = filtfilt_status_invalid_input
@@ -271,7 +277,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end subroutine filtfilt_nd_complex
 
-    subroutine filtfilt_nd_complex_real_input(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_complex_real_input(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
@@ -282,8 +288,8 @@ contains
         integer, optional, intent(in) :: axis !! one-based axis, default last
         character(len=*), optional, intent(in) :: method !! 'pad' (default) or 'gust'
         integer, optional, intent(in) :: irlen !! positive impulse response length for gust
-        real(dp), pointer :: xin(:) => null()
-        complex(dp), pointer :: yout(:) => null()
+        real(dp), pointer :: xin(:)
+        complex(dp), pointer :: yout(:)
         real(dp), allocatable :: line(:)
         complex(dp), allocatable :: filtered(:)
         complex(dp), allocatable :: steady(:)
@@ -291,6 +297,9 @@ contains
         character(len=:), allocatable :: mode
         integer :: dims(rank(x)), ax, taps, n, code, k
         integer(int64) :: stride, block, outer, i, j, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = filtfilt_status_invalid_input
@@ -359,7 +368,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end subroutine filtfilt_nd_complex_real_input
 
-    subroutine sosfiltfilt_nd_real(sos, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine sosfiltfilt_nd_real(sos, x, y, padtype, padlen, status, axis, method, irlen)
         real(dp), intent(in) :: sos(:,:) !! sections, with a0=1
         real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
         real(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
@@ -369,8 +378,8 @@ contains
         integer, optional, intent(in) :: axis !! one-based axis, default last
         character(len=*), optional, intent(in) :: method !! 'pad' (default) or 'gust'
         integer, optional, intent(in) :: irlen !! positive impulse response cutoff
-        real(dp), pointer :: xin(:) => null()
-        real(dp), pointer :: yout(:) => null()
+        real(dp), pointer :: xin(:)
+        real(dp), pointer :: yout(:)
         real(dp), allocatable :: line(:)
         real(dp), allocatable :: filtered(:)
         real(dp), allocatable :: steady(:,:)
@@ -378,6 +387,9 @@ contains
         integer :: dims(rank(x)), ax, taps, n, code, k
         character(:), allocatable :: mode
         integer(int64) :: stride, block, outer, i, j, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = filtfilt_status_invalid_input
@@ -448,7 +460,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end subroutine sosfiltfilt_nd_real
 
-    subroutine sosfiltfilt_nd_complex(sos, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine sosfiltfilt_nd_complex(sos, x, y, padtype, padlen, status, axis, method, irlen)
         complex(dp), intent(in) :: sos(:,:) !! sections, with a0=1
         complex(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
         complex(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
@@ -458,8 +470,8 @@ contains
         integer, optional, intent(in) :: axis !! one-based axis, default last
         character(len=*), optional, intent(in) :: method !! 'pad' (default) or 'gust'
         integer, optional, intent(in) :: irlen !! positive impulse response cutoff
-        complex(dp), pointer :: xin(:) => null()
-        complex(dp), pointer :: yout(:) => null()
+        complex(dp), pointer :: xin(:)
+        complex(dp), pointer :: yout(:)
         complex(dp), allocatable :: line(:)
         complex(dp), allocatable :: filtered(:)
         complex(dp), allocatable :: steady(:,:)
@@ -467,6 +479,9 @@ contains
         integer :: dims(rank(x)), ax, taps, n, code, k
         character(:), allocatable :: mode
         integer(int64) :: stride, block, outer, i, j, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = filtfilt_status_invalid_input
@@ -537,7 +552,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end subroutine sosfiltfilt_nd_complex
 
-    subroutine filtfilt_nd_mixed_rrc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_mixed_rrc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! signal
@@ -551,7 +566,7 @@ contains
         call filtfilt_nd_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),x,y,padtype,padlen,status,axis,method,irlen)
     end subroutine filtfilt_nd_mixed_rrc
 
-    subroutine filtfilt_nd_mixed_rcr(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_mixed_rcr(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! signal
@@ -565,7 +580,7 @@ contains
         call filtfilt_nd_complex_real_input(cmplx(b,0.0_dp,dp),a,x,y,padtype,padlen,status,axis,method,irlen)
     end subroutine filtfilt_nd_mixed_rcr
 
-    subroutine filtfilt_nd_mixed_rcc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_mixed_rcc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! signal
@@ -579,7 +594,7 @@ contains
         call filtfilt_nd_complex(cmplx(b,0.0_dp,dp),a,x,y,padtype,padlen,status,axis,method,irlen)
     end subroutine filtfilt_nd_mixed_rcc
 
-    subroutine filtfilt_nd_mixed_crr(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_mixed_crr(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! signal
@@ -593,7 +608,7 @@ contains
         call filtfilt_nd_complex_real_input(b,cmplx(a,0.0_dp,dp),x,y,padtype,padlen,status,axis,method,irlen)
     end subroutine filtfilt_nd_mixed_crr
 
-    subroutine filtfilt_nd_mixed_crc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine filtfilt_nd_mixed_crc(b, a, x, y, padtype, padlen, status, axis, method, irlen)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! signal
@@ -607,7 +622,7 @@ contains
         call filtfilt_nd_complex(b,cmplx(a,0.0_dp,dp),x,y,padtype,padlen,status,axis,method,irlen)
     end subroutine filtfilt_nd_mixed_crc
 
-    subroutine sosfiltfilt_nd_real_sos_complex_input(sos,x,y,padtype,padlen,status,axis,method,irlen)
+    recursive subroutine sosfiltfilt_nd_real_sos_complex_input(sos,x,y,padtype,padlen,status,axis,method,irlen)
         real(dp), intent(in) :: sos(:,:) !! real SOS coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! complex samples
         complex(dp), contiguous, target, intent(out) :: y(..) !! complex output
@@ -621,7 +636,7 @@ contains
             padtype,padlen,status,axis,method,irlen)
     end subroutine sosfiltfilt_nd_real_sos_complex_input
 
-    subroutine sosfiltfilt_nd_complex_sos_real_input(sos, x, y, padtype, padlen, status, axis, method, irlen)
+    recursive subroutine sosfiltfilt_nd_complex_sos_real_input(sos, x, y, padtype, padlen, status, axis, method, irlen)
         complex(dp), intent(in) :: sos(:,:) !! sections, with a0=1
         real(dp), contiguous, target, intent(in) :: x(..) !! rank 1 through 15 signal
         complex(dp), contiguous, target, intent(out) :: y(..) !! same shape as x
@@ -631,8 +646,8 @@ contains
         integer, optional, intent(in) :: axis !! one-based axis, default last
         character(len=*), optional, intent(in) :: method !! 'pad' (default) or 'gust'
         integer, optional, intent(in) :: irlen !! positive impulse response cutoff
-        real(dp), pointer :: xin(:) => null()
-        complex(dp), pointer :: yout(:) => null()
+        real(dp), pointer :: xin(:)
+        complex(dp), pointer :: yout(:)
         real(dp), allocatable :: line(:)
         complex(dp), allocatable :: filtered(:)
         complex(dp), allocatable :: steady(:,:)
@@ -640,6 +655,9 @@ contains
         integer :: dims(rank(x)), ax, taps, n, code, k
         character(:), allocatable :: mode
         integer(int64) :: stride, block, outer, i, j, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = filtfilt_status_invalid_input

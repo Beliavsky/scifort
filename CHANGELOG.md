@@ -1,3 +1,13 @@
+## 2026-12-12 - Independent signal buffer views and optional filter states
+
+- Guard both optional state arrays at mixed lfilter array-result call boundaries,
+  avoiding checked-compiler descriptor crashes when initial/final states are absent.
+- Replace declaration-initialized local buffer pointers with executable nullify
+  in the reviewed filtering and convolution paths; mark filtering call chains
+  recursive so concurrent calls do not share pointer associations.
+- Add direct native coverage of all 72 mixed-filter presence combinations and
+  concurrent multidimensional convolution coverage for all operand type pairs.
+
 ## 2026-12-12 - Optional state arrays in generated rank dispatch
 
 - Support reviewed optional assumed-rank input/output members in flat-buffer

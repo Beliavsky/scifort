@@ -231,6 +231,10 @@ Never trade away correctness or provenance merely to add more functions.
 - Do not rely on compiler-specific name mangling, module files, or descriptors
   in the C ABI.
 - Do not add global mutable state.
+- Initialize procedure-local buffer pointers in the executable part with
+  `nullify`, rather than declaration initializers such as `=> null()`, which
+  imply `save` even in recursive procedures. Keep foreign-callable numerical
+  call chains recursive so independent calls have independent local storage.
 - Random-number APIs must use explicit state objects; never hide an RNG in a
   module variable.
 - Do not use `stop` or `error stop` inside library code. Return NaN, status

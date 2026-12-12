@@ -60,7 +60,7 @@ module scifort_signal_lfilter
 
 contains
 
-    function lfilter_real(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_real(b, a, x, zi, zf, status) result(y)
         real(dp), intent(in) :: b(:) !! numerator transfer-function coefficients, lowest lag first
         real(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
         real(dp), intent(in) :: x(:) !! input samples in chronological order
@@ -108,7 +108,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfilter_real
 
-    function lfilter_zi_real(b, a, status) result(zi)
+    recursive function lfilter_zi_real(b, a, status) result(zi)
         real(dp), intent(in) :: b(:) !! numerator transfer-function coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
         integer, intent(out), optional :: status !! zero on success; nonzero if invalid or pole at one
@@ -148,7 +148,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfilter_zi_real
 
-    function lfilter_complex(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_complex(b, a, x, zi, zf, status) result(y)
         complex(dp), intent(in) :: b(:) !! numerator transfer-function coefficients, lowest lag first
         complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
         complex(dp), intent(in) :: x(:) !! input samples in chronological order
@@ -197,7 +197,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfilter_complex
 
-    function lfilter_zi_complex(b, a, status) result(zi)
+    recursive function lfilter_zi_complex(b, a, status) result(zi)
         complex(dp), intent(in) :: b(:) !! numerator transfer-function coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading coefficient
         integer, intent(out), optional :: status !! zero on success; nonzero if invalid or pole at one
@@ -239,7 +239,7 @@ contains
     end function lfilter_zi_complex
 
 
-    function lfiltic_real(b, a, y, x, status) result(zi)
+    recursive function lfiltic_real(b, a, y, x, status) result(zi)
         ! Initialize the transposed direct-form-II state from past observations.
         ! Histories are newest-first: y(1)=y[-1], x(1)=x[-1].
         real(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
@@ -292,7 +292,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfiltic_real
 
-    function lfiltic_complex(b, a, y, x, status) result(zi)
+    recursive function lfiltic_complex(b, a, y, x, status) result(zi)
         ! Complex-coefficient counterpart of lfiltic_real.
         complex(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
         complex(dp), intent(in) :: a(:) !! denominator coefficients with nonzero a(1)
@@ -358,7 +358,7 @@ contains
     ! The rank-two variants apply the one-dimensional transposed DF-II filter
     ! independently to each row or column. The axis is one-based, default 2.
 
-    function lfilter_matrix_real(b,a,x,zi,zf,status,axis) result(y)
+    recursive function lfilter_matrix_real(b,a,x,zi,zf,status,axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
         real(dp), intent(in) :: a(:) !! denominator coefficients, with nonzero leading value
         real(dp), intent(in) :: x(:,:) !! input signal matrix
@@ -425,7 +425,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfilter_matrix_real
 
-    function lfilter_matrix_complex(b,a,x,zi,zf,status,axis) result(y)
+    recursive function lfilter_matrix_complex(b,a,x,zi,zf,status,axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
         complex(dp), intent(in) :: a(:) !! denominator coefficients, with nonzero leading value
         complex(dp), intent(in) :: x(:,:) !! input signal matrix
@@ -496,7 +496,7 @@ contains
 
     ! Rank-three filtering follows the same one-based axis convention as rank two.
 
-    function lfilter_rank3_real(b,a,x,zi,zf,status,axis) result(y)
+    recursive function lfilter_rank3_real(b,a,x,zi,zf,status,axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
         real(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading value
         real(dp), intent(in) :: x(:,:,:) !! input rank-three array
@@ -574,7 +574,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfilter_rank3_real
 
-    function lfilter_rank3_complex(b,a,x,zi,zf,status,axis) result(y)
+    recursive function lfilter_rank3_complex(b,a,x,zi,zf,status,axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients in increasing lag order
         complex(dp), intent(in) :: a(:) !! denominator coefficients, nonzero leading value
         complex(dp), intent(in) :: x(:,:,:) !! input rank-three array
@@ -653,7 +653,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end function lfilter_rank3_complex
 
-    function lfilter_mixed_rrc_1d(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_mixed_rrc_1d(b, a, x, zi, zf, status) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:) !! input samples
@@ -663,11 +663,43 @@ contains
         complex(dp), allocatable :: y(:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp), &
-            x,zi=zi,zf=zf,status=status)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    status=status)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    status=status)
+            end if
+        end if
     end function lfilter_mixed_rrc_1d
 
-    function lfilter_mixed_rcr_1d(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_mixed_rcr_1d(b, a, x, zi, zf, status) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:) !! input samples
@@ -677,11 +709,43 @@ contains
         complex(dp), allocatable :: y(:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_complex(cmplx(b,0.0_dp,dp),a, &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status)
+            end if
+        end if
     end function lfilter_mixed_rcr_1d
 
-    function lfilter_mixed_rcc_1d(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_mixed_rcc_1d(b, a, x, zi, zf, status) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:) !! input samples
@@ -691,11 +755,43 @@ contains
         complex(dp), allocatable :: y(:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_complex(cmplx(b,0.0_dp,dp),a, &
-            x,zi=zi,zf=zf,status=status)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zi=zi, &
+                    status=status)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    status=status)
+            end if
+        end if
     end function lfilter_mixed_rcc_1d
 
-    function lfilter_mixed_crr_1d(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_mixed_crr_1d(b, a, x, zi, zf, status) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:) !! input samples
@@ -705,11 +801,43 @@ contains
         complex(dp), allocatable :: y(:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_complex(b,cmplx(a,0.0_dp,dp), &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status)
+            end if
+        end if
     end function lfilter_mixed_crr_1d
 
-    function lfilter_mixed_crc_1d(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_mixed_crc_1d(b, a, x, zi, zf, status) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:) !! input samples
@@ -719,11 +847,43 @@ contains
         complex(dp), allocatable :: y(:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_complex(b,cmplx(a,0.0_dp,dp), &
-            x,zi=zi,zf=zf,status=status)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    status=status)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    status=status)
+            end if
+        end if
     end function lfilter_mixed_crc_1d
 
-    function lfilter_mixed_ccr_1d(b, a, x, zi, zf, status) result(y)
+    recursive function lfilter_mixed_ccr_1d(b, a, x, zi, zf, status) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:) !! input samples
@@ -733,11 +893,43 @@ contains
         complex(dp), allocatable :: y(:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_complex(b,a, &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status)
+            else
+                y = lfilter_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status)
+            end if
+        end if
     end function lfilter_mixed_ccr_1d
 
-    function lfilter_mixed_rrc_2d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_rrc_2d(b, a, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:) !! input samples
@@ -748,11 +940,47 @@ contains
         complex(dp), allocatable :: y(:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_matrix_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp), &
-            x,zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_rrc_2d
 
-    function lfilter_mixed_rcr_2d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_rcr_2d(b, a, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:) !! input samples
@@ -763,11 +991,47 @@ contains
         complex(dp), allocatable :: y(:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_matrix_complex(cmplx(b,0.0_dp,dp),a, &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_rcr_2d
 
-    function lfilter_mixed_rcc_2d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_rcc_2d(b, a, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:) !! input samples
@@ -778,11 +1042,47 @@ contains
         complex(dp), allocatable :: y(:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_matrix_complex(cmplx(b,0.0_dp,dp),a, &
-            x,zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_rcc_2d
 
-    function lfilter_mixed_crr_2d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_crr_2d(b, a, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:) !! input samples
@@ -793,11 +1093,47 @@ contains
         complex(dp), allocatable :: y(:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_matrix_complex(b,cmplx(a,0.0_dp,dp), &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_crr_2d
 
-    function lfilter_mixed_crc_2d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_crc_2d(b, a, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:) !! input samples
@@ -808,11 +1144,47 @@ contains
         complex(dp), allocatable :: y(:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_matrix_complex(b,cmplx(a,0.0_dp,dp), &
-            x,zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_crc_2d
 
-    function lfilter_mixed_ccr_2d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_ccr_2d(b, a, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:) !! input samples
@@ -823,11 +1195,47 @@ contains
         complex(dp), allocatable :: y(:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_matrix_complex(b,a, &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_matrix_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_ccr_2d
 
-    function lfilter_mixed_rrc_3d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_rrc_3d(b, a, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:,:) !! input samples
@@ -838,11 +1246,47 @@ contains
         complex(dp), allocatable :: y(:,:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_rank3_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp), &
-            x,zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_rrc_3d
 
-    function lfilter_mixed_rcr_3d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_rcr_3d(b, a, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:,:) !! input samples
@@ -853,11 +1297,47 @@ contains
         complex(dp), allocatable :: y(:,:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_rank3_complex(cmplx(b,0.0_dp,dp),a, &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_rcr_3d
 
-    function lfilter_mixed_rcc_3d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_rcc_3d(b, a, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:,:) !! input samples
@@ -868,11 +1348,47 @@ contains
         complex(dp), allocatable :: y(:,:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_rank3_complex(cmplx(b,0.0_dp,dp),a, &
-            x,zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=cmplx(b, 0.0_dp, dp), &
+                    a=a, &
+                    x=x, &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_rcc_3d
 
-    function lfilter_mixed_crr_3d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_crr_3d(b, a, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:,:) !! input samples
@@ -883,11 +1399,47 @@ contains
         complex(dp), allocatable :: y(:,:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_rank3_complex(b,cmplx(a,0.0_dp,dp), &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_crr_3d
 
-    function lfilter_mixed_crc_3d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_crc_3d(b, a, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:,:) !! input samples
@@ -898,11 +1450,47 @@ contains
         complex(dp), allocatable :: y(:,:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_rank3_complex(b,cmplx(a,0.0_dp,dp), &
-            x,zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=cmplx(a, 0.0_dp, dp), &
+                    x=x, &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_crc_3d
 
-    function lfilter_mixed_ccr_3d(b, a, x, zi, zf, status, axis) result(y)
+    recursive function lfilter_mixed_ccr_3d(b, a, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:,:) !! input samples
@@ -913,13 +1501,49 @@ contains
         complex(dp), allocatable :: y(:,:,:)
 
         ! Promote mixed inputs to a common double-complex working type.
-        y = lfilter_rank3_complex(b,a, &
-            cmplx(x,0.0_dp,dp),zi=zi,zf=zf,status=status,axis=axis)
+        ! Omit absent array descriptors at the allocated-result call boundary.
+        if (present(zi)) then
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zi=zi, &
+                    status=status, &
+                    axis=axis)
+            end if
+        else
+            if (present(zf)) then
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    zf=zf, &
+                    status=status, &
+                    axis=axis)
+            else
+                y = lfilter_rank3_complex( &
+                    b=b, &
+                    a=a, &
+                    x=cmplx(x, 0.0_dp, dp), &
+                    status=status, &
+                    axis=axis)
+            end if
+        end if
     end function lfilter_mixed_ccr_3d
 
     ! Each lane uses the same normalized coefficients and a private delay line.
     ! Strided array sections permit filtering without repacking the full array.
-    subroutine filter_line_real(x, y, b, a, state)
+    recursive subroutine filter_line_real(x, y, b, a, state)
         real(dp), intent(in) :: x(:) !! samples from one array channel
         real(dp), intent(out) :: y(:) !! filtered samples
         real(dp), intent(in) :: b(:) !! normalized padded numerator
@@ -940,7 +1564,7 @@ contains
         end do
     end subroutine filter_line_real
 
-    subroutine filter_line_complex(x, y, b, a, state)
+    recursive subroutine filter_line_complex(x, y, b, a, state)
         complex(dp), intent(in) :: x(:) !! samples from one array channel
         complex(dp), intent(out) :: y(:) !! filtered samples
         complex(dp), intent(in) :: b(:) !! normalized padded numerator
@@ -964,7 +1588,7 @@ contains
     ! CONTIGUOUS assumed-rank dummies are copied in/out by the compiler when
     ! the actual arguments are array sections.  The C intrinsics only create
     ! rank-one views of these buffers; they do not invoke external C code.
-    subroutine lfilter_nd_real(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_real(b, a, x, y, zi, zf, status, axis)
         real(dp), intent(in) :: b(:) !! numerator coefficients, lowest lag first
         real(dp), intent(in) :: a(:) !! denominator coefficients, a(1) nonzero
         real(dp), contiguous, target, intent(in) :: x(..) !! input rank 1 through 15
@@ -973,12 +1597,15 @@ contains
         real(dp), contiguous, target, intent(out), optional :: zf(..) !! final states, same shape as zi
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based axis, defaults to last
-        real(dp), pointer :: xin(:) => null(), yout(:) => null()
-        real(dp), pointer :: state_in(:) => null(), state_out(:) => null()
+        real(dp), pointer :: xin(:), yout(:)
+        real(dp), pointer :: state_in(:), state_out(:)
         real(dp), allocatable :: aa(:), bb(:), state(:)
         real(dp) :: nanval
         integer :: ax, ns, dims(rank(x)), state_dims(rank(x)), k
         integer(int64) :: stride, block, state_block, outer, i, j, first, last, first_state
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout,state_in,state_out)
 
         nanval = ieee_value(0.0_dp, ieee_quiet_nan)
         if (present(status)) status = lfilter_status_invalid_input
@@ -1054,7 +1681,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end subroutine lfilter_nd_real
 
-    subroutine lfilter_nd_complex(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_complex(b, a, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: b(:) !! numerator coefficients, lowest lag first
         complex(dp), intent(in) :: a(:) !! denominator coefficients, a(1) nonzero
         complex(dp), contiguous, target, intent(in) :: x(..) !! input rank 1 through 15
@@ -1063,12 +1690,15 @@ contains
         complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states, same shape as zi
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based axis, defaults to last
-        complex(dp), pointer :: xin(:) => null(), yout(:) => null()
-        complex(dp), pointer :: state_in(:) => null(), state_out(:) => null()
+        complex(dp), pointer :: xin(:), yout(:)
+        complex(dp), pointer :: state_in(:), state_out(:)
         complex(dp), allocatable :: aa(:), bb(:), state(:)
         real(dp) :: nanval
         integer :: ax, ns, dims(rank(x)), state_dims(rank(x)), k
         integer(int64) :: stride, block, state_block, outer, i, j, first, last, first_state
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout,state_in,state_out)
 
         nanval = ieee_value(0.0_dp, ieee_quiet_nan)
         if (present(status)) status = lfilter_status_invalid_input
@@ -1150,7 +1780,7 @@ contains
 
     ! A real input with complex coefficients produces a complex output and
     ! complex filter states.  One complex work vector is reused per channel.
-    subroutine lfilter_nd_complex_real_input(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_complex_real_input(b, a, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: b(:) !! complex numerator coefficients
         complex(dp), intent(in) :: a(:) !! complex denominator coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! input ranks 1 through 15
@@ -1159,13 +1789,16 @@ contains
         complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final states along axis
         integer, intent(out), optional :: status !! success or invalid-input status
         integer, intent(in), optional :: axis !! one-based filter axis, default last
-        real(dp), pointer :: xin(:) => null()
-        complex(dp), pointer :: yout(:) => null()
-        complex(dp), pointer :: state_in(:) => null(), state_out(:) => null()
+        real(dp), pointer :: xin(:)
+        complex(dp), pointer :: yout(:)
+        complex(dp), pointer :: state_in(:), state_out(:)
         complex(dp), allocatable :: aa(:), bb(:), state(:), line(:)
         real(dp) :: nanval
         integer :: ax, ns, dims(rank(x)), state_dims(rank(x)), k
         integer(int64) :: stride, block, state_block, outer, i, j, first, last, first_state
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout,state_in,state_out)
 
         nanval = ieee_value(0.0_dp, ieee_quiet_nan)
         if (present(status)) status = lfilter_status_invalid_input
@@ -1245,7 +1878,7 @@ contains
         if (present(status)) status = lfilter_status_success
     end subroutine lfilter_nd_complex_real_input
 
-    subroutine lfilter_nd_mixed_rrc(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_mixed_rrc(b, a, x, y, zi, zf, status, axis)
         real(dp), intent(in) :: b(:) !! numerator filter coefficients
         real(dp), intent(in) :: a(:) !! denominator filter coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
@@ -1260,7 +1893,7 @@ contains
     end subroutine lfilter_nd_mixed_rrc
 
 
-    subroutine lfilter_nd_mixed_rcr(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_mixed_rcr(b, a, x, y, zi, zf, status, axis)
         real(dp), intent(in) :: b(:) !! numerator filter coefficients
         complex(dp), intent(in) :: a(:) !! denominator filter coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
@@ -1275,7 +1908,7 @@ contains
     end subroutine lfilter_nd_mixed_rcr
 
 
-    subroutine lfilter_nd_mixed_rcc(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_mixed_rcc(b, a, x, y, zi, zf, status, axis)
         real(dp), intent(in) :: b(:) !! numerator filter coefficients
         complex(dp), intent(in) :: a(:) !! denominator filter coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
@@ -1290,7 +1923,7 @@ contains
     end subroutine lfilter_nd_mixed_rcc
 
 
-    subroutine lfilter_nd_mixed_crr(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_mixed_crr(b, a, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: b(:) !! numerator filter coefficients
         real(dp), intent(in) :: a(:) !! denominator filter coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
@@ -1305,7 +1938,7 @@ contains
     end subroutine lfilter_nd_mixed_crr
 
 
-    subroutine lfilter_nd_mixed_crc(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_mixed_crc(b, a, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: b(:) !! numerator filter coefficients
         real(dp), intent(in) :: a(:) !! denominator filter coefficients
         complex(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15
@@ -1320,7 +1953,7 @@ contains
     end subroutine lfilter_nd_mixed_crc
 
 
-    subroutine lfilter_nd_mixed_ccr(b, a, x, y, zi, zf, status, axis)
+    recursive subroutine lfilter_nd_mixed_ccr(b, a, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: b(:) !! numerator filter coefficients
         complex(dp), intent(in) :: a(:) !! denominator filter coefficients
         real(dp), contiguous, target, intent(in) :: x(..) !! input array up to rank 15

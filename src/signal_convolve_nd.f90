@@ -351,11 +351,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        real(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        real(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        real(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -387,11 +390,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        complex(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -423,11 +429,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        real(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -459,11 +468,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        complex(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -495,11 +507,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        real(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        real(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        real(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -531,11 +546,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        complex(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -567,11 +585,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        real(dp), pointer :: a(:) => null()
-        complex(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        real(dp), pointer :: a(:)
+        complex(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return
@@ -603,11 +624,14 @@ contains
         character(*), intent(in), optional :: method !! auto (default), direct, fft
         integer, intent(in), optional :: axes(:) !! shape (k); selected 1-based axes; default all
         integer, intent(out), optional :: status !! zero on success
-        complex(dp), pointer :: a(:) => null()
-        real(dp), pointer :: b(:) => null()
-        complex(dp), pointer :: out(:) => null()
+        complex(dp), pointer :: a(:)
+        real(dp), pointer :: b(:)
+        complex(dp), pointer :: out(:)
         complex(dp), allocatable :: tmp(:)
         integer :: code
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(a,b,out)
 
         if (present(status)) status = convolve_nd_invalid_input
         if (rank(in1)<1 .or. rank(in1)>15) return

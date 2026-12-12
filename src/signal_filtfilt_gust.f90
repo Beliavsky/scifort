@@ -29,7 +29,7 @@ module scifort_signal_filtfilt_gust
 
 contains
 
-    function gust_real(b, a, x, irlen, status) result(y)
+    recursive function gust_real(b, a, x, irlen, status) result(y)
         real(dp), intent(in) :: b(:) !! numerator, in increasing lag order
         real(dp), intent(in) :: a(:) !! denominator, nonzero first coefficient
         real(dp), intent(in) :: x(:) !! real-valued input signal
@@ -45,7 +45,7 @@ contains
         if (present(status)) status = code
     end function gust_real
 
-    function gust_complex(b, a, x, irlen, status) result(y)
+    recursive function gust_complex(b, a, x, irlen, status) result(y)
         complex(dp), intent(in) :: b(:) !! numerator, in increasing lag order
         complex(dp), intent(in) :: a(:) !! denominator, nonzero first coefficient
         complex(dp), intent(in) :: x(:) !! complex-valued input signal
@@ -58,7 +58,7 @@ contains
         if (present(status)) status = code
     end function gust_complex
 
-    function gust_real_coeff_complex_signal(b, a, x, irlen, status) result(y)
+    recursive function gust_real_coeff_complex_signal(b, a, x, irlen, status) result(y)
         real(dp), intent(in) :: b(:) !! real numerator
         real(dp), intent(in) :: a(:) !! real denominator
         complex(dp), intent(in) :: x(:) !! complex input
@@ -71,7 +71,7 @@ contains
         if (present(status)) status = code
     end function gust_real_coeff_complex_signal
 
-    function gust_complex_coeff_real_signal(b, a, x, irlen, status) result(y)
+    recursive function gust_complex_coeff_real_signal(b, a, x, irlen, status) result(y)
         complex(dp), intent(in) :: b(:) !! complex numerator
         complex(dp), intent(in) :: a(:) !! complex denominator
         real(dp), intent(in) :: x(:) !! real-valued input
@@ -84,7 +84,7 @@ contains
         if (present(status)) status = code
     end function gust_complex_coeff_real_signal
 
-    function gust_kernel(b, a, x, irlen, status) result(y)
+    recursive function gust_kernel(b, a, x, irlen, status) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:) !! input samples
@@ -202,7 +202,7 @@ contains
     ! SOS variant of the Gustafsson construction.  Unlike conversion via
     ! sos2tf, every state-response column and filtering pass uses a cascade
     ! of second-order sections, avoiding high-order polynomial coefficients.
-    function sos_gust_real(sos, x, irlen, status) result(y)
+    recursive function sos_gust_real(sos, x, irlen, status) result(y)
         real(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), a0=1
         real(dp), intent(in) :: x(:) !! input samples
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
@@ -216,7 +216,7 @@ contains
         if (present(status)) status = code
     end function sos_gust_real
 
-    function sos_gust_complex(sos, x, irlen, status) result(y)
+    recursive function sos_gust_complex(sos, x, irlen, status) result(y)
         complex(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), a0=1
         complex(dp), intent(in) :: x(:) !! input samples
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
@@ -228,7 +228,7 @@ contains
         if (present(status)) status = code
     end function sos_gust_complex
 
-    function sos_gust_real_coeff_complex_signal(sos,x,irlen,status) result(y)
+    recursive function sos_gust_real_coeff_complex_signal(sos,x,irlen,status) result(y)
         real(dp), intent(in) :: sos(:,:) !! real SOS rows
         complex(dp), intent(in) :: x(:) !! complex input signal
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
@@ -240,7 +240,7 @@ contains
         if (present(status)) status = code
     end function sos_gust_real_coeff_complex_signal
 
-    function sos_gust_complex_coeff_real_signal(sos,x,irlen,status) result(y)
+    recursive function sos_gust_complex_coeff_real_signal(sos,x,irlen,status) result(y)
         complex(dp), intent(in) :: sos(:,:) !! complex SOS rows
         real(dp), intent(in) :: x(:) !! real input signal
         integer, intent(in), optional :: irlen !! positive impulse response cutoff
@@ -252,7 +252,7 @@ contains
         if (present(status)) status = code
     end function sos_gust_complex_coeff_real_signal
 
-    function sos_gust_kernel(sos,x,irlen,status) result(y)
+    recursive function sos_gust_kernel(sos,x,irlen,status) result(y)
         complex(dp), intent(in) :: sos(:,:) !! SOS rows, with a0=1
         complex(dp), intent(in) :: x(:) !! input samples
         integer, intent(in), optional :: irlen !! positive impulse-response cutoff
@@ -380,7 +380,7 @@ contains
     ! condition number, and Householder reflections retain orthogonality
     ! more accurately than modified Gram-Schmidt on ill-scaled SOS states.
     ! Rank-deficient systems fall back to the Jacobi SVD below.
-    subroutine householder_minimum_norm(matrix, rhs, solution, ok)
+    recursive subroutine householder_minimum_norm(matrix, rhs, solution, ok)
         complex(dp), intent(in) :: matrix(:,:) !! original n-by-p design matrix
         complex(dp), intent(in) :: rhs(:) !! n observations
         complex(dp), allocatable, intent(out) :: solution(:) !! p minimum-norm states
@@ -474,7 +474,7 @@ contains
     ! least-squares problems. Orthogonalization is performed on the actual
     ! design columns, avoiding the squared condition of normal equations.
     ! The resulting Moore-Penrose solution is the minimum-norm one.
-    subroutine jacobi_least_squares(matrix, rhs, solution, ok)
+    recursive subroutine jacobi_least_squares(matrix, rhs, solution, ok)
         complex(dp), intent(in) :: matrix(:,:) !! least-squares design
         complex(dp), intent(in) :: rhs(:) !! right-hand side
         complex(dp), allocatable, intent(out) :: solution(:) !! minimum-norm states
@@ -545,7 +545,7 @@ contains
 
     ! Reorthogonalized column-pivoted QR solve. The filter orders of interest
     ! are small compared with a signal; rank-deficient columns are omitted.
-    subroutine pivoted_least_squares(matrix, rhs, solution, ok)
+    recursive subroutine pivoted_least_squares(matrix, rhs, solution, ok)
         complex(dp), intent(in) :: matrix(:,:) !! least-squares matrix, nobs by nstates
         complex(dp), intent(in) :: rhs(:) !! discrepancy between filtering orders
         complex(dp), allocatable, intent(out) :: solution(:) !! direct-form-II optimal states
@@ -661,7 +661,7 @@ contains
     end subroutine pivoted_least_squares
 
     ! Cholesky solve for a Hermitian positive definite matrix.
-    subroutine solve_hermitian_spd(hmat, rhs, sol, ok)
+    recursive subroutine solve_hermitian_spd(hmat, rhs, sol, ok)
         complex(dp), intent(in) :: hmat(:,:) !! Hermitian matrix
         complex(dp), intent(in) :: rhs(:) !! right-hand side
         complex(dp), intent(out) :: sol(:) !! solution

@@ -5,6 +5,7 @@ import re
 import shutil
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import numpy as np
 from scipy import signal
 from scifort import _generated
@@ -207,6 +208,22 @@ class ConvolutionTests(unittest.TestCase):
                 np.testing.assert_allclose(getattr(self.api,operation)([1.,2.],[3.,4.],mode),
                     getattr(signal,operation)([1.,2.],[3.,4.],'full' if mode is None else mode),
                     rtol=4e-11,atol=3e-12)
+
+    def test_concurrent_multidimensional_buffer_views(self):
+        gate=Barrier(4,timeout=15)
+        def work(k):
+            shape=(4,6,8,2)
+            x=np.sin(np.arange(np.prod(shape)).reshape(shape)*.03)+k
+            kernel=np.arange(12.).reshape(2,2,3,1)*.02
+            variant=(k//4)%4
+            if variant in (1,3):x=x+.25j*x
+            if variant in (1,2):kernel=kernel-.2j*kernel
+            for operation in ('convolve','correlate','fftconvolve','oaconvolve'):
+                reference=getattr(signal,operation)(x,kernel)
+                gate.wait()
+                actual=getattr(self.api,operation)(x,kernel)
+                np.testing.assert_allclose(actual,reference,rtol=4e-11,atol=3e-12)
+        with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(work,range(16)))
 
     def test_direct_native_optional_axes_regression(self):
         executable=self.folder/'native-optional-axes.exe'

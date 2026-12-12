@@ -101,6 +101,10 @@ C/Python policies contain provider names, enum choices and numerical completion
 rules. The reusable generator contains no convolution catalogue. Native public
 and private constrained array arguments have readable shape comments; reviewed
 call paths are declared recursive. Existing numerical algorithms are preserved.
+Local buffer pointers are nullified in executable statements: declaration
+initialization would give those descriptors implicit saved storage, even in a
+recursive procedure. Independent concurrent calls therefore retain independent
+buffer associations.
 
 Generated dimensions and conversions are recorded in
 [vector shapes](signal_convolution_shapes.md),

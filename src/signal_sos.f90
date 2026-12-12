@@ -35,7 +35,7 @@ module scifort_signal_sos
 
 contains
 
-    pure logical function sos_real_valid(sos) result(ok)
+    pure recursive logical function sos_real_valid(sos) result(ok)
         real(dp), intent(in) :: sos(:,:) !! sections with six coefficients per row
         ok = .false.
         if (size(sos, 1) < 1 .or. size(sos, 2) /= 6) return
@@ -44,7 +44,7 @@ contains
         ok = .true.
     end function
 
-    pure logical function sos_complex_valid(sos) result(ok)
+    pure recursive logical function sos_complex_valid(sos) result(ok)
         complex(dp), intent(in) :: sos(:,:) !! sections with six coefficients per row
         ok = .false.
         if (size(sos, 1) < 1 .or. size(sos, 2) /= 6) return
@@ -54,7 +54,7 @@ contains
         ok = .true.
     end function
 
-    function sosfilt_real(sos, x, zi, zf, status) result(y)
+    recursive function sosfilt_real(sos, x, zi, zf, status) result(y)
         real(dp), intent(in) :: sos(:,:) !! SOS coefficients (nsections,6); a0 must equal one
         real(dp), intent(in) :: x(:) !! input samples
         real(dp), intent(in), optional :: zi(:,:) !! initial delays (nsections,2)
@@ -92,7 +92,7 @@ contains
         if (present(status)) status = sos_status_success
     end function
 
-    function sosfilt_complex(sos, x, zi, zf, status) result(y)
+    recursive function sosfilt_complex(sos, x, zi, zf, status) result(y)
         complex(dp), intent(in) :: sos(:,:) !! SOS coefficients (nsections,6); a0 must equal one
         complex(dp), intent(in) :: x(:) !! input samples
         complex(dp), intent(in), optional :: zi(:,:) !! initial delays (nsections,2)
@@ -133,7 +133,7 @@ contains
         if (present(status)) status = sos_status_success
     end function
 
-    function sosfilt_zi_real(sos, status) result(zi)
+    recursive function sosfilt_zi_real(sos, status) result(zi)
         real(dp), intent(in) :: sos(:,:) !! section coefficients (nsections,6)
         integer, intent(out), optional :: status !! success, invalid, or no steady state
         real(dp), allocatable :: zi(:,:)
@@ -162,7 +162,7 @@ contains
         if (present(status)) status = sos_status_success
     end function
 
-    function sosfilt_zi_complex(sos, status) result(zi)
+    recursive function sosfilt_zi_complex(sos, status) result(zi)
         complex(dp), intent(in) :: sos(:,:) !! section coefficients (nsections,6)
         integer, intent(out), optional :: status !! success, invalid, or no steady state
         complex(dp), allocatable :: zi(:,:)
@@ -193,7 +193,7 @@ contains
         if (present(status)) status = sos_status_success
     end function
 
-    function sosfilt_matrix_real(sos, x, zi, zf, status, axis) result(y)
+    recursive function sosfilt_matrix_real(sos, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
         real(dp), intent(in) :: x(:,:) !! input data
         real(dp), intent(in), optional :: zi(:,:,:) !! initial SOS delays
@@ -255,7 +255,7 @@ contains
         if (present(status)) status = sos_status_success
     end function sosfilt_matrix_real
 
-    function sosfilt_matrix_complex(sos, x, zi, zf, status, axis) result(y)
+    recursive function sosfilt_matrix_complex(sos, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
         complex(dp), intent(in) :: x(:,:) !! input data
         complex(dp), intent(in), optional :: zi(:,:,:) !! initial SOS delays
@@ -318,7 +318,7 @@ contains
         if (present(status)) status = sos_status_success
     end function sosfilt_matrix_complex
 
-    function sosfilt_rank3_real(sos, x, zi, zf, status, axis) result(y)
+    recursive function sosfilt_rank3_real(sos, x, zi, zf, status, axis) result(y)
         real(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
         real(dp), intent(in) :: x(:,:,:) !! input data
         real(dp), intent(in), optional :: zi(:,:,:,:) !! initial SOS delays
@@ -398,7 +398,7 @@ contains
         if (present(status)) status = sos_status_success
     end function sosfilt_rank3_real
 
-    function sosfilt_rank3_complex(sos, x, zi, zf, status, axis) result(y)
+    recursive function sosfilt_rank3_complex(sos, x, zi, zf, status, axis) result(y)
         complex(dp), intent(in) :: sos(:,:) !! coefficients, one section per row
         complex(dp), intent(in) :: x(:,:,:) !! input data
         complex(dp), intent(in), optional :: zi(:,:,:,:) !! initial SOS delays
@@ -484,7 +484,7 @@ contains
     ! For rank-15 inputs a rank-16 state would exceed Fortran 2018's limit,
     ! so rank-one packed states are accepted for all ranks.  Their ordering
     ! is the column-major flattening of the above conceptual state layout.
-    pure logical function sos_nd_state_valid(state_dims, state_rank, dims, axis, &
+    pure recursive logical function sos_nd_state_valid(state_dims, state_rank, dims, axis, &
         nsections) result(ok)
         integer, intent(in) :: state_dims(:) !! extents of caller-supplied state storage
         integer, intent(in) :: state_rank !! actual state-array rank
@@ -503,7 +503,7 @@ contains
         end if
     end function sos_nd_state_valid
 
-    subroutine sosfilt_nd_real(sos, x, y, zi, zf, status, axis)
+    recursive subroutine sosfilt_nd_real(sos, x, y, zi, zf, status, axis)
         real(dp), intent(in) :: sos(:,:) !! SOS matrix (nsections,6), with a0=1
         real(dp), contiguous, target, intent(in) :: x(..) !! data, rank 1 through 15
         real(dp), contiguous, target, intent(out) :: y(..) !! output with shape(x)
@@ -511,12 +511,15 @@ contains
         real(dp), contiguous, target, intent(out), optional :: zf(..) !! final SOS delays
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
-        real(dp), pointer :: xin(:) => null(), yout(:) => null()
-        real(dp), pointer :: zin(:) => null(), zout(:) => null()
+        real(dp), pointer :: xin(:), yout(:)
+        real(dp), pointer :: zin(:), zout(:)
         real(dp), allocatable :: state(:,:)
         real(dp) :: sample, output, nanval
         integer :: ax, nsec, dims(rank(x)), k, t
         integer(int64) :: stride, block, state_stride, state_block, outer, i, j, base, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout,zin,zout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = sos_status_invalid_input
@@ -587,7 +590,7 @@ contains
         if (present(status)) status = sos_status_success
     end subroutine sosfilt_nd_real
 
-    subroutine sosfilt_nd_complex(sos, x, y, zi, zf, status, axis)
+    recursive subroutine sosfilt_nd_complex(sos, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: sos(:,:) !! SOS matrix (nsections,6), with a0=1
         complex(dp), contiguous, target, intent(in) :: x(..) !! data, rank 1 through 15
         complex(dp), contiguous, target, intent(out) :: y(..) !! output with shape(x)
@@ -595,13 +598,16 @@ contains
         complex(dp), contiguous, target, intent(out), optional :: zf(..) !! final SOS delays
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
-        complex(dp), pointer :: xin(:) => null(), yout(:) => null()
-        complex(dp), pointer :: zin(:) => null(), zout(:) => null()
+        complex(dp), pointer :: xin(:), yout(:)
+        complex(dp), pointer :: zin(:), zout(:)
         complex(dp), allocatable :: state(:,:)
         complex(dp) :: sample, output
         real(dp) :: nanval
         integer :: ax, nsec, dims(rank(x)), k, t
         integer(int64) :: stride, block, state_stride, state_block, outer, i, j, base, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout,zin,zout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = sos_status_invalid_input
@@ -674,7 +680,7 @@ contains
     end subroutine sosfilt_nd_complex
 
     ! Convert only the small coefficient matrix, never the signal array.
-    subroutine sosfilt_nd_real_sos_complex_input(sos, x, y, zi, zf, status, axis)
+    recursive subroutine sosfilt_nd_real_sos_complex_input(sos, x, y, zi, zf, status, axis)
         real(dp), intent(in) :: sos(:,:) !! real SOS matrix, with a0=1
         complex(dp), contiguous, target, intent(in) :: x(..) !! complex input, rank 1 through 15
         complex(dp), contiguous, target, intent(out) :: y(..) !! complex filtered output
@@ -687,7 +693,7 @@ contains
     end subroutine sosfilt_nd_real_sos_complex_input
 
     ! Keep real samples real in memory; promote one sample per filter step.
-    subroutine sosfilt_nd_complex_sos_real_input(sos, x, y, zi, zf, status, axis)
+    recursive subroutine sosfilt_nd_complex_sos_real_input(sos, x, y, zi, zf, status, axis)
         complex(dp), intent(in) :: sos(:,:) !! complex SOS matrix, with a0=1
         real(dp), contiguous, target, intent(in) :: x(..) !! real input, rank 1 through 15
         complex(dp), contiguous, target, intent(out) :: y(..) !! complex filtered output
@@ -695,13 +701,16 @@ contains
         complex(dp), contiguous, target, intent(out), optional :: zf(..) !! complex final states
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         integer, intent(in), optional :: axis !! one-based filtered axis, default last
-        real(dp), pointer :: xin(:) => null()
-        complex(dp), pointer :: yout(:) => null(), zin(:) => null(), zout(:) => null()
+        real(dp), pointer :: xin(:)
+        complex(dp), pointer :: yout(:), zin(:), zout(:)
         complex(dp), allocatable :: state(:,:)
         complex(dp) :: sample, output
         real(dp) :: nanval
         integer :: ax, nsec, dims(rank(x)), k, t
         integer(int64) :: stride, block, state_stride, state_block, outer, i, j, base, pos
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(xin,yout,zin,zout)
 
         nanval = ieee_value(0.0_dp,ieee_quiet_nan)
         if (present(status)) status = sos_status_invalid_input

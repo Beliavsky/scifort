@@ -33,7 +33,7 @@ module scifort_signal_filtfilt
     public :: filtfilt, sosfiltfilt
     public :: valid_sos_gust_real, valid_sos_gust_complex
 contains
-    pure integer function pad_width(n, ntaps, padtype, padlen) result(edge)
+    pure recursive integer function pad_width(n, ntaps, padtype, padlen) result(edge)
         integer, intent(in) :: n !! number of samples
         integer, intent(in) :: ntaps !! nominal number of filter taps
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, or none
@@ -54,7 +54,7 @@ contains
     end function
 
 
-    pure logical function valid_sos_gust_real(sos,n,irlen) result(ok)
+    pure recursive logical function valid_sos_gust_real(sos,n,irlen) result(ok)
         real(dp), intent(in) :: sos(:,:) !! SOS matrix
         integer, intent(in) :: n !! selected dimension length
         integer, optional, intent(in) :: irlen !! optional positive impulse response length
@@ -68,7 +68,7 @@ contains
         ok = .true.
     end function valid_sos_gust_real
 
-    pure logical function valid_sos_gust_complex(sos,n,irlen) result(ok)
+    pure recursive logical function valid_sos_gust_complex(sos,n,irlen) result(ok)
         complex(dp), intent(in) :: sos(:,:) !! SOS matrix
         integer, intent(in) :: n !! selected dimension length
         integer, optional, intent(in) :: irlen !! optional positive impulse response length
@@ -83,7 +83,7 @@ contains
         ok = .true.
     end function valid_sos_gust_complex
 
-    function extend_real(x, edge, padtype) result(out)
+    recursive function extend_real(x, edge, padtype) result(out)
         real(dp), intent(in) :: x(:) !! signal to extend
         integer, intent(in) :: edge !! samples added at each end
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, or none
@@ -111,7 +111,7 @@ contains
         end do
     end function extend_real
 
-    function filtfilt_real(b, a, x, padtype, padlen, status, method, irlen) result(y)
+    recursive function filtfilt_real(b, a, x, padtype, padlen, status, method, irlen) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients, ascending lag
         real(dp), intent(in) :: a(:) !! denominator coefficients, ascending lag
         real(dp), intent(in) :: x(:) !! input samples
@@ -162,7 +162,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function filtfilt_real
 
-    function sosfiltfilt_real(sos, x, padtype, padlen, status, method, irlen) result(y)
+    recursive function sosfiltfilt_real(sos, x, padtype, padlen, status, method, irlen) result(y)
         real(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), with a0=1
         real(dp), intent(in) :: x(:) !! signal to filter
         character(len=*), intent(in), optional :: padtype !! odd (default), even, constant, none
@@ -214,7 +214,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function sosfiltfilt_real
 
-    function extend_complex(x, edge, padtype) result(out)
+    recursive function extend_complex(x, edge, padtype) result(out)
         complex(dp), intent(in) :: x(:) !! signal to extend
         integer, intent(in) :: edge !! samples added at each end
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, or none
@@ -242,7 +242,7 @@ contains
         end do
     end function extend_complex
 
-    function filtfilt_complex(b, a, x, padtype, padlen, status, method, irlen) result(y)
+    recursive function filtfilt_complex(b, a, x, padtype, padlen, status, method, irlen) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients, ascending lag
         complex(dp), intent(in) :: a(:) !! denominator coefficients, ascending lag
         complex(dp), intent(in) :: x(:) !! input samples
@@ -293,7 +293,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function filtfilt_complex
 
-    function sosfiltfilt_complex(sos, x, padtype, padlen, status, method, irlen) result(y)
+    recursive function sosfiltfilt_complex(sos, x, padtype, padlen, status, method, irlen) result(y)
         complex(dp), intent(in) :: sos(:,:) !! SOS rows (nsections,6), with a0=1
         complex(dp), intent(in) :: x(:) !! signal to filter
         character(len=*), intent(in), optional :: padtype !! odd (default), even, constant, none
@@ -346,7 +346,7 @@ contains
     end function sosfiltfilt_complex
 
 
-    function filtfilt_matrix_real(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function filtfilt_matrix_real(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:) !! signal to filter
@@ -423,7 +423,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function filtfilt_matrix_real
 
-    function filtfilt_matrix_complex(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function filtfilt_matrix_complex(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:) !! signal to filter
@@ -502,7 +502,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function filtfilt_matrix_complex
 
-    function filtfilt_rank3_real(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function filtfilt_rank3_real(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
         real(dp), intent(in) :: b(:) !! numerator coefficients
         real(dp), intent(in) :: a(:) !! denominator coefficients
         real(dp), intent(in) :: x(:,:,:) !! signal to filter
@@ -596,7 +596,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function filtfilt_rank3_real
 
-    function filtfilt_rank3_complex(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function filtfilt_rank3_complex(b, a, x, padtype, padlen, status, axis, method, irlen) result(y)
         complex(dp), intent(in) :: b(:) !! numerator coefficients
         complex(dp), intent(in) :: a(:) !! denominator coefficients
         complex(dp), intent(in) :: x(:,:,:) !! signal to filter
@@ -692,7 +692,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function filtfilt_rank3_complex
 
-    function sosfiltfilt_matrix_real(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function sosfiltfilt_matrix_real(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
         real(dp), intent(in) :: sos(:,:) !! SOS coefficients
         real(dp), intent(in) :: x(:,:) !! signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
@@ -767,7 +767,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function sosfiltfilt_matrix_real
 
-    function sosfiltfilt_matrix_complex(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function sosfiltfilt_matrix_complex(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
         complex(dp), intent(in) :: sos(:,:) !! SOS coefficients
         complex(dp), intent(in) :: x(:,:) !! signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
@@ -842,7 +842,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function sosfiltfilt_matrix_complex
 
-    function sosfiltfilt_rank3_real(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function sosfiltfilt_rank3_real(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
         real(dp), intent(in) :: sos(:,:) !! SOS coefficients
         real(dp), intent(in) :: x(:,:,:) !! signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
@@ -934,7 +934,7 @@ contains
         if (present(status)) status = filtfilt_status_success
     end function sosfiltfilt_rank3_real
 
-    function sosfiltfilt_rank3_complex(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
+    recursive function sosfiltfilt_rank3_complex(sos, x, padtype, padlen, status, axis, method, irlen) result(y)
         complex(dp), intent(in) :: sos(:,:) !! SOS coefficients
         complex(dp), intent(in) :: x(:,:,:) !! signal to filter
         character(len=*), intent(in), optional :: padtype !! odd, even, constant, none
