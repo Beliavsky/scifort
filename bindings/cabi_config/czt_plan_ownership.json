@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/czt_plan_ownership.f90",
+  "module": "scifort_czt_plan_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_czt_plan_ownership",
+  "header_guard": "SCIFORT_GENERATED_CZT_PLAN_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_czt": "Internal Fortran ownership type; C carries an opaque plan handle.",
+    "fb_owned_box_czt": "Internal Fortran ownership type; C carries an opaque plan handle.",
+    "fb_owned_type_zoom": "Internal Fortran ownership type; C carries an opaque plan handle.",
+    "fb_owned_box_zoom": "Internal Fortran ownership type; C carries an opaque plan handle."
+  },
+  "subroutines": {
+    "czt_create": {
+      "symbol": "scifort_czt_create_plan",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native czt transform plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned plan handle slot",
+        "status": "zero success; allocation failure 8"
+      }
+    },
+    "czt_destroy": {
+      "symbol": "scifort_czt_destroy_plan",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native czt transform plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned plan handle slot",
+        "status": "zero success; allocation failure 8"
+      }
+    },
+    "zoom_create": {
+      "symbol": "scifort_zoom_create_plan",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native zoom transform plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned plan handle slot",
+        "status": "zero success; allocation failure 8"
+      }
+    },
+    "zoom_destroy": {
+      "symbol": "scifort_zoom_destroy_plan",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own a native zoom transform plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned plan handle slot",
+        "status": "zero success; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/czt_plan_ownership_generated.f90",
+    "header": "include/scifort_generated_czt_plan_ownership.h",
+    "coverage": "bindings/cabi_config/czt_plan_ownership_coverage.json",
+    "shape_documentation": "docs/czt_plan_ownership_shapes.md"
+  }
+}

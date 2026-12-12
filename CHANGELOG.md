@@ -1,3 +1,12 @@
+## 2026-12-12 - Generated CZT and zoom-FFT interfaces
+
+- Generate all 36 native CZT/zoom-FFT numerical entry points and four shared
+  plan lifecycle methods, without changing numerical arithmetic.
+- Add Python axis/layout handling and reusable caller-owned plans, including
+  transactional reinitialization, queries and deterministic cleanup.
+- Document constrained public/private native arrays and test ranks 1 through 15,
+  SciPy agreement, ownership, concurrency and native/C11/C++11 integration.
+
 ## 2026-12-12 - Generated control, peak and waveform interfaces
 
 - Expose all 27 public numerical procedures across seven control, polynomial,

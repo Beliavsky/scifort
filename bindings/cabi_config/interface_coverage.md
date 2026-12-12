@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5215 |
+| exports | 5259 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3913 |
+| array_adapters | 3953 |
 | elementwise | 1192 |
-| python | 5105 |
+| python | 5145 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1377,6 +1377,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_crystalball_probability_bridge | crystalball_pdf | scifort_crystalball_pdf_f64 | scifort_crystalball_pdf_vec_f64 |  | scifort_crystalball_pdf_elementwise_f64 | crystalball.pdf |
 | scifort_crystalball_probability_bridge | crystalball_ppf | scifort_crystalball_ppf_f64 | scifort_crystalball_ppf_vec_f64 |  | scifort_crystalball_ppf_elementwise_f64 | crystalball.ppf |
 | scifort_crystalball_probability_bridge | crystalball_sf | scifort_crystalball_sf_f64 | scifort_crystalball_sf_vec_f64 |  | scifort_crystalball_sf_elementwise_f64 | crystalball.sf |
+| scifort_czt_plan_ownership | czt_create |  |  | scifort_czt_create_plan |  | czt_plan_ownership.czt_create |
+| scifort_czt_plan_ownership | czt_destroy |  |  | scifort_czt_destroy_plan |  | czt_plan_ownership.czt_destroy |
+| scifort_czt_plan_ownership | fb_owned_box_czt |  |  |  |  |  |
+| scifort_czt_plan_ownership | fb_owned_box_zoom |  |  |  |  |  |
+| scifort_czt_plan_ownership | fb_owned_type_czt |  |  |  |  |  |
+| scifort_czt_plan_ownership | fb_owned_type_zoom |  |  |  |  |  |
+| scifort_czt_plan_ownership | zoom_create |  |  | scifort_zoom_create_plan |  | czt_plan_ownership.zoom_create |
+| scifort_czt_plan_ownership | zoom_destroy |  |  | scifort_zoom_destroy_plan |  | czt_plan_ownership.zoom_destroy |
 | scifort_density_batch_bridge | density_invwishart_logpdf |  |  | scifort_invwishart_logpdf_batch_f64 |  | density_batch.invwishart_logpdf |
 | scifort_density_batch_bridge | density_invwishart_pdf |  |  | scifort_invwishart_pdf_batch_f64 |  | density_batch.invwishart_pdf |
 | scifort_density_batch_bridge | density_matrix_normal_logpdf |  |  | scifort_matrix_normal_logpdf_batch_f64 |  | density_batch.matrix_normal_logpdf |
@@ -4159,6 +4167,42 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_convolution_nd_bridge | correlate_nd_cr |  |  | scifort_signal_convolution_nd_correlate_nd_cr |  | signal_convolution_nd.correlate_nd_cr |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rc |  |  | scifort_signal_convolution_nd_correlate_nd_rc |  | signal_convolution_nd.correlate_nd_rc |
 | scifort_signal_convolution_nd_bridge | correlate_nd_rr |  |  | scifort_signal_convolution_nd_correlate_nd_rr |  | signal_convolution_nd.correlate_nd_rr |
+| scifort_signal_czt_bridge | czt_complex |  |  | scifort_signal_czt_czt_complex |  | signal_czt.czt_complex |
+| scifort_signal_czt_bridge | czt_plan_initialize |  |  | scifort_signal_czt_czt_plan_initialize |  | signal_czt.czt_plan_initialize |
+| scifort_signal_czt_bridge | czt_plan_input_length |  |  | scifort_signal_czt_czt_plan_input_length |  | signal_czt.czt_plan_input_length |
+| scifort_signal_czt_bridge | czt_plan_is_valid |  |  | scifort_signal_czt_czt_plan_is_valid |  | signal_czt.czt_plan_is_valid |
+| scifort_signal_czt_bridge | czt_plan_output_length |  |  | scifort_signal_czt_czt_plan_output_length |  | signal_czt.czt_plan_output_length |
+| scifort_signal_czt_bridge | czt_plan_points |  |  | scifort_signal_czt_czt_plan_points |  | signal_czt.czt_plan_points |
+| scifort_signal_czt_bridge | czt_plan_transform_complex |  |  | scifort_signal_czt_czt_plan_transform_complex |  | signal_czt.czt_plan_transform_complex |
+| scifort_signal_czt_bridge | czt_plan_transform_complex_2d |  |  | scifort_signal_czt_czt_plan_transform_complex_2d |  | signal_czt.czt_plan_transform_complex_2d |
+| scifort_signal_czt_bridge | czt_plan_transform_real |  |  | scifort_signal_czt_czt_plan_transform_real |  | signal_czt.czt_plan_transform_real |
+| scifort_signal_czt_bridge | czt_plan_transform_real_2d |  |  | scifort_signal_czt_czt_plan_transform_real_2d |  | signal_czt.czt_plan_transform_real_2d |
+| scifort_signal_czt_bridge | czt_points |  |  | scifort_signal_czt_czt_points |  | signal_czt.czt_points |
+| scifort_signal_czt_bridge | czt_real |  |  | scifort_signal_czt_czt_real |  | signal_czt.czt_real |
+| scifort_signal_czt_bridge | zoom_fft_complex |  |  | scifort_signal_czt_zoom_fft_complex |  | signal_czt.zoom_fft_complex |
+| scifort_signal_czt_bridge | zoom_fft_complex_scalar |  |  | scifort_signal_czt_zoom_fft_complex_scalar |  | signal_czt.zoom_fft_complex_scalar |
+| scifort_signal_czt_bridge | zoom_fft_real |  |  | scifort_signal_czt_zoom_fft_real |  | signal_czt.zoom_fft_real |
+| scifort_signal_czt_bridge | zoom_fft_real_scalar |  |  | scifort_signal_czt_zoom_fft_real_scalar |  | signal_czt.zoom_fft_real_scalar |
+| scifort_signal_czt_bridge | zoom_plan_frequencies |  |  | scifort_signal_czt_zoom_plan_frequencies |  | signal_czt.zoom_plan_frequencies |
+| scifort_signal_czt_bridge | zoom_plan_initialize_pair |  |  | scifort_signal_czt_zoom_plan_initialize_pair |  | signal_czt.zoom_plan_initialize_pair |
+| scifort_signal_czt_bridge | zoom_plan_initialize_scalar |  |  | scifort_signal_czt_zoom_plan_initialize_scalar |  | signal_czt.zoom_plan_initialize_scalar |
+| scifort_signal_czt_bridge | zoom_plan_input_length |  |  | scifort_signal_czt_zoom_plan_input_length |  | signal_czt.zoom_plan_input_length |
+| scifort_signal_czt_bridge | zoom_plan_is_valid |  |  | scifort_signal_czt_zoom_plan_is_valid |  | signal_czt.zoom_plan_is_valid |
+| scifort_signal_czt_bridge | zoom_plan_output_length |  |  | scifort_signal_czt_zoom_plan_output_length |  | signal_czt.zoom_plan_output_length |
+| scifort_signal_czt_bridge | zoom_plan_transform_complex |  |  | scifort_signal_czt_zoom_plan_transform_complex |  | signal_czt.zoom_plan_transform_complex |
+| scifort_signal_czt_bridge | zoom_plan_transform_complex_2d |  |  | scifort_signal_czt_zoom_plan_transform_complex_2d |  | signal_czt.zoom_plan_transform_complex_2d |
+| scifort_signal_czt_bridge | zoom_plan_transform_real |  |  | scifort_signal_czt_zoom_plan_transform_real |  | signal_czt.zoom_plan_transform_real |
+| scifort_signal_czt_bridge | zoom_plan_transform_real_2d |  |  | scifort_signal_czt_zoom_plan_transform_real_2d |  | signal_czt.zoom_plan_transform_real_2d |
+| scifort_signal_czt_nd_bridge | czt_into_complex |  |  | scifort_signal_czt_nd_czt_into_complex |  | signal_czt_nd.czt_into_complex |
+| scifort_signal_czt_nd_bridge | czt_into_real |  |  | scifort_signal_czt_nd_czt_into_real |  | signal_czt_nd.czt_into_real |
+| scifort_signal_czt_nd_bridge | czt_plan_into_complex |  |  | scifort_signal_czt_nd_czt_plan_into_complex |  | signal_czt_nd.czt_plan_into_complex |
+| scifort_signal_czt_nd_bridge | czt_plan_into_real |  |  | scifort_signal_czt_nd_czt_plan_into_real |  | signal_czt_nd.czt_plan_into_real |
+| scifort_signal_czt_nd_bridge | zoom_into_complex_pair |  |  | scifort_signal_czt_nd_zoom_into_complex_pair |  | signal_czt_nd.zoom_into_complex_pair |
+| scifort_signal_czt_nd_bridge | zoom_into_complex_scalar |  |  | scifort_signal_czt_nd_zoom_into_complex_scalar |  | signal_czt_nd.zoom_into_complex_scalar |
+| scifort_signal_czt_nd_bridge | zoom_into_real_pair |  |  | scifort_signal_czt_nd_zoom_into_real_pair |  | signal_czt_nd.zoom_into_real_pair |
+| scifort_signal_czt_nd_bridge | zoom_into_real_scalar |  |  | scifort_signal_czt_nd_zoom_into_real_scalar |  | signal_czt_nd.zoom_into_real_scalar |
+| scifort_signal_czt_nd_bridge | zoom_plan_into_complex |  |  | scifort_signal_czt_nd_zoom_plan_into_complex |  | signal_czt_nd.zoom_plan_into_complex |
+| scifort_signal_czt_nd_bridge | zoom_plan_into_real |  |  | scifort_signal_czt_nd_zoom_plan_into_real |  | signal_czt_nd.zoom_plan_into_real |
 | scifort_signal_design_bridge | butter_scalar |  |  | scifort_signal_design_butter_scalar |  | signal_design.butter_scalar |
 | scifort_signal_design_bridge | butter_vector |  |  | scifort_signal_design_butter_vector |  | signal_design.butter_vector |
 | scifort_signal_design_bridge | cheby1_scalar |  |  | scifort_signal_design_cheby1_scalar |  | signal_design.cheby1_scalar |

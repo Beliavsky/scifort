@@ -1,0 +1,1527 @@
+{
+  "generated_symbol_count": 26,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "has_m",
+        "m",
+        "has_w",
+        "w",
+        "has_a",
+        "a",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "a": "has_a",
+        "m": "has_m",
+        "w": "has_w"
+      },
+      "procedure": "czt_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "has_m",
+        "m",
+        "has_w",
+        "w",
+        "has_a",
+        "a",
+        "status"
+      ],
+      "complex_scalars": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "a": "has_a",
+        "m": "has_m",
+        "w": "has_w"
+      },
+      "procedure": "czt_plan_initialize",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_initialize"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_plan_input_length",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_input_length"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_plan_is_valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_is_valid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_plan_output_length",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_output_length"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_plan_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_points"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_plan_transform_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_transform_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_axis",
+        "axis",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "czt_plan_transform_complex_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_transform_complex_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_plan_transform_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_transform_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_axis",
+        "axis",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "czt_plan_transform_real_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_plan_transform_real_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "has_w",
+        "w",
+        "has_a",
+        "a",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "procedure": "czt_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_points"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_m",
+        "m",
+        "has_w",
+        "w",
+        "has_a",
+        "a",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "a": "has_a",
+        "m": "has_m",
+        "w": "has_w"
+      },
+      "procedure": "czt_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_czt_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_fn1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_fn1": 0,
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_fft_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_fn1": {
+            "argument": "fn",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_fn1": 0,
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fn": [
+          "n_fn1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_fft_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_fft_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_fft_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_fn1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_fn1": 0,
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_fft_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_fn1": {
+            "argument": "fn",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_fn1": 0,
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fn": [
+          "n_fn1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_fft_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_fft_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_fft_real_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_plan_frequencies",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_frequencies"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "status"
+      ],
+      "dimension_order": [
+        "n_fn1"
+      ],
+      "dimensions": {
+        "n_fn1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_plan_initialize_pair",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_fn1": {
+            "argument": "fn",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_fn1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fn": [
+          "n_fn1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_initialize_pair"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "n",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_plan_initialize_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_initialize_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_plan_input_length",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_input_length"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_plan_is_valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_is_valid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_plan_output_length",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_output_length"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_plan_transform_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_transform_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_axis",
+        "axis",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "zoom_plan_transform_complex_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_transform_complex_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_plan_transform_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_transform_real"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_axis",
+        "axis",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_value1": 0,
+        "n_value2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "zoom_plan_transform_real_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_value1",
+          "n_value2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_zoom_plan_transform_real_2d"
+      ]
+    }
+  ],
+  "public_api_count": 26,
+  "source": "src/c_api/generated/signal_czt_bridge.f90",
+  "source_sha256": "e8cc6c992c04cdd8ebf79c587b850ddb279ae7af1910a5a4c4718d9d93cbd16e"
+}

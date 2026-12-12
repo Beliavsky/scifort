@@ -50,6 +50,7 @@
     "contingency_slices",
     "cs_decomp_complex",
     "cs_decomp_real",
+    "czt_plan_ownership",
     "dense_complex",
     "dense_complex_matrix",
     "dense_real",
@@ -380,6 +381,8 @@
     "signal_convolution",
     "signal_convolution2d",
     "signal_convolution_nd",
+    "signal_czt",
+    "signal_czt_nd",
     "signal_design",
     "signal_detrending",
     "signal_dlsim",
@@ -1690,6 +1693,13 @@
     "src/c_api/generated/cs_decomp_real_generated.f90": [
       "src/kinds.f90",
       "src/linalg_cossin.f90"
+    ],
+    "src/c_api/generated/czt_plan_ownership.f90": [
+      "src/signal_czt.f90"
+    ],
+    "src/c_api/generated/czt_plan_ownership_generated.f90": [
+      "src/c_api/generated/czt_plan_ownership.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/dense_complex_generated.f90": [
       "src/kinds.f90",
@@ -3620,6 +3630,24 @@
     ],
     "src/c_api/generated/signal_convolution_nd_generated.f90": [
       "src/c_api/generated/signal_convolution_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_czt_bridge.f90": [
+      "src/c_api/generated/czt_plan_ownership.f90",
+      "src/kinds.f90",
+      "src/signal_czt.f90"
+    ],
+    "src/c_api/generated/signal_czt_generated.f90": [
+      "src/c_api/generated/signal_czt_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_czt_nd_bridge.f90": [
+      "src/c_api/generated/czt_plan_ownership.f90",
+      "src/kinds.f90",
+      "src/signal_czt_nd.f90"
+    ],
+    "src/c_api/generated/signal_czt_nd_generated.f90": [
+      "src/c_api/generated/signal_czt_nd_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_design_bridge.f90": [
@@ -6063,6 +6091,14 @@
       "src/kinds.f90",
       "src/signal_fftconvolve.f90"
     ],
+    "src/signal_czt.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
+    ],
+    "src/signal_czt_nd.f90": [
+      "src/kinds.f90",
+      "src/signal_czt.f90"
+    ],
     "src/signal_design.f90": [
       "src/kinds.f90",
       "src/signal_analog_design.f90",
@@ -7964,6 +8000,7 @@
     "scifort_c_api_generated_crystalball": "src/c_api/generated/crystalball_generated.f90",
     "scifort_c_api_generated_cs_decomp_complex": "src/c_api/generated/cs_decomp_complex_generated.f90",
     "scifort_c_api_generated_cs_decomp_real": "src/c_api/generated/cs_decomp_real_generated.f90",
+    "scifort_c_api_generated_czt_plan_ownership": "src/c_api/generated/czt_plan_ownership_generated.f90",
     "scifort_c_api_generated_dense_complex": "src/c_api/generated/dense_complex_generated.f90",
     "scifort_c_api_generated_dense_complex_matrix": "src/c_api/generated/dense_complex_matrix_generated.f90",
     "scifort_c_api_generated_dense_real": "src/c_api/generated/dense_real_generated.f90",
@@ -8413,6 +8450,8 @@
     "scifort_c_api_generated_signal_convolution": "src/c_api/generated/signal_convolution_generated.f90",
     "scifort_c_api_generated_signal_convolution2d": "src/c_api/generated/signal_convolution2d_generated.f90",
     "scifort_c_api_generated_signal_convolution_nd": "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "scifort_c_api_generated_signal_czt": "src/c_api/generated/signal_czt_generated.f90",
+    "scifort_c_api_generated_signal_czt_nd": "src/c_api/generated/signal_czt_nd_generated.f90",
     "scifort_c_api_generated_signal_design": "src/c_api/generated/signal_design_generated.f90",
     "scifort_c_api_generated_signal_detrending": "src/c_api/generated/signal_detrending_generated.f90",
     "scifort_c_api_generated_signal_dlsim": "src/c_api/generated/signal_dlsim_generated.f90",
@@ -8571,6 +8610,7 @@
     "scifort_cosine_probability_bridge": "src/c_api/cosine_probability_bridge.f90",
     "scifort_crystalball": "src/stats/crystalball.f90",
     "scifort_crystalball_probability_bridge": "src/c_api/crystalball_probability_bridge.f90",
+    "scifort_czt_plan_ownership": "src/c_api/generated/czt_plan_ownership.f90",
     "scifort_density_batch_bridge": "src/c_api/density_batch_bridge.f90",
     "scifort_descriptive": "src/descriptive.f90",
     "scifort_descriptive_circular_1_8": "src/descriptive_circular_1_8.f90",
@@ -9027,6 +9067,10 @@
     "scifort_signal_convolve": "src/signal_convolve.f90",
     "scifort_signal_convolve2d": "src/signal_convolve2d.f90",
     "scifort_signal_convolve_nd": "src/signal_convolve_nd.f90",
+    "scifort_signal_czt": "src/signal_czt.f90",
+    "scifort_signal_czt_bridge": "src/c_api/generated/signal_czt_bridge.f90",
+    "scifort_signal_czt_nd": "src/signal_czt_nd.f90",
+    "scifort_signal_czt_nd_bridge": "src/c_api/generated/signal_czt_nd_bridge.f90",
     "scifort_signal_design": "src/signal_design.f90",
     "scifort_signal_design_bridge": "src/c_api/generated/signal_design_bridge.f90",
     "scifort_signal_detrend": "src/signal_detrend.f90",
@@ -9505,6 +9549,8 @@
     "src/c_api/generated/crystalball_generated.f90": "b96bb3a221cbbc75f1092c781d4929b93b55cf4f18f72d8ed1e00aee5d55b064",
     "src/c_api/generated/cs_decomp_complex_generated.f90": "5b1249fcbc3cbaa34f9f386d608f5fde756aad7a05fb2c16d8ec6dad47afb691",
     "src/c_api/generated/cs_decomp_real_generated.f90": "e121025bfb96dd2ced3f6531c0c32f82e8fbcdb02ef836a7a027c628b4dd1e2f",
+    "src/c_api/generated/czt_plan_ownership.f90": "72fbb21e2736a358e0f30817fabf166e9302c8a58f9c074ff58cabbe3015802e",
+    "src/c_api/generated/czt_plan_ownership_generated.f90": "e766264f9ed7ef6a82df91dae12a1c27b6965f78d267a8f78cfbf89cba627348",
     "src/c_api/generated/dense_complex_generated.f90": "e0689bcad69d03cc792516a26ce07b4c6d2d227613ea1345c7974c225ff53ac0",
     "src/c_api/generated/dense_complex_matrix_generated.f90": "b8f0c3f838c9b75b91ef8ed86813de7cbc021d4666e1b29976b200f0abdf459e",
     "src/c_api/generated/dense_real_generated.f90": "4c3404441fa9218f98e1e9a4954148c4c38c2b038d97bc01aaccf055064d6f99",
@@ -9972,6 +10018,10 @@
     "src/c_api/generated/signal_convolution_generated.f90": "409022757e0584dca2f54ed7a854f11d33d6291f97712588d88b763b328a1794",
     "src/c_api/generated/signal_convolution_nd_bridge.f90": "c18589f50ccaa0afc9281c53af4578452df82f3691da7897b638b3e74d705d4a",
     "src/c_api/generated/signal_convolution_nd_generated.f90": "ddfba5abeb56318b76563a5ae4c048858eeff4866ebc80bde77577be65025dd9",
+    "src/c_api/generated/signal_czt_bridge.f90": "e8cc6c992c04cdd8ebf79c587b850ddb279ae7af1910a5a4c4718d9d93cbd16e",
+    "src/c_api/generated/signal_czt_generated.f90": "a16db613a2dfc50f3bf0602dd6eb46a02acd91658ffe2fba6b1a7be2fce00af9",
+    "src/c_api/generated/signal_czt_nd_bridge.f90": "449667bfaccb1e7311e3cbf96b7d80394466eb3fe2b5db2ec455c396c8856acd",
+    "src/c_api/generated/signal_czt_nd_generated.f90": "f69ebd8e59625cf49d128e4ebc512d370abea6fe1d727115aac94c765f878dbc",
     "src/c_api/generated/signal_design_bridge.f90": "ec529ddb10ebfc710fb87f0df2c72fe80f2a3a216a4ab04f163272afca1cb196",
     "src/c_api/generated/signal_design_generated.f90": "adc30fa0d3de2c85c0745505432b4b3f3b6e1fea62d15cbb03156c3a473faade",
     "src/c_api/generated/signal_detrending_bridge.f90": "bd7469ed657e6c187da8ab1a9178f58dfaf3027d62538ad8fcf9bb245bd8f3dd",
@@ -10436,6 +10486,8 @@
     "src/signal_convolve.f90": "734296e716af66c65e7daea7d137938c2af2210f03cc5109414f7e110263d965",
     "src/signal_convolve2d.f90": "5c504c11eb705e561f57498e7c03ebce12629735ee83f4785f0c823495c64cec",
     "src/signal_convolve_nd.f90": "2f9b63cc2fb4b3b50449090e419e9faccba87db2c7ae0597e37535b284da1de8",
+    "src/signal_czt.f90": "6543fc78981493bb8ac5ea4eb7969373caf890d946ecb96ec273eddab51369eb",
+    "src/signal_czt_nd.f90": "ade5c923113d367a361b3c23060e2485bd7ff6d1c5f09d379e3c5a39282fcdd6",
     "src/signal_design.f90": "8e7ed10eeef9b777aa0f6888cd075d34348ec0e6d3a99c1530f6b83d39b4f120",
     "src/signal_detrend.f90": "b62c1ad3bb42ca23b3f87b56949c5b30877d3e4704f1b09ff7082f4962ae11f2",
     "src/signal_discrete_simulation.f90": "3c42708045b07a0c496423a6cb44e222f42538ca22ed7412325f3284de89b97d",
@@ -11318,6 +11370,12 @@
     "src/linalg_cossin.f90",
     "src/c_api/generated/cs_decomp_complex_generated.f90",
     "src/c_api/generated/cs_decomp_real_generated.f90",
+    "src/signal_dpss.f90",
+    "src/signal_windows_extra.f90",
+    "src/signal_spectral.f90",
+    "src/signal_czt.f90",
+    "src/c_api/generated/czt_plan_ownership.f90",
+    "src/c_api/generated/czt_plan_ownership_generated.f90",
     "src/linalg_dense.f90",
     "src/c_api/generated/dense_complex_generated.f90",
     "src/c_api/generated/dense_complex_matrix_generated.f90",
@@ -11396,9 +11454,6 @@
     "src/c_api/generated/exponweib_generated.f90",
     "src/c_api/generated/f_generated.f90",
     "src/c_api/generated/fatiguelife_generated.f90",
-    "src/signal_dpss.f90",
-    "src/signal_windows_extra.f90",
-    "src/signal_spectral.f90",
     "src/fftlog.f90",
     "src/c_api/generated/fft_hankel_bridge.f90",
     "src/c_api/generated/fft_hankel_generated.f90",
@@ -11981,6 +12036,11 @@
     "src/signal_convolve_nd.f90",
     "src/c_api/generated/signal_convolution_nd_bridge.f90",
     "src/c_api/generated/signal_convolution_nd_generated.f90",
+    "src/c_api/generated/signal_czt_bridge.f90",
+    "src/c_api/generated/signal_czt_generated.f90",
+    "src/signal_czt_nd.f90",
+    "src/c_api/generated/signal_czt_nd_bridge.f90",
+    "src/c_api/generated/signal_czt_nd_generated.f90",
     "src/c_api/generated/signal_design_bridge.f90",
     "src/c_api/generated/signal_design_generated.f90",
     "src/signal_detrend.f90",

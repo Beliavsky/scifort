@@ -632,5 +632,8 @@
   "signal_unique_roots.json",
   "signal_peaks.json",
   "signal_waveforms.json",
-  "signal_periodic.json"
+  "signal_periodic.json",
+  "czt_plan_ownership.json",
+  "signal_czt.json",
+  "signal_czt_nd.json"
 ]

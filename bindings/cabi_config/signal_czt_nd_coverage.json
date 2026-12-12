@@ -1,0 +1,982 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_m",
+        "m",
+        "has_w",
+        "w",
+        "has_a",
+        "a",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "a": "has_a",
+        "axis": "has_axis",
+        "m": "has_m",
+        "w": "has_w"
+      },
+      "procedure": "czt_into_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_czt_into_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "has_m",
+        "m",
+        "has_w",
+        "w",
+        "has_a",
+        "a",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "a": "interleaved_f64",
+        "w": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "a": "has_a",
+        "axis": "has_axis",
+        "m": "has_m",
+        "w": "has_w"
+      },
+      "procedure": "czt_into_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_czt_into_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "plan",
+        "x",
+        "y",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "czt_plan_into_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_czt_plan_into_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "plan",
+        "x",
+        "y",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "czt_plan_into_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_czt_plan_into_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_fn1",
+        "rank"
+      ],
+      "dimensions": {
+        "n_fn1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_into_complex_pair",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_fn1": {
+            "argument": "fn",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_fn1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fn": [
+          "n_fn1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_zoom_into_complex_pair"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_into_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_zoom_into_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_fn1",
+        "rank"
+      ],
+      "dimensions": {
+        "n_fn1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_into_real_pair",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_fn1": {
+            "argument": "fn",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_fn1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fn": [
+          "n_fn1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_zoom_into_real_pair"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "fn",
+        "has_m",
+        "m",
+        "has_fs",
+        "fs",
+        "has_endpoint",
+        "endpoint",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis",
+        "endpoint": "has_endpoint",
+        "fs": "has_fs",
+        "m": "has_m"
+      },
+      "procedure": "zoom_into_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_zoom_into_real_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "plan",
+        "x",
+        "y",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "zoom_plan_into_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_zoom_plan_into_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "plan",
+        "x",
+        "y",
+        "has_axis",
+        "axis",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "procedure": "zoom_plan_into_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_czt_nd_zoom_plan_into_real"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/generated/signal_czt_nd_bridge.f90",
+  "source_sha256": "449667bfaccb1e7311e3cbf96b7d80394466eb3fe2b5db2ec455c396c8856acd"
+}

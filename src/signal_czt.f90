@@ -76,7 +76,7 @@ module scifort_signal_czt
 
 contains
 
-    function czt_points(m, w, a, status) result(points)
+    recursive function czt_points(m, w, a, status) result(points)
         ! The CZT evaluates the z-transform at z(k) = a*w**(-k).
         integer, intent(in) :: m !! number of sample points on the spiral
         complex(dp), optional, intent(in) :: w !! successive inverse point ratio
@@ -119,13 +119,15 @@ contains
         if (present(status)) status = czt_status_success
     end function czt_points
 
-    pure logical function finite_complex(x) result(ok)
+    recursive pure logical function finite_complex(x) result(ok)
         complex(dp), intent(in) :: x !! complex number being checked
         ok = ieee_is_finite(real(x,dp)) .and. ieee_is_finite(aimag(x))
     end function finite_complex
 
-    function czt_complex(x, m, w, a, status) result(y)
-        complex(dp), intent(in) :: x(:) !! input vector
+    recursive function czt_complex(x, m, w, a, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! Optional m defaults to n and must be positive.
+        complex(dp), intent(in) :: x(:) !! shape (n); input vector
         integer, intent(in), optional :: m !! number of output points (default size(x))
         complex(dp), intent(in), optional :: w !! complex spiral ratio (default exp(-2*pi*i/m))
         complex(dp), intent(in), optional :: a !! complex starting point (default 1)
@@ -218,8 +220,10 @@ contains
         if (present(status)) status = czt_status_success
     end function czt_complex
 
-    function czt_real(x, m, w, a, status) result(y)
-        real(dp), intent(in) :: x(:) !! real input vector
+    recursive function czt_real(x, m, w, a, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! Optional m defaults to n and must be positive.
+        real(dp), intent(in) :: x(:) !! shape (n); real input vector
         integer, intent(in), optional :: m !! output count
         complex(dp), intent(in), optional :: w !! spiral ratio
         complex(dp), intent(in), optional :: a !! starting point
@@ -228,8 +232,10 @@ contains
         y = czt_complex(cmplx(x,0.0_dp,dp),m,w,a,status)
     end function czt_real
 
-    function zoom_fft_complex(x, fn, m, fs, endpoint, status) result(y)
-        complex(dp), intent(in) :: x(:) !! input vector
+    recursive function zoom_fft_complex(x, fn, m, fs, endpoint, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! Optional m defaults to n and must be positive.
+        complex(dp), intent(in) :: x(:) !! shape (n); input vector
         real(dp), intent(in) :: fn(2) !! first frequency and upper frequency limit
         integer, intent(in), optional :: m !! output count, default size(x)
         real(dp), intent(in), optional :: fs !! sampling frequency, default 2
@@ -261,8 +267,10 @@ contains
         y = czt_complex(x,m=count,w=w,a=a,status=status)
     end function zoom_fft_complex
 
-    function zoom_fft_real(x, fn, m, fs, endpoint, status) result(y)
-        real(dp), intent(in) :: x(:) !! input vector
+    recursive function zoom_fft_real(x, fn, m, fs, endpoint, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! Optional m defaults to n and must be positive.
+        real(dp), intent(in) :: x(:) !! shape (n); input vector
         real(dp), intent(in) :: fn(2) !! lower and upper frequencies
         integer, intent(in), optional :: m !! output count
         real(dp), intent(in), optional :: fs !! sampling frequency
@@ -272,8 +280,10 @@ contains
         y = zoom_fft_complex(cmplx(x,0.0_dp,dp),fn,m,fs,endpoint,status)
     end function zoom_fft_real
 
-    function zoom_fft_complex_scalar(x, fn, m, fs, endpoint, status) result(y)
-        complex(dp), intent(in) :: x(:) !! input vector
+    recursive function zoom_fft_complex_scalar(x, fn, m, fs, endpoint, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! Optional m defaults to n and must be positive.
+        complex(dp), intent(in) :: x(:) !! shape (n); input vector
         real(dp), intent(in) :: fn !! upper frequency with starting frequency zero
         integer, intent(in), optional :: m !! output count
         real(dp), intent(in), optional :: fs !! sampling frequency
@@ -283,8 +293,10 @@ contains
         y = zoom_fft_complex(x,[0.0_dp,fn],m,fs,endpoint,status)
     end function zoom_fft_complex_scalar
 
-    function zoom_fft_real_scalar(x, fn, m, fs, endpoint, status) result(y)
-        real(dp), intent(in) :: x(:) !! input vector
+    recursive function zoom_fft_real_scalar(x, fn, m, fs, endpoint, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! Optional m defaults to n and must be positive.
+        real(dp), intent(in) :: x(:) !! shape (n); input vector
         real(dp), intent(in) :: fn !! upper frequency with starting frequency zero
         integer, intent(in), optional :: m !! output count
         real(dp), intent(in), optional :: fs !! sampling frequency
@@ -295,7 +307,7 @@ contains
     end function zoom_fft_real_scalar
 
 
-    subroutine initialize_czt_plan(self, n, m, w, a, status)
+    recursive subroutine initialize_czt_plan(self, n, m, w, a, status)
         class(czt_plan), intent(inout) :: self !! transform plan being initialized
         integer, intent(in) :: n !! number of input samples
         integer, intent(in), optional :: m !! number of output samples (default n)
@@ -379,22 +391,22 @@ contains
         if (present(status)) status = czt_status_success
     end subroutine initialize_czt_plan
 
-    logical function czt_plan_is_valid(self) result(ok)
+    recursive logical function czt_plan_is_valid(self) result(ok)
         class(czt_plan), intent(in) :: self !! transform plan
         ok = self%ready
     end function czt_plan_is_valid
 
-    integer function czt_plan_input_length(self) result(n)
+    recursive integer function czt_plan_input_length(self) result(n)
         class(czt_plan), intent(in) :: self !! transform plan
         n = self%n
     end function czt_plan_input_length
 
-    integer function czt_plan_output_length(self) result(m)
+    recursive integer function czt_plan_output_length(self) result(m)
         class(czt_plan), intent(in) :: self !! transform plan
         m = self%m
     end function czt_plan_output_length
 
-    function czt_plan_points(self, status) result(z)
+    recursive function czt_plan_points(self, status) result(z)
         class(czt_plan), intent(in) :: self !! transform plan
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: z(:)
@@ -404,9 +416,11 @@ contains
         z = czt_points(self%m, self%w, self%a, status)
     end function czt_plan_points
 
-    function execute_czt_complex(self, x, status) result(y)
+    recursive function execute_czt_complex(self, x, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! The initialized plan requires n=self%input_length(); m=self%output_length().
         class(czt_plan), intent(in) :: self !! initialized transform plan
-        complex(dp), intent(in) :: x(:) !! input samples
+        complex(dp), intent(in) :: x(:) !! shape (n); input samples
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:), f(:)
         complex(dp) :: val, q
@@ -450,17 +464,22 @@ contains
         if (present(status)) status = czt_status_success
     end function execute_czt_complex
 
-    function execute_czt_real(self, x, status) result(y)
+    recursive function execute_czt_real(self, x, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! The initialized plan requires n=self%input_length(); m=self%output_length().
         class(czt_plan), intent(in) :: self !! initialized transform plan
-        real(dp), intent(in) :: x(:) !! input samples
+        real(dp), intent(in) :: x(:) !! shape (n); input samples
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:)
         y = self%execute_complex(cmplx(x,0.0_dp,dp),status)
     end function execute_czt_real
 
-    function execute_czt_complex_2d(self, x, axis, status) result(y)
+    recursive function execute_czt_complex_2d(self, x, axis, status) result(y)
+        !! n1=size(x,1)>=0; n2=size(x,2)>=0; axis is 1 (default) or 2.
+        !! size(x,axis)=self%input_length()>=1; other extents may be zero.
+        !! The result replaces the selected extent by self%output_length()>=1.
         class(czt_plan), intent(in) :: self !! initialized transform plan
-        complex(dp), intent(in) :: x(:,:) !! input channels, axis 1 or 2
+        complex(dp), intent(in) :: x(:,:) !! shape (n1,n2); input channels, axis 1 or 2
         integer, intent(in), optional :: axis !! transform axis, Fortran one-based
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:,:), segment(:)
@@ -502,16 +521,19 @@ contains
         if (present(status)) status = czt_status_success
     end function execute_czt_complex_2d
 
-    function execute_czt_real_2d(self, x, axis, status) result(y)
+    recursive function execute_czt_real_2d(self, x, axis, status) result(y)
+        !! n1=size(x,1)>=0; n2=size(x,2)>=0; axis is 1 (default) or 2.
+        !! size(x,axis)=self%input_length()>=1; other extents may be zero.
+        !! The result replaces the selected extent by self%output_length()>=1.
         class(czt_plan), intent(in) :: self !! initialized transform plan
-        real(dp), intent(in) :: x(:,:) !! input channels, axis 1 or 2
+        real(dp), intent(in) :: x(:,:) !! shape (n1,n2); input channels, axis 1 or 2
         integer, intent(in), optional :: axis !! transform axis, Fortran one-based
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:,:)
         y = self%execute_complex_2d(cmplx(x,0.0_dp,dp),axis,status)
     end function execute_czt_real_2d
 
-    subroutine initialize_zoom_plan_pair(self, n, fn, m, fs, endpoint, status)
+    recursive subroutine initialize_zoom_plan_pair(self, n, fn, m, fs, endpoint, status)
         class(zoom_fft_plan), intent(inout) :: self !! zoom plan
         integer, intent(in) :: n !! input length
         real(dp), intent(in) :: fn(2) !! start and end frequencies
@@ -548,7 +570,7 @@ contains
         if (present(status)) status = stat
     end subroutine initialize_zoom_plan_pair
 
-    subroutine initialize_zoom_plan_scalar(self, n, fn, m, fs, endpoint, status)
+    recursive subroutine initialize_zoom_plan_scalar(self, n, fn, m, fs, endpoint, status)
         class(zoom_fft_plan), intent(inout) :: self !! zoom plan
         integer, intent(in) :: n !! input length
         real(dp), intent(in) :: fn !! upper frequency, lower is zero
@@ -559,22 +581,22 @@ contains
         call self%initialize_pair(n,[0.0_dp,fn],m,fs,endpoint,status)
     end subroutine initialize_zoom_plan_scalar
 
-    logical function zoom_plan_is_valid(self) result(ok)
+    recursive logical function zoom_plan_is_valid(self) result(ok)
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
         ok = self%czt_kernel%is_valid()
     end function zoom_plan_is_valid
 
-    integer function zoom_plan_input_length(self) result(n)
+    recursive integer function zoom_plan_input_length(self) result(n)
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
         n = self%czt_kernel%input_length()
     end function zoom_plan_input_length
 
-    integer function zoom_plan_output_length(self) result(m)
+    recursive integer function zoom_plan_output_length(self) result(m)
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
         m = self%czt_kernel%output_length()
     end function zoom_plan_output_length
 
-    function zoom_plan_frequencies(self) result(frequencies)
+    recursive function zoom_plan_frequencies(self) result(frequencies)
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
         real(dp), allocatable :: frequencies(:)
         integer :: k, n
@@ -586,34 +608,44 @@ contains
         end do
     end function zoom_plan_frequencies
 
-    function execute_zoom_complex(self, x, status) result(y)
+    recursive function execute_zoom_complex(self, x, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! The initialized plan requires n=self%input_length(); m=self%output_length().
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
-        complex(dp), intent(in) :: x(:) !! input samples
+        complex(dp), intent(in) :: x(:) !! shape (n); input samples
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:)
         y = self%czt_kernel%transform(x,status)
     end function execute_zoom_complex
 
-    function execute_zoom_real(self, x, status) result(y)
+    recursive function execute_zoom_real(self, x, status) result(y)
+        !! n=size(x)>=1; successful result length is the selected output count m.
+        !! The initialized plan requires n=self%input_length(); m=self%output_length().
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
-        real(dp), intent(in) :: x(:) !! input samples
+        real(dp), intent(in) :: x(:) !! shape (n); input samples
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:)
         y = self%czt_kernel%transform(x,status)
     end function execute_zoom_real
 
-    function execute_zoom_complex_2d(self, x, axis, status) result(y)
+    recursive function execute_zoom_complex_2d(self, x, axis, status) result(y)
+        !! n1=size(x,1)>=0; n2=size(x,2)>=0; axis is 1 (default) or 2.
+        !! size(x,axis)=self%input_length()>=1; other extents may be zero.
+        !! The result replaces the selected extent by self%output_length()>=1.
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
-        complex(dp), intent(in) :: x(:,:) !! complex input channels
+        complex(dp), intent(in) :: x(:,:) !! shape (n1,n2); complex input channels
         integer, intent(in), optional :: axis !! Fortran one-based transform axis
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:,:)
         y = self%czt_kernel%transform(x,axis,status)
     end function execute_zoom_complex_2d
 
-    function execute_zoom_real_2d(self, x, axis, status) result(y)
+    recursive function execute_zoom_real_2d(self, x, axis, status) result(y)
+        !! n1=size(x,1)>=0; n2=size(x,2)>=0; axis is 1 (default) or 2.
+        !! size(x,axis)=self%input_length()>=1; other extents may be zero.
+        !! The result replaces the selected extent by self%output_length()>=1.
         class(zoom_fft_plan), intent(in) :: self !! zoom plan
-        real(dp), intent(in) :: x(:,:) !! real input channels
+        real(dp), intent(in) :: x(:,:) !! shape (n1,n2); real input channels
         integer, intent(in), optional :: axis !! Fortran one-based transform axis
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: y(:,:)

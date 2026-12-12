@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3913,
+    "array_adapters": 3953,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5215,
-    "python": 5105,
+    "exports": 5259,
+    "python": 5145,
     "scalar": 1192
   },
   "procedures": [
@@ -8808,6 +8808,58 @@
       "python": "crystalball.sf",
       "scalar": "scifort_crystalball_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_czt_create_plan",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "czt_create",
+      "python": "czt_plan_ownership.czt_create"
+    },
+    {
+      "array_adapter": "scifort_czt_destroy_plan",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "czt_destroy",
+      "python": "czt_plan_ownership.czt_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "fb_owned_box_czt",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "fb_owned_box_zoom",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "fb_owned_type_czt",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "fb_owned_type_zoom",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_zoom_create_plan",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "zoom_create",
+      "python": "czt_plan_ownership.zoom_create"
+    },
+    {
+      "array_adapter": "scifort_zoom_destroy_plan",
+      "module": "scifort_czt_plan_ownership",
+      "procedure": "zoom_destroy",
+      "python": "czt_plan_ownership.zoom_destroy"
     },
     {
       "array_adapter": "scifort_invwishart_logpdf_batch_f64",
@@ -29021,6 +29073,222 @@
       "module": "scifort_signal_convolution_nd_bridge",
       "procedure": "correlate_nd_rr",
       "python": "signal_convolution_nd.correlate_nd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_complex",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_complex",
+      "python": "signal_czt.czt_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_initialize",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_initialize",
+      "python": "signal_czt.czt_plan_initialize"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_input_length",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_input_length",
+      "python": "signal_czt.czt_plan_input_length"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_is_valid",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_is_valid",
+      "python": "signal_czt.czt_plan_is_valid"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_output_length",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_output_length",
+      "python": "signal_czt.czt_plan_output_length"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_points",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_points",
+      "python": "signal_czt.czt_plan_points"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_transform_complex",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_transform_complex",
+      "python": "signal_czt.czt_plan_transform_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_transform_complex_2d",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_transform_complex_2d",
+      "python": "signal_czt.czt_plan_transform_complex_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_transform_real",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_transform_real",
+      "python": "signal_czt.czt_plan_transform_real"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_plan_transform_real_2d",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_plan_transform_real_2d",
+      "python": "signal_czt.czt_plan_transform_real_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_points",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_points",
+      "python": "signal_czt.czt_points"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_czt_real",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "czt_real",
+      "python": "signal_czt.czt_real"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_fft_complex",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_fft_complex",
+      "python": "signal_czt.zoom_fft_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_fft_complex_scalar",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_fft_complex_scalar",
+      "python": "signal_czt.zoom_fft_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_fft_real",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_fft_real",
+      "python": "signal_czt.zoom_fft_real"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_fft_real_scalar",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_fft_real_scalar",
+      "python": "signal_czt.zoom_fft_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_frequencies",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_frequencies",
+      "python": "signal_czt.zoom_plan_frequencies"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_initialize_pair",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_initialize_pair",
+      "python": "signal_czt.zoom_plan_initialize_pair"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_initialize_scalar",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_initialize_scalar",
+      "python": "signal_czt.zoom_plan_initialize_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_input_length",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_input_length",
+      "python": "signal_czt.zoom_plan_input_length"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_is_valid",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_is_valid",
+      "python": "signal_czt.zoom_plan_is_valid"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_output_length",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_output_length",
+      "python": "signal_czt.zoom_plan_output_length"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_transform_complex",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_transform_complex",
+      "python": "signal_czt.zoom_plan_transform_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_transform_complex_2d",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_transform_complex_2d",
+      "python": "signal_czt.zoom_plan_transform_complex_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_transform_real",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_transform_real",
+      "python": "signal_czt.zoom_plan_transform_real"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_zoom_plan_transform_real_2d",
+      "module": "scifort_signal_czt_bridge",
+      "procedure": "zoom_plan_transform_real_2d",
+      "python": "signal_czt.zoom_plan_transform_real_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_czt_into_complex",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "czt_into_complex",
+      "python": "signal_czt_nd.czt_into_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_czt_into_real",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "czt_into_real",
+      "python": "signal_czt_nd.czt_into_real"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_czt_plan_into_complex",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "czt_plan_into_complex",
+      "python": "signal_czt_nd.czt_plan_into_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_czt_plan_into_real",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "czt_plan_into_real",
+      "python": "signal_czt_nd.czt_plan_into_real"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_zoom_into_complex_pair",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "zoom_into_complex_pair",
+      "python": "signal_czt_nd.zoom_into_complex_pair"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_zoom_into_complex_scalar",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "zoom_into_complex_scalar",
+      "python": "signal_czt_nd.zoom_into_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_zoom_into_real_pair",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "zoom_into_real_pair",
+      "python": "signal_czt_nd.zoom_into_real_pair"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_zoom_into_real_scalar",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "zoom_into_real_scalar",
+      "python": "signal_czt_nd.zoom_into_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_zoom_plan_into_complex",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "zoom_plan_into_complex",
+      "python": "signal_czt_nd.zoom_plan_into_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_czt_nd_zoom_plan_into_real",
+      "module": "scifort_signal_czt_nd_bridge",
+      "procedure": "zoom_plan_into_real",
+      "python": "signal_czt_nd.zoom_plan_into_real"
     },
     {
       "array_adapter": "scifort_signal_design_butter_scalar",

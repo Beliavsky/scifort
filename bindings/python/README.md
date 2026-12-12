@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [CZT and zoom-FFT interfaces](../../docs/czt_c_api.md) provide 36 generated
+numerical methods, four plan lifecycle methods and Python array/axis conveniences
+with reusable caller-owned plans.
+
 The [control, peak and waveform interfaces](../../docs/signal_tools_c_api.md)
 add 27 generated raw methods and 17 `api.signal` conveniences for pole placement,
 partial fractions, root grouping, peaks, chirps, Gaussian/periodic waves and impulses.

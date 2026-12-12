@@ -34244,6 +34244,172 @@
           "extents": "shape"
         }
       }
+    },
+    "czt_plan_ownership": {
+      "manifests": [
+        "bindings/cabi_config/czt_plan_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "signal_czt": {
+      "manifests": [
+        "bindings/cabi_config/signal_czt.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "czt_complex": {
+          "n_value1": 0
+        },
+        "czt_real": {
+          "n_value1": 0
+        },
+        "zoom_fft_complex": {
+          "n_value1": 0
+        },
+        "zoom_fft_real": {
+          "n_value1": 0
+        },
+        "zoom_fft_complex_scalar": {
+          "n_value1": 0
+        },
+        "zoom_fft_real_scalar": {
+          "n_value1": 0
+        },
+        "czt_points": {
+          "n_value1": 0
+        },
+        "czt_plan_transform_complex": {
+          "n_value1": 0
+        },
+        "czt_plan_transform_real": {
+          "n_value1": 0
+        },
+        "czt_plan_transform_complex_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "czt_plan_transform_real_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "czt_plan_points": {
+          "n_value1": 0
+        },
+        "zoom_plan_transform_complex": {
+          "n_value1": 0
+        },
+        "zoom_plan_transform_real": {
+          "n_value1": 0
+        },
+        "zoom_plan_transform_complex_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "zoom_plan_transform_real_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "zoom_plan_frequencies": {
+          "n_value1": 0
+        }
+      },
+      "input_names": {
+        "czt_plan_transform_complex": {
+          "self": "plan"
+        },
+        "czt_plan_transform_real": {
+          "self": "plan"
+        },
+        "czt_plan_transform_complex_2d": {
+          "self": "plan"
+        },
+        "czt_plan_transform_real_2d": {
+          "self": "plan"
+        },
+        "czt_plan_initialize": {
+          "self": "plan"
+        },
+        "czt_plan_points": {
+          "self": "plan"
+        },
+        "czt_plan_is_valid": {
+          "self": "plan"
+        },
+        "czt_plan_input_length": {
+          "self": "plan"
+        },
+        "czt_plan_output_length": {
+          "self": "plan"
+        },
+        "zoom_plan_initialize_pair": {
+          "self": "plan"
+        },
+        "zoom_plan_initialize_scalar": {
+          "self": "plan"
+        },
+        "zoom_plan_transform_complex": {
+          "self": "plan"
+        },
+        "zoom_plan_transform_real": {
+          "self": "plan"
+        },
+        "zoom_plan_transform_complex_2d": {
+          "self": "plan"
+        },
+        "zoom_plan_transform_real_2d": {
+          "self": "plan"
+        },
+        "zoom_plan_frequencies": {
+          "self": "plan"
+        },
+        "zoom_plan_is_valid": {
+          "self": "plan"
+        },
+        "zoom_plan_input_length": {
+          "self": "plan"
+        },
+        "zoom_plan_output_length": {
+          "self": "plan"
+        }
+      }
+    },
+    "signal_czt_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_czt_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "czt_into_real": {
+          "n_y": 0
+        },
+        "czt_into_complex": {
+          "n_y": 0
+        },
+        "czt_plan_into_real": {
+          "n_y": 0
+        },
+        "czt_plan_into_complex": {
+          "n_y": 0
+        },
+        "zoom_into_real_pair": {
+          "n_y": 0
+        },
+        "zoom_into_complex_pair": {
+          "n_y": 0
+        },
+        "zoom_into_real_scalar": {
+          "n_y": 0
+        },
+        "zoom_into_complex_scalar": {
+          "n_y": 0
+        },
+        "zoom_plan_into_real": {
+          "n_y": 0
+        },
+        "zoom_plan_into_complex": {
+          "n_y": 0
+        }
+      }
     }
   },
   "reduction_facades": {

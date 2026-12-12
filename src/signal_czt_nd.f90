@@ -29,9 +29,12 @@ module scifort_signal_czt_nd
 
 contains
 
-    subroutine check_dimensions(in_dims, out_dims, axis, m, ax, status)
-        integer, intent(in) :: in_dims(:) !! input shape, Fortran ordering
-        integer, intent(in) :: out_dims(:) !! output shape, Fortran ordering
+    recursive subroutine check_dimensions(in_dims, out_dims, axis, m, ax, status)
+        !! r=size(in_dims)=size(out_dims), 1<=r<=15; extents are nonnegative.
+        !! The selected positive/negative axis is in range; its extents are positive.
+        !! Unselected input/output extents match; m, when present, matches the output axis.
+        integer, intent(in) :: in_dims(:) !! shape (r); input shape, Fortran ordering
+        integer, intent(in) :: out_dims(:) !! shape (r); output shape, Fortran ordering
         integer, intent(in), optional :: axis !! 1-based or negative signal axis, default last
         integer, intent(in), optional :: m !! requested number of transformed samples
         integer, intent(out) :: ax !! normalized positive signal axis
@@ -59,9 +62,11 @@ contains
         status = czt_status_success
     end subroutine check_dimensions
 
-    subroutine flatten_real(x, v)
-        real(dp), intent(in) :: x(..) !! input array, rank 1 through 15
-        complex(dp), allocatable, intent(out) :: v(:) !! contiguous Fortran-order copy
+    recursive subroutine flatten_real(x, v)
+        !! dims=shape(x); r=rank(x) is 1..15; nv=size(x)>=0.
+        !! The allocated v result has nv entries in Fortran element order.
+        real(dp), intent(in) :: x(..) !! shape (dims); input array, rank 1 through 15
+        complex(dp), allocatable, intent(out) :: v(:) !! shape (nv); contiguous Fortran-order copy
         select rank(x)
         rank (1)
             v = cmplx(reshape(x,[size(x)]),0.0_dp,dp)
@@ -98,9 +103,11 @@ contains
         end select
     end subroutine flatten_real
 
-    subroutine flatten_complex(x, v)
-        complex(dp), intent(in) :: x(..) !! input array, rank 1 through 15
-        complex(dp), allocatable, intent(out) :: v(:) !! contiguous Fortran-order copy
+    recursive subroutine flatten_complex(x, v)
+        !! dims=shape(x); r=rank(x) is 1..15; nv=size(x)>=0.
+        !! The allocated v result has nv entries in Fortran element order.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input array, rank 1 through 15
+        complex(dp), allocatable, intent(out) :: v(:) !! shape (nv); contiguous Fortran-order copy
         select rank(x)
         rank (1)
             v = reshape(x,[size(x)])
@@ -137,9 +144,10 @@ contains
         end select
     end subroutine flatten_complex
 
-    subroutine scatter_complex(y, v)
-        complex(dp), intent(inout) :: y(..) !! output written only after success
-        complex(dp), intent(in) :: v(:) !! fully computed flat output
+    recursive subroutine scatter_complex(y, v)
+        !! dims=shape(y); rank(y) is 1..15; nv=size(y)=size(v)>=0.
+        complex(dp), intent(inout) :: y(..) !! shape (dims); output written only after success
+        complex(dp), intent(in) :: v(:) !! shape (nv); fully computed flat output
         select rank(y)
         rank (1)
             y = reshape(v,shape(y))
@@ -176,10 +184,14 @@ contains
         end select
     end subroutine scatter_complex
 
-    subroutine transform_lanes(src, dst, in_dims, ax, status, cplan, zplan)
-        complex(dp), intent(in) :: src(:) !! flat Fortran-order input
-        complex(dp), intent(out) :: dst(:) !! flat staged output
-        integer, intent(in) :: in_dims(:) !! input shape, rank 1 through 15
+    recursive subroutine transform_lanes(src, dst, in_dims, ax, status, cplan, zplan)
+        !! 1<=r=size(in_dims)<=15; 1<=ax<=r; input axis length nx=in_dims(ax)>=1.
+        !! ns=product(in_dims)=size(src); other input extents may be zero.
+        !! nd=size(dst) replaces nx by the selected plan output length in that product.
+        !! Exactly one of cplan and zplan is supplied and initialized for nx input samples.
+        complex(dp), intent(in) :: src(:) !! shape (ns); flat Fortran-order input
+        complex(dp), intent(out) :: dst(:) !! shape (nd); flat staged output
+        integer, intent(in) :: in_dims(:) !! shape (r); input shape, rank 1 through 15
         integer, intent(in) :: ax !! positive transform axis
         integer, intent(out) :: status !! status of first unsuccessful lane
         type(czt_plan), intent(in), optional :: cplan !! optional prepared CZT plan
@@ -228,10 +240,14 @@ contains
         status = czt_status_success
     end subroutine transform_lanes
 
-    subroutine czt_plan_into_complex(plan, x, y, axis, status)
+    recursive subroutine czt_plan_into_complex(plan, x, y, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! size(x,ax)=plan%input_length(); size(y,ax)=plan%output_length().
         type(czt_plan), intent(in) :: plan !! reusable, initialized chirp-Z plan
-        complex(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! caller-provided complex output
+        complex(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); caller-provided complex output
         integer, intent(in), optional :: axis !! 1-based or negative signal axis, default last
         integer, intent(out), optional :: status !! success or first lane failure
         complex(dp), allocatable :: src(:), dst(:)
@@ -248,10 +264,14 @@ contains
         if (present(status)) status = st
     end subroutine czt_plan_into_complex
 
-    subroutine czt_plan_into_real(plan, x, y, axis, status)
+    recursive subroutine czt_plan_into_real(plan, x, y, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! size(x,ax)=plan%input_length(); size(y,ax)=plan%output_length().
         type(czt_plan), intent(in) :: plan !! reusable, initialized chirp-Z plan
-        real(dp), intent(in) :: x(..) !! real input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! caller-provided complex output
+        real(dp), intent(in) :: x(..) !! shape (dims); real input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); caller-provided complex output
         integer, intent(in), optional :: axis !! 1-based or negative signal axis, default last
         integer, intent(out), optional :: status !! success or first lane failure
         complex(dp), allocatable :: src(:), dst(:)
@@ -268,10 +288,14 @@ contains
         if (present(status)) status = st
     end subroutine czt_plan_into_real
 
-    subroutine zoom_plan_into_complex(plan, x, y, axis, status)
+    recursive subroutine zoom_plan_into_complex(plan, x, y, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! size(x,ax)=plan%input_length(); size(y,ax)=plan%output_length().
         type(zoom_fft_plan), intent(in) :: plan !! reusable, initialized zoom FFT plan
-        complex(dp), intent(in) :: x(..) !! complex signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! caller-provided complex output
+        complex(dp), intent(in) :: x(..) !! shape (dims); complex signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); caller-provided complex output
         integer, intent(in), optional :: axis !! 1-based or negative signal axis, default last
         integer, intent(out), optional :: status !! success or first lane failure
         complex(dp), allocatable :: src(:), dst(:)
@@ -288,10 +312,14 @@ contains
         if (present(status)) status = st
     end subroutine zoom_plan_into_complex
 
-    subroutine zoom_plan_into_real(plan, x, y, axis, status)
+    recursive subroutine zoom_plan_into_real(plan, x, y, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! size(x,ax)=plan%input_length(); size(y,ax)=plan%output_length().
         type(zoom_fft_plan), intent(in) :: plan !! reusable, initialized zoom FFT plan
-        real(dp), intent(in) :: x(..) !! real signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! caller-provided complex output
+        real(dp), intent(in) :: x(..) !! shape (dims); real signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); caller-provided complex output
         integer, intent(in), optional :: axis !! 1-based or negative signal axis, default last
         integer, intent(out), optional :: status !! success or first lane failure
         complex(dp), allocatable :: src(:), dst(:)
@@ -308,9 +336,13 @@ contains
         if (present(status)) status = st
     end subroutine zoom_plan_into_real
 
-    subroutine czt_into_real(x, y, m, w, a, axis, status)
-        real(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! complex output, unchanged on error
+    recursive subroutine czt_into_real(x, y, m, w, a, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! The output axis equals m when supplied, otherwise the input axis length.
+        real(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); complex output, unchanged on error
         integer, intent(in), optional :: m !! output length; default input-axis length
         complex(dp), intent(in), optional :: w !! CZT spiral ratio, default unit circle
         complex(dp), intent(in), optional :: a !! first spiral point, default one
@@ -331,9 +363,13 @@ contains
         if (present(status)) status = st
     end subroutine czt_into_real
 
-    subroutine czt_into_complex(x, y, m, w, a, axis, status)
-        complex(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! complex output, unchanged on error
+    recursive subroutine czt_into_complex(x, y, m, w, a, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! The output axis equals m when supplied, otherwise the input axis length.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); complex output, unchanged on error
         integer, intent(in), optional :: m !! output length; default input-axis length
         complex(dp), intent(in), optional :: w !! CZT spiral ratio, default unit circle
         complex(dp), intent(in), optional :: a !! first spiral point, default one
@@ -354,9 +390,13 @@ contains
         if (present(status)) status = st
     end subroutine czt_into_complex
 
-    subroutine zoom_into_real_pair(x, y, fn, m, fs, endpoint, axis, status)
-        real(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! complex output, unchanged on error
+    recursive subroutine zoom_into_real_pair(x, y, fn, m, fs, endpoint, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! The output axis equals m when supplied, otherwise the input axis length.
+        real(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); complex output, unchanged on error
         real(dp), intent(in) :: fn(2) !! first and upper frequencies
         integer, intent(in), optional :: m !! output length; default input-axis length
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
@@ -378,9 +418,13 @@ contains
         if (present(status)) status = st
     end subroutine zoom_into_real_pair
 
-    subroutine zoom_into_real_scalar(x, y, fn, m, fs, endpoint, axis, status)
-        real(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! complex output, unchanged on error
+    recursive subroutine zoom_into_real_scalar(x, y, fn, m, fs, endpoint, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! The output axis equals m when supplied, otherwise the input axis length.
+        real(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); complex output, unchanged on error
         real(dp), intent(in) :: fn !! upper frequency, starting at zero
         integer, intent(in), optional :: m !! output length; default input-axis length
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
@@ -402,9 +446,13 @@ contains
         if (present(status)) status = st
     end subroutine zoom_into_real_scalar
 
-    subroutine zoom_into_complex_pair(x, y, fn, m, fs, endpoint, axis, status)
-        complex(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! complex output, unchanged on error
+    recursive subroutine zoom_into_complex_pair(x, y, fn, m, fs, endpoint, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! The output axis equals m when supplied, otherwise the input axis length.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); complex output, unchanged on error
         real(dp), intent(in) :: fn(2) !! first and upper frequencies
         integer, intent(in), optional :: m !! output length; default input-axis length
         real(dp), intent(in), optional :: fs !! sampling rate, default 2
@@ -426,9 +474,13 @@ contains
         if (present(status)) status = st
     end subroutine zoom_into_complex_pair
 
-    subroutine zoom_into_complex_scalar(x, y, fn, m, fs, endpoint, axis, status)
-        complex(dp), intent(in) :: x(..) !! input signals, rank 1 through 15
-        complex(dp), intent(inout) :: y(..) !! complex output, unchanged on error
+    recursive subroutine zoom_into_complex_scalar(x, y, fn, m, fs, endpoint, axis, status)
+        !! dims=shape(x); r=rank(x)=rank(y) is 1..15; all extents are nonnegative.
+        !! ax is the normalized axis: a negative axis adds r+1; default ax=r; size(x,ax)>=1.
+        !! out_dims equals dims outside that axis; unselected extents may be zero.
+        !! The output axis equals m when supplied, otherwise the input axis length.
+        complex(dp), intent(in) :: x(..) !! shape (dims); input signals, rank 1 through 15
+        complex(dp), intent(inout) :: y(..) !! shape (out_dims); complex output, unchanged on error
         real(dp), intent(in) :: fn !! upper frequency, starting at zero
         integer, intent(in), optional :: m !! output length; default input-axis length
         real(dp), intent(in), optional :: fs !! sampling rate, default 2

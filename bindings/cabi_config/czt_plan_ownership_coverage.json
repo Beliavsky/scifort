@@ -1,0 +1,149 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_czt_create_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_czt_destroy_plan",
+          "type": "czt_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "czt_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_czt_destroy_plan"
+      ]
+    },
+    {
+      "procedure": "fb_owned_box_czt",
+      "reason": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_zoom",
+      "reason": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_czt",
+      "reason": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_zoom",
+      "reason": "Internal Fortran ownership type; C carries an opaque plan handle.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zoom_create_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_zoom_destroy_plan",
+          "type": "zoom_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "zoom_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zoom_destroy_plan"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/czt_plan_ownership.f90",
+  "source_sha256": "72fbb21e2736a358e0f30817fabf166e9302c8a58f9c074ff58cabbe3015802e"
+}

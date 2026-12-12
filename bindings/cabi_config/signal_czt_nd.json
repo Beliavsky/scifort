@@ -1,0 +1,732 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_czt_nd_bridge.f90",
+  "module": "scifort_signal_czt_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_czt_nd",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_CZT_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "czt_into_real": {
+      "symbol": "scifort_signal_czt_nd_czt_into_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_into_real.",
+      "argument_docs": {
+        "x": "input signals, rank 1 through 15",
+        "y": "complex output, unchanged on error",
+        "m": "output length; default input-axis length",
+        "w": "CZT spiral ratio, default unit circle",
+        "a": "first spiral point, default one",
+        "axis": "one-based or negative axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_m": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_a": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "w": "has_w",
+        "a": "has_a",
+        "axis": "has_axis"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "czt_into_complex": {
+      "symbol": "scifort_signal_czt_nd_czt_into_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_into_complex.",
+      "argument_docs": {
+        "x": "input signals, rank 1 through 15",
+        "y": "complex output, unchanged on error",
+        "m": "output length; default input-axis length",
+        "w": "CZT spiral ratio, default unit circle",
+        "a": "first spiral point, default one",
+        "axis": "one-based or negative axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_m": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_a": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "w": "has_w",
+        "a": "has_a",
+        "axis": "has_axis"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "czt_plan_into_real": {
+      "symbol": "scifort_signal_czt_nd_czt_plan_into_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_plan_into_real.",
+      "argument_docs": {
+        "plan": "reusable, initialized chirp-Z plan",
+        "x": "real input signals, rank 1 through 15",
+        "y": "caller-provided complex output",
+        "axis": "1-based or negative signal axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "czt_plan_into_complex": {
+      "symbol": "scifort_signal_czt_nd_czt_plan_into_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_plan_into_complex.",
+      "argument_docs": {
+        "plan": "reusable, initialized chirp-Z plan",
+        "x": "input signals, rank 1 through 15",
+        "y": "caller-provided complex output",
+        "axis": "1-based or negative signal axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "zoom_into_real_pair": {
+      "symbol": "scifort_signal_czt_nd_zoom_into_real_pair",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_fn1",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "fn": [
+          "n_fn1"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_into_real_pair.",
+      "argument_docs": {
+        "x": "input signals, rank 1 through 15",
+        "y": "complex output, unchanged on error",
+        "fn": "first and upper frequencies",
+        "m": "output length; default input-axis length",
+        "fs": "sampling rate, default 2",
+        "endpoint": "include upper endpoint, default false",
+        "axis": "one-based or negative axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint",
+        "axis": "has_axis"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "zoom_into_complex_pair": {
+      "symbol": "scifort_signal_czt_nd_zoom_into_complex_pair",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_fn1",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "fn": [
+          "n_fn1"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_into_complex_pair.",
+      "argument_docs": {
+        "x": "input signals, rank 1 through 15",
+        "y": "complex output, unchanged on error",
+        "fn": "first and upper frequencies",
+        "m": "output length; default input-axis length",
+        "fs": "sampling rate, default 2",
+        "endpoint": "include upper endpoint, default false",
+        "axis": "one-based or negative axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint",
+        "axis": "has_axis"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "zoom_into_real_scalar": {
+      "symbol": "scifort_signal_czt_nd_zoom_into_real_scalar",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_into_real_scalar.",
+      "argument_docs": {
+        "x": "input signals, rank 1 through 15",
+        "y": "complex output, unchanged on error",
+        "fn": "upper frequency, starting at zero",
+        "m": "output length; default input-axis length",
+        "fs": "sampling rate, default 2",
+        "endpoint": "include upper endpoint, default false",
+        "axis": "one-based or negative axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint",
+        "axis": "has_axis"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "zoom_into_complex_scalar": {
+      "symbol": "scifort_signal_czt_nd_zoom_into_complex_scalar",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_into_complex_scalar.",
+      "argument_docs": {
+        "x": "input signals, rank 1 through 15",
+        "y": "complex output, unchanged on error",
+        "fn": "upper frequency, starting at zero",
+        "m": "output length; default input-axis length",
+        "fs": "sampling rate, default 2",
+        "endpoint": "include upper endpoint, default false",
+        "axis": "one-based or negative axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint",
+        "axis": "has_axis"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "zoom_plan_into_real": {
+      "symbol": "scifort_signal_czt_nd_zoom_plan_into_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_plan_into_real.",
+      "argument_docs": {
+        "plan": "reusable, initialized zoom FFT plan",
+        "x": "real signals, rank 1 through 15",
+        "y": "caller-provided complex output",
+        "axis": "1-based or negative signal axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "zoom_plan_into_complex": {
+      "symbol": "scifort_signal_czt_nd_zoom_plan_into_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank"
+        ],
+        "y_shape": [
+          "rank"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_plan_into_complex.",
+      "argument_docs": {
+        "plan": "reusable, initialized zoom FFT plan",
+        "x": "complex signals, rank 1 through 15",
+        "y": "caller-provided complex output",
+        "axis": "1-based or negative signal axis, default last",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "x_shape": "input extents in Fortran axis order",
+        "y_shape": "output extents in Fortran axis order",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller dimension or exact result extent",
+    "n_y": "caller dimension or exact result extent",
+    "rank": "caller dimension or exact result extent",
+    "n_fn1": "caller dimension or exact result extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/czt_plan_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_czt_nd_generated.f90",
+    "header": "include/scifort_generated_signal_czt_nd.h",
+    "coverage": "bindings/cabi_config/signal_czt_nd_coverage.json",
+    "shape_documentation": "docs/signal_czt_nd_shapes.md"
+  }
+}

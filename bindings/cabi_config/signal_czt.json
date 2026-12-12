@@ -1,0 +1,1044 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_czt_bridge.f90",
+  "module": "scifort_signal_czt_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_czt",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_CZT_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "czt_complex": {
+      "symbol": "scifort_signal_czt_czt_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_complex.",
+      "argument_docs": {
+        "x": "input vector",
+        "m": "number of output points (default size(x))",
+        "w": "complex spiral ratio (default exp(-2*pi*i/m))",
+        "a": "complex starting point (default 1)",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_m": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "w": "has_w",
+        "a": "has_a"
+      }
+    },
+    "czt_real": {
+      "symbol": "scifort_signal_czt_czt_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_real.",
+      "argument_docs": {
+        "x": "real input vector",
+        "m": "output count",
+        "w": "spiral ratio",
+        "a": "starting point",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_m": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "w": "has_w",
+        "a": "has_a"
+      }
+    },
+    "zoom_fft_complex": {
+      "symbol": "scifort_signal_czt_zoom_fft_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_fn1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "fn": [
+          "n_fn1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_fft_complex.",
+      "argument_docs": {
+        "x": "input vector",
+        "fn": "first frequency and upper frequency limit",
+        "m": "output count, default size(x)",
+        "fs": "sampling frequency, default 2",
+        "endpoint": "include fn(2), default false",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "zoom_fft_real": {
+      "symbol": "scifort_signal_czt_zoom_fft_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_fn1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "fn": [
+          "n_fn1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_fft_real.",
+      "argument_docs": {
+        "x": "input vector",
+        "fn": "lower and upper frequencies",
+        "m": "output count",
+        "fs": "sampling frequency",
+        "endpoint": "include upper endpoint",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "zoom_fft_complex_scalar": {
+      "symbol": "scifort_signal_czt_zoom_fft_complex_scalar",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_fft_complex_scalar.",
+      "argument_docs": {
+        "x": "input vector",
+        "fn": "upper frequency with starting frequency zero",
+        "m": "output count",
+        "fs": "sampling frequency",
+        "endpoint": "include upper endpoint",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "zoom_fft_real_scalar": {
+      "symbol": "scifort_signal_czt_zoom_fft_real_scalar",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_fft_real_scalar.",
+      "argument_docs": {
+        "x": "input vector",
+        "fn": "upper frequency with starting frequency zero",
+        "m": "output count",
+        "fs": "sampling frequency",
+        "endpoint": "include upper endpoint",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "czt_points": {
+      "symbol": "scifort_signal_czt_czt_points",
+      "dimensions": [
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_points.",
+      "argument_docs": {
+        "m": "number of sample points on the spiral",
+        "w": "successive inverse point ratio",
+        "a": "starting point, default 1",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_w": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "w": "has_w",
+        "a": "has_a"
+      }
+    },
+    "czt_plan_transform_complex": {
+      "symbol": "scifort_signal_czt_czt_plan_transform_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_czt_complex.",
+      "argument_docs": {
+        "self": "initialized transform plan",
+        "x": "input samples",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_transform_real": {
+      "symbol": "scifort_signal_czt_czt_plan_transform_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_czt_real.",
+      "argument_docs": {
+        "self": "initialized transform plan",
+        "x": "input samples",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_transform_complex_2d": {
+      "symbol": "scifort_signal_czt_czt_plan_transform_complex_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_czt_complex_2d.",
+      "argument_docs": {
+        "self": "initialized transform plan",
+        "x": "input channels, axis 1 or 2",
+        "axis": "transform axis, Fortran one-based",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_transform_real_2d": {
+      "symbol": "scifort_signal_czt_czt_plan_transform_real_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_czt_real_2d.",
+      "argument_docs": {
+        "self": "initialized transform plan",
+        "x": "input channels, axis 1 or 2",
+        "axis": "transform axis, Fortran one-based",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_initialize": {
+      "symbol": "scifort_signal_czt_czt_plan_initialize",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native initialize_czt_plan.",
+      "argument_docs": {
+        "self": "transform plan being initialized",
+        "n": "number of input samples",
+        "m": "number of output samples (default n)",
+        "w": "spiral ratio",
+        "a": "spiral starting point",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "has_m": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_a": "zero absent; one present"
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "m": "has_m",
+        "w": "has_w",
+        "a": "has_a"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_points": {
+      "symbol": "scifort_signal_czt_czt_plan_points",
+      "dimensions": [
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_plan_points.",
+      "argument_docs": {
+        "self": "transform plan",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_is_valid": {
+      "symbol": "scifort_signal_czt_czt_plan_is_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_plan_is_valid.",
+      "argument_docs": {
+        "self": "transform plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_input_length": {
+      "symbol": "scifort_signal_czt_czt_plan_input_length",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_plan_input_length.",
+      "argument_docs": {
+        "self": "transform plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "czt_plan_output_length": {
+      "symbol": "scifort_signal_czt_czt_plan_output_length",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native czt_plan_output_length.",
+      "argument_docs": {
+        "self": "transform plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "czt_plan",
+          "release_symbol": "scifort_czt_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_initialize_pair": {
+      "symbol": "scifort_signal_czt_zoom_plan_initialize_pair",
+      "dimensions": [
+        {
+          "name": "n_fn1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "fn": [
+          "n_fn1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native initialize_zoom_plan_pair.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "n": "input length",
+        "fn": "start and end frequencies",
+        "m": "output length",
+        "fs": "sampling frequency",
+        "endpoint": "include final frequency",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_initialize_scalar": {
+      "symbol": "scifort_signal_czt_zoom_plan_initialize_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native initialize_zoom_plan_scalar.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "n": "input length",
+        "fn": "upper frequency, lower is zero",
+        "m": "output length",
+        "fs": "sampling frequency",
+        "endpoint": "include final frequency",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "has_m": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_endpoint": "zero absent; one present"
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "m": "has_m",
+        "fs": "has_fs",
+        "endpoint": "has_endpoint"
+      },
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_transform_complex": {
+      "symbol": "scifort_signal_czt_zoom_plan_transform_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_zoom_complex.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "x": "input samples",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_transform_real": {
+      "symbol": "scifort_signal_czt_zoom_plan_transform_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_zoom_real.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "x": "input samples",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_transform_complex_2d": {
+      "symbol": "scifort_signal_czt_zoom_plan_transform_complex_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_zoom_complex_2d.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "x": "complex input channels",
+        "axis": "Fortran one-based transform axis",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_transform_real_2d": {
+      "symbol": "scifort_signal_czt_zoom_plan_transform_real_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native execute_zoom_real_2d.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "x": "real input channels",
+        "axis": "Fortran one-based transform axis",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8",
+        "value": "native query or transform result",
+        "has_axis": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_frequencies": {
+      "symbol": "scifort_signal_czt_zoom_plan_frequencies",
+      "dimensions": [
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_plan_frequencies.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_is_valid": {
+      "symbol": "scifort_signal_czt_zoom_plan_is_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_plan_is_valid.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_input_length": {
+      "symbol": "scifort_signal_czt_zoom_plan_input_length",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_plan_input_length.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    },
+    "zoom_plan_output_length": {
+      "symbol": "scifort_signal_czt_zoom_plan_output_length",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native zoom_plan_output_length.",
+      "argument_docs": {
+        "self": "zoom plan",
+        "value": "native query or transform result",
+        "status": "native completion; 9 invalid transport or shape; plan trial allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "zoom_plan",
+          "release_symbol": "scifort_zoom_destroy_plan"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller dimension or exact result extent",
+    "n_value1": "caller dimension or exact result extent",
+    "n_fn1": "caller dimension or exact result extent",
+    "n_x2": "caller dimension or exact result extent",
+    "n_value2": "caller dimension or exact result extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/czt_plan_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_czt_generated.f90",
+    "header": "include/scifort_generated_signal_czt.h",
+    "coverage": "bindings/cabi_config/signal_czt_coverage.json",
+    "shape_documentation": "docs/signal_czt_shapes.md"
+  }
+}
