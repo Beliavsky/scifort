@@ -78,7 +78,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -91,6 +91,27 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if not isinstance(node,(F.Function_Subprogram,F.Subroutine_Subprogram)):
         raise ValueError('bridge target must be a local public procedure or selected public generic')
     args=audit_parser.arguments(node,discover.arguments)
+    argument_names=entry.get('argument_names',{})
+    if (not isinstance(argument_names,dict) or ('argument_names' in entry and not argument_names)
+            or set(argument_names)-{a['name'] for a in args}):
+        raise ValueError('argument_names must rename known native arguments')
+    if argument_names and any(k in entry for k in ('method_receiver','owned_arguments','callback_adapters',
+            'rank_dispatch','polymorphic_inputs','output_record','output_capacity','allocatable_outputs')):
+        raise ValueError('argument aliases currently require plain fixed-rank input forwarding')
+    original_names={}
+    original_set={a['name'] for a in args}
+    for a in args:
+        if a['name'] not in argument_names:continue
+        old=a['name'];new=generate.identifier(argument_names[old])
+        if (old==config['status_argument'] or new==config['status_argument']
+                or new in original_set or new.startswith('fb_')
+                or a['optional'] or a.get('assumed_rank')
+                or set(a['attributes'])!={'intent(in)'}
+                or not a['type'].startswith(('real','complex','integer'))):
+            raise ValueError('argument aliases require new nonreserved names for required numeric inputs')
+        original_names[new]=old;a['name']=new
+    if len(args)!=len({a['name'] for a in args}):
+        raise ValueError('argument aliases must be distinct')
     declarations=discover.declarations(node)
     args=forward_procedures.describe(node,args)
     record_argument=None
@@ -439,7 +460,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
     native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
-    actuals=[n+'='+native_actuals.get(n,n) for n in names]
+    actuals=[original_names.get(n,n)+'='+native_actuals.get(n,n) for n in names]
     if dispatch:
         lines+=['        select case (fb_rank)']
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
@@ -471,7 +492,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             if index==len(optional_arrays):
                 if not selected:return [indent+call+')']
                 return [indent+call+' &',*[
-                    indent+'    '+n+'='+native_actuals.get(n,n)+(', &' if i<len(selected)-1 else ')')
+                    indent+'    '+original_names.get(n,n)+'='+native_actuals.get(n,n)+(', &' if i<len(selected)-1 else ')')
                     for i,n in enumerate(selected)]]
             arg=optional_arrays[index]
             return [indent+'if (present('+arg+')) then',

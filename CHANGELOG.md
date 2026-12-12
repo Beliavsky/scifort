@@ -1,3 +1,11 @@
+## 2026-12-12 - Reviewed input aliases in generated Fortran bridges
+
+- Add explicit required numeric input aliases while preserving native keyword
+  calls and consuming-project Python input names.
+- Avoid generated-check failures when a native argument shadows an intrinsic,
+  without editing native procedure signatures or numerical bodies.
+- Add checked/optimized C11/C++11/Python and optional-presence regression tests.
+
 ## 2026-12-12 - Scalable optional-array and minimum-dimension generation
 
 - Add reviewed local copies for many independent optional numeric arrays,

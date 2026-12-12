@@ -1,5 +1,22 @@
 # C ABI generator prototype
 
+## Required input argument aliases
+
+A forwarding entry may review `"argument_names": {"shape": "extents"}` to
+rename a required numeric input in its generated Fortran bridge. This avoids
+shadowing an intrinsic used by generated checks. The native procedure and its
+keyword name stay unchanged: the bridge calls `shape=extents`. Use the bridge
+name in its shape/documentation and C policies, and the Python `input_names`
+policy to retain the consuming project's public name when desired.
+
+Aliases must be distinct new nonreserved identifiers. This initial protocol
+supports required scalar or fixed-rank numeric inputs, without owned inputs,
+callbacks, runtime dispatch, polymorphic specialization or allocated/output-record
+argument protocols. It does not rewrite numerical source. Existing entries
+retain their argument names. `test_forward_argument_names.py` compiles an
+intrinsic-shadowing native provider with checked/optimized C11/C++11/Python
+clients, preserving optional-array presence and public Python names.
+
 ## Many independent optional input arrays
 
 The default forwarding strategy emits explicit presence branches for up to four
