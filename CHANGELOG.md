@@ -1,3 +1,14 @@
+## 2026-12-11 - Rank-changing native forwarding protocols
+
+- Generate reviewed zero-initialized native inout buffers and allocated output
+  arguments, including explicitly requested native optional outputs.
+- Dispatch input/output arrays with positive or negative relative rank offsets
+  while keeping native descriptors within Fortran.
+- Forward intrinsic scalar results declared in function prefixes and provide
+  an opt-in completion-status output for native warnings with valid data.
+- Extend synchronous paired callback forwarding to native subroutines and add
+  independent checked/optimized rank, ownership and completion-code fixtures.
+
 ## 2026-12-11 - Generated spectral-estimator interfaces
 
 - Generate 16 real, complex and mixed-input periodogram, Welch, CSD, coherence,

@@ -9,7 +9,7 @@ validated and decoded. Python `None` preserves absence. Configured numerical
 or enum defaults are rejected for presence-controlled inputs, so the consuming
 native procedure remains authoritative for defaults and argument conflicts.
 
-Forwarding recipes for reviewed record-result functions may specify
+Forwarding recipes for reviewed record-result functions and subroutines may specify
 `callback_adapters`. Each entry identifies the native callback's exact `source`,
 `module`, `interface`, `category` (`real` or `complex`), `rank` (one through three)
 and `lifetime` (`call`). The generator verifies a non-pure abstract subroutine
@@ -31,6 +31,69 @@ fixtures cover checked/optimized Fortran, C11/C++11 and Python, private abstract
 interfaces, higher-rank arrays, enum absence, native argument conflicts, nested
 calls and concurrent calls. Project-specific recipes and Python conventions
 remain outside this tool directory.
+
+## Initialized outputs, allocated outputs and rank offsets
+
+Forwarding entries can opt into three additional reviewed protocols:
+
+```json
+"initialize_inout": {"result": "this entry selects zero as the initial buffer"},
+"allocatable_outputs": ["frequencies", "times"],
+"rank_dispatch": {
+  "arrays": {"x": "x_shape", "result": "result_shape"},
+  "minimum_rank": 1,
+  "maximum_rank": 14,
+  "rank_offsets": {"result": 1}
+}
+```
+
+`initialize_inout` exposes a required numeric native inout array as an output,
+initializes its entire buffer to zero and passes it to the unchanged provider.
+Each name requires a short review reason. This selects an explicit initial-value
+contract; the generator does not infer that a native routine ignores its input.
+It rejects optional, owned, pointer and nonnumeric buffers.
+
+`allocatable_outputs` retains reviewed nonpointer numeric native output arrays
+as allocatable inside the Fortran bridge. Native optional allocated outputs
+become required outputs of this entry and are always requested. The consuming C
+policy must also select `allocatable_outputs`, explicit output dimensions and an
+`output_error_status`; native descriptors/ownership never cross C. These are
+exact-size outputs, distinct from the caller-capacity record protocol.
+
+`rank_offsets` is optional. Its integer offsets relate each native array rank
+to the dispatch rank; omitted offsets are zero. The first shape vector determines
+the dispatch rank after subtracting its offset. Every array rank, including the
+ends of the reviewed interval, must remain between zero and fifteen. Shape-vector
+lengths and flat-buffer products are checked before local pointer association.
+Positive and negative offsets support adding or removing dimensions without
+emitting hundreds of fixed-rank entry points. Native shape relationships are
+still checked by the original provider.
+
+## Native completion-status channel
+
+A forwarding entry with a native integer status output may opt into:
+
+```json
+"native_status_output": {"argument": "completion", "completed": [0, 2]}
+```
+
+The new integer output retains the original native code. Reviewed completed
+codes map the bridge call status to zero, allowing allocated results to be
+validated and published even when a native completion code conveys a warning.
+Other native codes retain their call status. Completed codes must be distinct
+nonnegative C integers and include zero. The new output cannot shadow an existing
+argument. Read completion metadata only when the final C call status is zero;
+transport, capacity or callback errors can prevent result publication.
+Choosing which native codes have valid data belongs to the consuming project.
+
+Forwarded scalar functions may declare their intrinsic result type in the
+function prefix instead of a separate local declaration. The supported types
+remain the configured real/complex kind, default integer and default logical.
+Separate ownership or shape attributes on such prefix-only results are rejected.
+The independent `test_forward_buffers.py` fixture checks initialized/allocated
+outputs, rank addition/removal through rank fifteen, typed results, completion
+codes, callback absence/failure, nested calls and concurrent calls in checked
+and optimized builds.
 
 Native array-procedure arguments named `kind` are supported. The emitter obtains
 the default integer kind in module scope for these adapters, so the argument
@@ -2569,7 +2632,7 @@ views. All state is invocation-local. Original native shape, parameter and
 numerical checks remain authoritative. Runtime dispatch currently supports
 required numeric arrays and a common rank in a reviewed interval within 0..15.
 
-Functions with explicitly declared scalar or allocated assumed-shape results
+Functions with declared scalar or allocated assumed-shape results
 can be forwarded as subroutines with a `result_argument` (default `value`). Array
 results are computed once and copied to an exact-size caller buffer. Shape
 mismatch returns the configured status. Native optional output status becomes

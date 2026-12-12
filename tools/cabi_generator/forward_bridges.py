@@ -43,10 +43,12 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
         return forward_procedures.declaration(dict(info,name=name),comment(doc))
     attrs=set(info['attributes'])
     allowed={'intent(in)','intent(out)','optional','contiguous','target'}
+    if info.get('_allocated_forward'):allowed.add('allocatable')
     if attrs-allowed or info.get('intent') not in ('in','out'):
         raise ValueError('forwarding requires explicit in/out arguments without ownership attributes')
     suffix='('+','.join(':' for _ in range(rank))+')' if rank else ''
     optional=', optional' if info['optional'] and not required else ''
+    if info.get('_allocated_forward'):optional+=', allocatable'
     if info.get('runtime_array'):optional+=', contiguous, target'
     shape_text='shape ('+','.join(shape)+'); ' if rank else ''
     return f'        {dtype(info,kind)}, intent({info["intent"]}){optional} :: {name}{suffix} !! '+shape_text+comment(doc)
@@ -54,7 +56,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional','callback_adapters'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     specifics={target:entry['specific']} if 'specific' in entry else None
@@ -75,15 +77,51 @@ def procedure(config,entry,tree,source,root):
         if not arg['optional'] or ('intent(in)' not in arg['attributes'] and not arg.get('_procedure')) or arg['name']==config['status_argument']:
             raise ValueError('only native optional data/procedure inputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
+    allocated=entry.get('allocatable_outputs',[])
+    if (not isinstance(allocated,list) or any(not isinstance(n,str) for n in allocated)
+            or len(set(allocated))!=len(allocated)
+            or ('allocatable_outputs' in entry and not allocated)
+            or set(allocated)-{a['name'] for a in args}):
+        raise ValueError('allocatable_outputs needs distinct known native output names')
+    initialized=entry.get('initialize_inout',{})
+    if (not isinstance(initialized,dict) or ('initialize_inout' in entry and not initialized)
+            or set(initialized)-{a['name'] for a in args}):
+        raise ValueError('initialize_inout needs reviewed native array names and reasons')
+    for a in args:
+        if a['name'] in allocated:
+            if (set(a['attributes'])-{'intent(out)','allocatable','optional'}
+                    or 'intent(out)' not in a['attributes'] or 'allocatable' not in a['attributes']
+                    or a.get('assumed_rank') or not a['rank']
+                    or not a['type'].startswith(('real','complex','integer'))):
+                raise ValueError('allocatable_outputs requires allocated native output arrays')
+            dtype(a,config['kind_name'])
+            a['_allocated_forward']=True
+            a['optional']=False
+            a['attributes']=[x for x in a['attributes'] if x!='optional']
+        if a['name'] in initialized:
+            comment(initialized[a['name']])
+            if (set(a['attributes'])-{'intent(inout)','contiguous','target'}
+                    or 'intent(inout)' not in a['attributes'] or a['optional']
+                    or not(a['rank'] or a.get('assumed_rank'))
+                    or not a['type'].startswith(('real','complex','integer'))):
+                raise ValueError('initialize_inout requires a required native numeric array')
+            dtype(a,config['kind_name'])
+            a['attributes']=['intent(out)' if x=='intent(inout)' else x for x in a['attributes']]
     callbacks=forward_procedures.prepare(entry.get('callback_adapters',{}),args,node,tree,config,root)
     dispatch=entry.get('rank_dispatch')
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
-        if (not isinstance(dispatch,dict) or set(dispatch)!={'arrays','minimum_rank','maximum_rank'}
+        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets'}!={'arrays','minimum_rank','maximum_rank'}
                 or not isinstance(dispatch['arrays'],dict) or set(dispatch['arrays'])!=assumed or not assumed
                 or type(dispatch['minimum_rank']) is not int or type(dispatch['maximum_rank']) is not int
                 or not 0<=dispatch['minimum_rank']<=dispatch['maximum_rank']<=15 or 'ranks' in entry):
             raise ValueError('rank_dispatch needs all assumed-rank arrays and a reviewed rank interval in 0..15')
+        offsets=dispatch.get('rank_offsets',{})
+        if (not isinstance(offsets,dict) or ('rank_offsets' in dispatch and not offsets)
+                or set(offsets)-set(dispatch['arrays'])
+                or any(type(v) is not int or not 0<=dispatch['minimum_rank']+v<=dispatch['maximum_rank']+v<=15
+                       for v in offsets.values())):
+            raise ValueError('rank offsets must preserve valid reviewed native ranks')
         shape_names=list(dispatch['arrays'].values())
         for n in shape_names:generate.identifier(n)
         if len(set(shape_names))!=len(shape_names):raise ValueError('dispatch shape arguments must be distinct')
@@ -116,6 +154,17 @@ def procedure(config,entry,tree,source,root):
     native_status=next((a for a in args if a['name']==status),None)
     if native_status and (native_status['type']!='integer' or native_status['rank'] or native_status['intent']!='out'):
         raise ValueError('native status must be a default integer scalar output')
+    completion=entry.get('native_status_output')
+    if 'native_status_output' in entry:
+        if (not isinstance(completion,dict) or set(completion)!={'argument','completed'} or not native_status
+                or not isinstance(completion['completed'],list) or not completion['completed']
+                or any(type(v) is not int or not 0<=v<2**31 for v in completion['completed'])
+                or len(set(completion['completed']))!=len(completion['completed']) or 0 not in completion['completed']):
+            raise ValueError('native_status_output needs a native status and distinct completed codes including zero')
+        output=generate.identifier(completion['argument'])
+        if output.startswith('fb_') or output in {a['name'] for a in args}:
+            raise ValueError('native status output must name a new bridge argument')
+        args.append(dict(name=output,type='integer',rank=0,shape='',intent='out',optional=False,attributes=['intent(out)']))
     function=isinstance(node,F.Function_Subprogram)
     result=None
     record=None
@@ -124,7 +173,19 @@ def procedure(config,entry,tree,source,root):
         if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
             raise ValueError('functions need explicit result and must not already bind(c)')
         result=declarations.get(str(suffix.items[0]).lower())
-        if result is None:raise ValueError('function result needs an explicit declaration')
+        if result is None:
+            prefix=node.content[0].items[0]
+            types=[p for p in (prefix.items if prefix else ()) if isinstance(p,F.Intrinsic_Type_Spec)]
+            if len(types)!=1:raise ValueError('function result needs an explicit declaration or intrinsic type prefix')
+            result_name=str(suffix.items[0]).lower()
+            spec=next((n for n in node.content if isinstance(n,F.Specification_Part)),None)
+            attributes=tuple(getattr(F,n) for n in ('Pointer_Stmt','Allocatable_Stmt','Dimension_Stmt',
+                'Target_Stmt','Save_Stmt','External_Stmt') if hasattr(F,n))
+            if spec and any(isinstance(stmt,attributes) and re.search(r'\b'+re.escape(result_name)+r'\b',str(stmt).lower())
+                            for stmt in walk(spec)):
+                raise ValueError('typed-prefix results cannot have separate ownership or shape attributes')
+            result=dict(type=str(types[0]).lower(),rank=0,shape='',attributes=[])
+            dtype(result,config['kind_name'])
         if 'result_record' in entry:
             if native_status or 'result_argument' in entry:
                 raise ValueError('record results cannot combine native status arguments or result_argument')
@@ -140,12 +201,12 @@ def procedure(config,entry,tree,source,root):
             raise ValueError('array results must be allocated assumed-shape results')
         if result:
             output=generate.identifier(entry.get('result_argument','value'))
-            if output in names or output==status:raise ValueError('result buffer must be a new argument')
+            if output in {a['name'] for a in args} or output==status:raise ValueError('result buffer must be a new argument')
             result=dict(result,name=output,intent='out',optional=False,attributes=['intent(out)'])
             args.append(result)
     elif 'result_argument' in entry or 'result_record' in entry:
         raise ValueError('result policies are function-only')
-    if callbacks['adapters'] and not record:
+    if callbacks['adapters'] and function and not record:
         raise ValueError('paired in-place callbacks currently require a reviewed record result')
     if not native_status:
         args.append(dict(name=status,type='integer',rank=0,intent='out',optional=False,attributes=['intent(out)']))
@@ -188,7 +249,11 @@ def procedure(config,entry,tree,source,root):
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+'=0']
-    lines+=callbacks['initialize']
+    initial=[]
+    if completion:initial+=['        '+completion['argument']+'=-1']
+    for n,reason in initialized.items():
+        initial+=['        !! Zero-initialized native inout: '+comment(reason),'        '+n+'=0']
+    if not dispatch:lines+=callbacks['initialize']+initial
     if record:lines+=record['initial']
     if dispatch:
         lines+=['        integer :: fb_rank']
@@ -197,15 +262,18 @@ def procedure(config,entry,tree,source,root):
             n=a['name'];typ=dtype(a,config['kind_name'])
             lines+=['        type(c_ptr) :: fb_address_'+n,
                     '        '+typ+', target :: fb_dummy_'+n+'(1)']
-            for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
+            for base_rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
+                rank=base_rank+offsets.get(n,0)
                 extents='('+','.join(':' for _ in range(rank))+')' if rank else ''
                 lines+=['        '+typ+', pointer :: fb_'+n+'_'+str(rank)+extents]
+        lines+=callbacks['initialize']+initial
         lines+=['        '+status+'='+str(config['invalid_status'])]
         first=next(iter(dispatch['arrays'].values()))
-        lines+=['        fb_rank=size('+first+')',
+        lines+=['        fb_rank=size('+first+')'+('-('+str(offsets[next(iter(dispatch['arrays']))])+')' if offsets.get(next(iter(dispatch['arrays'])),0) else ''),
                 '        if (fb_rank<'+str(dispatch['minimum_rank'])+'.or.fb_rank>'+str(dispatch['maximum_rank'])+') return']
         for n,shape in dispatch['arrays'].items():
-            lines+=['        if (size('+shape+')/=fb_rank) return',
+            shifted=('+'+str(offsets[n]) if offsets.get(n,0)>0 else str(offsets[n]) if offsets.get(n,0)<0 else '')
+            lines+=['        if (size('+shape+')/=fb_rank'+shifted+') return',
                     '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return',
                     '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
                     '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
@@ -219,10 +287,11 @@ def procedure(config,entry,tree,source,root):
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
             lines+=['        case ('+str(rank)+')']
             for n,shape in dispatch['arrays'].items():
-                lines+=['            call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(rank)+(','+shape if rank else '')+')']
+                native_rank=rank+offsets.get(n,0)
+                lines+=['            call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')']
             lines+=['            '+call+' &']
             for i,n in enumerate(names):
-                actual='fb_'+n+'_'+str(rank) if n in dispatch['arrays'] else n
+                actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else callbacks['actuals'].get(n,n)
                 lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
     elif function and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
@@ -246,6 +315,9 @@ def procedure(config,entry,tree,source,root):
     else:
         lines+=['        '+call+' &']
         for i,arg in enumerate(actuals):lines+=['            '+arg+(', &' if i<len(actuals)-1 else ')')]
+    if completion:
+        codes=','.join(str(v) for v in completion['completed'])
+        lines+=['        '+completion['argument']+'='+status,'        if (any('+status+'==['+codes+'])) '+status+'=0']
     if result and result['rank']:
         status_code=str(config['invalid_status'])
         lines+=['        if ('+status+'/=0) return',

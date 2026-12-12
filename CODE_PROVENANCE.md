@@ -1,3 +1,13 @@
+## Rank-changing native forwarding protocols
+
+The initialized-buffer, allocated-output, relative-rank, typed-prefix and
+completion-status generator protocols and independent arithmetic transport
+fixtures are original MIT interface/test code. They inspect declarations and
+emit adapters calling the original native providers. No numerical implementation
+is imported, copied or translated, and no numerical default or completion-code
+policy is embedded in the generator. Consuming configurations must review their
+initial-buffer semantics, shapes and accepted native completion codes.
+
 ## Generated one-dimensional spectral interfaces
 
 The 16 spectral forwarding recipes, generated C/Python transports, Python
