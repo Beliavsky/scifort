@@ -1,3 +1,13 @@
+## Generated callback-safe owned snapshots
+
+Invocation-local copies of reviewed owned values, explicit C callback-input
+lifetime policy and independent native/C/C++/Python fixtures are original MIT
+interface code. They reuse intrinsic copying of the exact reviewed value type;
+no numerical implementation or third-party code is introduced. Copy suitability
+and pointer lifetime promises remain explicit consuming-project review. A
+snapshot is never committed, and the source box is not accessed after copying,
+so synchronous callback mutation or destruction cannot invalidate native reads.
+
 ## Generated type-bound and record-output protocols
 
 Public binding inspection, syntax normalization, object-status checking,

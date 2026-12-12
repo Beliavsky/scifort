@@ -102,9 +102,10 @@ def bind(mapping,args,node,tree,config,types):
                 or not isinstance(rule['type'],str) or rule['type'] not in types):
             raise ValueError('owned argument requires a known type and access policy')
         access=rule['access']
-        if access not in ('read','transactional'):raise ValueError('owned access must be read or transactional')
+        if access not in ('read','snapshot','transactional'):
+            raise ValueError('owned access must be read, snapshot or transactional')
         info=native[name];attrs=set(info['attributes'])
-        expected='intent(in)' if access=='read' else 'intent(inout)'
+        expected='intent(in)' if access in ('read','snapshot') else 'intent(inout)'
         match=re.fullmatch(r'(?:type|class)\(([a-z][a-z0-9_]*)\)',(info['type'] or '').replace(' ',''))
         entry=types[rule['type']];policy=entry['policy']
         if not match or info['rank']!=0 or info['optional'] or attrs!={expected}:
@@ -119,15 +120,15 @@ def bind(mapping,args,node,tree,config,types):
             '        if (.not.c_associated('+name+')) return','        call c_f_pointer('+name+','+pointer+')',
             '        if (.not.allocated('+pointer+'%value)) return']
         actual=pointer+'%value'
-        if access=='transactional':
-            model['mutable']=True
+        if access in ('snapshot','transactional'):
+            model['mutable']=access=='transactional' or model['mutable']
             model['declarations']+=['        type('+entry['alias']+'), allocatable :: '+work,
                                      '        integer :: fb_allocation_'+name]
             model['prepare']+=['        '+status+'='+str(policy['allocation_status']),
                 '        allocate('+work+',source='+pointer+'%value,stat=fb_allocation_'+name+')',
                 '        if (fb_allocation_'+name+'/=0) return']
             actual=work
-            model['commit']+=['        call move_alloc('+work+','+pointer+'%value)']
+            if access=='transactional':model['commit']+=['        call move_alloc('+work+','+pointer+'%value)']
         model['actuals'][name]=actual
         info.update(type='type(c_ptr)',intent='in',attributes=['intent(in)'],_owned=True)
     if len(handles)>1:

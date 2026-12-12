@@ -1,3 +1,12 @@
+## 2026-12-12 - Snapshot owned values during callbacks
+
+- Generate independent read-only native snapshots before foreign callbacks;
+  callback mutation or destruction of the original owner cannot invalidate reads.
+- Require reviewed intent(in) handle promises at the C adapter boundary; retain
+  rejection of directly borrowed and mutable owned values during callbacks.
+- Cover nested callbacks, C/Python owner destruction, protected failure outputs
+  and concurrent independent objects in checked/optimized lifetime fixtures.
+
 ## 2026-12-12 - Generated type-bound and record-output protocols
 
 - Inspect public type-bound methods, private generic specifics, renamed bindings

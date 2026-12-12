@@ -1,5 +1,46 @@
 # C ABI generator prototype
 
+## Snapshot values during callbacks
+
+An owned argument may opt into `access: "snapshot"` when its native dummy has
+`intent(in)`. The bridge copies the reviewed native value into an invocation-local
+allocation before calling the provider and never commits it. After the copy,
+it does not access the original owning box. A synchronous callback can therefore
+mutate or destroy the original owner without invalidating the provider's reads.
+Existing exact-provider and intrinsic-copy suitability checks still apply.
+Snapshot allocation reports the configured allocation status on checked failure;
+native allocation/assignment retains its existing runtime behavior.
+
+Forwarded procedures with callbacks require snapshot access for every owned
+input. Direct read borrowing and transactional mutation remain rejected there.
+The ordinary C adapter additionally requires explicit `callback_input_handles`,
+a nonempty list covering its `intent(in)` opaque handle inputs. This is a
+reviewed lifetime promise from the consuming native integration, not proof
+inferred from a `c_ptr` declaration. Output/inout handles, unknown/repeated names,
+and policies without callbacks are rejected. Newly owned callback outputs retain
+their existing behavior.
+
+Python ownership locks and type checks remain unchanged. Snapshot copying makes
+same-thread callback closure/reentry safe without exposing components, adding a
+global registry or changing ordinary owned-handle serialization. C callers must
+still synchronize object access and keep the source owner alive until copying
+has completed; unsynchronized destruction from another thread is outside the
+contract.
+
+A raw capacity query may run the numerical provider and its callbacks before
+reporting required sizes. Retrying such a query can repeat callback side effects.
+Consuming facades should determine capacities from reviewed coordinate/shape
+queries before entering callbacks when a single invocation is required.
+
+`test_forward_snapshot_callbacks.py` compiles checked/optimized native, C11,
+C++11 and Python fixtures. It covers owner destruction from a C callback,
+callback mutation/closure and nested calls from Python, independent threads,
+exact exception identity, protected caller outputs and metadata rejection.
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_forward_snapshot_callbacks.py -v
+```
+
 ## Reviewed type-bound forwarding
 
 Forwarding entries may set `method_receiver` to a native passed-object dummy

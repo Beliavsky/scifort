@@ -33,7 +33,7 @@ def prepare(config, api, identifier, source_lines):
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
                            'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter',
-                           'nullable_callbacks', 'borrowed_handle_arrays',
+                           'nullable_callbacks', 'borrowed_handle_arrays','callback_input_handles',
                            'explicit_input_shapes', 'required_optional_outputs', 'native_array_attributes'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
@@ -119,6 +119,11 @@ def prepare(config, api, identifier, source_lines):
                 identifier(handle[field])
             if arg in codecs:
                 raise ValueError(f'{name}: opaque handle cannot also be a state codec')
+        callback_inputs=policy.get('callback_input_handles',[])
+        if (not isinstance(callback_inputs,list) or any(not isinstance(a,str) for a in callback_inputs)
+                or len(set(callback_inputs))!=len(callback_inputs) or set(callback_inputs)-set(handles)
+                or 'callback_input_handles' in policy and (not callbacks or not callback_inputs)):
+            raise ValueError('callback_input_handles requires distinct reviewed callback handle inputs')
         borrowed=borrowed_handles.prepare(policy,native_args,identifier,handles,codecs,
                                          callbacks,is_function)
         if set(codecs) - set(native_args):
@@ -287,8 +292,10 @@ def prepare(config, api, identifier, source_lines):
                         or arg in optional_arrays):
                     raise ValueError(f'{name}: opaque handles require scalar type(c_ptr) and intent only')
                 metadata[arg] = dict(intent=intent, rank=0, category='handle')
-                if callbacks and intent != 'out':
-                    raise ValueError('callback procedures support newly owned output handles only')
+                if callbacks and intent!='out' and (intent!='in' or arg not in callback_inputs):
+                    raise ValueError('callback handle inputs require an explicit stable-input policy')
+                if arg in callback_inputs and intent!='in':
+                    raise ValueError('callback_input_handles requires intent(in) handles')
                 continue
             if arg == status:
                 expected_attrs = {'intent(out)', 'optional'} if optional_status else {'intent(out)'}

@@ -155,6 +155,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             dtype(a,config['kind_name'])
             a['attributes']=['intent(out)' if x=='intent(inout)' else x for x in a['attributes']]
     callbacks=forward_procedures.prepare(entry.get('callback_adapters',{}),args,node,tree,config,root)
+    if callbacks['adapters'] and any(rule['access']!='snapshot' for rule in owned.values()):
+        raise ValueError('owned callback inputs require snapshot access')
     if objects['mutable']:
         if callbacks['adapters']:
             raise ValueError('mutable owned forwarding does not support borrowed callbacks')
