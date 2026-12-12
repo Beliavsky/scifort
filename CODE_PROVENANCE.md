@@ -1,3 +1,15 @@
+## Native ISTFT optional coefficient forwarding
+
+The explicit presence branches at the three allocated `spectral_named_window`
+calls in `signal_istft.f90`, shape comments and native regression program are
+original MIT maintenance code. They preserve Fortran optional-array absence
+instead of forwarding an absent descriptor through those allocated-result calls.
+A direct native call reproduced a gfortran 17.0.0 20261129 experimental crash
+with `-fcheck=all -ftrapv`; a debugger located the read in the inverse kernel's
+window-result call. No transform, overlap-add formula, coefficient or external
+implementation is imported or replaced. Existing ISTFT provenance remains
+authoritative.
+
 ## Rank-changing native forwarding protocols
 
 The initialized-buffer, allocated-output, relative-rank, typed-prefix and

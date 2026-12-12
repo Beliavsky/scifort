@@ -35,8 +35,16 @@ contains
     subroutine istft_real(zxx, samples, status, fs, window, nperseg, noverlap, nfft, &
             boundary, scaling, times, window_values, input_onesided, &
             window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: zxx(:,:) !! STFT, frequency by frame
-        real(dp), allocatable, intent(out) :: samples(:) !! reconstructed real signal
+        !! n_f=size(zxx,1)>=1 and n_t=size(zxx,2)>=1 for valid transform input.
+        !! n_w is the selected window length; h=n_w-noverlap>0, with default overlap n_w/2.
+        !! n_all=n_w+(n_t-1)*h; n_edge=n_w/2 when boundary is true, otherwise zero.
+        !! n_samples=n_all-2*n_edge>=0 on status 0 or 2; other errors leave empty outputs.
+        !! The inferred FFT length is n_f for full spectra, or 2*(n_f-1) for one-sided input.
+        !! A single one-sided frequency bin infers length one; explicit odd nperseg/nfft can override.
+        !! n_w is nperseg when present, otherwise the inferred length; window samples must match it.
+        !! n_coefficients=size(window_coefficients)>=0 when supplied; presence is significant.
+        complex(dp), intent(in) :: zxx(:,:) !! shape (n_f,n_t); transform coefficients, frequencies down columns
+        real(dp), allocatable, intent(out) :: samples(:) !! shape (n_samples); reconstructed signal
         integer, intent(out) :: status !! success, invalid input, or incomplete overlap
         real(dp), intent(in), optional :: fs !! samples per unit time; default 1
         character(*), intent(in), optional :: window !! named periodic window; default hann
@@ -45,12 +53,12 @@ contains
         integer, intent(in), optional :: nfft !! FFT size; inferred when omitted
         logical, intent(in), optional :: boundary !! remove window-center extensions; default true
         character(*), intent(in), optional :: scaling !! spectrum (default) or psd
-        real(dp), allocatable, intent(out), optional :: times(:) !! zero-based sample times
-        real(dp), intent(in), optional :: window_values(:) !! custom synthesis/analysis window
+        real(dp), allocatable, intent(out), optional :: times(:) !! shape (n_samples); zero-based sample times when requested
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_w); explicit analysis/synthesis window samples
         logical, intent(in), optional :: input_onesided !! must be true for real output
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine weights
         complex(dp), allocatable :: reconstructed(:)
         real(dp), allocatable :: time_grid(:)
         logical :: onesided
@@ -72,8 +80,16 @@ contains
     subroutine istft_complex(zxx, samples, status, fs, window, nperseg, noverlap, nfft, &
             boundary, scaling, times, window_values, input_onesided, &
             window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: zxx(:,:) !! STFT, frequency by frame
-        complex(dp), allocatable, intent(out) :: samples(:) !! reconstructed complex signal
+        !! n_f=size(zxx,1)>=1 and n_t=size(zxx,2)>=1 for valid transform input.
+        !! n_w is the selected window length; h=n_w-noverlap>0, with default overlap n_w/2.
+        !! n_all=n_w+(n_t-1)*h; n_edge=n_w/2 when boundary is true, otherwise zero.
+        !! n_samples=n_all-2*n_edge>=0 on status 0 or 2; other errors leave empty outputs.
+        !! The inferred FFT length is n_f for full spectra, or 2*(n_f-1) for one-sided input.
+        !! A single one-sided frequency bin infers length one; explicit odd nperseg/nfft can override.
+        !! n_w is nperseg when present, otherwise the inferred length; window samples must match it.
+        !! n_coefficients=size(window_coefficients)>=0 when supplied; presence is significant.
+        complex(dp), intent(in) :: zxx(:,:) !! shape (n_f,n_t); transform coefficients, frequencies down columns
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (n_samples); reconstructed signal
         integer, intent(out) :: status !! success, invalid input, or incomplete overlap
         real(dp), intent(in), optional :: fs !! samples per unit time; default 1
         character(*), intent(in), optional :: window !! named periodic window; default hann
@@ -82,12 +98,12 @@ contains
         integer, intent(in), optional :: nfft !! FFT size; inferred when omitted
         logical, intent(in), optional :: boundary !! remove window-center extensions; default true
         character(*), intent(in), optional :: scaling !! spectrum (default) or psd
-        real(dp), allocatable, intent(out), optional :: times(:) !! zero-based sample times
-        real(dp), intent(in), optional :: window_values(:) !! custom synthesis/analysis window
+        real(dp), allocatable, intent(out), optional :: times(:) !! shape (n_samples); zero-based sample times when requested
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_w); explicit analysis/synthesis window samples
         logical, intent(in), optional :: input_onesided !! default false for complex output
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine weights
         real(dp), allocatable :: time_grid(:)
         logical :: onesided
 
@@ -102,9 +118,17 @@ contains
     subroutine inverse_stft_kernel(zxx, samples, times, status, fs, window, nperseg, &
             noverlap, nfft, onesided, boundary, scaling, window_values, &
             window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: zxx(:,:) !! frequency-bin by frame array
-        complex(dp), allocatable, intent(out) :: samples(:) !! reconstructed complex samples
-        real(dp), allocatable, intent(out) :: times(:) !! corresponding zero-based time points
+        !! n_f=size(zxx,1)>=1 and n_t=size(zxx,2)>=1 for valid transform input.
+        !! n_w is the selected window length; h=n_w-noverlap>0, with default overlap n_w/2.
+        !! n_all=n_w+(n_t-1)*h; n_edge=n_w/2 when boundary is true, otherwise zero.
+        !! n_samples=n_all-2*n_edge>=0 on status 0 or 2; other errors leave empty outputs.
+        !! The inferred FFT length is n_f for full spectra, or 2*(n_f-1) for one-sided input.
+        !! A single one-sided frequency bin infers length one; explicit odd nperseg/nfft can override.
+        !! n_w is nperseg when present, otherwise the inferred length; window samples must match it.
+        !! n_coefficients=size(window_coefficients)>=0 when supplied; presence is significant.
+        complex(dp), intent(in) :: zxx(:,:) !! shape (n_f,n_t); transform coefficients, frequencies down columns
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (n_samples); reconstructed signal
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_samples); zero-based sample times when requested
         integer, intent(out) :: status !! inverse-transform status
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
@@ -114,10 +138,10 @@ contains
         logical, intent(in) :: onesided !! use Hermitian symmetry
         logical, intent(in), optional :: boundary !! discard extensions at both ends
         character(*), intent(in), optional :: scaling !! spectrum or psd
-        real(dp), intent(in), optional :: window_values(:) !! explicit window
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_w); explicit analysis/synthesis window samples
         real(dp), intent(in), optional :: window_parameter !! window family shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! cosine series weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine weights
 
         integer :: nfreq, nframes, default_nfft, nw, nf, no, hop, nall, edge_pad, nout
         integer :: i, j, k, start, ierr
@@ -173,8 +197,13 @@ contains
         else
             win_name = 'hann'
             if (present(window)) win_name = trim(window)
-            w = spectral_named_window(win_name, nw, ierr, window_parameter, &
-                window_parameter2, window_coefficients)
+            ! Avoid forwarding an absent array descriptor into an allocated function result.
+            if (present(window_coefficients)) then
+                w = spectral_named_window(win_name, nw, ierr, window_parameter, &
+                    window_parameter2, window_coefficients)
+            else
+                w = spectral_named_window(win_name, nw, ierr, window_parameter, window_parameter2)
+            end if
             if (ierr /= spectral_status_success) return
         end if
         if (.not. all(ieee_is_finite(w))) return
@@ -234,6 +263,8 @@ contains
 
     logical function check_cola_named(window, nperseg, noverlap, tol, status, &
             window_parameter, window_parameter2, window_coefficients) result(valid)
+        !! n_coefficients=size(window_coefficients)>=0 when supplied; an empty series stays present.
+        !! A valid overlap check requires nperseg>=1 and 0<=noverlap<nperseg.
         character(*), intent(in) :: window !! named periodic window
         integer, intent(in) :: nperseg !! segment length
         integer, intent(in) :: noverlap !! overlap length
@@ -241,15 +272,20 @@ contains
         integer, intent(out), optional :: status !! zero on valid input
         real(dp), intent(in), optional :: window_parameter !! named window first parameter
         real(dp), intent(in), optional :: window_parameter2 !! named window second parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! cosine family coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine weights
         real(dp), allocatable :: w(:)
         integer :: ierr
 
         valid = .false.
         if (present(status)) status = istft_status_invalid_input
         if (nperseg < 1 .or. noverlap < 0 .or. noverlap >= nperseg) return
-        w = spectral_named_window(window, nperseg, ierr, window_parameter, &
-            window_parameter2, window_coefficients)
+        ! Avoid forwarding an absent array descriptor into an allocated function result.
+        if (present(window_coefficients)) then
+            w = spectral_named_window(window, nperseg, ierr, window_parameter, &
+                window_parameter2, window_coefficients)
+        else
+            w = spectral_named_window(window, nperseg, ierr, window_parameter, window_parameter2)
+        end if
         if (ierr /= spectral_status_success) return
         valid = overlap_condition(w, noverlap, .false., tol)
         if (present(status)) status = istft_status_success
@@ -257,6 +293,8 @@ contains
 
     logical function check_nola_named(window, nperseg, noverlap, tol, status, &
             window_parameter, window_parameter2, window_coefficients) result(valid)
+        !! n_coefficients=size(window_coefficients)>=0 when supplied; an empty series stays present.
+        !! A valid overlap check requires nperseg>=1 and 0<=noverlap<nperseg.
         character(*), intent(in) :: window !! named periodic window
         integer, intent(in) :: nperseg !! segment length
         integer, intent(in) :: noverlap !! overlap length
@@ -264,22 +302,28 @@ contains
         integer, intent(out), optional :: status !! zero on valid input
         real(dp), intent(in), optional :: window_parameter !! named window first parameter
         real(dp), intent(in), optional :: window_parameter2 !! named window second parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! cosine family coefficients
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine weights
         real(dp), allocatable :: w(:)
         integer :: ierr
 
         valid = .false.
         if (present(status)) status = istft_status_invalid_input
         if (nperseg < 1 .or. noverlap < 0 .or. noverlap >= nperseg) return
-        w = spectral_named_window(window, nperseg, ierr, window_parameter, &
-            window_parameter2, window_coefficients)
+        ! Avoid forwarding an absent array descriptor into an allocated function result.
+        if (present(window_coefficients)) then
+            w = spectral_named_window(window, nperseg, ierr, window_parameter, &
+                window_parameter2, window_coefficients)
+        else
+            w = spectral_named_window(window, nperseg, ierr, window_parameter, window_parameter2)
+        end if
         if (ierr /= spectral_status_success) return
         valid = overlap_condition(w, noverlap, .true., tol)
         if (present(status)) status = istft_status_success
     end function check_nola_named
 
     logical function check_cola_values(window, nperseg, noverlap, tol, status) result(valid)
-        real(dp), intent(in) :: window(:) !! explicit periodic or symmetric window samples
+        !! n_w=size(window); valid checks require n_w=nperseg>=1 and 0<=noverlap<n_w.
+        real(dp), intent(in) :: window(:) !! shape (n_w); explicit periodic or symmetric window samples
         integer, intent(in) :: nperseg !! segment length
         integer, intent(in) :: noverlap !! overlap length
         real(dp), intent(in), optional :: tol !! absolute tolerance, default 1e-10
@@ -295,7 +339,8 @@ contains
     end function check_cola_values
 
     logical function check_nola_values(window, nperseg, noverlap, tol, status) result(valid)
-        real(dp), intent(in) :: window(:) !! explicit periodic or symmetric window samples
+        !! n_w=size(window); valid checks require n_w=nperseg>=1 and 0<=noverlap<n_w.
+        real(dp), intent(in) :: window(:) !! shape (n_w); explicit periodic or symmetric window samples
         integer, intent(in) :: nperseg !! segment length
         integer, intent(in) :: noverlap !! overlap length
         real(dp), intent(in), optional :: tol !! absolute tolerance, default 1e-10
@@ -311,7 +356,9 @@ contains
     end function check_nola_values
 
     logical function overlap_condition(w, noverlap, squared, tol) result(valid)
-        real(dp), intent(in) :: w(:) !! window samples
+        !! n_w=size(w)>=0; an empty window returns false.
+        !! A valid overlap check requires n_w>=1 and 0<=noverlap<n_w.
+        real(dp), intent(in) :: w(:) !! shape (n_w); finite window samples
         integer, intent(in) :: noverlap !! overlap length
         logical, intent(in) :: squared !! NOLA uses squares; COLA uses values
         real(dp), intent(in), optional :: tol !! absolute numerical tolerance

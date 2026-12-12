@@ -1,3 +1,12 @@
+## 2026-12-11 - Native ISTFT optional coefficients
+
+- Explicitly omit absent coefficient arrays from allocated window-function
+  calls in inverse STFT and named COLA/NOLA checks, avoiding a reproduced
+  gfortran 17 checked-build null-descriptor read.
+- Preserve present-empty coefficients and native window/normalization behavior.
+- Document native inverse-transform array shapes and add omission/presence and
+  reconstruction regressions, including the affected checked compiler path.
+
 ## 2026-12-11 - Rank-changing native forwarding protocols
 
 - Generate reviewed zero-initialized native inout buffers and allocated output
