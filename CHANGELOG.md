@@ -1,3 +1,12 @@
+## 2026-12-12 - Required Python inputs after optional arguments
+
+- Generate keyword-only Python inputs when a required native input follows an
+  optional input or a configured Python default.
+- Preserve native/C ordering and earlier positional inputs, without inventing
+  defaults for the remaining required inputs.
+- Cover aliases, arrays, scalar returns, empty buffers and concurrent callers
+  with independent checked/optimized C11/C++11/Python fixtures.
+
 ## 2026-12-12 - Absent ND multirate job arrays
 
 - Omit unallocated job-array fields explicitly at Fourier, polyphase and

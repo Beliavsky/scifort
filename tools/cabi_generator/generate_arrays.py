@@ -155,7 +155,7 @@ def prepare(policy, root, py_name):
                              type(value) in (int, float) and math.isfinite(value))
                     if not valid:
                         raise ValueError(f'{name}: defaults must match scalar input types')
-                parameters, seen_default = [], False
+                parameters, seen_default, keyword_only = [], False, False
                 for arg in inputs:
                     public=public_inputs[arg]
                     if arg in optional_arrays or arg in optional_scalars or metadata[arg].get('nullable'):
@@ -166,8 +166,12 @@ def prepare(policy, root, py_name):
                         parameters.append(f'{public}={default!r}')
                         seen_default = True
                     else:
-                        if seen_default:
-                            raise ValueError('required array inputs must precede defaults')
+                        if seen_default and not keyword_only:
+                            # Fortran permits required inputs after optional inputs.
+                            # Keep native/C ordering and make the remaining Python
+                            # parameters keyword-only instead of inventing defaults.
+                            parameters.append('*')
+                            keyword_only = True
                         parameters.append(public)
                 spec = dict(symbol=entry['policy']['symbol'], arguments=entry['args'], status=status,
                             metadata=metadata, inputs=inputs, outputs=outputs,
@@ -276,7 +280,8 @@ def prepare(policy, root, py_name):
                 keywords = [f'{d}={v}' for d, v in output_sizes.items()]
                 if not scalar_result or complex_scalar_result:
                     keywords.append('out=None')
-                signature = ', '.join(['self', *parameters] + (['*', *keywords] if keywords else []))
+                tail = ([*keywords] if keyword_only else ['*', *keywords]) if keywords else []
+                signature = ', '.join(['self', *parameters] + tail)
                 doc = ('Return the native complex scalar; optionally use a zero-dimensional out buffer.' if complex_scalar_result else
                        'Return the native scalar value.' if scalar_result else
                        'Return the native array result; optionally use caller-owned out.' if function_result else

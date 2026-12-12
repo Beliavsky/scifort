@@ -1,3 +1,12 @@
+## Python required-input keyword boundaries
+
+The Python signature emission change and its independent affine/scalar fixtures
+are original MIT generator code. Native and C declarations, numerical methods,
+argument metadata and runtime memory transport remain unchanged. The change
+expresses required inputs after native optional inputs or configured Python
+defaults through Python keyword-only parameters. It contains no project-specific
+names, numerical defaults, external implementation or new dependency.
+
 ## ND multirate optional-array result calls
 
 The explicit array-presence dispatch in the private ND lane helper and its

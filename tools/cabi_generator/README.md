@@ -1,5 +1,31 @@
 # C ABI generator prototype
 
+## Required Python inputs after optional inputs
+
+Fortran permits required inputs after optional inputs. A consuming Python policy
+can also give an earlier scalar input a default while keeping a later input
+required. Generated array-group methods preserve their input order and insert
+one keyword-only boundary before the first required input following a default:
+
+```python
+# Native inputs: x, optional scale, required shift.
+def step(self, x, scale=None, *, shift, out=None):
+    ...
+```
+
+That input and every later input are keyword-only. Required inputs remain
+required; the generator does not invent numerical defaults. Output capacities
+and `out` share the same keyword-only section. Native names and C argument
+ordering remain unchanged, including when Python input aliases are configured.
+Methods whose required inputs already precede defaults retain their existing
+signatures. Real scalar results can use this form without an `out` parameter;
+complex scalar results retain their optional zero-dimensional output buffer.
+
+`test_keyword_only_inputs.py` exercises native optional scalars/arrays, configured
+Python defaults, multiple interleaved required inputs, aliases, real/complex
+scalar returns, empty arrays and independent threads. It compiles checked and
+optimized native/C adapters with strict C11/C++11 and Python clients.
+
 ## Contiguous reconstructed array views
 
 Rank-dispatch bridges reconstruct native array pointers with `c_f_pointer` over
