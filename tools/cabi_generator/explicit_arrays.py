@@ -34,7 +34,7 @@ def prepare(config, api, identifier, source_lines):
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
                            'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter',
                            'nullable_callbacks', 'borrowed_handle_arrays',
-                           'explicit_input_shapes', 'required_optional_outputs'}
+                           'explicit_input_shapes', 'required_optional_outputs', 'native_array_attributes'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
         if 'recursive_adapter' in policy and type(policy['recursive_adapter']) is not bool:
@@ -204,6 +204,20 @@ def prepare(config, api, identifier, source_lines):
                     declared[str(entity.items[0]).lower()] = (dtype, attrs, entity)
                     declarations[str(entity.items[0]).lower()] = decl
         logical_inputs = policy.get("logical_inputs", {})
+        source_attrs=policy.get('native_array_attributes',{})
+        if (not isinstance(source_attrs,dict) or ('native_array_attributes' in policy and not source_attrs)
+                or set(source_attrs)-set(native_args)):
+            raise ValueError('native_array_attributes must name native array inputs/outputs')
+        for arg,chosen in source_attrs.items():
+            if (not isinstance(chosen,list) or not chosen
+                    or any(a not in ('target','contiguous') for a in chosen)
+                    or len(set(chosen))!=len(chosen)):
+                raise ValueError('native array attributes may only review target and contiguous')
+            if arg not in declared:raise ValueError('native array attributes need explicit declarations')
+            dtype,attrs,entity=declared[arg]
+            if (not isinstance(entity.items[1],F.Assumed_Shape_Spec_List)
+                    or not set(chosen)<=attrs or not str(dtype).lower().startswith(('real','complex','integer'))):
+                raise ValueError('native array attributes require matching numeric assumed-shape declarations')
         logical_outputs = logical_output_support.prepare(policy,native_args)
         if not isinstance(logical_inputs, dict) or set(logical_inputs) - set(native_args):
             raise ValueError(f"{name}: logical_inputs must name native arguments")
@@ -298,6 +312,7 @@ def prepare(config, api, identifier, source_lines):
                                or arg in promoted_outputs
                                or arg in promoted)
             base_attrs = attrs - {"optional"} if optional_policy else attrs
+            base_attrs = base_attrs-set(source_attrs.get(arg,[]))
             expected_attrs = {f"intent({intent})"}
             if arg in allocated_outputs:
                 expected_attrs.add('allocatable')
@@ -784,10 +799,14 @@ def emit(entry, index, config):
                   for i, term in enumerate(terms)]
         lines += [f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
     for arg, mapping in policy.get('logical_inputs', {}).items():
-        lines += [f"        if ({arg} /= {mapping['false']}_c_int .and. &",
+        logical_lines = [f"        if ({arg} /= {mapping['false']}_c_int .and. &",
                   f"                {arg} /= {mapping['true']}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if",
                   f"        cg_logical_{arg}=({arg} == {mapping['true']}_c_int)"]
+        if arg in entry.get('optional_scalars',{}):
+            lines += [f"        if ({entry['optional_scalars'][arg]} == 1_c_int) then"]
+            lines += ['    '+line for line in logical_lines]+['        end if']
+        else:lines += logical_lines
     for arg, rule in policy.get('integer_limits', {}).items():
         array = metadata[arg]['rank'] > 0
         checks = [f"{arg} < {integer_literal(rule['minimum'])}",
@@ -1153,7 +1172,7 @@ def emit(entry, index, config):
                          for dim, rule in entry['length_choices'].items()]
     for key in ('integer_limits', 'integer_sums', 'integer_kinds', 'allocatable_outputs',
                 'output_error_status', 'dimension_inputs', 'explicit_input_shapes', 'required_optional_outputs',
-                'nullable_callbacks'):
+                'nullable_callbacks', 'native_array_attributes'):
         if policy.get(key):
             record[key] = policy[key]
     if entry.get('fixed_dimensions'):

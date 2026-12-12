@@ -2480,13 +2480,90 @@ and ONLY-import declarations can be inventoried; wildcard reexports remain
 unresolved. Add `--progress --timing` to the audit command for per-source progress,
 elapsed seconds and cache statistics.
 
-An audit-only parser projection handles two-argument ATAN, QUIET on ERROR STOP,
+An interface/inventory parser projection handles two-argument ATAN, QUIET on ERROR STOP,
 assumed-rank declarations and SELECT RANK with a simple named selector. The
 report lists every projected source and feature. Assumed rank is recorded as
 `rank: null`, `shape: ".."`, `assumed_rank: true`; all rank branches are visited
 conservatively. Argument expressions and imported call names are preserved.
-Unsupported aliases/syntax remain explicit inspection errors. These ASTs never
-feed wrapper generation or numerical execution.
+Unsupported aliases/syntax remain explicit inspection errors. Projected numerical
+bodies are never emitted or executed. The ordinary C emitter still rejects these
+sources. Reviewed forwarding recipes may inspect their interface declarations,
+then emit a new ordinary Fortran bridge that calls the original provider.
+
+## Generated forwarding bridges
+
+`forward_bridges.py` reads a schema-1 recipe and emits a private-by-default
+Fortran module with explicit public forwarding subroutines. Native module names,
+kind providers, selected generic specifics, shape documentation and error codes
+are supplied by the consuming project. No numerical implementation is copied.
+
+```text
+python tools/cabi_generator/forward_bridges.py recipe.json
+python tools/cabi_generator/forward_bridges.py recipe.json --check
+```
+
+Each entry names a public native target, its optional reviewed generic specific,
+a new bridge name, `shapes`, `argument_docs`, a description and optional notes.
+The recipe also supplies `source`, `native_module`, output `module`,
+`kind_module`, `kind_name`, `status_argument`, positive `invalid_status`, `entries`
+and an output `.f90` path. Original source cannot be overwritten. CLI generation
+refuses to overwrite unmarked original output files; checks never write.
+
+An entry can specialize assumed-rank arguments through `ranks`, or select a
+runtime dispatch contract:
+
+```json
+"rank_dispatch": {
+  "arrays": {"x": "x_shape", "y": "y_shape"},
+  "minimum_rank": 1,
+  "maximum_rank": 15
+}
+```
+
+All participating arrays are represented as flat numeric buffers. Distinct
+required integer shape vectors precede native arguments. The generated bridge
+checks equal ranks, nonnegative extents, exact buffer products and representable
+descriptor byte strides, then uses local pointers with the selected ranks.
+Column-major views are created within Fortran; no descriptor or C complex layout
+is exported. Empty arrays use local nonempty address placeholders with zero-size
+views. All state is invocation-local. Original native shape, parameter and
+numerical checks remain authoritative. Runtime dispatch currently supports
+required numeric arrays and a common rank in a reviewed interval within 0..15.
+
+Functions with explicitly declared scalar or allocated assumed-shape results
+can be forwarded as subroutines with a `result_argument` (default `value`). Array
+results are computed once and copied to an exact-size caller buffer. Shape
+mismatch returns the configured status. Native optional output status becomes
+required; an absent native status is synthesized as zero on successful copying.
+Other optional inputs preserve Fortran presence when passed between bridge and
+provider. Types/ownership outside the supported numeric, logical and character
+interface subset are rejected. The original provider and generated bridge must
+be compiled together; metadata inspection does not certify numerical behavior.
+
+The independent fixture compiles original F2018 providers with generated F2008
+bridges in checked and optimized builds. C11, C++11 and Python calls cover every
+rank 0..15, real/complex buffers, fixed-rank forwarding, scalar/allocated results,
+presence semantics, empty arrays, storage mismatch, stride overflow and threads.
+
+## Native array attributes and logical presence
+
+Reviewed numeric assumed-shape arguments may opt into
+`"native_array_attributes": {"x": ["contiguous", "target"]}`. The listed
+attributes must exist in the native declaration; scalar, unknown or missing
+attributes are rejected. They remain native implementation requirements.
+C arrays retain the existing contiguous column-major, valid-buffer and lifetime
+contracts. This option does not expose native pointers or descriptors.
+
+Mapped default-logical scalar inputs may combine `logical_inputs` with
+`optional_scalars`. A zero presence flag ignores its integer value; one decodes
+the reviewed false/true enum and passes an allocated native logical. Python
+uses `None`, `False` and `True` distinctly. Other values/flags are rejected.
+
+Presence-controlled arrays can define their own dimensions when the Python
+policy supplies explicit `dimension_defaults` for absence. A present empty array
+remains present, with its actual zero length. Absence is never replaced with a
+fabricated empty native argument. The independent presence-dimension fixture
+checks metadata, invalid defaults and checked/optimized C/C++/Python behavior.
 
 Long literal integer PARAMETER table values can be omitted from audit ASTs;
 the declarations, original source hashes and a visible projection label remain.

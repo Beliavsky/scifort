@@ -1,3 +1,16 @@
+## 2026-12-11 - Reusable forwarding bridge generation
+
+- Generate ordinary Fortran forwarding sources from reviewed native interfaces,
+  including fixed-rank specialization, flat-buffer runtime rank dispatch and
+  exact-size copies of allocated function results.
+- Preserve optional mapped-logical inputs and presence-controlled array lengths
+  with explicit absent-dimension fallbacks; review native target/contiguous
+  attributes without exposing descriptors through C.
+- Preserve contiguous attributes, construct names and labels in F2018 inventory
+  projections; keep projected numerical bodies out of generated source.
+- Add independent checked/optimized C11, C++11 and Python fixtures for rank 0-15
+  views, array/scalar results, empty/absent inputs, invalid storage and threads.
+
 ## 2026-12-11 - Generated matrix-free interfaces
 
 - Generate 20 real/complex operator ID/SVD, dense/operator spectral-norm and

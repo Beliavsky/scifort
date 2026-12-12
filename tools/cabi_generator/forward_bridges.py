@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Emit reviewed fixed-rank forwarding and allocated-result copy bridges.
+
+Only interface declarations are read from a non-executable syntax projection.
+Original numerical bodies are never emitted or interpreted. A Fortran compiler
+must compile the original provider together with the generated bridge.
+"""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+from fparser.two import Fortran2003 as F
+from fparser.two.utils import walk
+import audit_parser
+import discover
+import generate
+import generation_cache
+
+
+def comment(value):
+    if (not isinstance(value,str) or not value or not value.isascii()
+            or any(c in value for c in '\r\n')):
+        raise ValueError('documentation must be nonempty single-line ASCII')
+    return value
+
+
+def dtype(info,kind):
+    value=info['type'].replace(' ','')
+    if value in ('integer','logical','character(*)','character(len=*)'):
+        return value
+    if value in tuple(f'{cat}({k})' for cat in ('real','complex') for k in (kind,'kind='+kind)):
+        return value
+    raise ValueError('forwarding supports configured real/complex kind and default integer/logical/character')
+
+
+def declaration(name,info,rank,kind,doc,shape=None,required=False):
+    attrs=set(info['attributes'])
+    allowed={'intent(in)','intent(out)','optional','contiguous','target'}
+    if attrs-allowed or info.get('intent') not in ('in','out'):
+        raise ValueError('forwarding requires explicit in/out arguments without ownership attributes')
+    suffix='('+','.join(':' for _ in range(rank))+')' if rank else ''
+    optional=', optional' if info['optional'] and not required else ''
+    if info.get('runtime_array'):optional+=', contiguous, target'
+    shape_text='shape ('+','.join(shape)+'); ' if rank else ''
+    return f'        {dtype(info,kind)}, intent({info["intent"]}){optional} :: {name}{suffix} !! '+shape_text+comment(doc)
+
+
+def procedure(config,entry,tree,source):
+    required={'name','target','shapes','description','argument_docs'}
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes'}!=required:
+        raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
+    name,target=(generate.identifier(entry[k]) for k in ('name','target'))
+    specifics={target:entry['specific']} if 'specific' in entry else None
+    api=generate.public_api(source,config['native_module'],tree=tree,specifics=specifics)
+    node=api.get(target)
+    if not isinstance(node,(F.Function_Subprogram,F.Subroutine_Subprogram)):
+        raise ValueError('bridge target must be a local public procedure or selected public generic')
+    args=audit_parser.arguments(node,discover.arguments)
+    declarations=discover.declarations(node)
+    dispatch=entry.get('rank_dispatch')
+    assumed={a['name'] for a in args if a.get('assumed_rank')}
+    if dispatch is not None:
+        if (not isinstance(dispatch,dict) or set(dispatch)!={'arrays','minimum_rank','maximum_rank'}
+                or not isinstance(dispatch['arrays'],dict) or set(dispatch['arrays'])!=assumed or not assumed
+                or type(dispatch['minimum_rank']) is not int or type(dispatch['maximum_rank']) is not int
+                or not 0<=dispatch['minimum_rank']<=dispatch['maximum_rank']<=15 or 'ranks' in entry):
+            raise ValueError('rank_dispatch needs all assumed-rank arrays and a reviewed rank interval in 0..15')
+        shape_names=list(dispatch['arrays'].values())
+        for n in shape_names:generate.identifier(n)
+        if len(set(shape_names))!=len(shape_names):raise ValueError('dispatch shape arguments must be distinct')
+        if set(shape_names)&{a['name'] for a in args}:raise ValueError('dispatch shape names must be new arguments')
+        if config['status_argument'] in shape_names:raise ValueError('dispatch shapes must not shadow status')
+        if isinstance(node,F.Function_Subprogram):raise ValueError('rank_dispatch currently requires a subroutine')
+    ranks=entry.get('ranks',{})
+    if not isinstance(ranks,dict) or set(ranks)-{a['name'] for a in args if a.get('assumed_rank')}:
+        raise ValueError('ranks must select only original assumed-rank arguments')
+    for a in args:
+        a['intent']=next((i for i in ('in','out') if 'intent('+i+')' in a['attributes']),None)
+        if a.get('assumed_rank'):
+            rank=1 if dispatch else ranks.get(a['name'])
+            if type(rank) is not int or not 0<=rank<=15:
+                raise ValueError('each assumed-rank argument needs a reviewed rank in 0..15')
+            a['rank']=rank
+            if dispatch:
+                if not a['type'].startswith(('real','complex','integer')):
+                    raise ValueError('runtime dispatch requires numeric arrays')
+                if a['optional']:raise ValueError('runtime arrays must be required arguments')
+                a['runtime_array']=True
+        elif a['rank'] and a['shape'].replace(' ','')!=','.join(':' for _ in range(a['rank'])):
+            raise ValueError('only scalar, assumed-shape and selected assumed-rank inputs are supported')
+    names=[a['name'] for a in args]
+    if any(n.startswith('fb_') for n in names):raise ValueError('fb_ names are reserved for bridge locals')
+    if dispatch:
+        args=[dict(name=n,type='integer',rank=1,shape=':',intent='in',optional=False,
+                   attributes=['intent(in)']) for n in dispatch['arrays'].values()]+args
+    status=config['status_argument']
+    native_status=next((a for a in args if a['name']==status),None)
+    if native_status and (native_status['type']!='integer' or native_status['rank'] or native_status['intent']!='out'):
+        raise ValueError('native status must be a default integer scalar output')
+    function=isinstance(node,F.Function_Subprogram)
+    result=None
+    if function:
+        suffix=node.content[0].items[3]
+        if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
+            raise ValueError('functions need explicit result and must not already bind(c)')
+        result=declarations.get(str(suffix.items[0]).lower())
+        if result is None:raise ValueError('function result needs an explicit declaration')
+        if set(result['attributes'])-{'allocatable'}:
+            raise ValueError('function results may only use allocatable ownership')
+        if result['rank'] and (result['shape'].replace(' ','')!=','.join(':' for _ in range(result['rank']))
+                               or 'allocatable' not in result['attributes']):
+            raise ValueError('array results must be allocated assumed-shape results')
+        output=generate.identifier(entry.get('result_argument','value'))
+        if output in names or output==status:raise ValueError('result buffer must be a new argument')
+        result=dict(result,name=output,intent='out',optional=False,attributes=['intent(out)'])
+        args.append(result)
+    elif 'result_argument' in entry:raise ValueError('result_argument is function-only')
+    if not native_status:
+        args.append(dict(name=status,type='integer',rank=0,intent='out',optional=False,attributes=['intent(out)']))
+    docs=entry['argument_docs'];shapes=entry['shapes']
+    if not isinstance(docs,dict) or set(docs)!={a['name'] for a in args}:
+        raise ValueError('argument_docs must describe every bridge argument exactly')
+    if not isinstance(shapes,dict) or set(shapes)!={a['name'] for a in args if a['rank']}:
+        raise ValueError('shapes must describe every bridge array exactly')
+    definitions={}
+    for arg in args:
+        dims=shapes.get(arg['name'],[])
+        if not isinstance(dims,list) or len(dims)!=arg['rank']:
+            raise ValueError('shape rank must agree with the selected native interface')
+        for axis,dim in enumerate(dims,1):
+            generate.identifier(dim)
+            if dim in {a['name'] for a in args}:raise ValueError('dimensions must not shadow arguments')
+            definitions.setdefault(dim,(arg['name'],axis))
+    heading='    recursive subroutine '+name+'('+','.join(a['name'] for a in args)
+    if len(heading)>96:
+        parts=[];line='    recursive subroutine '+name+'('
+        for arg in args:
+            part=arg['name']+(',' if arg!=args[-1] else ')')
+            if len(line)+len(part)>96:parts.append(line+' &');line='        '
+            line+=part
+        lines=parts+[line]
+    else:lines=[heading+')']
+    lines+=['        !! '+comment(entry['description'])]
+    for dim,(arg,axis) in definitions.items():
+        lines+=['        !! @dimension '+dim+' = size('+arg+','+str(axis)+')',
+                '        !! @require '+dim+' >= 0']
+    for note in entry.get('notes',[]):lines.append('        !! '+comment(note))
+    for arg in args:
+        lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
+                                 shapes.get(arg['name']),required=arg['name']==status))
+    temporary='fb_result'
+    if result and result['rank']:
+        lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
+                '('+','.join(':' for _ in range(result['rank']))+')']
+        lines+=['        '+result['name']+'=0']
+    if dispatch:
+        lines+=['        integer :: fb_rank']
+        for a in args:
+            if not a.get('runtime_array'):continue
+            n=a['name'];typ=dtype(a,config['kind_name'])
+            lines+=['        type(c_ptr) :: fb_address_'+n,
+                    '        '+typ+', target :: fb_dummy_'+n+'(1)']
+            for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
+                extents='('+','.join(':' for _ in range(rank))+')' if rank else ''
+                lines+=['        '+typ+', pointer :: fb_'+n+'_'+str(rank)+extents]
+        lines+=['        '+status+'='+str(config['invalid_status'])]
+        first=next(iter(dispatch['arrays'].values()))
+        lines+=['        fb_rank=size('+first+')',
+                '        if (fb_rank<'+str(dispatch['minimum_rank'])+'.or.fb_rank>'+str(dispatch['maximum_rank'])+') return']
+        for n,shape in dispatch['arrays'].items():
+            lines+=['        if (size('+shape+')/=fb_rank) return',
+                    '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return',
+                    '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
+                    '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
+    lines+=['        '+status+'=0']
+    call=(temporary+'=' if result and result['rank'] else result['name']+'=' if result else 'call ')
+    call+='fb_native_'+target+'('
+    if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
+    actuals=[n+'='+n for n in names]
+    if dispatch:
+        lines+=['        select case (fb_rank)']
+        for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
+            lines+=['        case ('+str(rank)+')']
+            for n,shape in dispatch['arrays'].items():
+                lines+=['            call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(rank)+(','+shape if rank else '')+')']
+            lines+=['            '+call+' &']
+            for i,n in enumerate(names):
+                actual='fb_'+n+'_'+str(rank) if n in dispatch['arrays'] else n
+                lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
+        lines+=['        end select']
+    elif not actuals:lines.append('        '+call+')')
+    else:
+        lines+=['        '+call+' &']
+        for i,arg in enumerate(actuals):lines+=['            '+arg+(', &' if i<len(actuals)-1 else ')')]
+    if result and result['rank']:
+        status_code=str(config['invalid_status'])
+        lines+=['        if ('+status+'/=0) return',
+                '        '+status+'='+status_code,
+                '        if (.not.allocated('+temporary+')) return',
+                '        if (any(shape('+result['name']+')/=shape('+temporary+'))) return',
+                '        '+result['name']+'='+temporary,'        '+status+'=0']
+    lines+=['    end subroutine '+name]
+    if any(len(l)>132 for l in lines):raise ValueError('generated bridge line exceeds 132 columns')
+    return lines,target
+
+
+def artifacts(config,root):
+    fields={'schema_version','source','native_module','module','kind_module','kind_name',
+            'status_argument','invalid_status','entries','output'}
+    if not isinstance(config,dict) or set(config)!=fields or type(config['schema_version']) is not int or config['schema_version']!=1:
+        raise ValueError('invalid forwarding bridge module policy')
+    for key in ('native_module','module','kind_module','kind_name','status_argument'):generate.identifier(config[key])
+    if config['module'] in (config['native_module'],config['kind_module']):
+        raise ValueError('forwarding module must differ from its providers')
+    if type(config['invalid_status']) is not int or not 1<=config['invalid_status']<2**31:
+        raise ValueError('invalid_status must be a positive C integer')
+    source=(root/config['source']).resolve();output=(root/config['output']).resolve()
+    if source==output or output.suffix.lower()!='.f90':raise ValueError('bridge output must be a new .f90 file')
+    text=source.read_text(encoding='utf-8')
+    if not generation_cache.cacheable_source(text):raise ValueError('forwarding source cannot use untracked includes/preprocessing')
+    tree,_=audit_parser.parse(text)
+    if not isinstance(config['entries'],list) or not config['entries']:raise ValueError('entries must be nonempty')
+    bodies=[];targets=set();names=set()
+    for entry in config['entries']:
+        body,target=procedure(config,entry,tree,source)
+        if entry['name'] in names:raise ValueError('bridge names must be distinct')
+        names.add(entry['name']);targets.add(target);bodies+=body
+    lines=['! SPDX-License-Identifier: MIT','! Generated by cabi_generator; do not edit.',
+           'module '+config['module'],'    use '+config['kind_module']+', only: '+config['kind_name']]
+    runtime=any('rank_dispatch' in e for e in config['entries'])
+    if runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
+    for target in sorted(targets):lines+=['    use '+config['native_module']+', only: fb_native_'+target+' => '+target]
+    lines+=['    implicit none','    private']
+    lines+=['    public :: '+name for name in sorted(names)]
+    lines+=['contains',*bodies]
+    if runtime:lines+=shape_helper()
+    lines+=['end module '+config['module'],'']
+    if any(len(line)>132 for line in lines):raise ValueError('generated bridge line exceeds 132 columns')
+    return {output:'\n'.join(lines)}
+
+
+def shape_helper():
+    return '''    recursive pure logical function fb_valid_shape(values,n,item_bytes) result(ok)
+        !! Validate flat storage and descriptor byte-stride representability.
+        !! r=size(values)>=0; n>=0; a scalar shape has r=0 and requires one element.
+        integer, intent(in) :: values(:) !! shape (r); nonnegative extents in Fortran axis order
+        integer, intent(in) :: n !! caller-provided flat element count
+        integer, intent(in) :: item_bytes !! positive byte size of one element
+        integer(c_size_t) :: count,multiplier
+        integer :: i
+        ok=.false.
+        if (n<0.or.item_bytes<1.or.any(values<0)) return
+        count=1_c_size_t
+        do i=1,size(values)
+            multiplier=int(max(1,values(i)),c_size_t)
+            if (count>huge(count)/multiplier) return
+            count=count*multiplier
+        end do
+        if (count>huge(count)/int(item_bytes,c_size_t)) return
+        if (any(values==0)) then
+            ok=n==0
+        else
+            ok=count==int(n,c_size_t)
+        end if
+    end function fb_valid_shape'''.splitlines()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('config',type=Path);parser.add_argument('--root',type=Path,default=Path.cwd())
+    parser.add_argument('--check',action='store_true');args=parser.parse_args()
+    try:
+        config=json.loads(args.config.read_text(encoding='utf-8'))
+        output=artifacts(config,args.root.resolve())
+        for path,text in output.items():
+            if path==args.config.resolve():raise ValueError('output must not overwrite policy')
+            if args.check:
+                if not path.exists() or path.read_text(encoding='utf-8')!=text:raise ValueError('missing or stale forwarding bridge')
+            else:
+                if path.exists() and 'Generated by cabi_generator; do not edit.' not in path.read_text(encoding='utf-8'):
+                    raise ValueError('refusing to overwrite original source')
+                path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8',newline='\n')
+        print(('Checked' if args.check else 'Generated')+' forwarding bridge')
+        return 0
+    except (OSError,ValueError,generate.FortranSyntaxError) as error:
+        print('cabi_generator forwarding: '+str(error),file=sys.stderr);return 1
+
+
+if __name__=='__main__':sys.exit(main())

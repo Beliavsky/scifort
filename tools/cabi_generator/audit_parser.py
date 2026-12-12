@@ -1,9 +1,14 @@
 # SPDX-License-Identifier: MIT
-"""Audit-only syntax projection for the pinned F2008 parser; never used for generation."""
+"""Non-executable syntax projection for inventory and reviewed forwarding interfaces.
+
+Projected numerical bodies must never be emitted or compiled. The C emitter
+continues to require an ordinary, directly parsed F2008 provider or bridge.
+"""
 from __future__ import annotations
 import re
 from fparser.common.readfortran import FortranStringReader
 from fparser.two import Fortran2003 as F
+from fparser.two import Fortran2008 as F08
 from fparser.two.parser import ParserFactory
 from fparser.two.utils import NoMatchError
 import generation_cache
@@ -11,6 +16,15 @@ import generation_cache
 RANK_MARKER = 'scifort_audit_assumed_rank_extent'
 STOP_MARKER = 'scifort_audit_quiet_stop'
 ATAN_MARKER = 'scifort_audit_two_argument_atan'
+
+
+def logical_spelling(item, line):
+    """Restore labels and construct names split off by the logical-line reader."""
+    if getattr(item, 'name', None):
+        line = item.name + ': ' + line
+    if getattr(item, 'label', None) is not None:
+        line = str(item.label) + ' ' + line
+    return line
 
 
 def masked(text):
@@ -56,7 +70,7 @@ def project(text):
             for match in reversed(spans):
                 line = line[:match.start()]+'('+RANK_MARKER+')'+line[match.end():]
             try:
-                F.Type_Declaration_Stmt(line)
+                F08.Type_Declaration_Stmt(line)
             except NoMatchError as error:
                 raise ValueError('unsupported assumed-rank declaration') from error
             features.add('assumed_rank')
@@ -106,7 +120,7 @@ def project(text):
         for start, end in reversed(edits):
             line = line[:start]+ATAN_MARKER+line[end:]
             features.add('two_argument_atan')
-        lines.append(line)
+        lines.append(logical_spelling(item, line))
     return '\n'.join(lines)+'\n', sorted(features)
 
 
@@ -137,7 +151,7 @@ def literal_tables(text):
                 if attrs and 'parameter' in {str(a).lower() for a in attrs.items}:
                     line, changed = replacement, True
         if line:
-            lines.append(line)
+            lines.append(logical_spelling(item, line))
     return ('\n'.join(lines)+'\n', True) if changed else (text, False)
 
 

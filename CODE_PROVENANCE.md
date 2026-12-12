@@ -1,3 +1,21 @@
+## Reusable forwarding bridge generator
+
+The forwarding-source emitter, interface/inventory parser corrections, reviewed
+native-array attributes, optional logical presence, optional-array dimension
+fallbacks and independent fixtures are original MIT interface/tooling code.
+They inspect native interface declarations and emit calls to the original
+provider; no projected numerical implementation is emitted, translated or
+executed. Runtime views use Fortran's existing C interoperability intrinsics
+inside the Fortran layer. C retains flat caller-owned buffers and explicit
+integer shape vectors. No descriptor or compiler complex representation crosses
+the C boundary. No external implementation, coefficient or new dependency is
+imported. The existing fparser dependency is used through its public APIs.
+
+Numerical and project policies remain in consuming recipes and integrations.
+Original provider licenses and notices remain authoritative. See
+`tools/cabi_generator/README.md` for the supported interface subset and compiled
+independent fixture coverage; no integration with another project is claimed.
+
 ## Matrix-free linear algebra language interfaces
 
 The twelve reviewed configurations, generated Fortran/C/Python interfaces,

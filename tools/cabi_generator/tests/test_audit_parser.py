@@ -61,6 +61,32 @@ call first(b)""")
         self.assertEqual(result['modules'][0]['calls']['evaluate'],
                          [['helpers','first'],['helpers','quiet_value']])
 
+    def test_contiguous_target_assumed_rank_preserves_attributes(self):
+        self.fixture('real, contiguous, target, intent(in), optional :: b(..)',
+                     'call first(b)')
+        original=self.source.read_bytes()
+        result=audit.source_summary(self.source,self.root)
+        self.assertNotIn('error',result)
+        argument=result['modules'][0]['procedures'][0]['arguments'][0]
+        self.assertEqual((argument['rank'],argument['shape'],argument['assumed_rank']),
+                         (None,'..',True))
+        self.assertEqual(set(argument['attributes']),{'contiguous','target','intent(in)','optional'})
+        self.assertEqual(self.source.read_bytes(),original)
+        with self.assertRaises(generate.FortranSyntaxError):
+            generate.public_api(self.source,'example_arithmetic')
+
+    def test_named_loops_and_statement_labels_survive_projection(self):
+        self.fixture('real, contiguous, target, intent(in) :: b(..)',
+                     'outer: do\ncall first(b)\nexit outer\nend do outer\n100 continue')
+        original=self.source.read_bytes()
+        projected,features=audit_parser.project(self.source.read_text())
+        self.assertIn('outer: do',projected)
+        self.assertIn('100 continue',projected)
+        result=audit.source_summary(self.source,self.root)
+        self.assertNotIn('error',result)
+        self.assertEqual(result['modules'][0]['calls']['evaluate'],[['helpers','first']])
+        self.assertEqual(self.source.read_bytes(),original)
+
     def test_two_argument_atan_restores_imported_name_and_preserves_other_calls(self):
         self.fixture('real, intent(in) :: b(..)\nreal :: x',
                      'x = atan(first(b), second(b))')

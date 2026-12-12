@@ -103,7 +103,10 @@ def prepare(policy, root, py_name):
                         continue
                     if dim in entry.get('dimension_inputs', {}):
                         continue
-                    if definition['argument'] not in inputs or definition['argument'] in optional_arrays:
+                    fallback=dimension_defaults.get(native_name,{})
+                    has_fallback=isinstance(fallback,dict) and dim in fallback
+                    if (definition['argument'] not in inputs
+                            or definition['argument'] in optional_arrays and not has_fallback):
                         raise ValueError(f'{name}: dimension {dim} must be determined by an input array')
                 values = defaults.get(native_name, {})
                 if native_name in defaults:
@@ -190,7 +193,11 @@ def prepare(policy, root, py_name):
                 if native_name in dimension_defaults:
                     used_dimension_defaults.add(native_name)
                 expected_fallback = {dim for dim, definition in contract['definitions'].items()
-                                     if definition['argument'] in array_defaults}
+                                     if definition['argument'] in array_defaults or (
+                                         definition['argument'] in optional_arrays
+                                         and dim not in entry.get('fixed_dimensions',{})
+                                         and dim not in entry.get('dimension_inputs',{})
+                                         and dim not in output_sizes)}
                 if (not isinstance(fallback, dict) or set(fallback) != expected_fallback
                         or any(type(value) is not int or not contract['minimums'][dim] <= value <= 2147483647
                                for dim, value in fallback.items())):
