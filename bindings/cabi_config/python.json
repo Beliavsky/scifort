@@ -32825,6 +32825,9 @@
           "n_out_wc2": 0,
           "n_out_wo1": 0,
           "n_out_wo2": 0
+        },
+        "balanced_truncate": {
+          "n_out_hsv1": 0
         }
       },
       "dimension_defaults": {
@@ -32949,6 +32952,9 @@
         },
         "gramians": {
           "self": "model"
+        },
+        "balanced_truncate": {
+          "self": "model"
         }
       }
     },
@@ -33071,6 +33077,13 @@
         "stored_d": {
           "capacity1": 0,
           "capacity2": 0
+        },
+        "balanced_truncate": {
+          "n_out_hsv1": 0,
+          "n_out_transform1": 0,
+          "n_out_transform2": 0,
+          "n_out_inverse1": 0,
+          "n_out_inverse2": 0
         }
       },
       "dimension_defaults": {
@@ -33193,6 +33206,831 @@
         },
         "minreal": {
           "self": "model"
+        },
+        "balanced_truncate": {
+          "self": "model"
+        }
+      }
+    },
+    "signal_lsim": {
+      "manifests": [
+        "bindings/cabi_config/signal_lsim.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lsim_ss_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_ss_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_ss_real_complex_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_ss_complex_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_tf_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_tf_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_tf_real_complex_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_tf_complex_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "step_ss_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_ss_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "step_ss_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_ss_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "step_tf_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_tf_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "step_tf_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_tf_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "step_zpk_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_zpk_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "step_zpk_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_zpk_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "lsim_zpk_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_zpk_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "step_zpk_real_complex_gain": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "step_zpk_complex_real_gain": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_zpk_real_complex_gain": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "impulse_zpk_complex_real_gain": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "lsim_zpk_real_complex_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_zpk_complex_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_zpk_real_complex_gain": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_zpk_real_complex_gain_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_zpk_complex_real_gain": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        },
+        "lsim_zpk_complex_real_gain_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0
+        }
+      },
+      "dimension_defaults": {
+        "lsim_ss_real": {
+          "n_x01": 0
+        },
+        "lsim_ss_complex": {
+          "n_x01": 0
+        },
+        "lsim_ss_real_complex_input": {
+          "n_x01": 0
+        },
+        "lsim_ss_complex_real_input": {
+          "n_x01": 0
+        },
+        "lsim_tf_real": {
+          "n_x01": 0
+        },
+        "lsim_tf_complex": {
+          "n_x01": 0
+        },
+        "lsim_tf_real_complex_input": {
+          "n_x01": 0
+        },
+        "lsim_tf_complex_real_input": {
+          "n_x01": 0
+        },
+        "step_ss_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_ss_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step_ss_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_ss_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step_tf_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_tf_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step_tf_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_tf_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step_zpk_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_zpk_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step_zpk_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_zpk_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "lsim_zpk_real": {
+          "n_x01": 0
+        },
+        "lsim_zpk_complex": {
+          "n_x01": 0
+        },
+        "step_zpk_real_complex_gain": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "step_zpk_complex_real_gain": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_zpk_real_complex_gain": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "impulse_zpk_complex_real_gain": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "lsim_zpk_real_complex_input": {
+          "n_x01": 0
+        },
+        "lsim_zpk_complex_real_input": {
+          "n_x01": 0
+        },
+        "lsim_zpk_real_complex_gain": {
+          "n_x01": 0
+        },
+        "lsim_zpk_real_complex_gain_real_input": {
+          "n_x01": 0
+        },
+        "lsim_zpk_complex_real_gain": {
+          "n_x01": 0
+        },
+        "lsim_zpk_complex_real_gain_real_input": {
+          "n_x01": 0
+        }
+      }
+    },
+    "signal_dlsim": {
+      "manifests": [
+        "bindings/cabi_config/signal_dlsim.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "dlsim_ss_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_ss_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_ss_real_complex_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_ss_complex_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_tf_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_tf_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_tf_real_complex_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_tf_complex_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_zpk_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_zpk_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dstep_ss_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dstep_ss_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_ss_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_ss_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dlsim_sos_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_sos_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_sos_real_complex_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_sos_complex_real_input": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0
+        },
+        "dlsim_sos_bank_shared_rr": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_shared_rc": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_shared_cr": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_shared_cc": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_independent_rr": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_independent_rc": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_independent_cr": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dlsim_sos_bank_independent_cc": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0
+        },
+        "dstep_sos_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dstep_sos_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_sos_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_sos_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dstep_tf_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dstep_tf_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_tf_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_tf_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dstep_zpk_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dstep_zpk_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_zpk_real": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        },
+        "dimpulse_zpk_complex": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0
+        }
+      },
+      "dimension_defaults": {
+        "dlsim_ss_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_ss_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_ss_real_complex_input": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_ss_complex_real_input": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_tf_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_tf_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_tf_real_complex_input": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_tf_complex_real_input": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_zpk_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_zpk_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dstep_ss_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dstep_ss_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dimpulse_ss_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dimpulse_ss_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dlsim_sos_real": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dlsim_sos_complex": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dlsim_sos_real_complex_input": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dlsim_sos_complex_real_input": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dlsim_sos_bank_shared_rr": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_shared_rc": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_shared_cr": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_shared_cc": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_independent_rr": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_independent_rc": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_independent_cr": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dlsim_sos_bank_independent_cc": {
+          "n_t1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "dstep_sos_real": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dstep_sos_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dimpulse_sos_real": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dimpulse_sos_complex": {
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "dstep_tf_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dstep_tf_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dimpulse_tf_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dimpulse_tf_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dstep_zpk_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dstep_zpk_complex": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dimpulse_zpk_real": {
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "dimpulse_zpk_complex": {
+          "n_t1": 0,
+          "n_x01": 0
         }
       }
     }

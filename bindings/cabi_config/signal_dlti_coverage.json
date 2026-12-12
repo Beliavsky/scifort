@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 46,
+  "generated_symbol_count": 47,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -40,6 +40,111 @@
       "status_argument": "status",
       "symbols": [
         "scifort_signal_dlti_append"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "order",
+        "has_tol",
+        "tol",
+        "destination",
+        "out_hsv",
+        "out_hsv_used1",
+        "out_error_bound",
+        "out_transform",
+        "out_transform_used1",
+        "out_transform_used2",
+        "out_inverse",
+        "out_inverse_used1",
+        "out_inverse_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_inverse": "interleaved_f64",
+        "out_transform": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_out_hsv1",
+        "n_out_transform1",
+        "n_out_transform2",
+        "n_out_inverse1",
+        "n_out_inverse2"
+      ],
+      "dimensions": {
+        "n_out_hsv1": 0,
+        "n_out_inverse1": 0,
+        "n_out_inverse2": 0,
+        "n_out_transform1": 0,
+        "n_out_transform2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_discrete_destroy",
+          "type": "dlti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "procedure": "balanced_truncate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_hsv1": {
+            "argument": "out_hsv",
+            "axis": 1
+          },
+          "n_out_inverse1": {
+            "argument": "out_inverse",
+            "axis": 1
+          },
+          "n_out_inverse2": {
+            "argument": "out_inverse",
+            "axis": 2
+          },
+          "n_out_transform1": {
+            "argument": "out_transform",
+            "axis": 1
+          },
+          "n_out_transform2": {
+            "argument": "out_transform",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_hsv1": 0,
+          "n_out_inverse1": 0,
+          "n_out_inverse2": 0,
+          "n_out_transform1": 0,
+          "n_out_transform2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_hsv": [
+          "n_out_hsv1"
+        ],
+        "out_inverse": [
+          "n_out_inverse1",
+          "n_out_inverse2"
+        ],
+        "out_transform": [
+          "n_out_transform1",
+          "n_out_transform2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlti_balanced_truncate"
       ]
     },
     {
@@ -3268,7 +3373,7 @@
       ]
     }
   ],
-  "public_api_count": 46,
+  "public_api_count": 47,
   "source": "src/c_api/generated/signal_dlti_bridge.f90",
-  "source_sha256": "a3b8b97db9248dcf1275367fcdf06ca8c7cc489ba016b25c3a4ba51facc3b023"
+  "source_sha256": "fff98df1feeedbe56c51bb02157d78a804d6d5f472424a9c6636b895ae96134b"
 }

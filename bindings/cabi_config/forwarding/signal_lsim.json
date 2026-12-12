@@ -1,0 +1,2497 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_continuous_simulation.f90",
+  "native_module": "scifort_signal_continuous_simulation",
+  "module": "scifort_signal_lsim_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_lsim_bridge.f90",
+  "entries": [
+    {
+      "name": "lsim_ss_real",
+      "target": "lsim",
+      "specific": "lsim_ss_real",
+      "description": "Simulate native lsim_ss_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "input samples, time first",
+        "t": "equally spaced sample times",
+        "x0": "initial state",
+        "interp": "linear interpolation by default",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_ss_complex",
+      "target": "lsim",
+      "specific": "lsim_ss_complex",
+      "description": "Simulate native lsim_ss_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "input samples, time first",
+        "t": "equally spaced sample times",
+        "x0": "initial state",
+        "interp": "linear interpolation by default",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_ss_real_complex_input",
+      "target": "lsim",
+      "specific": "lsim_ss_real_complex_input",
+      "description": "Simulate native lsim_ss_real_complex_input.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "input samples, time first",
+        "t": "equally spaced sample times",
+        "x0": "initial state",
+        "interp": "linear interpolation by default",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_ss_complex_real_input",
+      "target": "lsim",
+      "specific": "lsim_ss_complex_real_input",
+      "description": "Simulate native lsim_ss_complex_real_input.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "input samples, time first",
+        "t": "equally spaced sample times",
+        "x0": "initial state",
+        "interp": "linear interpolation by default",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_tf_real",
+      "target": "lsim",
+      "specific": "lsim_tf_real",
+      "description": "Simulate native lsim_tf_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending powers",
+        "a": "denominator coefficients, descending powers",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolation flag",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_tf_complex",
+      "target": "lsim",
+      "specific": "lsim_tf_complex",
+      "description": "Simulate native lsim_tf_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending powers",
+        "a": "denominator coefficients, descending powers",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolation flag",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_tf_real_complex_input",
+      "target": "lsim",
+      "specific": "lsim_tf_real_complex_input",
+      "description": "Simulate native lsim_tf_real_complex_input.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending powers",
+        "a": "denominator coefficients, descending powers",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolation flag",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_tf_complex_real_input",
+      "target": "lsim",
+      "specific": "lsim_tf_complex_real_input",
+      "description": "Simulate native lsim_tf_complex_real_input.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, descending powers",
+        "a": "denominator coefficients, descending powers",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolation flag",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_ss_real",
+      "target": "step",
+      "specific": "step_ss_real",
+      "description": "Simulate native step_ss_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_ss_real",
+      "target": "impulse",
+      "specific": "impulse_ss_real",
+      "description": "Simulate native impulse_ss_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_ss_complex",
+      "target": "step",
+      "specific": "step_ss_complex",
+      "description": "Simulate native step_ss_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_ss_complex",
+      "target": "impulse",
+      "specific": "impulse_ss_complex",
+      "description": "Simulate native impulse_ss_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_tf_real",
+      "target": "step",
+      "specific": "step_tf_real",
+      "description": "Simulate native step_tf_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_tf_real",
+      "target": "impulse",
+      "specific": "impulse_tf_real",
+      "description": "Simulate native impulse_tf_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_tf_complex",
+      "target": "step",
+      "specific": "step_tf_complex",
+      "description": "Simulate native step_tf_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_tf_complex",
+      "target": "impulse",
+      "specific": "impulse_tf_complex",
+      "description": "Simulate native impulse_tf_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_zpk_real",
+      "target": "step_zpk",
+      "specific": "step_zpk_real",
+      "description": "Simulate native step_zpk_real.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_zpk_real",
+      "target": "impulse_zpk",
+      "specific": "impulse_zpk_real",
+      "description": "Simulate native impulse_zpk_real.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_zpk_complex",
+      "target": "step_zpk",
+      "specific": "step_zpk_complex",
+      "description": "Simulate native step_zpk_complex.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_zpk_complex",
+      "target": "impulse_zpk",
+      "specific": "impulse_zpk_complex",
+      "description": "Simulate native impulse_zpk_complex.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "strictly increasing response times",
+        "x0": "initial state",
+        "n": "automatic grid size (default 100)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_real",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_real",
+      "description": "Simulate native lsim_zpk_real.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "input interpolation",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_complex",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_complex",
+      "description": "Simulate native lsim_zpk_complex.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "input interpolation",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_zpk_real_complex_gain",
+      "target": "step_zpk",
+      "specific": "step_zpk_real_complex_gain",
+      "description": "Simulate native step_zpk_real_complex_gain.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "requested times, automatic if absent",
+        "x0": "canonical initial state",
+        "n": "number of automatic time samples",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "step_zpk_complex_real_gain",
+      "target": "step_zpk",
+      "specific": "step_zpk_complex_real_gain",
+      "description": "Simulate native step_zpk_complex_real_gain.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "requested times, automatic if absent",
+        "x0": "canonical initial state",
+        "n": "number of automatic time samples",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_zpk_real_complex_gain",
+      "target": "impulse_zpk",
+      "specific": "impulse_zpk_real_complex_gain",
+      "description": "Simulate native impulse_zpk_real_complex_gain.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "requested times, automatic if absent",
+        "x0": "canonical initial state",
+        "n": "number of automatic time samples",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "impulse_zpk_complex_real_gain",
+      "target": "impulse_zpk",
+      "specific": "impulse_zpk_complex_real_gain",
+      "description": "Simulate native impulse_zpk_complex_real_gain.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "t": "requested times, automatic if absent",
+        "x0": "canonical initial state",
+        "n": "number of automatic time samples",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_real_complex_input",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_real_complex_input",
+      "description": "Simulate native lsim_zpk_real_complex_input.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolate inputs linearly",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_complex_real_input",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_complex_real_input",
+      "description": "Simulate native lsim_zpk_complex_real_input.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolate inputs linearly",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_real_complex_gain",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_real_complex_gain",
+      "description": "Simulate native lsim_zpk_real_complex_gain.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolate inputs linearly",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_real_complex_gain_real_input",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_real_complex_gain_real_input",
+      "description": "Simulate native lsim_zpk_real_complex_gain_real_input.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolate inputs linearly",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_complex_real_gain",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_complex_real_gain",
+      "description": "Simulate native lsim_zpk_complex_real_gain.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolate inputs linearly",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lsim_zpk_complex_real_gain_real_input",
+      "target": "lsim_zpk",
+      "specific": "lsim_zpk_complex_real_gain_real_input",
+      "description": "Simulate native lsim_zpk_complex_real_gain_real_input.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "g": "gain",
+        "u": "scalar input samples",
+        "t": "equally spaced sample times",
+        "x0": "canonical initial state",
+        "interp": "interpolate inputs linearly",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_continuous_simulation.f90",
+        "module": "scifort_signal_continuous_simulation",
+        "type": "continuous_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ]
+}

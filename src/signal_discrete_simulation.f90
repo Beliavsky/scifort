@@ -105,9 +105,9 @@ contains
     end function finite_vector
 
     recursive function simulate_core(a,b,c,d,u,dt,t,x0) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! nt=size(u,1)>=1.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
         !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
         !! Interpolation can change the output row count.
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix (n,n)
@@ -191,15 +191,20 @@ contains
         out%status = discrete_sim_success
     end function simulate_core
 
-    function dlsim_ss_real(a,b,c,d,u,dt,t,x0) result(out)
-        real(dp), intent(in) :: a(:,:) !! real state matrix
-        real(dp), intent(in) :: b(:,:) !! real input matrix
-        real(dp), intent(in) :: c(:,:) !! real output matrix
-        real(dp), intent(in) :: d(:,:) !! real feedthrough matrix
-        real(dp), intent(in) :: u(:,:) !! real input samples
+    recursive function dlsim_ss_real(a,b,c,d,u,dt,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); real state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); real input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); real output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); real feedthrough matrix
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nu); real input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sampling times
-        real(dp), intent(in), optional :: x0(:) !! real initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sampling times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); real initial state
         type(discrete_simulation_result) :: out
         if (present(x0)) then
             out = simulate_core(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
@@ -211,9 +216,9 @@ contains
     end function dlsim_ss_real
 
     recursive function dlsim_ss_complex(a,b,c,d,u,dt,t,x0) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! nt=size(u,1)>=1.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
         !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
         !! Interpolation can change the output row count.
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
@@ -228,40 +233,56 @@ contains
         out = simulate_core(a,b,c,d,u,dt,t,x0)
     end function dlsim_ss_complex
 
-    function dlsim_ss_real_complex_input(a,b,c,d,u,dt,t,x0) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        complex(dp), intent(in) :: u(:,:) !! complex input samples
+    recursive function dlsim_ss_real_complex_input(a,b,c,d,u,dt,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); complex input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sampling times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sampling times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         out = simulate_core(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),u,dt,t,x0)
     end function dlsim_ss_real_complex_input
 
-    function dlsim_ss_complex_real_input(a,b,c,d,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in) :: u(:,:) !! real input samples
+    recursive function dlsim_ss_complex_real_input(a,b,c,d,u,dt,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nu); real input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sampling times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sampling times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_simulation_result) :: out
         out = simulate_core(a,b,c,d,cmplx(u,0.0_dp,dp),dt,t,x0)
     end function dlsim_ss_complex_real_input
 
-    function simulate_tf_core(b,a,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator, descending powers of z
-        complex(dp), intent(in) :: a(:) !! denominator, descending powers of z
-        complex(dp), intent(in) :: u(:) !! single-channel input samples
+    recursive function simulate_tf_core(b,a,u,dt,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator, descending powers of z
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator, descending powers of z
+        complex(dp), intent(in) :: u(:) !! shape (nt); single-channel input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         type(discrete_simulation_result) :: out
         type(state_space_result) :: ss
         ss = tf2ss(b,a)
@@ -269,13 +290,19 @@ contains
         out = simulate_core(ss%a,ss%b,ss%c,ss%d,reshape(u,[size(u),1]),dt,t,x0)
     end function simulate_tf_core
 
-    function dlsim_tf_real(b,a,u,dt,t,x0) result(out)
-        real(dp), intent(in) :: b(:) !! numerator polynomial
-        real(dp), intent(in) :: a(:) !! denominator polynomial
-        real(dp), intent(in) :: u(:) !! scalar input samples
+    recursive function dlsim_tf_real(b,a,u,dt,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        real(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_simulation_result) :: out
         if (present(x0)) then
             out = simulate_tf_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp), &
@@ -285,47 +312,71 @@ contains
         end if
     end function dlsim_tf_real
 
-    function dlsim_tf_complex(b,a,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial
-        complex(dp), intent(in) :: a(:) !! denominator polynomial
-        complex(dp), intent(in) :: u(:) !! scalar input samples
+    recursive function dlsim_tf_complex(b,a,u,dt,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        complex(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_simulation_result) :: out
         out = simulate_tf_core(b,a,u,dt,t,x0)
     end function dlsim_tf_complex
 
-    function dlsim_tf_real_complex_input(b,a,u,dt,t,x0) result(out)
-        real(dp), intent(in) :: b(:) !! real numerator polynomial
-        real(dp), intent(in) :: a(:) !! real denominator polynomial
-        complex(dp), intent(in) :: u(:) !! complex scalar input samples
+    recursive function dlsim_tf_real_complex_input(b,a,u,dt,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: b(:) !! shape (nn); real numerator polynomial
+        real(dp), intent(in) :: a(:) !! shape (nd); real denominator polynomial
+        complex(dp), intent(in) :: u(:) !! shape (nt); complex scalar input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         type(discrete_simulation_result) :: out
         out = simulate_tf_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),u,dt,t,x0)
     end function dlsim_tf_real_complex_input
 
-    function dlsim_tf_complex_real_input(b,a,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial
-        complex(dp), intent(in) :: a(:) !! denominator polynomial
-        real(dp), intent(in) :: u(:) !! real scalar input samples
+    recursive function dlsim_tf_complex_real_input(b,a,u,dt,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
+        real(dp), intent(in) :: u(:) !! shape (nt); real scalar input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         type(discrete_simulation_result) :: out
         out = simulate_tf_core(b,a,cmplx(u,0.0_dp,dp),dt,t,x0)
     end function dlsim_tf_complex_real_input
 
-    function dlsim_zpk_real(z,p,k,u,dt,t,x0) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function dlsim_zpk_real(z,p,k,u,dt,t,x0) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: k !! gain
-        real(dp), intent(in) :: u(:) !! input samples
+        real(dp), intent(in) :: u(:) !! shape (nt); input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        real(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         type(discrete_simulation_result) :: out
         type(state_space_result) :: ss
         ss = zpk2ss(z,p,k)
@@ -338,14 +389,20 @@ contains
         end if
     end function dlsim_zpk_real
 
-    function dlsim_zpk_complex(z,p,k,u,dt,t,x0) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function dlsim_zpk_complex(z,p,k,u,dt,t,x0) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: k !! gain
-        complex(dp), intent(in) :: u(:) !! input samples
+        complex(dp), intent(in) :: u(:) !! shape (nt); input samples
         real(dp), intent(in) :: dt !! sampling period
-        real(dp), intent(in), optional :: t(:) !! input sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         type(discrete_simulation_result) :: out
         type(state_space_result) :: ss
         ss = zpk2ss(z,p,k)
@@ -354,10 +411,10 @@ contains
     end function dlsim_zpk_complex
 
     recursive function response_core(a,b,c,d,dt,n,t,x0,impulse) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! When present, nt=size(t); otherwise n must be positive.
-        !! A supplied t requires nt>=2, finite increasing times, and t(nt)>=0.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -399,15 +456,19 @@ contains
         out%status = discrete_sim_success
     end function response_core
 
-    function dstep_ss_real(a,b,c,d,dt,n,t,x0) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function dstep_ss_real(a,b,c,d,dt,n,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_response_result) :: out
         if (present(x0)) then
             out = response_core(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
@@ -419,10 +480,10 @@ contains
     end function dstep_ss_real
 
     recursive function dstep_ss_complex(a,b,c,d,dt,n,t,x0) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! When present, nt=size(t); otherwise n must be positive.
-        !! A supplied t requires nt>=2, finite increasing times, and t(nt)>=0.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -435,15 +496,19 @@ contains
         out = response_core(a,b,c,d,dt,n,t,x0,.false.)
     end function dstep_ss_complex
 
-    function dimpulse_ss_real(a,b,c,d,dt,n,t,x0) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
+    recursive function dimpulse_ss_real(a,b,c,d,dt,n,t,x0) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         type(discrete_response_result) :: out
         if (present(x0)) then
             out = response_core(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp), &
@@ -455,10 +520,10 @@ contains
     end function dimpulse_ss_real
 
     recursive function dimpulse_ss_complex(a,b,c,d,dt,n,t,x0) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! When present, nt=size(t); otherwise n must be positive.
-        !! A supplied t requires nt>=2, finite increasing times, and t(nt)>=0.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -477,12 +542,16 @@ contains
     ! [section1 delay1, section1 delay2, section2 delay1, ...].
     ! The final states are also returned in zf(nsections,2), suitable as zi
     ! for the next call (including a streaming continuation).
-    function sos_simulate_core(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! normalized sections (nsections,6), a0=1
-        complex(dp), intent(in) :: u(:) !! scalar input samples
+    recursive function sos_simulate_core(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized sections (nsections,6), a0=1
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
         real(dp), intent(in) :: dt !! positive simulation step
-        real(dp), optional, intent(in) :: t(:) !! strictly increasing input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:) !! initial delays (nsections,2)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); strictly increasing input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:) !! shape (nsec,2); initial delays (nsections,2)
         type(discrete_simulation_result) :: out
         complex(dp), allocatable :: inputs(:,:), state(:,:)
         complex(dp) :: sample, next_sample
@@ -564,12 +633,16 @@ contains
         out%status = discrete_sim_success
     end function sos_simulate_core
 
-    function dlsim_sos_real(sos, u, dt, t, zi) result(out)
-        real(dp), intent(in) :: sos(:,:) !! normalized digital SOS (nsections,6)
-        real(dp), intent(in) :: u(:) !! real samples at t or at multiples of dt
+    recursive function dlsim_sos_real(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized digital SOS (nsections,6)
+        real(dp), intent(in) :: u(:) !! shape (nt); real samples at t or at multiples of dt
         real(dp), intent(in) :: dt !! positive sampling period
-        real(dp), optional, intent(in) :: t(:) !! optional input sample times
-        real(dp), optional, intent(in) :: zi(:,:) !! initial SOS delays (nsections,2)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input sample times
+        real(dp), optional, intent(in) :: zi(:,:) !! shape (nsec,2); initial SOS delays (nsections,2)
         type(discrete_simulation_result) :: out
         if (present(zi)) then
             out = sos_simulate_core(cmplx(sos,0.0_dp,dp),cmplx(u,0.0_dp,dp), &
@@ -579,32 +652,44 @@ contains
         end if
     end function dlsim_sos_real
 
-    function dlsim_sos_complex(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! normalized complex SOS (nsections,6)
-        complex(dp), intent(in) :: u(:) !! complex input samples
+    recursive function dlsim_sos_complex(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized complex SOS (nsections,6)
+        complex(dp), intent(in) :: u(:) !! shape (nt); complex input samples
         real(dp), intent(in) :: dt !! positive sampling period
-        real(dp), optional, intent(in) :: t(:) !! optional input sample times
-        complex(dp), optional, intent(in) :: zi(:,:) !! initial SOS delays (nsections,2)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input sample times
+        complex(dp), optional, intent(in) :: zi(:,:) !! shape (nsec,2); initial SOS delays (nsections,2)
         type(discrete_simulation_result) :: out
         out = sos_simulate_core(sos,u,dt,t,zi)
     end function dlsim_sos_complex
 
-    function dlsim_sos_real_complex_input(sos, u, dt, t, zi) result(out)
-        real(dp), intent(in) :: sos(:,:) !! normalized real SOS (nsections,6)
-        complex(dp), intent(in) :: u(:) !! complex input samples
+    recursive function dlsim_sos_real_complex_input(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized real SOS (nsections,6)
+        complex(dp), intent(in) :: u(:) !! shape (nt); complex input samples
         real(dp), intent(in) :: dt !! positive sampling period
-        real(dp), optional, intent(in) :: t(:) !! optional input sample times
-        complex(dp), optional, intent(in) :: zi(:,:) !! initial SOS delays (nsections,2)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input sample times
+        complex(dp), optional, intent(in) :: zi(:,:) !! shape (nsec,2); initial SOS delays (nsections,2)
         type(discrete_simulation_result) :: out
         out = sos_simulate_core(cmplx(sos,0.0_dp,dp),u,dt,t,zi)
     end function dlsim_sos_real_complex_input
 
-    function dlsim_sos_complex_real_input(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! normalized complex SOS (nsections,6)
-        real(dp), intent(in) :: u(:) !! real input samples
+    recursive function dlsim_sos_complex_real_input(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized complex SOS (nsections,6)
+        real(dp), intent(in) :: u(:) !! shape (nt); real input samples
         real(dp), intent(in) :: dt !! positive sampling period
-        real(dp), optional, intent(in) :: t(:) !! optional input sample times
-        complex(dp), optional, intent(in) :: zi(:,:) !! initial SOS delays (nsections,2)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input sample times
+        complex(dp), optional, intent(in) :: zi(:,:) !! shape (nsec,2); initial SOS delays (nsections,2)
         type(discrete_simulation_result) :: out
         out = sos_simulate_core(sos,cmplx(u,0.0_dp,dp),dt,t,zi)
     end function dlsim_sos_complex_real_input
@@ -614,12 +699,17 @@ contains
     ! same number of SOS sections, though their coefficients can differ.
     ! The pre-sample state x(i,:,channel) and the final state zf(:,:,channel)
     ! preserve the same ordering as the SISO dlsim_sos routine.
-    function sos_bank_simulate_core(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:,:) !! (nsections,6,nchannels), unit a0
-        complex(dp), intent(in) :: u(:,:) !! input samples (nsamples,nchannels)
+    recursive function sos_bank_simulate_core(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:,:) !! shape (nsec,6,nch); (nsections,6,nchannels), unit a0
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nch); input samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample interval
-        real(dp), optional, intent(in) :: t(:) !! input times, strictly increasing
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); input times, strictly increasing
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         complex(dp), allocatable :: state(:,:,:), samples(:)
         complex(dp) :: value, next_value
@@ -718,12 +808,17 @@ contains
         out%status = discrete_sim_success
     end function sos_bank_simulate_core
 
-    function dlsim_sos_bank_shared_rr(sos, u, dt, t, zi) result(out)
-        real(dp), intent(in) :: sos(:,:) !! normalized SOS coefficients
-        real(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_shared_rr(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized SOS coefficients
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        real(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        real(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         if (present(zi)) then
             out = sos_bank_simulate_core(spread(cmplx(sos,0.0_dp,dp),dim=3, &
@@ -733,42 +828,62 @@ contains
         end if
     end function dlsim_sos_bank_shared_rr
 
-    function dlsim_sos_bank_shared_rc(sos, u, dt, t, zi) result(out)
-        real(dp), intent(in) :: sos(:,:) !! normalized SOS coefficients
-        complex(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_shared_rc(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized SOS coefficients
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         out = sos_bank_simulate_core(spread(cmplx(sos,0.0_dp,dp),dim=3,ncopies=size(u,2)),u,dt,t,zi)
     end function dlsim_sos_bank_shared_rc
 
-    function dlsim_sos_bank_shared_cr(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! normalized SOS coefficients
-        real(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_shared_cr(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized SOS coefficients
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         out = sos_bank_simulate_core(spread(sos,dim=3,ncopies=size(u,2)),cmplx(u,0.0_dp,dp),dt,t,zi)
     end function dlsim_sos_bank_shared_cr
 
-    function dlsim_sos_bank_shared_cc(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! normalized SOS coefficients
-        complex(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_shared_cc(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); normalized SOS coefficients
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         out = sos_bank_simulate_core(spread(sos,dim=3,ncopies=size(u,2)),u,dt,t,zi)
     end function dlsim_sos_bank_shared_cc
 
-    function dlsim_sos_bank_independent_rr(sos, u, dt, t, zi) result(out)
-        real(dp), intent(in) :: sos(:,:,:) !! normalized SOS coefficients
-        real(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_independent_rr(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: sos(:,:,:) !! shape (nsec,6,nch); normalized SOS coefficients
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        real(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        real(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         if (present(zi)) then
             out = sos_bank_simulate_core(cmplx(sos,0.0_dp,dp),cmplx(u,0.0_dp,dp),dt,t,cmplx(zi,0.0_dp,dp))
@@ -777,32 +892,47 @@ contains
         end if
     end function dlsim_sos_bank_independent_rr
 
-    function dlsim_sos_bank_independent_rc(sos, u, dt, t, zi) result(out)
-        real(dp), intent(in) :: sos(:,:,:) !! normalized SOS coefficients
-        complex(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_independent_rc(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        real(dp), intent(in) :: sos(:,:,:) !! shape (nsec,6,nch); normalized SOS coefficients
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         out = sos_bank_simulate_core(cmplx(sos,0.0_dp,dp),u,dt,t,zi)
     end function dlsim_sos_bank_independent_rc
 
-    function dlsim_sos_bank_independent_cr(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:,:) !! normalized SOS coefficients
-        real(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_independent_cr(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:,:) !! shape (nsec,6,nch); normalized SOS coefficients
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         out = sos_bank_simulate_core(sos,cmplx(u,0.0_dp,dp),dt,t,zi)
     end function dlsim_sos_bank_independent_cr
 
-    function dlsim_sos_bank_independent_cc(sos, u, dt, t, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:,:) !! normalized SOS coefficients
-        complex(dp), intent(in) :: u(:,:) !! samples (nsamples,nchannels)
+    recursive function dlsim_sos_bank_independent_cc(sos, u, dt, t, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! nch=size(u,2)>=1; a rank-two SOS array is shared by all channels.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! When t is present, size(t)=nt>=2; finite times strictly increase and t(nt)>=0.
+        !! Interpolation can change the output row count.
+        complex(dp), intent(in) :: sos(:,:,:) !! shape (nsec,6,nch); normalized SOS coefficients
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nch); samples (nsamples,nchannels)
         real(dp), intent(in) :: dt !! strictly positive sample spacing
-        real(dp), optional, intent(in) :: t(:) !! optional input timestamps
-        complex(dp), optional, intent(in) :: zi(:,:,:) !! initial states (nsections,2,nchannels)
+        real(dp), optional, intent(in) :: t(:) !! shape (nt); optional input timestamps
+        complex(dp), optional, intent(in) :: zi(:,:,:) !! shape (nsec,2,nch); initial states (nsections,2,nchannels)
         type(discrete_sos_bank_result) :: out
         out = sos_bank_simulate_core(sos,u,dt,t,zi)
     end function dlsim_sos_bank_independent_cc
@@ -810,11 +940,13 @@ contains
     ! SOS impulse/step responses directly traverse the individual biquad
     ! state recurrences.  Expanding a long cascade to TF coefficients is
     ! unnecessarily ill-conditioned and can overflow even for stable systems.
-    function sos_response_real(sos, dt, n, zi, impulse) result(out)
-        real(dp), intent(in) :: sos(:,:) !! digital SOS (sections,6), with a0=1
+    recursive function sos_response_real(sos, dt, n, zi, impulse) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); digital SOS (sections,6), with a0=1
         real(dp), intent(in) :: dt !! positive time interval between samples
         integer, intent(in), optional :: n !! number of samples; default 100
-        real(dp), intent(in), optional :: zi(:,:) !! initial DF-II states (sections,2)
+        real(dp), intent(in), optional :: zi(:,:) !! shape (nsec,2); initial DF-II states (sections,2)
         logical, intent(in) :: impulse !! true for impulse, false for unit step
         type(discrete_response_result) :: out
         real(dp), allocatable :: excitation(:), values(:)
@@ -830,7 +962,12 @@ contains
             excitation = 0.0_dp
             excitation(1) = 1.0_dp
         end if
-        values = sosfilt(sos, excitation, zi=zi, status=state)
+        ! Omit an absent descriptor explicitly before the allocated function call.
+        if (present(zi)) then
+            values = sosfilt(sos, excitation, zi=zi, status=state)
+        else
+            values = sosfilt(sos, excitation, status=state)
+        end if
         if (state /= sos_status_success) return
         if (.not. all(ieee_is_finite(values))) then
             out%status = discrete_sim_numerical_failure
@@ -848,11 +985,13 @@ contains
         out%status = discrete_sim_success
     end function sos_response_real
 
-    function sos_response_complex(sos, dt, n, zi, impulse) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! complex digital SOS, with a0=1
+    recursive function sos_response_complex(sos, dt, n, zi, impulse) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); complex digital SOS, with a0=1
         real(dp), intent(in) :: dt !! positive time interval between samples
         integer, intent(in), optional :: n !! number of samples; default 100
-        complex(dp), intent(in), optional :: zi(:,:) !! initial DF-II states (sections,2)
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (nsec,2); initial DF-II states (sections,2)
         logical, intent(in) :: impulse !! true for impulse, false for unit step
         type(discrete_response_result) :: out
         complex(dp), allocatable :: excitation(:), values(:)
@@ -868,7 +1007,12 @@ contains
             excitation = (0.0_dp,0.0_dp)
             excitation(1) = (1.0_dp,0.0_dp)
         end if
-        values = sosfilt(sos, excitation, zi=zi, status=state)
+        ! Omit an absent descriptor explicitly before the allocated function call.
+        if (present(zi)) then
+            values = sosfilt(sos, excitation, zi=zi, status=state)
+        else
+            values = sosfilt(sos, excitation, status=state)
+        end if
         if (state /= sos_status_success) return
         if (.not. all(ieee_is_finite(real(values,dp))) .or. &
             .not. all(ieee_is_finite(aimag(values)))) then
@@ -887,49 +1031,62 @@ contains
         out%status = discrete_sim_success
     end function sos_response_complex
 
-    function dstep_sos_real(sos, dt, n, zi) result(out)
-        real(dp), intent(in) :: sos(:,:) !! digital SOS coefficients (sections,6)
+    recursive function dstep_sos_real(sos, dt, n, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); digital SOS coefficients (sections,6)
         real(dp), intent(in) :: dt !! positive sample spacing
         integer, intent(in), optional :: n !! number of response samples
-        real(dp), intent(in), optional :: zi(:,:) !! initial DF-II states
+        real(dp), intent(in), optional :: zi(:,:) !! shape (nsec,2); initial DF-II states
         type(discrete_response_result) :: out
         out = sos_response_real(sos,dt,n,zi,.false.)
     end function dstep_sos_real
 
-    function dstep_sos_complex(sos, dt, n, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! digital SOS coefficients (sections,6)
+    recursive function dstep_sos_complex(sos, dt, n, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); digital SOS coefficients (sections,6)
         real(dp), intent(in) :: dt !! positive sample spacing
         integer, intent(in), optional :: n !! number of response samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial DF-II states
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (nsec,2); initial DF-II states
         type(discrete_response_result) :: out
         out = sos_response_complex(sos,dt,n,zi,.false.)
     end function dstep_sos_complex
 
-    function dimpulse_sos_real(sos, dt, n, zi) result(out)
-        real(dp), intent(in) :: sos(:,:) !! digital SOS coefficients (sections,6)
+    recursive function dimpulse_sos_real(sos, dt, n, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: sos(:,:) !! shape (nsec,6); digital SOS coefficients (sections,6)
         real(dp), intent(in) :: dt !! positive sample spacing
         integer, intent(in), optional :: n !! number of response samples
-        real(dp), intent(in), optional :: zi(:,:) !! initial DF-II states
+        real(dp), intent(in), optional :: zi(:,:) !! shape (nsec,2); initial DF-II states
         type(discrete_response_result) :: out
         out = sos_response_real(sos,dt,n,zi,.true.)
     end function dimpulse_sos_real
 
-    function dimpulse_sos_complex(sos, dt, n, zi) result(out)
-        complex(dp), intent(in) :: sos(:,:) !! digital SOS coefficients (sections,6)
+    recursive function dimpulse_sos_complex(sos, dt, n, zi) result(out)
+        !! nsec=size(sos,1)>=1; each section has six coefficients and denominator a0=1.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: sos(:,:) !! shape (nsec,6); digital SOS coefficients (sections,6)
         real(dp), intent(in) :: dt !! positive sample spacing
         integer, intent(in), optional :: n !! number of response samples
-        complex(dp), intent(in), optional :: zi(:,:) !! initial DF-II states
+        complex(dp), intent(in), optional :: zi(:,:) !! shape (nsec,2); initial DF-II states
         type(discrete_response_result) :: out
         out = sos_response_complex(sos,dt,n,zi,.true.)
     end function dimpulse_sos_complex
 
-    function response_tf_core(b,a,dt,n,t,x0,impulse) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial
-        complex(dp), intent(in) :: a(:) !! denominator polynomial
+    recursive function response_tf_core(b,a,dt,n,t,x0,impulse) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in) :: impulse !! impulse or step response selector
         type(discrete_response_result) :: out
         type(state_space_result) :: ss
@@ -938,13 +1095,18 @@ contains
         out = response_core(ss%a,ss%b,ss%c,ss%d,dt,n,t,x0,impulse)
     end function response_tf_core
 
-    function dstep_tf_real(b,a,dt,n,t,x0) result(out)
-        real(dp), intent(in) :: b(:) !! numerator polynomial
-        real(dp), intent(in) :: a(:) !! denominator polynomial
+    recursive function dstep_tf_real(b,a,dt,n,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        real(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         if (present(x0)) then
             out = response_tf_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),dt,n,t, &
@@ -954,24 +1116,34 @@ contains
         end if
     end function dstep_tf_real
 
-    function dstep_tf_complex(b,a,dt,n,t,x0) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial
-        complex(dp), intent(in) :: a(:) !! denominator polynomial
+    recursive function dstep_tf_complex(b,a,dt,n,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         out = response_tf_core(b,a,dt,n,t,x0,.false.)
     end function dstep_tf_complex
 
-    function dimpulse_tf_real(b,a,dt,n,t,x0) result(out)
-        real(dp), intent(in) :: b(:) !! numerator polynomial
-        real(dp), intent(in) :: a(:) !! denominator polynomial
+    recursive function dimpulse_tf_real(b,a,dt,n,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        real(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         if (present(x0)) then
             out = response_tf_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),dt,n,t, &
@@ -981,25 +1153,35 @@ contains
         end if
     end function dimpulse_tf_real
 
-    function dimpulse_tf_complex(b,a,dt,n,t,x0) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial
-        complex(dp), intent(in) :: a(:) !! denominator polynomial
+    recursive function dimpulse_tf_complex(b,a,dt,n,t,x0) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator polynomial
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator polynomial
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         out = response_tf_core(b,a,dt,n,t,x0,.true.)
     end function dimpulse_tf_complex
 
-    function response_zpk_core(z,p,k,dt,n,t,x0,impulse) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function response_zpk_core(z,p,k,dt,n,t,x0,impulse) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: k !! gain
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in) :: impulse !! impulse or step response selector
         type(discrete_response_result) :: out
         type(state_space_result) :: ss
@@ -1008,14 +1190,19 @@ contains
         out = response_core(ss%a,ss%b,ss%c,ss%d,dt,n,t,x0,impulse)
     end function response_zpk_core
 
-    function dstep_zpk_real(z,p,k,dt,n,t,x0) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function dstep_zpk_real(z,p,k,dt,n,t,x0) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: k !! gain
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        real(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         if (present(x0)) then
             out = response_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp), &
@@ -1026,26 +1213,36 @@ contains
         end if
     end function dstep_zpk_real
 
-    function dstep_zpk_complex(z,p,k,dt,n,t,x0) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function dstep_zpk_complex(z,p,k,dt,n,t,x0) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: k !! gain
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         out = response_zpk_core(z,p,k,dt,n,t,x0,.false.)
     end function dstep_zpk_complex
 
-    function dimpulse_zpk_real(z,p,k,dt,n,t,x0) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function dimpulse_zpk_real(z,p,k,dt,n,t,x0) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: k !! gain
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        real(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         if (present(x0)) then
             out = response_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp), &
@@ -1056,14 +1253,19 @@ contains
         end if
     end function dimpulse_zpk_real
 
-    function dimpulse_zpk_complex(z,p,k,dt,n,t,x0) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function dimpulse_zpk_complex(z,p,k,dt,n,t,x0) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=2; finite times strictly increase and t(nt)>=0.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: k !! gain
         real(dp), intent(in) :: dt !! sampling period
         integer, intent(in), optional :: n !! number of samples
-        real(dp), intent(in), optional :: t(:) !! input times
-        complex(dp), intent(in), optional :: x0(:) !! initial canonical state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); input times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial canonical state
         type(discrete_response_result) :: out
         out = response_zpk_core(z,p,k,dt,n,t,x0,.true.)
     end function dimpulse_zpk_complex

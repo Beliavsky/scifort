@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 36,
+  "generated_symbol_count": 37,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -40,6 +40,65 @@
       "status_argument": "status",
       "symbols": [
         "scifort_signal_clti_append"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "order",
+        "has_tol",
+        "tol",
+        "destination",
+        "out_hsv",
+        "out_hsv_used1",
+        "out_error_bound",
+        "status"
+      ],
+      "dimension_order": [
+        "n_out_hsv1"
+      ],
+      "dimensions": {
+        "n_out_hsv1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_lti_model_continuous_destroy",
+          "type": "clti_model"
+        },
+        "self": {
+          "release_symbol": "scifort_lti_model_continuous_destroy",
+          "type": "clti_model"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "procedure": "balanced_truncate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_hsv1": {
+            "argument": "out_hsv",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_hsv1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_hsv": [
+          "n_out_hsv1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_clti_balanced_truncate"
       ]
     },
     {
@@ -2683,7 +2742,7 @@
       ]
     }
   ],
-  "public_api_count": 36,
+  "public_api_count": 37,
   "source": "src/c_api/generated/signal_clti_bridge.f90",
-  "source_sha256": "cd83850efcc785e9b739d37121c6f6caea8c618dfc0d4fb2a9c3bdf4ac05389a"
+  "source_sha256": "3c427a63a0821be1000c02d2e21ea684c0defbad48003d8b84fee4fd3ff507cf"
 }

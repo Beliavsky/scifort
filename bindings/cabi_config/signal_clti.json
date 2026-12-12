@@ -1882,6 +1882,49 @@
         "tol": "has_tol",
         "max_iter": "has_max_iter"
       }
+    },
+    "balanced_truncate": {
+      "symbol": "scifort_signal_clti_balanced_truncate",
+      "dimensions": [
+        {
+          "name": "n_out_hsv1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_hsv": [
+          "n_out_hsv1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Reduce a stable native model with numerical diagnostics.",
+      "argument_docs": {
+        "self": "live original model",
+        "order": "retained state count, 0 through native state count",
+        "tol": "optional native relative rank tolerance",
+        "destination": "live reduced-model destination; unchanged on failure",
+        "out_hsv": "descending Hankel singular values",
+        "out_hsv_used1": "required number of Hankel singular values",
+        "out_error_bound": "native H-infinity truncation bound",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "has_tol": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "clti_model",
+          "release_symbol": "scifort_lti_model_continuous_destroy"
+        },
+        "destination": {
+          "type": "clti_model",
+          "release_symbol": "scifort_lti_model_continuous_destroy"
+        }
+      }
     }
   },
   "argument_docs": {
@@ -1925,7 +1968,8 @@
     "n_out_wc1": "caller extent",
     "n_out_wc2": "caller extent",
     "n_out_wo1": "caller extent",
-    "n_out_wo2": "caller extent"
+    "n_out_wo2": "caller extent",
+    "n_out_hsv1": "caller diagnostic capacity"
   },
   "opaque_releases": [
     "bindings/cabi_config/lti_model_ownership.json"

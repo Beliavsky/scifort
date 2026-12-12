@@ -9,6 +9,7 @@ module scifort_signal_clti_bridge
     use scifort_signal_clti, only: fb_native_clti_tf => clti_tf
     use scifort_signal_clti, only: fb_native_clti_zpk => clti_zpk
     use scifort_signal_lti_frequency, only: fb_type_bode_result => bode_result
+    use scifort_signal_clti, only: fb_type_clti_balanced_result => clti_balanced_result
     use scifort_signal_clti, only: fb_type_clti_gramian_result => clti_gramian_result
     use scifort_signal_continuous_simulation, only: fb_type_continuous_response_result => continuous_response_result
     use scifort_signal_continuous_simulation, only: fb_type_continuous_simulation_result => continuous_simulation_result
@@ -18,6 +19,7 @@ module scifort_signal_clti_bridge
     implicit none
     private
     public :: append
+    public :: balanced_truncate
     public :: bode
     public :: bode_mimo
     public :: clti_ss_complex
@@ -1744,4 +1746,59 @@ contains
         out_iterations=fb_result%iterations
         status=0
     end subroutine gramians
+    recursive subroutine balanced_truncate(self,order,tol,destination,out_hsv,out_hsv_used1, &
+        out_error_bound,status)
+        !! Reduce a stable native model with numerical diagnostics.
+        !! @dimension n_out_hsv1 = size(out_hsv,1)
+        !! @require n_out_hsv1 >= 0
+        type(c_ptr), intent(in) :: self !! live original model
+        integer, intent(in) :: order !! retained state count, 0 through native state count
+        real(kind=dp), intent(in), optional :: tol !! optional native relative rank tolerance
+        type(c_ptr), intent(in) :: destination !! live reduced-model destination; unchanged on failure
+        real(kind=dp), intent(out) :: out_hsv(:) !! shape (n_out_hsv1); descending Hankel singular values
+        integer, intent(out) :: out_hsv_used1 !! required number of Hankel singular values
+        real(kind=dp), intent(out) :: out_error_bound !! native H-infinity truncation bound
+        integer, intent(out) :: status !! native completion; 9 invalid transport/capacity; 8 bridge allocation failure
+        type(fb_owned_box_continuous), pointer :: fb_object_self
+        type(fb_owned_box_continuous), pointer :: fb_record_destination_model
+        type(fb_owned_type_continuous), allocatable :: fb_record_value_model
+        integer :: fb_record_allocation_model
+        type(fb_type_clti_balanced_result) :: fb_result
+        out_hsv=0
+        out_hsv_used1=0
+        out_error_bound=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=9
+        if (.not.c_associated(destination)) return
+        if (c_associated(destination,self)) return
+        call c_f_pointer(destination,fb_record_destination_model)
+        if (.not.allocated(fb_record_destination_model%value)) return
+        status=8
+        allocate(fb_record_value_model,stat=fb_record_allocation_model)
+        if (fb_record_allocation_model/=0) return
+        status=0
+        fb_result=fb_object_self%value%balanced_truncate( &
+            order=order, &
+            tol=tol)
+        status=fb_result%status
+        if (status/=0) return
+        status=fb_result%model%status()
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%hsv)) then
+            out_hsv_used1=size(fb_result%hsv,1)
+        end if
+        if (.not.allocated(fb_result%hsv)) return
+        if (any(shape(out_hsv)<[out_hsv_used1])) return
+        fb_record_value_model=fb_result%model
+        if (allocated(fb_result%hsv)) out_hsv(1:out_hsv_used1)=fb_result%hsv
+        out_error_bound=fb_result%error_bound
+        status=0
+        if (status==0) then
+            call move_alloc(fb_record_value_model,fb_record_destination_model%value)
+        end if
+    end subroutine balanced_truncate
 end module scifort_signal_clti_bridge

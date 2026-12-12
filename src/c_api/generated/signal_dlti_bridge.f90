@@ -10,6 +10,7 @@ module scifort_signal_dlti_bridge
     use scifort_signal_lti_frequency, only: fb_type_bode_result => bode_result
     use scifort_signal_discrete_simulation, only: fb_type_discrete_response_result => discrete_response_result
     use scifort_signal_discrete_simulation, only: fb_type_discrete_simulation_result => discrete_simulation_result
+    use scifort_signal_dlti, only: fb_type_dlti_balanced_result => dlti_balanced_result
     use scifort_signal_dlti, only: fb_type_dlti_gramian_result => dlti_gramian_result
     use scifort_signal_design, only: fb_type_frequency_response => frequency_response
     use scifort_signal_lti_frequency, only: fb_type_mimo_bode_result => mimo_bode_result
@@ -17,6 +18,7 @@ module scifort_signal_dlti_bridge
     implicit none
     private
     public :: append
+    public :: balanced_truncate
     public :: bode
     public :: bode_mimo
     public :: controllability
@@ -1834,6 +1836,98 @@ contains
             call move_alloc(fb_result,fb_result_destination%value)
         end if
     end subroutine minreal
+    recursive subroutine balanced_truncate(self,order,tol,destination,out_hsv,out_hsv_used1, &
+        out_error_bound,out_transform,out_transform_used1,out_transform_used2,out_inverse, &
+        out_inverse_used1,out_inverse_used2,status)
+        !! Reduce a stable native model with numerical diagnostics.
+        !! @dimension n_out_hsv1 = size(out_hsv,1)
+        !! @require n_out_hsv1 >= 0
+        !! @dimension n_out_transform1 = size(out_transform,1)
+        !! @require n_out_transform1 >= 0
+        !! @dimension n_out_transform2 = size(out_transform,2)
+        !! @require n_out_transform2 >= 0
+        !! @dimension n_out_inverse1 = size(out_inverse,1)
+        !! @require n_out_inverse1 >= 0
+        !! @dimension n_out_inverse2 = size(out_inverse,2)
+        !! @require n_out_inverse2 >= 0
+        type(c_ptr), intent(in) :: self !! live original model
+        integer, intent(in) :: order !! retained state count, 0 through native state count
+        real(kind=dp), intent(in), optional :: tol !! optional native relative rank tolerance
+        type(c_ptr), intent(in) :: destination !! live reduced-model destination; unchanged on failure
+        real(kind=dp), intent(out) :: out_hsv(:) !! shape (n_out_hsv1); descending Hankel singular values
+        integer, intent(out) :: out_hsv_used1 !! required number of Hankel singular values
+        real(kind=dp), intent(out) :: out_error_bound !! native H-infinity truncation bound
+        complex(kind=dp), intent(out) :: out_transform(:,:) !! shape (n_out_transform1,n_out_transform2); native reduced-to-full
+        !! state transform
+        integer, intent(out) :: out_transform_used1 !! required projection extent
+        integer, intent(out) :: out_transform_used2 !! required projection extent
+        complex(kind=dp), intent(out) :: out_inverse(:,:) !! shape (n_out_inverse1,n_out_inverse2); native full-to-reduced state
+        !! projection
+        integer, intent(out) :: out_inverse_used1 !! required projection extent
+        integer, intent(out) :: out_inverse_used2 !! required projection extent
+        integer, intent(out) :: status !! native completion; 9 invalid transport/capacity; 8 bridge allocation failure
+        type(fb_owned_box_discrete), pointer :: fb_object_self
+        type(fb_owned_box_discrete), pointer :: fb_record_destination_model
+        type(fb_owned_type_discrete), allocatable :: fb_record_value_model
+        integer :: fb_record_allocation_model
+        type(fb_type_dlti_balanced_result) :: fb_result
+        out_hsv=0
+        out_hsv_used1=0
+        out_error_bound=0
+        out_transform=0
+        out_transform_used1=0
+        out_transform_used2=0
+        out_inverse=0
+        out_inverse_used1=0
+        out_inverse_used2=0
+        status=9
+        if (.not.c_associated(self)) return
+        call c_f_pointer(self,fb_object_self)
+        if (.not.allocated(fb_object_self%value)) return
+        status=9
+        if (.not.c_associated(destination)) return
+        if (c_associated(destination,self)) return
+        call c_f_pointer(destination,fb_record_destination_model)
+        if (.not.allocated(fb_record_destination_model%value)) return
+        status=8
+        allocate(fb_record_value_model,stat=fb_record_allocation_model)
+        if (fb_record_allocation_model/=0) return
+        status=0
+        fb_result=fb_object_self%value%balanced_truncate( &
+            order=order, &
+            tol=tol)
+        status=fb_result%status
+        if (status/=0) return
+        status=fb_result%model%status
+        if (status/=0) return
+        status=9
+        if (allocated(fb_result%hsv)) then
+            out_hsv_used1=size(fb_result%hsv,1)
+        end if
+        if (allocated(fb_result%transform)) then
+            out_transform_used1=size(fb_result%transform,1)
+            out_transform_used2=size(fb_result%transform,2)
+        end if
+        if (allocated(fb_result%inverse)) then
+            out_inverse_used1=size(fb_result%inverse,1)
+            out_inverse_used2=size(fb_result%inverse,2)
+        end if
+        if (.not.allocated(fb_result%hsv)) return
+        if (any(shape(out_hsv)<[out_hsv_used1])) return
+        if (.not.allocated(fb_result%transform)) return
+        if (any(shape(out_transform)<[out_transform_used1,out_transform_used2])) return
+        if (.not.allocated(fb_result%inverse)) return
+        if (any(shape(out_inverse)<[out_inverse_used1,out_inverse_used2])) return
+        fb_record_value_model=fb_result%model
+        if (allocated(fb_result%hsv)) out_hsv(1:out_hsv_used1)=fb_result%hsv
+        out_error_bound=fb_result%error_bound
+        if (allocated(fb_result%transform)) out_transform(1:out_transform_used1,1:out_transform_used2)=fb_result%transform
+        if (allocated(fb_result%inverse)) out_inverse(1:out_inverse_used1,1:out_inverse_used2)=fb_result%inverse
+        status=0
+        if (status==0) then
+            call move_alloc(fb_record_value_model,fb_record_destination_model%value)
+        end if
+    end subroutine balanced_truncate
     recursive subroutine sampling_interval(model,value,status)
         !! Read the stored discrete model dt.
         type(c_ptr), intent(in) :: model !! live discrete model

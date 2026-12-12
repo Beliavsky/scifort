@@ -1,0 +1,4529 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_dlsim_bridge.f90",
+  "module": "scifort_signal_dlsim_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_dlsim",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_DLSIM_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "dlsim_ss_real": {
+      "symbol": "scifort_signal_dlsim_dlsim_ss_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_ss_real.",
+      "argument_docs": {
+        "a": "real state matrix",
+        "b": "real input matrix",
+        "c": "real output matrix",
+        "d": "real feedthrough matrix",
+        "u": "real input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "real initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_ss_complex": {
+      "symbol": "scifort_signal_dlsim_dlsim_ss_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_ss_complex.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_ss_real_complex_input": {
+      "symbol": "scifort_signal_dlsim_dlsim_ss_real_complex_input",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_ss_real_complex_input.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "complex input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_ss_complex_real_input": {
+      "symbol": "scifort_signal_dlsim_dlsim_ss_complex_real_input",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_ss_complex_real_input.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "real input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_tf_real": {
+      "symbol": "scifort_signal_dlsim_dlsim_tf_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_tf_real.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "u": "scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_tf_complex": {
+      "symbol": "scifort_signal_dlsim_dlsim_tf_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_tf_complex.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "u": "scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_tf_real_complex_input": {
+      "symbol": "scifort_signal_dlsim_dlsim_tf_real_complex_input",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_tf_real_complex_input.",
+      "argument_docs": {
+        "b": "real numerator polynomial",
+        "a": "real denominator polynomial",
+        "u": "complex scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_tf_complex_real_input": {
+      "symbol": "scifort_signal_dlsim_dlsim_tf_complex_real_input",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_tf_complex_real_input.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "u": "real scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_zpk_real": {
+      "symbol": "scifort_signal_dlsim_dlsim_zpk_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_zpk_real.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "u": "input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dlsim_zpk_complex": {
+      "symbol": "scifort_signal_dlsim_dlsim_zpk_complex",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_zpk_complex.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "u": "input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      }
+    },
+    "dstep_ss_real": {
+      "symbol": "scifort_signal_dlsim_dstep_ss_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_ss_real.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dstep_ss_complex": {
+      "symbol": "scifort_signal_dlsim_dstep_ss_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_ss_complex.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_ss_real": {
+      "symbol": "scifort_signal_dlsim_dimpulse_ss_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_ss_real.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_ss_complex": {
+      "symbol": "scifort_signal_dlsim_dimpulse_ss_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_ss_complex.",
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dlsim_sos_real": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_real.",
+      "argument_docs": {
+        "sos": "normalized digital SOS (nsections,6)",
+        "u": "real samples at t or at multiples of dt",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_complex": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_complex.",
+      "argument_docs": {
+        "sos": "normalized complex SOS (nsections,6)",
+        "u": "complex input samples",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_real_complex_input": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_real_complex_input",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_real_complex_input.",
+      "argument_docs": {
+        "sos": "normalized real SOS (nsections,6)",
+        "u": "complex input samples",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_complex_real_input": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_complex_real_input",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_complex_real_input.",
+      "argument_docs": {
+        "sos": "normalized complex SOS (nsections,6)",
+        "u": "real input samples",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_shared_rr": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_shared_rr",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_shared_rr.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_shared_rc": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_shared_rc",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_shared_rc.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_shared_cr": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_shared_cr",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_shared_cr.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_shared_cc": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_shared_cc",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_shared_cc.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_independent_rr": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_independent_rr",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos3",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_independent_rr.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_independent_rc": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_independent_rc",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos3",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_independent_rc.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_independent_cr": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_independent_cr",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos3",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_independent_cr.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dlsim_sos_bank_independent_cc": {
+      "symbol": "scifort_signal_dlsim_dlsim_sos_bank_independent_cc",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos3",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zf3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dlsim_sos_bank_independent_cc.",
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_zi": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      }
+    },
+    "dstep_sos_real": {
+      "symbol": "scifort_signal_dlsim_dstep_sos_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_sos_real.",
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_zi": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dstep_sos_complex": {
+      "symbol": "scifort_signal_dlsim_dstep_sos_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_sos_complex.",
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_zi": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_sos_real": {
+      "symbol": "scifort_signal_dlsim_dimpulse_sos_real",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_sos_real.",
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_zi": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_sos_complex": {
+      "symbol": "scifort_signal_dlsim_dimpulse_sos_complex",
+      "dimensions": [
+        {
+          "name": "n_sos1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sos2",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_zi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_sos_complex.",
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_zi": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dstep_tf_real": {
+      "symbol": "scifort_signal_dlsim_dstep_tf_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_tf_real.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dstep_tf_complex": {
+      "symbol": "scifort_signal_dlsim_dstep_tf_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_tf_complex.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_tf_real": {
+      "symbol": "scifort_signal_dlsim_dimpulse_tf_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_tf_real.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_tf_complex": {
+      "symbol": "scifort_signal_dlsim_dimpulse_tf_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_tf_complex.",
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dstep_zpk_real": {
+      "symbol": "scifort_signal_dlsim_dstep_zpk_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_zpk_real.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dstep_zpk_complex": {
+      "symbol": "scifort_signal_dlsim_dstep_zpk_complex",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dstep_zpk_complex.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_zpk_real": {
+      "symbol": "scifort_signal_dlsim_dimpulse_zpk_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_zpk_real.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "dimpulse_zpk_complex": {
+      "symbol": "scifort_signal_dlsim_dimpulse_zpk_complex",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_y3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Simulate native dimpulse_zpk_complex.",
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity",
+        "has_t": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_n": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_a1": "caller extent or output capacity",
+    "n_a2": "caller extent or output capacity",
+    "n_b1": "caller extent or output capacity",
+    "n_b2": "caller extent or output capacity",
+    "n_c1": "caller extent or output capacity",
+    "n_c2": "caller extent or output capacity",
+    "n_d1": "caller extent or output capacity",
+    "n_d2": "caller extent or output capacity",
+    "n_u1": "caller extent or output capacity",
+    "n_u2": "caller extent or output capacity",
+    "n_t1": "caller extent or output capacity",
+    "n_x01": "caller extent or output capacity",
+    "n_out_t1": "caller extent or output capacity",
+    "n_out_y1": "caller extent or output capacity",
+    "n_out_y2": "caller extent or output capacity",
+    "n_out_x1": "caller extent or output capacity",
+    "n_out_x2": "caller extent or output capacity",
+    "n_out_zf1": "caller extent or output capacity",
+    "n_out_zf2": "caller extent or output capacity",
+    "n_z1": "caller extent or output capacity",
+    "n_p1": "caller extent or output capacity",
+    "n_out_y3": "caller extent or output capacity",
+    "n_sos1": "caller extent or output capacity",
+    "n_sos2": "caller extent or output capacity",
+    "n_zi1": "caller extent or output capacity",
+    "n_zi2": "caller extent or output capacity",
+    "n_zi3": "caller extent or output capacity",
+    "n_out_x3": "caller extent or output capacity",
+    "n_out_zf3": "caller extent or output capacity",
+    "n_sos3": "caller extent or output capacity"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_dlsim_generated.f90",
+    "header": "include/scifort_generated_signal_dlsim.h",
+    "coverage": "bindings/cabi_config/signal_dlsim_coverage.json",
+    "shape_documentation": "docs/signal_dlsim_shapes.md"
+  }
+}

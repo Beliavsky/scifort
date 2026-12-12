@@ -15,7 +15,7 @@ W=np.array([.2,.5,1.1]);T=np.array([0.,.25,.5])
 
 
 class LTIModelTests(unittest.TestCase):
-    roots=('src/c_api/generated/quadrature_generated.f90',)+tuple('src/c_api/generated/'+g+'_generated.f90' for g in GROUPS)
+    roots=('src/c_api/generated/quadrature_generated.f90',)+tuple('src/c_api/generated/'+g+'_generated.f90' for g in GROUPS+('signal_lsim','signal_dlsim'))
     build_label='lti-model-production'
     setup_fixture=staticmethod(fixture.QuadratureTests.setUpClass.__func__)
 
@@ -56,6 +56,7 @@ class LTIModelTests(unittest.TestCase):
         recipe=json.loads((ROOT/'bindings/cabi_config/forwarding'/(group+'.json')).read_text())
         py=json.loads((ROOT/'bindings/cabi_config/python.json').read_text())['array_groups'][group]
         for entry in recipe['entries']:
+            if entry['name']=='balanced_truncate':continue
             name=entry['name'];kw={};spec=raw._specs[name]
             for arg in spec['inputs']:
                 if arg in ('self','destination','other','controller'):continue
@@ -132,6 +133,42 @@ class LTIModelTests(unittest.TestCase):
                         for h in handles:h.close()
             finally:source.close();other.close()
         self.assertEqual(count,70)
+
+    def test_balanced_truncation_nested_results_and_rollback(self):
+        for kind in ('continuous','discrete'):
+            source=self.make(kind);destination=self.make(kind,True);raw=self.model_api(kind)
+            options=dict(n_out_hsv1=1)
+            if kind=='discrete':options.update(n_out_transform1=1,n_out_transform2=1,n_out_inverse1=1,n_out_inverse2=1)
+            hsv=.5 if kind=='continuous' else .2/(1-.8**2)
+            try:
+                before=self.frequency(kind,destination)
+                for order in (-1,2):
+                    result=raw.balanced_truncate(source,order,destination=destination,**options)
+                    self.assertNotEqual(result.status,0)
+                    np.testing.assert_array_equal(self.frequency(kind,destination),before)
+                insufficient=dict(options,n_out_hsv1=0)
+                result=raw.balanced_truncate(source,1,destination=destination,**insufficient)
+                self.assertEqual(result.status,9);self.assertEqual(result.outputs['out_hsv_used1'],1)
+                np.testing.assert_array_equal(self.frequency(kind,destination),before)
+                if kind=='discrete':
+                    result=raw.balanced_truncate(source,1,destination=destination,**dict(options,n_out_inverse2=0))
+                    self.assertEqual(result.status,9)
+                    np.testing.assert_array_equal(self.frequency(kind,destination),before)
+                self.assertEqual(raw.balanced_truncate(source,1,destination=source,**options).status,9)
+                for order in (1,0):
+                    result=raw.balanced_truncate(source,order,destination=destination,**options)
+                    self.assertEqual(result.status,0)
+                    np.testing.assert_allclose(cropped(result.outputs,'hsv'),[hsv],rtol=3e-9)
+                    self.assertAlmostEqual(result.outputs['out_error_bound'],0. if order else 2*hsv,places=8)
+                    self.assertEqual(self.query(kind,'nstates',destination),order)
+                    expected=self.expected(kind) if order else np.zeros(3)
+                    np.testing.assert_allclose(self.frequency(kind,destination)[0,0],expected,rtol=3e-9,atol=3e-12)
+                    if kind=='discrete':
+                        transform=cropped(result.outputs,'transform');inverse=cropped(result.outputs,'inverse')
+                        self.assertEqual(transform.shape,(1,order));self.assertEqual(inverse.shape,(order,1))
+                        np.testing.assert_allclose(inverse@transform,np.eye(order),rtol=3e-9)
+                np.testing.assert_allclose(self.frequency(kind,source)[0,0],self.expected(kind))
+            finally:source.close();destination.close()
 
     def test_cross_provider_conversion_and_rollback(self):
         analog=self.make('continuous');digital=self.make('discrete')

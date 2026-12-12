@@ -2254,6 +2254,79 @@
           "release_symbol": "scifort_lti_model_discrete_destroy"
         }
       }
+    },
+    "balanced_truncate": {
+      "symbol": "scifort_signal_dlti_balanced_truncate",
+      "dimensions": [
+        {
+          "name": "n_out_hsv1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_transform1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_transform2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_inverse1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_inverse2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_hsv": [
+          "n_out_hsv1"
+        ],
+        "out_transform": [
+          "n_out_transform1",
+          "n_out_transform2"
+        ],
+        "out_inverse": [
+          "n_out_inverse1",
+          "n_out_inverse2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Reduce a stable native model with numerical diagnostics.",
+      "argument_docs": {
+        "self": "live original model",
+        "order": "retained state count, 0 through native state count",
+        "tol": "optional native relative rank tolerance",
+        "destination": "live reduced-model destination; unchanged on failure",
+        "out_hsv": "descending Hankel singular values",
+        "out_hsv_used1": "required number of Hankel singular values",
+        "out_error_bound": "native H-infinity truncation bound",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "out_transform": "native reduced-to-full state transform",
+        "out_transform_used1": "required projection extent",
+        "out_transform_used2": "required projection extent",
+        "out_inverse": "native full-to-reduced state projection",
+        "out_inverse_used1": "required projection extent",
+        "out_inverse_used2": "required projection extent",
+        "has_tol": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        },
+        "destination": {
+          "type": "dlti_model",
+          "release_symbol": "scifort_lti_model_discrete_destroy"
+        }
+      }
     }
   },
   "argument_docs": {
@@ -2301,7 +2374,12 @@
     "n_out_wo1": "caller extent",
     "n_out_wo2": "caller extent",
     "capacity1": "caller output capacity",
-    "capacity2": "caller output capacity"
+    "capacity2": "caller output capacity",
+    "n_out_hsv1": "caller diagnostic capacity",
+    "n_out_transform1": "caller diagnostic capacity",
+    "n_out_transform2": "caller diagnostic capacity",
+    "n_out_inverse1": "caller diagnostic capacity",
+    "n_out_inverse2": "caller diagnostic capacity"
   },
   "opaque_releases": [
     "bindings/cabi_config/lti_model_ownership.json"

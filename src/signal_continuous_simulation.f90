@@ -271,10 +271,10 @@ contains
     end subroutine response_time_grid
 
     recursive function response_auto_core(a,b,c,d,t,x0,is_impulse,n) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! When present, nt=size(t); otherwise n must be positive.
-        !! Finite nonnegative response times strictly increase; nt>=1.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); continuous state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -296,10 +296,10 @@ contains
     end function response_auto_core
 
     recursive function lsim_core(a,b,c,d,u,t,x0,interp) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! nt=size(u,1)>=1.
-        !! size(t)=nt; finite nonnegative times are equally spaced and strictly increase.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix (n,n)
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix (n,nin)
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix (nout,n)
@@ -359,10 +359,9 @@ contains
     end function lsim_core
 
     recursive function response_core(a,b,c,d,t,x0,is_impulse) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! Finite nonnegative response times strictly increase; nt>=1.
-        !! nt=size(t)>=1.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -427,12 +426,17 @@ contains
         out%status = continuous_sim_success
     end function response_core
 
-    function lsim_tf_core(num,den,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: num(:) !! numerator descending powers of s
-        complex(dp), intent(in) :: den(:) !! denominator descending powers of s
-        complex(dp), intent(in) :: u(:) !! scalar input
-        real(dp), intent(in) :: t(:) !! sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+    recursive function lsim_tf_core(num,den,u,t,x0,interp) result(out)
+        !! nn=size(num)>=1; nd=size(den)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: num(:) !! shape (nn); numerator descending powers of s
+        complex(dp), intent(in) :: den(:) !! shape (nd); denominator descending powers of s
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input
+        real(dp), intent(in) :: t(:) !! shape (nt); sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolation policy
         type(continuous_simulation_result) :: out
         type(state_space_result) :: model
@@ -441,11 +445,16 @@ contains
         out = lsim_core(model%a,model%b,model%c,model%d,reshape(u,[size(u),1]),t,x0,interp)
     end function lsim_tf_core
 
-    function response_tf_core(num,den,t,x0,is_impulse,n) result(out)
-        complex(dp), intent(in) :: num(:) !! numerator coefficients
-        complex(dp), intent(in) :: den(:) !! denominator coefficients
-        real(dp), intent(in), optional :: t(:) !! response times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+    recursive function response_tf_core(num,den,t,x0,is_impulse,n) result(out)
+        !! nn=size(num)>=1; nd=size(den)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: num(:) !! shape (nn); numerator coefficients
+        complex(dp), intent(in) :: den(:) !! shape (nd); denominator coefficients
+        real(dp), intent(in), optional :: t(:) !! shape (nt); response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in) :: is_impulse !! use impulse rather than step
         integer, intent(in), optional :: n !! automatic grid size
         type(continuous_response_result) :: out
@@ -455,13 +464,18 @@ contains
         out = response_auto_core(model%a,model%b,model%c,model%d,t,x0,is_impulse,n)
     end function response_tf_core
 
-    function lsim_zpk_core(z,p,g,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_core(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        complex(dp), intent(in) :: u(:) !! scalar input
-        real(dp), intent(in) :: t(:) !! sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input
+        real(dp), intent(in) :: t(:) !! shape (nt); sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! input interpolation policy
         type(continuous_simulation_result) :: out
         type(state_space_result) :: model
@@ -470,12 +484,17 @@ contains
         out = lsim_core(model%a,model%b,model%c,model%d,reshape(u,[size(u),1]),t,x0,interp)
     end function lsim_zpk_core
 
-    function response_zpk_core(z,p,g,t,x0,is_impulse,n) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function response_zpk_core(z,p,g,t,x0,is_impulse,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! response times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in) :: is_impulse !! select impulse
         integer, intent(in), optional :: n !! automatic grid size
         type(continuous_response_result) :: out
@@ -485,14 +504,18 @@ contains
         out = response_auto_core(model%a,model%b,model%c,model%d,t,x0,is_impulse,n)
     end function response_zpk_core
 
-    function lsim_ss_real(a,b,c,d,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in) :: u(:,:) !! input samples, time first
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function lsim_ss_real(a,b,c,d,u,t,x0,interp) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nu); input samples, time first
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         logical, intent(in), optional :: interp !! linear interpolation by default
         type(continuous_simulation_result) :: out
         if (present(x0)) then
@@ -506,10 +529,10 @@ contains
     end function lsim_ss_real
 
     recursive function lsim_ss_complex(a,b,c,d,u,t,x0,interp) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! nt=size(u,1)>=1.
-        !! size(t)=nt; finite nonnegative times are equally spaced and strictly increase.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -522,39 +545,52 @@ contains
         out = lsim_core(a,b,c,d,u,t,x0,interp)
     end function lsim_ss_complex
 
-    function lsim_ss_real_complex_input(a,b,c,d,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        complex(dp), intent(in) :: u(:,:) !! input samples, time first
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function lsim_ss_real_complex_input(a,b,c,d,u,t,x0,interp) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        complex(dp), intent(in) :: u(:,:) !! shape (nt,nu); input samples, time first
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         logical, intent(in), optional :: interp !! linear interpolation by default
         type(continuous_simulation_result) :: out
         out = lsim_core(cmplx(a,0.0_dp,dp),cmplx(b,0.0_dp,dp),cmplx(c,0.0_dp,dp), &
                 cmplx(d,0.0_dp,dp),u,t,x0,interp)
     end function lsim_ss_real_complex_input
 
-    function lsim_ss_complex_real_input(a,b,c,d,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: a(:,:) !! state matrix
-        complex(dp), intent(in) :: b(:,:) !! input matrix
-        complex(dp), intent(in) :: c(:,:) !! output matrix
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in) :: u(:,:) !! input samples, time first
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function lsim_ss_complex_real_input(a,b,c,d,u,t,x0,interp) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        complex(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in) :: u(:,:) !! shape (nt,nu); input samples, time first
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         logical, intent(in), optional :: interp !! linear interpolation by default
         type(continuous_simulation_result) :: out
         out = lsim_core(a,b,c,d,cmplx(u,0.0_dp,dp),t,x0,interp)
     end function lsim_ss_complex_real_input
 
-    function lsim_tf_real(b,a,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, descending powers
-        real(dp), intent(in) :: a(:) !! denominator coefficients, descending powers
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        real(dp), intent(in), optional :: x0(:) !! canonical initial state
+    recursive function lsim_tf_real(b,a,u,t,x0,interp) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients, descending powers
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients, descending powers
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolation flag
         type(continuous_simulation_result) :: out
         if (present(x0)) then
@@ -565,46 +601,65 @@ contains
         end if
     end function lsim_tf_real
 
-    function lsim_tf_complex(b,a,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, descending powers
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, descending powers
-        complex(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+    recursive function lsim_tf_complex(b,a,u,t,x0,interp) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients, descending powers
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolation flag
         type(continuous_simulation_result) :: out
         out = lsim_tf_core(b,a,u,t,x0,interp)
     end function lsim_tf_complex
 
-    function lsim_tf_real_complex_input(b,a,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, descending powers
-        real(dp), intent(in) :: a(:) !! denominator coefficients, descending powers
-        complex(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+    recursive function lsim_tf_real_complex_input(b,a,u,t,x0,interp) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients, descending powers
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients, descending powers
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolation flag
         type(continuous_simulation_result) :: out
         out = lsim_tf_core(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),u,t,x0,interp)
     end function lsim_tf_real_complex_input
 
-    function lsim_tf_complex_real_input(b,a,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, descending powers
-        complex(dp), intent(in) :: a(:) !! denominator coefficients, descending powers
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+    recursive function lsim_tf_complex_real_input(b,a,u,t,x0,interp) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients, descending powers
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients, descending powers
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolation flag
         type(continuous_simulation_result) :: out
         out = lsim_tf_core(b,a,cmplx(u,0.0_dp,dp),t,x0,interp)
     end function lsim_tf_complex_real_input
 
-    function step_ss_real(a,b,c,d,t,x0,n) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function step_ss_real(a,b,c,d,t,x0,n) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         if (present(x0)) then
@@ -617,13 +672,17 @@ contains
         end if
     end function step_ss_real
 
-    function impulse_ss_real(a,b,c,d,t,x0,n) result(out)
-        real(dp), intent(in) :: a(:,:) !! state matrix
-        real(dp), intent(in) :: b(:,:) !! input matrix
-        real(dp), intent(in) :: c(:,:) !! output matrix
-        real(dp), intent(in) :: d(:,:) !! feedthrough matrix
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function impulse_ss_real(a,b,c,d,t,x0,n) result(out)
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (ny,nu); feedthrough matrix
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         if (present(x0)) then
@@ -637,10 +696,10 @@ contains
     end function impulse_ss_real
 
     recursive function step_ss_complex(a,b,c,d,t,x0,n) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! When present, nt=size(t); otherwise n must be positive.
-        !! Finite nonnegative response times strictly increase; nt>=1.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -653,10 +712,10 @@ contains
     end function step_ss_complex
 
     recursive function impulse_ss_complex(a,b,c,d,t,x0,n) result(out)
-        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1 when those matrices are present.
-        !! When present, size(x0)=ns; no-state systems permit an empty initial state.
-        !! When present, nt=size(t); otherwise n must be positive.
-        !! Finite nonnegative response times strictly increase; nt>=1.
+        !! ns=size(a,1)>=0; nu=size(b,2)>=1; ny=size(c,1)>=1.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
         complex(dp), intent(in) :: a(:,:) !! shape (ns,ns); state matrix
         complex(dp), intent(in) :: b(:,:) !! shape (ns,nu); input matrix
         complex(dp), intent(in) :: c(:,:) !! shape (ny,ns); output matrix
@@ -668,11 +727,16 @@ contains
         out = response_auto_core(a,b,c,d,t,x0,.true.,n)
     end function impulse_ss_complex
 
-    function step_tf_real(b,a,t,x0,n) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function step_tf_real(b,a,t,x0,n) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         if (present(x0)) then
@@ -683,11 +747,16 @@ contains
         end if
     end function step_tf_real
 
-    function impulse_tf_real(b,a,t,x0,n) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients
-        real(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function impulse_tf_real(b,a,t,x0,n) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         if (present(x0)) then
@@ -698,32 +767,47 @@ contains
         end if
     end function impulse_tf_real
 
-    function step_tf_complex(b,a,t,x0,n) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function step_tf_complex(b,a,t,x0,n) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         out = response_tf_core(b,a,t,x0,.false.,n)
     end function step_tf_complex
 
-    function impulse_tf_complex(b,a,t,x0,n) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+    recursive function impulse_tf_complex(b,a,t,x0,n) result(out)
+        !! nn=size(b)>=1; nd=size(a)>=1; polynomial lengths are independent.
+        !! Successful native TF realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: b(:) !! shape (nn); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (nd); denominator coefficients
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         out = response_tf_core(b,a,t,x0,.true.,n)
     end function impulse_tf_complex
 
-    function step_zpk_real(z,p,g,t,x0,n) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function step_zpk_real(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         if (present(x0)) then
@@ -734,12 +818,17 @@ contains
         end if
     end function step_zpk_real
 
-    function impulse_zpk_real(z,p,g,t,x0,n) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function impulse_zpk_real(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        real(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         if (present(x0)) then
@@ -750,35 +839,50 @@ contains
         end if
     end function impulse_zpk_real
 
-    function step_zpk_complex(z,p,g,t,x0,n) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function step_zpk_complex(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         out = response_zpk_core(z,p,g,t,x0,.false.,n)
     end function step_zpk_complex
 
-    function impulse_zpk_complex(z,p,g,t,x0,n) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function impulse_zpk_complex(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! strictly increasing response times
-        complex(dp), intent(in), optional :: x0(:) !! initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); strictly increasing response times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); initial state
         integer, intent(in), optional :: n !! automatic grid size (default 100)
         type(continuous_response_result) :: out
         out = response_zpk_core(z,p,g,t,x0,.true.,n)
     end function impulse_zpk_complex
 
-    function lsim_zpk_real(z,p,g,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_real(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        real(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        real(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! input interpolation
         type(continuous_simulation_result) :: out
         if (present(x0)) then
@@ -791,129 +895,184 @@ contains
         end if
     end function lsim_zpk_real
 
-    function lsim_zpk_complex(z,p,g,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_complex(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        complex(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! input interpolation
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(z,p,g,u,t,x0,interp)
     end function lsim_zpk_complex
 
-    function step_zpk_real_complex_gain(z,p,g,t,x0,n) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function step_zpk_real_complex_gain(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! requested times, automatic if absent
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); requested times, automatic if absent
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         integer, intent(in), optional :: n !! number of automatic time samples
         type(continuous_response_result) :: out
         out = response_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),g,t,x0,.false.,n)
     end function step_zpk_real_complex_gain
 
-    function step_zpk_complex_real_gain(z,p,g,t,x0,n) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function step_zpk_complex_real_gain(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! requested times, automatic if absent
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); requested times, automatic if absent
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         integer, intent(in), optional :: n !! number of automatic time samples
         type(continuous_response_result) :: out
         out = response_zpk_core(z,p,cmplx(g,0.0_dp,dp),t,x0,.false.,n)
     end function step_zpk_complex_real_gain
 
-    function impulse_zpk_real_complex_gain(z,p,g,t,x0,n) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function impulse_zpk_real_complex_gain(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! requested times, automatic if absent
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); requested times, automatic if absent
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         integer, intent(in), optional :: n !! number of automatic time samples
         type(continuous_response_result) :: out
         out = response_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),g,t,x0,.true.,n)
     end function impulse_zpk_real_complex_gain
 
-    function impulse_zpk_complex_real_gain(z,p,g,t,x0,n) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function impulse_zpk_complex_real_gain(z,p,g,t,x0,n) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! When supplied, nt=size(t)>=1; finite nonnegative times strictly increase.
+        !! Without explicit times, n>=1 selects the output sample count (default 100).
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        real(dp), intent(in), optional :: t(:) !! requested times, automatic if absent
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in), optional :: t(:) !! shape (nt); requested times, automatic if absent
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         integer, intent(in), optional :: n !! number of automatic time samples
         type(continuous_response_result) :: out
         out = response_zpk_core(z,p,cmplx(g,0.0_dp,dp),t,x0,.true.,n)
     end function impulse_zpk_complex_real_gain
 
-    function lsim_zpk_real_complex_input(z,p,g,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_real_complex_input(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        complex(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolate inputs linearly
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),cmplx(g,0.0_dp,dp),u,t,x0,interp)
     end function lsim_zpk_real_complex_input
 
-    function lsim_zpk_complex_real_input(z,p,g,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_complex_real_input(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolate inputs linearly
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(z,p,g,cmplx(u,0.0_dp,dp),t,x0,interp)
     end function lsim_zpk_complex_real_input
 
-    function lsim_zpk_real_complex_gain(z,p,g,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_real_complex_gain(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        complex(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolate inputs linearly
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),g,u,t,x0,interp)
     end function lsim_zpk_real_complex_gain
 
-    function lsim_zpk_real_complex_gain_real_input(z,p,g,u,t,x0,interp) result(out)
-        real(dp), intent(in) :: z(:) !! zeros
-        real(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_real_complex_gain_real_input(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        real(dp), intent(in) :: z(:) !! shape (nz); zeros
+        real(dp), intent(in) :: p(:) !! shape (np); poles
         complex(dp), intent(in) :: g !! gain
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolate inputs linearly
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),g,cmplx(u,0.0_dp,dp),t,x0,interp)
     end function lsim_zpk_real_complex_gain_real_input
 
-    function lsim_zpk_complex_real_gain(z,p,g,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_complex_real_gain(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        complex(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        complex(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolate inputs linearly
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(z,p,cmplx(g,0.0_dp,dp),u,t,x0,interp)
     end function lsim_zpk_complex_real_gain
 
-    function lsim_zpk_complex_real_gain_real_input(z,p,g,u,t,x0,interp) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros
-        complex(dp), intent(in) :: p(:) !! poles
+    recursive function lsim_zpk_complex_real_gain_real_input(z,p,g,u,t,x0,interp) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! Successful native ZPK realization conversion is required; ns is its state count.
+        !! When present, size(x0)=ns; zero-state realizations permit an empty state.
+        !! nt=size(u,1)>=1; the first axis contains time samples.
+        !! size(t)=nt; finite nonnegative times strictly increase and are equally spaced.
+        complex(dp), intent(in) :: z(:) !! shape (nz); zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); poles
         real(dp), intent(in) :: g !! gain
-        real(dp), intent(in) :: u(:) !! scalar input samples
-        real(dp), intent(in) :: t(:) !! equally spaced sample times
-        complex(dp), intent(in), optional :: x0(:) !! canonical initial state
+        real(dp), intent(in) :: u(:) !! shape (nt); scalar input samples
+        real(dp), intent(in) :: t(:) !! shape (nt); equally spaced sample times
+        complex(dp), intent(in), optional :: x0(:) !! shape (ns); canonical initial state
         logical, intent(in), optional :: interp !! interpolate inputs linearly
         type(continuous_simulation_result) :: out
         out = lsim_zpk_core(z,p,cmplx(g,0.0_dp,dp),cmplx(u,0.0_dp,dp),t,x0,interp)

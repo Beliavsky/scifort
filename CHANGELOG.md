@@ -1,3 +1,16 @@
+## 2026-12-12 - Complete native LTI simulation and balanced-result interfaces
+
+- Generate all 70 standalone continuous/discrete SS, TF, ZPK and SOS simulation
+  overloads, including mixed real/complex inputs and multichannel SOS banks.
+- Add both native balanced-truncation methods with owning reduced models,
+  Hankel singular values, error bounds and discrete projection diagnostics.
+- Document constrained arrays across both simulation providers and make their
+  forwarding closure recursive without changing numerical arithmetic.
+- Explicitly omit absent initial-state descriptors in SOS response helpers to
+  avoid a compiler-dependent null-descriptor failure in filtering calls.
+- Add checked/optimized analytic/SciPy, optional-state/time, capacity, C/C++,
+  rollback, concurrency and native regression coverage.
+
 ## 2026-12-12 - Generated owning fields in native result records
 
 - Add reusable reviewed owning fields alongside numeric diagnostic fields in

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3814,
+    "array_adapters": 3886,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5116,
-    "python": 5006,
+    "exports": 5188,
+    "python": 5078,
     "scalar": 1192
   },
   "procedures": [
@@ -28567,6 +28567,12 @@
       "python": "signal_clti.append"
     },
     {
+      "array_adapter": "scifort_signal_clti_balanced_truncate",
+      "module": "scifort_signal_clti_bridge",
+      "procedure": "balanced_truncate",
+      "python": "signal_clti.balanced_truncate"
+    },
+    {
       "array_adapter": "scifort_signal_clti_bode",
       "module": "scifort_signal_clti_bridge",
       "procedure": "bode",
@@ -29269,10 +29275,244 @@
       "python": "signal_detrending.detrend_real_3d"
     },
     {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_sos_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_sos_complex",
+      "python": "signal_dlsim.dimpulse_sos_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_sos_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_sos_real",
+      "python": "signal_dlsim.dimpulse_sos_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_ss_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_ss_complex",
+      "python": "signal_dlsim.dimpulse_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_ss_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_ss_real",
+      "python": "signal_dlsim.dimpulse_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_tf_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_tf_complex",
+      "python": "signal_dlsim.dimpulse_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_tf_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_tf_real",
+      "python": "signal_dlsim.dimpulse_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_zpk_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_zpk_complex",
+      "python": "signal_dlsim.dimpulse_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dimpulse_zpk_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dimpulse_zpk_real",
+      "python": "signal_dlsim.dimpulse_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_independent_cc",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_independent_cc",
+      "python": "signal_dlsim.dlsim_sos_bank_independent_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_independent_cr",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_independent_cr",
+      "python": "signal_dlsim.dlsim_sos_bank_independent_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_independent_rc",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_independent_rc",
+      "python": "signal_dlsim.dlsim_sos_bank_independent_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_independent_rr",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_independent_rr",
+      "python": "signal_dlsim.dlsim_sos_bank_independent_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_shared_cc",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_shared_cc",
+      "python": "signal_dlsim.dlsim_sos_bank_shared_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_shared_cr",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_shared_cr",
+      "python": "signal_dlsim.dlsim_sos_bank_shared_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_shared_rc",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_shared_rc",
+      "python": "signal_dlsim.dlsim_sos_bank_shared_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_bank_shared_rr",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_bank_shared_rr",
+      "python": "signal_dlsim.dlsim_sos_bank_shared_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_complex",
+      "python": "signal_dlsim.dlsim_sos_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_complex_real_input",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_complex_real_input",
+      "python": "signal_dlsim.dlsim_sos_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_real",
+      "python": "signal_dlsim.dlsim_sos_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_sos_real_complex_input",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_sos_real_complex_input",
+      "python": "signal_dlsim.dlsim_sos_real_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_ss_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_ss_complex",
+      "python": "signal_dlsim.dlsim_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_ss_complex_real_input",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_ss_complex_real_input",
+      "python": "signal_dlsim.dlsim_ss_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_ss_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_ss_real",
+      "python": "signal_dlsim.dlsim_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_ss_real_complex_input",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_ss_real_complex_input",
+      "python": "signal_dlsim.dlsim_ss_real_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_tf_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_tf_complex",
+      "python": "signal_dlsim.dlsim_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_tf_complex_real_input",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_tf_complex_real_input",
+      "python": "signal_dlsim.dlsim_tf_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_tf_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_tf_real",
+      "python": "signal_dlsim.dlsim_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_tf_real_complex_input",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_tf_real_complex_input",
+      "python": "signal_dlsim.dlsim_tf_real_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_zpk_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_zpk_complex",
+      "python": "signal_dlsim.dlsim_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dlsim_zpk_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dlsim_zpk_real",
+      "python": "signal_dlsim.dlsim_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_sos_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_sos_complex",
+      "python": "signal_dlsim.dstep_sos_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_sos_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_sos_real",
+      "python": "signal_dlsim.dstep_sos_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_ss_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_ss_complex",
+      "python": "signal_dlsim.dstep_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_ss_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_ss_real",
+      "python": "signal_dlsim.dstep_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_tf_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_tf_complex",
+      "python": "signal_dlsim.dstep_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_tf_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_tf_real",
+      "python": "signal_dlsim.dstep_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_zpk_complex",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_zpk_complex",
+      "python": "signal_dlsim.dstep_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_dlsim_dstep_zpk_real",
+      "module": "scifort_signal_dlsim_bridge",
+      "procedure": "dstep_zpk_real",
+      "python": "signal_dlsim.dstep_zpk_real"
+    },
+    {
       "array_adapter": "scifort_signal_dlti_append",
       "module": "scifort_signal_dlti_bridge",
       "procedure": "append",
       "python": "signal_dlti.append"
+    },
+    {
+      "array_adapter": "scifort_signal_dlti_balanced_truncate",
+      "module": "scifort_signal_dlti_bridge",
+      "procedure": "balanced_truncate",
+      "python": "signal_dlti.balanced_truncate"
     },
     {
       "array_adapter": "scifort_signal_dlti_bode",
@@ -30653,6 +30893,198 @@
       "module": "scifort_signal_inverse_stream_multi_bridge",
       "procedure": "push_real",
       "python": "signal_inverse_stream_multi.push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_ss_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_ss_complex",
+      "python": "signal_lsim.impulse_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_ss_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_ss_real",
+      "python": "signal_lsim.impulse_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_tf_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_tf_complex",
+      "python": "signal_lsim.impulse_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_tf_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_tf_real",
+      "python": "signal_lsim.impulse_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_zpk_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_zpk_complex",
+      "python": "signal_lsim.impulse_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_zpk_complex_real_gain",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_zpk_complex_real_gain",
+      "python": "signal_lsim.impulse_zpk_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_zpk_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_zpk_real",
+      "python": "signal_lsim.impulse_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_impulse_zpk_real_complex_gain",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "impulse_zpk_real_complex_gain",
+      "python": "signal_lsim.impulse_zpk_real_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_ss_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_ss_complex",
+      "python": "signal_lsim.lsim_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_ss_complex_real_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_ss_complex_real_input",
+      "python": "signal_lsim.lsim_ss_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_ss_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_ss_real",
+      "python": "signal_lsim.lsim_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_ss_real_complex_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_ss_real_complex_input",
+      "python": "signal_lsim.lsim_ss_real_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_tf_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_tf_complex",
+      "python": "signal_lsim.lsim_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_tf_complex_real_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_tf_complex_real_input",
+      "python": "signal_lsim.lsim_tf_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_tf_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_tf_real",
+      "python": "signal_lsim.lsim_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_tf_real_complex_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_tf_real_complex_input",
+      "python": "signal_lsim.lsim_tf_real_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_complex",
+      "python": "signal_lsim.lsim_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_complex_real_gain",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_complex_real_gain",
+      "python": "signal_lsim.lsim_zpk_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_complex_real_gain_real_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_complex_real_gain_real_input",
+      "python": "signal_lsim.lsim_zpk_complex_real_gain_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_complex_real_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_complex_real_input",
+      "python": "signal_lsim.lsim_zpk_complex_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_real",
+      "python": "signal_lsim.lsim_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_real_complex_gain",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_real_complex_gain",
+      "python": "signal_lsim.lsim_zpk_real_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_real_complex_gain_real_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_real_complex_gain_real_input",
+      "python": "signal_lsim.lsim_zpk_real_complex_gain_real_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_lsim_zpk_real_complex_input",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "lsim_zpk_real_complex_input",
+      "python": "signal_lsim.lsim_zpk_real_complex_input"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_ss_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_ss_complex",
+      "python": "signal_lsim.step_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_ss_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_ss_real",
+      "python": "signal_lsim.step_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_tf_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_tf_complex",
+      "python": "signal_lsim.step_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_tf_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_tf_real",
+      "python": "signal_lsim.step_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_zpk_complex",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_zpk_complex",
+      "python": "signal_lsim.step_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_zpk_complex_real_gain",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_zpk_complex_real_gain",
+      "python": "signal_lsim.step_zpk_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_zpk_real",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_zpk_real",
+      "python": "signal_lsim.step_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_lsim_step_zpk_real_complex_gain",
+      "module": "scifort_signal_lsim_bridge",
+      "procedure": "step_zpk_real_complex_gain",
+      "python": "signal_lsim.step_zpk_real_complex_gain"
     },
     {
       "array_adapter": "scifort_signal_lti_frequency_bode_complex_ss",

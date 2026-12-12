@@ -1524,6 +1524,92 @@
           "component": "status"
         }
       }
+    },
+    {
+      "name": "balanced_truncate",
+      "target": "balanced_truncate",
+      "method_receiver": "self",
+      "description": "Reduce a stable native model with numerical diagnostics.",
+      "shapes": {
+        "out_hsv": [
+          "n_out_hsv1"
+        ],
+        "out_transform": [
+          "n_out_transform1",
+          "n_out_transform2"
+        ],
+        "out_inverse": [
+          "n_out_inverse1",
+          "n_out_inverse2"
+        ]
+      },
+      "argument_docs": {
+        "self": "live original model",
+        "order": "retained state count, 0 through native state count",
+        "tol": "optional native relative rank tolerance",
+        "destination": "live reduced-model destination; unchanged on failure",
+        "out_hsv": "descending Hankel singular values",
+        "out_hsv_used1": "required number of Hankel singular values",
+        "out_error_bound": "native H-infinity truncation bound",
+        "status": "native completion; 9 invalid transport/capacity; 8 bridge allocation failure",
+        "out_transform": "native reduced-to-full state transform",
+        "out_transform_used1": "required projection extent",
+        "out_transform_used2": "required projection extent",
+        "out_inverse": "native full-to-reduced state projection",
+        "out_inverse_used1": "required projection extent",
+        "out_inverse_used2": "required projection extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "discrete",
+          "access": "read"
+        }
+      },
+      "result_record": {
+        "source": "src/signal_dlti.f90",
+        "module": "scifort_signal_dlti",
+        "type": "dlti_balanced_result",
+        "status": "status",
+        "fields": {
+          "hsv": {
+            "argument": "out_hsv",
+            "sizes": [
+              "out_hsv_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "error_bound": {
+            "argument": "out_error_bound",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "transform": {
+            "argument": "out_transform",
+            "sizes": [
+              "out_transform_used1",
+              "out_transform_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "inverse": {
+            "argument": "out_inverse",
+            "sizes": [
+              "out_inverse_used1",
+              "out_inverse_used2"
+            ],
+            "allow_unallocated": false
+          }
+        },
+        "owned_fields": {
+          "model": {
+            "argument": "destination",
+            "type": "discrete",
+            "completion": {
+              "component": "status"
+            }
+          }
+        }
+      }
     }
   ],
   "ownership_registry": "bindings/cabi_config/forwarding/lti_model_ownership.json",

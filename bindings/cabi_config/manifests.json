@@ -623,5 +623,7 @@
   "signal_lti_frequency.json",
   "lti_model_ownership.json",
   "signal_clti.json",
-  "signal_dlti.json"
+  "signal_dlti.json",
+  "signal_lsim.json",
+  "signal_dlsim.json"
 ]

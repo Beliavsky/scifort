@@ -1,7 +1,11 @@
 # SciFort Python interface
 
+The [standalone LTI simulation interfaces](../../docs/lti_simulation_c_api.md)
+provide all 70 native continuous/discrete SS, TF, ZPK and SOS overloads, including
+mixed real/complex inputs and shared/independent multichannel SOS banks.
+
 The [continuous/discrete model interfaces](../../docs/lti_models_c_api.md) add
-86 generated raw methods for owned LTI models, cross-provider discretization,
+88 generated raw methods for owned LTI models, cross-provider discretization,
 simulation, frequency responses, interconnections, reduction and Gramians.
 
 The [filter-design interfaces](../../docs/filter_design_c_api.md) provide 121

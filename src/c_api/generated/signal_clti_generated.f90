@@ -5,44 +5,46 @@ module scifort_c_api_generated_signal_clti
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
     use scifort_signal_clti_bridge, only : cg_native_0 => append
-    use scifort_signal_clti_bridge, only : cg_native_1 => bode
-    use scifort_signal_clti_bridge, only : cg_native_2 => bode_mimo
-    use scifort_signal_clti_bridge, only : cg_native_3 => clti_ss_complex
-    use scifort_signal_clti_bridge, only : cg_native_4 => clti_ss_real
-    use scifort_signal_clti_bridge, only : cg_native_5 => clti_tf_complex
-    use scifort_signal_clti_bridge, only : cg_native_6 => clti_tf_real
-    use scifort_signal_clti_bridge, only : cg_native_7 => clti_zpk_complex
-    use scifort_signal_clti_bridge, only : cg_native_8 => clti_zpk_complex_real_gain
-    use scifort_signal_clti_bridge, only : cg_native_9 => clti_zpk_real
-    use scifort_signal_clti_bridge, only : cg_native_10 => clti_zpk_real_complex_gain
-    use scifort_signal_clti_bridge, only : cg_native_11 => controllability
-    use scifort_signal_clti_bridge, only : cg_native_12 => feedback
-    use scifort_signal_clti_bridge, only : cg_native_13 => freqresp
-    use scifort_signal_clti_bridge, only : cg_native_14 => freqresp_mimo
-    use scifort_signal_clti_bridge, only : cg_native_15 => get_status
-    use scifort_signal_clti_bridge, only : cg_native_16 => gramians
-    use scifort_signal_clti_bridge, only : cg_native_17 => impulse
-    use scifort_signal_clti_bridge, only : cg_native_18 => minreal
-    use scifort_signal_clti_bridge, only : cg_native_19 => ninputs
-    use scifort_signal_clti_bridge, only : cg_native_20 => noutputs
-    use scifort_signal_clti_bridge, only : cg_native_21 => nstates
-    use scifort_signal_clti_bridge, only : cg_native_22 => observability
-    use scifort_signal_clti_bridge, only : cg_native_23 => output_complex_matrix
-    use scifort_signal_clti_bridge, only : cg_native_24 => output_complex_vector
-    use scifort_signal_clti_bridge, only : cg_native_25 => output_real_matrix
-    use scifort_signal_clti_bridge, only : cg_native_26 => output_real_vector
-    use scifort_signal_clti_bridge, only : cg_native_27 => parallel
-    use scifort_signal_clti_bridge, only : cg_native_28 => select_io
-    use scifort_signal_clti_bridge, only : cg_native_29 => series
-    use scifort_signal_clti_bridge, only : cg_native_30 => stable
-    use scifort_signal_clti_bridge, only : cg_native_31 => step
-    use scifort_signal_clti_bridge, only : cg_native_32 => to_discrete
-    use scifort_signal_clti_bridge, only : cg_native_33 => to_ss
-    use scifort_signal_clti_bridge, only : cg_native_34 => to_tf
-    use scifort_signal_clti_bridge, only : cg_native_35 => to_zpk
+    use scifort_signal_clti_bridge, only : cg_native_1 => balanced_truncate
+    use scifort_signal_clti_bridge, only : cg_native_2 => bode
+    use scifort_signal_clti_bridge, only : cg_native_3 => bode_mimo
+    use scifort_signal_clti_bridge, only : cg_native_4 => clti_ss_complex
+    use scifort_signal_clti_bridge, only : cg_native_5 => clti_ss_real
+    use scifort_signal_clti_bridge, only : cg_native_6 => clti_tf_complex
+    use scifort_signal_clti_bridge, only : cg_native_7 => clti_tf_real
+    use scifort_signal_clti_bridge, only : cg_native_8 => clti_zpk_complex
+    use scifort_signal_clti_bridge, only : cg_native_9 => clti_zpk_complex_real_gain
+    use scifort_signal_clti_bridge, only : cg_native_10 => clti_zpk_real
+    use scifort_signal_clti_bridge, only : cg_native_11 => clti_zpk_real_complex_gain
+    use scifort_signal_clti_bridge, only : cg_native_12 => controllability
+    use scifort_signal_clti_bridge, only : cg_native_13 => feedback
+    use scifort_signal_clti_bridge, only : cg_native_14 => freqresp
+    use scifort_signal_clti_bridge, only : cg_native_15 => freqresp_mimo
+    use scifort_signal_clti_bridge, only : cg_native_16 => get_status
+    use scifort_signal_clti_bridge, only : cg_native_17 => gramians
+    use scifort_signal_clti_bridge, only : cg_native_18 => impulse
+    use scifort_signal_clti_bridge, only : cg_native_19 => minreal
+    use scifort_signal_clti_bridge, only : cg_native_20 => ninputs
+    use scifort_signal_clti_bridge, only : cg_native_21 => noutputs
+    use scifort_signal_clti_bridge, only : cg_native_22 => nstates
+    use scifort_signal_clti_bridge, only : cg_native_23 => observability
+    use scifort_signal_clti_bridge, only : cg_native_24 => output_complex_matrix
+    use scifort_signal_clti_bridge, only : cg_native_25 => output_complex_vector
+    use scifort_signal_clti_bridge, only : cg_native_26 => output_real_matrix
+    use scifort_signal_clti_bridge, only : cg_native_27 => output_real_vector
+    use scifort_signal_clti_bridge, only : cg_native_28 => parallel
+    use scifort_signal_clti_bridge, only : cg_native_29 => select_io
+    use scifort_signal_clti_bridge, only : cg_native_30 => series
+    use scifort_signal_clti_bridge, only : cg_native_31 => stable
+    use scifort_signal_clti_bridge, only : cg_native_32 => step
+    use scifort_signal_clti_bridge, only : cg_native_33 => to_discrete
+    use scifort_signal_clti_bridge, only : cg_native_34 => to_ss
+    use scifort_signal_clti_bridge, only : cg_native_35 => to_tf
+    use scifort_signal_clti_bridge, only : cg_native_36 => to_zpk
     implicit none
     private
     public :: scifort_signal_clti_append
+    public :: scifort_signal_clti_balanced_truncate
     public :: scifort_signal_clti_bode
     public :: scifort_signal_clti_bode_mimo
     public :: scifort_signal_clti_clti_ss_complex
@@ -100,6 +102,50 @@ contains
             destination=destination, &
             status=status)
     end subroutine scifort_signal_clti_append
+
+    recursive subroutine scifort_signal_clti_balanced_truncate( &
+        n_out_hsv1, self, order, has_tol, tol, destination, out_hsv, out_hsv_used1, out_error_bound, status) &
+        bind(c, name="scifort_signal_clti_balanced_truncate")
+        !! Reduce a stable native model with numerical diagnostics.
+        integer(c_int), value, intent(in) :: n_out_hsv1 !! caller diagnostic capacity
+        type(c_ptr), value, intent(in) :: self !! live original model
+        integer(c_int), value, intent(in) :: order !! retained state count, 0 through native state count
+        integer(c_int), value, intent(in) :: has_tol !! zero absent; one present
+        real(c_double), value, intent(in) :: tol !! optional native relative rank tolerance
+        type(c_ptr), value, intent(in) :: destination !! live reduced-model destination; unchanged on failure
+        real(c_double), intent(inout) :: out_hsv(n_out_hsv1) !! descending Hankel singular values
+        integer(c_int), intent(inout) :: out_hsv_used1 !! required number of Hankel singular values
+        real(c_double), intent(inout) :: out_error_bound !! native H-infinity truncation bound
+        integer(c_int), intent(out) :: status !! native completion; 9 invalid transport/capacity; 8 bridge allocation failure
+        real(cg_kind), allocatable :: cg_optional_scalar_0
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_out_hsv1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (has_tol /= 0_c_int .and. has_tol /= 1_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (has_tol == 1_c_int) then
+            allocate(cg_optional_scalar_0,source= &
+                tol)
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            self=self, &
+            order=order, &
+            tol=cg_optional_scalar_0, &
+            destination=destination, &
+            out_hsv=out_hsv, &
+            out_hsv_used1=out_hsv_used1, &
+            out_error_bound=out_error_bound, &
+            status=status)
+    end subroutine scifort_signal_clti_balanced_truncate
 
     recursive subroutine scifort_signal_clti_bode( &
         n_w1, n_out_frequencies1, n_out_magnitude1, n_out_phase1, self, has_w, w, has_n, n, out_frequencies, &
@@ -162,7 +208,7 @@ contains
                 n)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_2( &
             self=self, &
             w=cg_optional_w, &
             n=cg_optional_scalar_0, &
@@ -319,7 +365,7 @@ contains
                 n)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_2( &
+        call cg_native_3( &
             self=self, &
             w=cg_optional_w, &
             n=cg_optional_scalar_0, &
@@ -407,7 +453,7 @@ contains
         allocate(cg_complex_d(n_d1,n_d2))
         cg_complex_d=cmplx(d(1,:,:), d(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_4( &
             a=cg_complex_a, &
             b=cg_complex_b, &
             c=cg_complex_c, &
@@ -472,7 +518,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_5( &
             a=a, &
             b=b, &
             c=c, &
@@ -511,7 +557,7 @@ contains
         allocate(cg_complex_den(n_den1))
         cg_complex_den=cmplx(den(1,:), den(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_6( &
             num=cg_complex_num, &
             den=cg_complex_den, &
             destination=destination, &
@@ -542,7 +588,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_7( &
             num=num, &
             den=den, &
             destination=destination, &
@@ -584,7 +630,7 @@ contains
         allocate(cg_complex_p(n_p1))
         cg_complex_p=cmplx(p(1,:), p(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_7( &
+        call cg_native_8( &
             z=cg_complex_z, &
             p=cg_complex_p, &
             k=cg_complex_scalar_2, &
@@ -623,7 +669,7 @@ contains
         allocate(cg_complex_p(n_p1))
         cg_complex_p=cmplx(p(1,:), p(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_8( &
+        call cg_native_9( &
             z=cg_complex_z, &
             p=cg_complex_p, &
             k=k, &
@@ -656,7 +702,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_9( &
+        call cg_native_10( &
             z=z, &
             p=p, &
             k=k, &
@@ -693,7 +739,7 @@ contains
             k(1), &
             k(2), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_10( &
+        call cg_native_11( &
             z=z, &
             p=p, &
             k=cg_complex_scalar_2, &
@@ -726,7 +772,7 @@ contains
         end if
         allocate(cg_complex_values(n_values1,n_values2))
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_11( &
+        call cg_native_12( &
             self=self, &
             values=cg_complex_values, &
             status=status)
@@ -761,7 +807,7 @@ contains
                 sign)
         end if
         ! Call the native procedure through its module interface.
-        call cg_native_12( &
+        call cg_native_13( &
             self=self, &
             controller=controller, &
             sign=cg_optional_scalar_0, &
@@ -825,7 +871,7 @@ contains
                 n)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_14( &
             self=self, &
             w=cg_optional_w, &
             n=cg_optional_scalar_0, &
@@ -966,7 +1012,7 @@ contains
                 n)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_14( &
+        call cg_native_15( &
             self=self, &
             w=cg_optional_w, &
             n=cg_optional_scalar_0, &
@@ -999,7 +1045,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_15( &
+        call cg_native_16( &
             self=self, &
             value=value, &
             status=status)
@@ -1072,7 +1118,7 @@ contains
                 max_iter)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_16( &
+        call cg_native_17( &
             self=self, &
             tol=cg_optional_scalar_0, &
             max_iter=cg_optional_scalar_1, &
@@ -1182,7 +1228,7 @@ contains
                 n)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_17( &
+        call cg_native_18( &
             self=self, &
             t=cg_optional_t, &
             x0=cg_optional_x0, &
@@ -1224,7 +1270,7 @@ contains
                 tol)
         end if
         ! Call the native procedure through its module interface.
-        call cg_native_18( &
+        call cg_native_19( &
             self=self, &
             tol=cg_optional_scalar_0, &
             destination=destination, &
@@ -1244,7 +1290,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_19( &
+        call cg_native_20( &
             self=self, &
             value=value, &
             status=status)
@@ -1263,7 +1309,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_20( &
+        call cg_native_21( &
             self=self, &
             value=value, &
             status=status)
@@ -1282,7 +1328,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_21( &
+        call cg_native_22( &
             self=self, &
             value=value, &
             status=status)
@@ -1313,7 +1359,7 @@ contains
         end if
         allocate(cg_complex_values(n_values1,n_values2))
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_22( &
+        call cg_native_23( &
             self=self, &
             values=cg_complex_values, &
             status=status)
@@ -1435,7 +1481,7 @@ contains
                 cg_logical_interp)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_23( &
+        call cg_native_24( &
             self=self, &
             u=cg_complex_u, &
             t=t, &
@@ -1565,7 +1611,7 @@ contains
                 cg_logical_interp)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_24( &
+        call cg_native_25( &
             self=self, &
             u=cg_complex_u, &
             t=t, &
@@ -1697,7 +1743,7 @@ contains
                 cg_logical_interp)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_25( &
+        call cg_native_26( &
             self=self, &
             u=u, &
             t=t, &
@@ -1824,7 +1870,7 @@ contains
                 cg_logical_interp)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_26( &
+        call cg_native_27( &
             self=self, &
             u=u, &
             t=t, &
@@ -1861,7 +1907,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_27( &
+        call cg_native_28( &
             self=self, &
             other=other, &
             destination=destination, &
@@ -1893,7 +1939,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_28( &
+        call cg_native_29( &
             self=self, &
             inputs=inputs, &
             outputs=outputs, &
@@ -1915,7 +1961,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_29( &
+        call cg_native_30( &
             self=self, &
             other=other, &
             destination=destination, &
@@ -1947,7 +1993,7 @@ contains
                 tol)
         end if
         ! Call the native procedure through its module interface.
-        call cg_native_30( &
+        call cg_native_31( &
             self=self, &
             tol=cg_optional_scalar_0, &
             value=cg_logical_out_0, &
@@ -2044,7 +2090,7 @@ contains
                 n)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_31( &
+        call cg_native_32( &
             self=self, &
             t=cg_optional_t, &
             x0=cg_optional_x0, &
@@ -2128,7 +2174,7 @@ contains
                 alpha)
         end if
         ! Call the native procedure through its module interface.
-        call cg_native_32( &
+        call cg_native_33( &
             self=self, &
             dt=dt, &
             method=cg_character_0, &
@@ -2150,7 +2196,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_33( &
+        call cg_native_34( &
             self=self, &
             destination=destination, &
             status=status)
@@ -2169,7 +2215,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_34( &
+        call cg_native_35( &
             self=self, &
             destination=destination, &
             status=status)
@@ -2188,7 +2234,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_35( &
+        call cg_native_36( &
             self=self, &
             destination=destination, &
             status=status)

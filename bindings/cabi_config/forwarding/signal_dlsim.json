@@ -1,0 +1,3345 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_discrete_simulation.f90",
+  "native_module": "scifort_signal_discrete_simulation",
+  "module": "scifort_signal_dlsim_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_dlsim_bridge.f90",
+  "entries": [
+    {
+      "name": "dlsim_ss_real",
+      "target": "dlsim",
+      "specific": "dlsim_ss_real",
+      "description": "Simulate native dlsim_ss_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "a": "real state matrix",
+        "b": "real input matrix",
+        "c": "real output matrix",
+        "d": "real feedthrough matrix",
+        "u": "real input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "real initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_ss_complex",
+      "target": "dlsim",
+      "specific": "dlsim_ss_complex",
+      "description": "Simulate native dlsim_ss_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_ss_real_complex_input",
+      "target": "dlsim",
+      "specific": "dlsim_ss_real_complex_input",
+      "description": "Simulate native dlsim_ss_real_complex_input.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "complex input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_ss_complex_real_input",
+      "target": "dlsim",
+      "specific": "dlsim_ss_complex_real_input",
+      "description": "Simulate native dlsim_ss_complex_real_input.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "u": "real input samples",
+        "dt": "sampling period",
+        "t": "input sampling times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_tf_real",
+      "target": "dlsim",
+      "specific": "dlsim_tf_real",
+      "description": "Simulate native dlsim_tf_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "u": "scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_tf_complex",
+      "target": "dlsim",
+      "specific": "dlsim_tf_complex",
+      "description": "Simulate native dlsim_tf_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "u": "scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_tf_real_complex_input",
+      "target": "dlsim",
+      "specific": "dlsim_tf_real_complex_input",
+      "description": "Simulate native dlsim_tf_real_complex_input.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "b": "real numerator polynomial",
+        "a": "real denominator polynomial",
+        "u": "complex scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_tf_complex_real_input",
+      "target": "dlsim",
+      "specific": "dlsim_tf_complex_real_input",
+      "description": "Simulate native dlsim_tf_complex_real_input.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "u": "real scalar input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_zpk_real",
+      "target": "dlsim_zpk",
+      "specific": "dlsim_zpk_real",
+      "description": "Simulate native dlsim_zpk_real.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "u": "input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_zpk_complex",
+      "target": "dlsim_zpk",
+      "specific": "dlsim_zpk_complex",
+      "description": "Simulate native dlsim_zpk_complex.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "u": "input samples",
+        "dt": "sampling period",
+        "t": "input sample times",
+        "x0": "canonical initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_ss_real",
+      "target": "dstep",
+      "specific": "dstep_ss_real",
+      "description": "Simulate native dstep_ss_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_ss_complex",
+      "target": "dstep",
+      "specific": "dstep_ss_complex",
+      "description": "Simulate native dstep_ss_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_ss_real",
+      "target": "dimpulse",
+      "specific": "dimpulse_ss_real",
+      "description": "Simulate native dimpulse_ss_real.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_ss_complex",
+      "target": "dimpulse",
+      "specific": "dimpulse_ss_complex",
+      "description": "Simulate native dimpulse_ss_complex.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_real",
+      "target": "dlsim",
+      "specific": "dlsim_sos_real",
+      "description": "Simulate native dlsim_sos_real.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized digital SOS (nsections,6)",
+        "u": "real samples at t or at multiples of dt",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_complex",
+      "target": "dlsim",
+      "specific": "dlsim_sos_complex",
+      "description": "Simulate native dlsim_sos_complex.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized complex SOS (nsections,6)",
+        "u": "complex input samples",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_real_complex_input",
+      "target": "dlsim",
+      "specific": "dlsim_sos_real_complex_input",
+      "description": "Simulate native dlsim_sos_real_complex_input.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized real SOS (nsections,6)",
+        "u": "complex input samples",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_complex_real_input",
+      "target": "dlsim",
+      "specific": "dlsim_sos_complex_real_input",
+      "description": "Simulate native dlsim_sos_complex_real_input.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized complex SOS (nsections,6)",
+        "u": "real input samples",
+        "dt": "positive sampling period",
+        "t": "optional input sample times",
+        "zi": "initial SOS delays (nsections,2)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_simulation_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_shared_rr",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_shared_rr",
+      "description": "Simulate native dlsim_sos_bank_shared_rr.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_shared_rc",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_shared_rc",
+      "description": "Simulate native dlsim_sos_bank_shared_rc.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_shared_cr",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_shared_cr",
+      "description": "Simulate native dlsim_sos_bank_shared_cr.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_shared_cc",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_shared_cc",
+      "description": "Simulate native dlsim_sos_bank_shared_cc.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_independent_rr",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_independent_rr",
+      "description": "Simulate native dlsim_sos_bank_independent_rr.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_independent_rc",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_independent_rc",
+      "description": "Simulate native dlsim_sos_bank_independent_rc.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_independent_cr",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_independent_cr",
+      "description": "Simulate native dlsim_sos_bank_independent_cr.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dlsim_sos_bank_independent_cc",
+      "target": "dlsim",
+      "specific": "dlsim_sos_bank_independent_cc",
+      "description": "Simulate native dlsim_sos_bank_independent_cc.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "normalized SOS coefficients",
+        "u": "samples (nsamples,nchannels)",
+        "dt": "strictly positive sample spacing",
+        "t": "optional input timestamps",
+        "zi": "initial states (nsections,2,nchannels)",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_x": "state history; time axis first",
+        "out_x_used1": "required output extent",
+        "out_x_used2": "required output extent",
+        "out_x_used3": "required output extent",
+        "out_zf": "final SOS delays; unallocated for SS/TF/ZPK paths",
+        "out_zf_used1": "required output extent",
+        "out_zf_used2": "required output extent",
+        "out_zf_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_sos_bank_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "x": {
+            "argument": "out_x",
+            "sizes": [
+              "out_x_used1",
+              "out_x_used2",
+              "out_x_used3"
+            ],
+            "allow_unallocated": false
+          },
+          "zf": {
+            "argument": "out_zf",
+            "sizes": [
+              "out_zf_used1",
+              "out_zf_used2",
+              "out_zf_used3"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_sos_real",
+      "target": "dstep",
+      "specific": "dstep_sos_real",
+      "description": "Simulate native dstep_sos_real.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_sos_complex",
+      "target": "dstep",
+      "specific": "dstep_sos_complex",
+      "description": "Simulate native dstep_sos_complex.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_sos_real",
+      "target": "dimpulse",
+      "specific": "dimpulse_sos_real",
+      "description": "Simulate native dimpulse_sos_real.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_sos_complex",
+      "target": "dimpulse",
+      "specific": "dimpulse_sos_complex",
+      "description": "Simulate native dimpulse_sos_complex.",
+      "shapes": {
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "sos": "digital SOS coefficients (sections,6)",
+        "dt": "positive sample spacing",
+        "n": "number of response samples",
+        "zi": "initial DF-II states",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_tf_real",
+      "target": "dstep",
+      "specific": "dstep_tf_real",
+      "description": "Simulate native dstep_tf_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_tf_complex",
+      "target": "dstep",
+      "specific": "dstep_tf_complex",
+      "description": "Simulate native dstep_tf_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_tf_real",
+      "target": "dimpulse",
+      "specific": "dimpulse_tf_real",
+      "description": "Simulate native dimpulse_tf_real.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_tf_complex",
+      "target": "dimpulse",
+      "specific": "dimpulse_tf_complex",
+      "description": "Simulate native dimpulse_tf_complex.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator polynomial",
+        "a": "denominator polynomial",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_zpk_real",
+      "target": "dstep_zpk",
+      "specific": "dstep_zpk_real",
+      "description": "Simulate native dstep_zpk_real.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dstep_zpk_complex",
+      "target": "dstep_zpk",
+      "specific": "dstep_zpk_complex",
+      "description": "Simulate native dstep_zpk_complex.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_zpk_real",
+      "target": "dimpulse_zpk",
+      "specific": "dimpulse_zpk_real",
+      "description": "Simulate native dimpulse_zpk_real.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "dimpulse_zpk_complex",
+      "target": "dimpulse_zpk",
+      "specific": "dimpulse_zpk_complex",
+      "description": "Simulate native dimpulse_zpk_complex.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "dt": "sampling period",
+        "n": "number of samples",
+        "t": "input times",
+        "x0": "initial canonical state",
+        "out_t": "output sample times",
+        "out_t_used1": "required output extent",
+        "out_y": "output samples; time axis first",
+        "out_y_used1": "required output extent",
+        "out_y_used2": "required output extent",
+        "out_y_used3": "required output extent",
+        "status": "native completion; 9 invalid transport or insufficient capacity"
+      },
+      "result_record": {
+        "source": "src/signal_discrete_simulation.f90",
+        "module": "scifort_signal_discrete_simulation",
+        "type": "discrete_response_result",
+        "status": "status",
+        "fields": {
+          "t": {
+            "argument": "out_t",
+            "sizes": [
+              "out_t_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "y": {
+            "argument": "out_y",
+            "sizes": [
+              "out_y_used1",
+              "out_y_used2",
+              "out_y_used3"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -26,6 +26,43 @@ Release ownership using `scifort_lti_model_discrete_destroy`; copied aliases bec
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_lti_model_discrete_destroy`; copied aliases become invalid.
 
+## balanced_truncate
+
+Reduce a stable native model with numerical diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_out_hsv1` | `size(out_hsv,1)` | 0 |
+| `n_out_transform1` | `size(out_transform,1)` | 0 |
+| `n_out_transform2` | `size(out_transform,2)` | 0 |
+| `n_out_inverse1` | `size(out_inverse,1)` | 0 |
+| `n_out_inverse2` | `size(out_inverse,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `out_hsv` | `(:)` | `(n_out_hsv1)` | descending Hankel singular values |
+| `out_transform` | `(:,:)` | `(n_out_transform1,n_out_transform2)` | native reduced-to-full state transform |
+| `out_inverse` | `(:,:)` | `(n_out_inverse1,n_out_inverse2)` | native full-to-reduced state projection |
+
+`out_transform` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_out_transform1,n_out_transform2)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`out_inverse` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n_out_inverse1,n_out_inverse2)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+`self` is an opaque `dlti_model` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_lti_model_discrete_destroy`; copied aliases become invalid.
+
+`destination` is an opaque `dlti_model` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_lti_model_discrete_destroy`; copied aliases become invalid.
+
+`tol` is an optional native scalar: C flag `has_tol` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## bode
 
 Forward native model bode.

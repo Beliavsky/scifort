@@ -24,6 +24,19 @@ extern "C" {
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_signal_clti_append(void * arg_self, void * arg_other, void * arg_destination, int *arg_status);
 
+/* Reduce a stable native model with numerical diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional scalar inputs: 0 absent, 1 present; other flag values return invalid status unchanged.
+ * Scalar values are passed by value and ignored when absent; native defaults remain authoritative.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_signal_clti_balanced_truncate(int arg_n_out_hsv1, void * arg_self, int arg_order, int arg_has_tol, double arg_tol, void * arg_destination, double * arg_out_hsv, int * arg_out_hsv_used1, double * arg_out_error_bound, int *arg_status);
+
 /* Forward native model bode.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.

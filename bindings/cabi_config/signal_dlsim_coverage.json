@@ -1,0 +1,6697 @@
+{
+  "generated_symbol_count": 38,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "sos",
+        "dt",
+        "has_n",
+        "n",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_sos_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_sos_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "dt",
+        "has_n",
+        "n",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_sos_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_sos_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_ss_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_ss_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_ss_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_ss_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_tf_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_tf_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_tf_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_tf_real"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64",
+        "p": "interleaved_f64",
+        "x0": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_p1": 0,
+        "n_t1": 0,
+        "n_x01": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_zpk_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_p1": 0,
+          "n_t1": 0,
+          "n_x01": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_zpk_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_p1": 0,
+        "n_t1": 0,
+        "n_x01": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dimpulse_zpk_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_p1": 0,
+          "n_t1": 0,
+          "n_x01": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dimpulse_zpk_real"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "u": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_sos3",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_sos3": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_independent_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_sos3": {
+            "argument": "sos",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_sos3": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_independent_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_sos3",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_sos3": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_independent_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_sos3": {
+            "argument": "sos",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_sos3": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_independent_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_sos3",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_sos3": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_independent_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_sos3": {
+            "argument": "sos",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_sos3": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_independent_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_sos3",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_sos3": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_independent_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_sos3": {
+            "argument": "sos",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_sos3": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2",
+          "n_sos3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_independent_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "u": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_shared_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_shared_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_shared_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_shared_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_shared_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_shared_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_x_used3",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "out_zf_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_zi3",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_x3",
+        "n_out_zf1",
+        "n_out_zf2",
+        "n_out_zf3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_x3": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_out_zf3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0,
+        "n_zi3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_bank_shared_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_x3": {
+            "argument": "out_x",
+            "axis": 3
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_out_zf3": {
+            "argument": "out_zf",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          },
+          "n_zi3": {
+            "argument": "zi",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_x3": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_out_zf3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0,
+          "n_zi3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2",
+          "n_out_x3"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2",
+          "n_out_zf3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2",
+          "n_zi3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_bank_shared_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "u": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_complex_real_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_complex_real_input"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_real"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_u1",
+        "n_t1",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_sos_real_complex_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_sos_real_complex_input"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_ss_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_ss_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_ss_complex_real_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_ss_complex_real_input"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_ss_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_ss_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_u1",
+        "n_u2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_ss_real_complex_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_ss_real_complex_input"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_tf_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_tf_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_tf_complex_real_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_tf_complex_real_input"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_tf_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_tf_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_tf_real_complex_input",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_tf_real_complex_input"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64",
+        "p": "interleaved_f64",
+        "u": "interleaved_f64",
+        "x0": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_p1": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_zpk_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_p1": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_zpk_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "u",
+        "dt",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_x",
+        "out_x_used1",
+        "out_x_used2",
+        "out_zf",
+        "out_zf_used1",
+        "out_zf_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_x": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "out_zf": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_u1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_x1",
+        "n_out_x2",
+        "n_out_zf1",
+        "n_out_zf2"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_x1": 0,
+        "n_out_x2": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_zf1": 0,
+        "n_out_zf2": 0,
+        "n_p1": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_x01": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dlsim_zpk_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_x1": {
+            "argument": "out_x",
+            "axis": 1
+          },
+          "n_out_x2": {
+            "argument": "out_x",
+            "axis": 2
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_zf1": {
+            "argument": "out_zf",
+            "axis": 1
+          },
+          "n_out_zf2": {
+            "argument": "out_zf",
+            "axis": 2
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_x1": 0,
+          "n_out_x2": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_zf1": 0,
+          "n_out_zf2": 0,
+          "n_p1": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_x01": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_x": [
+          "n_out_x1",
+          "n_out_x2"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2"
+        ],
+        "out_zf": [
+          "n_out_zf1",
+          "n_out_zf2"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dlsim_zpk_real"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "dt",
+        "has_n",
+        "n",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64",
+        "sos": "interleaved_f64",
+        "zi": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_sos_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_sos_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "sos",
+        "dt",
+        "has_n",
+        "n",
+        "has_zi",
+        "zi",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_sos1",
+        "n_sos2",
+        "n_zi1",
+        "n_zi2",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_sos1": 0,
+        "n_sos2": 0,
+        "n_zi1": 0,
+        "n_zi2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "zi": "has_zi"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_sos_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_sos1": {
+            "argument": "sos",
+            "axis": 1
+          },
+          "n_sos2": {
+            "argument": "sos",
+            "axis": 2
+          },
+          "n_zi1": {
+            "argument": "zi",
+            "axis": 1
+          },
+          "n_zi2": {
+            "argument": "zi",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_sos1": 0,
+          "n_sos2": 0,
+          "n_zi1": 0,
+          "n_zi2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "sos": [
+          "n_sos1",
+          "n_sos2"
+        ],
+        "zi": [
+          "n_zi1",
+          "n_zi2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_sos_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_ss_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_ss_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_ss_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_ss_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_y": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_tf_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_tf_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_t1": 0,
+        "n_x01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_tf_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_t1": 0,
+          "n_x01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_tf_real"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64",
+        "p": "interleaved_f64",
+        "x0": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_p1": 0,
+        "n_t1": 0,
+        "n_x01": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_zpk_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_p1": 0,
+          "n_t1": 0,
+          "n_x01": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_zpk_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_n",
+        "n",
+        "has_t",
+        "t",
+        "has_x0",
+        "x0",
+        "out_t",
+        "out_t_used1",
+        "out_y",
+        "out_y_used1",
+        "out_y_used2",
+        "out_y_used3",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_t1",
+        "n_x01",
+        "n_out_t1",
+        "n_out_y1",
+        "n_out_y2",
+        "n_out_y3"
+      ],
+      "dimensions": {
+        "n_out_t1": 0,
+        "n_out_y1": 0,
+        "n_out_y2": 0,
+        "n_out_y3": 0,
+        "n_p1": 0,
+        "n_t1": 0,
+        "n_x01": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "t": "has_t",
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "n": "has_n"
+      },
+      "procedure": "dstep_zpk_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_t1": {
+            "argument": "out_t",
+            "axis": 1
+          },
+          "n_out_y1": {
+            "argument": "out_y",
+            "axis": 1
+          },
+          "n_out_y2": {
+            "argument": "out_y",
+            "axis": 2
+          },
+          "n_out_y3": {
+            "argument": "out_y",
+            "axis": 3
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_t1": 0,
+          "n_out_y1": 0,
+          "n_out_y2": 0,
+          "n_out_y3": 0,
+          "n_p1": 0,
+          "n_t1": 0,
+          "n_x01": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_t": [
+          "n_out_t1"
+        ],
+        "out_y": [
+          "n_out_y1",
+          "n_out_y2",
+          "n_out_y3"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_dlsim_dstep_zpk_real"
+      ]
+    }
+  ],
+  "public_api_count": 38,
+  "source": "src/c_api/generated/signal_dlsim_bridge.f90",
+  "source_sha256": "e138b2c0ada036bd886f01afd04fa46a2d8f9eadb93e18fc32ced658d6450447"
+}

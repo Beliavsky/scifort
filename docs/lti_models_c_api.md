@@ -1,14 +1,14 @@
 # Generated continuous and discrete LTI models
 
-The generated C and Python interfaces expose 70 native model entry points,
+The generated C and Python interfaces expose 72 native model entry points,
 12 read-only discrete-model properties and four shared ownership operations:
-86 raw methods in total.
+88 raw methods in total.
 
 | Python group | Methods | Coverage |
 | --- | ---: | --- |
 | `lti_model_ownership` | 4 | Continuous/discrete create and destroy |
-| `signal_clti` | 36 | Eight real/complex TF, ZPK and SS constructors; 28 model methods |
-| `signal_dlti` | 46 | Eight constructors, 26 model methods and 12 stored-value properties |
+| `signal_clti` | 37 | Eight real/complex TF, ZPK and SS constructors; 29 model methods |
+| `signal_dlti` | 47 | Eight constructors, 27 model methods and 12 stored-value properties |
 
 The native [continuous](../src/signal_clti.f90) and
 [discrete](../src/signal_dlti.f90) APIs retain their assumed-shape inputs and
@@ -99,10 +99,18 @@ state-space conversion, avoiding evaluation of an unallocated array function
 result. It preserves improper transfer functions as valid frequency models.
 A valid zero-state SS model returns empty matrices successfully.
 
-The native continuous and discrete `balanced_truncate` methods remain pending:
-their result records contain nested model values requiring reviewed owning
-transport plus numerical diagnostics. Their native tests remain covered; this
-batch does not claim those two C/Python interfaces.
+Both `balanced_truncate` methods return a reduced model through a live
+`destination` handle, together with `out_hsv`, its used extent and
+`out_error_bound`. The discrete method also returns the state transform and
+inverse projection with separate capacities and used extents. The generator
+checks record completion, nested model completion and all diagnostic capacities
+before replacing the destination. Native errors and capacity failures preserve
+the previous destination and the original source model. Use a distinct source
+and destination. Real diagnostic failure buffers retain the ordinary adapter
+contract; read their numerical contents only after success.
+
+The [standalone simulation interfaces](lti_simulation_c_api.md) expose all
+70 native overloads without requiring model handles.
 
 ## Configuration and validation
 
@@ -117,7 +125,7 @@ batch does not claim those two C/Python interfaces.
 - [Python policy](../bindings/cabi_config/python.json) and
   [focused tests](../bindings/python/tests/test_lti_models_c_api.py).
 
-Focused checked and optimized tests exercise all 70 native entry points, the
+Focused checked and optimized tests exercise all 72 native entry points, the
 12 properties, ownership, analytic frequency/time/Gramian references, cross-group
 conversion, rollback, capacities, empty grids, invalid/uninitialized models,
 zero-state models, concurrency and strict C11/C++11 clients. Six existing native

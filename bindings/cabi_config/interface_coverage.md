@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5116 |
+| exports | 5188 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3814 |
+| array_adapters | 3886 |
 | elementwise | 1192 |
-| python | 5006 |
+| python | 5078 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4083,6 +4083,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_bilinear_bridge | bilinear_zpk_complex_gain |  |  | scifort_signal_bilinear_bilinear_zpk_complex_gain |  | signal_bilinear.bilinear_zpk_complex_gain |
 | scifort_signal_bilinear_bridge | bilinear_zpk_real_gain |  |  | scifort_signal_bilinear_bilinear_zpk_real_gain |  | signal_bilinear.bilinear_zpk_real_gain |
 | scifort_signal_clti_bridge | append |  |  | scifort_signal_clti_append |  | signal_clti.append |
+| scifort_signal_clti_bridge | balanced_truncate |  |  | scifort_signal_clti_balanced_truncate |  | signal_clti.balanced_truncate |
 | scifort_signal_clti_bridge | bode |  |  | scifort_signal_clti_bode |  | signal_clti.bode |
 | scifort_signal_clti_bridge | bode_mimo |  |  | scifort_signal_clti_bode_mimo |  | signal_clti.bode_mimo |
 | scifort_signal_clti_bridge | clti_ss_complex |  |  | scifort_signal_clti_clti_ss_complex |  | signal_clti.clti_ss_complex |
@@ -4200,7 +4201,46 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_detrending_bridge | detrend_real_1d |  |  | scifort_signal_detrending_detrend_real_1d |  | signal_detrending.detrend_real_1d |
 | scifort_signal_detrending_bridge | detrend_real_2d |  |  | scifort_signal_detrending_detrend_real_2d |  | signal_detrending.detrend_real_2d |
 | scifort_signal_detrending_bridge | detrend_real_3d |  |  | scifort_signal_detrending_detrend_real_3d |  | signal_detrending.detrend_real_3d |
+| scifort_signal_dlsim_bridge | dimpulse_sos_complex |  |  | scifort_signal_dlsim_dimpulse_sos_complex |  | signal_dlsim.dimpulse_sos_complex |
+| scifort_signal_dlsim_bridge | dimpulse_sos_real |  |  | scifort_signal_dlsim_dimpulse_sos_real |  | signal_dlsim.dimpulse_sos_real |
+| scifort_signal_dlsim_bridge | dimpulse_ss_complex |  |  | scifort_signal_dlsim_dimpulse_ss_complex |  | signal_dlsim.dimpulse_ss_complex |
+| scifort_signal_dlsim_bridge | dimpulse_ss_real |  |  | scifort_signal_dlsim_dimpulse_ss_real |  | signal_dlsim.dimpulse_ss_real |
+| scifort_signal_dlsim_bridge | dimpulse_tf_complex |  |  | scifort_signal_dlsim_dimpulse_tf_complex |  | signal_dlsim.dimpulse_tf_complex |
+| scifort_signal_dlsim_bridge | dimpulse_tf_real |  |  | scifort_signal_dlsim_dimpulse_tf_real |  | signal_dlsim.dimpulse_tf_real |
+| scifort_signal_dlsim_bridge | dimpulse_zpk_complex |  |  | scifort_signal_dlsim_dimpulse_zpk_complex |  | signal_dlsim.dimpulse_zpk_complex |
+| scifort_signal_dlsim_bridge | dimpulse_zpk_real |  |  | scifort_signal_dlsim_dimpulse_zpk_real |  | signal_dlsim.dimpulse_zpk_real |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_independent_cc |  |  | scifort_signal_dlsim_dlsim_sos_bank_independent_cc |  | signal_dlsim.dlsim_sos_bank_independent_cc |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_independent_cr |  |  | scifort_signal_dlsim_dlsim_sos_bank_independent_cr |  | signal_dlsim.dlsim_sos_bank_independent_cr |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_independent_rc |  |  | scifort_signal_dlsim_dlsim_sos_bank_independent_rc |  | signal_dlsim.dlsim_sos_bank_independent_rc |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_independent_rr |  |  | scifort_signal_dlsim_dlsim_sos_bank_independent_rr |  | signal_dlsim.dlsim_sos_bank_independent_rr |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_shared_cc |  |  | scifort_signal_dlsim_dlsim_sos_bank_shared_cc |  | signal_dlsim.dlsim_sos_bank_shared_cc |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_shared_cr |  |  | scifort_signal_dlsim_dlsim_sos_bank_shared_cr |  | signal_dlsim.dlsim_sos_bank_shared_cr |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_shared_rc |  |  | scifort_signal_dlsim_dlsim_sos_bank_shared_rc |  | signal_dlsim.dlsim_sos_bank_shared_rc |
+| scifort_signal_dlsim_bridge | dlsim_sos_bank_shared_rr |  |  | scifort_signal_dlsim_dlsim_sos_bank_shared_rr |  | signal_dlsim.dlsim_sos_bank_shared_rr |
+| scifort_signal_dlsim_bridge | dlsim_sos_complex |  |  | scifort_signal_dlsim_dlsim_sos_complex |  | signal_dlsim.dlsim_sos_complex |
+| scifort_signal_dlsim_bridge | dlsim_sos_complex_real_input |  |  | scifort_signal_dlsim_dlsim_sos_complex_real_input |  | signal_dlsim.dlsim_sos_complex_real_input |
+| scifort_signal_dlsim_bridge | dlsim_sos_real |  |  | scifort_signal_dlsim_dlsim_sos_real |  | signal_dlsim.dlsim_sos_real |
+| scifort_signal_dlsim_bridge | dlsim_sos_real_complex_input |  |  | scifort_signal_dlsim_dlsim_sos_real_complex_input |  | signal_dlsim.dlsim_sos_real_complex_input |
+| scifort_signal_dlsim_bridge | dlsim_ss_complex |  |  | scifort_signal_dlsim_dlsim_ss_complex |  | signal_dlsim.dlsim_ss_complex |
+| scifort_signal_dlsim_bridge | dlsim_ss_complex_real_input |  |  | scifort_signal_dlsim_dlsim_ss_complex_real_input |  | signal_dlsim.dlsim_ss_complex_real_input |
+| scifort_signal_dlsim_bridge | dlsim_ss_real |  |  | scifort_signal_dlsim_dlsim_ss_real |  | signal_dlsim.dlsim_ss_real |
+| scifort_signal_dlsim_bridge | dlsim_ss_real_complex_input |  |  | scifort_signal_dlsim_dlsim_ss_real_complex_input |  | signal_dlsim.dlsim_ss_real_complex_input |
+| scifort_signal_dlsim_bridge | dlsim_tf_complex |  |  | scifort_signal_dlsim_dlsim_tf_complex |  | signal_dlsim.dlsim_tf_complex |
+| scifort_signal_dlsim_bridge | dlsim_tf_complex_real_input |  |  | scifort_signal_dlsim_dlsim_tf_complex_real_input |  | signal_dlsim.dlsim_tf_complex_real_input |
+| scifort_signal_dlsim_bridge | dlsim_tf_real |  |  | scifort_signal_dlsim_dlsim_tf_real |  | signal_dlsim.dlsim_tf_real |
+| scifort_signal_dlsim_bridge | dlsim_tf_real_complex_input |  |  | scifort_signal_dlsim_dlsim_tf_real_complex_input |  | signal_dlsim.dlsim_tf_real_complex_input |
+| scifort_signal_dlsim_bridge | dlsim_zpk_complex |  |  | scifort_signal_dlsim_dlsim_zpk_complex |  | signal_dlsim.dlsim_zpk_complex |
+| scifort_signal_dlsim_bridge | dlsim_zpk_real |  |  | scifort_signal_dlsim_dlsim_zpk_real |  | signal_dlsim.dlsim_zpk_real |
+| scifort_signal_dlsim_bridge | dstep_sos_complex |  |  | scifort_signal_dlsim_dstep_sos_complex |  | signal_dlsim.dstep_sos_complex |
+| scifort_signal_dlsim_bridge | dstep_sos_real |  |  | scifort_signal_dlsim_dstep_sos_real |  | signal_dlsim.dstep_sos_real |
+| scifort_signal_dlsim_bridge | dstep_ss_complex |  |  | scifort_signal_dlsim_dstep_ss_complex |  | signal_dlsim.dstep_ss_complex |
+| scifort_signal_dlsim_bridge | dstep_ss_real |  |  | scifort_signal_dlsim_dstep_ss_real |  | signal_dlsim.dstep_ss_real |
+| scifort_signal_dlsim_bridge | dstep_tf_complex |  |  | scifort_signal_dlsim_dstep_tf_complex |  | signal_dlsim.dstep_tf_complex |
+| scifort_signal_dlsim_bridge | dstep_tf_real |  |  | scifort_signal_dlsim_dstep_tf_real |  | signal_dlsim.dstep_tf_real |
+| scifort_signal_dlsim_bridge | dstep_zpk_complex |  |  | scifort_signal_dlsim_dstep_zpk_complex |  | signal_dlsim.dstep_zpk_complex |
+| scifort_signal_dlsim_bridge | dstep_zpk_real |  |  | scifort_signal_dlsim_dstep_zpk_real |  | signal_dlsim.dstep_zpk_real |
 | scifort_signal_dlti_bridge | append |  |  | scifort_signal_dlti_append |  | signal_dlti.append |
+| scifort_signal_dlti_bridge | balanced_truncate |  |  | scifort_signal_dlti_balanced_truncate |  | signal_dlti.balanced_truncate |
 | scifort_signal_dlti_bridge | bode |  |  | scifort_signal_dlti_bode |  | signal_dlti.bode |
 | scifort_signal_dlti_bridge | bode_mimo |  |  | scifort_signal_dlti_bode_mimo |  | signal_dlti.bode_mimo |
 | scifort_signal_dlti_bridge | controllability |  |  | scifort_signal_dlti_controllability |  | signal_dlti.controllability |
@@ -4431,6 +4471,38 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_inverse_stream_multi_bridge | initialize |  |  | scifort_signal_inverse_stream_multi_initialize |  | signal_inverse_stream_multi.initialize |
 | scifort_signal_inverse_stream_multi_bridge | push_complex |  |  | scifort_signal_inverse_stream_multi_push_complex |  | signal_inverse_stream_multi.push_complex |
 | scifort_signal_inverse_stream_multi_bridge | push_real |  |  | scifort_signal_inverse_stream_multi_push_real |  | signal_inverse_stream_multi.push_real |
+| scifort_signal_lsim_bridge | impulse_ss_complex |  |  | scifort_signal_lsim_impulse_ss_complex |  | signal_lsim.impulse_ss_complex |
+| scifort_signal_lsim_bridge | impulse_ss_real |  |  | scifort_signal_lsim_impulse_ss_real |  | signal_lsim.impulse_ss_real |
+| scifort_signal_lsim_bridge | impulse_tf_complex |  |  | scifort_signal_lsim_impulse_tf_complex |  | signal_lsim.impulse_tf_complex |
+| scifort_signal_lsim_bridge | impulse_tf_real |  |  | scifort_signal_lsim_impulse_tf_real |  | signal_lsim.impulse_tf_real |
+| scifort_signal_lsim_bridge | impulse_zpk_complex |  |  | scifort_signal_lsim_impulse_zpk_complex |  | signal_lsim.impulse_zpk_complex |
+| scifort_signal_lsim_bridge | impulse_zpk_complex_real_gain |  |  | scifort_signal_lsim_impulse_zpk_complex_real_gain |  | signal_lsim.impulse_zpk_complex_real_gain |
+| scifort_signal_lsim_bridge | impulse_zpk_real |  |  | scifort_signal_lsim_impulse_zpk_real |  | signal_lsim.impulse_zpk_real |
+| scifort_signal_lsim_bridge | impulse_zpk_real_complex_gain |  |  | scifort_signal_lsim_impulse_zpk_real_complex_gain |  | signal_lsim.impulse_zpk_real_complex_gain |
+| scifort_signal_lsim_bridge | lsim_ss_complex |  |  | scifort_signal_lsim_lsim_ss_complex |  | signal_lsim.lsim_ss_complex |
+| scifort_signal_lsim_bridge | lsim_ss_complex_real_input |  |  | scifort_signal_lsim_lsim_ss_complex_real_input |  | signal_lsim.lsim_ss_complex_real_input |
+| scifort_signal_lsim_bridge | lsim_ss_real |  |  | scifort_signal_lsim_lsim_ss_real |  | signal_lsim.lsim_ss_real |
+| scifort_signal_lsim_bridge | lsim_ss_real_complex_input |  |  | scifort_signal_lsim_lsim_ss_real_complex_input |  | signal_lsim.lsim_ss_real_complex_input |
+| scifort_signal_lsim_bridge | lsim_tf_complex |  |  | scifort_signal_lsim_lsim_tf_complex |  | signal_lsim.lsim_tf_complex |
+| scifort_signal_lsim_bridge | lsim_tf_complex_real_input |  |  | scifort_signal_lsim_lsim_tf_complex_real_input |  | signal_lsim.lsim_tf_complex_real_input |
+| scifort_signal_lsim_bridge | lsim_tf_real |  |  | scifort_signal_lsim_lsim_tf_real |  | signal_lsim.lsim_tf_real |
+| scifort_signal_lsim_bridge | lsim_tf_real_complex_input |  |  | scifort_signal_lsim_lsim_tf_real_complex_input |  | signal_lsim.lsim_tf_real_complex_input |
+| scifort_signal_lsim_bridge | lsim_zpk_complex |  |  | scifort_signal_lsim_lsim_zpk_complex |  | signal_lsim.lsim_zpk_complex |
+| scifort_signal_lsim_bridge | lsim_zpk_complex_real_gain |  |  | scifort_signal_lsim_lsim_zpk_complex_real_gain |  | signal_lsim.lsim_zpk_complex_real_gain |
+| scifort_signal_lsim_bridge | lsim_zpk_complex_real_gain_real_input |  |  | scifort_signal_lsim_lsim_zpk_complex_real_gain_real_input |  | signal_lsim.lsim_zpk_complex_real_gain_real_input |
+| scifort_signal_lsim_bridge | lsim_zpk_complex_real_input |  |  | scifort_signal_lsim_lsim_zpk_complex_real_input |  | signal_lsim.lsim_zpk_complex_real_input |
+| scifort_signal_lsim_bridge | lsim_zpk_real |  |  | scifort_signal_lsim_lsim_zpk_real |  | signal_lsim.lsim_zpk_real |
+| scifort_signal_lsim_bridge | lsim_zpk_real_complex_gain |  |  | scifort_signal_lsim_lsim_zpk_real_complex_gain |  | signal_lsim.lsim_zpk_real_complex_gain |
+| scifort_signal_lsim_bridge | lsim_zpk_real_complex_gain_real_input |  |  | scifort_signal_lsim_lsim_zpk_real_complex_gain_real_input |  | signal_lsim.lsim_zpk_real_complex_gain_real_input |
+| scifort_signal_lsim_bridge | lsim_zpk_real_complex_input |  |  | scifort_signal_lsim_lsim_zpk_real_complex_input |  | signal_lsim.lsim_zpk_real_complex_input |
+| scifort_signal_lsim_bridge | step_ss_complex |  |  | scifort_signal_lsim_step_ss_complex |  | signal_lsim.step_ss_complex |
+| scifort_signal_lsim_bridge | step_ss_real |  |  | scifort_signal_lsim_step_ss_real |  | signal_lsim.step_ss_real |
+| scifort_signal_lsim_bridge | step_tf_complex |  |  | scifort_signal_lsim_step_tf_complex |  | signal_lsim.step_tf_complex |
+| scifort_signal_lsim_bridge | step_tf_real |  |  | scifort_signal_lsim_step_tf_real |  | signal_lsim.step_tf_real |
+| scifort_signal_lsim_bridge | step_zpk_complex |  |  | scifort_signal_lsim_step_zpk_complex |  | signal_lsim.step_zpk_complex |
+| scifort_signal_lsim_bridge | step_zpk_complex_real_gain |  |  | scifort_signal_lsim_step_zpk_complex_real_gain |  | signal_lsim.step_zpk_complex_real_gain |
+| scifort_signal_lsim_bridge | step_zpk_real |  |  | scifort_signal_lsim_step_zpk_real |  | signal_lsim.step_zpk_real |
+| scifort_signal_lsim_bridge | step_zpk_real_complex_gain |  |  | scifort_signal_lsim_step_zpk_real_complex_gain |  | signal_lsim.step_zpk_real_complex_gain |
 | scifort_signal_lti_frequency_bridge | bode_complex_ss |  |  | scifort_signal_lti_frequency_bode_complex_ss |  | signal_lti_frequency.bode_complex_ss |
 | scifort_signal_lti_frequency_bridge | bode_complex_tf |  |  | scifort_signal_lti_frequency_bode_complex_tf |  | signal_lti_frequency.bode_complex_tf |
 | scifort_signal_lti_frequency_bridge | bode_mimo_complex |  |  | scifort_signal_lti_frequency_bode_mimo_complex |  | signal_lti_frequency.bode_mimo_complex |

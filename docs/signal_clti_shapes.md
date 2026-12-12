@@ -26,6 +26,29 @@ Release ownership using `scifort_lti_model_continuous_destroy`; copied aliases b
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_lti_model_continuous_destroy`; copied aliases become invalid.
 
+## balanced_truncate
+
+Reduce a stable native model with numerical diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_out_hsv1` | `size(out_hsv,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `out_hsv` | `(:)` | `(n_out_hsv1)` | descending Hankel singular values |
+
+`self` is an opaque `clti_model` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_lti_model_continuous_destroy`; copied aliases become invalid.
+
+`destination` is an opaque `clti_model` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_lti_model_continuous_destroy`; copied aliases become invalid.
+
+`tol` is an optional native scalar: C flag `has_tol` is 0 absent or 1 present.
+The by-value C input is ignored when absent. Python None preserves native defaults.
+
 ## bode
 
 Forward native model bode.
