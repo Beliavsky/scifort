@@ -98,6 +98,49 @@ replacement, failed replacement, deep-copied private storage, source preservatio
 optional and empty inputs, null/aliased destinations, type/lifetime checks and
 independent concurrent calls.
 
+## Object preconditions before native evaluation
+
+An opt-in forwarding entry can check reviewed object completion before calling
+its native procedure:
+
+```json
+"object_preconditions": {
+  "model": {"component": "status"}
+}
+```
+
+Each key must be an existing native `owned_arguments` input. Completion uses the
+same accessible integer component or read-only status-method protocol as
+`owned_result`. A nonzero code returns immediately without evaluating the native
+call. This is useful for functions whose failure path returns an unallocated
+array: checking allocation after assigning that result can already be unsafe.
+
+When validity depends on a conversion rather than just the original status,
+review a preparation method explicitly:
+
+```json
+"object_preconditions": {
+  "model": {
+    "evaluate": {
+      "method": "prepared",
+      "completion": {"method": "status"}
+    }
+  }
+}
+```
+
+The preparation must be a concrete public function taking only its required
+read-only scalar receiver and returning an ordinary scalar of the exact same
+reviewed native type. The bridge stores that value in an invocation-local
+Fortran temporary and checks its completion before evaluating the original
+call. It never replaces the caller's value. The consuming project must review
+that the preparation establishes the required condition; the generator verifies
+declarations and access, without inferring algorithmic semantics. Optional inputs
+and method names remain project configuration. No model-specific rules live in
+the generator. `test_object_preconditions.py` checks failed preparation, valid
+results, source preservation, rejection of unsafe signatures, independent
+concurrent calls, and checked/optimized C11/C++11/Python integration.
+
 ## Reviewed unlimited polymorphic numeric inputs
 
 A forwarding entry can specialize native `class(*), intent(in)` inputs using

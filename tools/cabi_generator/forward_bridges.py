@@ -77,7 +77,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -121,6 +121,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if 'owned_arguments' in entry and not owned:
         raise ValueError('owned_arguments must review native object inputs')
     objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
+    preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
     native_names={a['name'] for a in args}
     capacity=dict(declarations=[],initial=[],finish=[],actuals={})
     if 'output_capacity' in entry:
@@ -346,7 +347,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     for arg in args:
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
-    lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']
+    lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']+preconditions['declarations']
     temporary='fb_result'
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
@@ -402,6 +403,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             lines+=[indent+'if (size('+arg+','+str(axis)+')/='+str(extent)+') return']
         if optional:lines+=['        end if']
     lines+=objects['prepare']
+    lines+=preconditions['lines']
     lines+=['        '+status+'=0']
     call=(temporary+'=' if character_result or owned_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
     if receiver:

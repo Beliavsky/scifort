@@ -9,16 +9,9 @@ import generate
 import forward_methods
 
 
-def completion_lines(completion, label, tree, config, root, types):
-    """Validate a public integer component or a no-extra-input status method."""
-    if not isinstance(completion, dict) or set(completion) not in ({'component'}, {'method'}):
-        raise ValueError('owned result completion requires one public component or method')
-    if 'component' in completion:
-        return forward_methods.status_lines(
-            dict(argument='value', component=completion['component']),
-            dict(owned_arguments=dict(value=dict(type=label))), tree, config, root, types,
-            dict(actuals=dict(value='fb_result')))
-    method = generate.identifier(completion['method'])
+def readonly_method(method, label, config, root, types):
+    """Resolve a concrete public function with only one read-only receiver."""
+    method = generate.identifier(method)
     policy = types[label]['policy']
     parsed, _ = audit_parser.parse((root/policy['source']).read_text(encoding='utf-8'))
     module, typ = forward_methods.type_node(parsed, policy['module'], policy['type'])
@@ -42,6 +35,19 @@ def completion_lines(completion, label, tree, config, root, types):
                  owned_arguments={receiver:dict(type=label, access='read')})
     node, _ = forward_methods.resolve(local_config, entry, parsed,
         (root/policy['source']).resolve(), root, types)
+    return node, method
+
+
+def completion_lines(completion, label, tree, config, root, types, actual='fb_result'):
+    """Validate a public integer component or a no-extra-input status method."""
+    if not isinstance(completion, dict) or set(completion) not in ({'component'}, {'method'}):
+        raise ValueError('owned result completion requires one public component or method')
+    if 'component' in completion:
+        return forward_methods.status_lines(
+            dict(argument='value', component=completion['component']),
+            dict(owned_arguments=dict(value=dict(type=label))), tree, config, root, types,
+            dict(actuals=dict(value=actual)))
+    node, method = readonly_method(completion['method'], label, config, root, types)
     suffix = node.content[0].items[3]
     if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
         raise ValueError('owned result status method needs an explicit result')
@@ -61,7 +67,48 @@ def completion_lines(completion, label, tree, config, root, types):
         result = dict(type=str(specs[0]).lower(), rank=0, attributes=[])
     if result['type'] != 'integer' or result['rank'] or result['attributes']:
         raise ValueError('owned result status method must return a plain default integer scalar')
-    return ['        '+config['status_argument']+'=fb_result%'+method+'()']
+    return ['        '+config['status_argument']+'='+actual+'%'+method+'()']
+
+
+def preconditions(entry, tree, config, root, types, objects):
+    """Review object completion before evaluating a potentially unsafe native result.
+
+    An evaluated precondition is a read-only, no-extra-argument method returning
+    the same ordinary native type. Its temporary stays invocation-local and is
+    never committed to the caller's box.
+    """
+    output = dict(declarations=[], lines=[])
+    if 'object_preconditions' not in entry:
+        return output
+    rules = entry['object_preconditions']
+    mapping = entry.get('owned_arguments', {})
+    if not isinstance(rules, dict) or not rules or set(rules)-set(mapping):
+        raise ValueError('object_preconditions must review known native owned arguments')
+    for argument, completion in rules.items():
+        label = mapping[argument]['type']
+        actual = objects['actuals'][argument]
+        if isinstance(completion, dict) and set(completion) == {'evaluate'}:
+            evaluation = completion['evaluate']
+            if not isinstance(evaluation, dict) or set(evaluation) != {'method', 'completion'}:
+                raise ValueError('evaluated precondition requires method and completion')
+            node, method = readonly_method(evaluation['method'], label, config, root, types)
+            suffix = node.content[0].items[3]
+            if suffix is None or suffix.items[0] is None or suffix.items[1] is not None:
+                raise ValueError('precondition method needs an explicit ordinary native result')
+            result = discover.declarations(node).get(str(suffix.items[0]).lower())
+            policy = types[label]['policy']
+            if (result is None or result['rank'] or result['attributes']
+                    or result['type'].replace(' ', '') != 'type('+policy['type']+')'):
+                raise ValueError('precondition method must return the same ordinary native type')
+            temporary = 'fb_precondition_'+argument
+            output['declarations'].append('        type('+types[label]['alias']+') :: '+temporary)
+            output['lines'].append('        '+temporary+'='+actual+'%'+method+'()')
+            actual = temporary
+            completion = evaluation['completion']
+        output['lines'] += completion_lines(completion, label, tree, config, root, types,
+                                             actual=actual)
+        output['lines'].append('        if ('+config['status_argument']+'/=0) return')
+    return output
 
 
 def prepare(policy, result, args, node, tree, config, root, types, objects):
