@@ -20,6 +20,8 @@ import generate
 import generation_cache
 import forward_records
 import forward_procedures
+import forward_capacity
+import forward_objects
 
 
 def comment(value):
@@ -39,6 +41,8 @@ def dtype(info,kind):
 
 
 def declaration(name,info,rank,kind,doc,shape=None,required=False):
+    if info.get('_owned'):
+        return '        type(c_ptr), intent(in) :: '+name+' !! '+comment(doc)
     if info.get('_paired_procedure'):
         return forward_procedures.declaration(dict(info,name=name),comment(doc))
     attrs=set(info['attributes'])
@@ -54,9 +58,9 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
     return f'        {dtype(info,kind)}, intent({info["intent"]}){optional} :: {name}{suffix} !! '+shape_text+comment(doc)
 
 
-def procedure(config,entry,tree,source,root):
+def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     specifics={target:entry['specific']} if 'specific' in entry else None
@@ -77,6 +81,21 @@ def procedure(config,entry,tree,source,root):
         if not arg['optional'] or ('intent(in)' not in arg['attributes'] and not arg.get('_procedure')) or arg['name']==config['status_argument']:
             raise ValueError('only native optional data/procedure inputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
+    owned=entry.get('owned_arguments',{})
+    if 'owned_arguments' in entry and not owned:
+        raise ValueError('owned_arguments must review native object inputs')
+    objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
+    native_names={a['name'] for a in args}
+    capacity=dict(declarations=[],initial=[],finish=[],actuals={})
+    if 'output_capacity' in entry:
+        if isinstance(node,F.Function_Subprogram):
+            raise ValueError('output_capacity currently requires a native subroutine')
+        if not isinstance(entry['output_capacity'],dict):
+            raise ValueError('output_capacity requires a nonempty output policy')
+        retained=entry.get('allocatable_outputs',[])
+        if isinstance(retained,list) and any(n in retained for n in entry['output_capacity']):
+            raise ValueError('capacity outputs cannot also retain allocatable bridge arguments')
+        capacity=forward_capacity.prepare(entry['output_capacity'],args,config,dtype)
     allocated=entry.get('allocatable_outputs',[])
     if (not isinstance(allocated,list) or any(not isinstance(n,str) for n in allocated)
             or len(set(allocated))!=len(allocated)
@@ -108,6 +127,11 @@ def procedure(config,entry,tree,source,root):
             dtype(a,config['kind_name'])
             a['attributes']=['intent(out)' if x=='intent(inout)' else x for x in a['attributes']]
     callbacks=forward_procedures.prepare(entry.get('callback_adapters',{}),args,node,tree,config,root)
+    if objects['mutable']:
+        if callbacks['adapters']:
+            raise ValueError('mutable owned forwarding does not support borrowed callbacks')
+        if allocated:
+            raise ValueError('mutable objects require bridge-validated capacities for allocated outputs')
     dispatch=entry.get('rank_dispatch')
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
@@ -145,7 +169,7 @@ def procedure(config,entry,tree,source,root):
                 a['runtime_array']=True
         elif a['rank'] and a['shape'].replace(' ','')!=','.join(':' for _ in range(a['rank'])):
             raise ValueError('only scalar, assumed-shape and selected assumed-rank inputs are supported')
-    names=[a['name'] for a in args]
+    names=[a['name'] for a in args if a['name'] in native_names]
     if any(n.startswith('fb_') for n in names):raise ValueError('fb_ names are reserved for bridge locals')
     if dispatch:
         args=[dict(name=n,type='integer',rank=1,shape=':',intent='in',optional=False,
@@ -210,6 +234,10 @@ def procedure(config,entry,tree,source,root):
         raise ValueError('paired in-place callbacks currently require a reviewed record result')
     if not native_status:
         args.append(dict(name=status,type='integer',rank=0,intent='out',optional=False,attributes=['intent(out)']))
+    if len(args)!=len({a['name'] for a in args}):
+        raise ValueError('bridge arguments must have distinct names')
+    if name in {a['name'] for a in args}:
+        raise ValueError('bridge procedure name must differ from its dummy arguments')
     docs=entry['argument_docs'];shapes=entry['shapes']
     if not isinstance(docs,dict) or set(docs)!={a['name'] for a in args}:
         raise ValueError('argument_docs must describe every bridge argument exactly')
@@ -242,14 +270,14 @@ def procedure(config,entry,tree,source,root):
     for arg in args:
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
-    lines+=callbacks['declarations']
+    lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']
     temporary='fb_result'
     if record:lines+=record['declarations']
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+'=0']
-    initial=[]
+    initial=list(capacity['initial'])
     if completion:initial+=['        '+completion['argument']+'=-1']
     for n,reason in initialized.items():
         initial+=['        !! Zero-initialized native inout: '+comment(reason),'        '+n+'=0']
@@ -277,11 +305,13 @@ def procedure(config,entry,tree,source,root):
                     '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return',
                     '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
                     '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
+    lines+=objects['prepare']
     lines+=['        '+status+'=0']
     call=(temporary+'=' if record or result and result['rank'] else result['name']+'=' if result else 'call ')
     call+='fb_native_'+target+'('
     if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
-    actuals=[n+'='+callbacks['actuals'].get(n,n) for n in names]
+    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'])
+    actuals=[n+'='+native_actuals.get(n,n) for n in names]
     if dispatch:
         lines+=['        select case (fb_rank)']
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
@@ -291,10 +321,10 @@ def procedure(config,entry,tree,source,root):
                 lines+=['            call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')']
             lines+=['            '+call+' &']
             for i,n in enumerate(names):
-                actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else callbacks['actuals'].get(n,n)
+                actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else native_actuals.get(n,n)
                 lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
-    elif function and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
+    elif (function or capacity['actuals']) and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
         optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
         if len(optional_arrays)>4:
             raise ValueError('allocated-result forwarding supports at most four optional array inputs')
@@ -304,7 +334,7 @@ def procedure(config,entry,tree,source,root):
             if index==len(optional_arrays):
                 if not selected:return [indent+call+')']
                 return [indent+call+' &',*[
-                    indent+'    '+n+'='+callbacks['actuals'].get(n,n)+(', &' if i<len(selected)-1 else ')')
+                    indent+'    '+n+'='+native_actuals.get(n,n)+(', &' if i<len(selected)-1 else ')')
                     for i,n in enumerate(selected)]]
             arg=optional_arrays[index]
             return [indent+'if (present('+arg+')) then',
@@ -328,16 +358,20 @@ def procedure(config,entry,tree,source,root):
     if callbacks['adapters']:
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
     if record:lines+=record['finish']
+    lines+=capacity['finish']
+    if objects['commit']:
+        lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
+                '        end if']
     if callbacks['adapters']:lines+=['    contains',*callbacks['adapters']]
     lines+=['    end subroutine '+name]
     if any(len(l)>132 for l in lines):raise ValueError('generated bridge line exceeds 132 columns')
-    return lines,target,record,callbacks
+    return lines,target,record,callbacks,objects
 
 
 def artifacts(config,root):
     fields={'schema_version','source','native_module','module','kind_module','kind_name',
             'status_argument','invalid_status','entries','output'}
-    if not isinstance(config,dict) or set(config)!=fields or type(config['schema_version']) is not int or config['schema_version']!=1:
+    if not isinstance(config,dict) or set(config)-{'owned_types'}!=fields or type(config['schema_version']) is not int or config['schema_version']!=1:
         raise ValueError('invalid forwarding bridge module policy')
     for key in ('native_module','module','kind_module','kind_name','status_argument'):generate.identifier(config[key])
     if config['module'] in (config['native_module'],config['kind_module']):
@@ -348,11 +382,13 @@ def artifacts(config,root):
     if source==output or output.suffix.lower()!='.f90':raise ValueError('bridge output must be a new .f90 file')
     text=source.read_text(encoding='utf-8')
     if not generation_cache.cacheable_source(text):raise ValueError('forwarding source cannot use untracked includes/preprocessing')
+    owned_types=forward_objects.prepare(config['owned_types'],config,root) if 'owned_types' in config else {}
     tree,_=audit_parser.parse(text)
     if not isinstance(config['entries'],list) or not config['entries']:raise ValueError('entries must be nonempty')
-    bodies=[];targets=set();names=set();records={};interfaces={}
+    bodies=[];targets=set();names=set();records={};interfaces={};used_types=set()
     for entry in config['entries']:
-        body,target,record,callbacks=procedure(config,entry,tree,source,root)
+        body,target,record,callbacks,objects=procedure(config,entry,tree,source,root,owned_types)
+        used_types.update(objects['used'])
         for key,lines in callbacks['interfaces'].items():
             if key in interfaces and interfaces[key]!=lines:raise ValueError('callback interfaces collide')
             interfaces[key]=lines
@@ -366,14 +402,24 @@ def artifacts(config,root):
     lines=['! SPDX-License-Identifier: MIT','! Generated by cabi_generator; do not edit.',
            'module '+config['module'],'    use '+config['kind_module']+', only: '+config['kind_name']]
     runtime=any('rank_dispatch' in e for e in config['entries'])
-    if runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
+    if owned_types:
+        lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr'+(',c_size_t' if runtime else '')]
+        for spec in owned_types.values():
+            policy=spec['policy']
+            lines+=['    use '+policy['module']+', only: '+spec['alias']+' => '+policy['type']]
+    elif runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
     for target in sorted(targets):lines+=['    use '+config['native_module']+', only: fb_native_'+target+' => '+target]
     for alias,(module,typename) in sorted(records.items()):
         lines+=['    use '+module+', only: '+alias+' => '+typename]
     lines+=['    implicit none','    private']
+    if used_types!=set(owned_types):raise ValueError('owned_types contains an unused object policy')
+    owned_definitions,factory_bodies,factory_names=forward_objects.definitions(owned_types,config['status_argument'])
+    if names & set(factory_names):raise ValueError('owned factories collide with forwarded procedure names')
+    names.update(factory_names)
+    lines+=owned_definitions
     lines+=['    public :: '+name for name in sorted(names)]
     for key in sorted(interfaces):lines+=interfaces[key]
-    lines+=['contains',*bodies]
+    lines+=['contains',*factory_bodies,*bodies]
     if runtime:lines+=shape_helper()
     lines+=['end module '+config['module'],'']
     if any(len(line)>132 for line in lines):raise ValueError('generated bridge line exceeds 132 columns')

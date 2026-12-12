@@ -1,5 +1,87 @@
 # C ABI generator prototype
 
+## Owned native value objects and streaming outputs
+
+Forwarding modules may opt into `owned_types`. Each named policy specifies
+`source`, `module`, public `type`, `create`/`destroy` procedure names,
+positive `allocation_status`, `copy_policy: "allocatable_value"`, and a
+`component_types` list of exact `{source, module, type}` providers for nested
+components. Private components are permitted: the generated bridge never reads
+them. Their declarations are inspected recursively to reject pointers, procedure
+components, finalizers, type-bound defined assignment, inheritance, type
+parameters, unreviewed nested types and unsupported source constructs.
+
+This structural review is necessary but does not prove the semantics of every
+resource represented by an integer or other value. The consuming project must
+review that intrinsic value copying is appropriate for the original type.
+No type layout, allocatable descriptor or component is exposed through C.
+Generated factories allocate a private box holding one native allocatable value;
+destroy releases it and nulls the caller's handle slot. Repeated null destruction
+succeeds. Live handles must come from the matching factory in the same library;
+C callers must not forge, reuse freed or mix differently typed handles. Existing
+Python `OwnedHandle` type/lifetime checks and locks apply through the consuming
+`opaque_handles` policy. A handle owns native memory, not global module state.
+
+Entries select the reviewed native dummy and access contract:
+
+```json
+"owned_arguments": {
+  "state": {"type": "worker", "access": "transactional"}
+}
+```
+
+`read` requires a native required scalar `type`/`class` dummy with `intent(in)`.
+`transactional` requires `intent(inout)`. The bridge deep-copies the reviewed
+native value into an invocation-local allocation, calls the unchanged original
+procedure and commits with `move_alloc` only after native success and bridge
+output validation. The stable box address remains the owning C handle. Native
+errors and capacity errors discard the trial value, permitting an identical
+input retry without advancing state. Two object arguments must reference distinct
+boxes; aliasing returns invalid status before native execution. C callers must
+synchronize access to a shared mutable box. Independent boxes can run concurrently.
+Allocation behavior inside native routines and intrinsic component copying still
+follows the compiler/native implementation; the generator does not promise
+recovery from every possible resource failure.
+
+Mutable owned entries reject borrowed callbacks and retained native allocatable
+bridge outputs. For allocated native output arguments, select `output_capacity`
+so validation occurs before state commit rather than later in the C transport:
+
+```json
+"output_capacity": {
+  "values": {"sizes": ["rows_used", "frames_used"], "allow_unallocated": false},
+  "times": {"sizes": ["times_used"], "allow_unallocated": false}
+}
+```
+
+Each selected argument must be an allocated numeric native output of reviewed
+rank 1 through 15. Optional outputs become required bridge outputs and are always
+requested. The entry's ordinary `shapes` define caller capacities, while new
+integer `sizes` report each actual native extent. Every field is checked before
+field data are copied. Insufficient capacity reports required extents and the
+configured invalid status, with no object commit. Oversized successful buffers
+are zero-padded. A permitted unallocated field has zero used extents. This protocol
+can also be used without an object. It is distinct from `allocatable_outputs`,
+which leaves allocation checks to the outer exact-size C adapter.
+
+On native errors, used sizes are zero. Transport errors may prevent metadata
+publication; inspect status before reading other outputs. Complex C buffers retain
+the existing success-only publication rule. A successful empty array may still
+have nonzero extents in other axes, so callers must honor every reported extent.
+The consuming C policy uses explicit output capacities, ordinary output arrays
+and `opaque_handles`; it must not configure these fields as `allocatable_outputs`.
+Native completion codes with usable data can use `native_status_output` before
+capacity validation and state commit. Deciding those codes is project policy.
+
+`test_forward_capacity.py` and `test_forward_objects.py` compile independent
+Fortran providers and C11/C++11/Python clients in checked and optimized profiles.
+They cover private nested allocations, wrong/closed/null handles, repeated close,
+capacity retry, native-error rollback, completed warnings, empty extents, padding,
+optional-array presence, alias rejection and concurrent independent objects.
+The generator reads declarations and emits adapters; it never copies numerical
+procedure bodies. Project type names, numerical policies and Python stream
+classes belong in consuming configurations and integration layers.
+
 ## Optional enums and in-place native callbacks
 
 Reviewed `character_inputs` may also appear in `optional_scalars`. C receives

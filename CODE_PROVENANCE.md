@@ -1,3 +1,13 @@
+## Generated owned-value and output-capacity protocols
+
+The native value-type declaration review, private owning-box factories,
+trial-value/move-commit forwarding, output-capacity adapter and independent
+transport fixtures are original MIT interface code. They inspect exact native
+type/procedure declarations and call the original implementations without copying
+numerical bodies. No external numerical implementation or algorithm is imported.
+Type providers, copy suitability, completion codes and numerical policies remain
+explicit consuming-project configuration.
+
 ## Generated multidimensional spectral and inverse interfaces
 
 The six configuration groups, generated forwarding/C/Python adapters, Python

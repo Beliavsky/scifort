@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated owned-value and capacity protocols
+
+- Generate private owning boxes for reviewed native value types, including
+  private nested allocations, with explicit factory and destruction procedures.
+- Stage mutable native objects and commit after native success and capacity
+  validation; preserve state for buffer retries and native failures.
+- Add caller-capacity forwarding for allocated output arguments, with per-axis
+  used sizes, all-field validation and successful zero padding.
+- Reject unsupported copy semantics and handle aliases; cover native/C/C++/Python
+  ownership, rollback and concurrency in checked and optimized fixtures.
+
 ## 2026-12-12 - Multidimensional spectral and inverse interfaces
 
 - Generate 26 C/Python methods for rank-aware periodogram, Welch, CSD, coherence,
