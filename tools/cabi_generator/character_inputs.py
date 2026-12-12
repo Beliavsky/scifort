@@ -23,7 +23,7 @@ def prepare(policy,native_args,identifier):
             raise ValueError('character choices require distinct C ints and nonempty printable ASCII literals')
         if arg==policy['status_argument'] or any(isinstance(policy.get(key), (dict,list)) and arg in policy[key] for key in (
                 'logical_inputs','optional_arrays','optional_outputs','required_optional_scalars',
-                'callbacks','state_codecs','opaque_handles','integer_kinds','allocatable_outputs','optional_scalars')):
+                'callbacks','state_codecs','opaque_handles','integer_kinds','allocatable_outputs')):
             raise ValueError('character inputs cannot have conflicting argument policies')
     return mappings
 
@@ -46,6 +46,7 @@ def declarations(entry):
 def decode(entry):
     lines=[]
     for arg,choices in entry.get('character_inputs',{}).items():
+        start=len(lines)
         lines += [f'        select case ({arg})']
         for text,value in choices.items():
             # Spell the most negative C int without an out-of-range positive literal.
@@ -57,4 +58,8 @@ def decode(entry):
         lines += ['        case default',
                   f"            {entry['policy']['status_argument']}={entry['policy']['invalid_status']}_c_int",
                   '            return','        end select']
+        flag=entry.get('optional_scalars',{}).get(arg)
+        if flag:
+            lines[start:]=[f'        if ({flag} == 1_c_int) then',*[
+                '    '+line for line in lines[start:]],'        end if']
     return lines

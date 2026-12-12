@@ -144,3 +144,19 @@ def adapter(name,function,rule):
             lines += [f'            {arg}=cmplx({arg}_pairs(1,{section}),{arg}_pairs(2,{section}),kind=cg_kind)']
     if status:lines += [f'            {status}=0']
     return lines+[f'        end subroutine {name}']
+
+
+def nullable_declaration(signature,pointer,rule):
+    values=arguments(rule);names=['a'+str(i+1) for i in range(len(values))]
+    status='cg_native_status' if 'native_status_argument' in rule else None
+    parameters=names+([status] if status else [])
+    lines=['        abstract interface',
+           '            subroutine '+signature+'('+','.join(parameters)+')',
+           '                import cg_kind','                implicit none']
+    for name,value in zip(names,values):
+        dimensions=','.join(':' for _ in range(value['rank']))
+        lines+=['                '+value['category']+'(cg_kind), intent('+value['intent']+') :: '+
+                name+'('+dimensions+') !! unrestricted callback extents']
+    if status:lines+=['                integer, intent(out) :: '+status+' !! native callback outcome']
+    return lines+['            end subroutine','        end interface',
+                  '        procedure('+signature+'), pointer :: '+pointer]

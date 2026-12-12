@@ -114,6 +114,8 @@ def prepare(policy, root, py_name):
                 if not isinstance(values, dict) or set(values) - set(inputs):
                     raise ValueError(f'{name}: defaults must name scalar inputs')
                 for arg, value in values.items():
+                    if arg in optional_scalars:
+                        raise ValueError('presence-controlled scalars use None, not configured defaults')
                     if arg in entry.get('character_inputs',{}):
                         choices=entry['character_inputs'][arg]
                         if ((isinstance(value,str) and value in choices)
@@ -124,8 +126,6 @@ def prepare(policy, root, py_name):
                         raise ValueError('state/handle/callback arguments cannot have defaults')
                     if arg in optional_arrays:
                         raise ValueError('presence-controlled arrays use None, not configured fills/defaults')
-                    if arg in optional_scalars:
-                        raise ValueError('presence-controlled scalars use None, not configured defaults')
                     info = metadata[arg]
                     if info['rank']:
                         fill = value.get('fill') if isinstance(value, dict) else None

@@ -1,5 +1,37 @@
 # C ABI generator prototype
 
+## Optional enums and in-place native callbacks
+
+Reviewed `character_inputs` may also appear in `optional_scalars`. C receives
+an integer presence flag and an integer enum. With flag zero the enum is ignored
+and the original native argument remains absent; with flag one the enum is
+validated and decoded. Python `None` preserves absence. Configured numerical
+or enum defaults are rejected for presence-controlled inputs, so the consuming
+native procedure remains authoritative for defaults and argument conflicts.
+
+Forwarding recipes for reviewed record-result functions may specify
+`callback_adapters`. Each entry identifies the native callback's exact `source`,
+`module`, `interface`, `category` (`real` or `complex`), `rank` (one through three)
+and `lifetime` (`call`). The generator verifies a non-pure abstract subroutine
+with one assumed-shape `intent(inout)` array of the configured kind. It emits a
+paired input/output callback and an invocation-local adapter which copies the
+paired result back into the original segment. No procedure body is copied.
+Other signatures, ownership attributes and retained callbacks are rejected.
+
+The paired callback can use the existing `nullable_callbacks` policy: a null C
+function or Python `None` preserves actual optional absence. Per-call pointers,
+scratch arrays and failure state permit nested/concurrent calls without global
+mutable state. Adapter allocation failure returns the configured invalid status
+before result data is copied. Existing callback transport handles foreign errors
+and Python exception identity; callers must keep callbacks and contexts alive
+until return. Consuming projects must review their native reentry behavior.
+
+Independent `test_forward_procedures.py` and `test_optional_characters.py`
+fixtures cover checked/optimized Fortran, C11/C++11 and Python, private abstract
+interfaces, higher-rank arrays, enum absence, native argument conflicts, nested
+calls and concurrent calls. Project-specific recipes and Python conventions
+remain outside this tool directory.
+
 Native array-procedure arguments named `kind` are supported. The emitter obtains
 the default integer kind in module scope for these adapters, so the argument
 does not hide the intrinsic used by the native/C kind compatibility check.

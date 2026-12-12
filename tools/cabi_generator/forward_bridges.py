@@ -19,6 +19,7 @@ import discover
 import generate
 import generation_cache
 import forward_records
+import forward_procedures
 
 
 def comment(value):
@@ -38,6 +39,8 @@ def dtype(info,kind):
 
 
 def declaration(name,info,rank,kind,doc,shape=None,required=False):
+    if info.get('_paired_procedure'):
+        return forward_procedures.declaration(dict(info,name=name),comment(doc))
     attrs=set(info['attributes'])
     allowed={'intent(in)','intent(out)','optional','contiguous','target'}
     if attrs-allowed or info.get('intent') not in ('in','out'):
@@ -51,7 +54,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional','callback_adapters'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     specifics={target:entry['specific']} if 'specific' in entry else None
@@ -61,6 +64,7 @@ def procedure(config,entry,tree,source,root):
         raise ValueError('bridge target must be a local public procedure or selected public generic')
     args=audit_parser.arguments(node,discover.arguments)
     declarations=discover.declarations(node)
+    args=forward_procedures.describe(node,args)
     omitted=entry.get('omit_optional',{})
     if (not isinstance(omitted,dict) or ('omit_optional' in entry and not omitted)
             or set(omitted)-{a['name'] for a in args}):
@@ -68,9 +72,10 @@ def procedure(config,entry,tree,source,root):
     for arg in args:
         if arg['name'] not in omitted:continue
         comment(omitted[arg['name']])
-        if not arg['optional'] or 'intent(in)' not in arg['attributes'] or arg['name']==config['status_argument']:
-            raise ValueError('only native optional intent(in) arguments can be omitted')
+        if not arg['optional'] or ('intent(in)' not in arg['attributes'] and not arg.get('_procedure')) or arg['name']==config['status_argument']:
+            raise ValueError('only native optional data/procedure inputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
+    callbacks=forward_procedures.prepare(entry.get('callback_adapters',{}),args,node,tree,config,root)
     dispatch=entry.get('rank_dispatch')
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
@@ -140,6 +145,8 @@ def procedure(config,entry,tree,source,root):
             args.append(result)
     elif 'result_argument' in entry or 'result_record' in entry:
         raise ValueError('result policies are function-only')
+    if callbacks['adapters'] and not record:
+        raise ValueError('paired in-place callbacks currently require a reviewed record result')
     if not native_status:
         args.append(dict(name=status,type='integer',rank=0,intent='out',optional=False,attributes=['intent(out)']))
     docs=entry['argument_docs'];shapes=entry['shapes']
@@ -174,12 +181,14 @@ def procedure(config,entry,tree,source,root):
     for arg in args:
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
+    lines+=callbacks['declarations']
     temporary='fb_result'
     if record:lines+=record['declarations']
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+'=0']
+    lines+=callbacks['initialize']
     if record:lines+=record['initial']
     if dispatch:
         lines+=['        integer :: fb_rank']
@@ -204,7 +213,7 @@ def procedure(config,entry,tree,source,root):
     call=(temporary+'=' if record or result and result['rank'] else result['name']+'=' if result else 'call ')
     call+='fb_native_'+target+'('
     if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
-    actuals=[n+'='+n for n in names]
+    actuals=[n+'='+callbacks['actuals'].get(n,n) for n in names]
     if dispatch:
         lines+=['        select case (fb_rank)']
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
@@ -226,7 +235,7 @@ def procedure(config,entry,tree,source,root):
             if index==len(optional_arrays):
                 if not selected:return [indent+call+')']
                 return [indent+call+' &',*[
-                    indent+'    '+n+'='+n+(', &' if i<len(selected)-1 else ')')
+                    indent+'    '+n+'='+callbacks['actuals'].get(n,n)+(', &' if i<len(selected)-1 else ')')
                     for i,n in enumerate(selected)]]
             arg=optional_arrays[index]
             return [indent+'if (present('+arg+')) then',
@@ -244,10 +253,13 @@ def procedure(config,entry,tree,source,root):
                 '        if (.not.allocated('+temporary+')) return',
                 '        if (any(shape('+result['name']+')/=shape('+temporary+'))) return',
                 '        '+result['name']+'='+temporary,'        '+status+'=0']
+    if callbacks['adapters']:
+        lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
     if record:lines+=record['finish']
+    if callbacks['adapters']:lines+=['    contains',*callbacks['adapters']]
     lines+=['    end subroutine '+name]
     if any(len(l)>132 for l in lines):raise ValueError('generated bridge line exceeds 132 columns')
-    return lines,target,record
+    return lines,target,record,callbacks
 
 
 def artifacts(config,root):
@@ -266,9 +278,12 @@ def artifacts(config,root):
     if not generation_cache.cacheable_source(text):raise ValueError('forwarding source cannot use untracked includes/preprocessing')
     tree,_=audit_parser.parse(text)
     if not isinstance(config['entries'],list) or not config['entries']:raise ValueError('entries must be nonempty')
-    bodies=[];targets=set();names=set();records={}
+    bodies=[];targets=set();names=set();records={};interfaces={}
     for entry in config['entries']:
-        body,target,record=procedure(config,entry,tree,source,root)
+        body,target,record,callbacks=procedure(config,entry,tree,source,root)
+        for key,lines in callbacks['interfaces'].items():
+            if key in interfaces and interfaces[key]!=lines:raise ValueError('callback interfaces collide')
+            interfaces[key]=lines
         if record:
             provider=(record['module'],record['typename'])
             if record['alias'] in records and records[record['alias']]!=provider:
@@ -285,6 +300,7 @@ def artifacts(config,root):
         lines+=['    use '+module+', only: '+alias+' => '+typename]
     lines+=['    implicit none','    private']
     lines+=['    public :: '+name for name in sorted(names)]
+    for key in sorted(interfaces):lines+=interfaces[key]
     lines+=['contains',*bodies]
     if runtime:lines+=shape_helper()
     lines+=['end module '+config['module'],'']
