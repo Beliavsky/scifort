@@ -12,6 +12,48 @@ import generate
 
 class ProjectionTests(unittest.TestCase):
     setUp = fixtures.AuditTests.setUp
+
+    def test_multiple_bound_names_and_generic_spacing_preserve_declarations(self):
+        from fparser.two import Fortran2003 as F
+        from fparser.two.utils import walk
+        source='''module providers
+implicit none
+type,public::worker
+contains
+ procedure,private :: first, second=>second_impl
+ generic,public::evaluate=>first,second
+end type
+contains
+subroutine first(self,x)
+ class(worker)::self
+ integer::x
+end subroutine
+subroutine second_impl(self,x)
+ class(worker)::self
+ real::x
+end subroutine
+end module
+'''
+        tree,features=audit_parser.parse(source)
+        self.assertEqual(features,['multiple_type_bound_bindings','type_bound_generic_spacing'])
+        bindings=list(walk(tree,F.Specific_Binding))
+        self.assertEqual([(str(n.items[3]).lower(),str(n.items[4]).lower()) for n in bindings],
+                         [('first','none'),('second','second_impl')])
+        generic=next(iter(walk(tree,F.Generic_Binding)))
+        self.assertEqual([str(n).lower() for n in generic.items[2].items],['first','second'])
+        self.assertEqual(str(generic.items[0]).lower(),'public')
+        self.assertTrue(all('private' in str(n.items[1]).lower() for n in bindings))
+
+    def test_procedure_pointer_components_are_not_projected_as_bound_methods(self):
+        source='''module providers
+implicit none
+type,public::worker
+ procedure(),pointer,nopass::first=>null(),second=>null()
+end type
+end module
+'''
+        _,features=audit_parser.parse(source)
+        self.assertNotIn('multiple_type_bound_bindings',features)
     def fixture(self, declarations, body):
         self.source.write_text("""module example_arithmetic
 use helpers, only: first, second, quiet_value, atan

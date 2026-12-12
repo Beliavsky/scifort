@@ -1,3 +1,15 @@
+## Generated type-bound and record-output protocols
+
+Public binding inspection, syntax normalization, object-status checking,
+record-output forwarding, literal-extent checks and Python input aliases are
+original MIT interface code. Independent arithmetic fixtures validate these
+transport protocols; no numerical library implementation is copied or adapted.
+Original provider bodies are compiled unchanged. Private implementation names
+are used to inspect declarations, while generated calls use public bindings.
+Provider/type identities, status semantics and language conveniences remain
+consuming-project policy. The generator remains within its standalone-tool
+boundary and makes no new cross-project integration claim.
+
 ## Generated streaming signal interfaces
 
 The four forwarding configurations, generated bridges/C/Python methods, Python

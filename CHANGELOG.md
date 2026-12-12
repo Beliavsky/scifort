@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated type-bound and record-output protocols
+
+- Inspect public type-bound methods, private generic specifics, renamed bindings
+  and explicit passed-object arguments without importing private implementations.
+- Check accessible object status before committing mutable owned values, forward
+  scalar record output arguments, and validate literal array extents.
+- Add Python input aliases for native receiver names such as self while retaining
+  native/C names and output keys; preserve binding metadata in parser projections.
+- Validate independent native/C/C++/Python method and record fixtures in checked
+  and optimized builds, including failed initialization and capacity rollback.
+
 ## 2026-12-12 - Owned streaming signal interfaces
 
 - Configure and generate 36 C/Python streaming STFT, PSD spectrogram and inverse

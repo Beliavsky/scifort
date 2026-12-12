@@ -22,6 +22,7 @@ import forward_records
 import forward_procedures
 import forward_capacity
 import forward_objects
+import forward_methods
 
 
 def comment(value):
@@ -38,6 +39,15 @@ def dtype(info,kind):
     if value in tuple(f'{cat}({k})' for cat in ('real','complex') for k in (kind,'kind='+kind)):
         return value
     raise ValueError('forwarding supports configured real/complex kind and default integer/logical/character')
+
+
+def fixed_extents(info):
+    """Return only directly declared literal extents; never evaluate expressions."""
+    shape=(info.get('shape') or '').replace(' ','').split(',')
+    if (not info.get('rank') or len(shape)!=info['rank']
+            or any(not re.fullmatch(r'\d+',extent) or int(extent)>=2**31 for extent in shape)):
+        return None
+    return [int(extent) for extent in shape]
 
 
 def declaration(name,info,rank,kind,doc,shape=None,required=False):
@@ -60,17 +70,35 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
-    specifics={target:entry['specific']} if 'specific' in entry else None
-    api=generate.public_api(source,config['native_module'],tree=tree,specifics=specifics)
-    node=api.get(target)
+    receiver=None
+    if 'method_receiver' in entry:
+        node,receiver=forward_methods.resolve(config,entry,tree,source,root,owned_types or {})
+    else:
+        specifics={target:entry['specific']} if 'specific' in entry else None
+        api=generate.public_api(source,config['native_module'],tree=tree,specifics=specifics)
+        node=api.get(target)
     if not isinstance(node,(F.Function_Subprogram,F.Subroutine_Subprogram)):
         raise ValueError('bridge target must be a local public procedure or selected public generic')
     args=audit_parser.arguments(node,discover.arguments)
     declarations=discover.declarations(node)
     args=forward_procedures.describe(node,args)
+    record_argument=None
+    if 'output_record' in entry:
+        policy=entry['output_record']
+        if (not isinstance(policy,dict) or 'argument' not in policy
+                or isinstance(node,F.Function_Subprogram) or 'result_record' in entry
+                or 'result_argument' in entry or 'object_status' in entry):
+            raise ValueError('output_record requires one subroutine record output and no other result channel')
+        record_argument=generate.identifier(policy['argument'])
+        selected=[a for a in args if a['name']==record_argument]
+        if (len(selected)!=1 or selected[0]['rank'] or selected[0]['optional']
+                or set(selected[0]['attributes'])!={'intent(out)'}):
+            raise ValueError('output_record requires a required scalar intent(out) native record')
+        record_info=dict(selected[0],attributes=[])
+        args=[a for a in args if a['name']!=record_argument]
     omitted=entry.get('omit_optional',{})
     if (not isinstance(omitted,dict) or ('omit_optional' in entry and not omitted)
             or set(omitted)-{a['name'] for a in args}):
@@ -155,6 +183,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     ranks=entry.get('ranks',{})
     if not isinstance(ranks,dict) or set(ranks)-{a['name'] for a in args if a.get('assumed_rank')}:
         raise ValueError('ranks must select only original assumed-rank arguments')
+    fixed_checks=[]
     for a in args:
         a['intent']=next((i for i in ('in','out') if 'intent('+i+')' in a['attributes']),None)
         if a.get('assumed_rank'):
@@ -168,16 +197,27 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 if a['optional']:raise ValueError('runtime arrays must be required arguments')
                 a['runtime_array']=True
         elif a['rank'] and a['shape'].replace(' ','')!=','.join(':' for _ in range(a['rank'])):
-            raise ValueError('only scalar, assumed-shape and selected assumed-rank inputs are supported')
-    names=[a['name'] for a in args if a['name'] in native_names]
+            extents=fixed_extents(a)
+            if extents is None:
+                raise ValueError('arrays require assumed shape, selected rank or literal explicit extents')
+            fixed_checks.append((a['name'],extents,a['optional']))
+    names=[a['name'] for a in args if a['name'] in native_names and a['name']!=receiver]
     if any(n.startswith('fb_') for n in names):raise ValueError('fb_ names are reserved for bridge locals')
     if dispatch:
         args=[dict(name=n,type='integer',rank=1,shape=':',intent='in',optional=False,
                    attributes=['intent(in)']) for n in dispatch['arrays'].values()]+args
     status=config['status_argument']
     native_status=next((a for a in args if a['name']==status),None)
+    if record_argument and (native_status or 'native_status_output' in entry):
+        raise ValueError('output_record completion must come from the reviewed record status')
     if native_status and (native_status['type']!='integer' or native_status['rank'] or native_status['intent']!='out'):
         raise ValueError('native status must be a default integer scalar output')
+    object_status=[]
+    if 'object_status' in entry:
+        if native_status or 'native_status_output' in entry or 'result_record' in entry:
+            raise ValueError('object_status cannot combine other native completion channels')
+        object_status=forward_methods.status_lines(entry['object_status'],entry,tree,config,root,
+                                                  owned_types or {},objects)
     completion=entry.get('native_status_output')
     if 'native_status_output' in entry:
         if (not isinstance(completion,dict) or set(completion)!={'argument','completed'} or not native_status
@@ -222,7 +262,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             raise ValueError('function results may only use allocatable ownership')
         if result and result['rank'] and (result['shape'].replace(' ','')!=','.join(':' for _ in range(result['rank']))
                                or 'allocatable' not in result['attributes']):
-            raise ValueError('array results must be allocated assumed-shape results')
+            if result['attributes'] or fixed_extents(result) is None:
+                raise ValueError('array results need allocated assumed shape or literal explicit extents')
         if result:
             output=generate.identifier(entry.get('result_argument','value'))
             if output in {a['name'] for a in args} or output==status:raise ValueError('result buffer must be a new argument')
@@ -230,6 +271,11 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             args.append(result)
     elif 'result_argument' in entry or 'result_record' in entry:
         raise ValueError('result policies are function-only')
+    if record_argument:
+        record=forward_records.prepare({k:v for k,v in entry['output_record'].items() if k!='argument'},
+            record_info,tree,node,config,root,names,dtype)
+        args.extend(record['arguments'])
+        names.append(record_argument)
     if callbacks['adapters'] and function and not record:
         raise ValueError('paired in-place callbacks currently require a reviewed record result')
     if not native_status:
@@ -305,12 +351,23 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                     '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return',
                     '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
                     '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
+    if fixed_checks:lines+=['        '+status+'='+str(config['invalid_status'])]
+    for arg,extents,optional in fixed_checks:
+        indent='            ' if optional else '        '
+        if optional:lines+=['        if (present('+arg+')) then']
+        for axis,extent in enumerate(extents,1):
+            lines+=[indent+'if (size('+arg+','+str(axis)+')/='+str(extent)+') return']
+        if optional:lines+=['        end if']
     lines+=objects['prepare']
     lines+=['        '+status+'=0']
-    call=(temporary+'=' if record or result and result['rank'] else result['name']+'=' if result else 'call ')
-    call+='fb_native_'+target+'('
-    if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
+    call=(temporary+'=' if function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
+    if receiver:
+        call+=objects['actuals'][receiver]+'%'+target+'('
+    else:
+        call+='fb_native_'+target+'('
+        if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
     native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'])
+    if record_argument:native_actuals[record_argument]=temporary
     actuals=[n+'='+native_actuals.get(n,n) for n in names]
     if dispatch:
         lines+=['        select case (fb_rank)']
@@ -324,7 +381,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else native_actuals.get(n,n)
                 lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
-    elif (function or capacity['actuals']) and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
+    elif (function or record or capacity['actuals']) and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
         optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
         if len(optional_arrays)>4:
             raise ValueError('allocated-result forwarding supports at most four optional array inputs')
@@ -345,6 +402,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     else:
         lines+=['        '+call+' &']
         for i,arg in enumerate(actuals):lines+=['            '+arg+(', &' if i<len(actuals)-1 else ')')]
+    lines+=object_status
     if completion:
         codes=','.join(str(v) for v in completion['completed'])
         lines+=['        '+completion['argument']+'='+status,'        if (any('+status+'==['+codes+'])) '+status+'=0']
@@ -365,7 +423,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if callbacks['adapters']:lines+=['    contains',*callbacks['adapters']]
     lines+=['    end subroutine '+name]
     if any(len(l)>132 for l in lines):raise ValueError('generated bridge line exceeds 132 columns')
-    return lines,target,record,callbacks,objects
+    return lines,(None if receiver else target),record,callbacks,objects
 
 
 def artifacts(config,root):
@@ -398,7 +456,8 @@ def artifacts(config,root):
                 raise ValueError('record type import aliases collide')
             records[record['alias']]=provider
         if entry['name'] in names:raise ValueError('bridge names must be distinct')
-        names.add(entry['name']);targets.add(target);bodies+=body
+        names.add(entry['name']);bodies+=body
+        if target is not None:targets.add(target)
     lines=['! SPDX-License-Identifier: MIT','! Generated by cabi_generator; do not edit.',
            'module '+config['module'],'    use '+config['kind_module']+', only: '+config['kind_name']]
     runtime=any('rank_dispatch' in e for e in config['entries'])

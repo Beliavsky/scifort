@@ -63,6 +63,24 @@ def project(text):
         if not line:
             continue
         code = masked(line)
+        binding = re.fullmatch(
+            r'(\s*procedure(?:\s*\([^)]*\))?\s*(?:,.*?)?\s*::\s*)'
+            r'([a-z]\w*(?:\s*=>\s*[a-z]\w*)?(?:\s*,\s*[a-z]\w*(?:\s*=>\s*[a-z]\w*)?)+)\s*',
+            code,re.I)
+        if binding:
+            statements=[line[:binding.start(2)]+name.strip() for name in line[binding.start(2):].split(',')]
+            try:
+                for statement in statements:F.Specific_Binding(statement)
+            except NoMatchError:
+                pass
+            else:
+                lines.extend(logical_spelling(item,statement) for statement in statements)
+                features.add('multiple_type_bound_bindings')
+                continue
+        if re.match(r'^\s*generic\b.*?::.*?=>',code,re.I) and re.search(r'(?<! )=>|=>(?! )',code):
+            line=re.sub(r'\s*=>\s*',' => ',line)
+            features.add('type_bound_generic_spacing')
+        code = masked(line)
         if re.search(r'\(\s*\.\.\s*\)', code):
             if not re.match(r'^\s*(real|integer|complex|logical|character|type|class)\b', code, re.I):
                 raise ValueError('assumed rank outside a supported type declaration')

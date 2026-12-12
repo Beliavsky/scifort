@@ -1,5 +1,65 @@
 # C ABI generator prototype
 
+## Reviewed type-bound forwarding
+
+Forwarding entries may set `method_receiver` to a native passed-object dummy
+already listed in `owned_arguments`. `target` then selects a public binding on
+that exact owned type. For public generics, `specific` must name an exact member
+binding, which may be private. The bridge calls the public generic through its
+owned value; it never imports a private implementation. Renamed bindings and
+explicit `pass(name)` are inspected. Inheritance, deferred/external implementations
+and `nopass` methods are unsupported by this protocol. Native compilation checks
+the actual generic resolution. Source/provider/type identities remain explicit
+consuming configuration.
+
+Initializers that report completion in their object may opt into
+`"object_status": {"argument": "self", "component": "status"}`. The component
+must be an accessible default-integer scalar on the exact reviewed type. Its
+value becomes call status after native return, before any transactional commit.
+Nonzero status discards the trial object. This completion channel cannot combine
+with a native status argument, record status or `native_status_output`. The
+consuming project must review the status field's numerical meaning.
+
+Native subroutines returning a scalar `type(...), intent(out)` record may select
+`output_record`. Its policy has the same source/module/type/status/fields as
+`result_record`, plus `argument` naming that required output dummy. Existing
+all-field metadata, capacity checks, zero padding and success-only field copies
+apply. No record layouts or descriptors cross C. Optional, pointer, allocated
+or array record dummies and competing completion channels are rejected.
+
+Literal explicit extents such as `bounds(4)` are supported in forwarding dummies
+and ordinary function results. Caller array shapes are checked against the
+declared literal extents; arbitrary expressions and named constants are not
+evaluated by this feature. Function results are staged and copied only into an
+exactly matching output buffer.
+
+Python array-group configuration may use `input_names`:
+
+```json
+"input_names": {
+  "frequency_count": {"self": "plan"}
+}
+```
+
+Aliases change Python input parameter names only; native names, C symbols,
+transport metadata and output dictionary keys are preserved. Defaults remain
+keyed by native names. Aliases must cover actual inputs, be valid nonreserved
+Python identifiers, and avoid each other and output-capacity parameters. Empty,
+unused and ambiguous mappings are rejected. Reduction facades cannot combine
+with this opt-in policy.
+
+The non-executable inspection projection splits multiple type-bound bindings
+into equivalent individual declarations and normalizes generic arrow spacing
+for the installed parser. It preserves binding targets/access and records both
+features in audit metadata. Projected numerical bodies are never compiled.
+Independent method/record fixtures compile the unchanged original providers,
+generated bridges and C/Python clients in checked and optimized configurations.
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_forward_methods.py -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_forward_output_records.py -v
+```
+
 ## Owned native value objects and streaming outputs
 
 Forwarding modules may opt into `owned_types`. Each named policy specifies

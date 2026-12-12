@@ -17,7 +17,7 @@ def prepare(rules, specs, defaults, prefix, py_name):
         if any(spec.get(key) for key in ('optional_arrays', 'dimension_defaults', 'dimension_sources',
                                         'zero_based_indices', 'array_defaults', 'state_codecs',
                                         'opaque_handles', 'result_argument', 'synthetic_status',
-                                        'length_choices', 'integer_limits', 'integer_sums')):
+                                        'length_choices', 'integer_limits', 'integer_sums','input_names')):
             raise ValueError('reduction roles cannot combine with other array conversion policies')
         if not isinstance(rule, dict) or set(rule) - {'shared_arrays'} != fields:
             raise ValueError('reduction needs explicit array, count, axis and result roles')

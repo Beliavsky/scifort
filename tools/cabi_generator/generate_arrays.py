@@ -18,7 +18,7 @@ def prepare(policy, root, py_name):
         if group in policy['groups'] or group in {'api', 'library', 'distribution', 'path', 'arraygroup'}:
             raise ValueError(f'{group}: reserved or duplicate array group')
         if (not isinstance(settings, dict) or set(settings) -
-                {'prefix', 'dimension_defaults', 'dimension_sources', 'zero_based_indices', 'output_dimensions', 'reductions'} !=
+                {'prefix', 'dimension_defaults', 'dimension_sources', 'zero_based_indices', 'output_dimensions', 'reductions', 'input_names'} !=
                 {'manifests', 'defaults'}):
             raise ValueError('array groups need manifests and defaults')
         prefix = settings.get('prefix', '')
@@ -40,6 +40,9 @@ def prepare(policy, root, py_name):
             raise ValueError('dimension_sources and zero_based_indices must map native procedures')
         used_sources, used_indices = set(), set()
         used_output_dimensions = set()
+        input_names=settings.get('input_names',{})
+        if not isinstance(input_names,dict):raise ValueError('input_names must map native procedures to input aliases')
+        used_input_names=set()
         specs, methods, used_defaults, used_dimension_defaults = {}, [], set(), set()
         for path in paths:
             manifest = (root/path).resolve()
@@ -78,10 +81,19 @@ def prepare(policy, root, py_name):
                 outputs = [a for a in entry['args'] if a != status and metadata[a]['intent'] == 'out']
                 if set(inputs + outputs + [status]) | flags | contexts != set(entry['args']):
                     raise ValueError('Python array adapters do not yet support native intent(inout)')
+                aliases=input_names.get(native_name,{})
+                if native_name in input_names:used_input_names.add(native_name)
+                if (not isinstance(aliases,dict) or native_name in input_names and not aliases
+                        or set(aliases)-set(inputs)):
+                    raise ValueError('input_names requires a nonempty mapping of native inputs')
+                public_inputs={arg:aliases.get(arg,arg) for arg in inputs}
                 for arg in entry['args']:
-                    py_name(arg)
-                    if arg in {'self', 'out'}:
+                    public=public_inputs.get(arg,arg)
+                    py_name(public)
+                    if public in {'self', 'out'}:
                         raise ValueError(f'{arg}: reserved Python argument')
+                if len(set(public_inputs.values()))!=len(public_inputs):
+                    raise ValueError('Python input aliases must be distinct')
                 output_sizes = output_dimensions.get(native_name, {})
                 if native_name in output_dimensions:
                     used_output_dimensions.add(native_name)
@@ -97,6 +109,8 @@ def prepare(policy, root, py_name):
                     if (definition.get('argument') not in outputs or dim in entry['args']
                             or type(value) is not int or not entry['dimensions'][dim] <= value <= 2147483647):
                         raise ValueError('output dimension must be defined by an output array and have a valid default')
+                if set(public_inputs.values()) & set(output_sizes):
+                    raise ValueError('Python input aliases must not shadow output dimensions')
                 for dim, definition in contract['definitions'].items():
                     if dim in entry.get('fixed_dimensions',{}):continue
                     if dim in output_sizes:
@@ -143,17 +157,18 @@ def prepare(policy, root, py_name):
                         raise ValueError(f'{name}: defaults must match scalar input types')
                 parameters, seen_default = [], False
                 for arg in inputs:
+                    public=public_inputs[arg]
                     if arg in optional_arrays or arg in optional_scalars or metadata[arg].get('nullable'):
-                        parameters.append(f'{arg}=None')
+                        parameters.append(f'{public}=None')
                         seen_default = True
                     elif arg in values:
                         default = None if metadata[arg]['rank'] else values[arg]
-                        parameters.append(f'{arg}={default!r}')
+                        parameters.append(f'{public}={default!r}')
                         seen_default = True
                     else:
                         if seen_default:
                             raise ValueError('required array inputs must precede defaults')
-                        parameters.append(arg)
+                        parameters.append(public)
                 spec = dict(symbol=entry['policy']['symbol'], arguments=entry['args'], status=status,
                             metadata=metadata, inputs=inputs, outputs=outputs,
                             dimensions=list(entry['dimensions']), shapes=entry['policy']['shapes'],
@@ -252,7 +267,8 @@ def prepare(policy, root, py_name):
                     if entry['policy'].get(key):
                         spec[key] = entry['policy'][key]
                 specs[name] = spec
-                actuals = ', '.join([*(f'{a!r}: {a}' for a in inputs),
+                if aliases:spec['input_names']=aliases
+                actuals = ', '.join([*(f'{a!r}: {public_inputs[a]}' for a in inputs),
                                      *(f'{d!r}: {d}' for d in output_sizes)])
                 function_result = 'result_argument' in entry
                 scalar_result = function_result and not metadata[entry['result_argument']]['rank']
@@ -277,6 +293,7 @@ def prepare(policy, root, py_name):
             raise ValueError('unused dimension sources or zero-based index policies')
         if set(output_dimensions) != used_output_dimensions:
             raise ValueError('unused output dimension policies')
+        if set(input_names)!=used_input_names:raise ValueError('unused input_names policies')
         if set(defaults) != used_defaults:
             raise ValueError('unused array method defaults')
         reduction_specs, reduction_methods = generate_reductions.prepare(
