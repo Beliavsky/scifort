@@ -50,9 +50,10 @@ module scifort_signal_spatial
 
 contains
 
-    subroutine shape_strides(dims, stride)
-        integer, intent(in) :: dims(:) !! original extents
-        integer, intent(out) :: stride(:) !! Fortran column-major strides
+    recursive subroutine shape_strides(dims, stride)
+        !! k=size(dims)>=0; s=size(stride)>=k; empty vectors are permitted.
+        integer, intent(in) :: dims(:) !! shape (k); original extents
+        integer, intent(out) :: stride(:) !! shape (s); Fortran column-major strides
         integer :: d
 
         if (size(dims) == 0) return
@@ -62,10 +63,12 @@ contains
         end do
     end subroutine shape_strides
 
-    subroutine centered_mask_offsets(dims, mask, offsets)
-        integer, intent(in) :: dims(:) !! odd footprint dimensions
-        logical, intent(in) :: mask(:) !! flat footprint mask
-        integer, intent(out) :: offsets(:,:) !! active centered offsets
+    recursive subroutine centered_mask_offsets(dims, mask, offsets)
+        !! k=size(dims)>=1; each dimension is positive and odd; m=product(dims).
+        !! a=count(mask)>=0; size(mask)=m; offsets has capacity (kr,ac), kr>=k and ac>=a.
+        integer, intent(in) :: dims(:) !! shape (k); odd footprint dimensions
+        logical, intent(in) :: mask(:) !! shape (m); flat footprint mask
+        integer, intent(out) :: offsets(:,:) !! shape (kr,ac); active centered offsets
         integer :: i, q, d, k
 
         k = 0
@@ -80,11 +83,13 @@ contains
         end do
     end subroutine centered_mask_offsets
 
-    subroutine order_index(i, dims, stride, offsets, idx)
+    recursive subroutine order_index(i, dims, stride, offsets, idx)
+        !! k=size(dims)>=1; positive extents; s=size(stride)>=k; o=size(offsets)>=k.
+        !! 1<=i<=product(dims); strides are Fortran column-major.
         integer, intent(in) :: i !! one-based flat output element
-        integer, intent(in) :: dims(:) !! input dimensions
-        integer, intent(in) :: stride(:) !! flat strides
-        integer, intent(in) :: offsets(:) !! neighbor displacements
+        integer, intent(in) :: dims(:) !! shape (k); input dimensions
+        integer, intent(in) :: stride(:) !! shape (s); flat strides
+        integer, intent(in) :: offsets(:) !! shape (o); neighbor displacements
         integer, intent(out) :: idx !! one-based neighbor flat index, zero for padding
         integer :: q, d, c
 
@@ -101,8 +106,9 @@ contains
         end do
     end subroutine order_index
 
-    real(dp) function kth_real(work, rank) result(value)
-        real(dp), intent(inout) :: work(:) !! scratch array modified in place
+    recursive real(dp) function kth_real(work, rank) result(value)
+        !! n=size(work)>=1; 0<=rank<n; work is permuted in place.
+        real(dp), intent(inout) :: work(:) !! shape (n); scratch array modified in place
         integer, intent(in) :: rank !! zero-based rank
         real(dp) :: pivot, temp
         integer :: left, right, low, high, i, target
@@ -142,8 +148,9 @@ contains
         value = work(target)
     end function kth_real
 
-    integer function kth_int(work, rank) result(value)
-        integer, intent(inout) :: work(:) !! scratch array modified in place
+    recursive integer function kth_int(work, rank) result(value)
+        !! n=size(work)>=1; 0<=rank<n; work is permuted in place.
+        integer, intent(inout) :: work(:) !! shape (n); scratch array modified in place
         integer, intent(in) :: rank !! zero-based rank
         integer :: pivot, temp
         integer :: left, right, low, high, i, target
@@ -183,13 +190,16 @@ contains
         value = work(target)
     end function kth_int
 
-    subroutine prepare_mask(dims, domain_dims, mask, rank, offsets, stride, status)
-        integer, intent(in) :: dims(:) !! signal extents
-        integer, intent(in) :: domain_dims(:) !! mask dimensions
-        logical, intent(in) :: mask(:) !! flattened mask
+    recursive subroutine prepare_mask(dims, domain_dims, mask, rank, offsets, stride, status)
+        !! k=size(dims)>=1; size(domain_dims)=k; s=size(stride)>=k.
+        !! m=product(domain_dims); domain extents must be positive and odd; size(mask)=m.
+        !! a=count(mask)>=1; 0<=rank<a; offsets is allocated to (k,a) on success.
+        integer, intent(in) :: dims(:) !! shape (k); signal extents
+        integer, intent(in) :: domain_dims(:) !! shape (k); mask dimensions
+        logical, intent(in) :: mask(:) !! shape (m); flattened mask
         integer, intent(in) :: rank !! zero-based order rank
-        integer, allocatable, intent(out) :: offsets(:,:) !! active mask offsets
-        integer, intent(out) :: stride(:) !! Fortran column-major strides
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (k,a); active mask offsets
+        integer, intent(out) :: stride(:) !! shape (s); Fortran column-major strides
         integer, intent(out) :: status !! success or invalid input
         integer :: count_active
 
@@ -206,13 +216,16 @@ contains
         status = spatial_status_success
     end subroutine prepare_mask
 
-    subroutine order_real_flat(x, dims, domain_dims, mask, rank, y, status)
-        real(dp), intent(in) :: x(:) !! flattened real signal
-        integer, intent(in) :: dims(:) !! signal extents
-        integer, intent(in) :: domain_dims(:) !! footprint extents
-        logical, intent(in) :: mask(:) !! flattened footprint
+    recursive subroutine order_real_flat(x, dims, domain_dims, mask, rank, y, status)
+        !! k=size(dims)>=1; nonnegative extents; n=product(dims).
+        !! domain_dims has length k and positive odd extents; m=product(domain_dims).
+        !! size(mask)=m; a=count(mask)>=1; 0<=rank<a; size(x)=n>=0; ny=size(y)>=n.
+        real(dp), intent(in) :: x(:) !! shape (n); flattened real signal
+        integer, intent(in) :: dims(:) !! shape (k); signal extents
+        integer, intent(in) :: domain_dims(:) !! shape (k); footprint extents
+        logical, intent(in) :: mask(:) !! shape (m); flattened footprint
         integer, intent(in) :: rank !! zero-based selection rank
-        real(dp), intent(out) :: y(:) !! flattened result
+        real(dp), intent(out) :: y(:) !! shape (ny); first n entries hold the flattened result
         integer, intent(out) :: status !! success or invalid input
         integer, allocatable :: offsets(:,:), stride(:)
         real(dp), allocatable :: window(:)
@@ -233,13 +246,16 @@ contains
         end do
     end subroutine order_real_flat
 
-    subroutine order_int_flat(x, dims, domain_dims, mask, rank, y, status)
-        integer, intent(in) :: x(:) !! flattened integer signal
-        integer, intent(in) :: dims(:) !! signal extents
-        integer, intent(in) :: domain_dims(:) !! footprint extents
-        logical, intent(in) :: mask(:) !! flattened footprint
+    recursive subroutine order_int_flat(x, dims, domain_dims, mask, rank, y, status)
+        !! k=size(dims)>=1; nonnegative extents; n=product(dims).
+        !! domain_dims has length k and positive odd extents; m=product(domain_dims).
+        !! size(mask)=m; a=count(mask)>=1; 0<=rank<a; size(x)=n>=0; ny=size(y)>=n.
+        integer, intent(in) :: x(:) !! shape (n); flattened integer signal
+        integer, intent(in) :: dims(:) !! shape (k); signal extents
+        integer, intent(in) :: domain_dims(:) !! shape (k); footprint extents
+        logical, intent(in) :: mask(:) !! shape (m); flattened footprint
         integer, intent(in) :: rank !! zero-based selection rank
-        integer, intent(out) :: y(:) !! flattened result
+        integer, intent(out) :: y(:) !! shape (ny); first n entries hold the flattened result
         integer, intent(out) :: status !! success or invalid input
         integer, allocatable :: offsets(:,:), stride(:)
         integer, allocatable :: window(:)
@@ -276,8 +292,8 @@ contains
     end function mirror_index
 
     recursive function sepfir2d_real_core(x, hrow, hcol, status) result(y)
-        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
-        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
         real(dp), intent(in) :: x(:,:) !! shape (nr,nc); real input image
         real(dp), intent(in) :: hrow(:) !! shape (rh); odd horizontal FIR taps
         real(dp), intent(in) :: hcol(:) !! shape (ch); odd vertical FIR taps
@@ -316,8 +332,8 @@ contains
     end function sepfir2d_real_core
 
     recursive function sepfir2d_complex_core(x, hrow, hcol, status) result(y)
-        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
-        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
         complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); complex input image
         complex(dp), intent(in) :: hrow(:) !! shape (rh); odd horizontal FIR taps
         complex(dp), intent(in) :: hcol(:) !! shape (ch); odd vertical FIR taps
@@ -355,9 +371,12 @@ contains
         status = spatial_status_success
     end function sepfir2d_complex_core
 
-    function order_real_int_1d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:) !! input signal
-        integer, intent(in) :: domain(:) !! nonzero/true domain footprint
+    recursive function order_real_int_1d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:) !! shape (n1); input signal
+        integer, intent(in) :: domain(:) !! shape (d1); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:) !! filtered output
@@ -371,9 +390,12 @@ contains
         if (present(status)) status = code
     end function order_real_int_1d
 
-    function order_real_int_2d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input signal
-        integer, intent(in) :: domain(:,:) !! nonzero/true domain footprint
+    recursive function order_real_int_2d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:,:) !! shape (n1,n2); input signal
+        integer, intent(in) :: domain(:,:) !! shape (d1,d2); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:) !! filtered output
@@ -387,9 +409,12 @@ contains
         if (present(status)) status = code
     end function order_real_int_2d
 
-    function order_real_int_3d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input signal
-        integer, intent(in) :: domain(:,:,:) !! nonzero/true domain footprint
+    recursive function order_real_int_3d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:,:,:) !! shape (n1,n2,n3); input signal
+        integer, intent(in) :: domain(:,:,:) !! shape (d1,d2,d3); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:,:) !! filtered output
@@ -403,9 +428,12 @@ contains
         if (present(status)) status = code
     end function order_real_int_3d
 
-    function order_real_real_1d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:) !! input signal
-        real(dp), intent(in) :: domain(:) !! nonzero/true domain footprint
+    recursive function order_real_real_1d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:) !! shape (n1); input signal
+        real(dp), intent(in) :: domain(:) !! shape (d1); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:) !! filtered output
@@ -419,9 +447,12 @@ contains
         if (present(status)) status = code
     end function order_real_real_1d
 
-    function order_real_real_2d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input signal
-        real(dp), intent(in) :: domain(:,:) !! nonzero/true domain footprint
+    recursive function order_real_real_2d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:,:) !! shape (n1,n2); input signal
+        real(dp), intent(in) :: domain(:,:) !! shape (d1,d2); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:) !! filtered output
@@ -435,9 +466,12 @@ contains
         if (present(status)) status = code
     end function order_real_real_2d
 
-    function order_real_real_3d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input signal
-        real(dp), intent(in) :: domain(:,:,:) !! nonzero/true domain footprint
+    recursive function order_real_real_3d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:,:,:) !! shape (n1,n2,n3); input signal
+        real(dp), intent(in) :: domain(:,:,:) !! shape (d1,d2,d3); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:,:) !! filtered output
@@ -451,9 +485,12 @@ contains
         if (present(status)) status = code
     end function order_real_real_3d
 
-    function order_real_logical_1d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:) !! input signal
-        logical, intent(in) :: domain(:) !! nonzero/true domain footprint
+    recursive function order_real_logical_1d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:) !! shape (n1); input signal
+        logical, intent(in) :: domain(:) !! shape (d1); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:) !! filtered output
@@ -467,9 +504,12 @@ contains
         if (present(status)) status = code
     end function order_real_logical_1d
 
-    function order_real_logical_2d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input signal
-        logical, intent(in) :: domain(:,:) !! nonzero/true domain footprint
+    recursive function order_real_logical_2d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:,:) !! shape (n1,n2); input signal
+        logical, intent(in) :: domain(:,:) !! shape (d1,d2); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:) !! filtered output
@@ -483,9 +523,12 @@ contains
         if (present(status)) status = code
     end function order_real_logical_2d
 
-    function order_real_logical_3d(x, domain, rank, status) result(y)
-        real(dp), intent(in) :: x(:,:,:) !! input signal
-        logical, intent(in) :: domain(:,:,:) !! nonzero/true domain footprint
+    recursive function order_real_logical_3d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        real(dp), intent(in) :: x(:,:,:) !! shape (n1,n2,n3); input signal
+        logical, intent(in) :: domain(:,:,:) !! shape (d1,d2,d3); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:,:) !! filtered output
@@ -499,9 +542,12 @@ contains
         if (present(status)) status = code
     end function order_real_logical_3d
 
-    function order_int_int_1d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:) !! input signal
-        integer, intent(in) :: domain(:) !! nonzero/true domain footprint
+    recursive function order_int_int_1d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:) !! shape (n1); input signal
+        integer, intent(in) :: domain(:) !! shape (d1); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:) !! filtered output
@@ -515,9 +561,12 @@ contains
         if (present(status)) status = code
     end function order_int_int_1d
 
-    function order_int_int_2d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:,:) !! input signal
-        integer, intent(in) :: domain(:,:) !! nonzero/true domain footprint
+    recursive function order_int_int_2d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:,:) !! shape (n1,n2); input signal
+        integer, intent(in) :: domain(:,:) !! shape (d1,d2); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:,:) !! filtered output
@@ -531,9 +580,12 @@ contains
         if (present(status)) status = code
     end function order_int_int_2d
 
-    function order_int_int_3d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:,:,:) !! input signal
-        integer, intent(in) :: domain(:,:,:) !! nonzero/true domain footprint
+    recursive function order_int_int_3d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:,:,:) !! shape (n1,n2,n3); input signal
+        integer, intent(in) :: domain(:,:,:) !! shape (d1,d2,d3); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:,:,:) !! filtered output
@@ -547,9 +599,12 @@ contains
         if (present(status)) status = code
     end function order_int_int_3d
 
-    function order_int_real_1d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:) !! input signal
-        real(dp), intent(in) :: domain(:) !! nonzero/true domain footprint
+    recursive function order_int_real_1d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:) !! shape (n1); input signal
+        real(dp), intent(in) :: domain(:) !! shape (d1); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:) !! filtered output
@@ -563,9 +618,12 @@ contains
         if (present(status)) status = code
     end function order_int_real_1d
 
-    function order_int_real_2d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:,:) !! input signal
-        real(dp), intent(in) :: domain(:,:) !! nonzero/true domain footprint
+    recursive function order_int_real_2d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:,:) !! shape (n1,n2); input signal
+        real(dp), intent(in) :: domain(:,:) !! shape (d1,d2); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:,:) !! filtered output
@@ -579,9 +637,12 @@ contains
         if (present(status)) status = code
     end function order_int_real_2d
 
-    function order_int_real_3d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:,:,:) !! input signal
-        real(dp), intent(in) :: domain(:,:,:) !! nonzero/true domain footprint
+    recursive function order_int_real_3d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:,:,:) !! shape (n1,n2,n3); input signal
+        real(dp), intent(in) :: domain(:,:,:) !! shape (d1,d2,d3); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:,:,:) !! filtered output
@@ -595,9 +656,12 @@ contains
         if (present(status)) status = code
     end function order_int_real_3d
 
-    function order_int_logical_1d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:) !! input signal
-        logical, intent(in) :: domain(:) !! nonzero/true domain footprint
+    recursive function order_int_logical_1d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:) !! shape (n1); input signal
+        logical, intent(in) :: domain(:) !! shape (d1); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:) !! filtered output
@@ -611,9 +675,12 @@ contains
         if (present(status)) status = code
     end function order_int_logical_1d
 
-    function order_int_logical_2d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:,:) !! input signal
-        logical, intent(in) :: domain(:,:) !! nonzero/true domain footprint
+    recursive function order_int_logical_2d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:,:) !! shape (n1,n2); input signal
+        logical, intent(in) :: domain(:,:) !! shape (d1,d2); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:,:) !! filtered output
@@ -627,9 +694,12 @@ contains
         if (present(status)) status = code
     end function order_int_logical_2d
 
-    function order_int_logical_3d(x, domain, rank, status) result(y)
-        integer, intent(in) :: x(:,:,:) !! input signal
-        logical, intent(in) :: domain(:,:,:) !! nonzero/true domain footprint
+    recursive function order_int_logical_3d(x, domain, rank, status) result(y)
+        !! n_i=size(x,i)>=0; d_i=size(domain,i)>=1 is odd for every axis.
+        !! The result has shape(x); empty signal axes are permitted; domain selects nonzero entries.
+        !! rank is zero-based and less than the active footprint count.
+        integer, intent(in) :: x(:,:,:) !! shape (n1,n2,n3); input signal
+        logical, intent(in) :: domain(:,:,:) !! shape (d1,d2,d3); nonzero/true domain footprint
         integer, intent(in) :: rank !! zero-based order statistic
         integer, intent(out), optional :: status !! success or invalid input
         integer, allocatable :: y(:,:,:) !! filtered output
@@ -644,8 +714,8 @@ contains
     end function order_int_logical_3d
 
     recursive function sep_real_real_real(x, hrow, hcol, status) result(y)
-        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
-        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
         real(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
         real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
         real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
@@ -658,10 +728,12 @@ contains
         if (present(status)) status = code
     end function sep_real_real_real
 
-    function sep_real_real_complex(x, hrow, hcol, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input image
-        real(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        complex(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_real_real_complex(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        real(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -671,10 +743,12 @@ contains
         if (present(status)) status = code
     end function sep_real_real_complex
 
-    function sep_real_complex_real(x, hrow, hcol, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input image
-        complex(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        real(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_real_complex_real(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        real(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -684,10 +758,12 @@ contains
         if (present(status)) status = code
     end function sep_real_complex_real
 
-    function sep_real_complex_complex(x, hrow, hcol, status) result(y)
-        real(dp), intent(in) :: x(:,:) !! input image
-        complex(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        complex(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_real_complex_complex(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        real(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -698,8 +774,8 @@ contains
     end function sep_real_complex_complex
 
     recursive function sep_complex_real_real(x, hrow, hcol, status) result(y)
-        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the successful result retains that shape.
-        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 are odd FIR lengths.
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
         complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
         real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
         real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
@@ -712,10 +788,12 @@ contains
         if (present(status)) status = code
     end function sep_complex_real_real
 
-    function sep_complex_real_complex(x, hrow, hcol, status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input image
-        real(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        complex(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_complex_real_complex(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -725,10 +803,12 @@ contains
         if (present(status)) status = code
     end function sep_complex_real_complex
 
-    function sep_complex_complex_real(x, hrow, hcol, status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input image
-        complex(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        real(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_complex_complex_real(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -738,10 +818,12 @@ contains
         if (present(status)) status = code
     end function sep_complex_complex_real
 
-    function sep_complex_complex_complex(x, hrow, hcol, status) result(y)
-        complex(dp), intent(in) :: x(:,:) !! input image
-        complex(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        complex(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_complex_complex_complex(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        complex(dp), intent(in) :: x(:,:) !! shape (nr,nc); input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -751,10 +833,12 @@ contains
         if (present(status)) status = code
     end function sep_complex_complex_complex
 
-    function sep_int_real_real(x, hrow, hcol, status) result(y)
-        integer, intent(in) :: x(:,:) !! input image
-        real(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        real(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_int_real_real(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        integer, intent(in) :: x(:,:) !! shape (nr,nc); input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         real(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -764,10 +848,12 @@ contains
         if (present(status)) status = code
     end function sep_int_real_real
 
-    function sep_int_real_complex(x, hrow, hcol, status) result(y)
-        integer, intent(in) :: x(:,:) !! input image
-        real(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        complex(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_int_real_complex(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        integer, intent(in) :: x(:,:) !! shape (nr,nc); input image
+        real(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -777,10 +863,12 @@ contains
         if (present(status)) status = code
     end function sep_int_real_complex
 
-    function sep_int_complex_real(x, hrow, hcol, status) result(y)
-        integer, intent(in) :: x(:,:) !! input image
-        complex(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        real(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_int_complex_real(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        integer, intent(in) :: x(:,:) !! shape (nr,nc); input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        real(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code
@@ -790,10 +878,12 @@ contains
         if (present(status)) status = code
     end function sep_int_complex_real
 
-    function sep_int_complex_complex(x, hrow, hcol, status) result(y)
-        integer, intent(in) :: x(:,:) !! input image
-        complex(dp), intent(in) :: hrow(:) !! horizontal FIR coefficients
-        complex(dp), intent(in) :: hcol(:) !! vertical FIR coefficients
+    recursive function sep_int_complex_complex(x, hrow, hcol, status) result(y)
+        !! nr=size(x,1)>=1; nc=size(x,2)>=1; the result retains shape(x).
+        !! rh=size(hrow)>=1 and ch=size(hcol)>=1 must be odd.
+        integer, intent(in) :: x(:,:) !! shape (nr,nc); input image
+        complex(dp), intent(in) :: hrow(:) !! shape (rh); horizontal FIR coefficients
+        complex(dp), intent(in) :: hcol(:) !! shape (ch); vertical FIR coefficients
         integer, intent(out), optional :: status !! success or invalid input
         complex(dp), allocatable :: y(:,:) !! filtered output
         integer :: code

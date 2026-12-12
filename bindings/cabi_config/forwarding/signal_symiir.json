@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_symiir.f90",
+  "native_module": "scifort_signal_symiir",
+  "module": "scifort_signal_symiir_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "symiirorder1_real",
+      "target": "symiirorder1",
+      "description": "Forward native symiirorder1_real.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "real input samples",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "real stable pole",
+        "precision": "truncation tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder1_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder1_complex",
+      "target": "symiirorder1",
+      "description": "Forward native symiirorder1_complex.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "complex input samples",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "stable real pole",
+        "precision": "truncation tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder1_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder1_real2d",
+      "target": "symiirorder1",
+      "description": "Forward native symiirorder1_real2d.",
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "stable real pole",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder1_real2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder1_complex2d",
+      "target": "symiirorder1",
+      "description": "Forward native symiirorder1_complex2d.",
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "stable real pole",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder1_complex2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder2_real",
+      "target": "symiirorder2",
+      "description": "Forward native symiirorder2_real.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "real samples",
+        "r": "pole radius, abs(r) less than one",
+        "omega": "pole angle, radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder2_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder2_complex",
+      "target": "symiirorder2",
+      "description": "Forward native symiirorder2_complex.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "complex samples",
+        "r": "pole radius, abs(r) less than one",
+        "omega": "pole angle, radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder2_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder2_real2d",
+      "target": "symiirorder2",
+      "description": "Forward native symiirorder2_real2d.",
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "r": "pole radius",
+        "omega": "pole angle in radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder2_real2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "symiirorder2_complex2d",
+      "target": "symiirorder2",
+      "description": "Forward native symiirorder2_complex2d.",
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "r": "pole radius",
+        "omega": "pole angle in radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "symiirorder2_complex2d",
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/signal_symiir_bridge.f90"
+}

@@ -29,8 +29,10 @@ module scifort_signal_symiir
 
 contains
 
-    function symiir_kernel(signal, order, first, second, precision, status) result(y)
-        complex(dp), intent(in) :: signal(:) !! samples with mirror-symmetric endpoints
+    recursive function symiir_kernel(signal, order, first, second, precision, status) result(y)
+        !! n=size(signal)>=1 is the sequence length.
+        !! order=2 and nonzero first requires n>=2 and abs(sin(second))>=1e-12.
+        complex(dp), intent(in) :: signal(:) !! shape (n); samples with mirror-symmetric endpoints
         integer, intent(in) :: order !! 1 for real pole, 2 for complex pole pair
         real(dp), intent(in) :: first !! first-order numerator or second-order pole radius
         real(dp), intent(in) :: second !! first-order pole or second-order pole angle
@@ -90,8 +92,11 @@ contains
         status = symiir_status_success
     end function symiir_kernel
 
-    function symiirorder1_real(signal, c0, z1, precision, status) result(y)
-        real(dp), intent(in) :: signal(:) !! real input samples
+    recursive function symiirorder1_real(signal, c0, z1, precision, status) result(y)
+        !! n=size(signal)>=1 is the sequence length.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        real(dp), intent(in) :: signal(:) !! shape (n); real input samples
         real(dp), intent(in) :: c0 !! symmetric transfer-function numerator
         real(dp), intent(in) :: z1 !! real stable pole
         real(dp), optional, intent(in) :: precision !! truncation tolerance
@@ -104,8 +109,11 @@ contains
         if (present(status)) status = code
     end function symiirorder1_real
 
-    function symiirorder1_complex(signal, c0, z1, precision, status) result(y)
-        complex(dp), intent(in) :: signal(:) !! complex input samples
+    recursive function symiirorder1_complex(signal, c0, z1, precision, status) result(y)
+        !! n=size(signal)>=1 is the sequence length.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        complex(dp), intent(in) :: signal(:) !! shape (n); complex input samples
         real(dp), intent(in) :: c0 !! symmetric transfer-function numerator
         real(dp), intent(in) :: z1 !! stable real pole
         real(dp), optional, intent(in) :: precision !! truncation tolerance
@@ -116,8 +124,11 @@ contains
         if (present(status)) status = code
     end function symiirorder1_complex
 
-    function symiirorder2_real(signal, r, omega, precision, status) result(y)
-        real(dp), intent(in) :: signal(:) !! real samples
+    recursive function symiirorder2_real(signal, r, omega, precision, status) result(y)
+        !! n=size(signal)>=1 is the sequence length.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        real(dp), intent(in) :: signal(:) !! shape (n); real samples
         real(dp), intent(in) :: r !! pole radius, abs(r) less than one
         real(dp), intent(in) :: omega !! pole angle, radians
         real(dp), optional, intent(in) :: precision !! boundary tolerance
@@ -130,8 +141,11 @@ contains
         if (present(status)) status = code
     end function symiirorder2_real
 
-    function symiirorder2_complex(signal, r, omega, precision, status) result(y)
-        complex(dp), intent(in) :: signal(:) !! complex samples
+    recursive function symiirorder2_complex(signal, r, omega, precision, status) result(y)
+        !! n=size(signal)>=1 is the sequence length.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        complex(dp), intent(in) :: signal(:) !! shape (n); complex samples
         real(dp), intent(in) :: r !! pole radius, abs(r) less than one
         real(dp), intent(in) :: omega !! pole angle, radians
         real(dp), optional, intent(in) :: precision !! boundary tolerance
@@ -142,8 +156,12 @@ contains
         if (present(status)) status = code
     end function symiirorder2_complex
 
-    function symiirorder1_real2d(signal, c0, z1, precision, status) result(y)
-        real(dp), intent(in) :: signal(:,:) !! row-major collection of sample sequences
+    recursive function symiirorder1_real2d(signal, c0, z1, precision, status) result(y)
+        !! n=size(signal,2)>=1 is the sequence length.
+        !! s=size(signal,1)>=1; rows are independent sequences along the second axis.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        real(dp), intent(in) :: signal(:,:) !! shape (s,n); independent sequences along the second axis
         real(dp), intent(in) :: c0 !! symmetric transfer-function numerator
         real(dp), intent(in) :: z1 !! stable real pole
         real(dp), optional, intent(in) :: precision !! boundary tolerance
@@ -168,8 +186,12 @@ contains
         if (present(status)) status = symiir_status_success
     end function symiirorder1_real2d
 
-    function symiirorder1_complex2d(signal, c0, z1, precision, status) result(y)
-        complex(dp), intent(in) :: signal(:,:) !! complex sequences along the second axis
+    recursive function symiirorder1_complex2d(signal, c0, z1, precision, status) result(y)
+        !! n=size(signal,2)>=1 is the sequence length.
+        !! s=size(signal,1)>=1; rows are independent sequences along the second axis.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        complex(dp), intent(in) :: signal(:,:) !! shape (s,n); independent sequences along the second axis
         real(dp), intent(in) :: c0 !! symmetric transfer-function numerator
         real(dp), intent(in) :: z1 !! stable real pole
         real(dp), optional, intent(in) :: precision !! boundary tolerance
@@ -194,8 +216,12 @@ contains
         if (present(status)) status = symiir_status_success
     end function symiirorder1_complex2d
 
-    function symiirorder2_real2d(signal, r, omega, precision, status) result(y)
-        real(dp), intent(in) :: signal(:,:) !! real sequences along the second axis
+    recursive function symiirorder2_real2d(signal, r, omega, precision, status) result(y)
+        !! n=size(signal,2)>=1 is the sequence length.
+        !! s=size(signal,1)>=1; rows are independent sequences along the second axis.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        real(dp), intent(in) :: signal(:,:) !! shape (s,n); independent sequences along the second axis
         real(dp), intent(in) :: r !! pole radius
         real(dp), intent(in) :: omega !! pole angle in radians
         real(dp), optional, intent(in) :: precision !! boundary tolerance
@@ -220,8 +246,12 @@ contains
         if (present(status)) status = symiir_status_success
     end function symiirorder2_real2d
 
-    function symiirorder2_complex2d(signal, r, omega, precision, status) result(y)
-        complex(dp), intent(in) :: signal(:,:) !! complex sequences along the second axis
+    recursive function symiirorder2_complex2d(signal, r, omega, precision, status) result(y)
+        !! n=size(signal,2)>=1 is the sequence length.
+        !! s=size(signal,1)>=1; rows are independent sequences along the second axis.
+        !! Successful output retains the input shape; failure returns an empty allocated result.
+        !! Nonzero second-order radius requires n>=2 and abs(sin(omega))>=1e-12.
+        complex(dp), intent(in) :: signal(:,:) !! shape (s,n); independent sequences along the second axis
         real(dp), intent(in) :: r !! pole radius
         real(dp), intent(in) :: omega !! pole angle in radians
         real(dp), optional, intent(in) :: precision !! boundary tolerance

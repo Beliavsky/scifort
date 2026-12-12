@@ -1,0 +1,545 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "signal",
+        "c0",
+        "z1",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder1_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder1_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "c0",
+        "z1",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder1_complex2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder1_complex2d"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "c0",
+        "z1",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder1_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder1_real"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "c0",
+        "z1",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder1_real2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder1_real2d"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "r",
+        "omega",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder2_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder2_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "r",
+        "omega",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "complex_arrays": {
+        "signal": "interleaved_f64",
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder2_complex2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder2_complex2d"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "r",
+        "omega",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder2_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder2_real"
+      ]
+    },
+    {
+      "arguments": [
+        "signal",
+        "r",
+        "omega",
+        "has_precision",
+        "precision",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_signal2",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_signal2": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "precision": "has_precision"
+      },
+      "procedure": "symiirorder2_real2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_signal2": {
+            "argument": "signal",
+            "axis": 2
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_signal2": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_symiir_symiirorder2_real2d"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_symiir_bridge.f90",
+  "source_sha256": "964cc04ec39053647245ee38ab2c95c0c1c33d31616526828ffd0631bee120b7"
+}

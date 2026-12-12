@@ -34665,6 +34665,186 @@
           "n_value2": 0
         }
       }
+    },
+    "signal_spatial": {
+      "manifests": [
+        "bindings/cabi_config/signal_spatial.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "order_real_int_1d": {
+          "n_value1": 0
+        },
+        "order_real_int_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "order_real_int_3d": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_value3": 0
+        },
+        "order_real_real_1d": {
+          "n_value1": 0
+        },
+        "order_real_real_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "order_real_real_3d": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_value3": 0
+        },
+        "order_real_logical_1d": {
+          "n_value1": 0
+        },
+        "order_real_logical_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "order_real_logical_3d": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_value3": 0
+        },
+        "order_int_int_1d": {
+          "n_value1": 0
+        },
+        "order_int_int_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "order_int_int_3d": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_value3": 0
+        },
+        "order_int_real_1d": {
+          "n_value1": 0
+        },
+        "order_int_real_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "order_int_real_3d": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_value3": 0
+        },
+        "order_int_logical_1d": {
+          "n_value1": 0
+        },
+        "order_int_logical_2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "order_int_logical_3d": {
+          "n_value1": 0,
+          "n_value2": 0,
+          "n_value3": 0
+        },
+        "sep_real_real_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_real_real_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_real_complex_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_real_complex_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_complex_real_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_complex_real_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_complex_complex_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_complex_complex_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_int_real_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_int_real_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_int_complex_real": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "sep_int_complex_complex": {
+          "n_value1": 0,
+          "n_value2": 0
+        }
+      }
+    },
+    "signal_symiir": {
+      "manifests": [
+        "bindings/cabi_config/signal_symiir.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "symiirorder1_real": {
+          "n_value1": 0
+        },
+        "symiirorder1_complex": {
+          "n_value1": 0
+        },
+        "symiirorder1_real2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "symiirorder1_complex2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "symiirorder2_real": {
+          "n_value1": 0
+        },
+        "symiirorder2_complex": {
+          "n_value1": 0
+        },
+        "symiirorder2_real2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "symiirorder2_complex2d": {
+          "n_value1": 0,
+          "n_value2": 0
+        }
+      }
+    },
+    "signal_whittaker": {
+      "manifests": [
+        "bindings/cabi_config/signal_whittaker.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "whittaker_henderson": {
+          "n_value1": 0
+        }
+      },
+      "dimension_defaults": {
+        "whittaker_henderson": {
+          "n_weights1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

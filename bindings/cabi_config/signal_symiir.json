@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_symiir_bridge.f90",
+  "module": "scifort_signal_symiir_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_symiir",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_SYMIIR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "symiirorder1_real": {
+      "symbol": "scifort_signal_symiir_symiirorder1_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder1_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "real input samples",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "real stable pole",
+        "precision": "truncation tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder1_complex": {
+      "symbol": "scifort_signal_symiir_symiirorder1_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder1_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "complex input samples",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "stable real pole",
+        "precision": "truncation tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder1_real2d": {
+      "symbol": "scifort_signal_symiir_symiirorder1_real2d",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder1_real2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "stable real pole",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder1_complex2d": {
+      "symbol": "scifort_signal_symiir_symiirorder1_complex2d",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder1_complex2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "c0": "symmetric transfer-function numerator",
+        "z1": "stable real pole",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder2_real": {
+      "symbol": "scifort_signal_symiir_symiirorder2_real",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder2_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "real samples",
+        "r": "pole radius, abs(r) less than one",
+        "omega": "pole angle, radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder2_complex": {
+      "symbol": "scifort_signal_symiir_symiirorder2_complex",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder2_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "complex samples",
+        "r": "pole radius, abs(r) less than one",
+        "omega": "pole angle, radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder2_real2d": {
+      "symbol": "scifort_signal_symiir_symiirorder2_real2d",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder2_real2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "r": "pole radius",
+        "omega": "pole angle in radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    },
+    "symiirorder2_complex2d": {
+      "symbol": "scifort_signal_symiir_symiirorder2_complex2d",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_signal2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1",
+          "n_signal2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native symiirorder2_complex2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "independent sequences along the second axis",
+        "r": "pole radius",
+        "omega": "pole angle in radians",
+        "precision": "boundary tolerance",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "has_precision": "one when precision is present"
+      },
+      "optional_scalars": {
+        "precision": "has_precision"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_signal1": "caller dimension or exact result extent",
+    "n_value1": "caller dimension or exact result extent",
+    "n_signal2": "caller dimension or exact result extent",
+    "n_value2": "caller dimension or exact result extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_symiir_generated.f90",
+    "header": "include/scifort_generated_signal_symiir.h",
+    "coverage": "bindings/cabi_config/signal_symiir_coverage.json",
+    "shape_documentation": "docs/signal_symiir_shapes.md"
+  }
+}

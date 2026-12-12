@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5316 |
+| exports | 5355 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4010 |
+| array_adapters | 4049 |
 | elementwise | 1192 |
-| python | 5202 |
+| python | 5241 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4909,6 +4909,36 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_sos_filter_bridge | sosfilt_real |  |  | scifort_signal_sos_filter_sosfilt_real |  | signal_sos_filter.sosfilt_real |
 | scifort_signal_sos_filter_bridge | sosfilt_zi_complex |  |  | scifort_signal_sos_filter_sosfilt_zi_complex |  | signal_sos_filter.sosfilt_zi_complex |
 | scifort_signal_sos_filter_bridge | sosfilt_zi_real |  |  | scifort_signal_sos_filter_sosfilt_zi_real |  | signal_sos_filter.sosfilt_zi_real |
+| scifort_signal_spatial_bridge | order_int_int_1d |  |  | scifort_signal_spatial_order_int_int_1d |  | signal_spatial.order_int_int_1d |
+| scifort_signal_spatial_bridge | order_int_int_2d |  |  | scifort_signal_spatial_order_int_int_2d |  | signal_spatial.order_int_int_2d |
+| scifort_signal_spatial_bridge | order_int_int_3d |  |  | scifort_signal_spatial_order_int_int_3d |  | signal_spatial.order_int_int_3d |
+| scifort_signal_spatial_bridge | order_int_logical_1d |  |  | scifort_signal_spatial_order_int_logical_1d |  | signal_spatial.order_int_logical_1d |
+| scifort_signal_spatial_bridge | order_int_logical_2d |  |  | scifort_signal_spatial_order_int_logical_2d |  | signal_spatial.order_int_logical_2d |
+| scifort_signal_spatial_bridge | order_int_logical_3d |  |  | scifort_signal_spatial_order_int_logical_3d |  | signal_spatial.order_int_logical_3d |
+| scifort_signal_spatial_bridge | order_int_real_1d |  |  | scifort_signal_spatial_order_int_real_1d |  | signal_spatial.order_int_real_1d |
+| scifort_signal_spatial_bridge | order_int_real_2d |  |  | scifort_signal_spatial_order_int_real_2d |  | signal_spatial.order_int_real_2d |
+| scifort_signal_spatial_bridge | order_int_real_3d |  |  | scifort_signal_spatial_order_int_real_3d |  | signal_spatial.order_int_real_3d |
+| scifort_signal_spatial_bridge | order_real_int_1d |  |  | scifort_signal_spatial_order_real_int_1d |  | signal_spatial.order_real_int_1d |
+| scifort_signal_spatial_bridge | order_real_int_2d |  |  | scifort_signal_spatial_order_real_int_2d |  | signal_spatial.order_real_int_2d |
+| scifort_signal_spatial_bridge | order_real_int_3d |  |  | scifort_signal_spatial_order_real_int_3d |  | signal_spatial.order_real_int_3d |
+| scifort_signal_spatial_bridge | order_real_logical_1d |  |  | scifort_signal_spatial_order_real_logical_1d |  | signal_spatial.order_real_logical_1d |
+| scifort_signal_spatial_bridge | order_real_logical_2d |  |  | scifort_signal_spatial_order_real_logical_2d |  | signal_spatial.order_real_logical_2d |
+| scifort_signal_spatial_bridge | order_real_logical_3d |  |  | scifort_signal_spatial_order_real_logical_3d |  | signal_spatial.order_real_logical_3d |
+| scifort_signal_spatial_bridge | order_real_real_1d |  |  | scifort_signal_spatial_order_real_real_1d |  | signal_spatial.order_real_real_1d |
+| scifort_signal_spatial_bridge | order_real_real_2d |  |  | scifort_signal_spatial_order_real_real_2d |  | signal_spatial.order_real_real_2d |
+| scifort_signal_spatial_bridge | order_real_real_3d |  |  | scifort_signal_spatial_order_real_real_3d |  | signal_spatial.order_real_real_3d |
+| scifort_signal_spatial_bridge | sep_complex_complex_complex |  |  | scifort_signal_spatial_sep_complex_complex_complex |  | signal_spatial.sep_complex_complex_complex |
+| scifort_signal_spatial_bridge | sep_complex_complex_real |  |  | scifort_signal_spatial_sep_complex_complex_real |  | signal_spatial.sep_complex_complex_real |
+| scifort_signal_spatial_bridge | sep_complex_real_complex |  |  | scifort_signal_spatial_sep_complex_real_complex |  | signal_spatial.sep_complex_real_complex |
+| scifort_signal_spatial_bridge | sep_complex_real_real |  |  | scifort_signal_spatial_sep_complex_real_real |  | signal_spatial.sep_complex_real_real |
+| scifort_signal_spatial_bridge | sep_int_complex_complex |  |  | scifort_signal_spatial_sep_int_complex_complex |  | signal_spatial.sep_int_complex_complex |
+| scifort_signal_spatial_bridge | sep_int_complex_real |  |  | scifort_signal_spatial_sep_int_complex_real |  | signal_spatial.sep_int_complex_real |
+| scifort_signal_spatial_bridge | sep_int_real_complex |  |  | scifort_signal_spatial_sep_int_real_complex |  | signal_spatial.sep_int_real_complex |
+| scifort_signal_spatial_bridge | sep_int_real_real |  |  | scifort_signal_spatial_sep_int_real_real |  | signal_spatial.sep_int_real_real |
+| scifort_signal_spatial_bridge | sep_real_complex_complex |  |  | scifort_signal_spatial_sep_real_complex_complex |  | signal_spatial.sep_real_complex_complex |
+| scifort_signal_spatial_bridge | sep_real_complex_real |  |  | scifort_signal_spatial_sep_real_complex_real |  | signal_spatial.sep_real_complex_real |
+| scifort_signal_spatial_bridge | sep_real_real_complex |  |  | scifort_signal_spatial_sep_real_real_complex |  | signal_spatial.sep_real_real_complex |
+| scifort_signal_spatial_bridge | sep_real_real_real |  |  | scifort_signal_spatial_sep_real_real_real |  | signal_spatial.sep_real_real_real |
 | scifort_signal_spectral_complex_bridge | coherence_complex |  |  | scifort_signal_spectral_complex_coherence_complex |  | signal_spectral_complex.coherence_complex |
 | scifort_signal_spectral_complex_bridge | coherence_complex_real |  |  | scifort_signal_spectral_complex_coherence_complex_real |  | signal_spectral_complex.coherence_complex_real |
 | scifort_signal_spectral_complex_bridge | coherence_real_complex |  |  | scifort_signal_spectral_complex_coherence_real_complex |  | signal_spectral_complex.coherence_real_complex |
@@ -4985,6 +5015,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_state_space_bridge | zpk2ss_complex_real_gain |  |  | scifort_signal_state_space_zpk2ss_complex_real_gain |  | signal_state_space.zpk2ss_complex_real_gain |
 | scifort_signal_state_space_bridge | zpk2ss_real |  |  | scifort_signal_state_space_zpk2ss_real |  | signal_state_space.zpk2ss_real |
 | scifort_signal_state_space_bridge | zpk2ss_real_complex_gain |  |  | scifort_signal_state_space_zpk2ss_real_complex_gain |  | signal_state_space.zpk2ss_real_complex_gain |
+| scifort_signal_symiir_bridge | symiirorder1_complex |  |  | scifort_signal_symiir_symiirorder1_complex |  | signal_symiir.symiirorder1_complex |
+| scifort_signal_symiir_bridge | symiirorder1_complex2d |  |  | scifort_signal_symiir_symiirorder1_complex2d |  | signal_symiir.symiirorder1_complex2d |
+| scifort_signal_symiir_bridge | symiirorder1_real |  |  | scifort_signal_symiir_symiirorder1_real |  | signal_symiir.symiirorder1_real |
+| scifort_signal_symiir_bridge | symiirorder1_real2d |  |  | scifort_signal_symiir_symiirorder1_real2d |  | signal_symiir.symiirorder1_real2d |
+| scifort_signal_symiir_bridge | symiirorder2_complex |  |  | scifort_signal_symiir_symiirorder2_complex |  | signal_symiir.symiirorder2_complex |
+| scifort_signal_symiir_bridge | symiirorder2_complex2d |  |  | scifort_signal_symiir_symiirorder2_complex2d |  | signal_symiir.symiirorder2_complex2d |
+| scifort_signal_symiir_bridge | symiirorder2_real |  |  | scifort_signal_symiir_symiirorder2_real |  | signal_symiir.symiirorder2_real |
+| scifort_signal_symiir_bridge | symiirorder2_real2d |  |  | scifort_signal_symiir_symiirorder2_real2d |  | signal_symiir.symiirorder2_real2d |
 | scifort_signal_tf_normalize_bridge | normalize_cc |  |  | scifort_signal_tf_normalize_normalize_cc |  | signal_tf_normalize.normalize_cc |
 | scifort_signal_tf_normalize_bridge | normalize_cc2 |  |  | scifort_signal_tf_normalize_normalize_cc2 |  | signal_tf_normalize.normalize_cc2 |
 | scifort_signal_tf_normalize_bridge | normalize_cr |  |  | scifort_signal_tf_normalize_normalize_cr |  | signal_tf_normalize.normalize_cr |
@@ -5006,6 +5044,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_waveforms_bridge | gausspulse |  |  | scifort_signal_waveforms_gausspulse |  | signal_waveforms.gausspulse |
 | scifort_signal_waveforms_bridge | gausspulse_cutoff |  |  | scifort_signal_waveforms_gausspulse_cutoff |  | signal_waveforms.gausspulse_cutoff |
 | scifort_signal_waveforms_bridge | sweep_poly |  |  | scifort_signal_waveforms_sweep_poly |  | signal_waveforms.sweep_poly |
+| scifort_signal_whittaker_bridge | whittaker_henderson |  |  | scifort_signal_whittaker_whittaker_henderson |  | signal_whittaker.whittaker_henderson |
 | scifort_signal_window_factory_bridge | get_window |  |  | scifort_signal_window_factory_get_window |  | signal_window_factory.get_window |
 | scifort_signal_window_factory_bridge | spectral_named_window |  |  | scifort_signal_window_factory_spectral_named_window |  | signal_window_factory.spectral_named_window |
 | scifort_signal_windows_bridge | chebwin |  |  | scifort_signal_windows_chebwin |  | signal_windows.chebwin |

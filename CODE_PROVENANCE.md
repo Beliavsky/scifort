@@ -1,3 +1,22 @@
+## Spatial-filter interfaces and logical input transport (2026-12-12)
+
+The integer-to-logical forwarding protocol, generated C/Python interfaces,
+Python dtype/result conventions and integration tests are original MIT code.
+No third-party implementation is imported. Existing numerical provenance for
+`src/signal_spatial.f90`, `src/signal_symiir.f90` and
+`src/signal_whittaker.f90` is retained. Their numerical statements are unchanged;
+the source edits document constrained argument shapes and mark reviewed public
+and private call chains recursive for concurrent foreign calls.
+
+Tests call installed SciPy's order filters, reflected separable convolutions
+and symmetric-IIR functions as external references. Fixed-penalty smoothing is
+cross-checked by assembling `diag(weights) + lamb * transpose(D) * D` with
+ordinary finite-difference matrix D and solving independently with NumPy.
+Automatic REML selection is checked against the existing native regression
+program and fixed-penalty refitting identities. No SciPy implementation source
+is copied into the interfaces or tests. See the earlier Whittaker-Henderson
+provenance record for the existing numerical implementation and references.
+
 ## Signal-spline interfaces and scalar guards (2026-12-12)
 
 The generated C/Python adapters, required-scalar guard protocol, Python shape and

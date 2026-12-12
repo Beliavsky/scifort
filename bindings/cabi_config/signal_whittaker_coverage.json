@@ -1,0 +1,84 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "signal",
+        "has_lamb",
+        "lamb",
+        "has_order",
+        "order",
+        "has_weights",
+        "weights",
+        "value",
+        "value_used1",
+        "penalty",
+        "status"
+      ],
+      "dimension_order": [
+        "n_signal1",
+        "n_weights1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_signal1": 0,
+        "n_value1": 0,
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "order": "has_order"
+      },
+      "procedure": "whittaker_henderson",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_signal1": {
+            "argument": "signal",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_signal1": 0,
+          "n_value1": 0,
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "value": [
+          "n_value1"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_whittaker_whittaker_henderson"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_whittaker_bridge.f90",
+  "source_sha256": "c38be70a01e95b5ac48cda2d39e9feecd3a30636880f1c7e4105de5dbdca38bb"
+}

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4010,
+    "array_adapters": 4049,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5316,
-    "python": 5202,
+    "exports": 5355,
+    "python": 5241,
     "scalar": 1192
   },
   "procedures": [
@@ -33527,6 +33527,186 @@
       "python": "signal_sos_filter.sosfilt_zi_real"
     },
     {
+      "array_adapter": "scifort_signal_spatial_order_int_int_1d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_int_1d",
+      "python": "signal_spatial.order_int_int_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_int_2d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_int_2d",
+      "python": "signal_spatial.order_int_int_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_int_3d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_int_3d",
+      "python": "signal_spatial.order_int_int_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_logical_1d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_logical_1d",
+      "python": "signal_spatial.order_int_logical_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_logical_2d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_logical_2d",
+      "python": "signal_spatial.order_int_logical_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_logical_3d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_logical_3d",
+      "python": "signal_spatial.order_int_logical_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_real_1d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_real_1d",
+      "python": "signal_spatial.order_int_real_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_real_2d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_real_2d",
+      "python": "signal_spatial.order_int_real_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_int_real_3d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_int_real_3d",
+      "python": "signal_spatial.order_int_real_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_int_1d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_int_1d",
+      "python": "signal_spatial.order_real_int_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_int_2d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_int_2d",
+      "python": "signal_spatial.order_real_int_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_int_3d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_int_3d",
+      "python": "signal_spatial.order_real_int_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_logical_1d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_logical_1d",
+      "python": "signal_spatial.order_real_logical_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_logical_2d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_logical_2d",
+      "python": "signal_spatial.order_real_logical_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_logical_3d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_logical_3d",
+      "python": "signal_spatial.order_real_logical_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_real_1d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_real_1d",
+      "python": "signal_spatial.order_real_real_1d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_real_2d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_real_2d",
+      "python": "signal_spatial.order_real_real_2d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_order_real_real_3d",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "order_real_real_3d",
+      "python": "signal_spatial.order_real_real_3d"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_complex_complex_complex",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_complex_complex_complex",
+      "python": "signal_spatial.sep_complex_complex_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_complex_complex_real",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_complex_complex_real",
+      "python": "signal_spatial.sep_complex_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_complex_real_complex",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_complex_real_complex",
+      "python": "signal_spatial.sep_complex_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_complex_real_real",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_complex_real_real",
+      "python": "signal_spatial.sep_complex_real_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_int_complex_complex",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_int_complex_complex",
+      "python": "signal_spatial.sep_int_complex_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_int_complex_real",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_int_complex_real",
+      "python": "signal_spatial.sep_int_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_int_real_complex",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_int_real_complex",
+      "python": "signal_spatial.sep_int_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_int_real_real",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_int_real_real",
+      "python": "signal_spatial.sep_int_real_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_real_complex_complex",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_real_complex_complex",
+      "python": "signal_spatial.sep_real_complex_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_real_complex_real",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_real_complex_real",
+      "python": "signal_spatial.sep_real_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_real_real_complex",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_real_real_complex",
+      "python": "signal_spatial.sep_real_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spatial_sep_real_real_real",
+      "module": "scifort_signal_spatial_bridge",
+      "procedure": "sep_real_real_real",
+      "python": "signal_spatial.sep_real_real_real"
+    },
+    {
       "array_adapter": "scifort_signal_spectral_complex_coherence_complex",
       "module": "scifort_signal_spectral_complex_bridge",
       "procedure": "coherence_complex",
@@ -33983,6 +34163,54 @@
       "python": "signal_state_space.zpk2ss_real_complex_gain"
     },
     {
+      "array_adapter": "scifort_signal_symiir_symiirorder1_complex",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder1_complex",
+      "python": "signal_symiir.symiirorder1_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder1_complex2d",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder1_complex2d",
+      "python": "signal_symiir.symiirorder1_complex2d"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder1_real",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder1_real",
+      "python": "signal_symiir.symiirorder1_real"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder1_real2d",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder1_real2d",
+      "python": "signal_symiir.symiirorder1_real2d"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder2_complex",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder2_complex",
+      "python": "signal_symiir.symiirorder2_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder2_complex2d",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder2_complex2d",
+      "python": "signal_symiir.symiirorder2_complex2d"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder2_real",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder2_real",
+      "python": "signal_symiir.symiirorder2_real"
+    },
+    {
+      "array_adapter": "scifort_signal_symiir_symiirorder2_real2d",
+      "module": "scifort_signal_symiir_bridge",
+      "procedure": "symiirorder2_real2d",
+      "python": "signal_symiir.symiirorder2_real2d"
+    },
+    {
       "array_adapter": "scifort_signal_tf_normalize_normalize_cc",
       "module": "scifort_signal_tf_normalize_bridge",
       "procedure": "normalize_cc",
@@ -34107,6 +34335,12 @@
       "module": "scifort_signal_waveforms_bridge",
       "procedure": "sweep_poly",
       "python": "signal_waveforms.sweep_poly"
+    },
+    {
+      "array_adapter": "scifort_signal_whittaker_whittaker_henderson",
+      "module": "scifort_signal_whittaker_bridge",
+      "procedure": "whittaker_henderson",
+      "python": "signal_whittaker.whittaker_henderson"
     },
     {
       "array_adapter": "scifort_signal_window_factory_get_window",

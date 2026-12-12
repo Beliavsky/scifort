@@ -1,0 +1,1706 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_spatial_bridge.f90",
+  "module": "scifort_signal_spatial_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_spatial",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_SPATIAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "order_real_int_1d": {
+      "symbol": "scifort_signal_spatial_order_real_int_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_int_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_int_2d": {
+      "symbol": "scifort_signal_spatial_order_real_int_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_int_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_int_3d": {
+      "symbol": "scifort_signal_spatial_order_real_int_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain3",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_int_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_real_1d": {
+      "symbol": "scifort_signal_spatial_order_real_real_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_real_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_real_2d": {
+      "symbol": "scifort_signal_spatial_order_real_real_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_real_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_real_3d": {
+      "symbol": "scifort_signal_spatial_order_real_real_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain3",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_real_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_logical_1d": {
+      "symbol": "scifort_signal_spatial_order_real_logical_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_logical_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_logical_2d": {
+      "symbol": "scifort_signal_spatial_order_real_logical_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_logical_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_real_logical_3d": {
+      "symbol": "scifort_signal_spatial_order_real_logical_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain3",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_real_logical_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_int_1d": {
+      "symbol": "scifort_signal_spatial_order_int_int_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_int_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_int_2d": {
+      "symbol": "scifort_signal_spatial_order_int_int_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_int_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_int_3d": {
+      "symbol": "scifort_signal_spatial_order_int_int_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain3",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_int_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_real_1d": {
+      "symbol": "scifort_signal_spatial_order_int_real_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_real_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_real_2d": {
+      "symbol": "scifort_signal_spatial_order_int_real_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_real_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_real_3d": {
+      "symbol": "scifort_signal_spatial_order_int_real_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain3",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_real_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_logical_1d": {
+      "symbol": "scifort_signal_spatial_order_int_logical_1d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_logical_1d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_logical_2d": {
+      "symbol": "scifort_signal_spatial_order_int_logical_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_logical_2d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "order_int_logical_3d": {
+      "symbol": "scifort_signal_spatial_order_int_logical_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x3",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain1",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain2",
+          "minimum": 0
+        },
+        {
+          "name": "n_domain3",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        },
+        {
+          "name": "n_value3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native order_int_logical_3d.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_real_real_real": {
+      "symbol": "scifort_signal_spatial_sep_real_real_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_real_real_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_real_real_complex": {
+      "symbol": "scifort_signal_spatial_sep_real_real_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_real_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_real_complex_real": {
+      "symbol": "scifort_signal_spatial_sep_real_complex_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_real_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_real_complex_complex": {
+      "symbol": "scifort_signal_spatial_sep_real_complex_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_real_complex_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_complex_real_real": {
+      "symbol": "scifort_signal_spatial_sep_complex_real_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_complex_real_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_complex_real_complex": {
+      "symbol": "scifort_signal_spatial_sep_complex_real_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_complex_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_complex_complex_real": {
+      "symbol": "scifort_signal_spatial_sep_complex_complex_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_complex_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_complex_complex_complex": {
+      "symbol": "scifort_signal_spatial_sep_complex_complex_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_complex_complex_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_int_real_real": {
+      "symbol": "scifort_signal_spatial_sep_int_real_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_int_real_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_int_real_complex": {
+      "symbol": "scifort_signal_spatial_sep_int_real_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_int_real_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_int_complex_real": {
+      "symbol": "scifort_signal_spatial_sep_int_complex_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_int_complex_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    },
+    "sep_int_complex_complex": {
+      "symbol": "scifort_signal_spatial_sep_int_complex_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hrow1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcol1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sep_int_complex_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "caller dimension or exact result extent",
+    "n_domain1": "caller dimension or exact result extent",
+    "n_value1": "caller dimension or exact result extent",
+    "n_x2": "caller dimension or exact result extent",
+    "n_domain2": "caller dimension or exact result extent",
+    "n_value2": "caller dimension or exact result extent",
+    "n_x3": "caller dimension or exact result extent",
+    "n_domain3": "caller dimension or exact result extent",
+    "n_value3": "caller dimension or exact result extent",
+    "n_hrow1": "caller dimension or exact result extent",
+    "n_hcol1": "caller dimension or exact result extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_spatial_generated.f90",
+    "header": "include/scifort_generated_signal_spatial.h",
+    "coverage": "bindings/cabi_config/signal_spatial_coverage.json",
+    "shape_documentation": "docs/signal_spatial_shapes.md"
+  }
+}

@@ -1,3 +1,15 @@
+## 2026-12-12 - Generated spatial, symmetric-IIR and Whittaker interfaces
+
+- Generate all 30 spatial-filter, eight symmetric-IIR and one Whittaker-Henderson
+  public numerical overloads, preserving native integer/real/complex behavior.
+- Add Python order/separable filters, first-/second-order symmetric filters and
+  weighted/fixed/REML smoothing with a named result containing samples and penalty.
+- Document constrained public/private array shapes and make reviewed call chains
+  recursive without changing numerical statements.
+- Check all 39 raw methods, five conveniences, error/convergence contracts,
+  independent dense smoothing solves, C11/C++11 clients, concurrency and three
+  native regression programs in checked and optimized builds.
+
 ## 2026-12-12 - Generated logical-array inputs
 
 - Add reviewed fixed-rank integer-to-logical input conversion to the forwarding

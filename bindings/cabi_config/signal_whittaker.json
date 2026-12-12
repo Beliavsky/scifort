@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_whittaker_bridge.f90",
+  "module": "scifort_signal_whittaker_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_whittaker",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_WHITTAKER_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "whittaker_henderson": {
+      "symbol": "scifort_signal_whittaker_whittaker_henderson",
+      "dimensions": [
+        {
+          "name": "n_signal1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native whittaker_henderson.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "signal": "observations, equally spaced",
+        "lamb": "nonnegative penalty, absent selects REML",
+        "order": "difference order, default 2",
+        "weights": "nonnegative weights; zero permits NaN",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "penalty": "supplied or REML-selected smoothing penalty",
+        "value_used1": "valid output sample count",
+        "has_lamb": "one when lamb is present",
+        "has_order": "one when order is present",
+        "has_weights": "one when weights is present"
+      },
+      "optional_scalars": {
+        "lamb": "has_lamb",
+        "order": "has_order"
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_signal1": "caller dimension or exact result extent",
+    "n_weights1": "caller dimension or exact result extent",
+    "n_value1": "caller dimension or exact result extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_whittaker_generated.f90",
+    "header": "include/scifort_generated_signal_whittaker.h",
+    "coverage": "bindings/cabi_config/signal_whittaker_coverage.json",
+    "shape_documentation": "docs/signal_whittaker_shapes.md"
+  }
+}

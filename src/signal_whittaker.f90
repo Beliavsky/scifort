@@ -25,11 +25,13 @@ module scifort_signal_whittaker
     public :: whittaker_henderson
 contains
 
-    function whittaker_henderson(signal, lamb, order, weights) result(out)
-        real(dp), intent(in) :: signal(:) !! observations, equally spaced
+    recursive function whittaker_henderson(signal, lamb, order, weights) result(out)
+        !! n=size(signal)>p; p is the difference order in 1..12 (default 2 at the public entry).
+        !! All weights have length n; finite nonnegative weights allow nonfinite observations only at zero weight.
+        real(dp), intent(in) :: signal(:) !! shape (n); observations, equally spaced
         real(dp), intent(in), optional :: lamb !! nonnegative penalty, absent selects REML
         integer, intent(in), optional :: order !! difference order, default 2
-        real(dp), intent(in), optional :: weights(:) !! nonnegative weights; zero permits NaN
+        real(dp), intent(in), optional :: weights(:) !! shape (n); nonnegative weights; zero permits NaN
         type(whittaker_result) :: out
         real(dp), allocatable :: w(:)
         real(dp) :: penalty, logdet
@@ -65,12 +67,15 @@ contains
         call solve_whittaker(signal,penalty,p,w,out%x,logdet,out%status)
     end function whittaker_henderson
 
-    subroutine solve_whittaker(signal,lamb,p,w,x,logdet,status)
-        real(dp), intent(in) :: signal(:) !! samples; nonfinite permitted at zero weight
+    recursive subroutine solve_whittaker(signal,lamb,p,w,x,logdet,status)
+        !! n=size(signal)>p; p is the difference order in 1..12 (default 2 at the public entry).
+        !! All weights have length n; finite nonnegative weights allow nonfinite observations only at zero weight.
+        !! x is allocated with length n on success and length zero on failure.
+        real(dp), intent(in) :: signal(:) !! shape (n); samples; nonfinite permitted at zero weight
         real(dp), intent(in) :: lamb !! penalty, nonnegative
         integer, intent(in) :: p !! difference order
-        real(dp), intent(in) :: w(:) !! observation weights
-        real(dp), allocatable, intent(out) :: x(:) !! solution
+        real(dp), intent(in) :: w(:) !! shape (n); observation weights
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n) on success, (0) on failure; solution
         real(dp), intent(out) :: logdet !! log determinant of W + lamb * D^T D
         integer, intent(out) :: status !! zero on success
         real(dp), allocatable :: band(:,:), rhs(:), coeff(:)
@@ -139,11 +144,13 @@ contains
         status = whittaker_status_success
     end subroutine solve_whittaker
 
-    real(dp) function reml_cost(log_lamb,signal,p,w) result(cost)
+    recursive real(dp) function reml_cost(log_lamb,signal,p,w) result(cost)
+        !! n=size(signal)>p; p is the difference order in 1..12 (default 2 at the public entry).
+        !! All weights have length n; finite nonnegative weights allow nonfinite observations only at zero weight.
         real(dp), intent(in) :: log_lamb !! natural logarithm of the penalty
-        real(dp), intent(in) :: signal(:) !! observed samples
+        real(dp), intent(in) :: signal(:) !! shape (n); observed samples
         integer, intent(in) :: p !! difference penalty order
-        real(dp), intent(in) :: w(:) !! observation weights
+        real(dp), intent(in) :: w(:) !! shape (n); observation weights
         real(dp), allocatable :: x(:), coeff(:)
         real(dp) :: lamb, logdet, residual, difference, r2
         integer :: i, j, k, n, status
@@ -179,10 +186,12 @@ contains
         if (.not. ieee_is_finite(cost)) cost = huge(1.0_dp)
     end function reml_cost
 
-    subroutine choose_penalty_reml(signal,p,w,lamb,status)
-        real(dp), intent(in) :: signal(:) !! observations
+    recursive subroutine choose_penalty_reml(signal,p,w,lamb,status)
+        !! n=size(signal)>p; p is the difference order in 1..12 (default 2 at the public entry).
+        !! All weights have length n; finite nonnegative weights allow nonfinite observations only at zero weight.
+        real(dp), intent(in) :: signal(:) !! shape (n); observations
         integer, intent(in) :: p !! finite difference order
-        real(dp), intent(in) :: w(:) !! case weights
+        real(dp), intent(in) :: w(:) !! shape (n); case weights
         real(dp), intent(out) :: lamb !! optimized smoothing parameter
         integer, intent(out) :: status !! zero on success
         integer, parameter :: ngrid = 33

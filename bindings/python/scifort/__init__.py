@@ -27,6 +27,7 @@ from ._czt import CZT_GROUPS, CZTPlan, ZoomFFTPlan
 from ._wavelets import WAVELET_GROUPS
 from ._extrema_design import EXTREMA_DESIGN_GROUPS
 from ._signal_splines import SIGNAL_SPLINE_GROUPS
+from ._spatial_filters import SPATIAL_FILTER_GROUPS, WhittakerResult
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -71,7 +72,7 @@ class Scifort(API):
         self.signal = Signal({name:getattr(self,name) for name in
             SIGNAL_GROUPS+SPECTRAL_GROUPS+MULTIDIM_SPECTRAL_GROUPS+INVERSE_STFT_GROUPS+
             STREAM_GROUPS+SHORT_TIME_FFT_GROUPS+CONVOLUTION_GROUPS+FILTERING_GROUPS+
-            UTILITY_GROUPS+DESIGN_GROUPS+STATE_GROUPS+FREQUENCY_GROUPS+SIGNAL_TOOL_GROUPS+CZT_GROUPS+WAVELET_GROUPS+EXTREMA_DESIGN_GROUPS+SIGNAL_SPLINE_GROUPS})
+            UTILITY_GROUPS+DESIGN_GROUPS+STATE_GROUPS+FREQUENCY_GROUPS+SIGNAL_TOOL_GROUPS+CZT_GROUPS+WAVELET_GROUPS+EXTREMA_DESIGN_GROUPS+SIGNAL_SPLINE_GROUPS+SPATIAL_FILTER_GROUPS})
         self.exponnorm = Exponnorm(self._library)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
@@ -163,7 +164,7 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
            'Scores', 'PowerTransforms', 'BinnedStatisticResult', 'ArrayResult', 'MultipleComparisonResult',
-           'PolePlacementResult', 'CZTPlan', 'ZoomFFTPlan', 'RandomState', 'GaussianKDE', 'QMCEngine',
+           'PolePlacementResult', 'WhittakerResult', 'CZTPlan', 'ZoomFFTPlan', 'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
            'ODEResult', 'DenseSolution']

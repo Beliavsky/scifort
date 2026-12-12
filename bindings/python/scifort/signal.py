@@ -8,6 +8,7 @@ from ._czt import ChirpTransforms
 from ._wavelets import Wavelets
 from ._extrema_design import ExtremaAndDesign
 from ._signal_splines import SignalSplines
+from ._spatial_filters import SpatialFilters
 from ._spectral import Spectral
 from ._inverse_stft import InverseSTFT
 from ._streaming import Streaming
@@ -122,7 +123,7 @@ for _name in ('boxcar','hann','hamming','blackman','bartlett','flattop','triang'
 del _name
 
 
-class Signal(Spectral,InverseSTFT,Streaming,ShortTimeTransforms,Convolution,Filtering,SignalUtilities,FilterDesign,StateSpace,LTIFrequency,SignalTools,ChirpTransforms,Wavelets,ExtremaAndDesign,SignalSplines):
+class Signal(Spectral,InverseSTFT,Streaming,ShortTimeTransforms,Convolution,Filtering,SignalUtilities,FilterDesign,StateSpace,LTIFrequency,SignalTools,ChirpTransforms,Wavelets,ExtremaAndDesign,SignalSplines,SpatialFilters):
     """Signal interfaces backed by reviewed generated groups."""
     def __init__(self,groups):
         self.windows=Windows(groups)

@@ -186,6 +186,8 @@ Never trade away correctness or provenance merely to add more functions.
   bridges also opt into the prototype.
   Reviewed one-/two-dimensional signal-spline coefficient, evaluation, grid and
   symmetric-IIR bridge procedures also opt into the prototype.
+  Reviewed spatial order/separable filters, SciPy-style symmetric-IIR and
+  Whittaker-Henderson result bridges also opt into the prototype.
   Reviewed matrix-free ID/SVD capacity bridges and dense/operator spectral-norm
   and randomized-rank estimator procedures also opt into the prototype.
   Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan

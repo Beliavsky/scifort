@@ -1,0 +1,919 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spatial.f90",
+  "native_module": "scifort_signal_spatial",
+  "module": "scifort_signal_spatial_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "order_real_int_1d",
+      "target": "order_filter",
+      "description": "Forward native order_real_int_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_int_1d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_int_2d",
+      "target": "order_filter",
+      "description": "Forward native order_real_int_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_int_2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_int_3d",
+      "target": "order_filter",
+      "description": "Forward native order_real_int_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_int_3d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_real_1d",
+      "target": "order_filter",
+      "description": "Forward native order_real_real_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_real_1d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_real_2d",
+      "target": "order_filter",
+      "description": "Forward native order_real_real_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_real_2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_real_3d",
+      "target": "order_filter",
+      "description": "Forward native order_real_real_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_real_3d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_logical_1d",
+      "target": "order_filter",
+      "description": "Forward native order_real_logical_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_logical_1d",
+      "logical_array_inputs": {
+        "domain": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_logical_2d",
+      "target": "order_filter",
+      "description": "Forward native order_real_logical_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_logical_2d",
+      "logical_array_inputs": {
+        "domain": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "order_real_logical_3d",
+      "target": "order_filter",
+      "description": "Forward native order_real_logical_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_real_logical_3d",
+      "logical_array_inputs": {
+        "domain": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_int_1d",
+      "target": "order_filter",
+      "description": "Forward native order_int_int_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_int_1d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_int_2d",
+      "target": "order_filter",
+      "description": "Forward native order_int_int_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_int_2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_int_3d",
+      "target": "order_filter",
+      "description": "Forward native order_int_int_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_int_3d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_real_1d",
+      "target": "order_filter",
+      "description": "Forward native order_int_real_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_real_1d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_real_2d",
+      "target": "order_filter",
+      "description": "Forward native order_int_real_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_real_2d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_real_3d",
+      "target": "order_filter",
+      "description": "Forward native order_int_real_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "nonzero/true domain footprint",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_real_3d",
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_logical_1d",
+      "target": "order_filter",
+      "description": "Forward native order_int_logical_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "domain": [
+          "n_domain1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_logical_1d",
+      "logical_array_inputs": {
+        "domain": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_logical_2d",
+      "target": "order_filter",
+      "description": "Forward native order_int_logical_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_logical_2d",
+      "logical_array_inputs": {
+        "domain": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "order_int_logical_3d",
+      "target": "order_filter",
+      "description": "Forward native order_int_logical_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2",
+          "n_x3"
+        ],
+        "domain": [
+          "n_domain1",
+          "n_domain2",
+          "n_domain3"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2",
+          "n_value3"
+        ]
+      },
+      "argument_docs": {
+        "x": "input signal",
+        "domain": "footprint encoded as 0 false or 1 true; other codes are invalid",
+        "rank": "zero-based order statistic",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "order_int_logical_3d",
+      "logical_array_inputs": {
+        "domain": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_real_real_real",
+      "target": "sepfir2d",
+      "description": "Forward native sep_real_real_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_real_real_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_real_real_complex",
+      "target": "sepfir2d",
+      "description": "Forward native sep_real_real_complex.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_real_real_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_real_complex_real",
+      "target": "sepfir2d",
+      "description": "Forward native sep_real_complex_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_real_complex_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_real_complex_complex",
+      "target": "sepfir2d",
+      "description": "Forward native sep_real_complex_complex.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_real_complex_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_complex_real_real",
+      "target": "sepfir2d",
+      "description": "Forward native sep_complex_real_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_complex_real_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_complex_real_complex",
+      "target": "sepfir2d",
+      "description": "Forward native sep_complex_real_complex.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_complex_real_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_complex_complex_real",
+      "target": "sepfir2d",
+      "description": "Forward native sep_complex_complex_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_complex_complex_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_complex_complex_complex",
+      "target": "sepfir2d",
+      "description": "Forward native sep_complex_complex_complex.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_complex_complex_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_int_real_real",
+      "target": "sepfir2d",
+      "description": "Forward native sep_int_real_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_int_real_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_int_real_complex",
+      "target": "sepfir2d",
+      "description": "Forward native sep_int_real_complex.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_int_real_complex",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_int_complex_real",
+      "target": "sepfir2d",
+      "description": "Forward native sep_int_complex_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_int_complex_real",
+      "result_argument": "value"
+    },
+    {
+      "name": "sep_int_complex_complex",
+      "target": "sepfir2d",
+      "description": "Forward native sep_int_complex_complex.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "hrow": [
+          "n_hrow1"
+        ],
+        "hcol": [
+          "n_hcol1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image",
+        "hrow": "horizontal FIR coefficients",
+        "hcol": "vertical FIR coefficients",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success"
+      },
+      "specific": "sep_int_complex_complex",
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/signal_spatial_bridge.f90"
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_whittaker.f90",
+  "native_module": "scifort_signal_whittaker",
+  "module": "scifort_signal_whittaker_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "whittaker_henderson",
+      "target": "whittaker_henderson",
+      "description": "Forward native whittaker_henderson.",
+      "shapes": {
+        "signal": [
+          "n_signal1"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "signal": "observations, equally spaced",
+        "lamb": "nonnegative penalty, absent selects REML",
+        "order": "difference order, default 2",
+        "weights": "nonnegative weights; zero permits NaN",
+        "status": "zero success; native validation/convergence 1/2; transport/shape 9; allocation 8",
+        "value": "filtered samples; result retains input shape on success",
+        "penalty": "supplied or REML-selected smoothing penalty",
+        "value_used1": "valid output sample count"
+      },
+      "result_record": {
+        "source": "src/signal_whittaker.f90",
+        "module": "scifort_signal_whittaker",
+        "type": "whittaker_result",
+        "status": "status",
+        "fields": {
+          "x": {
+            "argument": "value",
+            "sizes": [
+              "value_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "lamb": {
+            "argument": "penalty",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_whittaker_bridge.f90"
+}

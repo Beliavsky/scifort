@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+[Spatial, symmetric-IIR and Whittaker-Henderson interfaces](../../docs/spatial_filter_c_api.md)
+cover 39 raw methods and five Python conveniences, including logical footprints,
+mixed real/complex FIR filters, convergence statuses and weighted/REML smoothing.
+
 The [signal-spline interfaces](../../docs/signal_spline_c_api.md) add all 36
 native real/complex coefficient, evaluation/grid, filtering and symmetric-IIR
 methods, with 13 conveniences and explicit 1D/2D coordinate conventions.
