@@ -12,6 +12,7 @@ import generation_cache
 import forward_array_functions
 import forward_allocated_callbacks
 import forward_predicates
+import forward_array_subroutines
 
 
 def describe(node,args):
@@ -40,10 +41,10 @@ def prepare(rules,args,node,tree,config,root):
         name=arg['name']
         if name not in rules:continue
         rule=rules[name]
-        if isinstance(rule,dict) and rule.get('mode') in ('array_function','allocated_array_function','pure_predicate'):
+        if isinstance(rule,dict) and rule.get('mode') in ('array_function','allocated_array_function','pure_predicate','array_subroutine'):
             helper={'array_function':forward_array_functions,
                     'allocated_array_function':forward_allocated_callbacks,
-                    'pure_predicate':forward_predicates}[rule['mode']]
+                    'pure_predicate':forward_predicates,'array_subroutine':forward_array_subroutines}[rule['mode']]
             function=helper.prepare(rule,arg,tree,imports,config,root)
             for key,value in function['interfaces'].items():
                 if key in interfaces and interfaces[key]!=value:raise ValueError('callback interfaces collide')
@@ -132,7 +133,7 @@ def prepare(rules,args,node,tree,config,root):
             '                return','            end if',
             '            call '+name+'(fb_values,fb_output)',
             '            fb_values=fb_output','        end subroutine '+adapter]
-    if rules:
+    if adapters:
         declarations=['        integer :: fb_callback_failure',*declarations]
         initialize=['        fb_callback_failure=0',*initialize]
     return dict(interfaces=interfaces,adapters=adapters,actuals=actuals,

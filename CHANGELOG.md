@@ -1,3 +1,13 @@
+## 2026-12-12 - Integer-coordinate callback foundation for ND splines
+
+- Extend multiple-array callbacks with read-only default-integer inputs using
+  C-int buffers and independent real/complex result shapes.
+- Add reviewed direct forwarding of synchronous heterogeneous-array subroutines;
+  validate native interfaces and retain existing callback error/exception frames.
+- Check ranks 1/2/3, noncontiguous and empty inputs, independent output extents,
+  protected complex outputs, reentry and concurrency with checked/optimized
+  C11/C++11/Python clients. ND-spline integration remains in progress.
+
 ## 2026-12-12 - Independent rank-dispatch foundation for ND splines
 
 - Add one independently ranked numeric array alongside related-rank arrays,

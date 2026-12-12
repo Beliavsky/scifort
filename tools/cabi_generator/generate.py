@@ -298,6 +298,9 @@ def _generate(config, root):
         lines[3] = lines[3].replace('c_double,', 'c_double, c_int32_t,', 1)
     lines += explicit_arrays.module_imports(array_entries, symbols | {module})
     lines += ["    implicit none", "    private"]
+    if any(rule.get('signature')=='arrays_to_arrays' and any(v['category']=='integer' for v in rule['arguments'])
+           for entry in array_entries for rule in entry.get('callbacks',{}).values()):
+        lines+=['    integer, parameter :: cg_callback_integer_kind_guard=1/merge(1,0,kind(0)==c_int)']
     if any('kind' in entry['args'] for entry in array_entries):
         # A native argument named kind hides the intrinsic inside its adapter.
         lines.append('    integer, parameter :: cg_default_integer_kind=kind(0)')

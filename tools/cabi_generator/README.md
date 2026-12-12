@@ -1,5 +1,47 @@
 # C ABI generator prototype
 
+## Integer-coordinate callback forwarding
+
+`arrays_to_arrays` now permits required default-integer **input** arrays, alongside
+real/complex inputs and outputs. Integer outputs remain unsupported. Integer
+buffers use `const int *`; default Fortran integer must have the `c_int` kind,
+enforced by a generated module constant. Other callbacks retain their existing
+ABI. Python receives independent read-only `np.intc` copies with the native
+logical shape; input/output shapes need not be equal.
+
+A forwarding entry can directly forward a reviewed array subroutine:
+
+```json
+"callback_adapters": {
+  "mapping": {
+    "mode": "array_subroutine",
+    "source": "src/provider.f90",
+    "module": "native_provider",
+    "interface": "coordinate_map",
+    "lifetime": "call",
+    "arguments": [
+      {"category": "integer", "rank": 2, "intent": "in"},
+      {"category": "real", "rank": 2, "intent": "out"}
+    ]
+  }
+}
+```
+
+The generator checks the exact native abstract interface and emits an equivalent
+local interface, with argument ranks/categories/intents preserved. This mode
+requires a non-pure required procedure, 2..8 required rank-one through rank-three
+array arguments, both input and output arrays, and synchronous call lifetime.
+There is no numerical adapter or shape inference. The C manifest separately
+selects `arrays_to_arrays` and the same ordered argument records. It supplies
+the context, error status and normal output-publication policy. Foreign errors
+and Python exceptions use the existing invocation frame; integer transport does
+not introduce global callback state.
+
+`test_integer_array_callbacks.py` covers real/complex results, ranks 1/2/3,
+different input/output extents, native noncontiguous views, empty integer inputs,
+read-only Python copies, failures with protected complex outputs, reentry,
+concurrent calls and checked/optimized strict C11/C++11/Python clients.
+
 ## Independently ranked arrays
 
 A `rank_dispatch` policy may select one additional required numeric array with
@@ -4089,7 +4131,7 @@ build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_
 
 `arrays_to_arrays` describes a synchronous non-pure abstract subroutine with
 2..8 assumed-shape array arguments. Each reviewed argument record specifies
-`category` (`real` or `complex`), `rank` (1..3) and `intent` (`in` or `out`), in
+`category` (`real`, `complex`, or input-only `integer`), `rank` (1..3) and `intent` (`in` or `out`), in
 native dummy-argument order. Both inputs and outputs are required; `inout`,
 optional arrays, scalars and derived types are excluded from this protocol.
 The native argument category, rank and intent must match every record exactly.
@@ -4126,7 +4168,8 @@ checked and optimized builds.
 
 Every array contributes one C `int` per logical axis followed by its buffer
 pointer; a borrowed `void *context` follows the last array. The callback returns
-an integer status. Inputs use `const double *`, outputs `double *`; complex
+an integer status. Real/complex inputs use `const double *`, integer inputs
+`const int *`, and outputs `double *`; complex
 elements use consecutive real/imaginary double pairs in column-major order.
 Native descriptors and native complex layouts never cross the interface. Axis
 and component counts are checked before narrowing to C int or packing storage.

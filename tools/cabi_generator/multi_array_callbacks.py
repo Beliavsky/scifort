@@ -16,10 +16,11 @@ def arguments(rule):
         raise ValueError('array callbacks need 2..8 reviewed argument records')
     for value in values:
         if (not isinstance(value,dict) or set(value)!={'category','rank','intent'}
-                or value['category'] not in ('real','complex')
+                or value['category'] not in ('real','complex','integer')
                 or type(value['rank']) is not int or value['rank'] not in (1,2,3)
-                or value['intent'] not in ('in','out')):
-            raise ValueError('callback arrays require real/complex category, rank 1..3 and in/out intent')
+                or value['intent'] not in ('in','out')
+                or value['category']=='integer' and value['intent']!='in'):
+            raise ValueError('callback arrays require real/complex in/out or integer input, rank 1..3')
     if {value['intent'] for value in values}!={'in','out'}:
         raise ValueError('array callbacks need both input and output arrays')
     return values
@@ -57,7 +58,7 @@ def validate(rule,module,kind):
     for name,value in zip(names,values):
         if name not in declared:raise ValueError('explicit callback argument declarations required')
         dtype,attrs,entity=declared[name];shape=entity.items[1]
-        if (str(dtype).lower().replace(' ','').replace('kind=','')!=f"{value['category']}({kind})"
+        if (str(dtype).lower().replace(' ','').replace('kind=','')!=native_type(value['category'],kind)
                 or attrs!={f"intent({value['intent']})"} or any(entity.items[2:])
                 or not isinstance(shape,F.Assumed_Shape_Spec_List) or len(shape.items)!=value['rank']
                 or any(str(s)!=':' for s in shape.items)):
@@ -67,12 +68,16 @@ def validate(rule,module,kind):
 def c_parameters(rule):
     params=[]
     for value in arguments(rule):
-        params += ['int']*value['rank']+['const double *' if value['intent']=='in' else 'double *']
+        base='int' if value['category']=='integer' else 'double'
+        params += ['int']*value['rank']+[('const ' if value['intent']=='in' else '')+base+' *']
     return ', '.join(params+['void *'])
 
 
 def tag(rule):
     return 'multi'+''.join(v['category'][0]+str(v['rank'])+v['intent'][-1] for v in arguments(rule))
+
+
+def native_type(category,kind):return 'integer' if category=='integer' else category+'('+kind+')'
 
 
 def declaration(signature,function,rule):
@@ -82,7 +87,8 @@ def declaration(signature,function,rule):
         args.append(','.join(dims+[name]))
         declarations += [f'                integer(c_int), value, intent(in) :: {d} !! logical extent, >=0'
                          for d in dims]
-        declarations += [f"                real(c_double), intent({value['intent']}) :: {name}(*) "
+        transport='integer(c_int)' if value['category']=='integer' else 'real(c_double)'
+        declarations += [f"                {transport}, intent({value['intent']}) :: {name}(*) "
                          '!! borrowed elements; complex uses component pairs']
     return ['        abstract interface',f'            function {signature}( &',
             *[f'                {a}, &' for a in args],
@@ -101,7 +107,7 @@ def adapter(name,function,rule):
     parameters=names+([status] if status else [])
     lines=[f"        recursive subroutine {name}({','.join(parameters)})"]
     for arg,value in zip(names,values):
-        lines += [f"            {value['category']}(cg_kind), intent({value['intent']}) :: "
+        lines += [f"            {native_type(value['category'],'cg_kind')}, intent({value['intent']}) :: "
                   f"{arg}({','.join([':']*value['rank'])}) !! unrestricted array extents"]
     if status:lines += [f'            integer, intent(out) :: {status} !! native callback outcome; zero on success']
     lines += ['            integer(c_int) :: cg_status']
@@ -155,7 +161,7 @@ def nullable_declaration(signature,pointer,rule):
            '                import cg_kind','                implicit none']
     for name,value in zip(names,values):
         dimensions=','.join(':' for _ in range(value['rank']))
-        lines+=['                '+value['category']+'(cg_kind), intent('+value['intent']+') :: '+
+        lines+=['                '+native_type(value['category'],'cg_kind')+', intent('+value['intent']+') :: '+
                 name+'('+dimensions+') !! unrestricted callback extents']
     if status:lines+=['                integer, intent(out) :: '+status+' !! native callback outcome']
     return lines+['            end subroutine','        end interface',
