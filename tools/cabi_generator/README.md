@@ -1,5 +1,29 @@
 # C ABI generator prototype
 
+## Reviewed unlimited polymorphic numeric inputs
+
+A forwarding entry can specialize native `class(*), intent(in)` inputs using
+`"polymorphic_inputs": {"a": "real", "b": "complex", "count": "integer"}`.
+Real and complex inputs use the configured working kind; integers use the
+native default integer kind and the existing checked integer transport.
+The bridge declares concrete numeric dummies and calls the original native
+procedure. The compiler constructs any class descriptor inside Fortran;
+no class layout or descriptor crosses the C boundary.
+
+This opt-in accepts scalars and assumed-shape arrays of fixed rank 1..15,
+including optional inputs and contiguous arrays. Assumed-rank inputs, explicit
+bounds, ownership attributes, output/inout arguments, and derived classes are
+rejected. Configure C optional-array/scalar presence policies separately.
+Presence branches omit absent actual arguments, including present-but-empty
+array distinctions. At most four optional inputs requiring these branches are
+supported per entry. Native type-selection behavior and shape requirements
+remain the consuming project's responsibility; the generator does not infer
+which dynamic types a numerical implementation supports.
+
+`test_forward_polymorphic.py` uses an independent compiled provider with real,
+complex and integer specializations, optional scalars, all four-array presence
+combinations, empty arrays, rank-fifteen inputs, and concurrent C/Python calls.
+
 ## Required Python inputs after optional inputs
 
 Fortran permits required inputs after optional inputs. A consuming Python policy

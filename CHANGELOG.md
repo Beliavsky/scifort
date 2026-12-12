@@ -1,3 +1,11 @@
+## 2026-12-12 - Generator numeric polymorphic input specializations
+
+- Add reviewed real, complex and integer specializations for native unlimited
+  polymorphic input arguments without exposing Fortran descriptors through C.
+- Preserve optional input absence and present-empty arrays using generated
+  presence branches; reject unsupported ownership and rank declarations.
+- Add independent checked/optimized C, C++ and Python integration tests.
+
 ## 2026-12-12 - Generated analog response and bilinear interfaces
 
 - Generate 18 C/Python methods for analog responses, automatic frequency grids,

@@ -27,6 +27,7 @@ import fortran_lines
 import forward_properties
 import forward_character
 import forward_dispatch
+import forward_polymorphic
 
 
 def comment(value):
@@ -74,7 +75,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -113,6 +114,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if not arg['optional'] or ('intent(in)' not in arg['attributes'] and not arg.get('_procedure')) or arg['name']==config['status_argument']:
             raise ValueError('only native optional data/procedure inputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
+    args=forward_polymorphic.prepare(entry,args,config['kind_name'])
     owned=entry.get('owned_arguments',{})
     if 'owned_arguments' in entry and not owned:
         raise ValueError('owned_arguments must review native object inputs')
@@ -419,12 +421,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                     actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else native_actuals.get(n,n)
                     lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
-    elif (function or record or capacity['actuals']) and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
-        optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
+    elif (function or record or capacity['actuals'] or entry.get('polymorphic_inputs')) and any(a['optional'] and (a['rank'] or a['name'] in entry.get('polymorphic_inputs',{})) for a in args if a['name'] in names):
+        optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and (a['rank'] or a['name'] in entry.get('polymorphic_inputs',{}))]
         if len(optional_arrays)>4:
-            raise ValueError('allocated-result forwarding supports at most four optional array inputs')
-        # Never construct a descriptor for an absent array at an allocated-result
-        # call. This also avoids a gfortran 17 -ftrapv null-descriptor read.
+            raise ValueError('presence-branch forwarding supports at most four optional inputs')
+        # Omit absent actuals before constructing native array/class descriptors.
+        # This also avoids a gfortran 17 -ftrapv null-descriptor read.
         def branch(index,selected,indent):
             if index==len(optional_arrays):
                 if not selected:return [indent+call+')']
