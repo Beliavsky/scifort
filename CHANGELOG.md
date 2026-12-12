@@ -1,3 +1,12 @@
+## 2026-12-12 - Generated scalar precondition checks
+
+- Add reviewed finite/exclusive-bound/magnitude/nonzero-sine guards for required
+  working-kind real scalar inputs, without changing native numerical code.
+- Reject unsafe calls before native execution and reject nonnumeric, nonfinite
+  or collapsed bound policies.
+- Add checked/optimized C11/C++11/Python endpoint, NaN/infinity, protected-output
+  and concurrent-call regression checks.
+
 ## 2026-12-12 - Generated relative-extrema and FIR-design interfaces
 
 - Generate all six relative-extrema procedures, both 2D FIR overloads and Remez,

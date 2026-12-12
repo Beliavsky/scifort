@@ -1,5 +1,33 @@
 # C ABI generator prototype
 
+## Required scalar preconditions
+
+A forwarding entry may review `scalar_limits` for required working-kind real
+scalar inputs. Every selected argument requires `"finite": true`; optional
+rules are `minimum_exclusive`, `maximum_exclusive`, `absolute` and
+`nonzero_sine`. For example:
+
+```json
+"scalar_limits": {
+  "pole": {"finite": true, "absolute": true, "minimum_exclusive": 0, "maximum_exclusive": 1},
+  "angle": {"finite": true, "nonzero_sine": true},
+  "gain": {"finite": true}
+}
+```
+
+Bounds are finite numeric constants, not executable expressions; boolean bounds
+and bounds that collapse to an empty binary64 interval are rejected. `absolute`
+applies bounds to the magnitude. `nonzero_sine` checks `sin(argument) /= 0` after
+the finite check. The generated module imports `ieee_is_finite` once and rejects
+failed checks with the configured invalid status before native execution.
+Existing output initialization/publication rules remain authoritative. The
+native API and numerical body are unchanged. Optional scalars, integers, array
+arguments and computed user expressions are outside this initial protocol.
+
+`test_forward_scalar_limits.py` verifies policy rejection, unsafe native-call
+prevention, endpoint/NaN/infinity handling, protected complex outputs and
+concurrency with checked/optimized Fortran, strict C11/C++11 and Python clients.
+
 ## Pure predicates and logical rank outputs
 
 A forwarding callback may use `mode: "pure_predicate"`, with reviewed `source`,
