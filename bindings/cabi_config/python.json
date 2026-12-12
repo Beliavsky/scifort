@@ -32016,6 +32016,306 @@
           "n_out_poles1": 0
         }
       }
+    },
+    "signal_state_space": {
+      "manifests": [
+        "bindings/cabi_config/signal_state_space.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "tf2ss_real": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "tf2ss_complex": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "tf2ss_real_multi": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "tf2ss_complex_multi": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "ss2tf_real": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "ss2tf_complex": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "zpk2ss_real": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "zpk2ss_real_complex_gain": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "zpk2ss_complex_real_gain": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "zpk2ss_complex": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "ss2zpk_real": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "ss2zpk_complex": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
+    },
+    "signal_tf_normalize": {
+      "manifests": [
+        "bindings/cabi_config/signal_tf_normalize.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "normalize_rr": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_cc": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_rc": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_cr": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_rr2": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_cc2": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_rc2": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "normalize_cr2": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        }
+      }
+    },
+    "signal_abcd_normalize": {
+      "manifests": [
+        "bindings/cabi_config/signal_abcd_normalize.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "abcd_normalize_real": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "abcd_normalize_complex": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "abcd_normalize_integer": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        }
+      },
+      "dimension_defaults": {
+        "abcd_normalize_real": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        },
+        "abcd_normalize_complex": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        },
+        "abcd_normalize_integer": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0
+        }
+      }
+    },
+    "signal_matrix_exp": {
+      "manifests": [
+        "bindings/cabi_config/signal_matrix_exp.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "matrix_exp_pade": {
+          "n_exp_matrix1": 0,
+          "n_exp_matrix2": 0
+        }
+      }
+    },
+    "signal_cont2discrete": {
+      "manifests": [
+        "bindings/cabi_config/signal_cont2discrete.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cont2discrete_ss_real": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "cont2discrete_ss_complex": {
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "cont2discrete_tf_real": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "cont2discrete_tf_complex": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "cont2discrete_tf_real_multi": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "cont2discrete_tf_complex_multi": {
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_a1": 0
+        },
+        "cont2discrete_zpk_real": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "cont2discrete_zpk_complex": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "cont2discrete_zpk_real_complex_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "cont2discrete_zpk_complex_real_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

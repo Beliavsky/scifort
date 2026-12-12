@@ -1,0 +1,753 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_cc2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_cc2"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_cr2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_cr2"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_rc2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_rc2"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_rr"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_trimmed",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normalize_rr2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_tf_normalize_normalize_rr2"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/signal_tf_normalize_bridge.f90",
+  "source_sha256": "8eaf95ed765208f3663c8b2ce17bef7a89a301b12e20d9e824c0b7eed0461d6f"
+}

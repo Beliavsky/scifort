@@ -24,79 +24,97 @@ module scifort_signal_tf_normalize
     public :: normalize
 contains
 
-    pure logical function is_finite(z) result(ok)
+    recursive pure logical function is_finite(z) result(ok)
         complex(dp), intent(in) :: z(:) !! complex vector
         ok = all(ieee_is_finite(real(z,dp))) .and. all(ieee_is_finite(aimag(z)))
     end function is_finite
 
-    function normalize_rr(b,a) result(out)
-        real(dp), intent(in) :: b(:) !! real numerator coefficients
-        real(dp), intent(in) :: a(:) !! real denominator coefficients
+    recursive function normalize_rr(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nb=size(b)>=1.
+        real(dp), intent(in) :: b(:) !! shape (nb); real numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); real denominator coefficients
         type(normalized_tf_result) :: out
         complex(dp) :: rows(1,size(b))
         rows(1,:) = cmplx(b,0.0_dp,dp)
         out = normalize_internal(rows,cmplx(a,0.0_dp,dp))
     end function normalize_rr
 
-    function normalize_cc(b,a) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function normalize_cc(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nb=size(b)>=1.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         type(normalized_tf_result) :: out
         complex(dp) :: rows(1,size(b))
         rows(1,:) = b
         out = normalize_internal(rows,a)
     end function normalize_cc
 
-    function normalize_rr2(b,a) result(out)
-        real(dp), intent(in) :: b(:,:) !! numerator coefficients, per output row
-        real(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function normalize_rr2(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        real(dp), intent(in) :: b(:,:) !! shape (nout,nb); numerator coefficients, per output row
+        real(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         type(normalized_tf_result) :: out
         out = normalize_internal(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp))
     end function normalize_rr2
 
-    function normalize_cc2(b,a) result(out)
-        complex(dp), intent(in) :: b(:,:) !! numerator coefficients, per output row
-        complex(dp), intent(in) :: a(:) !! denominator coefficients
+    recursive function normalize_cc2(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        complex(dp), intent(in) :: b(:,:) !! shape (nout,nb); numerator coefficients, per output row
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator coefficients
         type(normalized_tf_result) :: out
         out = normalize_internal(b,a)
     end function normalize_cc2
 
 
-    function normalize_rc(b,a) result(out)
-        real(dp), intent(in) :: b(:) !! real numerator coefficients
-        complex(dp), intent(in) :: a(:) !! complex denominator coefficients
+    recursive function normalize_rc(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nb=size(b)>=1.
+        real(dp), intent(in) :: b(:) !! shape (nb); real numerator coefficients
+        complex(dp), intent(in) :: a(:) !! shape (na); complex denominator coefficients
         type(normalized_tf_result) :: out
         complex(dp) :: rows(1,size(b))
         rows(1,:) = cmplx(b,0.0_dp,dp)
         out = normalize_internal(rows,a)
     end function normalize_rc
 
-    function normalize_cr(b,a) result(out)
-        complex(dp), intent(in) :: b(:) !! complex numerator coefficients
-        real(dp), intent(in) :: a(:) !! real denominator coefficients
+    recursive function normalize_cr(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nb=size(b)>=1.
+        complex(dp), intent(in) :: b(:) !! shape (nb); complex numerator coefficients
+        real(dp), intent(in) :: a(:) !! shape (na); real denominator coefficients
         type(normalized_tf_result) :: out
         complex(dp) :: rows(1,size(b))
         rows(1,:) = b
         out = normalize_internal(rows,cmplx(a,0.0_dp,dp))
     end function normalize_cr
 
-    function normalize_rc2(b,a) result(out)
-        real(dp), intent(in) :: b(:,:) !! real numerator polynomials per row
-        complex(dp), intent(in) :: a(:) !! complex denominator
+    recursive function normalize_rc2(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        real(dp), intent(in) :: b(:,:) !! shape (nout,nb); real numerator polynomials per row
+        complex(dp), intent(in) :: a(:) !! shape (na); complex denominator
         type(normalized_tf_result) :: out
         out = normalize_internal(cmplx(b,0.0_dp,dp),a)
     end function normalize_rc2
 
-    function normalize_cr2(b,a) result(out)
-        complex(dp), intent(in) :: b(:,:) !! complex numerator polynomials per row
-        real(dp), intent(in) :: a(:) !! real denominator
+    recursive function normalize_cr2(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        complex(dp), intent(in) :: b(:,:) !! shape (nout,nb); complex numerator polynomials per row
+        real(dp), intent(in) :: a(:) !! shape (na); real denominator
         type(normalized_tf_result) :: out
         out = normalize_internal(b,cmplx(a,0.0_dp,dp))
     end function normalize_cr2
 
-    function normalize_internal(b,a) result(out)
-        complex(dp), intent(in) :: b(:,:) !! numerator rows
-        complex(dp), intent(in) :: a(:) !! denominator
+    recursive function normalize_internal(b,a) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        complex(dp), intent(in) :: b(:,:) !! shape (nout,nb); numerator rows
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator
         type(normalized_tf_result) :: out
         integer :: i, start, trim_count
         complex(dp) :: lead

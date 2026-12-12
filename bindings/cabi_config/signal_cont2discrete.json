@@ -1,0 +1,959 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_cont2discrete_bridge.f90",
+  "module": "scifort_signal_cont2discrete_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_cont2discrete",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_CONT2DISCRETE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "cont2discrete_ss_real": {
+      "symbol": "scifort_signal_cont2discrete_ss_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "continuous state matrix",
+        "b": "continuous input matrix",
+        "c": "continuous output matrix",
+        "d": "continuous feedthrough matrix",
+        "dt": "positive sampling interval",
+        "method": "zoh (default), foh, gbt, bilinear, euler, backward_diff, impulse",
+        "alpha": "gbt weight, in [0,1]",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_ss_complex": {
+      "symbol": "scifort_signal_cont2discrete_ss_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "continuous state matrix, (n,n)",
+        "b": "input matrix, (n,nin)",
+        "c": "output matrix, (nout,n)",
+        "d": "feedthrough matrix, (nout,nin)",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_tf_real": {
+      "symbol": "scifort_signal_cont2discrete_tf_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator, descending powers of s",
+        "a": "denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_tf_complex": {
+      "symbol": "scifort_signal_cont2discrete_tf_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator, descending powers of s",
+        "a": "denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_tf_real_multi": {
+      "symbol": "scifort_signal_cont2discrete_tf_real_multi",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator rows for single-input/multiple-output system",
+        "a": "common denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_tf_complex_multi": {
+      "symbol": "scifort_signal_cont2discrete_tf_complex_multi",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator rows for single-input/multiple-output system",
+        "a": "common denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_zpk_real": {
+      "symbol": "scifort_signal_cont2discrete_zpk_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_zpk_complex": {
+      "symbol": "scifort_signal_cont2discrete_zpk_complex",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_zpk_real_complex_gain": {
+      "symbol": "scifort_signal_cont2discrete_zpk_real_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "complex analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    },
+    "cont2discrete_zpk_complex_real_gain": {
+      "symbol": "scifort_signal_cont2discrete_zpk_complex_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cont2discrete_zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_method": "zero absent; one present",
+        "has_alpha": "zero absent; one present"
+      },
+      "character_inputs": {
+        "method": {
+          "zoh": 0,
+          "foh": 1,
+          "gbt": 2,
+          "bilinear": 3,
+          "tustin": 4,
+          "euler": 5,
+          "forward_diff": 6,
+          "backward_diff": 7,
+          "impulse": 8
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "alpha": "has_alpha"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_a1": "caller buffer extent",
+    "n_a2": "caller buffer extent",
+    "n_b1": "caller buffer extent",
+    "n_b2": "caller buffer extent",
+    "n_c1": "caller buffer extent",
+    "n_c2": "caller buffer extent",
+    "n_d1": "caller buffer extent",
+    "n_d2": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_out_a2": "caller buffer extent",
+    "n_out_b1": "caller buffer extent",
+    "n_out_b2": "caller buffer extent",
+    "n_out_c1": "caller buffer extent",
+    "n_out_c2": "caller buffer extent",
+    "n_out_d1": "caller buffer extent",
+    "n_out_d2": "caller buffer extent",
+    "n_z1": "caller buffer extent",
+    "n_p1": "caller buffer extent",
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_cont2discrete_generated.f90",
+    "header": "include/scifort_generated_signal_cont2discrete.h",
+    "coverage": "bindings/cabi_config/signal_cont2discrete_coverage.json",
+    "shape_documentation": "docs/signal_cont2discrete_shapes.md"
+  }
+}

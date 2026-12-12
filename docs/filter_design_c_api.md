@@ -26,6 +26,8 @@ The 56 convenience methods under `api.signal` choose capacities, validate Python
 and return cropped, independently owned arrays or tuples.
 The [analog-response guide](analog_response_c_api.md) describes analog grids,
 bilinear maps, elliptic prototypes and the separate polynomial-root success flag.
+The [state-space guide](state_space_c_api.md) covers TF/SS/ZPK conversions,
+coefficient and ABCD normalization, and discretization.
 
 ## Python convenience methods
 

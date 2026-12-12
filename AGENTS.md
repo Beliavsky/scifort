@@ -219,6 +219,8 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed filter-design, analog-prototype, frequency-response/transform and
   TF/ZPK/SOS conversion bridge procedures also opt into the prototype.
   Reviewed analog-frequency-grid and polynomial-root capacity bridges also opt in.
+  Reviewed state-space, transfer-function/ABCD normalization, continuous-to-discrete
+  and matrix-exponential bridges also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

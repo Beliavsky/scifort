@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Windows, spectra and inverse transforms through generated numeric interfaces."""
 import numpy as np
+from ._state_space import StateSpace
 from ._spectral import Spectral
 from ._inverse_stft import InverseSTFT
 from ._streaming import Streaming
@@ -115,7 +116,7 @@ for _name in ('boxcar','hann','hamming','blackman','bartlett','flattop','triang'
 del _name
 
 
-class Signal(Spectral,InverseSTFT,Streaming,ShortTimeTransforms,Convolution,Filtering,SignalUtilities,FilterDesign):
+class Signal(Spectral,InverseSTFT,Streaming,ShortTimeTransforms,Convolution,Filtering,SignalUtilities,FilterDesign,StateSpace):
     """Signal interfaces backed by reviewed generated groups."""
     def __init__(self,groups):
         self.windows=Windows(groups)

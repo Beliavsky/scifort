@@ -56,12 +56,12 @@ module scifort_signal_cont2discrete
 
 contains
 
-    pure logical function finite_matrix(a) result(ok)
+    recursive pure logical function finite_matrix(a) result(ok)
         complex(dp), intent(in) :: a(:,:) !! matrix to check
         ok = all(ieee_is_finite(real(a,dp))) .and. all(ieee_is_finite(aimag(a)))
     end function finite_matrix
 
-    pure function lower_case(value) result(out)
+    recursive pure function lower_case(value) result(out)
         character(*), intent(in) :: value !! case-insensitive method name
         character(len(value)) :: out
         integer :: j, code
@@ -72,11 +72,12 @@ contains
         end do
     end function lower_case
 
-    function cont2discrete_ss_real(a,b,c,d,dt,method,alpha) result(out)
-        real(dp), intent(in) :: a(:,:) !! continuous state matrix
-        real(dp), intent(in) :: b(:,:) !! continuous input matrix
-        real(dp), intent(in) :: c(:,:) !! continuous output matrix
-        real(dp), intent(in) :: d(:,:) !! continuous feedthrough matrix
+    recursive function cont2discrete_ss_real(a,b,c,d,dt,method,alpha) result(out)
+        !! n=size(a,1)>=0; nin=size(b,2)>=1; nout=size(c,1)>=1.
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); continuous state matrix
+        real(dp), intent(in) :: b(:,:) !! shape (n,nin); continuous input matrix
+        real(dp), intent(in) :: c(:,:) !! shape (nout,n); continuous output matrix
+        real(dp), intent(in) :: d(:,:) !! shape (nout,nin); continuous feedthrough matrix
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! zoh (default), foh, gbt, bilinear, euler, backward_diff, impulse
         real(dp), intent(in), optional :: alpha !! gbt weight, in [0,1]
@@ -85,11 +86,12 @@ contains
             cmplx(c,0.0_dp,dp),cmplx(d,0.0_dp,dp),dt,method,alpha)
     end function cont2discrete_ss_real
 
-    function cont2discrete_ss_complex(a,b,c,d,dt,method,alpha) result(out)
-        complex(dp), intent(in) :: a(:,:) !! continuous state matrix, (n,n)
-        complex(dp), intent(in) :: b(:,:) !! input matrix, (n,nin)
-        complex(dp), intent(in) :: c(:,:) !! output matrix, (nout,n)
-        complex(dp), intent(in) :: d(:,:) !! feedthrough matrix, (nout,nin)
+    recursive function cont2discrete_ss_complex(a,b,c,d,dt,method,alpha) result(out)
+        !! n=size(a,1)>=0; nin=size(b,2)>=1; nout=size(c,1)>=1.
+        complex(dp), intent(in) :: a(:,:) !! shape (n,n); continuous state matrix, (n,n)
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nin); input matrix, (n,nin)
+        complex(dp), intent(in) :: c(:,:) !! shape (nout,n); output matrix, (nout,n)
+        complex(dp), intent(in) :: d(:,:) !! shape (nout,nin); feedthrough matrix, (nout,nin)
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
         real(dp), intent(in), optional :: alpha !! gbt weight
@@ -212,9 +214,13 @@ contains
         out%status = cont2discrete_success
     end function cont2discrete_ss_complex
 
-    function cont2discrete_tf_real(b,a,dt,method,alpha) result(out)
-        real(dp), intent(in) :: b(:) !! numerator, descending powers of s
-        real(dp), intent(in) :: a(:) !! denominator, descending powers of s
+    recursive function cont2discrete_tf_real(b,a,dt,method,alpha) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nb=size(b)>=1.
+        !! After leading zero coefficients are removed, the numerator degree
+        !! must not exceed the denominator degree.
+        real(dp), intent(in) :: b(:) !! shape (nb); numerator, descending powers of s
+        real(dp), intent(in) :: a(:) !! shape (na); denominator, descending powers of s
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
         real(dp), intent(in), optional :: alpha !! gbt weight
@@ -222,9 +228,13 @@ contains
         out = cont2discrete_tf_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),dt,method,alpha)
     end function cont2discrete_tf_real
 
-    function cont2discrete_tf_complex(b,a,dt,method,alpha) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator, descending powers of s
-        complex(dp), intent(in) :: a(:) !! denominator, descending powers of s
+    recursive function cont2discrete_tf_complex(b,a,dt,method,alpha) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nb=size(b)>=1.
+        !! After leading zero coefficients are removed, the numerator degree
+        !! must not exceed the denominator degree.
+        complex(dp), intent(in) :: b(:) !! shape (nb); numerator, descending powers of s
+        complex(dp), intent(in) :: a(:) !! shape (na); denominator, descending powers of s
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
         real(dp), intent(in), optional :: alpha !! gbt weight
@@ -250,9 +260,13 @@ contains
         out%status = cont2discrete_success
     end function cont2discrete_tf_complex
 
-    function cont2discrete_tf_real_multi(b,a,dt,method,alpha) result(out)
-        real(dp), intent(in) :: b(:,:) !! numerator rows for single-input/multiple-output system
-        real(dp), intent(in) :: a(:) !! common denominator, descending powers of s
+    recursive function cont2discrete_tf_real_multi(b,a,dt,method,alpha) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        !! After leading zero coefficients are removed, the numerator degree
+        !! must not exceed the denominator degree.
+        real(dp), intent(in) :: b(:,:) !! shape (nout,nb); numerator rows for single-input/multiple-output system
+        real(dp), intent(in) :: a(:) !! shape (na); common denominator, descending powers of s
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
         real(dp), intent(in), optional :: alpha !! gbt weight
@@ -260,9 +274,13 @@ contains
         out = cont2discrete_tf_complex_multi(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),dt,method,alpha)
     end function cont2discrete_tf_real_multi
 
-    function cont2discrete_tf_complex_multi(b,a,dt,method,alpha) result(out)
-        complex(dp), intent(in) :: b(:,:) !! numerator rows for single-input/multiple-output system
-        complex(dp), intent(in) :: a(:) !! common denominator, descending powers of s
+    recursive function cont2discrete_tf_complex_multi(b,a,dt,method,alpha) result(out)
+        !! na=size(a)>=1; denominator must contain a nonzero coefficient.
+        !! nout=size(b,1)>=1; nb=size(b,2)>=1.
+        !! After leading zero coefficients are removed, the numerator degree
+        !! must not exceed the denominator degree.
+        complex(dp), intent(in) :: b(:,:) !! shape (nout,nb); numerator rows for single-input/multiple-output system
+        complex(dp), intent(in) :: a(:) !! shape (na); common denominator, descending powers of s
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
         real(dp), intent(in), optional :: alpha !! gbt weight
@@ -288,9 +306,11 @@ contains
         out%status = cont2discrete_success
     end function cont2discrete_tf_complex_multi
 
-    function cont2discrete_zpk_real(z,p,k,dt,method,alpha) result(out)
-        real(dp), intent(in) :: z(:) !! analog zeros
-        real(dp), intent(in) :: p(:) !! analog poles
+    recursive function cont2discrete_zpk_real(z,p,k,dt,method,alpha) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! The resulting transfer function must be proper after coefficient trimming.
+        real(dp), intent(in) :: z(:) !! shape (nz); analog zeros
+        real(dp), intent(in) :: p(:) !! shape (np); analog poles
         real(dp), intent(in) :: k !! analog gain
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
@@ -300,9 +320,11 @@ contains
             cmplx(k,0.0_dp,dp),dt,method,alpha)
     end function cont2discrete_zpk_real
 
-    function cont2discrete_zpk_real_complex_gain(z,p,k,dt,method,alpha) result(out)
-        real(dp), intent(in) :: z(:) !! analog zeros
-        real(dp), intent(in) :: p(:) !! analog poles
+    recursive function cont2discrete_zpk_real_complex_gain(z,p,k,dt,method,alpha) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! The resulting transfer function must be proper after coefficient trimming.
+        real(dp), intent(in) :: z(:) !! shape (nz); analog zeros
+        real(dp), intent(in) :: p(:) !! shape (np); analog poles
         complex(dp), intent(in) :: k !! complex analog gain
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
@@ -311,9 +333,11 @@ contains
         out = cont2discrete_zpk_complex(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),k,dt,method,alpha)
     end function cont2discrete_zpk_real_complex_gain
 
-    function cont2discrete_zpk_complex_real_gain(z,p,k,dt,method,alpha) result(out)
-        complex(dp), intent(in) :: z(:) !! analog zeros
-        complex(dp), intent(in) :: p(:) !! analog poles
+    recursive function cont2discrete_zpk_complex_real_gain(z,p,k,dt,method,alpha) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! The resulting transfer function must be proper after coefficient trimming.
+        complex(dp), intent(in) :: z(:) !! shape (nz); analog zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); analog poles
         real(dp), intent(in) :: k !! analog gain
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
@@ -322,9 +346,11 @@ contains
         out = cont2discrete_zpk_complex(z,p,cmplx(k,0.0_dp,dp),dt,method,alpha)
     end function cont2discrete_zpk_complex_real_gain
 
-    function cont2discrete_zpk_complex(z,p,k,dt,method,alpha) result(out)
-        complex(dp), intent(in) :: z(:) !! analog zeros
-        complex(dp), intent(in) :: p(:) !! analog poles
+    recursive function cont2discrete_zpk_complex(z,p,k,dt,method,alpha) result(out)
+        !! nz=size(z)>=0; np=size(p)>=0; empty root sets are permitted.
+        !! The resulting transfer function must be proper after coefficient trimming.
+        complex(dp), intent(in) :: z(:) !! shape (nz); analog zeros
+        complex(dp), intent(in) :: p(:) !! shape (np); analog poles
         complex(dp), intent(in) :: k !! analog gain
         real(dp), intent(in) :: dt !! positive sampling interval
         character(*), intent(in), optional :: method !! conversion method
@@ -404,11 +430,13 @@ contains
         out%status = cont2discrete_success
     end function cont2discrete_zpk_complex
 
-    subroutine solve_matrix(matrix,rhs,x,info)
+    recursive subroutine solve_matrix(matrix,rhs,x,info)
+        !! n=size(matrix,1)>=0; nrhs=size(rhs,2)>=0; empty extents are permitted.
+        !! x is allocated on success; inspect info before using it.
         ! Dense complex Gaussian elimination with partial pivoting.
-        complex(dp), intent(in) :: matrix(:,:) !! square coefficient matrix
-        complex(dp), intent(in) :: rhs(:,:) !! right hand sides (n,nrhs)
-        complex(dp), allocatable, intent(out) :: x(:,:) !! solved vectors
+        complex(dp), intent(in) :: matrix(:,:) !! shape (n,n); square coefficient matrix
+        complex(dp), intent(in) :: rhs(:,:) !! shape (n,nrhs); right hand sides (n,nrhs)
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); solved vectors
         integer, intent(out) :: info !! 0 on success, 1 on failure
         complex(dp), allocatable :: lu(:,:), temp(:)
         complex(dp) :: ratio
@@ -453,10 +481,12 @@ contains
         info = 0
     end subroutine solve_matrix
 
-    subroutine matrix_exp_pade(matrix,exp_matrix,info)
+    recursive subroutine matrix_exp_pade(matrix,exp_matrix,info)
+        !! n=size(matrix,1)>=0; the empty (0,0) exponential is permitted.
+        !! exp_matrix is allocated on success; inspect info before using it.
         ! Order-13 Pade approximation, scaling and squaring (Higham).
-        complex(dp), intent(in) :: matrix(:,:) !! matrix to exponentiate
-        complex(dp), allocatable, intent(out) :: exp_matrix(:,:) !! matrix exponential
+        complex(dp), intent(in) :: matrix(:,:) !! shape (n,n); matrix to exponentiate
+        complex(dp), allocatable, intent(out) :: exp_matrix(:,:) !! shape (n,n); matrix exponential
         integer, intent(out) :: info !! 0 on success, 1 on failure
         real(dp), parameter :: theta13 = 5.371920351148152_dp
         real(dp), parameter :: coeff(0:13) = [ &

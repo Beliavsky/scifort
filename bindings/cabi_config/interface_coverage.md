@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4937 |
+| exports | 4971 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3639 |
+| array_adapters | 3673 |
 | elementwise | 1192 |
-| python | 4831 |
+| python | 4865 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4036,6 +4036,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_pdf | scifort_semicircular_pdf_f64 | scifort_semicircular_pdf_vec_f64 |  | scifort_semicircular_pdf_elementwise_f64 | semicircular.pdf |
 | scifort_semicircular_probability_bridge | semicircular_ppf | scifort_semicircular_ppf_f64 | scifort_semicircular_ppf_vec_f64 |  | scifort_semicircular_ppf_elementwise_f64 | semicircular.ppf |
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
+| scifort_signal_abcd_normalize_bridge | abcd_normalize_complex |  |  | scifort_signal_abcd_normalize_abcd_normalize_complex |  | signal_abcd_normalize.abcd_normalize_complex |
+| scifort_signal_abcd_normalize_bridge | abcd_normalize_integer |  |  | scifort_signal_abcd_normalize_abcd_normalize_integer |  | signal_abcd_normalize.abcd_normalize_integer |
+| scifort_signal_abcd_normalize_bridge | abcd_normalize_real |  |  | scifort_signal_abcd_normalize_abcd_normalize_real |  | signal_abcd_normalize.abcd_normalize_real |
 | scifort_signal_analog_bridge | findfreqs_complex |  |  | scifort_signal_analog_findfreqs_complex |  | signal_analog.findfreqs_complex |
 | scifort_signal_analog_bridge | findfreqs_real |  |  | scifort_signal_analog_findfreqs_real |  | signal_analog.findfreqs_real |
 | scifort_signal_analog_bridge | freqs_complex |  |  | scifort_signal_analog_freqs_complex |  | signal_analog.freqs_complex |
@@ -4071,6 +4074,16 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_bilinear_bridge | bilinear_real |  |  | scifort_signal_bilinear_bilinear_real |  | signal_bilinear.bilinear_real |
 | scifort_signal_bilinear_bridge | bilinear_zpk_complex_gain |  |  | scifort_signal_bilinear_bilinear_zpk_complex_gain |  | signal_bilinear.bilinear_zpk_complex_gain |
 | scifort_signal_bilinear_bridge | bilinear_zpk_real_gain |  |  | scifort_signal_bilinear_bilinear_zpk_real_gain |  | signal_bilinear.bilinear_zpk_real_gain |
+| scifort_signal_cont2discrete_bridge | cont2discrete_ss_complex |  |  | scifort_signal_cont2discrete_ss_complex |  | signal_cont2discrete.cont2discrete_ss_complex |
+| scifort_signal_cont2discrete_bridge | cont2discrete_ss_real |  |  | scifort_signal_cont2discrete_ss_real |  | signal_cont2discrete.cont2discrete_ss_real |
+| scifort_signal_cont2discrete_bridge | cont2discrete_tf_complex |  |  | scifort_signal_cont2discrete_tf_complex |  | signal_cont2discrete.cont2discrete_tf_complex |
+| scifort_signal_cont2discrete_bridge | cont2discrete_tf_complex_multi |  |  | scifort_signal_cont2discrete_tf_complex_multi |  | signal_cont2discrete.cont2discrete_tf_complex_multi |
+| scifort_signal_cont2discrete_bridge | cont2discrete_tf_real |  |  | scifort_signal_cont2discrete_tf_real |  | signal_cont2discrete.cont2discrete_tf_real |
+| scifort_signal_cont2discrete_bridge | cont2discrete_tf_real_multi |  |  | scifort_signal_cont2discrete_tf_real_multi |  | signal_cont2discrete.cont2discrete_tf_real_multi |
+| scifort_signal_cont2discrete_bridge | cont2discrete_zpk_complex |  |  | scifort_signal_cont2discrete_zpk_complex |  | signal_cont2discrete.cont2discrete_zpk_complex |
+| scifort_signal_cont2discrete_bridge | cont2discrete_zpk_complex_real_gain |  |  | scifort_signal_cont2discrete_zpk_complex_real_gain |  | signal_cont2discrete.cont2discrete_zpk_complex_real_gain |
+| scifort_signal_cont2discrete_bridge | cont2discrete_zpk_real |  |  | scifort_signal_cont2discrete_zpk_real |  | signal_cont2discrete.cont2discrete_zpk_real |
+| scifort_signal_cont2discrete_bridge | cont2discrete_zpk_real_complex_gain |  |  | scifort_signal_cont2discrete_zpk_real_complex_gain |  | signal_cont2discrete.cont2discrete_zpk_real_complex_gain |
 | scifort_signal_convolution2d_bridge | convolve2d_complex |  |  | scifort_signal_convolution2d_convolve2d_complex |  | signal_convolution2d.convolve2d_complex |
 | scifort_signal_convolution2d_bridge | convolve2d_complex_real |  |  | scifort_signal_convolution2d_convolve2d_complex_real |  | signal_convolution2d.convolve2d_complex_real |
 | scifort_signal_convolution2d_bridge | convolve2d_real |  |  | scifort_signal_convolution2d_convolve2d_real |  | signal_convolution2d.convolve2d_real |
@@ -4328,6 +4341,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_inverse_stream_multi_bridge | initialize |  |  | scifort_signal_inverse_stream_multi_initialize |  | signal_inverse_stream_multi.initialize |
 | scifort_signal_inverse_stream_multi_bridge | push_complex |  |  | scifort_signal_inverse_stream_multi_push_complex |  | signal_inverse_stream_multi.push_complex |
 | scifort_signal_inverse_stream_multi_bridge | push_real |  |  | scifort_signal_inverse_stream_multi_push_real |  | signal_inverse_stream_multi.push_real |
+| scifort_signal_matrix_exp_bridge | matrix_exp_pade |  |  | scifort_signal_matrix_exp_matrix_exp_pade |  | signal_matrix_exp.matrix_exp_pade |
 | scifort_signal_multirate_bridge | decimate_complex |  |  | scifort_signal_multirate_decimate_complex |  | signal_multirate.decimate_complex |
 | scifort_signal_multirate_bridge | decimate_complex_sos |  |  | scifort_signal_multirate_decimate_complex_sos |  | signal_multirate.decimate_complex_sos |
 | scifort_signal_multirate_bridge | decimate_nd_c2 |  |  | scifort_signal_multirate_decimate_nd_c2 |  | signal_multirate.decimate_nd_c2 |
@@ -4621,6 +4635,26 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_spectral_real_bridge | spectrogram |  |  | scifort_signal_spectral_real_spectrogram |  | signal_spectral_real.spectrogram |
 | scifort_signal_spectral_real_bridge | stft |  |  | scifort_signal_spectral_real_stft |  | signal_spectral_real.stft |
 | scifort_signal_spectral_real_bridge | welch |  |  | scifort_signal_spectral_real_welch |  | signal_spectral_real.welch |
+| scifort_signal_state_space_bridge | ss2tf_complex |  |  | scifort_signal_state_space_ss2tf_complex |  | signal_state_space.ss2tf_complex |
+| scifort_signal_state_space_bridge | ss2tf_real |  |  | scifort_signal_state_space_ss2tf_real |  | signal_state_space.ss2tf_real |
+| scifort_signal_state_space_bridge | ss2zpk_complex |  |  | scifort_signal_state_space_ss2zpk_complex |  | signal_state_space.ss2zpk_complex |
+| scifort_signal_state_space_bridge | ss2zpk_real |  |  | scifort_signal_state_space_ss2zpk_real |  | signal_state_space.ss2zpk_real |
+| scifort_signal_state_space_bridge | tf2ss_complex |  |  | scifort_signal_state_space_tf2ss_complex |  | signal_state_space.tf2ss_complex |
+| scifort_signal_state_space_bridge | tf2ss_complex_multi |  |  | scifort_signal_state_space_tf2ss_complex_multi |  | signal_state_space.tf2ss_complex_multi |
+| scifort_signal_state_space_bridge | tf2ss_real |  |  | scifort_signal_state_space_tf2ss_real |  | signal_state_space.tf2ss_real |
+| scifort_signal_state_space_bridge | tf2ss_real_multi |  |  | scifort_signal_state_space_tf2ss_real_multi |  | signal_state_space.tf2ss_real_multi |
+| scifort_signal_state_space_bridge | zpk2ss_complex |  |  | scifort_signal_state_space_zpk2ss_complex |  | signal_state_space.zpk2ss_complex |
+| scifort_signal_state_space_bridge | zpk2ss_complex_real_gain |  |  | scifort_signal_state_space_zpk2ss_complex_real_gain |  | signal_state_space.zpk2ss_complex_real_gain |
+| scifort_signal_state_space_bridge | zpk2ss_real |  |  | scifort_signal_state_space_zpk2ss_real |  | signal_state_space.zpk2ss_real |
+| scifort_signal_state_space_bridge | zpk2ss_real_complex_gain |  |  | scifort_signal_state_space_zpk2ss_real_complex_gain |  | signal_state_space.zpk2ss_real_complex_gain |
+| scifort_signal_tf_normalize_bridge | normalize_cc |  |  | scifort_signal_tf_normalize_normalize_cc |  | signal_tf_normalize.normalize_cc |
+| scifort_signal_tf_normalize_bridge | normalize_cc2 |  |  | scifort_signal_tf_normalize_normalize_cc2 |  | signal_tf_normalize.normalize_cc2 |
+| scifort_signal_tf_normalize_bridge | normalize_cr |  |  | scifort_signal_tf_normalize_normalize_cr |  | signal_tf_normalize.normalize_cr |
+| scifort_signal_tf_normalize_bridge | normalize_cr2 |  |  | scifort_signal_tf_normalize_normalize_cr2 |  | signal_tf_normalize.normalize_cr2 |
+| scifort_signal_tf_normalize_bridge | normalize_rc |  |  | scifort_signal_tf_normalize_normalize_rc |  | signal_tf_normalize.normalize_rc |
+| scifort_signal_tf_normalize_bridge | normalize_rc2 |  |  | scifort_signal_tf_normalize_normalize_rc2 |  | signal_tf_normalize.normalize_rc2 |
+| scifort_signal_tf_normalize_bridge | normalize_rr |  |  | scifort_signal_tf_normalize_normalize_rr |  | signal_tf_normalize.normalize_rr |
+| scifort_signal_tf_normalize_bridge | normalize_rr2 |  |  | scifort_signal_tf_normalize_normalize_rr2 |  | signal_tf_normalize.normalize_rr2 |
 | scifort_signal_timefreq_nd_bridge | spectrogram_cc |  |  | scifort_signal_timefreq_nd_spectrogram_cc |  | signal_timefreq_nd.spectrogram_cc |
 | scifort_signal_timefreq_nd_bridge | spectrogram_cr |  |  | scifort_signal_timefreq_nd_spectrogram_cr |  | signal_timefreq_nd.spectrogram_cr |
 | scifort_signal_timefreq_nd_bridge | spectrogram_rc |  |  | scifort_signal_timefreq_nd_spectrogram_rc |  | signal_timefreq_nd.spectrogram_rc |

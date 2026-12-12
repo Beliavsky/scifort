@@ -1,0 +1,625 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "has_a",
+        "a",
+        "has_b",
+        "b",
+        "has_c",
+        "c",
+        "has_d",
+        "d",
+        "out_a",
+        "out_a_used1",
+        "out_a_used2",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_c",
+        "out_c_used1",
+        "out_c_used2",
+        "out_d",
+        "out_d_used1",
+        "out_d_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "out_c": "interleaved_f64",
+        "out_d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_out_a1",
+        "n_out_a2",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_c1",
+        "n_out_c2",
+        "n_out_d1",
+        "n_out_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_a1": 0,
+        "n_out_a2": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0,
+        "n_out_c1": 0,
+        "n_out_c2": 0,
+        "n_out_d1": 0,
+        "n_out_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "b": "has_b",
+        "c": "has_c",
+        "d": "has_d"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "abcd_normalize_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_a2": {
+            "argument": "out_a",
+            "axis": 2
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          },
+          "n_out_c1": {
+            "argument": "out_c",
+            "axis": 1
+          },
+          "n_out_c2": {
+            "argument": "out_c",
+            "axis": 2
+          },
+          "n_out_d1": {
+            "argument": "out_d",
+            "axis": 1
+          },
+          "n_out_d2": {
+            "argument": "out_d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_abcd_normalize_abcd_normalize_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "has_a",
+        "a",
+        "has_b",
+        "b",
+        "has_c",
+        "c",
+        "has_d",
+        "d",
+        "out_a",
+        "out_a_used1",
+        "out_a_used2",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_c",
+        "out_c_used1",
+        "out_c_used2",
+        "out_d",
+        "out_d_used1",
+        "out_d_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "out_c": "interleaved_f64",
+        "out_d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_out_a1",
+        "n_out_a2",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_c1",
+        "n_out_c2",
+        "n_out_d1",
+        "n_out_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_a1": 0,
+        "n_out_a2": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0,
+        "n_out_c1": 0,
+        "n_out_c2": 0,
+        "n_out_d1": 0,
+        "n_out_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "b": "has_b",
+        "c": "has_c",
+        "d": "has_d"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "abcd_normalize_integer",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_a2": {
+            "argument": "out_a",
+            "axis": 2
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          },
+          "n_out_c1": {
+            "argument": "out_c",
+            "axis": 1
+          },
+          "n_out_c2": {
+            "argument": "out_c",
+            "axis": 2
+          },
+          "n_out_d1": {
+            "argument": "out_d",
+            "axis": 1
+          },
+          "n_out_d2": {
+            "argument": "out_d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_abcd_normalize_abcd_normalize_integer"
+      ]
+    },
+    {
+      "arguments": [
+        "has_a",
+        "a",
+        "has_b",
+        "b",
+        "has_c",
+        "c",
+        "has_d",
+        "d",
+        "out_a",
+        "out_a_used1",
+        "out_a_used2",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_c",
+        "out_c_used1",
+        "out_c_used2",
+        "out_d",
+        "out_d_used1",
+        "out_d_used2",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "out_c": "interleaved_f64",
+        "out_d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_out_a1",
+        "n_out_a2",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_c1",
+        "n_out_c2",
+        "n_out_d1",
+        "n_out_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_a1": 0,
+        "n_out_a2": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0,
+        "n_out_c1": 0,
+        "n_out_c2": 0,
+        "n_out_d1": 0,
+        "n_out_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "b": "has_b",
+        "c": "has_c",
+        "d": "has_d"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "abcd_normalize_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_a2": {
+            "argument": "out_a",
+            "axis": 2
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          },
+          "n_out_c1": {
+            "argument": "out_c",
+            "axis": 1
+          },
+          "n_out_c2": {
+            "argument": "out_c",
+            "axis": 2
+          },
+          "n_out_d1": {
+            "argument": "out_d",
+            "axis": 1
+          },
+          "n_out_d2": {
+            "argument": "out_d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_abcd_normalize_abcd_normalize_real"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/generated/signal_abcd_normalize_bridge.f90",
+  "source_sha256": "9a2fe8466aa6bda3e1b1f85d77cfd9a3c6b8ad6418e5e146cdd426082591b5e2"
+}

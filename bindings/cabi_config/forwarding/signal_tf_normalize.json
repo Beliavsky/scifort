@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_tf_normalize.f90",
+  "native_module": "scifort_signal_tf_normalize",
+  "module": "scifort_signal_tf_normalize_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "normalize_rr",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "real numerator coefficients",
+        "a": "real denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_rr",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_cc",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_cc",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_rc",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "real numerator coefficients",
+        "a": "complex denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_rc",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_cr",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "complex numerator coefficients",
+        "a": "real denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_cr",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_rr2",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, per output row",
+        "a": "denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_rr2",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_cc2",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, per output row",
+        "a": "denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_cc2",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_rc2",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "real numerator polynomials per row",
+        "a": "complex denominator",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_rc2",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "normalize_cr2",
+      "target": "normalize",
+      "description": "Forward native normalize.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "complex numerator polynomials per row",
+        "a": "real denominator",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "normalize_cr2",
+      "result_record": {
+        "source": "src/signal_tf_normalize.f90",
+        "module": "scifort_signal_tf_normalize",
+        "type": "normalized_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "trimmed": {
+            "argument": "out_trimmed",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_tf_normalize_bridge.f90"
+}

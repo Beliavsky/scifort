@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_matrix_exp_bridge.f90",
+  "module": "scifort_signal_matrix_exp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_matrix_exp",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_MATRIX_EXP_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "matrix_exp_pade": {
+      "symbol": "scifort_signal_matrix_exp_matrix_exp_pade",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_exp_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_exp_matrix2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "exp_matrix": [
+          "n_exp_matrix1",
+          "n_exp_matrix2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "description": "Forward native matrix_exp_pade.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "matrix": "matrix to exponentiate",
+        "exp_matrix": "matrix exponential capacity; read only on successful info",
+        "info": "0 on success, 1 on failure",
+        "exp_matrix_used1": "used row count",
+        "exp_matrix_used2": "used column count"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_matrix1": "caller buffer extent",
+    "n_matrix2": "caller buffer extent",
+    "n_exp_matrix1": "caller buffer extent",
+    "n_exp_matrix2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_matrix_exp_generated.f90",
+    "header": "include/scifort_generated_signal_matrix_exp.h",
+    "coverage": "bindings/cabi_config/signal_matrix_exp_coverage.json",
+    "shape_documentation": "docs/signal_matrix_exp_shapes.md"
+  }
+}

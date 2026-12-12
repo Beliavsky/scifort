@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_abcd_normalize.f90",
+  "native_module": "scifort_signal_abcd_normalize",
+  "module": "scifort_signal_abcd_normalize_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "abcd_normalize_real",
+      "target": "abcd_normalize",
+      "description": "Forward native abcd_normalize.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix (n,n), optional",
+        "b": "input matrix (n,p), optional",
+        "c": "output matrix (q,n), optional",
+        "d": "feedthrough matrix (q,p), optional",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "polymorphic_inputs": {
+        "a": "real",
+        "b": "real",
+        "c": "real",
+        "d": "real"
+      },
+      "result_record": {
+        "source": "src/signal_state_space.f90",
+        "module": "scifort_signal_state_space",
+        "type": "state_space_result",
+        "status": "status",
+        "fields": {
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1",
+              "out_a_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "c": {
+            "argument": "out_c",
+            "sizes": [
+              "out_c_used1",
+              "out_c_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "d": {
+            "argument": "out_d",
+            "sizes": [
+              "out_d_used1",
+              "out_d_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "abcd_normalize_complex",
+      "target": "abcd_normalize",
+      "description": "Forward native abcd_normalize.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix (n,n), optional",
+        "b": "input matrix (n,p), optional",
+        "c": "output matrix (q,n), optional",
+        "d": "feedthrough matrix (q,p), optional",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "polymorphic_inputs": {
+        "a": "complex",
+        "b": "complex",
+        "c": "complex",
+        "d": "complex"
+      },
+      "result_record": {
+        "source": "src/signal_state_space.f90",
+        "module": "scifort_signal_state_space",
+        "type": "state_space_result",
+        "status": "status",
+        "fields": {
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1",
+              "out_a_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "c": {
+            "argument": "out_c",
+            "sizes": [
+              "out_c_used1",
+              "out_c_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "d": {
+            "argument": "out_d",
+            "sizes": [
+              "out_d_used1",
+              "out_d_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "abcd_normalize_integer",
+      "target": "abcd_normalize",
+      "description": "Forward native abcd_normalize.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "state matrix (n,n), optional",
+        "b": "input matrix (n,p), optional",
+        "c": "output matrix (q,n), optional",
+        "d": "feedthrough matrix (q,p), optional",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "polymorphic_inputs": {
+        "a": "integer",
+        "b": "integer",
+        "c": "integer",
+        "d": "integer"
+      },
+      "result_record": {
+        "source": "src/signal_state_space.f90",
+        "module": "scifort_signal_state_space",
+        "type": "state_space_result",
+        "status": "status",
+        "fields": {
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1",
+              "out_a_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "c": {
+            "argument": "out_c",
+            "sizes": [
+              "out_c_used1",
+              "out_c_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "d": {
+            "argument": "out_d",
+            "sizes": [
+              "out_d_used1",
+              "out_d_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_abcd_normalize_bridge.f90"
+}

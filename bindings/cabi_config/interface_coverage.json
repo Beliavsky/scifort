@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3639,
+    "array_adapters": 3673,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4937,
-    "python": 4831,
+    "exports": 4971,
+    "python": 4865,
     "scalar": 1192
   },
   "procedures": [
@@ -28281,6 +28281,24 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_signal_abcd_normalize_abcd_normalize_complex",
+      "module": "scifort_signal_abcd_normalize_bridge",
+      "procedure": "abcd_normalize_complex",
+      "python": "signal_abcd_normalize.abcd_normalize_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_abcd_normalize_abcd_normalize_integer",
+      "module": "scifort_signal_abcd_normalize_bridge",
+      "procedure": "abcd_normalize_integer",
+      "python": "signal_abcd_normalize.abcd_normalize_integer"
+    },
+    {
+      "array_adapter": "scifort_signal_abcd_normalize_abcd_normalize_real",
+      "module": "scifort_signal_abcd_normalize_bridge",
+      "procedure": "abcd_normalize_real",
+      "python": "signal_abcd_normalize.abcd_normalize_real"
+    },
+    {
       "array_adapter": "scifort_signal_analog_findfreqs_complex",
       "module": "scifort_signal_analog_bridge",
       "procedure": "findfreqs_complex",
@@ -28489,6 +28507,66 @@
       "module": "scifort_signal_bilinear_bridge",
       "procedure": "bilinear_zpk_real_gain",
       "python": "signal_bilinear.bilinear_zpk_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_ss_complex",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_ss_complex",
+      "python": "signal_cont2discrete.cont2discrete_ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_ss_real",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_ss_real",
+      "python": "signal_cont2discrete.cont2discrete_ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_tf_complex",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_tf_complex",
+      "python": "signal_cont2discrete.cont2discrete_tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_tf_complex_multi",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_tf_complex_multi",
+      "python": "signal_cont2discrete.cont2discrete_tf_complex_multi"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_tf_real",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_tf_real",
+      "python": "signal_cont2discrete.cont2discrete_tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_tf_real_multi",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_tf_real_multi",
+      "python": "signal_cont2discrete.cont2discrete_tf_real_multi"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_zpk_complex",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_zpk_complex",
+      "python": "signal_cont2discrete.cont2discrete_zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_zpk_complex_real_gain",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_zpk_complex_real_gain",
+      "python": "signal_cont2discrete.cont2discrete_zpk_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_zpk_real",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_zpk_real",
+      "python": "signal_cont2discrete.cont2discrete_zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_cont2discrete_zpk_real_complex_gain",
+      "module": "scifort_signal_cont2discrete_bridge",
+      "procedure": "cont2discrete_zpk_real_complex_gain",
+      "python": "signal_cont2discrete.cont2discrete_zpk_real_complex_gain"
     },
     {
       "array_adapter": "scifort_signal_convolution2d_convolve2d_complex",
@@ -30031,6 +30109,12 @@
       "module": "scifort_signal_inverse_stream_multi_bridge",
       "procedure": "push_real",
       "python": "signal_inverse_stream_multi.push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_matrix_exp_matrix_exp_pade",
+      "module": "scifort_signal_matrix_exp_bridge",
+      "procedure": "matrix_exp_pade",
+      "python": "signal_matrix_exp.matrix_exp_pade"
     },
     {
       "array_adapter": "scifort_signal_multirate_decimate_complex",
@@ -31789,6 +31873,126 @@
       "module": "scifort_signal_spectral_real_bridge",
       "procedure": "welch",
       "python": "signal_spectral_real.welch"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_ss2tf_complex",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "ss2tf_complex",
+      "python": "signal_state_space.ss2tf_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_ss2tf_real",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "ss2tf_real",
+      "python": "signal_state_space.ss2tf_real"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_ss2zpk_complex",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "ss2zpk_complex",
+      "python": "signal_state_space.ss2zpk_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_ss2zpk_real",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "ss2zpk_real",
+      "python": "signal_state_space.ss2zpk_real"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_tf2ss_complex",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "tf2ss_complex",
+      "python": "signal_state_space.tf2ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_tf2ss_complex_multi",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "tf2ss_complex_multi",
+      "python": "signal_state_space.tf2ss_complex_multi"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_tf2ss_real",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "tf2ss_real",
+      "python": "signal_state_space.tf2ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_tf2ss_real_multi",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "tf2ss_real_multi",
+      "python": "signal_state_space.tf2ss_real_multi"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_zpk2ss_complex",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "zpk2ss_complex",
+      "python": "signal_state_space.zpk2ss_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_zpk2ss_complex_real_gain",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "zpk2ss_complex_real_gain",
+      "python": "signal_state_space.zpk2ss_complex_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_zpk2ss_real",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "zpk2ss_real",
+      "python": "signal_state_space.zpk2ss_real"
+    },
+    {
+      "array_adapter": "scifort_signal_state_space_zpk2ss_real_complex_gain",
+      "module": "scifort_signal_state_space_bridge",
+      "procedure": "zpk2ss_real_complex_gain",
+      "python": "signal_state_space.zpk2ss_real_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_cc",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_cc",
+      "python": "signal_tf_normalize.normalize_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_cc2",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_cc2",
+      "python": "signal_tf_normalize.normalize_cc2"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_cr",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_cr",
+      "python": "signal_tf_normalize.normalize_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_cr2",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_cr2",
+      "python": "signal_tf_normalize.normalize_cr2"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_rc",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_rc",
+      "python": "signal_tf_normalize.normalize_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_rc2",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_rc2",
+      "python": "signal_tf_normalize.normalize_rc2"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_rr",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_rr",
+      "python": "signal_tf_normalize.normalize_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_tf_normalize_normalize_rr2",
+      "module": "scifort_signal_tf_normalize_bridge",
+      "procedure": "normalize_rr2",
+      "python": "signal_tf_normalize.normalize_rr2"
     },
     {
       "array_adapter": "scifort_signal_timefreq_nd_spectrogram_cc",

@@ -1,0 +1,495 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_tf_normalize_bridge.f90",
+  "module": "scifort_signal_tf_normalize_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_tf_normalize",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_TF_NORMALIZE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "normalize_rr": {
+      "symbol": "scifort_signal_tf_normalize_normalize_rr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real numerator coefficients",
+        "a": "real denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_cc": {
+      "symbol": "scifort_signal_tf_normalize_normalize_cc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients",
+        "a": "denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_rc": {
+      "symbol": "scifort_signal_tf_normalize_normalize_rc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real numerator coefficients",
+        "a": "complex denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_cr": {
+      "symbol": "scifort_signal_tf_normalize_normalize_cr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator coefficients",
+        "a": "real denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_rr2": {
+      "symbol": "scifort_signal_tf_normalize_normalize_rr2",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, per output row",
+        "a": "denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_cc2": {
+      "symbol": "scifort_signal_tf_normalize_normalize_cc2",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator coefficients, per output row",
+        "a": "denominator coefficients",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_rc2": {
+      "symbol": "scifort_signal_tf_normalize_normalize_rc2",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "real numerator polynomials per row",
+        "a": "complex denominator",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "normalize_cr2": {
+      "symbol": "scifort_signal_tf_normalize_normalize_cr2",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native normalize.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "complex numerator polynomials per row",
+        "a": "real denominator",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_trimmed": "discarded leading numerator columns",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_out_b1": "caller buffer extent",
+    "n_out_b2": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_b2": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_tf_normalize_generated.f90",
+    "header": "include/scifort_generated_signal_tf_normalize.h",
+    "coverage": "bindings/cabi_config/signal_tf_normalize_coverage.json",
+    "shape_documentation": "docs/signal_tf_normalize_shapes.md"
+  }
+}

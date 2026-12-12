@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_cont2discrete.f90",
+  "native_module": "scifort_signal_cont2discrete",
+  "module": "scifort_signal_cont2discrete_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "cont2discrete_ss_real",
+      "target": "cont2discrete",
+      "description": "Forward native cont2discrete.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "continuous state matrix",
+        "b": "continuous input matrix",
+        "c": "continuous output matrix",
+        "d": "continuous feedthrough matrix",
+        "dt": "positive sampling interval",
+        "method": "zoh (default), foh, gbt, bilinear, euler, backward_diff, impulse",
+        "alpha": "gbt weight, in [0,1]",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_ss_real",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_state_space_result",
+        "status": "status",
+        "fields": {
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1",
+              "out_a_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "c": {
+            "argument": "out_c",
+            "sizes": [
+              "out_c_used1",
+              "out_c_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "d": {
+            "argument": "out_d",
+            "sizes": [
+              "out_d_used1",
+              "out_d_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_ss_complex",
+      "target": "cont2discrete",
+      "description": "Forward native cont2discrete.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "argument_docs": {
+        "a": "continuous state matrix, (n,n)",
+        "b": "input matrix, (n,nin)",
+        "c": "output matrix, (nout,n)",
+        "d": "feedthrough matrix, (nout,nin)",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_ss_complex",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_state_space_result",
+        "status": "status",
+        "fields": {
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1",
+              "out_a_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "c": {
+            "argument": "out_c",
+            "sizes": [
+              "out_c_used1",
+              "out_c_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "d": {
+            "argument": "out_d",
+            "sizes": [
+              "out_d_used1",
+              "out_d_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_tf_real",
+      "target": "cont2discrete",
+      "description": "Forward native cont2discrete.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator, descending powers of s",
+        "a": "denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_tf_real",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_tf_complex",
+      "target": "cont2discrete",
+      "description": "Forward native cont2discrete.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator, descending powers of s",
+        "a": "denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_tf_complex",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_tf_real_multi",
+      "target": "cont2discrete",
+      "description": "Forward native cont2discrete.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator rows for single-input/multiple-output system",
+        "a": "common denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_tf_real_multi",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_tf_complex_multi",
+      "target": "cont2discrete",
+      "description": "Forward native cont2discrete.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator rows for single-input/multiple-output system",
+        "a": "common denominator, descending powers of s",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_tf_complex_multi",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_tf_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1",
+              "out_b_used2"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_zpk_real",
+      "target": "cont2discrete_zpk",
+      "description": "Forward native cont2discrete_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_zpk_real",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_zpk_complex",
+      "target": "cont2discrete_zpk",
+      "description": "Forward native cont2discrete_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_zpk_complex",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_zpk_real_complex_gain",
+      "target": "cont2discrete_zpk",
+      "description": "Forward native cont2discrete_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "complex analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_zpk_real_complex_gain",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "cont2discrete_zpk_complex_real_gain",
+      "target": "cont2discrete_zpk",
+      "description": "Forward native cont2discrete_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "dt": "positive sampling interval",
+        "method": "conversion method",
+        "alpha": "gbt weight",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "out_dt": "sampling interval",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "cont2discrete_zpk_complex_real_gain",
+      "result_record": {
+        "source": "src/signal_cont2discrete.f90",
+        "module": "scifort_signal_cont2discrete",
+        "type": "discrete_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "dt": {
+            "argument": "out_dt",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_cont2discrete_bridge.f90"
+}

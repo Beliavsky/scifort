@@ -1,0 +1,1163 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_state_space_bridge.f90",
+  "module": "scifort_signal_state_space_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_state_space",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_STATE_SPACE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "tf2ss_real": {
+      "symbol": "scifort_signal_state_space_tf2ss_real",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native tf2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator, descending powers",
+        "a": "denominator, descending powers",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "tf2ss_complex": {
+      "symbol": "scifort_signal_state_space_tf2ss_complex",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native tf2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator, descending powers",
+        "a": "denominator, descending powers",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "tf2ss_real_multi": {
+      "symbol": "scifort_signal_state_space_tf2ss_real_multi",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native tf2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator rows for each output",
+        "a": "common denominator",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "tf2ss_complex_multi": {
+      "symbol": "scifort_signal_state_space_tf2ss_complex_multi",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native tf2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "b": "numerator rows for each output",
+        "a": "denominator polynomial",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "ss2tf_real": {
+      "symbol": "scifort_signal_state_space_ss2tf_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ss2tf.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "input": "one-based selected input, default 1",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_input": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "input": "has_input"
+      }
+    },
+    "ss2tf_complex": {
+      "symbol": "scifort_signal_state_space_ss2tf_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ss2tf.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "input": "one-based selected input, default 1",
+        "out_b": "numerator coefficient rows, descending powers",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_a": "denominator coefficients, descending powers",
+        "out_a_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_input": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "input": "has_input"
+      }
+    },
+    "zpk2ss_real": {
+      "symbol": "scifort_signal_state_space_zpk2ss_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native zpk2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "real gain",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "zpk2ss_real_complex_gain": {
+      "symbol": "scifort_signal_state_space_zpk2ss_real_complex_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native zpk2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "complex gain",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "zpk2ss_complex_real_gain": {
+      "symbol": "scifort_signal_state_space_zpk2ss_complex_real_gain",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native zpk2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "complex zeros",
+        "p": "complex poles",
+        "k": "real gain",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "zpk2ss_complex": {
+      "symbol": "scifort_signal_state_space_zpk2ss_complex",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_d2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native zpk2ss.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "zeros",
+        "p": "poles",
+        "k": "gain",
+        "out_a": "state matrix",
+        "out_a_used1": "used result extent",
+        "out_a_used2": "used result extent",
+        "out_b": "input matrix",
+        "out_b_used1": "used result extent",
+        "out_b_used2": "used result extent",
+        "out_c": "output matrix",
+        "out_c_used1": "used result extent",
+        "out_c_used2": "used result extent",
+        "out_d": "feedthrough matrix",
+        "out_d_used1": "used result extent",
+        "out_d_used2": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    },
+    "ss2zpk_real": {
+      "symbol": "scifort_signal_state_space_ss2zpk_real",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ss2zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "input": "one-based input, default 1",
+        "output": "one-based output, default 1",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_input": "zero absent; one present",
+        "has_output": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "input": "has_input",
+        "output": "has_output"
+      }
+    },
+    "ss2zpk_complex": {
+      "symbol": "scifort_signal_state_space_ss2zpk_complex",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_d1",
+          "minimum": 0
+        },
+        {
+          "name": "n_d2",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ss2zpk.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "a": "state matrix",
+        "b": "input matrix",
+        "c": "output matrix",
+        "d": "feedthrough matrix",
+        "input": "one-based input, default 1",
+        "output": "one-based output, default 1",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "system poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "root-domain gain",
+        "status": "native status; 9 for invalid transport or result capacity",
+        "has_input": "zero absent; one present",
+        "has_output": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "input": "has_input",
+        "output": "has_output"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_b1": "caller buffer extent",
+    "n_a1": "caller buffer extent",
+    "n_out_a1": "caller buffer extent",
+    "n_out_a2": "caller buffer extent",
+    "n_out_b1": "caller buffer extent",
+    "n_out_b2": "caller buffer extent",
+    "n_out_c1": "caller buffer extent",
+    "n_out_c2": "caller buffer extent",
+    "n_out_d1": "caller buffer extent",
+    "n_out_d2": "caller buffer extent",
+    "n_b2": "caller buffer extent",
+    "n_a2": "caller buffer extent",
+    "n_c1": "caller buffer extent",
+    "n_c2": "caller buffer extent",
+    "n_d1": "caller buffer extent",
+    "n_d2": "caller buffer extent",
+    "n_z1": "caller buffer extent",
+    "n_p1": "caller buffer extent",
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_state_space_generated.f90",
+    "header": "include/scifort_generated_signal_state_space.h",
+    "coverage": "bindings/cabi_config/signal_state_space_coverage.json",
+    "shape_documentation": "docs/signal_state_space_shapes.md"
+  }
+}

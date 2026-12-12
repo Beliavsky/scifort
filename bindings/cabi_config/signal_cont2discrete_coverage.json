@@ -1,0 +1,1337 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_a",
+        "out_a_used1",
+        "out_a_used2",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_c",
+        "out_c_used1",
+        "out_c_used2",
+        "out_d",
+        "out_d_used1",
+        "out_d_used2",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "c": "interleaved_f64",
+        "d": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "out_c": "interleaved_f64",
+        "out_d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_out_a1",
+        "n_out_a2",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_c1",
+        "n_out_c2",
+        "n_out_d1",
+        "n_out_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_a1": 0,
+        "n_out_a2": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0,
+        "n_out_c1": 0,
+        "n_out_c2": 0,
+        "n_out_d1": 0,
+        "n_out_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_ss_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_a2": {
+            "argument": "out_a",
+            "axis": 2
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          },
+          "n_out_c1": {
+            "argument": "out_c",
+            "axis": 1
+          },
+          "n_out_c2": {
+            "argument": "out_c",
+            "axis": 2
+          },
+          "n_out_d1": {
+            "argument": "out_d",
+            "axis": 1
+          },
+          "n_out_d2": {
+            "argument": "out_d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_ss_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_a",
+        "out_a_used1",
+        "out_a_used2",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_c",
+        "out_c_used1",
+        "out_c_used2",
+        "out_d",
+        "out_d_used1",
+        "out_d_used2",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64",
+        "out_c": "interleaved_f64",
+        "out_d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_c1",
+        "n_c2",
+        "n_d1",
+        "n_d2",
+        "n_out_a1",
+        "n_out_a2",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_c1",
+        "n_out_c2",
+        "n_out_d1",
+        "n_out_d2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_out_a1": 0,
+        "n_out_a2": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0,
+        "n_out_c1": 0,
+        "n_out_c2": 0,
+        "n_out_d1": 0,
+        "n_out_d2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_ss_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_a2": {
+            "argument": "out_a",
+            "axis": 2
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          },
+          "n_out_c1": {
+            "argument": "out_c",
+            "axis": 1
+          },
+          "n_out_c2": {
+            "argument": "out_c",
+            "axis": 2
+          },
+          "n_out_d1": {
+            "argument": "out_d",
+            "axis": 1
+          },
+          "n_out_d2": {
+            "argument": "out_d",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_out_a1": 0,
+          "n_out_a2": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0,
+          "n_out_c1": 0,
+          "n_out_c2": 0,
+          "n_out_d1": 0,
+          "n_out_d2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "out_a": [
+          "n_out_a1",
+          "n_out_a2"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ],
+        "out_c": [
+          "n_out_c1",
+          "n_out_c2"
+        ],
+        "out_d": [
+          "n_out_d1",
+          "n_out_d2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_ss_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_tf_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_tf_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_tf_complex_multi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_tf_complex_multi"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_tf_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_tf_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "a",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_b",
+        "out_b_used1",
+        "out_b_used2",
+        "out_a",
+        "out_a_used1",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_a": "interleaved_f64",
+        "out_b": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_a1",
+        "n_out_b1",
+        "n_out_b2",
+        "n_out_a1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_out_a1": 0,
+        "n_out_b1": 0,
+        "n_out_b2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_tf_real_multi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_out_a1": {
+            "argument": "out_a",
+            "axis": 1
+          },
+          "n_out_b1": {
+            "argument": "out_b",
+            "axis": 1
+          },
+          "n_out_b2": {
+            "argument": "out_b",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_out_a1": 0,
+          "n_out_b1": 0,
+          "n_out_b2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ],
+        "out_b": [
+          "n_out_b1",
+          "n_out_b2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_tf_real_multi"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64",
+        "out_gain": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0,
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_zpk_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0,
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_zpk_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "out_gain": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0,
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_zpk_complex_real_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0,
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_zpk_complex_real_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "out_gain": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0,
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_zpk_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0,
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_zpk_real"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "dt",
+        "has_method",
+        "method",
+        "has_alpha",
+        "alpha",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "out_dt",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "backward_diff": 7,
+          "bilinear": 3,
+          "euler": 5,
+          "foh": 1,
+          "forward_diff": 6,
+          "gbt": 2,
+          "impulse": 8,
+          "tustin": 4,
+          "zoh": 0
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64",
+        "out_gain": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0,
+        "n_p1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "method": "has_method"
+      },
+      "procedure": "cont2discrete_zpk_real_complex_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0,
+          "n_p1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_cont2discrete_zpk_real_complex_gain"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/generated/signal_cont2discrete_bridge.f90",
+  "source_sha256": "305ac284f7c08eae1c49ff3e38e8d15fa4422edb7500745ad78c8266cdf0068d"
+}

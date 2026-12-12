@@ -12,11 +12,19 @@ module scifort_signal_abcd_normalize
     public :: abcd_normalize
 contains
 
-    function abcd_normalize(a,b,c,d) result(out)
-        class(*), optional, intent(in) :: a(:,:) !! state matrix (n,n), optional
-        class(*), optional, intent(in) :: b(:,:) !! input matrix (n,p), optional
-        class(*), optional, intent(in) :: c(:,:) !! output matrix (q,n), optional
-        class(*), optional, intent(in) :: d(:,:) !! feedthrough matrix (q,p), optional
+    recursive function abcd_normalize(a,b,c,d) result(out)
+        !! For each present matrix v, nv1=size(v,1)>=0 and nv2=size(v,2)>=0.
+        !! n is the first nonzero extent among size(a,1), size(b,1), size(c,2);
+        !! nin is the first nonzero size(b,2), size(d,2);
+        !! nout is the first nonzero size(c,1), size(d,1). Missing extents are zero.
+        !! Nonempty a,b,c,d must have shapes (n,n), (n,nin), (nout,n), (nout,nin).
+        !! Empty matrices supply inference extents but their values are not copied.
+        !! At least one of a,b,c, one of b,d, and one of c,d must be present.
+        !! All inferred dimensions may be zero; absence differs from present-empty.
+        class(*), optional, intent(in) :: a(:,:) !! shape (na1,na2); state matrix (n,n), optional
+        class(*), optional, intent(in) :: b(:,:) !! shape (nb1,nb2); input matrix (n,p), optional
+        class(*), optional, intent(in) :: c(:,:) !! shape (nc1,nc2); output matrix (q,n), optional
+        class(*), optional, intent(in) :: d(:,:) !! shape (nd1,nd2); feedthrough matrix (q,p), optional
         type(state_space_result) :: out
         complex(dp), allocatable :: aa(:,:), bb(:,:), cc(:,:), dd(:,:)
         logical :: ok
@@ -67,9 +75,11 @@ contains
         out%status = state_space_success
     end function abcd_normalize
 
-    subroutine convert_matrix(mat, out, ok)
-        class(*), optional, intent(in) :: mat(:,:) !! matrix of supported intrinsic numeric type
-        complex(dp), allocatable, intent(out) :: out(:,:) !! converted values, (0,0) if absent
+    recursive subroutine convert_matrix(mat, out, ok)
+        !! For present mat, nr=size(mat,1)>=0 and nc=size(mat,2)>=0.
+        !! For absent mat, out has shape (0,0); empty extents are permitted.
+        class(*), optional, intent(in) :: mat(:,:) !! shape (nr,nc); matrix of supported intrinsic numeric type
+        complex(dp), allocatable, intent(out) :: out(:,:) !! shape (nr,nc); converted values, (0,0) if absent
         logical, intent(out) :: ok !! true for a numeric finite matrix
 
         ok = .true.

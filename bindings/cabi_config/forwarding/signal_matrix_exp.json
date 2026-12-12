@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_cont2discrete.f90",
+  "native_module": "scifort_signal_cont2discrete",
+  "module": "scifort_signal_matrix_exp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "matrix_exp_pade",
+      "target": "matrix_exp_pade",
+      "description": "Forward native matrix_exp_pade.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "exp_matrix": [
+          "n_exp_matrix1",
+          "n_exp_matrix2"
+        ]
+      },
+      "argument_docs": {
+        "matrix": "matrix to exponentiate",
+        "exp_matrix": "matrix exponential capacity; read only on successful info",
+        "info": "0 on success, 1 on failure",
+        "exp_matrix_used1": "used row count",
+        "exp_matrix_used2": "used column count"
+      },
+      "output_capacity": {
+        "exp_matrix": {
+          "sizes": [
+            "exp_matrix_used1",
+            "exp_matrix_used2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_matrix_exp_bridge.f90"
+}

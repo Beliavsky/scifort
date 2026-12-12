@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated state-space and discretization interfaces
+
+- Generate 34 C/Python methods for 32 native LTI conversion, normalization,
+  discretization and matrix-exponential procedures.
+- Add automatically sized Python conveniences and zero-based channel selection.
+- Specialize ABCD polymorphic inputs through the generator, preserving native
+  statuses and absent versus present-empty matrices.
+- Document native shape constraints and make reviewed call chains recursive
+  without changing numerical arithmetic.
+- Add raw/facade, concurrency, capacity and C/C++ integration coverage.
+
 ## 2026-12-12 - Generator numeric polymorphic input specializations
 
 - Add reviewed real, complex and integer specializations for native unlimited

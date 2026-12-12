@@ -1,0 +1,81 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "matrix",
+        "exp_matrix",
+        "info",
+        "exp_matrix_used1",
+        "exp_matrix_used2"
+      ],
+      "complex_arrays": {
+        "exp_matrix": "interleaved_f64",
+        "matrix": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_exp_matrix1",
+        "n_exp_matrix2"
+      ],
+      "dimensions": {
+        "n_exp_matrix1": 0,
+        "n_exp_matrix2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "matrix_exp_pade",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_exp_matrix1": {
+            "argument": "exp_matrix",
+            "axis": 1
+          },
+          "n_exp_matrix2": {
+            "argument": "exp_matrix",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_exp_matrix1": 0,
+          "n_exp_matrix2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "exp_matrix": [
+          "n_exp_matrix1",
+          "n_exp_matrix2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_signal_matrix_exp_matrix_exp_pade"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_matrix_exp_bridge.f90",
+  "source_sha256": "e564c4829f43223c6c6f819af01b015c9199a03d0992a6c944a71af092e65eb3"
+}

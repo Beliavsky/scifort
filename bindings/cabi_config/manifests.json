@@ -614,5 +614,10 @@
   "signal_zpk_design.json",
   "signal_analog.json",
   "signal_bilinear.json",
-  "signal_ellipap.json"
+  "signal_ellipap.json",
+  "signal_state_space.json",
+  "signal_tf_normalize.json",
+  "signal_abcd_normalize.json",
+  "signal_matrix_exp.json",
+  "signal_cont2discrete.json"
 ]
