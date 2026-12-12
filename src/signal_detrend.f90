@@ -19,7 +19,7 @@ module scifort_signal_detrend
 
 contains
 
-    function detrend_real_1d(x, kind, breaks, status) result(y)
+    recursive function detrend_real_1d(x, kind, breaks, status) result(y)
         real(dp), intent(in) :: x(:) !! finite 1D observations
         character(len=*), intent(in), optional :: kind !! 'linear' (default) or 'constant'
         integer, intent(in), optional :: breaks(:) !! one-based segment starts in [1,n+1]
@@ -101,7 +101,7 @@ contains
 
     ! Breakpoint conventions are intentionally one-based, matching the
     ! original SciFort 1D interface. SciPy's zero-based bp needs +1.
-    logical function valid_options(n,kind,breaks) result(ok)
+    recursive logical function valid_options(n,kind,breaks) result(ok)
         integer, intent(in) :: n !! length along the selected axis
         character(*), intent(in), optional :: kind !! linear or constant
         integer, intent(in), optional :: breaks(:) !! one-based segment starts
@@ -118,7 +118,7 @@ contains
         end if
     end function valid_options
 
-    function detrend_complex_1d(x,kind,breaks,status) result(y)
+    recursive function detrend_complex_1d(x,kind,breaks,status) result(y)
         complex(dp), intent(in) :: x(:) !! observations
         character(*), intent(in), optional :: kind !! linear or constant
         integer, intent(in), optional :: breaks(:) !! one-based breakpoints
@@ -133,16 +133,40 @@ contains
         if (present(status)) status = detrend_status_invalid_input
         if (.not. all(ieee_is_finite(real(x,dp)))) return
         if (.not. all(ieee_is_finite(aimag(x)))) return
-        yr = detrend_real_1d(real(x,dp),kind,breaks,ierr)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(breaks)) then
+            yr = detrend_real_1d( &
+                x=real(x, dp), &
+                kind=kind, &
+                breaks=breaks, &
+                status=ierr)
+        else
+            yr = detrend_real_1d( &
+                x=real(x, dp), &
+                kind=kind, &
+                status=ierr)
+        end if
         if (ierr /= detrend_status_success) return
-        yi = detrend_real_1d(aimag(x),kind,breaks,ierr)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(breaks)) then
+            yi = detrend_real_1d( &
+                x=aimag(x), &
+                kind=kind, &
+                breaks=breaks, &
+                status=ierr)
+        else
+            yi = detrend_real_1d( &
+                x=aimag(x), &
+                kind=kind, &
+                status=ierr)
+        end if
         if (ierr /= detrend_status_success) return
         y = cmplx(yr,yi,dp)
         if (present(status)) status = detrend_status_success
     end function detrend_complex_1d
 
 
-    function detrend_real_2d(x,kind,breaks,axis,status) result(y)
+    recursive function detrend_real_2d(x,kind,breaks,axis,status) result(y)
         real(dp), intent(in) :: x(:,:) !! data array
         character(*), intent(in), optional :: kind !! linear (default) or constant
         integer, intent(in), optional :: breaks(:) !! one-based segment starts
@@ -162,17 +186,37 @@ contains
         select case (dim)
         case (1)
             do j = 1, size(x,2)
-                y(:,j) = detrend_real_1d(x(:,j),kind,breaks)
+                ! Preserve absence at the allocated-result call boundary.
+                if (present(breaks)) then
+                    y(:, j) = detrend_real_1d( &
+                        x=x(:, j), &
+                        kind=kind, &
+                        breaks=breaks)
+                else
+                    y(:, j) = detrend_real_1d( &
+                        x=x(:, j), &
+                        kind=kind)
+                end if
             end do
         case (2)
             do i = 1, size(x,1)
-                y(i,:) = detrend_real_1d(x(i,:),kind,breaks)
+                ! Preserve absence at the allocated-result call boundary.
+                if (present(breaks)) then
+                    y(i, :) = detrend_real_1d( &
+                        x=x(i, :), &
+                        kind=kind, &
+                        breaks=breaks)
+                else
+                    y(i, :) = detrend_real_1d( &
+                        x=x(i, :), &
+                        kind=kind)
+                end if
             end do
         end select
         if (present(status)) status = detrend_status_success
     end function detrend_real_2d
 
-    function detrend_complex_2d(x,kind,breaks,axis,status) result(y)
+    recursive function detrend_complex_2d(x,kind,breaks,axis,status) result(y)
         complex(dp), intent(in) :: x(:,:) !! data array
         character(*), intent(in), optional :: kind !! linear (default) or constant
         integer, intent(in), optional :: breaks(:) !! one-based segment starts
@@ -194,17 +238,37 @@ contains
         select case (dim)
         case (1)
             do j = 1, size(x,2)
-                y(:,j) = detrend_complex_1d(x(:,j),kind,breaks)
+                ! Preserve absence at the allocated-result call boundary.
+                if (present(breaks)) then
+                    y(:, j) = detrend_complex_1d( &
+                        x=x(:, j), &
+                        kind=kind, &
+                        breaks=breaks)
+                else
+                    y(:, j) = detrend_complex_1d( &
+                        x=x(:, j), &
+                        kind=kind)
+                end if
             end do
         case (2)
             do i = 1, size(x,1)
-                y(i,:) = detrend_complex_1d(x(i,:),kind,breaks)
+                ! Preserve absence at the allocated-result call boundary.
+                if (present(breaks)) then
+                    y(i, :) = detrend_complex_1d( &
+                        x=x(i, :), &
+                        kind=kind, &
+                        breaks=breaks)
+                else
+                    y(i, :) = detrend_complex_1d( &
+                        x=x(i, :), &
+                        kind=kind)
+                end if
             end do
         end select
         if (present(status)) status = detrend_status_success
     end function detrend_complex_2d
 
-    function detrend_real_3d(x,kind,breaks,axis,status) result(y)
+    recursive function detrend_real_3d(x,kind,breaks,axis,status) result(y)
         real(dp), intent(in) :: x(:,:,:) !! data array
         character(*), intent(in), optional :: kind !! linear (default) or constant
         integer, intent(in), optional :: breaks(:) !! one-based segment starts
@@ -225,26 +289,56 @@ contains
         case (1)
             do k = 1, size(x,3)
                 do j = 1, size(x,2)
-                    y(:,j,k) = detrend_real_1d(x(:,j,k),kind,breaks)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(breaks)) then
+                        y(:, j, k) = detrend_real_1d( &
+                            x=x(:, j, k), &
+                            kind=kind, &
+                            breaks=breaks)
+                    else
+                        y(:, j, k) = detrend_real_1d( &
+                            x=x(:, j, k), &
+                            kind=kind)
+                    end if
                 end do
             end do
         case (2)
             do k = 1, size(x,3)
                 do i = 1, size(x,1)
-                    y(i,:,k) = detrend_real_1d(x(i,:,k),kind,breaks)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(breaks)) then
+                        y(i, :, k) = detrend_real_1d( &
+                            x=x(i, :, k), &
+                            kind=kind, &
+                            breaks=breaks)
+                    else
+                        y(i, :, k) = detrend_real_1d( &
+                            x=x(i, :, k), &
+                            kind=kind)
+                    end if
                 end do
             end do
         case (3)
             do j = 1, size(x,2)
                 do i = 1, size(x,1)
-                    y(i,j,:) = detrend_real_1d(x(i,j,:),kind,breaks)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(breaks)) then
+                        y(i, j, :) = detrend_real_1d( &
+                            x=x(i, j, :), &
+                            kind=kind, &
+                            breaks=breaks)
+                    else
+                        y(i, j, :) = detrend_real_1d( &
+                            x=x(i, j, :), &
+                            kind=kind)
+                    end if
                 end do
             end do
         end select
         if (present(status)) status = detrend_status_success
     end function detrend_real_3d
 
-    function detrend_complex_3d(x,kind,breaks,axis,status) result(y)
+    recursive function detrend_complex_3d(x,kind,breaks,axis,status) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! data array
         character(*), intent(in), optional :: kind !! linear (default) or constant
         integer, intent(in), optional :: breaks(:) !! one-based segment starts
@@ -267,19 +361,49 @@ contains
         case (1)
             do k = 1, size(x,3)
                 do j = 1, size(x,2)
-                    y(:,j,k) = detrend_complex_1d(x(:,j,k),kind,breaks)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(breaks)) then
+                        y(:, j, k) = detrend_complex_1d( &
+                            x=x(:, j, k), &
+                            kind=kind, &
+                            breaks=breaks)
+                    else
+                        y(:, j, k) = detrend_complex_1d( &
+                            x=x(:, j, k), &
+                            kind=kind)
+                    end if
                 end do
             end do
         case (2)
             do k = 1, size(x,3)
                 do i = 1, size(x,1)
-                    y(i,:,k) = detrend_complex_1d(x(i,:,k),kind,breaks)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(breaks)) then
+                        y(i, :, k) = detrend_complex_1d( &
+                            x=x(i, :, k), &
+                            kind=kind, &
+                            breaks=breaks)
+                    else
+                        y(i, :, k) = detrend_complex_1d( &
+                            x=x(i, :, k), &
+                            kind=kind)
+                    end if
                 end do
             end do
         case (3)
             do j = 1, size(x,2)
                 do i = 1, size(x,1)
-                    y(i,j,:) = detrend_complex_1d(x(i,j,:),kind,breaks)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(breaks)) then
+                        y(i, j, :) = detrend_complex_1d( &
+                            x=x(i, j, :), &
+                            kind=kind, &
+                            breaks=breaks)
+                    else
+                        y(i, j, :) = detrend_complex_1d( &
+                            x=x(i, j, :), &
+                            kind=kind)
+                    end if
                 end do
             end do
         end select

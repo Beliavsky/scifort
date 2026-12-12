@@ -40,7 +40,7 @@ module scifort_signal_savgol
 
 contains
 
-    function polynomial_weights(window_length, polyorder, deriv, delta, position, ok) result(w)
+    recursive function polynomial_weights(window_length, polyorder, deriv, delta, position, ok) result(w)
         integer, intent(in) :: window_length !! number of points in the fit
         integer, intent(in) :: polyorder !! polynomial degree, less than window length
         integer, intent(in) :: deriv !! required derivative order, nonnegative
@@ -110,7 +110,7 @@ contains
         ok = .true.
     end function polynomial_weights
 
-    function savgol_coeffs(window_length, polyorder, deriv, delta, pos, use, status) result(coeffs)
+    recursive function savgol_coeffs(window_length, polyorder, deriv, delta, pos, use, status) result(coeffs)
         integer, intent(in) :: window_length !! number of samples, at least one
         integer, intent(in) :: polyorder !! fitting polynomial degree, [0, window_length)
         integer, intent(in), optional :: deriv !! derivative order, default zero
@@ -158,7 +158,7 @@ contains
         if (present(status)) status = ierr
     end function savgol_coeffs
 
-    function make_savgol_kernel(n, window_length, polyorder, deriv, delta, mode, status) result(kernel)
+    recursive function make_savgol_kernel(n, window_length, polyorder, deriv, delta, mode, status) result(kernel)
         integer, intent(in) :: n !! number of samples on the filtered axis
         integer, intent(in) :: window_length !! length of the polynomial window
         integer, intent(in) :: polyorder !! degree of the fitted polynomial
@@ -218,7 +218,7 @@ contains
         status = savgol_status_success
     end function make_savgol_kernel
 
-    subroutine apply_savgol_real(x, kernel, exterior, y)
+    recursive subroutine apply_savgol_real(x, kernel, exterior, y)
         real(dp), intent(in) :: x(:) !! input channel, length kernel%n
         type(savgol_kernel), intent(in) :: kernel !! precomputed polynomial weights
         real(dp), intent(in) :: exterior !! constant extension value
@@ -268,7 +268,7 @@ contains
         end do
     end subroutine apply_savgol_real
 
-    subroutine apply_savgol_complex(x, kernel, exterior, y)
+    recursive subroutine apply_savgol_complex(x, kernel, exterior, y)
         complex(dp), intent(in) :: x(:) !! complex input channel
         type(savgol_kernel), intent(in) :: kernel !! precomputed polynomial weights
         complex(dp), intent(in) :: exterior !! complex constant extension
@@ -325,7 +325,7 @@ contains
     ! copy-out mechanism. The C interoperability intrinsics only remap the
     ! already-contiguous storage; no C code or external library is used.
     ! dp corresponds to the interoperable C double kind on supported targets.
-    subroutine savgol_filter_nd_real(x, y, window_length, polyorder, deriv, delta, mode, cval, status, axis)
+    recursive subroutine savgol_filter_nd_real(x, y, window_length, polyorder, deriv, delta, mode, cval, status, axis)
         real(dp), intent(in), target, contiguous :: x(..) !! input array, ranks 1 through 15
         real(dp), intent(out), target, contiguous :: y(..) !! output, same shape as x
         integer, intent(in) :: window_length !! number of samples in a fitting window
@@ -337,11 +337,14 @@ contains
         integer, intent(out), optional :: status !! success or invalid/singular status
         integer, intent(in), optional :: axis !! one-based axis, default last
         type(savgol_kernel) :: kernel
-        real(dp), pointer :: input(:) => null(), output(:) => null()
+        real(dp), pointer :: input(:), output(:)
         real(dp) :: exterior, nanval
         integer :: code, ax, dimensions(rank(x))
         integer :: n
         integer(int64) :: stride, block, outer, i, j, first, last
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(input,output)
 
         if (present(status)) status = savgol_status_invalid_input
         nanval = ieee_value(0.0_dp, ieee_quiet_nan)
@@ -381,7 +384,7 @@ contains
         if (present(status)) status = savgol_status_success
     end subroutine savgol_filter_nd_real
 
-    subroutine savgol_filter_nd_complex(x, y, window_length, polyorder, deriv, delta, mode, cval, status, axis)
+    recursive subroutine savgol_filter_nd_complex(x, y, window_length, polyorder, deriv, delta, mode, cval, status, axis)
         complex(dp), intent(in), target, contiguous :: x(..) !! complex input, ranks 1 through 15
         complex(dp), intent(out), target, contiguous :: y(..) !! output, same shape as x
         integer, intent(in) :: window_length !! number of samples in a fitting window
@@ -393,12 +396,15 @@ contains
         integer, intent(out), optional :: status !! success or invalid/singular status
         integer, intent(in), optional :: axis !! one-based axis, default last
         type(savgol_kernel) :: kernel
-        complex(dp), pointer :: input(:) => null(), output(:) => null()
+        complex(dp), pointer :: input(:), output(:)
         complex(dp) :: exterior
         real(dp) :: nanval
         integer :: code, ax, dimensions(rank(x))
         integer :: n
         integer(int64) :: stride, block, outer, i, j, first, last
+
+        ! Executable initialization keeps buffer associations local to this call.
+        nullify(input,output)
 
         if (present(status)) status = savgol_status_invalid_input
         nanval = ieee_value(0.0_dp, ieee_quiet_nan)
@@ -438,7 +444,7 @@ contains
         if (present(status)) status = savgol_status_success
     end subroutine savgol_filter_nd_complex
 
-    function savgol_filter_real_1d(x, window_length, polyorder, deriv, delta, mode, cval, status) result(y)
+    recursive function savgol_filter_real_1d(x, window_length, polyorder, deriv, delta, mode, cval, status) result(y)
         real(dp), intent(in) :: x(:) !! rank-1 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -454,7 +460,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status)
     end function savgol_filter_real_1d
 
-    function savgol_filter_real_2d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
+    recursive function savgol_filter_real_2d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
         real(dp), intent(in) :: x(:,:) !! rank-2 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -471,7 +477,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status, axis=axis)
     end function savgol_filter_real_2d
 
-    function savgol_filter_real_3d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
+    recursive function savgol_filter_real_3d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
         real(dp), intent(in) :: x(:,:,:) !! rank-3 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -488,7 +494,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status, axis=axis)
     end function savgol_filter_real_3d
 
-    function savgol_filter_real_4d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
+    recursive function savgol_filter_real_4d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
         real(dp), intent(in) :: x(:,:,:,:) !! rank-4 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -505,7 +511,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status, axis=axis)
     end function savgol_filter_real_4d
 
-    function savgol_filter_complex_1d(x, window_length, polyorder, deriv, delta, mode, cval, status) result(y)
+    recursive function savgol_filter_complex_1d(x, window_length, polyorder, deriv, delta, mode, cval, status) result(y)
         complex(dp), intent(in) :: x(:) !! rank-1 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -521,7 +527,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status)
     end function savgol_filter_complex_1d
 
-    function savgol_filter_complex_2d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
+    recursive function savgol_filter_complex_2d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
         complex(dp), intent(in) :: x(:,:) !! rank-2 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -538,7 +544,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status, axis=axis)
     end function savgol_filter_complex_2d
 
-    function savgol_filter_complex_3d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
+    recursive function savgol_filter_complex_3d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! rank-3 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -555,7 +561,7 @@ contains
             deriv=deriv, delta=delta, mode=mode, cval=cval, status=status, axis=axis)
     end function savgol_filter_complex_3d
 
-    function savgol_filter_complex_4d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
+    recursive function savgol_filter_complex_4d(x, window_length, polyorder, deriv, delta, mode, cval, status, axis) result(y)
         complex(dp), intent(in) :: x(:,:,:,:) !! rank-4 input array
         integer, intent(in) :: window_length !! number of samples in the fitting window
         integer, intent(in) :: polyorder !! polynomial degree
@@ -576,7 +582,7 @@ contains
     ! This is a SciFort extension: scipy.signal.savgol_filter assumes regular spacing.
     ! Each output uses the nearest consecutive window_length observations and
     ! a weighted, centered Vandermonde QR; no normal equations are formed.
-    pure integer function irregular_window_start(x, at, count) result(first)
+    pure recursive integer function irregular_window_start(x, at, count) result(first)
         real(dp), intent(in) :: x(:) !! strictly increasing observation times
         real(dp), intent(in) :: at !! evaluation time
         integer, intent(in) :: count !! number of nearest observations
@@ -609,7 +615,7 @@ contains
         first = left + 1
     end function irregular_window_start
 
-    function irregular_savgol_weights(x, weights, at, polyorder, deriv, ok) result(coeff)
+    recursive function irregular_savgol_weights(x, weights, at, polyorder, deriv, ok) result(coeff)
         real(dp), intent(in) :: x(:) !! observation times for one local window
         real(dp), intent(in) :: weights(:) !! nonnegative precision weights for this window
         real(dp), intent(in) :: at !! requested evaluation location
@@ -673,7 +679,7 @@ contains
         ok = .true.
     end function irregular_savgol_weights
 
-    function savgol_irregular_real(x, y, window_length, polyorder, deriv, weights, query, status) result(out)
+    recursive function savgol_irregular_real(x, y, window_length, polyorder, deriv, weights, query, status) result(out)
         real(dp), intent(in) :: x(:) !! strictly increasing, possibly nonuniform observation times
         real(dp), intent(in) :: y(:) !! observed real signal, same length as x
         integer, intent(in) :: window_length !! number of nearest neighbors in each polynomial fit
@@ -735,7 +741,7 @@ contains
         if (present(status)) status = savgol_status_success
     end function savgol_irregular_real
 
-    function savgol_irregular_complex(x, y, window_length, polyorder, deriv, weights, query, status) result(out)
+    recursive function savgol_irregular_complex(x, y, window_length, polyorder, deriv, weights, query, status) result(out)
         real(dp), intent(in) :: x(:) !! strictly increasing, possibly nonuniform observation times
         complex(dp), intent(in) :: y(:) !! complex observations, same length as x
         integer, intent(in) :: window_length !! number of nearest neighbors in each polynomial fit

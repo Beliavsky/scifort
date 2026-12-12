@@ -1,3 +1,22 @@
+## Portable signal utility call boundaries
+
+The explicit optional-array presence branches, recursive call-chain declarations,
+local Savitzky-Golay pointer initialization, empty-Hilbert early return and native
+regressions are original MIT maintenance code. They retain existing numerical
+expressions, coefficients, public names and status conventions. The empty-buffer
+path avoids unused default-integer stride products; nonempty algorithms are
+unchanged. No third-party implementation or new dependency is introduced.
+
+Before these changes, checked GNU Fortran 17.0.0 20261129 on Windows reproduced
+an absent-descriptor crash in native polyphase resampling and default frequency
+queries, a recursion-check failure in concurrent FIR design, and an empty-batch
+Hilbert stride overflow. Focused checked/optimized tests compare the affected
+native/C/Python paths with installed SciPy or elementary exact identities. Native
+regressions cover ranks one through three and real/complex optional arrays;
+separate candidate integration checks cover the reviewed arbitrary-rank paths.
+The legacy multidimensional wrapper creation script preserves existing reviewed
+sources rather than replacing their later safety and API maintenance.
+
 ## Generated digital-filter transport and Python conventions
 
 The five filtering forwarding recipes and C/Python configurations, generated

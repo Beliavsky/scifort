@@ -15,7 +15,7 @@ module scifort_signal_hilbert_nd
 
 contains
 
-    subroutine flatten_input(x, values)
+    recursive subroutine flatten_input(x, values)
         real(dp), intent(in) :: x(..) !! input of rank 1 to 15
         real(dp), allocatable, intent(out) :: values(:) !! flat column-major samples
         select rank(x)
@@ -54,7 +54,7 @@ contains
         end select
     end subroutine flatten_input
 
-    subroutine commit_output(y, values)
+    recursive subroutine commit_output(y, values)
         complex(dp), intent(inout) :: y(..) !! validated output array of rank 1 to 15
         complex(dp), intent(in) :: values(:) !! complete column-major output samples
         select rank(y)
@@ -93,7 +93,7 @@ contains
         end select
     end subroutine commit_output
 
-    subroutine validate_shapes(indims, outdims, axes, lengths, code)
+    recursive subroutine validate_shapes(indims, outdims, axes, lengths, code)
         integer, intent(in) :: indims(:) !! original shape
         integer, intent(in) :: outdims(:) !! allocated destination shape
         integer, intent(in) :: axes(:) !! requested one-based or negative axes
@@ -115,7 +115,7 @@ contains
         code = hilbert_status_success
     end subroutine validate_shapes
 
-    subroutine make_strides(dims, strides)
+    recursive subroutine make_strides(dims, strides)
         integer, intent(in) :: dims(:) !! tensor shape
         integer, intent(out) :: strides(:) !! Fortran column-major strides
         integer :: d
@@ -125,7 +125,7 @@ contains
         end do
     end subroutine make_strides
 
-    subroutine pad_or_truncate(x, indims, outdims, values)
+    recursive subroutine pad_or_truncate(x, indims, outdims, values)
         real(dp), intent(in) :: x(:) !! flat original signal
         integer, intent(in) :: indims(:) !! input shape
         integer, intent(in) :: outdims(:) !! destination shape
@@ -135,6 +135,9 @@ contains
         logical :: inside
 
         values = (0.0_dp, 0.0_dp)
+        ! Empty batches need no strides; leading extents can overflow their product.
+        ! Empty signals with a positive destination length remain zero padded.
+        if (size(x)==0 .or. size(values)==0) return
         call make_strides(outdims, ostride)
         do i = 1, size(x)
             q = i-1
@@ -153,7 +156,7 @@ contains
         end do
     end subroutine pad_or_truncate
 
-    subroutine transform_axis(values, dims, axis, plan, forward, code)
+    recursive subroutine transform_axis(values, dims, axis, plan, forward, code)
         complex(dp), intent(inout) :: values(:) !! flat spectrum/samples
         integer, intent(in) :: dims(:) !! tensor shape
         integer, intent(in) :: axis !! positive one-based transform dimension
@@ -192,7 +195,7 @@ contains
         end do
     end subroutine transform_axis
 
-    subroutine apply_positive_mask(values, dims, axis, two_dimensional)
+    recursive subroutine apply_positive_mask(values, dims, axis, two_dimensional)
         complex(dp), intent(inout) :: values(:) !! flat spectrum to multiply in place
         integer, intent(in) :: dims(:) !! tensor dimensions
         integer, intent(in) :: axis !! selected transform dimension
@@ -220,7 +223,7 @@ contains
         end do
     end subroutine apply_positive_mask
 
-    subroutine analytic_transform(x, y, axes, code)
+    recursive subroutine analytic_transform(x, y, axes, code)
         real(dp), intent(in) :: x(..) !! input real tensor, at most rank 15
         complex(dp), intent(inout) :: y(..) !! destination, not touched until success
         integer, intent(in) :: axes(:) !! distinct, normalized axes
@@ -283,7 +286,7 @@ contains
         code = hilbert_status_success
     end subroutine analytic_transform
 
-    subroutine hilbert_into(x, y, axis, n, status)
+    recursive subroutine hilbert_into(x, y, axis, n, status)
         real(dp), intent(in) :: x(..) !! real samples, rank 1 to 15
         complex(dp), intent(inout) :: y(..) !! analytic signal; same batch dimensions
         integer, intent(in), optional :: axis !! one-based or negative axis, default last
@@ -309,7 +312,7 @@ contains
 900     if (present(status)) status = code
     end subroutine hilbert_into
 
-    subroutine hilbert2_into(x, y, axes, n, status)
+    recursive subroutine hilbert2_into(x, y, axes, n, status)
         real(dp), intent(in) :: x(..) !! real samples, rank 2 to 15
         complex(dp), intent(inout) :: y(..) !! two-axis analytic signal
         integer, intent(in), optional :: axes(:) !! two one-based or negative axes, default last two

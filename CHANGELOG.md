@@ -1,3 +1,14 @@
+## 2026-12-12 - Portable signal utility call boundaries
+
+- Preserve optional-array absence explicitly at allocated/record-result calls in
+  multirate, Fourier-resampling, detrending and filter-design providers.
+- Keep reviewed signal call chains reentrant, including FIR/digital-IIR helpers;
+  replace saved local Savitzky-Golay buffer views with per-call associations.
+- Skip unused stride calculations for empty Hilbert batches, including large
+  leading extents, while retaining zero padding of empty signals.
+- Preserve reviewed native wrapper maintenance in the legacy creation script.
+- Add native optional-array, default-frequency and empty-Hilbert regressions.
+
 ## 2026-12-12 - Generated digital-filter interfaces
 
 - Generate 82 C/Python entry points for real/complex/mixed direct-form and SOS

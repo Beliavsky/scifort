@@ -58,7 +58,7 @@ module scifort_signal_multirate_nd_into
 
 contains
 
-    subroutine check_shapes(x, y, axis, default_axis, a, status)
+    recursive subroutine check_shapes(x, y, axis, default_axis, a, status)
         integer, intent(in) :: default_axis !! 1 for resample, -1 for filter/decimate
         ! Validate extent vectors before any lane is processed.
         integer, intent(in) :: x(:) !! input dimensions
@@ -81,7 +81,7 @@ contains
         status = resample_status_success
     end subroutine check_shapes
 
-    function run_lane(v, job, status) result(w)
+    recursive function run_lane(v, job, status) result(w)
         complex(dp), intent(in) :: v(:) !! input complex signal lane
         type(multirate_job), intent(in) :: job !! fixed processing parameters
         integer, intent(out) :: status !! zero on success
@@ -144,7 +144,7 @@ contains
         end select
     end function run_lane
 
-    subroutine map_lanes(src, dst, dims, a, job, status)
+    recursive subroutine map_lanes(src, dst, dims, a, job, status)
         complex(dp), intent(in) :: src(:) !! flat Fortran-order input
         complex(dp), intent(out) :: dst(:) !! flat output staging buffer
         integer, intent(in) :: dims(:) !! original input dimensions
@@ -182,7 +182,7 @@ contains
         status = resample_status_success
     end subroutine map_lanes
 
-    subroutine flatten_real(x, v)
+    recursive subroutine flatten_real(x, v)
         real(dp), intent(in) :: x(..) !! input of any rank 1-15
         complex(dp), allocatable, intent(out) :: v(:) !! flat complex copy
         select rank(x)
@@ -223,7 +223,7 @@ contains
         end select
     end subroutine flatten_real
 
-    subroutine flatten_complex(x, v)
+    recursive subroutine flatten_complex(x, v)
         complex(dp), intent(in) :: x(..) !! input of any rank 1-15
         complex(dp), allocatable, intent(out) :: v(:) !! flat complex copy
         select rank(x)
@@ -264,7 +264,7 @@ contains
         end select
     end subroutine flatten_complex
 
-    subroutine scatter_real(y, v)
+    recursive subroutine scatter_real(y, v)
         real(dp), intent(inout) :: y(..) !! complete caller-provided result array
         complex(dp), intent(in) :: v(:) !! staged output data
         select rank(y)
@@ -305,7 +305,7 @@ contains
         end select
     end subroutine scatter_real
 
-    subroutine scatter_complex(y, v)
+    recursive subroutine scatter_complex(y, v)
         complex(dp), intent(inout) :: y(..) !! complete caller-provided result array
         complex(dp), intent(in) :: v(:) !! staged output data
         select rank(y)
@@ -346,7 +346,7 @@ contains
         end select
     end subroutine scatter_complex
 
-    subroutine apply_rr(x, y, axis, default_axis, job, status)
+    recursive subroutine apply_rr(x, y, axis, default_axis, job, status)
         real(dp), intent(in) :: x(..) !! real input array, rank 1-15
         real(dp), intent(inout) :: y(..) !! preallocated real output array
         integer, intent(in), optional :: axis !! one-based or negative transform axis
@@ -363,7 +363,7 @@ contains
         if (status == resample_status_success) call scatter_real(y,dst)
     end subroutine apply_rr
 
-    subroutine apply_rc(x, y, axis, default_axis, job, status)
+    recursive subroutine apply_rc(x, y, axis, default_axis, job, status)
         real(dp), intent(in) :: x(..) !! real input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated complex output
         integer, intent(in), optional :: axis !! processing axis
@@ -380,7 +380,7 @@ contains
         if (status == resample_status_success) call scatter_complex(y,dst)
     end subroutine apply_rc
 
-    subroutine apply_cc(x, y, axis, default_axis, job, status)
+    recursive subroutine apply_cc(x, y, axis, default_axis, job, status)
         complex(dp), intent(in) :: x(..) !! complex input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated complex output
         integer, intent(in), optional :: axis !! processing axis
@@ -397,7 +397,7 @@ contains
         if (status == resample_status_success) call scatter_complex(y,dst)
     end subroutine apply_cc
 
-    subroutine resample_into_real(x, y, num, window, t, output_times, axis, status, frequency_window, window_function, &
+    recursive subroutine resample_into_real(x, y, num, window, t, output_times, axis, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients)
         real(dp), intent(in) :: x(..) !! input array, rank 1-15
         real(dp), intent(inout) :: y(..) !! caller-allocated output array
@@ -455,7 +455,7 @@ contains
         if (present(status)) status = st
     end subroutine resample_into_real
 
-    subroutine resample_into_complex(x, y, num, window, t, output_times, domain, axis, status, &
+    recursive subroutine resample_into_complex(x, y, num, window, t, output_times, domain, axis, status, &
             frequency_window, complex_window, window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients)
         complex(dp), intent(in) :: x(..) !! input array, rank 1-15
@@ -525,7 +525,7 @@ contains
         if (present(status)) status = st
     end subroutine resample_into_complex
 
-    subroutine poly_into_rr(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive subroutine poly_into_rr(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
         real(dp), intent(in) :: x(..) !! input array, rank 1-15
         real(dp), intent(inout) :: y(..) !! preallocated result
@@ -561,7 +561,7 @@ contains
         if (present(status)) status = st
     end subroutine poly_into_rr
 
-    subroutine poly_into_cc(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive subroutine poly_into_cc(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
         complex(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
@@ -597,7 +597,7 @@ contains
         if (present(status)) status = st
     end subroutine poly_into_cc
 
-    subroutine poly_into_rc(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive subroutine poly_into_rc(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
         real(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
@@ -633,7 +633,7 @@ contains
         if (present(status)) status = st
     end subroutine poly_into_rc
 
-    subroutine poly_into_cr(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive subroutine poly_into_cr(x, y, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients)
         complex(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
@@ -669,7 +669,7 @@ contains
         if (present(status)) status = st
     end subroutine poly_into_cr
 
-    subroutine upfirdn_into_rr(h, x, y, up, down, mode, cval, axis, status)
+    recursive subroutine upfirdn_into_rr(h, x, y, up, down, mode, cval, axis, status)
         real(dp), intent(in) :: h(:) !! FIR taps
         real(dp), intent(in) :: x(..) !! input array, rank 1-15
         real(dp), intent(inout) :: y(..) !! preallocated result
@@ -691,7 +691,7 @@ contains
         if (present(status)) status = st
     end subroutine upfirdn_into_rr
 
-    subroutine upfirdn_into_rc(h, x, y, up, down, mode, cval, axis, status)
+    recursive subroutine upfirdn_into_rc(h, x, y, up, down, mode, cval, axis, status)
         real(dp), intent(in) :: h(:) !! FIR taps
         complex(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
@@ -713,7 +713,7 @@ contains
         if (present(status)) status = st
     end subroutine upfirdn_into_rc
 
-    subroutine upfirdn_into_cr(h, x, y, up, down, mode, cval, axis, status)
+    recursive subroutine upfirdn_into_cr(h, x, y, up, down, mode, cval, axis, status)
         complex(dp), intent(in) :: h(:) !! FIR taps
         real(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
@@ -735,7 +735,7 @@ contains
         if (present(status)) status = st
     end subroutine upfirdn_into_cr
 
-    subroutine upfirdn_into_cc(h, x, y, up, down, mode, cval, axis, status)
+    recursive subroutine upfirdn_into_cc(h, x, y, up, down, mode, cval, axis, status)
         complex(dp), intent(in) :: h(:) !! FIR taps
         complex(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
@@ -757,7 +757,7 @@ contains
         if (present(status)) status = st
     end subroutine upfirdn_into_cc
 
-    subroutine decimate_into_real(x, y, q, n, ftype, zero_phase, axis, status, taps, sos, b, a)
+    recursive subroutine decimate_into_real(x, y, q, n, ftype, zero_phase, axis, status, taps, sos, b, a)
         real(dp), intent(in) :: x(..) !! input array, rank 1-15
         real(dp), intent(inout) :: y(..) !! preallocated result
         integer, intent(in) :: q !! downsampling factor
@@ -785,7 +785,7 @@ contains
         if (present(status)) status = st
     end subroutine decimate_into_real
 
-    subroutine decimate_into_complex(x, y, q, n, ftype, zero_phase, axis, status, taps, sos, b, a)
+    recursive subroutine decimate_into_complex(x, y, q, n, ftype, zero_phase, axis, status, taps, sos, b, a)
         complex(dp), intent(in) :: x(..) !! input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! preallocated result
         integer, intent(in) :: q !! downsampling factor
@@ -812,7 +812,7 @@ contains
         call apply_cc(x,y,axis,-1,job,st)
         if (present(status)) status = st
     end subroutine decimate_into_complex
-    subroutine decimate_into_real_complex_tf(x, y, q, b, a, zero_phase, axis, status)
+    recursive subroutine decimate_into_real_complex_tf(x, y, q, b, a, zero_phase, axis, status)
         real(dp), intent(in) :: x(..) !! real input array, rank 1-15
         complex(dp), intent(inout) :: y(..) !! caller-allocated complex output
         integer, intent(in) :: q !! positive decimation factor
@@ -832,7 +832,7 @@ contains
         if (present(status)) status = st
     end subroutine decimate_into_real_complex_tf
 
-    subroutine decimate_into_complex_sos(x, y, q, sos, zero_phase, axis, status)
+    recursive subroutine decimate_into_complex_sos(x, y, q, sos, zero_phase, axis, status)
         complex(dp), intent(in) :: x(..) !! input array, rank 1 through 15
         complex(dp), intent(inout) :: y(..) !! preallocated complex result, unchanged on failure
         integer, intent(in) :: q !! positive decimation factor
@@ -851,7 +851,7 @@ contains
         if (present(status)) status = st
     end subroutine decimate_into_complex_sos
 
-    subroutine decimate_into_real_complex_sos(x, y, q, sos, zero_phase, axis, status)
+    recursive subroutine decimate_into_real_complex_sos(x, y, q, sos, zero_phase, axis, status)
         real(dp), intent(in) :: x(..) !! real input array, rank 1 through 15
         complex(dp), intent(inout) :: y(..) !! preallocated complex result, unchanged on failure
         integer, intent(in) :: q !! positive decimation factor

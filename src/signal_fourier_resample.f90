@@ -35,7 +35,7 @@ module scifort_signal_fourier_resample
         end function complex_frequency_window_callback
     end interface
 contains
-    subroutine fft_frequency_grid(nx, frequencies)
+    recursive subroutine fft_frequency_grid(nx, frequencies)
         integer, intent(in) :: nx !! positive FFT length
         real(dp), intent(out) :: frequencies(nx) !! FFT-order frequencies in cycles per sample
         integer :: k
@@ -48,7 +48,7 @@ contains
         end do
     end subroutine fft_frequency_grid
 
-    subroutine evaluate_real_frequency_window(nx, callback, weights, status)
+    recursive subroutine evaluate_real_frequency_window(nx, callback, weights, status)
         integer, intent(in) :: nx !! positive FFT length
         procedure(real_frequency_window_callback) :: callback
         real(dp), allocatable, intent(out) :: weights(:) !! sampled real response
@@ -63,7 +63,7 @@ contains
         status = fourier_resample_status_success
     end subroutine evaluate_real_frequency_window
 
-    subroutine evaluate_complex_frequency_window(nx, callback, weights, status)
+    recursive subroutine evaluate_complex_frequency_window(nx, callback, weights, status)
         integer, intent(in) :: nx !! positive FFT length
         procedure(complex_frequency_window_callback) :: callback
         complex(dp), allocatable, intent(out) :: weights(:) !! sampled complex response
@@ -79,7 +79,7 @@ contains
         status = fourier_resample_status_success
     end subroutine evaluate_complex_frequency_window
 
-    function resample_complex(x, num, window, t, output_times, domain, status, &
+    recursive function resample_complex(x, num, window, t, output_times, domain, status, &
             frequency_window, complex_window, real_input, window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:) !! periodic input samples or Fourier coefficients
@@ -226,7 +226,7 @@ contains
         if (present(status)) status = fourier_resample_status_success
     end function resample_complex
 
-    function resample_real(x, num, window, t, output_times, status, frequency_window, window_function, &
+    recursive function resample_real(x, num, window, t, output_times, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:) !! periodic real samples
         integer, intent(in) :: num !! desired number of samples
@@ -241,15 +241,233 @@ contains
         real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine series coefficients
         real(dp), allocatable :: y(:)
         complex(dp), allocatable :: z(:)
-        z = resample_complex(cmplx(x,0.0_dp,dp),num,window,t,output_times,status=status, &
-            frequency_window=frequency_window,real_input=.true.,window_function=window_function, &
-            window_parameter=window_parameter,window_parameter2=window_parameter2, &
-            window_coefficients=window_coefficients)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(t)) then
+            if (present(output_times)) then
+                if (present(frequency_window)) then
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(frequency_window)) then
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
+        else
+            if (present(output_times)) then
+                if (present(frequency_window)) then
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(frequency_window)) then
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            status=status, &
+                            frequency_window=frequency_window, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        z = resample_complex( &
+                            x=cmplx(x, 0.0_dp, dp), &
+                            num=num, &
+                            window=window, &
+                            status=status, &
+                            real_input=.true., &
+                            window_function=window_function, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
+        end if
         y = real(z,dp)
     end function resample_real
 
     ! BEGIN GENERATED MULTIRATE ND WRAPPERS
-    function resample_nd_r2(x, num, window, t, output_times, axis, status, frequency_window, window_function, &
+    recursive function resample_nd_r2(x, num, window, t, output_times, axis, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: num !! output length along the transform axis
@@ -283,13 +501,203 @@ contains
         end if
         select case (a)
         case (1)
-            line = resample_real(x(:,1), num, window, t, output_times, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         case (2)
-            line = resample_real(x(1,:), num, window, t, output_times, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         end select
         if (code /= fourier_resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -299,9 +707,27 @@ contains
         select case (a)
         case (1)
             do i = 1, size(x,2)
-                    line = resample_real(x(:,i), num, window=window, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, i), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, i), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -311,9 +737,27 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = resample_real(x(i,:), num, window=window, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(i, :), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(i, :), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -325,7 +769,7 @@ contains
         if (present(status)) status = fourier_resample_status_success
     end function resample_nd_r2
 
-    function resample_nd_c2(x, num, window, t, output_times, domain, axis, status, frequency_window, complex_window, &
+    recursive function resample_nd_c2(x, num, window, t, output_times, domain, axis, status, frequency_window, complex_window, &
             window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:,:) !! input samples
@@ -370,15 +814,235 @@ contains
         end if
         select case (a)
         case (1)
-            line = resample_complex(x(:,1), num, window, t, output_times, domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         case (2)
-            line = resample_complex(x(1,:), num, window, t, output_times, domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         end select
         if (code /= fourier_resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -388,10 +1052,31 @@ contains
         select case (a)
         case (1)
             do i = 1, size(x,2)
-                    line = resample_complex(x(:,i), num, window=window, domain=domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, i), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, i), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -401,10 +1086,31 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = resample_complex(x(i,:), num, window=window, domain=domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(i, :), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(i, :), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -416,7 +1122,7 @@ contains
         if (present(status)) status = fourier_resample_status_success
     end function resample_nd_c2
 
-    function resample_nd_r3(x, num, window, t, output_times, axis, status, frequency_window, window_function, &
+    recursive function resample_nd_r3(x, num, window, t, output_times, axis, status, frequency_window, window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: num !! output length along the transform axis
@@ -450,17 +1156,302 @@ contains
         end if
         select case (a)
         case (1)
-            line = resample_real(x(:,1,1), num, window, t, output_times, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         case (2)
-            line = resample_real(x(1,:,1), num, window, t, output_times, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         case (3)
-            line = resample_real(x(1,1,:), num, window, t, output_times, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_real( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         end select
         if (code /= fourier_resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -471,9 +1462,27 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = resample_real(x(:,i,j), num, window=window, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                            window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_real( &
+                                x=x(:, i, j), &
+                                num=num, &
+                                window=window, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_real( &
+                                x=x(:, i, j), &
+                                num=num, &
+                                window=window, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -485,9 +1494,27 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = resample_real(x(i,:,j), num, window=window, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                            window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_real( &
+                                x=x(i, :, j), &
+                                num=num, &
+                                window=window, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_real( &
+                                x=x(i, :, j), &
+                                num=num, &
+                                window=window, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -499,9 +1526,27 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = resample_real(x(i,j,:), num, window=window, status=code, frequency_window=cached_real_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                            window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_real( &
+                                x=x(i, j, :), &
+                                num=num, &
+                                window=window, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_real( &
+                                x=x(i, j, :), &
+                                num=num, &
+                                window=window, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -514,7 +1559,7 @@ contains
         if (present(status)) status = fourier_resample_status_success
     end function resample_nd_r3
 
-    function resample_nd_c3(x, num, window, t, output_times, domain, axis, status, frequency_window, complex_window, &
+    recursive function resample_nd_c3(x, num, window, t, output_times, domain, axis, status, frequency_window, complex_window, &
             window_function, complex_window_function, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! input samples
@@ -559,20 +1604,350 @@ contains
         end if
         select case (a)
         case (1)
-            line = resample_complex(x(:,1,1), num, window, t, output_times, domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(:, 1, 1), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         case (2)
-            line = resample_complex(x(1,:,1), num, window, t, output_times, domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, :, 1), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         case (3)
-            line = resample_complex(x(1,1,:), num, window, t, output_times, domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(t)) then
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
                             window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            t=t, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            else
+                if (present(output_times)) then
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            output_times=output_times, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                else
+                    if (present(window_coefficients)) then
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_complex( &
+                            x=x(1, 1, :), &
+                            num=num, &
+                            window=window, &
+                            domain=domain, &
+                            status=code, &
+                            frequency_window=cached_real_window, &
+                            complex_window=cached_complex_window, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
+                end if
+            end if
         end select
         if (code /= fourier_resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -583,10 +1958,31 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = resample_complex(x(:,i,j), num, window=window, domain=domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                            window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_complex( &
+                                x=x(:, i, j), &
+                                num=num, &
+                                window=window, &
+                                domain=domain, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                complex_window=cached_complex_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_complex( &
+                                x=x(:, i, j), &
+                                num=num, &
+                                window=window, &
+                                domain=domain, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                complex_window=cached_complex_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -598,10 +1994,31 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = resample_complex(x(i,:,j), num, window=window, domain=domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                            window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_complex( &
+                                x=x(i, :, j), &
+                                num=num, &
+                                window=window, &
+                                domain=domain, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                complex_window=cached_complex_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_complex( &
+                                x=x(i, :, j), &
+                                num=num, &
+                                window=window, &
+                                domain=domain, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                complex_window=cached_complex_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -613,10 +2030,31 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = resample_complex(x(i,j,:), num, window=window, domain=domain, status=code, &
-                            frequency_window=cached_real_window, complex_window=cached_complex_window, &
-                            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                            window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_complex( &
+                                x=x(i, j, :), &
+                                num=num, &
+                                window=window, &
+                                domain=domain, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                complex_window=cached_complex_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_complex( &
+                                x=x(i, j, :), &
+                                num=num, &
+                                window=window, &
+                                domain=domain, &
+                                status=code, &
+                                frequency_window=cached_real_window, &
+                                complex_window=cached_complex_window, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= fourier_resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))

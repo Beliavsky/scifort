@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Generate rank-2/3 axis-aware wrappers for existing 1-D multirate kernels.
 
 The generated wrappers preserve the original 1-D interfaces and status semantics.
@@ -161,12 +162,13 @@ def generate(name, kind, rank, xt, htype=None):
 
 
 def patch_file(filename, routines):
-    """Update decimate wrappers without erasing later API extensions.
+    """Create missing wrappers without erasing reviewed native maintenance.
 
-    Other existing wrappers have acquired parameterized windows and callable
-    Fourier-window interfaces since the original generator was written;
-    retain their complete declarations and implementations. A missing routine
-    can still be generated from this template.
+    Existing wrappers have acquired parameterized/callable windows, explicit
+    optional-array presence branches and recursive call-chain declarations.
+    Preserve their complete declarations and implementations. This legacy
+    template is used only for first creation, rather than as an authoritative
+    specification of existing public interfaces.
     """
     path = src/filename
     text = path.read_text()
@@ -179,13 +181,10 @@ def patch_file(filename, routines):
             kind, rank = rest[:-1], int(rest[-1])
             xtype = 'real(dp)' if kind in ('rr','cr','r') else 'complex(dp)'
             htype = ('real(dp)' if kind[0]=='r' else 'complex(dp)') if name == 'upfirdn' else None
-            match = re.search(r'^    function ' + re.escape(proc) +
+            match = re.search(r'^    (?:recursive )?function ' + re.escape(proc) +
                               r'\(.*?^    end function ' + re.escape(proc) + r'$',
                               text, flags=re.MULTILINE | re.DOTALL)
-            if match is not None:
-                if name == 'decimate':
-                    text = text[:match.start()] + generate(name,kind,rank,xtype,htype).rstrip() + text[match.end():]
-            else:
+            if match is None:
                 # First creation of a named generated wrapper.
                 code = generate(name,kind,rank,xtype,htype)
                 text = text.replace(end,code + '\n' + end,1)
@@ -205,4 +204,4 @@ patch_file('signal_resample.f90', {
                       [f'resample_poly_ctaps_nd_{k}{r}' for r in (2,3) for k in 'rc']),
     'decimate': [f'decimate_nd_{k}{r}' for r in (2,3) for k in 'rc'],
 })
-print('Generated 24 rank-2/3 multidimensional resampling wrappers.')
+print('Preserved existing multidimensional wrappers; created any missing entries.')

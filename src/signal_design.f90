@@ -146,7 +146,7 @@ contains
         design%status = design_status_success
     end function kaiserord
 
-    pure real(dp) function sinc_pi(x) result(y)
+    pure recursive real(dp) function sinc_pi(x) result(y)
         real(dp), intent(in) :: x !! real argument of sin(pi*x)/(pi*x)
         if (abs(x) < 1.0e-8_dp) then
             y = 1.0_dp - (pi*x)**2 / 6.0_dp
@@ -155,7 +155,7 @@ contains
         end if
     end function sinc_pi
 
-    function firwin_vector(numtaps, cutoff, pass_zero, window, fs, scale, status, &
+    recursive function firwin_vector(numtaps, cutoff, pass_zero, window, fs, scale, status, &
             window_parameter, width) result(taps)
         integer, intent(in) :: numtaps !! positive FIR length
         real(dp), intent(in) :: cutoff(:) !! strictly increasing frequencies in (0, fs/2)
@@ -377,7 +377,7 @@ contains
         ok = .true.
     end function make_frequencies
 
-    pure complex(dp) function poly_eval(coefs, q) result(y)
+    pure recursive complex(dp) function poly_eval(coefs, q) result(y)
         complex(dp), intent(in) :: coefs(:) !! ascending coefficients of delay polynomial
         complex(dp), intent(in) :: q !! exp(-i*omega)
         integer :: i
@@ -402,7 +402,25 @@ contains
         else
             ac = [(1.0_dp,0.0_dp)]
         end if
-        out = freqz_core(cmplx(b,0.0_dp,dp),ac,worn,whole,fs,include_nyquist,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_core( &
+                b=cmplx(b, 0.0_dp, dp), &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                include_nyquist=include_nyquist, &
+                w=w)
+        else
+            out = freqz_core( &
+                b=cmplx(b, 0.0_dp, dp), &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                include_nyquist=include_nyquist)
+        end if
     end function freqz_real
 
     function freqz_complex(b, a, worn, whole, fs, include_nyquist, w) result(out)
@@ -420,7 +438,25 @@ contains
         else
             ac = [(1.0_dp,0.0_dp)]
         end if
-        out = freqz_core(b,ac,worn,whole,fs,include_nyquist,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_core( &
+                b=b, &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                include_nyquist=include_nyquist, &
+                w=w)
+        else
+            out = freqz_core( &
+                b=b, &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                include_nyquist=include_nyquist)
+        end if
     end function freqz_complex
 
     function freqz_core(b, a, worn, whole, fs, include_nyquist, w) result(out)
@@ -442,7 +478,23 @@ contains
         if (.not. all(ieee_is_finite(real(a,dp)))) return
         if (.not. all(ieee_is_finite(aimag(a)))) return
         if (all(abs(a) == 0.0_dp)) return
-        out%frequencies = make_frequencies(worn,whole,fs,include_nyquist,w,ok)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                include_nyquist=include_nyquist, &
+                w=w, &
+                ok=ok)
+        else
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                include_nyquist=include_nyquist, &
+                ok=ok)
+        end if
         if (.not. ok) return
         rate = 2.0_dp*pi
         if (present(fs)) rate = fs
@@ -473,7 +525,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(z,p,cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=z, &
+                p=p, &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=z, &
+                p=p, &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_gain
 
     function freqz_zpk_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -486,7 +556,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(z,p,k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=z, &
+                p=p, &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=z, &
+                p=p, &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_complex_gain
 
     function freqz_zpk_real_roots(z, p, k, worn, whole, fs, w) result(out)
@@ -499,8 +587,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp), &
-            cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_roots
 
     function freqz_zpk_real_roots_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -513,8 +618,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp), &
-            k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_roots_complex_gain
 
     function freqz_zpk_real_zeros_real_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -527,7 +649,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(cmplx(z,0.0_dp,dp),p,cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_zeros_real_gain
 
     function freqz_zpk_real_zeros_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -540,7 +680,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(cmplx(z,0.0_dp,dp),p,k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_zeros_complex_gain
 
     function freqz_zpk_real_poles_real_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -553,7 +711,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(z,cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_poles_real_gain
 
     function freqz_zpk_real_poles_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -566,7 +742,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(frequency_response) :: out
 
-        out = freqz_zpk_core(z,cmplx(p,0.0_dp,dp),k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = freqz_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = freqz_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                k=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function freqz_zpk_real_poles_complex_gain
 
     function freqz_zpk_core(z, p, k, worn, whole, fs, w) result(out)
@@ -588,7 +782,21 @@ contains
         if (.not. all(ieee_is_finite(real(p,dp)))) return
         if (.not. all(ieee_is_finite(aimag(p)))) return
         if (.not. ieee_is_finite(real(k,dp)) .or. .not. ieee_is_finite(aimag(k))) return
-        out%frequencies = make_frequencies(worn,whole,fs,w=w,ok=ok)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w, &
+                ok=ok)
+        else
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                ok=ok)
+        end if
         if (.not. ok) return
         rate = 2.0_dp*pi
         if (present(fs)) rate = fs
@@ -625,7 +833,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(z,p,cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=p, &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=p, &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_gain
 
     function group_delay_zpk_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -638,7 +864,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(z,p,k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=p, &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=p, &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_complex_gain
 
     function group_delay_zpk_real_roots(z, p, k, worn, whole, fs, w) result(out)
@@ -651,8 +895,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp), &
-            cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_roots
 
     function group_delay_zpk_real_roots_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -665,8 +926,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequencies in units of fs
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp), &
-            k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_roots_complex_gain
 
     function group_delay_zpk_real_zeros_real_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -679,7 +957,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(cmplx(z,0.0_dp,dp),p,cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_zeros_real_gain
 
     function group_delay_zpk_real_zeros_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -692,7 +988,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(cmplx(z,0.0_dp,dp),p,k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=cmplx(z, 0.0_dp, dp), &
+                p=p, &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_zeros_complex_gain
 
     function group_delay_zpk_real_poles_real_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -705,7 +1019,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(z,cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=cmplx(k, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_poles_real_gain
 
     function group_delay_zpk_real_poles_complex_gain(z, p, k, worn, whole, fs, w) result(out)
@@ -718,7 +1050,25 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit physical frequencies
         type(group_delay_result) :: out
 
-        out = group_delay_zpk_core(z,cmplx(p,0.0_dp,dp),k,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_zpk_core( &
+                z=z, &
+                p=cmplx(p, 0.0_dp, dp), &
+                gain=k, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_zpk_real_poles_complex_gain
 
     ! Stable group delay from roots rather than expanded transfer polynomials.
@@ -747,7 +1097,21 @@ contains
         if (.not. ieee_is_finite(real(gain,dp)) .or. &
                 .not. ieee_is_finite(aimag(gain))) return
         if (abs(gain) == 0.0_dp) return
-        out%frequencies = make_frequencies(worn, whole, fs, w=w, ok=ok)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w, &
+                ok=ok)
+        else
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                ok=ok)
+        end if
         if (.not. ok) then
             deallocate(out%frequencies)
             return
@@ -820,7 +1184,23 @@ contains
 
         ac = [cmplx(1.0_dp, 0.0_dp, dp)]
         if (present(a)) ac = cmplx(a, 0.0_dp, dp)
-        out = group_delay_core(cmplx(b, 0.0_dp, dp), ac, worn, whole, fs, w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_core( &
+                b=cmplx(b, 0.0_dp, dp), &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_core( &
+                b=cmplx(b, 0.0_dp, dp), &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_real
 
     function group_delay_complex(b, a, worn, whole, fs, w) result(out)
@@ -835,7 +1215,23 @@ contains
 
         ac = [cmplx(1.0_dp, 0.0_dp, dp)]
         if (present(a)) ac = a
-        out = group_delay_core(b, ac, worn, whole, fs, w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_core( &
+                b=b, &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_core( &
+                b=b, &
+                a=ac, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_complex
 
     function group_delay_core(b, a, worn, whole, fs, w) result(out)
@@ -867,7 +1263,21 @@ contains
         as = a/ascale
         btol = 32.0_dp*epsilon(1.0_dp)*sum(abs(bs))
         atol = 32.0_dp*epsilon(1.0_dp)*sum(abs(as))
-        out%frequencies = make_frequencies(worn, whole, fs, w=w, ok=ok)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w, &
+                ok=ok)
+        else
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                ok=ok)
+        end if
         if (.not. ok) then
             deallocate(out%frequencies)
             return
@@ -923,7 +1333,21 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequency grid, in fs units
         type(group_delay_result) :: out
 
-        out = group_delay_sos_core(cmplx(sos, 0.0_dp, dp), worn, whole, fs, w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_sos_core( &
+                sos=cmplx(sos, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_sos_core( &
+                sos=cmplx(sos, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_sos_real
 
     function group_delay_sos_complex(sos, worn, whole, fs, w) result(out)
@@ -934,7 +1358,21 @@ contains
         real(dp), intent(in), optional :: w(:) !! explicit frequency grid, in fs units
         type(group_delay_result) :: out
 
-        out = group_delay_sos_core(sos, worn, whole, fs, w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = group_delay_sos_core( &
+                sos=sos, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = group_delay_sos_core( &
+                sos=sos, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function group_delay_sos_complex
 
     function group_delay_sos_core(sos, worn, whole, fs, w) result(out)
@@ -961,7 +1399,21 @@ contains
             ascale(j) = maxval(abs(sos(j,4:6)))
         end do
         if (any(bscale == 0.0_dp) .or. any(ascale == 0.0_dp)) return
-        out%frequencies = make_frequencies(worn, whole, fs, w=w, ok=ok)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w, &
+                ok=ok)
+        else
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                ok=ok)
+        end if
         if (.not. ok) then
             deallocate(out%frequencies)
             return
@@ -1058,7 +1510,21 @@ contains
         real(dp), intent(in), optional :: fs !! sampling rate
         real(dp), intent(in), optional :: w(:) !! frequencies
         type(frequency_response) :: out
-        out = sosfreqz_core(cmplx(sos,0.0_dp,dp),worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = sosfreqz_core( &
+                sos=cmplx(sos, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = sosfreqz_core( &
+                sos=cmplx(sos, 0.0_dp, dp), &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function sosfreqz_real
 
     function sosfreqz_complex(sos, worn, whole, fs, w) result(out)
@@ -1068,7 +1534,21 @@ contains
         real(dp), intent(in), optional :: fs !! sampling rate
         real(dp), intent(in), optional :: w(:) !! frequencies
         type(frequency_response) :: out
-        out = sosfreqz_core(sos,worn,whole,fs,w)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out = sosfreqz_core( &
+                sos=sos, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w)
+        else
+            out = sosfreqz_core( &
+                sos=sos, &
+                worn=worn, &
+                whole=whole, &
+                fs=fs)
+        end if
     end function sosfreqz_complex
 
     function sosfreqz_core(sos, worn, whole, fs, w) result(out)
@@ -1086,7 +1566,21 @@ contains
         if (.not. all(ieee_is_finite(real(sos,dp)))) return
         if (.not. all(ieee_is_finite(aimag(sos)))) return
         if (any(sos(:,4) /= (1.0_dp,0.0_dp))) return
-        out%frequencies = make_frequencies(worn,whole,fs,w=w,ok=ok)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(w)) then
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                w=w, &
+                ok=ok)
+        else
+            out % frequencies = make_frequencies( &
+                worn=worn, &
+                whole=whole, &
+                fs=fs, &
+                ok=ok)
+        end if
         if (.not. ok) return
         rate = 2.0_dp*pi
         if (present(fs)) rate = fs
@@ -1130,7 +1624,7 @@ contains
         out = design_iir(order, cutoff, btype, fs, analog=analog)
     end function butter_vector
 
-    function cheby1_scalar(order, rp, cutoff, btype, fs, analog) result(out)
+    recursive function cheby1_scalar(order, rp, cutoff, btype, fs, analog) result(out)
         integer, intent(in) :: order !! Chebyshev type I prototype order, up to 20
         real(dp), intent(in) :: rp !! maximum passband ripple in dB, strictly positive
         real(dp), intent(in) :: cutoff !! critical digital frequency
@@ -1152,7 +1646,7 @@ contains
         out = design_iir(order, cutoff, btype, fs, rp, analog)
     end function cheby1_vector
 
-    function design_iir(order, cutoff, btype, fs, ripple, analog) result(out)
+    recursive function design_iir(order, cutoff, btype, fs, ripple, analog) result(out)
         integer, intent(in) :: order !! positive prototype order, at most 20
         real(dp), intent(in) :: cutoff(:) !! one or two critical digital frequencies
         character(*), intent(in), optional :: btype !! lowpass, highpass, bandpass, bandstop
@@ -1362,7 +1856,7 @@ contains
         out%status = design_status_success
     end function design_iir
 
-    pure function conv_real(a,b) result(c)
+    pure recursive function conv_real(a,b) result(c)
         real(dp), intent(in) :: a(:) !! first polynomial
         real(dp), intent(in) :: b(:) !! second polynomial
         real(dp) :: c(size(a)+size(b)-1)

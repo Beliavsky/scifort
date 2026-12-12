@@ -57,7 +57,7 @@ module scifort_signal_resample
 
 contains
 
-    pure integer function gcd_positive(a, b) result(g)
+    pure recursive integer function gcd_positive(a, b) result(g)
         integer, intent(in) :: a !! positive numerator
         integer, intent(in) :: b !! positive denominator
         integer :: p, q, r
@@ -72,7 +72,7 @@ contains
     end function gcd_positive
 
     ! Values outside the signal are extended before insertion of upsampled zeros.
-    pure function extended_value(x, k, mode, cval) result(value)
+    pure recursive function extended_value(x, k, mode, cval) result(value)
         complex(dp), intent(in) :: x(:) !! original signal
         integer, intent(in) :: k !! zero-based sample index, possibly out of bounds
         character(*), intent(in) :: mode !! padding convention
@@ -153,7 +153,7 @@ contains
         end select
     end function extended_value
 
-    pure logical function mode_valid(mode) result(ok)
+    pure recursive logical function mode_valid(mode) result(ok)
         character(*), intent(in) :: mode !! padding selection
         select case (mode)
         case ('constant', 'edge', 'wrap', 'reflect', 'symmetric', 'antisymmetric', &
@@ -164,7 +164,7 @@ contains
         end select
     end function mode_valid
 
-    function upfirdn_cc(h, x, up, down, mode, cval, status) result(y)
+    recursive function upfirdn_cc(h, x, up, down, mode, cval, status) result(y)
         complex(dp), intent(in) :: h(:) !! FIR coefficients in increasing time order
         complex(dp), intent(in) :: x(:) !! input signal
         integer, intent(in), optional :: up !! integer upsampling factor, default 1
@@ -211,7 +211,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_cc
 
-    function upfirdn_rr(h, x, up, down, mode, cval, status) result(y)
+    recursive function upfirdn_rr(h, x, up, down, mode, cval, status) result(y)
         real(dp), intent(in) :: h(:) !! real FIR coefficients
         real(dp), intent(in) :: x(:) !! real input signal
         integer, intent(in), optional :: up !! upsampling factor
@@ -229,7 +229,7 @@ contains
         y = real(z,dp)
     end function upfirdn_rr
 
-    function upfirdn_rc(h, x, up, down, mode, cval, status) result(y)
+    recursive function upfirdn_rc(h, x, up, down, mode, cval, status) result(y)
         real(dp), intent(in) :: h(:) !! real FIR coefficients
         complex(dp), intent(in) :: x(:) !! complex input signal
         integer, intent(in), optional :: up !! upsampling factor
@@ -241,7 +241,7 @@ contains
         y = upfirdn_cc(cmplx(h,0.0_dp,dp),x,up,down,mode,cval,status)
     end function upfirdn_rc
 
-    function upfirdn_cr(h, x, up, down, mode, cval, status) result(y)
+    recursive function upfirdn_cr(h, x, up, down, mode, cval, status) result(y)
         complex(dp), intent(in) :: h(:) !! complex FIR coefficients
         real(dp), intent(in) :: x(:) !! real input signal
         integer, intent(in), optional :: up !! upsampling factor
@@ -254,7 +254,7 @@ contains
     end function upfirdn_cr
 
     ! Modified Bessel function I0 for the Kaiser lowpass prototype.
-    pure real(dp) function i0_series(t) result(value)
+    pure recursive real(dp) function i0_series(t) result(value)
         real(dp), intent(in) :: t !! nonnegative argument
         real(dp) :: term
         integer :: j
@@ -267,7 +267,7 @@ contains
         end do
     end function i0_series
 
-    function default_taps(rate, window, beta, status, &
+    recursive function default_taps(rate, window, beta, status, &
             window_parameter, window_parameter2, window_coefficients) result(taps)
         integer, intent(in) :: rate !! largest reduced up/down factor
         character(*), intent(in) :: window !! Kaiser or existing symmetric window
@@ -335,7 +335,7 @@ contains
         status = resample_status_success
     end function default_taps
 
-    pure logical function complex_less(a, b) result(less)
+    pure recursive logical function complex_less(a, b) result(less)
         complex(dp), intent(in) :: a !! first value
         complex(dp), intent(in) :: b !! second value
         less = real(a,dp) < real(b,dp)
@@ -371,7 +371,7 @@ contains
         if (i < right) call sort_complex(v,i,right)
     end subroutine sort_complex
 
-    function padding_background(x, mode) result(background)
+    recursive function padding_background(x, mode) result(background)
         complex(dp), intent(in) :: x(:) !! signal samples, finite and nonempty
         character(*), intent(in) :: mode !! mean, median, minimum, or maximum
         complex(dp) :: background
@@ -404,7 +404,7 @@ contains
         end select
     end function padding_background
 
-    function resample_poly_complex(x, up, down, taps, window, beta, padtype, cval, status, ctaps, &
+    recursive function resample_poly_complex(x, up, down, taps, window, beta, padtype, cval, status, ctaps, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:) !! input samples
         integer, intent(in) :: up !! integer upsampling ratio numerator
@@ -480,9 +480,25 @@ contains
             if (.not. all(ieee_is_finite(taps))) return
             h=cmplx(taps,0.0_dp,dp)
         else
-            real_taps=default_taps(max(nu,nd),wname,kb,st, &
-                window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                real_taps = default_taps( &
+                    rate=max(nu, nd), &
+                    window=wname, &
+                    beta=kb, &
+                    status=st, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                real_taps = default_taps( &
+                    rate=max(nu, nd), &
+                    window=wname, &
+                    beta=kb, &
+                    status=st, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
             if (st/=resample_status_success) return
             h=cmplx(real_taps,0.0_dp,dp)
         end if
@@ -506,7 +522,7 @@ contains
         if (present(status)) status=resample_status_success
     end function resample_poly_complex
 
-    function resample_poly_real(x, up, down, taps, window, beta, padtype, cval, status, &
+    recursive function resample_poly_real(x, up, down, taps, window, beta, padtype, cval, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:) !! input signal
         integer, intent(in) :: up !! upsampling factor
@@ -526,22 +542,126 @@ contains
         outer=cmplx(0.0_dp,0.0_dp,dp)
         if (present(cval)) outer=cmplx(cval,0.0_dp,dp)
         if (present(cval)) then
-            z=resample_poly_complex(cmplx(x,0.0_dp,dp),up,down,taps,window,beta, &
-                padtype,outer,status, &
-                window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=outer, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=outer, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=outer, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=outer, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         else
-            z=resample_poly_complex(cmplx(x,0.0_dp,dp),up,down,taps,window,beta, &
-                padtype,status=status, &
-                window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    z = resample_poly_complex( &
+                        x=cmplx(x, 0.0_dp, dp), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        status=status, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         end if
         y=real(z,dp)
     end function resample_poly_real
 
     ! Complex custom-tap overloads. A complex FIR applied to real input
     ! necessarily produces a complex output, as in SciPy resample_poly.
-    function resample_poly_complex_taps(x, up, down, taps, window, beta, padtype, cval, status, &
+    recursive function resample_poly_complex_taps(x, up, down, taps, window, beta, padtype, cval, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:) !! complex input samples
         integer, intent(in) :: up !! upsampling factor
@@ -556,13 +676,38 @@ contains
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
         real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
         complex(dp), allocatable :: y(:)
-        y = resample_poly_complex(x,up,down,window=window,beta=beta, &
-            padtype=padtype,cval=cval,status=status,ctaps=taps, &
-            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-            window_coefficients=window_coefficients)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(window_coefficients)) then
+            y = resample_poly_complex( &
+                x=x, &
+                up=up, &
+                down=down, &
+                window=window, &
+                beta=beta, &
+                padtype=padtype, &
+                cval=cval, &
+                status=status, &
+                ctaps=taps, &
+                window_parameter=window_parameter, &
+                window_parameter2=window_parameter2, &
+                window_coefficients=window_coefficients)
+        else
+            y = resample_poly_complex( &
+                x=x, &
+                up=up, &
+                down=down, &
+                window=window, &
+                beta=beta, &
+                padtype=padtype, &
+                cval=cval, &
+                status=status, &
+                ctaps=taps, &
+                window_parameter=window_parameter, &
+                window_parameter2=window_parameter2)
+        end if
     end function resample_poly_complex_taps
 
-    function resample_poly_real_taps(x, up, down, taps, window, beta, padtype, cval, status, &
+    recursive function resample_poly_real_taps(x, up, down, taps, window, beta, padtype, cval, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:) !! real input samples
         integer, intent(in) :: up !! upsampling factor
@@ -577,13 +722,38 @@ contains
         real(dp), intent(in), optional :: window_parameter2 !! second named window shape parameter
         real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine window weights
         complex(dp), allocatable :: y(:)
-        y = resample_poly_complex(cmplx(x,0.0_dp,dp),up,down,window=window, &
-            beta=beta,padtype=padtype,cval=cval,status=status,ctaps=taps, &
-            window_parameter=window_parameter, window_parameter2=window_parameter2, &
-            window_coefficients=window_coefficients)
+        ! Preserve absence at the allocated-result call boundary.
+        if (present(window_coefficients)) then
+            y = resample_poly_complex( &
+                x=cmplx(x, 0.0_dp, dp), &
+                up=up, &
+                down=down, &
+                window=window, &
+                beta=beta, &
+                padtype=padtype, &
+                cval=cval, &
+                status=status, &
+                ctaps=taps, &
+                window_parameter=window_parameter, &
+                window_parameter2=window_parameter2, &
+                window_coefficients=window_coefficients)
+        else
+            y = resample_poly_complex( &
+                x=cmplx(x, 0.0_dp, dp), &
+                up=up, &
+                down=down, &
+                window=window, &
+                beta=beta, &
+                padtype=padtype, &
+                cval=cval, &
+                status=status, &
+                ctaps=taps, &
+                window_parameter=window_parameter, &
+                window_parameter2=window_parameter2)
+        end if
     end function resample_poly_real_taps
 
-    function decimate_real(x, q, n, ftype, zero_phase, status, taps, sos, b, a) result(y)
+    recursive function decimate_real(x, q, n, ftype, zero_phase, status, taps, sos, b, a) result(y)
         real(dp), intent(in) :: x(:) !! finite input samples
         integer, intent(in) :: q !! positive downsampling factor
         integer, intent(in), optional :: n !! designed-filter order
@@ -698,7 +868,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_real
 
-    function decimate_complex(x, q, n, ftype, zero_phase, status, taps, sos, b, a) result(y)
+    recursive function decimate_complex(x, q, n, ftype, zero_phase, status, taps, sos, b, a) result(y)
         complex(dp), intent(in) :: x(:) !! finite complex signal
         integer, intent(in) :: q !! positive downsampling factor
         integer, intent(in), optional :: n !! designed-filter order
@@ -820,7 +990,7 @@ contains
 
     ! A complex SOS has a different coefficient type than the legacy real-SOS
     ! keyword, so dedicated generic specifics preserve all earlier call forms.
-    function decimate_complex_sos(x, q, sos, zero_phase, status) result(y)
+    recursive function decimate_complex_sos(x, q, sos, zero_phase, status) result(y)
         complex(dp), intent(in) :: x(:) !! finite signal to downsample
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
@@ -849,7 +1019,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_complex_sos
 
-    function decimate_real_complex_sos(x, q, sos, zero_phase, status) result(y)
+    recursive function decimate_real_complex_sos(x, q, sos, zero_phase, status) result(y)
         real(dp), intent(in) :: x(:) !! finite real signal
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
@@ -860,7 +1030,7 @@ contains
         y = decimate_complex_sos(cmplx(x,0.0_dp,dp), q, sos, zero_phase, status)
     end function decimate_real_complex_sos
 
-    function decimate_nd_complex_sos2(x, q, sos, zero_phase, axis, status) result(y)
+    recursive function decimate_nd_complex_sos2(x, q, sos, zero_phase, axis, status) result(y)
         complex(dp), intent(in) :: x(:,:) !! rank-two signal
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
@@ -898,7 +1068,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_nd_complex_sos2
 
-    function decimate_nd_complex_sos3(x, q, sos, zero_phase, axis, status) result(y)
+    recursive function decimate_nd_complex_sos3(x, q, sos, zero_phase, axis, status) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! rank-three signal
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
@@ -939,7 +1109,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_nd_complex_sos3
 
-    function decimate_nd_real_complex_sos2(x, q, sos, zero_phase, axis, status) result(y)
+    recursive function decimate_nd_real_complex_sos2(x, q, sos, zero_phase, axis, status) result(y)
         real(dp), intent(in) :: x(:,:) !! rank-two real signal
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
@@ -951,7 +1121,7 @@ contains
         y = decimate_nd_complex_sos2(cmplx(x,0.0_dp,dp),q,sos,zero_phase,axis,status)
     end function decimate_nd_real_complex_sos2
 
-    function decimate_nd_real_complex_sos3(x, q, sos, zero_phase, axis, status) result(y)
+    recursive function decimate_nd_real_complex_sos3(x, q, sos, zero_phase, axis, status) result(y)
         real(dp), intent(in) :: x(:,:,:) !! rank-three real signal
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: sos(:,:) !! complex SOS, (nsections,6), a0=1
@@ -963,7 +1133,7 @@ contains
         y = decimate_nd_complex_sos3(cmplx(x,0.0_dp,dp),q,sos,zero_phase,axis,status)
     end function decimate_nd_real_complex_sos3
 
-    function decimate_real_complex_tf(x, q, b, a, zero_phase, status) result(y)
+    recursive function decimate_real_complex_tf(x, q, b, a, zero_phase, status) result(y)
         real(dp), intent(in) :: x(:) !! real input signal
         integer, intent(in) :: q !! positive decimation factor
         complex(dp), intent(in) :: b(:) !! complex transfer-function numerator, ascending lag
@@ -975,7 +1145,7 @@ contains
             status=status,b=b,a=a)
     end function decimate_real_complex_tf
 
-    function decimate_nd_rc2(x, q, b, a, zero_phase, axis, status) result(y)
+    recursive function decimate_nd_rc2(x, q, b, a, zero_phase, axis, status) result(y)
         real(dp), intent(in) :: x(:,:) !! real rank-2 input
         integer, intent(in) :: q !! downsampling factor
         complex(dp), intent(in) :: b(:) !! complex numerator coefficients
@@ -988,7 +1158,7 @@ contains
             axis=axis,status=status,b=b,a=a)
     end function decimate_nd_rc2
 
-    function decimate_nd_rc3(x, q, b, a, zero_phase, axis, status) result(y)
+    recursive function decimate_nd_rc3(x, q, b, a, zero_phase, axis, status) result(y)
         real(dp), intent(in) :: x(:,:,:) !! real rank-3 input
         integer, intent(in) :: q !! downsampling factor
         complex(dp), intent(in) :: b(:) !! complex numerator coefficients
@@ -1002,7 +1172,7 @@ contains
     end function decimate_nd_rc3
 
     ! BEGIN GENERATED MULTIRATE ND WRAPPERS
-    function upfirdn_nd_rr2(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_rr2(h, x, up, down, mode, cval, axis, status) result(y)
         real(dp), intent(in) :: h(:) !! FIR coefficients
         real(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1057,7 +1227,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_rr2
 
-    function upfirdn_nd_rc2(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_rc2(h, x, up, down, mode, cval, axis, status) result(y)
         real(dp), intent(in) :: h(:) !! FIR coefficients
         complex(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1112,7 +1282,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_rc2
 
-    function upfirdn_nd_cr2(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_cr2(h, x, up, down, mode, cval, axis, status) result(y)
         complex(dp), intent(in) :: h(:) !! FIR coefficients
         real(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1167,7 +1337,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_cr2
 
-    function upfirdn_nd_cc2(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_cc2(h, x, up, down, mode, cval, axis, status) result(y)
         complex(dp), intent(in) :: h(:) !! FIR coefficients
         complex(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1222,7 +1392,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_cc2
 
-    function upfirdn_nd_rr3(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_rr3(h, x, up, down, mode, cval, axis, status) result(y)
         real(dp), intent(in) :: h(:) !! FIR coefficients
         real(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1295,7 +1465,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_rr3
 
-    function upfirdn_nd_rc3(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_rc3(h, x, up, down, mode, cval, axis, status) result(y)
         real(dp), intent(in) :: h(:) !! FIR coefficients
         complex(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1368,7 +1538,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_rc3
 
-    function upfirdn_nd_cr3(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_cr3(h, x, up, down, mode, cval, axis, status) result(y)
         complex(dp), intent(in) :: h(:) !! FIR coefficients
         real(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1441,7 +1611,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_cr3
 
-    function upfirdn_nd_cc3(h, x, up, down, mode, cval, axis, status) result(y)
+    recursive function upfirdn_nd_cc3(h, x, up, down, mode, cval, axis, status) result(y)
         complex(dp), intent(in) :: h(:) !! FIR coefficients
         complex(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in), optional :: up !! integer upsampling factor
@@ -1514,7 +1684,7 @@ contains
         if (present(status)) status = resample_status_success
     end function upfirdn_nd_cc3
 
-    function resample_poly_nd_r2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_nd_r2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1541,13 +1711,123 @@ contains
         if (a < 1 .or. a > 2) return
         select case (a)
         case (1)
-            line = resample_poly_real(x(:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         case (2)
-            line = resample_poly_real(x(1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -1557,9 +1837,64 @@ contains
         select case (a)
         case (1)
             do i = 1, size(x,2)
-                    line = resample_poly_real(x(:,i), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    else
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1569,9 +1904,64 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = resample_poly_real(x(i,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    else
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1583,7 +1973,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_nd_r2
 
-    function resample_poly_nd_c2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_nd_c2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1610,13 +2000,123 @@ contains
         if (a < 1 .or. a > 2) return
         select case (a)
         case (1)
-            line = resample_poly_complex(x(:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(:, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         case (2)
-            line = resample_poly_complex(x(1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -1626,9 +2126,64 @@ contains
         select case (a)
         case (1)
             do i = 1, size(x,2)
-                    line = resample_poly_complex(x(:,i), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    else
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex( &
+                                x=x(:, i), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1638,9 +2193,64 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = resample_poly_complex(x(i,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    else
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex( &
+                                x=x(i, :), &
+                                up=up, &
+                                down=down, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1652,7 +2262,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_nd_c2
 
-    function resample_poly_nd_r3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_nd_r3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1679,17 +2289,182 @@ contains
         if (a < 1 .or. a > 3) return
         select case (a)
         case (1)
-            line = resample_poly_real(x(:,1,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         case (2)
-            line = resample_poly_real(x(1,:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         case (3)
-            line = resample_poly_real(x(1,1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_real( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_real( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -1700,9 +2475,64 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = resample_poly_real(x(:,i,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(window_coefficients)) then
+                                line = resample_poly_real( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_real( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        else
+                            if (present(window_coefficients)) then
+                                line = resample_poly_real( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_real( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -1714,9 +2544,64 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = resample_poly_real(x(i,:,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(window_coefficients)) then
+                                line = resample_poly_real( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_real( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        else
+                            if (present(window_coefficients)) then
+                                line = resample_poly_real( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_real( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -1728,9 +2613,64 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = resample_poly_real(x(i,j,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(window_coefficients)) then
+                                line = resample_poly_real( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_real( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        else
+                            if (present(window_coefficients)) then
+                                line = resample_poly_real( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_real( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -1743,7 +2683,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_nd_r3
 
-    function resample_poly_nd_c3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_nd_c3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1770,17 +2710,182 @@ contains
         if (a < 1 .or. a > 3) return
         select case (a)
         case (1)
-            line = resample_poly_complex(x(:,1,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(:, 1, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         case (2)
-            line = resample_poly_complex(x(1,:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(1, :, 1), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         case (3)
-            line = resample_poly_complex(x(1,1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
                         window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        taps=taps, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            else
+                if (present(window_coefficients)) then
+                    line = resample_poly_complex( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2, &
+                        window_coefficients=window_coefficients)
+                else
+                    line = resample_poly_complex( &
+                        x=x(1, 1, :), &
+                        up=up, &
+                        down=down, &
+                        window=window, &
+                        beta=beta, &
+                        padtype=padtype, &
+                        cval=cval, &
+                        status=code, &
+                        window_parameter=window_parameter, &
+                        window_parameter2=window_parameter2)
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -1791,9 +2896,64 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = resample_poly_complex(x(:,i,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(window_coefficients)) then
+                                line = resample_poly_complex( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_complex( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        else
+                            if (present(window_coefficients)) then
+                                line = resample_poly_complex( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_complex( &
+                                    x=x(:, i, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -1805,9 +2965,64 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = resample_poly_complex(x(i,:,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(window_coefficients)) then
+                                line = resample_poly_complex( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_complex( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        else
+                            if (present(window_coefficients)) then
+                                line = resample_poly_complex( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_complex( &
+                                    x=x(i, :, j), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -1819,9 +3034,64 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = resample_poly_complex(x(i,j,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(window_coefficients)) then
+                                line = resample_poly_complex( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_complex( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    taps=taps, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        else
+                            if (present(window_coefficients)) then
+                                line = resample_poly_complex( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2, &
+                                    window_coefficients=window_coefficients)
+                            else
+                                line = resample_poly_complex( &
+                                    x=x(i, j, :), &
+                                    up=up, &
+                                    down=down, &
+                                    window=window, &
+                                    beta=beta, &
+                                    padtype=padtype, &
+                                    cval=cval, &
+                                    status=code, &
+                                    window_parameter=window_parameter, &
+                                    window_parameter2=window_parameter2)
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -1834,7 +3104,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_nd_c3
 
-    function resample_poly_ctaps_nd_r2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_ctaps_nd_r2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1861,13 +3131,65 @@ contains
         if (a < 1 .or. a > 2) return
         select case (a)
         case (1)
-            line = resample_poly_real_taps(x(:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_real_taps( &
+                    x=x(:, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_real_taps( &
+                    x=x(:, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         case (2)
-            line = resample_poly_real_taps(x(1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_real_taps( &
+                    x=x(1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_real_taps( &
+                    x=x(1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -1877,9 +3199,35 @@ contains
         select case (a)
         case (1)
             do i = 1, size(x,2)
-                    line = resample_poly_real_taps(x(:,i), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_poly_real_taps( &
+                            x=x(:, i), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_poly_real_taps( &
+                            x=x(:, i), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1889,9 +3237,35 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = resample_poly_real_taps(x(i,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_poly_real_taps( &
+                            x=x(i, :), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_poly_real_taps( &
+                            x=x(i, :), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1903,7 +3277,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_ctaps_nd_r2
 
-    function resample_poly_ctaps_nd_c2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_ctaps_nd_c2(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1930,13 +3304,65 @@ contains
         if (a < 1 .or. a > 2) return
         select case (a)
         case (1)
-            line = resample_poly_complex_taps(x(:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_complex_taps( &
+                    x=x(:, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_complex_taps( &
+                    x=x(:, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         case (2)
-            line = resample_poly_complex_taps(x(1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_complex_taps( &
+                    x=x(1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_complex_taps( &
+                    x=x(1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -1946,9 +3372,35 @@ contains
         select case (a)
         case (1)
             do i = 1, size(x,2)
-                    line = resample_poly_complex_taps(x(:,i), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_poly_complex_taps( &
+                            x=x(:, i), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_poly_complex_taps( &
+                            x=x(:, i), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1958,9 +3410,35 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = resample_poly_complex_taps(x(i,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(window_coefficients)) then
+                        line = resample_poly_complex_taps( &
+                            x=x(i, :), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2, &
+                            window_coefficients=window_coefficients)
+                    else
+                        line = resample_poly_complex_taps( &
+                            x=x(i, :), &
+                            up=up, &
+                            down=down, &
+                            taps=taps, &
+                            window=window, &
+                            beta=beta, &
+                            padtype=padtype, &
+                            cval=cval, &
+                            status=code, &
+                            window_parameter=window_parameter, &
+                            window_parameter2=window_parameter2)
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -1972,7 +3450,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_ctaps_nd_c2
 
-    function resample_poly_ctaps_nd_r3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_ctaps_nd_r3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         real(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -1999,17 +3477,95 @@ contains
         if (a < 1 .or. a > 3) return
         select case (a)
         case (1)
-            line = resample_poly_real_taps(x(:,1,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_real_taps( &
+                    x=x(:, 1, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_real_taps( &
+                    x=x(:, 1, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         case (2)
-            line = resample_poly_real_taps(x(1,:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_real_taps( &
+                    x=x(1, :, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_real_taps( &
+                    x=x(1, :, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         case (3)
-            line = resample_poly_real_taps(x(1,1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_real_taps( &
+                    x=x(1, 1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_real_taps( &
+                    x=x(1, 1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -2020,9 +3576,35 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = resample_poly_real_taps(x(:,i,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real_taps( &
+                                x=x(:, i, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real_taps( &
+                                x=x(:, i, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2034,9 +3616,35 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = resample_poly_real_taps(x(i,:,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real_taps( &
+                                x=x(i, :, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real_taps( &
+                                x=x(i, :, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2048,9 +3656,35 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = resample_poly_real_taps(x(i,j,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_poly_real_taps( &
+                                x=x(i, j, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_real_taps( &
+                                x=x(i, j, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2063,7 +3697,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_ctaps_nd_r3
 
-    function resample_poly_ctaps_nd_c3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
+    recursive function resample_poly_ctaps_nd_c3(x, up, down, taps, window, beta, padtype, cval, axis, status, &
             window_parameter, window_parameter2, window_coefficients) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: up !! integer upsampling factor
@@ -2090,17 +3724,95 @@ contains
         if (a < 1 .or. a > 3) return
         select case (a)
         case (1)
-            line = resample_poly_complex_taps(x(:,1,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_complex_taps( &
+                    x=x(:, 1, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_complex_taps( &
+                    x=x(:, 1, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         case (2)
-            line = resample_poly_complex_taps(x(1,:,1), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_complex_taps( &
+                    x=x(1, :, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_complex_taps( &
+                    x=x(1, :, 1), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         case (3)
-            line = resample_poly_complex_taps(x(1,1,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(window_coefficients)) then
+                line = resample_poly_complex_taps( &
+                    x=x(1, 1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2, &
+                    window_coefficients=window_coefficients)
+            else
+                line = resample_poly_complex_taps( &
+                    x=x(1, 1, :), &
+                    up=up, &
+                    down=down, &
+                    taps=taps, &
+                    window=window, &
+                    beta=beta, &
+                    padtype=padtype, &
+                    cval=cval, &
+                    status=code, &
+                    window_parameter=window_parameter, &
+                    window_parameter2=window_parameter2)
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -2111,9 +3823,35 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = resample_poly_complex_taps(x(:,i,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex_taps( &
+                                x=x(:, i, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex_taps( &
+                                x=x(:, i, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2125,9 +3863,35 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = resample_poly_complex_taps(x(i,:,j), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex_taps( &
+                                x=x(i, :, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex_taps( &
+                                x=x(i, :, j), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2139,9 +3903,35 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = resample_poly_complex_taps(x(i,j,:), up, down, taps, window, beta, padtype, cval, status=code, &
-                        window_parameter=window_parameter, window_parameter2=window_parameter2, &
-                        window_coefficients=window_coefficients)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(window_coefficients)) then
+                            line = resample_poly_complex_taps( &
+                                x=x(i, j, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2, &
+                                window_coefficients=window_coefficients)
+                        else
+                            line = resample_poly_complex_taps( &
+                                x=x(i, j, :), &
+                                up=up, &
+                                down=down, &
+                                taps=taps, &
+                                window=window, &
+                                beta=beta, &
+                                padtype=padtype, &
+                                cval=cval, &
+                                status=code, &
+                                window_parameter=window_parameter, &
+                                window_parameter2=window_parameter2)
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(a)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2154,7 +3944,7 @@ contains
         if (present(status)) status = resample_status_success
     end function resample_poly_ctaps_nd_c3
 
-    function decimate_nd_r2(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
+    recursive function decimate_nd_r2(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
         real(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
@@ -2178,9 +3968,387 @@ contains
         if (ax < 1 .or. ax > 2) return
         select case (ax)
         case (1)
-            line = decimate_real(x(:,1), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         case (2)
-            line = decimate_real(x(1,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -2190,7 +4358,196 @@ contains
         select case (ax)
         case (1)
             do i = 1, size(x,2)
-                    line = decimate_real(x(:,i), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps)
+                                end if
+                            end if
+                        end if
+                    else
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code)
+                                end if
+                            end if
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -2200,7 +4557,196 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = decimate_real(x(i,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps)
+                                end if
+                            end if
+                        end if
+                    else
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        a=a)
+                                else
+                                    line = decimate_real( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code)
+                                end if
+                            end if
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -2212,7 +4758,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_nd_r2
 
-    function decimate_nd_c2(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
+    recursive function decimate_nd_c2(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
         complex(dp), intent(in) :: x(:,:) !! input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
@@ -2236,9 +4782,387 @@ contains
         if (ax < 1 .or. ax > 2) return
         select case (ax)
         case (1)
-            line = decimate_complex(x(:,1), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         case (2)
-            line = decimate_complex(x(1,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -2248,7 +5172,196 @@ contains
         select case (ax)
         case (1)
             do i = 1, size(x,2)
-                    line = decimate_complex(x(:,i), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps)
+                                end if
+                            end if
+                        end if
+                    else
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(:, i), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code)
+                                end if
+                            end if
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -2258,7 +5371,196 @@ contains
             end do
         case (2)
             do i = 1, size(x,1)
-                    line = decimate_complex(x(i,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                    ! Preserve absence at the allocated-result call boundary.
+                    if (present(taps)) then
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        taps=taps)
+                                end if
+                            end if
+                        end if
+                    else
+                        if (present(sos)) then
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        sos=sos)
+                                end if
+                            end if
+                        else
+                            if (present(b)) then
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        b=b)
+                                end if
+                            else
+                                if (present(a)) then
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code, &
+                                        a=a)
+                                else
+                                    line = decimate_complex( &
+                                        x=x(i, :), &
+                                        q=q, &
+                                        n=n, &
+                                        ftype=ftype, &
+                                        zero_phase=zero_phase, &
+                                        status=code)
+                                end if
+                            end if
+                        end if
+                    end if
                     if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                         deallocate(y)
                         allocate(y(0,0))
@@ -2270,7 +5572,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_nd_c2
 
-    function decimate_nd_r3(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
+    recursive function decimate_nd_r3(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
         real(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
@@ -2294,11 +5596,578 @@ contains
         if (ax < 1 .or. ax > 3) return
         select case (ax)
         case (1)
-            line = decimate_real(x(:,1,1), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         case (2)
-            line = decimate_real(x(1,:,1), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         case (3)
-            line = decimate_real(x(1,1,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_real( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -2309,7 +6178,196 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = decimate_real(x(:,i,j), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps)
+                                    end if
+                                end if
+                            end if
+                        else
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code)
+                                    end if
+                                end if
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2321,7 +6379,196 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = decimate_real(x(i,:,j), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps)
+                                    end if
+                                end if
+                            end if
+                        else
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code)
+                                    end if
+                                end if
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2333,7 +6580,196 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = decimate_real(x(i,j,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps)
+                                    end if
+                                end if
+                            end if
+                        else
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            a=a)
+                                    else
+                                        line = decimate_real( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code)
+                                    end if
+                                end if
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2346,7 +6782,7 @@ contains
         if (present(status)) status = resample_status_success
     end function decimate_nd_r3
 
-    function decimate_nd_c3(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
+    recursive function decimate_nd_c3(x, q, n, ftype, zero_phase, axis, status, taps, sos, b, a) result(y)
         complex(dp), intent(in) :: x(:,:,:) !! input samples
         integer, intent(in) :: q !! decimation factor
         integer, intent(in), optional :: n !! filter order
@@ -2370,11 +6806,578 @@ contains
         if (ax < 1 .or. ax > 3) return
         select case (ax)
         case (1)
-            line = decimate_complex(x(:,1,1), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(:, 1, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         case (2)
-            line = decimate_complex(x(1,:,1), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, :, 1), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         case (3)
-            line = decimate_complex(x(1,1,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+            ! Preserve absence at the allocated-result call boundary.
+            if (present(taps)) then
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                taps=taps)
+                        end if
+                    end if
+                end if
+            else
+                if (present(sos)) then
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                sos=sos)
+                        end if
+                    end if
+                else
+                    if (present(b)) then
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                b=b)
+                        end if
+                    else
+                        if (present(a)) then
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code, &
+                                a=a)
+                        else
+                            line = decimate_complex( &
+                                x=x(1, 1, :), &
+                                q=q, &
+                                n=n, &
+                                ftype=ftype, &
+                                zero_phase=zero_phase, &
+                                status=code)
+                        end if
+                    end if
+                end if
+            end if
         end select
         if (code /= resample_status_success .or. size(line) < 1) return
         sizes = shape(x)
@@ -2385,7 +7388,196 @@ contains
         case (1)
             do i = 1, size(x,2)
                 do j = 1, size(x,3)
-                        line = decimate_complex(x(:,i,j), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps)
+                                    end if
+                                end if
+                            end if
+                        else
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(:, i, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code)
+                                    end if
+                                end if
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2397,7 +7589,196 @@ contains
         case (2)
             do i = 1, size(x,1)
                 do j = 1, size(x,3)
-                        line = decimate_complex(x(i,:,j), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps)
+                                    end if
+                                end if
+                            end if
+                        else
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, :, j), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code)
+                                    end if
+                                end if
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                             deallocate(y)
                             allocate(y(0,0,0))
@@ -2409,7 +7790,196 @@ contains
         case (3)
             do i = 1, size(x,1)
                 do j = 1, size(x,2)
-                        line = decimate_complex(x(i,j,:), q, n, ftype, zero_phase, status=code, taps=taps, sos=sos, b=b, a=a)
+                        ! Preserve absence at the allocated-result call boundary.
+                        if (present(taps)) then
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            taps=taps)
+                                    end if
+                                end if
+                            end if
+                        else
+                            if (present(sos)) then
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            sos=sos)
+                                    end if
+                                end if
+                            else
+                                if (present(b)) then
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            b=b)
+                                    end if
+                                else
+                                    if (present(a)) then
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code, &
+                                            a=a)
+                                    else
+                                        line = decimate_complex( &
+                                            x=x(i, j, :), &
+                                            q=q, &
+                                            n=n, &
+                                            ftype=ftype, &
+                                            zero_phase=zero_phase, &
+                                            status=code)
+                                    end if
+                                end if
+                            end if
+                        end if
                         if (code /= resample_status_success .or. size(line) /= sizes(ax)) then
                             deallocate(y)
                             allocate(y(0,0,0))
