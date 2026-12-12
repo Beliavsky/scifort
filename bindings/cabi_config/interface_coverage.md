@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4333 |
+| exports | 4349 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3035 |
+| array_adapters | 3051 |
 | elementwise | 1192 |
-| python | 4227 |
+| python | 4243 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4038,6 +4038,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_spectral_complex_bridge | coherence_complex |  |  | scifort_signal_spectral_complex_coherence_complex |  | signal_spectral_complex.coherence_complex |
+| scifort_signal_spectral_complex_bridge | coherence_complex_real |  |  | scifort_signal_spectral_complex_coherence_complex_real |  | signal_spectral_complex.coherence_complex_real |
+| scifort_signal_spectral_complex_bridge | coherence_real_complex |  |  | scifort_signal_spectral_complex_coherence_real_complex |  | signal_spectral_complex.coherence_real_complex |
+| scifort_signal_spectral_complex_bridge | csd_complex |  |  | scifort_signal_spectral_complex_csd_complex |  | signal_spectral_complex.csd_complex |
+| scifort_signal_spectral_complex_bridge | csd_complex_real |  |  | scifort_signal_spectral_complex_csd_complex_real |  | signal_spectral_complex.csd_complex_real |
+| scifort_signal_spectral_complex_bridge | csd_real_complex |  |  | scifort_signal_spectral_complex_csd_real_complex |  | signal_spectral_complex.csd_real_complex |
+| scifort_signal_spectral_complex_bridge | periodogram_complex |  |  | scifort_signal_spectral_complex_periodogram_complex |  | signal_spectral_complex.periodogram_complex |
+| scifort_signal_spectral_complex_bridge | spectrogram_complex |  |  | scifort_signal_spectral_complex_spectrogram_complex |  | signal_spectral_complex.spectrogram_complex |
+| scifort_signal_spectral_complex_bridge | stft_complex |  |  | scifort_signal_spectral_complex_stft_complex |  | signal_spectral_complex.stft_complex |
+| scifort_signal_spectral_complex_bridge | welch_complex |  |  | scifort_signal_spectral_complex_welch_complex |  | signal_spectral_complex.welch_complex |
+| scifort_signal_spectral_real_bridge | coherence |  |  | scifort_signal_spectral_real_coherence |  | signal_spectral_real.coherence |
+| scifort_signal_spectral_real_bridge | csd |  |  | scifort_signal_spectral_real_csd |  | signal_spectral_real.csd |
+| scifort_signal_spectral_real_bridge | periodogram |  |  | scifort_signal_spectral_real_periodogram |  | signal_spectral_real.periodogram |
+| scifort_signal_spectral_real_bridge | spectrogram |  |  | scifort_signal_spectral_real_spectrogram |  | signal_spectral_real.spectrogram |
+| scifort_signal_spectral_real_bridge | stft |  |  | scifort_signal_spectral_real_stft |  | signal_spectral_real.stft |
+| scifort_signal_spectral_real_bridge | welch |  |  | scifort_signal_spectral_real_welch |  | signal_spectral_real.welch |
 | scifort_signal_window_factory_bridge | get_window |  |  | scifort_signal_window_factory_get_window |  | signal_window_factory.get_window |
 | scifort_signal_window_factory_bridge | spectral_named_window |  |  | scifort_signal_window_factory_spectral_named_window |  | signal_window_factory.spectral_named_window |
 | scifort_signal_windows_bridge | chebwin |  |  | scifort_signal_windows_chebwin |  | signal_windows.chebwin |

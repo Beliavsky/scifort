@@ -572,5 +572,7 @@
   "fft_plans.json",
   "signal_windows.json",
   "signal_window_factory.json",
-  "signal_dpss.json"
+  "signal_dpss.json",
+  "signal_spectral_real.json",
+  "signal_spectral_complex.json"
 ]

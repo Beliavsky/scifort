@@ -1,3 +1,20 @@
+## Generated one-dimensional spectral interfaces
+
+The 16 spectral forwarding recipes, generated C/Python transports, Python
+layout/window facade, callback protocol and consuming reference fixtures are
+original MIT interface code. They call existing `scifort_signal_spectral` and
+`scifort_signal_spectral_complex` procedures without importing numerical code.
+Existing Spectrum inspiration and spectral provenance below remain authoritative.
+No new coefficients, transforms, stopping rules or third-party implementation
+are introduced. SciPy 1.15.3 is used as an independent test oracle.
+
+Native changes document shapes and make reviewed call chains explicitly
+recursive. The coherence safety check verifies equal auto/cross-spectrum sizes
+and frequency grids before normalization, returning the existing invalid-input
+status for incompatible grids. This is an original bounds/contract correction,
+not an adapted algorithm. Existing equal-grid numerical formulas are unchanged.
+See [the interface contract](docs/signal_spectral_c_api.md).
+
 ## Generated signal-window and DPSS interfaces
 
 The SciFort window/DPSS recipes, generated forwarding and C/Python adapters,

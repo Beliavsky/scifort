@@ -1,5 +1,7 @@
 [
   "forwarding/signal_windows.json",
   "forwarding/signal_window_factory.json",
-  "forwarding/signal_dpss.json"
+  "forwarding/signal_dpss.json",
+  "forwarding/signal_spectral_real.json",
+  "forwarding/signal_spectral_complex.json"
 ]

@@ -366,6 +366,8 @@
     "schur_real_complex",
     "score_batch",
     "signal_dpss",
+    "signal_spectral_complex",
+    "signal_spectral_real",
     "signal_window_factory",
     "signal_windows",
     "special_ortho_group",
@@ -3441,6 +3443,23 @@
       "src/c_api/generated/signal_dpss_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_spectral_complex_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90",
+      "src/signal_spectral_complex.f90"
+    ],
+    "src/c_api/generated/signal_spectral_complex_generated.f90": [
+      "src/c_api/generated/signal_spectral_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_spectral_real_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
+    ],
+    "src/c_api/generated/signal_spectral_real_generated.f90": [
+      "src/c_api/generated/signal_spectral_real_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_window_factory_bridge.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
@@ -5443,6 +5462,10 @@
       "src/kinds.f90",
       "src/signal_dpss.f90",
       "src/signal_windows_extra.f90"
+    ],
+    "src/signal_spectral_complex.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
     ],
     "src/signal_windows_extra.f90": [
       "src/kinds.f90"
@@ -7585,6 +7608,8 @@
     "scifort_c_api_generated_score_batch": "src/c_api/generated/score_batch_generated.f90",
     "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
     "scifort_c_api_generated_signal_dpss": "src/c_api/generated/signal_dpss_generated.f90",
+    "scifort_c_api_generated_signal_spectral_complex": "src/c_api/generated/signal_spectral_complex_generated.f90",
+    "scifort_c_api_generated_signal_spectral_real": "src/c_api/generated/signal_spectral_real_generated.f90",
     "scifort_c_api_generated_signal_window_factory": "src/c_api/generated/signal_window_factory_generated.f90",
     "scifort_c_api_generated_signal_windows": "src/c_api/generated/signal_windows_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
@@ -8128,6 +8153,9 @@
     "scifort_signal_dpss": "src/signal_dpss.f90",
     "scifort_signal_dpss_bridge": "src/c_api/generated/signal_dpss_bridge.f90",
     "scifort_signal_spectral": "src/signal_spectral.f90",
+    "scifort_signal_spectral_complex": "src/signal_spectral_complex.f90",
+    "scifort_signal_spectral_complex_bridge": "src/c_api/generated/signal_spectral_complex_bridge.f90",
+    "scifort_signal_spectral_real_bridge": "src/c_api/generated/signal_spectral_real_bridge.f90",
     "scifort_signal_window_factory_bridge": "src/c_api/generated/signal_window_factory_bridge.f90",
     "scifort_signal_windows_bridge": "src/c_api/generated/signal_windows_bridge.f90",
     "scifort_signal_windows_extra": "src/signal_windows_extra.f90",
@@ -8956,6 +8984,10 @@
     "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
     "src/c_api/generated/signal_dpss_bridge.f90": "6097ecff1c3270c01f1a8f59ad4f101aa4eec03d7ef443243a1d5fbdfebd86de",
     "src/c_api/generated/signal_dpss_generated.f90": "ba1a73c7667461361b5274ba2cb4d151975e27d75fb02efcb5bd29c9c77679f4",
+    "src/c_api/generated/signal_spectral_complex_bridge.f90": "22f5bc2928d6268695f74067b2cfe6e3d69420138a8fcd00b94e74d2fe09e0b0",
+    "src/c_api/generated/signal_spectral_complex_generated.f90": "e2f79010939b69c17e80c7ac94b89f384306f438c6c423fa14baabb5b3afdfc9",
+    "src/c_api/generated/signal_spectral_real_bridge.f90": "be51d343cf8bdd3d66a3d18a218d0d367ca0cc2300505aac54de1ee2880b605a",
+    "src/c_api/generated/signal_spectral_real_generated.f90": "aa77f2514287fd2c11a2fd97a48f797a7d83ebade137c7ecbc469776eaa667b4",
     "src/c_api/generated/signal_window_factory_bridge.f90": "6ade436d46a35bf9007aa3639368b3667a027e5d68207f1b87f9a37b397355e8",
     "src/c_api/generated/signal_window_factory_generated.f90": "da6a4a6b63bea068c557139b8f13188f23dbf4c43463f987fbc7e9ebfdaedf1a",
     "src/c_api/generated/signal_windows_bridge.f90": "1c2463544ce405a9ba99c2b4fa44489c6c3d6156c00fedf41636deee34f56728",
@@ -9316,7 +9348,8 @@
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
     "src/signal_dpss.f90": "84df2f23795d05516548c4119749288e905ab014f4ce560bee65dc22e16230fa",
-    "src/signal_spectral.f90": "50a99a6701ae8f02d149353d8df7e4c9dbd9cdcc5c74d73c74bb27f0afea09d7",
+    "src/signal_spectral.f90": "b315920e040d1441038bd3af9be435c5cfbbfce1075cdc1a9d46ffc991c10ccc",
+    "src/signal_spectral_complex.f90": "8fd4ec33639f39032b25e2ad02926cc0157201642301aab6722ceb0b7cb3773d",
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
@@ -10765,6 +10798,11 @@
     "src/c_api/generated/semicircular_generated.f90",
     "src/c_api/generated/signal_dpss_bridge.f90",
     "src/c_api/generated/signal_dpss_generated.f90",
+    "src/signal_spectral_complex.f90",
+    "src/c_api/generated/signal_spectral_complex_bridge.f90",
+    "src/c_api/generated/signal_spectral_complex_generated.f90",
+    "src/c_api/generated/signal_spectral_real_bridge.f90",
+    "src/c_api/generated/signal_spectral_real_generated.f90",
     "src/c_api/generated/signal_window_factory_bridge.f90",
     "src/c_api/generated/signal_window_factory_generated.f90",
     "src/c_api/generated/signal_windows_bridge.f90",

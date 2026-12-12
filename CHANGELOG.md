@@ -1,3 +1,14 @@
+## 2026-12-11 - Generated spectral-estimator interfaces
+
+- Generate 16 real, complex and mixed-input periodogram, Welch, CSD, coherence,
+  STFT and spectrogram C/Python methods with caller-capacity result records.
+- Preserve native optional enum defaults and nullable in-place detrending
+  callbacks through reusable, project-independent generator protocols.
+- Add Python spectral methods with dtype dispatch, window specifications,
+  trimmed results and synchronous callback error/reentry handling.
+- Document constrained native spectral arrays and explicitly recursive call
+  chains. Reject incompatible coherence frequency grids before indexing them.
+
 ## 2026-12-11 - Generated signal-window and DPSS interfaces
 
 - Generate nine C/Python methods for named windows, general cosine, Chebyshev,

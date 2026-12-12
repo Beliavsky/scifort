@@ -12,6 +12,7 @@ from ._matrixfree import MATRIXFREE_GROUPS
 from .linalg import LinearAlgebra
 from .fft import Transforms, FFT_GROUPS
 from .signal import Signal, SIGNAL_GROUPS
+from ._spectral import SPECTRAL_GROUPS
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -53,7 +54,7 @@ class Scifort(API):
         super().__init__(*args, **kwargs)
         configure_discrete(self)
         self.fft = Transforms({name:getattr(self,name) for name in FFT_GROUPS})
-        self.signal = Signal({name:getattr(self,name) for name in SIGNAL_GROUPS})
+        self.signal = Signal({name:getattr(self,name) for name in SIGNAL_GROUPS+SPECTRAL_GROUPS})
         self.exponnorm = Exponnorm(self._library)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)

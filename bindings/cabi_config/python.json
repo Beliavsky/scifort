@@ -26985,6 +26985,166 @@
           "ratio_capacity": 0
         }
       }
+    },
+    "signal_spectral_real": {
+      "manifests": [
+        "bindings/cabi_config/signal_spectral_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "periodogram": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "welch": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "csd": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "coherence": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "stft": {
+          "f_capacity": 0,
+          "t_capacity": 0,
+          "v_f_capacity": 0,
+          "v_t_capacity": 0
+        },
+        "spectrogram": {
+          "f_capacity": 0,
+          "t_capacity": 0,
+          "p_f_capacity": 0,
+          "p_t_capacity": 0,
+          "v_f_capacity": 0,
+          "v_t_capacity": 0
+        }
+      },
+      "dimension_defaults": {
+        "periodogram": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "welch": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "stft": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "spectrogram": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        }
+      }
+    },
+    "signal_spectral_complex": {
+      "manifests": [
+        "bindings/cabi_config/signal_spectral_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "periodogram_complex": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "welch_complex": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "csd_complex": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "coherence_complex": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "stft_complex": {
+          "f_capacity": 0,
+          "t_capacity": 0,
+          "v_f_capacity": 0,
+          "v_t_capacity": 0
+        },
+        "spectrogram_complex": {
+          "f_capacity": 0,
+          "t_capacity": 0,
+          "p_f_capacity": 0,
+          "p_t_capacity": 0,
+          "v_f_capacity": 0,
+          "v_t_capacity": 0
+        },
+        "csd_real_complex": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "csd_complex_real": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "coherence_real_complex": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        },
+        "coherence_complex_real": {
+          "f_capacity": 0,
+          "p_capacity": 0
+        }
+      },
+      "dimension_defaults": {
+        "periodogram_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "welch_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "stft_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "spectrogram_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_real_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_complex_real": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_real_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_complex_real": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        }
+      }
     }
   },
   "reduction_facades": {

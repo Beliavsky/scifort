@@ -21,20 +21,23 @@ module scifort_signal_spectral_complex
 
     abstract interface
         subroutine spectral_complex_detrend_callback(segment)
+            !! n_segment=size(segment)>=0; the caller owns this synchronous borrowed segment.
             import dp
-            complex(dp), intent(inout) :: segment(:) !! one unwindowed complex segment
+            complex(dp), intent(inout) :: segment(:) !! shape (n_segment); one unwindowed complex segment
         end subroutine spectral_complex_detrend_callback
     end interface
 
 contains
 
-    pure logical function finite_complex(x) result(ok)
-        complex(dp), intent(in) :: x(:) !! complex input signal
+    recursive pure logical function finite_complex(x) result(ok)
+        !! n=size(x)>=0; an empty vector passes the finite-value check.
+        complex(dp), intent(in) :: x(:) !! shape (n); complex input signal
         ok = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function finite_complex
 
-    subroutine detrend_complex_segment(seg, method, ok)
-        complex(dp), intent(inout) :: seg(:) !! unwindowed segment
+    recursive subroutine detrend_complex_segment(seg, method, ok)
+        !! n=size(seg)>=0; empty segments are unchanged for the supported detrending modes.
+        complex(dp), intent(inout) :: seg(:) !! shape (n); unwindowed segment
         character(*), intent(in) :: method !! 'constant', 'linear', or 'none'
         logical, intent(out) :: ok !! whether the selected mode is supported
         complex(dp) :: av, slope
@@ -67,14 +70,16 @@ contains
         end select
     end subroutine detrend_complex_segment
 
-    subroutine transform_complex_segment(x, offset, nw, nf, w, trend, ft, ok, detrend_callback)
-        complex(dp), intent(in) :: x(:) !! signal, including any padding
+    recursive subroutine transform_complex_segment(x, offset, nw, nf, w, trend, ft, ok, detrend_callback)
+        !! n_input=size(x); nf>=nw>=1; 1<=offset and offset+nw-1<=n_input.
+        !! Callbacks receive one unwindowed complex segment with nw entries.
+        complex(dp), intent(in) :: x(:) !! shape (n_input); signal, including any padding
         integer, intent(in) :: offset !! one-based segment start
         integer, intent(in) :: nw !! window length
         integer, intent(in) :: nf !! FFT length
-        real(dp), intent(in) :: w(:) !! real analysis window
+        real(dp), intent(in) :: w(:) !! shape (nw); real analysis window
         character(*), intent(in) :: trend !! detrend mode
-        complex(dp), intent(out) :: ft(:) !! length-nf Fourier output
+        complex(dp), intent(out) :: ft(:) !! shape (nf); length-nf Fourier output
         logical, intent(out) :: ok !! valid segment and trend
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         complex(dp) :: local(nw)
@@ -94,10 +99,11 @@ contains
         call forward_fft(ft)
     end subroutine transform_complex_segment
 
-    subroutine two_sided_frequencies(n, fs, freqs)
+    recursive subroutine two_sided_frequencies(n, fs, freqs)
+        !! n>=1; freqs has n entries in full FFT order.
         integer, intent(in) :: n !! transform length
         real(dp), intent(in) :: fs !! sample rate
-        real(dp), intent(out) :: freqs(:) !! numpy.fft.fftfreq order
+        real(dp), intent(out) :: freqs(:) !! shape (n); numpy.fft.fftfreq order
         integer :: k, signed_k
 
         do k = 0, n-1
@@ -107,11 +113,16 @@ contains
         end do
     end subroutine two_sided_frequencies
 
-    function csd_complex(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function csd_complex(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
             scaling, average, return_onesided, &
             window_parameter, window_parameter2, window_coefficients, window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! first complex signal
-        complex(dp), intent(in) :: y(:) !! second complex signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=max(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); first complex signal
+        complex(dp), intent(in) :: y(:) !! shape (n_y); second complex signal
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default 'hann'
         integer, intent(in), optional :: nperseg !! segment size
@@ -124,8 +135,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(cross_spectral_result) :: r
         real(dp), allocatable :: w(:), original(:), imagpart(:)
@@ -187,9 +198,14 @@ contains
         r%status = spectral_status_success
     end function csd_complex
 
-    function periodogram_complex(x, fs, window, nfft, detrend, scaling, return_onesided, &
+    recursive function periodogram_complex(x, fs, window, nfft, detrend, scaling, return_onesided, &
             window_parameter, window_parameter2, window_coefficients, window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! complex input
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; it equals n_input=min(n_x,nfft) with positive nfft.
+        !! Without nfft, n_input=n_x; supplied window samples must cover exactly that retained input.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); complex input
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default boxcar
         integer, intent(in), optional :: nfft !! FFT size, can truncate input
@@ -199,8 +215,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_result) :: r
         type(cross_spectral_result) :: cross
@@ -229,10 +245,15 @@ contains
         r%status = cross%status
     end function periodogram_complex
 
-    function welch_complex(x, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function welch_complex(x, fs, window, nperseg, noverlap, nfft, detrend, &
             scaling, average, return_onesided, &
             window_parameter, window_parameter2, window_coefficients, window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! complex input
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); complex input
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default hann
         integer, intent(in), optional :: nperseg !! segment length
@@ -245,8 +266,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_result) :: r
         type(cross_spectral_result) :: cross
@@ -260,10 +281,16 @@ contains
         r%status = cross%status
     end function welch_complex
 
-    function coherence_complex(x,y,fs,window,nperseg,noverlap,nfft,detrend, &
+    recursive function coherence_complex(x,y,fs,window,nperseg,noverlap,nfft,detrend, &
             window_parameter, window_parameter2, window_coefficients, window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! first complex signal
-        complex(dp), intent(in) :: y(:) !! second complex signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful calls require 1<=n_window<=min(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        !! The cross- and auto-spectrum frequency grids must agree; unequal input lengths need compatible settings.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); first complex signal
+        complex(dp), intent(in) :: y(:) !! shape (n_y); second complex signal
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! window name
         integer, intent(in), optional :: nperseg !! segment length
@@ -273,8 +300,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_result) :: r
         type(cross_spectral_result) :: c, pxx, pyy
@@ -297,6 +324,10 @@ contains
             detrend_callback=detrend_callback)
         if (pxx%status /= spectral_status_success .or. &
             pyy%status /= spectral_status_success) return
+        ! A common grid is required before the auto-spectra can normalize the cross-spectrum.
+        if (size(c%power) /= size(pxx%power) .or. size(c%power) /= size(pyy%power)) return
+        if (any(c%frequencies /= pxx%frequencies) .or. &
+            any(c%frequencies /= pyy%frequencies)) return
         r%frequencies = c%frequencies
         deallocate(r%power)
         allocate(r%power(size(c%power)))
@@ -308,10 +339,15 @@ contains
         r%status = spectral_status_success
     end function coherence_complex
 
-    function stft_complex(x,fs,window,nperseg,noverlap,nfft,detrend,boundary, &
+    recursive function stft_complex(x,fs,window,nperseg,noverlap,nfft,detrend,boundary, &
             padded,scaling,return_onesided, &
             window_parameter, window_parameter2, window_coefficients, window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! complex input
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); complex input
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default hann
         integer, intent(in), optional :: nperseg !! segment size
@@ -325,8 +361,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(stft_result) :: r
 
@@ -337,10 +373,15 @@ contains
             detrend_callback=detrend_callback)
     end function stft_complex
 
-    function spectrogram_complex(x,fs,window,nperseg,noverlap,nfft,detrend,scaling, &
+    recursive function spectrogram_complex(x,fs,window,nperseg,noverlap,nfft,detrend,scaling, &
             window_parameter, window_parameter2, window_coefficients, window_values, &
             return_onesided, mode, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! complex signal
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); complex signal
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default Tukey
         integer, intent(in), optional :: nperseg !! segment length
@@ -351,8 +392,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! complex signals always use two-sided output
         character(*), intent(in), optional :: mode !! psd (default), complex, magnitude, angle or phase
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
@@ -399,10 +440,15 @@ contains
         r%status = temp%status
     end function spectrogram_complex
 
-    function compute_complex_stft(x,fs,window,nperseg,noverlap,nfft,detrend, &
+    recursive function compute_complex_stft(x,fs,window,nperseg,noverlap,nfft,detrend, &
             boundary,padded,scaling,specmode, &
             window_parameter, window_parameter2, window_coefficients, window_values, spectral_amplitude, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! unpadded complex signal
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); unpadded complex signal
         real(dp), intent(in), optional :: fs !! sampling rate
         character(*), intent(in), optional :: window !! analysis window
         integer, intent(in), optional :: nperseg !! segment length
@@ -416,8 +462,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: spectral_amplitude !! complex STFT instead of PSD for spectrogram modes
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(stft_result) :: r
@@ -528,11 +574,16 @@ contains
     ! The legacy SciPy 1.17 dispatcher has order-dependent mixed-dtype errors;
     ! the explicitly promoted calculation is used as the numerical reference.
 
-    function csd_real_complex(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function csd_real_complex(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
             scaling, average, return_onesided, window_parameter, window_parameter2, &
             window_coefficients, window_values, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! first input signal
-        complex(dp), intent(in) :: y(:) !! second input signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=max(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); first input signal
+        complex(dp), intent(in) :: y(:) !! shape (n_y); second input signal
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! analysis window name
         integer, intent(in), optional :: nperseg !! segment length
@@ -544,8 +595,8 @@ contains
         logical, intent(in), optional :: return_onesided !! ignored when either input is complex
         real(dp), intent(in), optional :: window_parameter !! first window parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit periodic window
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); general-cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! complex segment callback
         type(cross_spectral_result) :: r
 
@@ -557,11 +608,16 @@ contains
             detrend_callback=detrend_callback)
     end function csd_real_complex
 
-    function csd_complex_real(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function csd_complex_real(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
             scaling, average, return_onesided, window_parameter, window_parameter2, &
             window_coefficients, window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! first input signal
-        real(dp), intent(in) :: y(:) !! second input signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=max(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); first input signal
+        real(dp), intent(in) :: y(:) !! shape (n_y); second input signal
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! analysis window name
         integer, intent(in), optional :: nperseg !! segment length
@@ -573,8 +629,8 @@ contains
         logical, intent(in), optional :: return_onesided !! ignored when either input is complex
         real(dp), intent(in), optional :: window_parameter !! first window parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general-cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit periodic window
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); general-cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! complex segment callback
         type(cross_spectral_result) :: r
 
@@ -586,11 +642,17 @@ contains
             detrend_callback=detrend_callback)
     end function csd_complex_real
 
-    function coherence_real_complex(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function coherence_real_complex(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
             window_parameter, window_parameter2, window_coefficients, &
             window_values, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! first input signal
-        complex(dp), intent(in) :: y(:) !! second input signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful calls require 1<=n_window<=min(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        !! The cross- and auto-spectrum frequency grids must agree; unequal input lengths need compatible settings.
+        real(dp), intent(in) :: x(:) !! shape (n_x); first input signal
+        complex(dp), intent(in) :: y(:) !! shape (n_y); second input signal
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! analysis window name
         integer, intent(in), optional :: nperseg !! segment length
@@ -599,8 +661,8 @@ contains
         character(*), intent(in), optional :: detrend !! constant, linear, none
         real(dp), intent(in), optional :: window_parameter !! first window parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine weights
-        real(dp), intent(in), optional :: window_values(:) !! explicit window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); general cosine weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit window samples
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! complex segment callback
         type(spectral_result) :: r
 
@@ -611,11 +673,17 @@ contains
             detrend_callback=detrend_callback)
     end function coherence_real_complex
 
-    function coherence_complex_real(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function coherence_complex_real(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
             window_parameter, window_parameter2, window_coefficients, &
             window_values, detrend_callback) result(r)
-        complex(dp), intent(in) :: x(:) !! first input signal
-        real(dp), intent(in) :: y(:) !! second input signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful calls require 1<=n_window<=min(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        !! The cross- and auto-spectrum frequency grids must agree; unequal input lengths need compatible settings.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); first input signal
+        real(dp), intent(in) :: y(:) !! shape (n_y); second input signal
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! analysis window name
         integer, intent(in), optional :: nperseg !! segment length
@@ -624,8 +692,8 @@ contains
         character(*), intent(in), optional :: detrend !! constant, linear, none
         real(dp), intent(in), optional :: window_parameter !! first window parameter
         real(dp), intent(in), optional :: window_parameter2 !! second window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine weights
-        real(dp), intent(in), optional :: window_values(:) !! explicit window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); general cosine weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit window samples
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! complex segment callback
         type(spectral_result) :: r
 

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Window construction and Slepian tapers through generated numeric interfaces."""
 import numpy as np
+from ._spectral import Spectral
 
 SIGNAL_GROUPS=('signal_windows','signal_window_factory','signal_dpss')
 
@@ -107,9 +108,11 @@ for _name in ('boxcar','hann','hamming','blackman','bartlett','flattop','triang'
 del _name
 
 
-class Signal:
+class Signal(Spectral):
     """Signal interfaces backed by reviewed generated groups."""
-    def __init__(self,groups):self.windows=Windows(groups)
+    def __init__(self,groups):
+        self.windows=Windows(groups)
+        self._configure_spectral(groups)
 
     def get_window(self,name,Nx,fftbins=None,**options):
         return self.windows.get_window(name,Nx,fftbins,**options)

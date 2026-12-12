@@ -509,6 +509,8 @@
 #include "scifort_generated_score_batch.h"
 #include "scifort_generated_semicircular.h"
 #include "scifort_generated_signal_dpss.h"
+#include "scifort_generated_signal_spectral_complex.h"
+#include "scifort_generated_signal_spectral_real.h"
 #include "scifort_generated_signal_window_factory.h"
 #include "scifort_generated_signal_windows.h"
 #include "scifort_generated_skellam.h"

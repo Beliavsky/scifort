@@ -5842,3 +5842,8 @@ Jacobians, adaptive meshes and owned native dense solution derivatives.
 `api.signal.windows` and the native named-window factory. Generated record
 adapters preserve DPSS normalization defaults and copy tapers and ratios into
 caller-owned buffers with explicit used sizes.
+
+[One-dimensional spectral estimators](../../docs/signal_spectral_c_api.md) add
+16 generated real/complex/mixed C/Python methods. `api.signal.periodogram`,
+`welch`, `csd`, `coherence`, `stft` and `spectrogram` dispatch by dtype, preserve
+native optional defaults and support synchronous detrending callbacks.

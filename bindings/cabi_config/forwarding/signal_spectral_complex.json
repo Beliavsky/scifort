@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spectral_complex.f90",
+  "native_module": "scifort_signal_spectral_complex",
+  "module": "scifort_signal_spectral_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "periodogram_complex",
+      "target": "periodogram_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native periodogram_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "welch_complex",
+      "target": "welch_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native welch_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "average": "mean or median aggregation; default mean",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "csd_complex",
+      "target": "csd_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native csd_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "y": "second input signal; unequal lengths use native zero padding",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "average": "mean or median aggregation; default mean",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "cross_spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "coherence_complex",
+      "target": "coherence_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native coherence_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "y": "second input signal; unequal lengths use native zero padding",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "stft_complex",
+      "target": "stft_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "times": [
+          "t_capacity"
+        ],
+        "values": [
+          "v_f_capacity",
+          "v_t_capacity"
+        ]
+      },
+      "description": "Forward native stft_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "boundary": "native edge extension; absence retains the native default",
+        "padded": "append trailing samples for complete frames when true",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "times": "native times result capacity",
+        "times_used1": "used result extent",
+        "values": "native values result capacity",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "stft_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "spectrogram_complex",
+      "target": "spectrogram_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "times": [
+          "t_capacity"
+        ],
+        "power": [
+          "p_f_capacity",
+          "p_t_capacity"
+        ],
+        "values": [
+          "v_f_capacity",
+          "v_t_capacity"
+        ]
+      },
+      "description": "Forward native spectrogram_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "mode": "spectrogram psd, complex, magnitude, angle or phase",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "times": "native times result capacity",
+        "times_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "values": "native values result capacity",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "spectrogram_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "times": {
+            "argument": "times",
+            "sizes": [
+              "times_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1",
+              "power_used2"
+            ],
+            "allow_unallocated": true
+          },
+          "values": {
+            "argument": "values",
+            "sizes": [
+              "values_used1",
+              "values_used2"
+            ],
+            "allow_unallocated": true
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "csd_real_complex",
+      "target": "csd_real_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native csd_real_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "y": "second input signal; unequal lengths use native zero padding",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "average": "mean or median aggregation; default mean",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "cross_spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "csd_complex_real",
+      "target": "csd_complex_real",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native csd_complex_real result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "y": "second input signal; unequal lengths use native zero padding",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "scaling": "native density/spectrum or STFT spectrum/psd scaling",
+        "average": "mean or median aggregation; default mean",
+        "return_onesided": "one-sided real-input result when true; ignored by complex methods",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "cross_spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "coherence_real_complex",
+      "target": "coherence_real_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native coherence_real_complex result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "y": "second input signal; unequal lengths use native zero padding",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    },
+    {
+      "name": "coherence_complex_real",
+      "target": "coherence_complex_real",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "frequencies": [
+          "f_capacity"
+        ],
+        "power": [
+          "p_capacity"
+        ]
+      },
+      "description": "Forward native coherence_complex_real result fields.",
+      "argument_docs": {
+        "x": "first input signal",
+        "y": "second input signal; unequal lengths use native zero padding",
+        "fs": "positive sample rate; default one",
+        "window": "named window; absence retains native/data-window defaults",
+        "nperseg": "positive segment length; native default depends on input/window",
+        "noverlap": "overlap count; nonnegative and less than segment length",
+        "nfft": "positive transform length; native cropping/padding rules apply",
+        "detrend": "constant, linear or none; absence retains the native default",
+        "window_parameter": "first named-window parameter when present",
+        "window_parameter2": "second named-window parameter when present",
+        "window_coefficients": "cosine-series weights",
+        "window_values": "periodic window samples",
+        "detrend_callback": "paired transform; borrowed until return",
+        "frequencies": "native frequencies result capacity",
+        "frequencies_used1": "used result extent",
+        "power": "native power result capacity",
+        "power_used1": "used result extent",
+        "status": "native status; 9 invalid capacity; 10 callback failure"
+      },
+      "result_record": {
+        "source": "src/signal_spectral.f90",
+        "module": "scifort_signal_spectral",
+        "type": "spectral_result",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "frequencies",
+            "sizes": [
+              "frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "power": {
+            "argument": "power",
+            "sizes": [
+              "power_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      },
+      "notes": [
+        "Result extents are reported independently; all capacity buffers use column-major layout."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/signal_spectral_complex_bridge.f90"
+}

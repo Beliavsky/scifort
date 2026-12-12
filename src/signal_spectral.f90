@@ -77,14 +77,15 @@ module scifort_signal_spectral
     ! It may replace the data in place, as in SciPy's callable detrend option.
     abstract interface
         subroutine spectral_real_detrend_callback(segment)
+            !! n_segment=size(segment)>=0; the caller owns this synchronous borrowed segment.
             import dp
-            real(dp), intent(inout) :: segment(:) !! one unwindowed real segment
+            real(dp), intent(inout) :: segment(:) !! shape (n_segment); one unwindowed real segment
         end subroutine spectral_real_detrend_callback
     end interface
 
 contains
 
-    pure logical function stft_edge_mode_valid(mode) result(valid)
+    recursive pure logical function stft_edge_mode_valid(mode) result(valid)
         character(*), intent(in) :: mode !! zeros, even, odd, constant, or none
         select case (mode)
         case ('zeros', 'even', 'odd', 'constant', 'none')
@@ -94,11 +95,13 @@ contains
         end select
     end function stft_edge_mode_valid
 
-    pure subroutine fill_stft_edges_real(x, left, mode, signal)
-        real(dp), intent(in) :: x(:) !! finite signal samples, at least left+1 long
+    recursive pure subroutine fill_stft_edges_real(x, left, mode, signal)
+        !! n=size(x)>=0; left>=0; n_signal=size(signal)>=n+2*left.
+        !! Even/odd extension requires n>=left+1; constant extension with left>0 requires n>=1.
+        real(dp), intent(in) :: x(:) !! shape (n); finite signal samples, at least left+1 long
         integer, intent(in) :: left !! samples to extend on each side, >= 0
         character(*), intent(in) :: mode !! validated boundary convention
-        real(dp), intent(inout) :: signal(:) !! zeroed array, at least size(x)+2*left long
+        real(dp), intent(inout) :: signal(:) !! shape (n_signal); zeroed array, at least size(x)+2*left long
         integer :: i, n
 
         n = size(x)
@@ -120,11 +123,13 @@ contains
         end do
     end subroutine fill_stft_edges_real
 
-    pure subroutine fill_stft_edges_complex(x, left, mode, signal)
-        complex(dp), intent(in) :: x(:) !! finite signal samples, at least left+1 long
+    recursive pure subroutine fill_stft_edges_complex(x, left, mode, signal)
+        !! n=size(x)>=0; left>=0; n_signal=size(signal)>=n+2*left.
+        !! Even/odd extension requires n>=left+1; constant extension with left>0 requires n>=1.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite signal samples, at least left+1 long
         integer, intent(in) :: left !! samples to extend on each side, >= 0
         character(*), intent(in) :: mode !! validated boundary convention
-        complex(dp), intent(inout) :: signal(:) !! zeroed array, at least size(x)+2*left long
+        complex(dp), intent(inout) :: signal(:) !! shape (n_signal); zeroed array, at least size(x)+2*left long
         integer :: i, n
 
         n = size(x)
@@ -146,8 +151,9 @@ contains
         end do
     end subroutine fill_stft_edges_complex
 
-    pure subroutine spectral_unwrap_phase(phase)
-        real(dp), intent(inout) :: phase(:,:) !! wrapped phase, frequency-by-time; unwrapped along frequency
+    recursive pure subroutine spectral_unwrap_phase(phase)
+        !! n_frequency=size(phase,1)>=0 and n_time=size(phase,2)>=0; empty extents are permitted.
+        real(dp), intent(inout) :: phase(:,:) !! shape (n_frequency,n_time); wrapped phase; unwrap along frequency
         real(dp) :: current, preceding, delta, adjusted, offset, twopi
         integer :: i, j
 
@@ -294,10 +300,11 @@ contains
     ! For real signals with return_onesided=.false., the spectral values
     ! retain FFT order: DC, positive frequencies, then negative frequencies.
     ! The Nyquist bin of an even-length FFT belongs to the negative half.
-    pure subroutine full_fft_frequencies(n, rate, frequencies)
+    recursive pure subroutine full_fft_frequencies(n, rate, frequencies)
+        !! n>=1; frequencies has n entries in full FFT order.
         integer, intent(in) :: n !! positive Fourier-transform length
         real(dp), intent(in) :: rate !! sample rate, positive
-        real(dp), intent(out) :: frequencies(:) !! FFT-order frequencies, size n
+        real(dp), intent(out) :: frequencies(:) !! shape (n); FFT-order frequencies, size n
         integer :: k, signed_k
 
         do k = 0, n-1
@@ -309,8 +316,9 @@ contains
 
     ! In-place, unnormalized forward DFT with exp(-2*pi*i*j*k/n).
     ! Keep this legacy entry point unchanged for source/binary compatibility.
-    subroutine forward_fft(values)
-        complex(dp), intent(inout) :: values(:) !! signal in; Fourier coefficients out
+    recursive subroutine forward_fft(values)
+        !! n=size(values)>=0; the signal is transformed in place.
+        complex(dp), intent(inout) :: values(:) !! shape (n); signal in; Fourier coefficients out
         integer :: n
 
         n = size(values)
@@ -328,8 +336,9 @@ contains
 
     ! Explicit plan-based alternative; no hidden global cache and no changes
     ! to the original forward_fft interface or to its results.
-    subroutine forward_fft_planned(values, plan, status)
-        complex(dp), intent(inout) :: values(:) !! signal in; Fourier coefficients out
+    recursive subroutine forward_fft_planned(values, plan, status)
+        !! n=size(values)>=0; a supplied prepared plan must have length n for nonempty successful calls.
+        complex(dp), intent(inout) :: values(:) !! shape (n); signal in; Fourier coefficients out
         type(fft_plan), intent(inout) :: plan !! initialized transform plan
         integer, intent(out), optional :: status !! zero on success, nonzero if invalid
         integer :: code
@@ -486,8 +495,9 @@ contains
 
     ! Compute a mixed-radix FFT with a one-shot plan. Repeated transforms
     ! should use an explicit fft_plan to reuse roots and workspace.
-    subroutine mixed_radix_fft(values)
-        complex(dp), intent(inout) :: values(:) !! Fourier input/output
+    recursive subroutine mixed_radix_fft(values)
+        !! n=size(values)>=0; the transform updates the same buffer.
+        complex(dp), intent(inout) :: values(:) !! shape (n); Fourier input/output
         type(fft_plan) :: plan
         integer :: status
 
@@ -681,8 +691,9 @@ contains
     ! Chirp convolution: exp(-2*pi*i*j*k/n) =
     ! exp(-pi*i*j**2/n) * exp(-pi*i*k**2/n) * exp(pi*i*(j-k)**2/n).
     ! The convolution is zero-padded to a power of two >= 2*n-1.
-    subroutine bluestein_fft(values)
-        complex(dp), intent(inout) :: values(:) !! non-power-of-two samples
+    recursive subroutine bluestein_fft(values)
+        !! n=size(values)>=0; the padded power-of-two work length must be representable.
+        complex(dp), intent(inout) :: values(:) !! shape (n); non-power-of-two samples
         complex(dp), allocatable :: a(:), b(:), chirp(:)
         real(dp) :: angle
         integer :: n, m, j
@@ -713,8 +724,9 @@ contains
         values = conjg(a(:n))*chirp/real(m,dp)
     end subroutine bluestein_fft
 
-    subroutine detrend_segment(seg, method, ok)
-        real(dp), intent(inout) :: seg(:) !! unwindowed segment, modified in place
+    recursive subroutine detrend_segment(seg, method, ok)
+        !! n=size(seg)>=0; empty segments are unchanged for the supported detrending modes.
+        real(dp), intent(inout) :: seg(:) !! shape (n); unwindowed segment, modified in place
         character(*), intent(in) :: method !! 'constant', 'linear', or 'none'
         logical, intent(out) :: ok !! false for unknown detrending method
         real(dp) :: mid, slope, denom, meanval
@@ -746,14 +758,16 @@ contains
         end select
     end subroutine detrend_segment
 
-    subroutine segment_transform(x, offset, nw, nf, w, trend, ftransform, ok, plan, detrend_callback)
-        real(dp), intent(in) :: x(:) !! possibly padded signal
+    recursive subroutine segment_transform(x, offset, nw, nf, w, trend, ftransform, ok, plan, detrend_callback)
+        !! n_input=size(x); nf>=nw>=1; 1<=offset and offset+nw-1<=n_input.
+        !! A supplied plan is prepared for nf; callbacks receive one unwindowed segment of nw entries.
+        real(dp), intent(in) :: x(:) !! shape (n_input); possibly padded signal
         integer, intent(in) :: offset !! starting one-based sample index
         integer, intent(in) :: nw !! segment size
         integer, intent(in) :: nf !! transform length
-        real(dp), intent(in) :: w(:) !! analysis window
+        real(dp), intent(in) :: w(:) !! shape (nw); analysis window
         character(*), intent(in) :: trend !! detrending type
-        complex(dp), intent(out) :: ftransform(:) !! full FFT, length nf
+        complex(dp), intent(out) :: ftransform(:) !! shape (nf); full FFT, length nf
         logical, intent(out) :: ok !! valid trend and segment
         type(fft_plan), intent(inout), optional :: plan !! reusable FFT plan
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
@@ -778,9 +792,13 @@ contains
         end if
     end subroutine segment_transform
 
-    subroutine spectral_setup(n, fs, window, nperseg, noverlap, nfft, scaling, &
+    recursive subroutine spectral_setup(n, fs, window, nperseg, noverlap, nfft, scaling, &
         default_window, default_overlap, nw, no, nf, rate, w, factor, ok, &
             window_parameter, window_parameter2, window_coefficients, window_values)
+        !! On success w is allocated with nw entries; failure may leave it unallocated.
+        !! n_coefficients=size(window_coefficients)>=0 when present.
+        !! n_window=size(window_values) when present; successful calls require 1<=n_window<=n.
+        !! Explicit samples require an absent named window/parameters/coefficients and matching nperseg.
         integer, intent(in) :: n !! available signal length
         real(dp), intent(in), optional :: fs !! samples per second, default 1
         character(*), intent(in), optional :: window !! named periodic window
@@ -794,13 +812,13 @@ contains
         integer, intent(out) :: no !! selected overlap
         integer, intent(out) :: nf !! selected FFT length
         real(dp), intent(out) :: rate !! effective sample frequency
-        real(dp), allocatable, intent(out) :: w(:) !! window weights
+        real(dp), allocatable, intent(out) :: w(:) !! shape (nw); window weights
         real(dp), intent(out) :: factor !! power-spectrum normalization
         logical, intent(out) :: ok !! all arguments valid
         real(dp), intent(in), optional :: window_parameter !! shape parameter for named window
         real(dp), intent(in), optional :: window_parameter2 !! second shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit periodic window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); general cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         integer :: code
         character(:), allocatable :: winname, scalename
 
@@ -860,10 +878,15 @@ contains
         ok = .true.
     end subroutine spectral_setup
 
-    function csd(x, y, fs, window, nperseg, noverlap, nfft, detrend, scaling, average, &
+    recursive function csd(x, y, fs, window, nperseg, noverlap, nfft, detrend, scaling, average, &
             window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! first real signal
-        real(dp), intent(in) :: y(:) !! second real signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=max(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); first real signal
+        real(dp), intent(in) :: y(:) !! shape (n_y); second real signal
         real(dp), intent(in), optional :: fs !! sampling rate
         character(*), intent(in), optional :: window !! default 'hann'
         integer, intent(in), optional :: nperseg !! samples per segment
@@ -875,8 +898,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! default true for real input; false retains all FFT bins
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(cross_spectral_result) :: r
@@ -958,9 +981,14 @@ contains
         r%status = spectral_status_success
     end function csd
 
-    function periodogram(x, fs, window, nfft, detrend, scaling, &
+    recursive function periodogram(x, fs, window, nfft, detrend, scaling, &
             window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! real signal
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; it equals n_input=min(n_x,nfft) with positive nfft.
+        !! Without nfft, n_input=n_x; supplied window samples must cover exactly that retained input.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); real signal
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default boxcar
         integer, intent(in), optional :: nfft !! DFT size, truncates x when smaller than size(x)
@@ -969,8 +997,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! default true for real input; false retains all FFT bins
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_result) :: r
@@ -1000,9 +1028,14 @@ contains
         r%status = cross%status
     end function periodogram
 
-    function welch(x, fs, window, nperseg, noverlap, nfft, detrend, scaling, average, &
+    recursive function welch(x, fs, window, nperseg, noverlap, nfft, detrend, scaling, average, &
             window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! real signal
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); real signal
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default hann
         integer, intent(in), optional :: nperseg !! samples per segment
@@ -1014,8 +1047,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! default true for real input; false retains all FFT bins
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_result) :: r
@@ -1030,10 +1063,16 @@ contains
         r%status = cross%status
     end function welch
 
-    function coherence(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
+    recursive function coherence(x, y, fs, window, nperseg, noverlap, nfft, detrend, &
             window_parameter, window_parameter2, window_coefficients, window_values, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! first real signal
-        real(dp), intent(in) :: y(:) !! second real signal
+        !! n_x=size(x)>=0; n_y=size(y)>=0; both empty is valid, otherwise both must be nonempty.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful calls require 1<=n_window<=min(n_x,n_y).
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        !! The cross- and auto-spectrum frequency grids must agree; unequal input lengths need compatible settings.
+        real(dp), intent(in) :: x(:) !! shape (n_x); first real signal
+        real(dp), intent(in) :: y(:) !! shape (n_y); second real signal
         real(dp), intent(in), optional :: fs !! sample rate
         character(*), intent(in), optional :: window !! default hann
         integer, intent(in), optional :: nperseg !! segment length
@@ -1043,8 +1082,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_result) :: r
         type(cross_spectral_result) :: c, pxx, pyy
@@ -1066,6 +1105,10 @@ contains
             window_coefficients=window_coefficients, window_values=window_values, &
             detrend_callback=detrend_callback)
         if (pxx%status /= spectral_status_success .or. pyy%status /= spectral_status_success) return
+        ! A common grid is required before the auto-spectra can normalize the cross-spectrum.
+        if (size(c%power) /= size(pxx%power) .or. size(c%power) /= size(pyy%power)) return
+        if (any(c%frequencies /= pxx%frequencies) .or. &
+            any(c%frequencies /= pyy%frequencies)) return
         r%frequencies = c%frequencies
         deallocate(r%power)
         allocate(r%power(size(c%power)))
@@ -1077,9 +1120,14 @@ contains
         r%status = spectral_status_success
     end function coherence
 
-    function stft(x, fs, window, nperseg, noverlap, nfft, detrend, boundary, padded, scaling, &
+    recursive function stft(x, fs, window, nperseg, noverlap, nfft, detrend, boundary, padded, scaling, &
             window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! real signal
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); real signal
         real(dp), intent(in), optional :: fs !! sampling rate
         character(*), intent(in), optional :: window !! default hann
         integer, intent(in), optional :: nperseg !! default min(256,n)
@@ -1092,8 +1140,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! default true for real input; false retains all FFT bins
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(stft_result) :: r
@@ -1107,10 +1155,15 @@ contains
         r = temp
     end function stft
 
-    function spectrogram(x, fs, window, nperseg, noverlap, nfft, detrend, scaling, &
+    recursive function spectrogram(x, fs, window, nperseg, noverlap, nfft, detrend, scaling, &
             window_parameter, window_parameter2, window_coefficients, window_values, &
             return_onesided, mode, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! real signal
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); real signal
         real(dp), intent(in), optional :: fs !! sampling rate
         character(*), intent(in), optional :: window !! default Tukey alpha=0.25
         integer, intent(in), optional :: nperseg !! samples per frame
@@ -1121,8 +1174,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! default true for real input; false retains all FFT bins
         character(*), intent(in), optional :: mode !! psd (default), complex, magnitude, angle or phase
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
@@ -1213,10 +1266,15 @@ contains
         r%status = temp%status
     end function spectrogram
 
-    function compute_stft(x, fs, window, nperseg, noverlap, nfft, detrend, boundary, padded, scaling, specmode, &
+    recursive function compute_stft(x, fs, window, nperseg, noverlap, nfft, detrend, boundary, padded, scaling, specmode, &
             window_parameter, window_parameter2, window_coefficients, window_values, &
             return_onesided, spectral_amplitude, detrend_callback) result(r)
-        real(dp), intent(in) :: x(:) !! unpadded real input
+        !! n_x=size(x)>=0; empty input follows the native empty-result convention.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty cosine series is permitted.
+        !! n_window=size(window_values) when present; successful nonempty calls require 1<=n_window<=n_input. n_input=n_x.
+        !! Explicit window samples fix the segment length; a supplied nperseg must equal n_window.
+        !! A supplied detrend_callback is borrowed until return and excludes a supplied detrend string.
+        real(dp), intent(in) :: x(:) !! shape (n_x); unpadded real input
         real(dp), intent(in), optional :: fs !! sampling rate
         character(*), intent(in), optional :: window !! named periodic window
         integer, intent(in), optional :: nperseg !! segment length
@@ -1230,8 +1288,8 @@ contains
 
         real(dp), intent(in), optional :: window_parameter !! optional Gaussian/Kaiser/Tukey/etc. shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! optional second window shape parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! optional general_cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! optional caller-supplied window weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); optional general_cosine coefficients
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); optional caller-supplied window weights
         logical, intent(in), optional :: return_onesided !! default true for real input; false retains all FFT bins
         logical, intent(in), optional :: spectral_amplitude !! use STFT rather than PSD for spectrogram modes
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
@@ -1355,7 +1413,7 @@ contains
         r%status = spectral_status_success
     end function compute_stft
 
-    function median_bias(n) result(bias)
+    recursive function median_bias(n) result(bias)
         integer, intent(in) :: n !! number of Welch segments
         real(dp) :: bias
         integer :: j
@@ -1365,8 +1423,9 @@ contains
         end do
     end function median_bias
 
-    function array_median(values) result(med)
-        real(dp), intent(in) :: values(:) !! segment periodograms
+    recursive function array_median(values) result(med)
+        !! n=size(values)>=1; the caller supplies nonempty periodogram samples.
+        real(dp), intent(in) :: values(:) !! shape (n); segment periodograms
         real(dp) :: med, temp
         real(dp) :: ordered(size(values))
         integer :: i, j, n

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3035,
+    "array_adapters": 3051,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4333,
-    "python": 4227,
+    "exports": 4349,
+    "python": 4243,
     "scalar": 1192
   },
   "procedures": [
@@ -28291,6 +28291,102 @@
       "module": "scifort_signal_dpss_bridge",
       "procedure": "dpss_native_default",
       "python": "signal_dpss.dpss_native_default"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_coherence_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "coherence_complex",
+      "python": "signal_spectral_complex.coherence_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_coherence_complex_real",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "coherence_complex_real",
+      "python": "signal_spectral_complex.coherence_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_coherence_real_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "coherence_real_complex",
+      "python": "signal_spectral_complex.coherence_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_csd_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "csd_complex",
+      "python": "signal_spectral_complex.csd_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_csd_complex_real",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "csd_complex_real",
+      "python": "signal_spectral_complex.csd_complex_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_csd_real_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "csd_real_complex",
+      "python": "signal_spectral_complex.csd_real_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_periodogram_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "periodogram_complex",
+      "python": "signal_spectral_complex.periodogram_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_spectrogram_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "spectrogram_complex",
+      "python": "signal_spectral_complex.spectrogram_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_stft_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "stft_complex",
+      "python": "signal_spectral_complex.stft_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_complex_welch_complex",
+      "module": "scifort_signal_spectral_complex_bridge",
+      "procedure": "welch_complex",
+      "python": "signal_spectral_complex.welch_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_real_coherence",
+      "module": "scifort_signal_spectral_real_bridge",
+      "procedure": "coherence",
+      "python": "signal_spectral_real.coherence"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_real_csd",
+      "module": "scifort_signal_spectral_real_bridge",
+      "procedure": "csd",
+      "python": "signal_spectral_real.csd"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_real_periodogram",
+      "module": "scifort_signal_spectral_real_bridge",
+      "procedure": "periodogram",
+      "python": "signal_spectral_real.periodogram"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_real_spectrogram",
+      "module": "scifort_signal_spectral_real_bridge",
+      "procedure": "spectrogram",
+      "python": "signal_spectral_real.spectrogram"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_real_stft",
+      "module": "scifort_signal_spectral_real_bridge",
+      "procedure": "stft",
+      "python": "signal_spectral_real.stft"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_real_welch",
+      "module": "scifort_signal_spectral_real_bridge",
+      "procedure": "welch",
+      "python": "signal_spectral_real.welch"
     },
     {
       "array_adapter": "scifort_signal_window_factory_get_window",
