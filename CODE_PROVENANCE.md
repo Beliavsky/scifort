@@ -1,3 +1,13 @@
+## Generated owned-component and high-rank record protocols
+
+Public component inspection/getters, character-enum transport, free-form
+statement folding, exact-provider parse reuse and independent scalar/tensor
+fixtures are original MIT interface code. They inspect declarations and copy
+reviewed public data without exposing native layout or importing numerical
+implementations. Provider identity, copy suitability, component meaning and enum
+semantics remain explicit consuming-project policy. No project-specific property
+catalogue or numerical algorithm is added to the reusable generator.
+
 ## Generated one-dimensional ShortTimeFFT interfaces
 
 The 38-method forwarding/C/Python configuration, generated transports, Python

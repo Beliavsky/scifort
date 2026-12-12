@@ -1,5 +1,46 @@
 # C ABI generator prototype
 
+## Public owned-component queries and long record statements
+
+Forwarding configurations may add a nonempty `properties` list. Each entry
+selects a configured owning `type`, public `component`, accessor `name`, input
+handle `argument`, `output`, `shape`, per-axis `sizes`, `allow_unallocated`,
+`description` and complete `argument_docs`. Getters share the module's existing
+owning box and destructor. They do not return native storage or descriptors.
+An empty `entries` list is permitted for a property-only module.
+
+Numeric/logical scalars, fixed numeric arrays and allocated numeric arrays up to
+rank fifteen are supported for the configured kind/default integer. Array
+getters report required extents, validate every capacity before copying, and
+zero-pad successful extra capacity. `allow_unallocated` applies only to allocated
+arrays: an absent component then returns zero extents and zero-padded output.
+Private data, pointer components, allocated scalars and nested record values
+cannot be exposed with this protocol. Existing owner copy/provider review still
+applies; accessibility is checked on the exact original type declaration.
+
+Fixed-length default-character scalars require explicit `choices` mapping
+printable native literals to distinct C integer codes. Getters match the trimmed
+native value and reject an unrecognized value. No compiler character layout or
+string descriptor crosses C. Consumers document their code meanings and Python
+conventions; the generator does not embed project-specific enum tables.
+
+Generated long free-form statements are folded only at unquoted token boundaries.
+Quoted literals and doubled delimiters are preserved. Long readable shape
+comments can continue over adjacent FORD lines; only an explicitly started,
+unfinished trailing shape is reassembled for review. Structured assertions stay
+on one physical line and are never inferred from continued prose. Unbreakable
+tokens remain errors. Lines already within 132 columns are unchanged.
+
+Allocated record forwarding reuses an already inspected provider tree when its
+source identity is exactly the same as the native provider. This avoids repeated
+parsing without emitting or executing projected numerical bodies.
+
+`test_forward_properties.py` covers typed scalar/array/enum reads, private-data
+rejection, absent allocations, short capacities, padding, concurrent owners,
+property-only modules and C11/C++11 clients. `test_forward_high_rank_records.py`
+compiles rank-fifteen complex record transport, checks every used extent and
+empty/short-capacity behavior, and verifies literal-safe folding and parse reuse.
+
 ## Snapshot values during callbacks
 
 An owned argument may opt into `access: "snapshot"` when its native dummy has

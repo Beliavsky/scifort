@@ -1,3 +1,13 @@
+## 2026-12-12 - Generated owned properties and high-rank records
+
+- Generate checked getters for reviewed public scalar/array components using
+  existing owners, with enum transport for fixed-length character components.
+- Fold high-rank generated statements and readable shape comments within the
+  free-form limit while preserving quoted tokens and structured assertions.
+- Reuse the inspected tree for records declared in the exact native provider.
+- Add checked/optimized typed-property C/C++/Python fixtures and rank-fifteen
+  record tests for capacity errors, empty arrays and literal-safe formatting.
+
 ## 2026-12-12 - Owned one-dimensional ShortTimeFFT interfaces
 
 - Generate 38 C/Python constructor, coordinate, transform, detrending, inverse

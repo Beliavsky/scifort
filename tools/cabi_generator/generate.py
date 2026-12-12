@@ -413,8 +413,8 @@ def _generate(config, root):
     for name, reason in sorted(excluded.items()):
         coverage.append({"procedure": name, "state": "excluded", "reason": reason})
     lines.append(f"end module {module}")
-    if any(len(line) > 132 for line in lines):
-        raise ValueError("generated Fortran exceeds 132 columns; shorten configured names/docs")
+    import fortran_lines
+    lines=fortran_lines.fold(lines)
     header += ["#ifdef __cplusplus", "}", "#endif", f"#endif /* {guard} */"]
     report = {"generator_version": VERSION, "source": config["source"],
               "source_sha256": hashlib.sha256(source.read_text(encoding="utf-8").encode()).hexdigest(),

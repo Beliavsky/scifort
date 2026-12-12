@@ -27,7 +27,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype):
     if actual!=(module,typename):raise ValueError('record type policy disagrees with native result import')
     source=(root/policy['source']).resolve();text=source.read_text(encoding='utf-8')
     if not generation_cache.cacheable_source(text):raise ValueError('record source needs tracked plain Fortran')
-    tree,_=audit_parser.parse(text)
+    if source==(root/config['source']).resolve():tree=native_tree
+    else:tree,_=audit_parser.parse(text)
     if typename not in generate.public_api(source,module,tree=tree):
         raise ValueError('record type must be public in its declared provider')
     provider=next(m for m in walk(tree,F.Module) if str(m.content[0].items[1]).lower()==module)

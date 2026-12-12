@@ -499,6 +499,16 @@ def prepare(config, api, identifier, source_lines):
             # Read only comments on this AST-identified declaration, never executable code.
             comments = [line.split('!!', 1)[1].strip() for line in source_lines[start-1:end]
                         if '!!' in line]
+            # A folded declaration can continue an explicitly started readable
+            # shape over adjacent FORD lines. Never import a following argument's
+            # prose or promote structured assertions from this location.
+            started=' '.join(comments).strip()
+            if re.match(r'^(?:shape\s*(?:\(|$)|\()',started,re.I) and ')' not in started:
+                for line in source_lines[end:]:
+                    text=line.strip()
+                    if not text.startswith('!!') or text.startswith('!! @'):break
+                    comments.append(text[2:].strip())
+                    if ')' in text:break
             match = re.match(r"(?:shape\s*)?\(\s*([a-z]\w*(?:\s*,\s*[a-z]\w*)*)\s*\)(?:\s|[;:]|$)",
                              ' '.join(comments), re.I)
             documented = [v.strip().lower() for v in match[1].split(',')] if match else None
