@@ -7,11 +7,12 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_record_objects
 
 
-def prepare(policy,result,native_tree,node,config,root,names,dtype):
+def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types=None,objects=None):
     required={'source','module','type','status','fields'}
-    if not isinstance(policy,dict) or set(policy)!=required:
+    if not isinstance(policy,dict) or set(policy)-{'owned_fields'}!=required:
         raise ValueError('result_record requires source/module/type/status/fields')
     if not isinstance(policy['source'],str) or not policy['source']:
         raise ValueError('record source must name a plain Fortran source file')
@@ -40,6 +41,9 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype):
     if walk(record,F.Private_Components_Stmt) or walk(record,F.Type_Bound_Procedure_Part):
         raise ValueError('record fields must be public data without type-bound procedures')
     components={}
+    owned_fields=policy.get('owned_fields',{})
+    if 'owned_fields' in policy and (not isinstance(owned_fields,dict) or not owned_fields):
+        raise ValueError('owned_fields must be a nonempty reviewed field mapping')
     for declaration in walk(record,F.Data_Component_Def_Stmt):
         typ,attributes,entities=declaration.items
         attributes=[str(a).lower() for a in attributes.items] if attributes else []
@@ -49,6 +53,10 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype):
             shape=entity.items[1];rank=len(shape.items) if shape else 0
             info=dict(type=str(typ).lower(),rank=rank,shape=str(shape).lower() if shape else None,
                       attributes=attributes,optional=False)
+            field=str(entity.items[0]).lower()
+            if field in owned_fields:
+                components[field]=info
+                continue
             dtype(info,config['kind_name'])
             if not info['type'].startswith(('integer','real','complex')):
                 raise ValueError('record fields require numeric values')
@@ -61,9 +69,16 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype):
     if components.get(native_status)!={'type':'integer','rank':0,'shape':None,'attributes':[],'optional':False}:
         raise ValueError('record status must be a default integer scalar component')
     fields=policy['fields']
-    if not isinstance(fields,dict) or set(fields)!=set(components)-{native_status} or not fields:
+    if not isinstance(fields,dict) or set(fields)!=set(components)-{native_status}-set(owned_fields) or (not fields and not owned_fields):
         raise ValueError('result_record must review every non-status field exactly')
     reserved=set(names)|{status};args=[];initial=[];checks=[];copies=[];metadata=[]
+    nested=dict(arguments=[],checks=[],copies=[])
+    if owned_fields:
+        if objects is None or native_status in owned_fields:
+            raise ValueError('owned record fields require reviewed ownership and cannot replace status')
+        nested=forward_record_objects.prepare(owned_fields,components,provider,tree,config,root,
+            owned_types or {},objects,reserved)
+        args.extend(nested['arguments'])
     alias='fb_type_'+typename;generate.identifier(alias)
     for field,options in fields.items():
         generate.identifier(field)
@@ -96,6 +111,7 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype):
             copies+=['        if (allocated('+member+')) '+name+'('+section+')='+member]
         else:copies+=['        '+name+'='+member]
     finish=['        '+status+'=fb_result%'+native_status,'        if ('+status+'/=0) return',
-            '        '+status+'='+str(config['invalid_status']),*metadata,*checks,*copies,'        '+status+'=0']
+            *nested['checks'],'        '+status+'='+str(config['invalid_status']),
+            *metadata,*checks,*nested['copies'],*copies,'        '+status+'=0']
     return dict(arguments=args,declarations=['        type('+alias+') :: fb_result'],
                 initial=initial,finish=finish,module=module,typename=typename,alias=alias)

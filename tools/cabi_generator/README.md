@@ -98,6 +98,51 @@ replacement, failed replacement, deep-copied private storage, source preservatio
 optional and empty inputs, null/aliased destinations, type/lifetime checks and
 independent concurrent calls.
 
+## Owned fields in numerical result records
+
+A function's `result_record` may add an `owned_fields` mapping alongside its
+numeric `fields`. Review every non-status component exactly once:
+
+```json
+"owned_fields": {
+  "model": {
+    "argument": "destination",
+    "type": "model",
+    "completion": {"component": "status"}
+  }
+}
+```
+
+The type label selects the existing local or shared ownership policy. Each
+component must be an ordinary scalar of that exact native type, with public
+record access. Array, pointer, allocatable and mismatched derived components
+are rejected. The record itself remains a public plain data record without
+inheritance or type-bound procedures. Numeric fields retain their normal
+capacity/used-extent review. Configure each new destination as a matching opaque
+input in the C manifest and create its live box before calling the function.
+
+The bridge validates destination pointers and distinctness from all native
+object inputs and other destinations before the native call. It checks the
+record status, each nested completion and all numeric capacities before
+replacing any destination. Only then does it deep-copy the reviewed native
+fields into invocation-local trial values and commit all model replacements
+with `move_alloc`. A record error, nested error or insufficient diagnostic
+capacity preserves every destination. The original input values stay unchanged.
+Numeric failure outputs retain their existing adapter contract; read numerical
+values only after success. Complex C output buffers publish only on success.
+
+This opt-in protocol currently requires a function with read-only inputs and
+no callbacks or runtime rank dispatch. Subroutine output records retain their
+existing numeric protocol. Bridge trial allocation uses the configured error
+code; allocation during native computation or intrinsic component copying keeps
+native behavior. Descriptors and native layouts never cross C. The generic
+implementation contains no project-specific model or numerical rules.
+
+`test_owned_record_fields.py` compiles two nested destinations plus numeric
+results with checked/optimized C11/C++11/Python clients. It covers record and
+nested failures, capacity rollback, input/destination alias rejection, private
+storage deep copies, type/lifetime errors and independent concurrent calls.
+
 ## Object preconditions before native evaluation
 
 An opt-in forwarding entry can check reviewed object completion before calling

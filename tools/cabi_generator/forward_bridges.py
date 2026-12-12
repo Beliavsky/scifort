@@ -281,7 +281,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         elif 'result_record' in entry:
             if native_status or 'result_argument' in entry:
                 raise ValueError('record results cannot combine native status arguments or result_argument')
-            record=forward_records.prepare(entry['result_record'],result,tree,node,config,root,names,dtype)
+            if isinstance(entry['result_record'],dict) and 'owned_fields' in entry['result_record']:
+                if (objects['mutable'] or callbacks['adapters'] or dispatch
+                        or any(a['intent']!='in' for a in args)):
+                    raise ValueError('owned record fields require read-only function inputs without callbacks/dispatch')
+            record=forward_records.prepare(entry['result_record'],result,tree,node,config,root,names,dtype,
+                owned_types=owned_types or {},objects=objects)
             args.extend(record['arguments'])
             result=None
         else:
@@ -303,6 +308,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     elif 'result_argument' in entry or 'result_record' in entry:
         raise ValueError('result policies are function-only')
     if record_argument:
+        if 'owned_fields' in entry['output_record']:
+            raise ValueError('owned record fields currently require a function result')
         record=forward_records.prepare({k:v for k,v in entry['output_record'].items() if k!='argument'},
             record_info,tree,node,config,root,names,dtype)
         args.extend(record['arguments'])

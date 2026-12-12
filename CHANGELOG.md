@@ -1,3 +1,12 @@
+## 2026-12-12 - Generated owning fields in native result records
+
+- Add reusable reviewed owning fields alongside numeric diagnostic fields in
+  function result records, using existing local or shared ownership policies.
+- Validate exact component types, public completion, live distinct destinations
+  and every numeric capacity before committing any nested model replacement.
+- Add checked/optimized C11/C++11/Python, rollback, deep-copy, lifetime and
+  concurrent-call coverage; retain existing numeric-record behavior.
+
 ## 2026-12-12 - Generated continuous/discrete native model interfaces
 
 - Add 70 native model entry points, 12 read-only stored-value properties and
