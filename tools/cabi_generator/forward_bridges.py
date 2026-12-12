@@ -29,6 +29,7 @@ import forward_character
 import forward_dispatch
 import forward_polymorphic
 import forward_owned_results
+import forward_ownership
 
 
 def comment(value):
@@ -483,7 +484,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
 def artifacts(config,root):
     fields={'schema_version','source','native_module','module','kind_module','kind_name',
             'status_argument','invalid_status','entries','output'}
-    if not isinstance(config,dict) or set(config)-{'owned_types','properties'}!=fields or type(config['schema_version']) is not int or config['schema_version']!=1:
+    if not isinstance(config,dict) or set(config)-{'owned_types','ownership_registry','properties'}!=fields or type(config['schema_version']) is not int or config['schema_version']!=1:
         raise ValueError('invalid forwarding bridge module policy')
     for key in ('native_module','module','kind_module','kind_name','status_argument'):generate.identifier(config[key])
     if config['module'] in (config['native_module'],config['kind_module']):
@@ -494,7 +495,18 @@ def artifacts(config,root):
     if source==output or output.suffix.lower()!='.f90':raise ValueError('bridge output must be a new .f90 file')
     text=source.read_text(encoding='utf-8')
     if not generation_cache.cacheable_source(text):raise ValueError('forwarding source cannot use untracked includes/preprocessing')
-    owned_types=forward_objects.prepare(config['owned_types'],config,root) if 'owned_types' in config else {}
+    registry=None;registry_outputs={}
+    if 'ownership_registry' in config:
+        if ('owned_types' in config or not isinstance(config['ownership_registry'],str)
+                or not config['ownership_registry']):
+            raise ValueError('ownership_registry must name one policy instead of local owned_types')
+        registry,owned_types,registry_outputs=forward_ownership.prepare(
+            root/config['ownership_registry'],root)
+        if (set(registry_outputs)&{source,output}
+                or registry['module'] in (config['module'],config['native_module'],config['kind_module'])):
+            raise ValueError('ownership registry must differ from consumer source/output/module')
+    else:
+        owned_types=forward_objects.prepare(config['owned_types'],config,root) if 'owned_types' in config else {}
     tree,_=audit_parser.parse(text)
     properties=config.get('properties',[])
     if not isinstance(properties,list) or 'properties' in config and not properties:
@@ -525,7 +537,11 @@ def artifacts(config,root):
     runtime=any('rank_dispatch' in e for e in config['entries'])
     if owned_types:
         lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr'+(',c_size_t' if runtime else '')]
-        for spec in owned_types.values():
+        for label,spec in owned_types.items():
+            if registry:
+                if label not in used_types:continue
+                lines+=['    use '+registry['module']+', only: '+spec['alias']+','+spec['box']]
+                continue
             policy=spec['policy']
             lines+=['    use '+policy['module']+', only: '+spec['alias']+' => '+policy['type']]
     elif runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
@@ -533,8 +549,12 @@ def artifacts(config,root):
     for alias,(module,typename) in sorted(records.items()):
         lines+=['    use '+module+', only: '+alias+' => '+typename]
     lines+=['    implicit none','    private']
-    if used_types!=set(owned_types):raise ValueError('owned_types contains an unused object policy')
-    owned_definitions,factory_bodies,factory_names=forward_objects.definitions(owned_types,config['status_argument'])
+    if registry:
+        if not used_types:raise ValueError('ownership registry must be used by this consumer')
+        owned_definitions,factory_bodies,factory_names=[],[],[]
+    else:
+        if used_types!=set(owned_types):raise ValueError('owned_types contains an unused object policy')
+        owned_definitions,factory_bodies,factory_names=forward_objects.definitions(owned_types,config['status_argument'])
     if names & set(factory_names):raise ValueError('owned factories collide with forwarded procedure names')
     names.update(factory_names)
     lines+=owned_definitions
@@ -544,7 +564,7 @@ def artifacts(config,root):
     if runtime:lines+=shape_helper()
     lines+=['end module '+config['module'],'']
     lines=fortran_lines.fold(lines)
-    return {output:'\n'.join(lines)}
+    return {**registry_outputs,output:'\n'.join(lines)}
 
 
 def shape_helper():

@@ -143,7 +143,7 @@ def _generate(config, root):
     required = {"schema_version", "source", "module", "kind_module", "kind_name",
                 "wrapper_module", "header_guard", "functions", "excluded", "outputs",
                 "argument_docs"}
-    if (not isinstance(config, dict) or set(config) - {"subroutines", "array_functions", "generic_specifics", "constants"} != required
+    if (not isinstance(config, dict) or set(config) - {"subroutines", "array_functions", "generic_specifics", "constants", "opaque_releases"} != required
             or type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2)):
         raise ValueError(f"schema versions 1/2 require these fields (plus optional subroutines): {sorted(required)}")
     default_array_style = "pointer" if config["schema_version"] == 1 else "explicit"
@@ -168,6 +168,8 @@ def _generate(config, root):
         raise ValueError('shape_documentation must name a Markdown (.md) output')
     if len(set(outputs.values())) != len(outputs) or source in outputs.values():
         raise ValueError("output paths must be distinct and must not overwrite the source")
+    if set(outputs.values()) & explicit_arrays.opaque_releases.protected_paths(config,root):
+        raise ValueError('outputs must not overwrite external release policies, sources or artifacts')
     for key in ('subroutines', 'array_functions','constants'):
         if not isinstance(config.get(key, {}), dict):
             raise ValueError(f'{key} must be an object')
@@ -236,7 +238,7 @@ def _generate(config, root):
                     raise ValueError(f"duplicate C symbol: {symbol}")
                 symbols.add(symbol)
         entries.append((name, args, optional, policy))
-    array_entries = explicit_arrays.prepare(config, api, identifier, source.read_text(encoding="utf-8").splitlines())
+    array_entries = explicit_arrays.prepare(config, api, identifier, source.read_text(encoding="utf-8").splitlines(), root=root)
     array_entries += constant_exports.prepare(config,api,identifier,source)
     for entry in array_entries:
         symbol = entry["policy"]["symbol"]
@@ -455,6 +457,11 @@ def collect(config_path, root, batch=False):
     protected = {config_path.resolve(), *paths}
     for path in paths:
         config = json.loads(path.read_text(encoding="utf-8"))
+        releases=explicit_arrays.opaque_releases.manifests(config,root)
+        if batch and any(p not in paths for p,_ in releases):
+            raise ValueError('external release manifests must be included in the C batch')
+        for release_path,release_config in releases:
+            protected.update((release_path,(root/release_config['source']).resolve()))
         generated = generate(config, root)
         sources.add((root / config["source"]).resolve())
         if artifacts.keys() & generated.keys():

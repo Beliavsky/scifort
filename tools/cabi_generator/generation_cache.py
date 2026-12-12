@@ -166,6 +166,9 @@ def generated(config, root, compute):
     if not cacheable_source(text):
         return compute()
     inputs = dict(root=str(root), config=config, source_sha256=hashlib.sha256(text.encode()).hexdigest())
+    if 'opaque_releases' in config:
+        import opaque_releases
+        inputs['opaque_releases']=opaque_releases.snapshots(config,root)
     encoded = cache.memo('generated-c', inputs,
                          lambda: {str(p): value for p, value in compute().items()})
     expected = {(root/p).resolve() for p in config['outputs'].values()}
@@ -194,6 +197,9 @@ def generated_python(config_path, root, compute):
             if not cacheable_source(text):
                 return compute()
             inputs[str(source)] = hashlib.sha256(text.encode()).hexdigest()
+            if 'opaque_releases' in manifest:
+                import opaque_releases
+                inputs.update(opaque_releases.snapshots(manifest,root))
     except (KeyError, TypeError, AttributeError):
         return compute()  # Preserve the generator's own schema diagnostics.
     encoded = cache.memo('generated-python', dict(root=str(root), inputs=inputs),

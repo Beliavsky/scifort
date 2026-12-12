@@ -1,5 +1,60 @@
 # C ABI generator prototype
 
+## Shared ownership across native providers
+
+Separately generated consumers can share one ownership registry:
+
+```json
+{
+  "schema_version": 1,
+  "module": "example_shared_ownership",
+  "status_argument": "status",
+  "owned_types": {"model": {"...": "same reviewed owned_types policy as below"}},
+  "output": "generated/shared_ownership.f90"
+}
+```
+
+Use a complete existing `owned_types` policy in place of the illustrative
+placeholder. The registry emits the exact native box types, imported type
+aliases, and create/destroy procedures once. A forwarding consumer selects
+`"ownership_registry": "bindings/shared_ownership.json"` instead of local
+`owned_types`. It imports only the shared types it uses and emits no duplicate
+factories. The output includes both the consumer and registry artifacts, so
+forwarding `--check` validates their agreement. The standalone command is:
+
+```text
+python tools/cabi_generator/forward_ownership.py bindings/shared_ownership.json --check
+```
+
+The registry module and outputs must differ from native providers and consumer
+modules/sources. Public Fortran box/type aliases are internal implementation
+interfaces; explicitly exclude them from the ownership C manifest with reasons.
+Only opaque handles cross C. Consumers must link the common registry and the
+matching C release adapter in the same library. Box types with similar layouts
+declared in different modules are never treated as interchangeable.
+
+A C consumer names the ownership manifest using
+`"opaque_releases": ["bindings/shared_ownership_c.json"]`. Referenced release
+signatures are validated against their native declarations: one matching inout
+handle followed by a required native status, with no dimensions or synthetic
+status. Every referenced manifest must supply a used release signature. Names
+must be unambiguous, and release manifests must define their releases directly;
+indirection and cycles are rejected. C batches must include the release manifests.
+The pipeline includes their adapters in the dependency closure even when they
+have no Python group. C/Python caches track the referenced policy and source;
+outputs cannot overwrite those policies, sources or generated owner artifacts.
+
+Cross-group Python handles keep the same type, library and release-symbol
+identity. Ordinary type/lifetime checks, locks, transactional results and
+distinct-handle requirements apply. C callers retain the existing synchronization
+and pointer-validity responsibilities.
+
+`test_forward_ownership.py` compiles two independent native providers and separate
+consumers against one registry, with checked/optimized C11/C++11/Python clients.
+It checks cross-module results, rollback, private deep-copy storage, concurrent
+independent objects, type/lifetime errors, registry checks, release-policy/source
+cache invalidation and ownership-adapter inclusion without a Python owner group.
+
 ## Owned native function results
 
 An entry can assign a returned native value to a live caller-owned destination:

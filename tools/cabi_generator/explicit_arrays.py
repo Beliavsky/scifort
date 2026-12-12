@@ -14,11 +14,12 @@ import explicit_input_shapes
 import input_presence
 import complex_scalars
 import borrowed_handles
+import opaque_releases
 
 from fparser.two import Fortran2003 as F
 
 
-def prepare(config, api, identifier, source_lines):
+def prepare(config, api, identifier, source_lines, root=None):
     entries = []
     policies = dict(config.get("subroutines", {}), **config.get("array_functions", {}))
     for name, policy in sorted(policies.items()):
@@ -559,15 +560,21 @@ def prepare(config, api, identifier, source_lines):
         entries.append(entry)
     # The release signature is deliberately narrow so ownership cleanup is portable.
     symbols = {e['policy']['symbol']: e for e in entries}
+    external,external_owners,release_manifests=opaque_releases.entries(config,root)
+    if symbols.keys() & external.keys():
+        raise ValueError('external release symbols must not duplicate local C symbols')
+    used_releases=set()
     for entry in entries:
         handles=list(entry.get('opaque_handles', {}).values())
         handles+=list(entry.get('borrowed_handle_arrays',{}).values())
         handles += [rule['result_handle'] for rule in entry.get('callbacks',{}).values()
                     if callback_support.owned_output_callbacks.is_output(rule)]
         for handle in handles:
-            release = symbols.get(handle['release_symbol'])
+            symbol=handle['release_symbol']
+            release = symbols.get(symbol,external.get(symbol))
             if release is None:
-                raise ValueError('opaque release_symbol must be selected in the same manifest')
+                raise ValueError('opaque release_symbol must be selected locally or in a reviewed release manifest')
+            if symbol in external_owners:used_releases.add(external_owners[symbol])
             payload = [a for a in release['args'] if a != release['policy']['status_argument']]
             if (release['dimensions'] or len(payload) != 1
                     or release['args'] != [payload[0], release['policy']['status_argument']]
@@ -575,6 +582,8 @@ def prepare(config, api, identifier, source_lines):
                     or release.get('opaque_handles', {}).get(payload[0]) != handle
                     or release.get('synthetic_status') or release.get('optional_status')):
                 raise ValueError('opaque release needs one matching inout handle and required native status')
+    if used_releases!=release_manifests:
+        raise ValueError('every external release manifest must supply a used release signature')
     return entries
 
 

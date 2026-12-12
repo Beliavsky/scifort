@@ -327,6 +327,8 @@ def artifacts(config_path, root, *, check=False):
                 raise ValueError('each Python array manifest must appear in the C batch')
             native = json.loads(path.read_text(encoding='utf-8'))
             roots.append((root/native['outputs']['fortran']).resolve())
+            for _,release in generate.explicit_arrays.opaque_releases.manifests(native,root):
+                roots.append((root/release['outputs']['fortran']).resolve())
     plan, indexed = build_plan(roots, config['source_directories'], root, results, external)
     plan.update(families=sorted(python['groups']), pipeline_config=relative(config_path, root))
     if python.get('array_groups'):

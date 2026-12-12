@@ -1,3 +1,13 @@
+## 2026-12-12 - Shared ownership for generated native model interfaces
+
+- Add a project-independent ownership registry so separate generated providers
+  use the same Fortran box types and release factories.
+- Validate referenced C release manifests, protect their inputs/outputs, and
+  track release-policy/source changes in C/Python caches.
+- Include common release adapters in generated library plans even without a
+  Python ownership group, and reject missing C-batch ownership manifests.
+- Add compiled cross-provider C/C++/Python, rollback, concurrency and cache tests.
+
 ## 2026-12-12 - Generated LTI frequency records and reusable plans
 
 - Generate all 46 native LTI frequency/Bode and plan-preparation interfaces,

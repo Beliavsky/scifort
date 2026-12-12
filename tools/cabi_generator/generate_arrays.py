@@ -50,9 +50,10 @@ def prepare(policy, root, py_name):
             generate.generate(config, root)
             source = (root/config['source']).resolve()
             protected.update({manifest, source, *((root/p).resolve() for p in config['outputs'].values())})
+            protected.update(generate.explicit_arrays.opaque_releases.protected_paths(config,root))
             api = generate.public_api(source, config['module'], specifics=config.get('generic_specifics'))
             entries = generate.explicit_arrays.prepare(config, api, generate.identifier,
-                                                       source.read_text(encoding='utf-8').splitlines())
+                                                       source.read_text(encoding='utf-8').splitlines(), root=root)
             entries += generate.constant_exports.prepare(config,api,generate.identifier,source)
             if not entries:
                 raise ValueError('array manifests need selected subroutines')
