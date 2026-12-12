@@ -10,6 +10,7 @@ import discover
 import generate
 import generation_cache
 import forward_array_functions
+import forward_allocated_callbacks
 
 
 def describe(node,args):
@@ -38,8 +39,10 @@ def prepare(rules,args,node,tree,config,root):
         name=arg['name']
         if name not in rules:continue
         rule=rules[name]
-        if isinstance(rule,dict) and rule.get('mode')=='array_function':
-            function=forward_array_functions.prepare(rule,arg,tree,imports,config,root)
+        if isinstance(rule,dict) and rule.get('mode') in ('array_function','allocated_array_function'):
+            helper=(forward_array_functions if rule['mode']=='array_function'
+                    else forward_allocated_callbacks)
+            function=helper.prepare(rule,arg,tree,imports,config,root)
             for key,value in function['interfaces'].items():
                 if key in interfaces and interfaces[key]!=value:raise ValueError('callback interfaces collide')
                 interfaces[key]=value

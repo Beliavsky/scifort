@@ -1,3 +1,12 @@
+## 2026-12-12 - Scalar-driven allocated callback generation
+
+- Add a project-independent forwarding protocol for real scalar inputs and
+  allocated real/complex callback vectors with a reviewed ceiling extent.
+- Preserve fractional inputs and optional absence; reject unsafe extents before
+  conversion, allocation or callback invocation.
+- Reuse paired-array C/Python transport and validate errors, protected outputs,
+  reentry and concurrency with checked/optimized C11/C++11/Python clients.
+
 ## 2026-12-12 - Generated CZT and zoom-FFT interfaces
 
 - Generate all 36 native CZT/zoom-FFT numerical entry points and four shared

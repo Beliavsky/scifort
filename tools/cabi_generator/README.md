@@ -1,5 +1,47 @@
 # C ABI generator prototype
 
+## Scalar-driven allocated callback vectors
+
+A forwarding entry can adapt a native non-pure function callback with 1 through
+8 required binary64 real scalar inputs and an allocatable real or complex vector
+result. Review its result extent explicitly:
+
+```json
+{
+  "mode": "allocated_array_function",
+  "source": "src/provider.f90",
+  "module": "example_provider",
+  "interface": "sample_callback",
+  "scalar_count": 2,
+  "result_category": "complex",
+  "extent_argument": "count",
+  "extent_rounding": "ceiling",
+  "lifetime": "call"
+}
+```
+
+The generator checks the exact abstract interface, then emits the standard
+paired-array callback interface `fb_alloc_pair_real_2_complex`. Its input vector
+contains the native scalar values in declaration order, preserving fractional
+values. Its output vector has `ceiling(count)` elements. Configure the C callback
+as `arrays_to_arrays`, with a real rank-one input and the reviewed numeric
+rank-one output; nullable callbacks preserve native optional absence. Python
+callbacks receive the read-only scalar vector and return an exact-length result.
+Project facades may unpack this vector into scalar arguments.
+
+Only the `ceiling` rule is supported. Negative, nonfinite or greater-than
+`real(huge(default_integer)-1,kind)` extent values are rejected before conversion
+or callback invocation. Zero extents are permitted. Allocation failures use the
+forwarding configuration's invalid status. Foreign callback return failures,
+Python exceptions, output shape checking and buffer publication use the existing
+paired-array protocol. Callbacks are synchronous and cannot retain borrowed
+Fortran storage. There is no hidden registry or project-specific numerical code.
+
+`test_forward_allocated_callbacks.py` compiles independent real/complex native
+providers with checked/optimized Fortran, strict C11/C++11 and Python clients.
+It covers fractional/zero/invalid extents, optional absence, callback errors,
+protected outputs, exception identity, wrong shapes, reentry and concurrency.
+
 ## Required input argument aliases
 
 A forwarding entry may review `"argument_names": {"shape": "extents"}` to
