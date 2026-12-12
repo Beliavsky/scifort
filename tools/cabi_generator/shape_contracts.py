@@ -63,6 +63,18 @@ def prepare(node, source_lines, entry):
                 raise ValueError(f'{name}: dimension definition disagrees with array shape for {arg}')
             definitions[dim] = dict(argument=arg, axis=axis)
             continue
+        match = re.fullmatch(r'@dimension\s+(\w+)\s*=\s*(\w+)',text,re.I)
+        if match:
+            dim,arg=match[1].lower(),match[2].lower()
+            info=entry['metadata'].get(arg,{})
+            alias=entry.get('dimension_inputs',{}).get(dim)
+            if (dim in definitions or dim not in entry['dimensions']
+                    or alias is None or dimension_input_expression(alias)!=arg
+                    or info.get('category')!='integer' or info.get('rank')!=0
+                    or info.get('intent')!='in' or info.get('optional')):
+                raise ValueError(f'{name}: scalar dimension needs its required integer dimension_inputs alias')
+            definitions[dim]=dict(argument=arg,axis=None,scalar=True)
+            continue
         match = re.fullmatch(r'@require\s+(\w+)\s*>=\s*(0|[1-9][0-9]*)', text, re.I)
         if match:
             dim, minimum = match[1].lower(), int(match[2])
@@ -133,7 +145,9 @@ def markdown(config, entries):
         for dim in entry['dimensions']:
             definition = contract['definitions'][dim]
             axis = f",{definition['axis']}" if definition['axis'] else ''
-            lines.append(f"| `{dim}` | `size({definition['argument']}{axis})` | {contract['minimums'][dim]} |")
+            expression=(definition['argument'] if definition.get('scalar') else
+                        f"size({definition['argument']}{axis})")
+            lines.append(f"| `{dim}` | `{expression}` | {contract['minimums'][dim]} |")
         if entry['policy']['shapes']:
             lines += ['', '| Argument | Declared shape | Required shape | Meaning |',
                       '| --- | --- | --- | --- |']

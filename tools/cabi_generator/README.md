@@ -1437,6 +1437,23 @@ semantics and valid-call status 0. See the reviewed
 [multinomial](../../bindings/cabi_config/multinomial.json) and
 [hypergeometric](../../bindings/cabi_config/multivariate_hypergeom.json) policies.
 
+## Scalar dimension aliases
+
+Reviewed shape contracts may use a scalar alias such as
+@dimension rows = m when dimension_inputs maps rows exactly to the required
+integer input m. Equivalent affine policies with multiplier one and offset zero
+are accepted; shifted/scaled aliases require their own supported source syntax.
+The input must be nonoptional, scalar, integer and intent(in). The definition
+and configured minimum remain mandatory for each dimension. This permits
+callback-driven/output-only procedures to describe dimensions without inventing
+an input array or evaluating the size of an absent optional buffer.
+
+Python derives these extents from the reviewed scalar inputs and applies the
+existing C-int range checks. C adapters retain their exact scalar/extent
+consistency checks. The independent test_scalar_dimension_contract.py fixture
+covers metadata rejection, empty matrices, invalid aliases, native dimension
+mismatches and checked/optimized C11, C++11 and Python calls.
+
 ## Optional-array dimension defaults
 
 An array group may opt into fallback extents when a dimension-defining optional
@@ -3014,6 +3031,21 @@ The native argument category, rank and intent must match every record exactly.
   ]
 }
 ```
+
+An optional native_status_argument field names a trailing native default-integer
+scalar intent(out) argument after the reviewed arrays. It is not listed among
+the array argument records and adds no C callback parameter. The adapter sets
+that native status to zero after successful transport; foreign failure, packing
+failure or a previously failed callback sets the configured error_status.
+Other integer kinds, nontrailing status, optional/array statuses and status
+inputs are rejected. Native algorithms can therefore stop and clean up through
+their ordinary callback-status checks. Outer callback-failure staging and
+original Python exception propagation remain unchanged.
+
+The independent test_callback_native_status.py fixture checks native-observed
+success/failure values, real/complex matrices, empty buffers, partial C failures,
+strict C11/C++11 callers, exception identity, concurrent calls and reentry in
+checked and optimized builds.
 
 Every array contributes one C `int` per logical axis followed by its buffer
 pointer; a borrowed `void *context` follows the last array. The callback returns

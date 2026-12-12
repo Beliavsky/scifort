@@ -26,7 +26,8 @@ def prepare(policy, node, native_args, identifier, kind):
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
         extra = ({'error_status'} if predicate_callbacks.is_predicate(rule) or complex_callbacks.is_complex(rule) else
-                 {'arguments','error_status'} if multi_array_callbacks.is_output(rule) else
+                 ({'arguments','error_status'} | ({'native_status_argument'} if 'native_status_argument' in rule else set()))
+                 if multi_array_callbacks.is_output(rule) else
                  {'input_rank','error_status','result_handle'} if owned_output_callbacks.is_output(rule) else
                  {'input_rank','output_rank','error_status'} if array_output_callbacks.is_output(rule) else
                  {'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else

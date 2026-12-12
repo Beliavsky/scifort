@@ -35,15 +35,25 @@ def validate(rule,module,kind):
             and str(body.content[0].items[1]).lower()==rule['interface']]
     if len(bodies)!=1:raise ValueError('array callback needs a local abstract subroutine')
     prefix,_,args,binding=bodies[0].content[0].items
-    if prefix is not None or binding is not None or args is None or len(args.items)!=len(values):
+    native_status=rule.get('native_status_argument')
+    extra=1 if 'native_status_argument' in rule else 0
+    if prefix is not None or binding is not None or args is None or len(args.items)!=len(values)+extra:
         raise ValueError('array callback requires a non-pure subroutine matching the argument records')
     names=[str(arg).lower() for arg in args.items]
+    if extra and (not isinstance(native_status,str) or native_status!=names[-1]):
+        raise ValueError('native_status_argument must name the trailing native integer output')
     if len(set(names))!=len(names):raise ValueError('callback argument names must be distinct')
     declared={}
     for declaration in walk(bodies[0],F.Type_Declaration_Stmt):
         dtype,attrs,entities=declaration.items
         attributes={str(a).lower() for a in attrs.items} if attrs else set()
         for entity in entities.items:declared[str(entity.items[0]).lower()]=dtype,attributes,entity
+    if extra:
+        if native_status not in declared:
+            raise ValueError('native callback status requires an explicit declaration')
+        dtype,attrs,entity=declared[native_status]
+        if str(dtype).lower()!='integer' or attrs!={'intent(out)'} or any(entity.items[1:]):
+            raise ValueError('native callback status requires default integer scalar intent(out)')
     for name,value in zip(names,values):
         if name not in declared:raise ValueError('explicit callback argument declarations required')
         dtype,attrs,entity=declared[name];shape=entity.items[1]
@@ -87,15 +97,19 @@ def adapter(name,function,rule):
     values=arguments(rule);names=[f'cg_a{i+1}' for i in range(len(values))]
     failure=str(rule['error_status'])+'_c_int';nan='ieee_value(0.0_cg_kind,ieee_quiet_nan)'
     empty=lambda v:nan if v['category']=='real' else f'cmplx({nan},{nan},kind=cg_kind)'
-    lines=[f"        recursive subroutine {name}({','.join(names)})"]
+    status='cg_native_status' if 'native_status_argument' in rule else None
+    parameters=names+([status] if status else [])
+    lines=[f"        recursive subroutine {name}({','.join(parameters)})"]
     for arg,value in zip(names,values):
         lines += [f"            {value['category']}(cg_kind), intent({value['intent']}) :: "
                   f"{arg}({','.join([':']*value['rank'])}) !! unrestricted array extents"]
+    if status:lines += [f'            integer, intent(out) :: {status} !! native callback outcome; zero on success']
     lines += ['            integer(c_int) :: cg_status']
     packed=[(arg,value) for arg,value in zip(names,values) if value['category']=='complex']
     for arg,value in packed:
         lines += [f"            real(c_double), allocatable :: {arg}_pairs({','.join([':']*(value['rank']+1))})"]
     if packed:lines += ['            integer :: cg_allocation_status']
+    if status:lines += [f"            {status}={rule['error_status']}"]
     for arg,value in zip(names,values):
         if value['intent']=='out':lines += [f'            {arg}={empty(value)}']
     lines += ['            if (cg_callback_failure /= 0_c_int) return']
@@ -128,4 +142,5 @@ def adapter(name,function,rule):
         if value['intent']=='out':
             section=','.join([':']*value['rank'])
             lines += [f'            {arg}=cmplx({arg}_pairs(1,{section}),{arg}_pairs(2,{section}),kind=cg_kind)']
+    if status:lines += [f'            {status}=0']
     return lines+[f'        end subroutine {name}']
