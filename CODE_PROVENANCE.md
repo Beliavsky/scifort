@@ -1,3 +1,11 @@
+## Generated optional rank-dispatch members
+
+Optional-array presence inspection, fixed/coupled-rank pointer reconstruction,
+guarded native call generation and independent synthetic providers/clients are
+original MIT interface code. No numerical implementation is copied or imported.
+Array semantics, state layout and completion policies remain consuming-project
+configuration; the reusable implementation contains no filtering catalogue.
+
 ## Generated convolution/correlation interfaces
 
 The 55-method forwarding/C/Python configurations, generated transports, Python

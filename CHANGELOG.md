@@ -1,3 +1,12 @@
+## 2026-12-12 - Optional state arrays in generated rank dispatch
+
+- Support reviewed optional assumed-rank input/output members in flat-buffer
+  dispatch, including fixed-rank packed states and coupled rank offsets.
+- Validate present members before pointer construction and omit absent members
+  from native calls; retain staged optional-output publication on success only.
+- Add independent checked/optimized real/complex/integer C/C++/Python fixtures
+  for ranks 0 through 15, zero extents, scalar states and all presence combinations.
+
 ## 2026-12-12 - Generated convolution and correlation interfaces
 
 - Generate all 55 reviewed vector, matrix and rank-independent convolution,

@@ -1,5 +1,49 @@
 # C ABI generator prototype
 
+## Optional arrays in runtime rank dispatch
+
+The `rank_dispatch` policy can opt into reviewed optional assumed-rank arrays:
+
+```json
+{
+  "arrays": {"x": "x_shape", "y": "y_shape", "seed": "seed_shape", "last": "last_shape"},
+  "minimum_rank": 1,
+  "maximum_rank": 15,
+  "optional_arrays": ["seed", "last"],
+  "fixed_ranks": {"seed": 1, "last": 1}
+}
+```
+
+`optional_arrays` must list every optional assumed-rank member exactly once.
+The first mapped array must be required and have a varying rank; its shape
+vector determines the base rank. Unlisted required members retain their existing
+behavior. A member can instead have a `fixed_ranks` value in 0..15; it cannot
+also have a `rank_offsets` entry. Omit `fixed_ranks` for optional members that
+vary with the base rank. Offsets can also describe optional members. This is
+fixed or coupled rank selection, not independent Cartesian rank dispatch.
+
+Every shape vector remains a required integer buffer at the forwarding boundary.
+When its corresponding data argument is absent, the vector's rank/product and
+contents are not inspected, and no native pointer/descriptor is constructed for
+that data argument. Transport lengths and buffer validity still apply. When the
+argument is present, all rank, extent, element-count and byte-overflow checks run
+before pointer construction. A rank-zero shape is an empty integer vector with
+one data element; it differs from a positive-rank array with an empty extent.
+NumPy callers should construct empty shape vectors with an explicit integer dtype.
+
+At most four optional array arguments are supported in such a native call,
+including ordinary optional arrays. Generated presence branches omit absent
+actual arguments. The C policy separately supplies `optional_arrays` input flags
+and `optional_outputs` output flags, with the existing staged output-publication
+and `output_error_status` rules. Numeric real/complex/default-integer transport
+and contiguous/target review remain required; no compiler descriptor crosses C.
+
+`test_optional_rank_dispatch.py` compiles independent checked/optimized providers
+and C11/C++11/Python clients. It covers all presence combinations, ranks 0..15,
+fixed vector/scalar states, shifted result ranks, empty arrays, ignored absent
+metadata, shape rejection, native failures, protected optional output buffers and
+concurrent calls. Existing configurations emit the same forwarding bytes.
+
 ## Fixed-length character function results
 
 A forwarding entry may set `character_result: {"choices": {"label": 0}}` to

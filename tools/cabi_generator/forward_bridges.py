@@ -26,6 +26,7 @@ import forward_methods
 import fortran_lines
 import forward_properties
 import forward_character
+import forward_dispatch
 
 
 def comment(value):
@@ -166,9 +167,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if allocated:
             raise ValueError('mutable objects require bridge-validated capacities for allocated outputs')
     dispatch=entry.get('rank_dispatch')
+    dispatch_optional=set();dispatch_fixed={}
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
-        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets'}!={'arrays','minimum_rank','maximum_rank'}
+        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks'}!={'arrays','minimum_rank','maximum_rank'}
                 or not isinstance(dispatch['arrays'],dict) or set(dispatch['arrays'])!=assumed or not assumed
                 or type(dispatch['minimum_rank']) is not int or type(dispatch['maximum_rank']) is not int
                 or not 0<=dispatch['minimum_rank']<=dispatch['maximum_rank']<=15 or 'ranks' in entry):
@@ -185,6 +187,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if set(shape_names)&{a['name'] for a in args}:raise ValueError('dispatch shape names must be new arguments')
         if config['status_argument'] in shape_names:raise ValueError('dispatch shapes must not shadow status')
         if isinstance(node,F.Function_Subprogram):raise ValueError('rank_dispatch currently requires a subroutine')
+        if 'optional_arrays' in dispatch or 'fixed_ranks' in dispatch:
+            dispatch_optional,dispatch_fixed=forward_dispatch.prepare(dispatch,args)
     ranks=entry.get('ranks',{})
     if not isinstance(ranks,dict) or set(ranks)-{a['name'] for a in args if a.get('assumed_rank')}:
         raise ValueError('ranks must select only original assumed-rank arguments')
@@ -199,7 +203,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             if dispatch:
                 if not a['type'].startswith(('real','complex','integer')):
                     raise ValueError('runtime dispatch requires numeric arrays')
-                if a['optional']:raise ValueError('runtime arrays must be required arguments')
+                if a['optional'] and a['name'] not in dispatch_optional:
+                    raise ValueError('runtime arrays must be required arguments or explicitly reviewed optional arrays')
                 a['runtime_array']=True
         elif a['rank'] and a['shape'].replace(' ','')!=','.join(':' for _ in range(a['rank'])):
             extents=fixed_extents(a)
@@ -350,8 +355,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             n=a['name'];typ=dtype(a,config['kind_name'])
             lines+=['        type(c_ptr) :: fb_address_'+n,
                     '        '+typ+', target :: fb_dummy_'+n+'(1)']
-            for base_rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
-                rank=base_rank+offsets.get(n,0)
+            base_ranks=([dispatch['minimum_rank']] if n in dispatch_fixed else
+                        range(dispatch['minimum_rank'],dispatch['maximum_rank']+1))
+            for base_rank in base_ranks:
+                rank=forward_dispatch.rank(dispatch,n,base_rank)
                 extents='('+','.join(':' for _ in range(rank))+')' if rank else ''
                 lines+=['        '+typ+', pointer :: fb_'+n+'_'+str(rank)+extents]
         lines+=callbacks['initialize']+initial
@@ -361,10 +368,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 '        if (fb_rank<'+str(dispatch['minimum_rank'])+'.or.fb_rank>'+str(dispatch['maximum_rank'])+') return']
         for n,shape in dispatch['arrays'].items():
             shifted=('+'+str(offsets[n]) if offsets.get(n,0)>0 else str(offsets[n]) if offsets.get(n,0)<0 else '')
-            lines+=['        if (size('+shape+')/=fb_rank'+shifted+') return',
+            expected=str(dispatch_fixed[n]) if n in dispatch_fixed else 'fb_rank'+shifted
+            checks=['        if (size('+shape+')/='+expected+') return',
                     '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return',
                     '        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
                     '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
+            if n in dispatch_optional:
+                lines+=['        if (present('+n+')) then',*['    '+s for s in checks],'        end if']
+            else:lines+=checks
     if fixed_checks:lines+=['        '+status+'='+str(config['invalid_status'])]
     for arg,extents,optional in fixed_checks:
         indent='            ' if optional else '        '
@@ -388,12 +399,21 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
             lines+=['        case ('+str(rank)+')']
             for n,shape in dispatch['arrays'].items():
-                native_rank=rank+offsets.get(n,0)
-                lines+=['            call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')']
-            lines+=['            '+call+' &']
-            for i,n in enumerate(names):
-                actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else native_actuals.get(n,n)
-                lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
+                native_rank=forward_dispatch.rank(dispatch,n,rank)
+                pointer='call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')'
+                if n in dispatch_optional:
+                    lines+=['            if (present('+n+')) '+pointer]
+                else:lines+=['            '+pointer]
+            if dispatch_optional or dispatch_fixed:
+                options=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
+                selected=dict(native_actuals,**{n:'fb_'+n+'_'+str(forward_dispatch.rank(dispatch,n,rank))
+                    for n in dispatch['arrays']})
+                lines+=forward_dispatch.branches(options,names,selected,call)
+            else:
+                lines+=['            '+call+' &']
+                for i,n in enumerate(names):
+                    actual='fb_'+n+'_'+str(rank+offsets.get(n,0)) if n in dispatch['arrays'] else native_actuals.get(n,n)
+                    lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
     elif (function or record or capacity['actuals']) and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
         optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
