@@ -610,5 +610,6 @@
   "signal_zpk_conversion.json",
   "signal_iir_extra.json",
   "signal_analog_sos.json",
-  "signal_elliptic.json"
+  "signal_elliptic.json",
+  "signal_zpk_design.json"
 ]

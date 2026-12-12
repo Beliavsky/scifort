@@ -1,6 +1,6 @@
 # Generated filter-design interfaces
 
-Nine configured providers expose 102 C symbols and raw NumPy/ctypes methods:
+Ten configured providers expose 103 C symbols and raw NumPy/ctypes methods:
 
 | Python group | Methods | Coverage |
 | --- | ---: | --- |
@@ -13,12 +13,57 @@ Nine configured providers expose 102 C symbols and raw NumPy/ctypes methods:
 | `signal_iir_extra` | 20 | Chebyshev II, elliptic, order selection, notch/peak/comb and gammatone |
 | `signal_analog_sos` | 6 | Analog root/SOS design, conversion and response |
 | `signal_elliptic` | 3 | Complete elliptic integrals and analog elliptic roots |
+| `signal_zpk_design` | 1 | Analog/digital IIR design retaining roots directly |
 
 The reusable generator creates native forwarding bridges and explicit-shape C
 adapters from [forwarding recipes](../bindings/cabi_config/forwarding) and
 [C policies](../bindings/cabi_config). Numerical algorithms stay native.
-These Python groups preserve native names, defaults, status codes and records.
-A SciPy-style convenience facade under `api.signal` remains to be added.
+These raw Python groups preserve native names, defaults, status codes and records.
+The 49 convenience methods under `api.signal` choose capacities, validate Python inputs
+and return cropped, independently owned arrays or tuples.
+
+## Python convenience methods
+
+```python
+b, a = api.signal.butter(4, 0.3)
+sos = api.signal.ellip(4, 1.0, 40.0, [0.2, 0.5], btype="bandpass", output="sos")
+z, p, k = api.signal.butter(12, 0.3, output="zpk")
+w, h = api.signal.freqz(b, a, worN=512)
+```
+
+The facade covers FIR/Kaiser design; Butterworth, Chebyshev I/II, elliptic,
+Bessel and generic IIR design; order selection; analog prototypes; frequency
+responses and group delay; analog TF/ZPK frequency transformations; TF/ZPK/SOS
+conversion; notch, peak, comb and gammatone design. Native analog, elliptic and
+direct SOS/ZPK group-delay helpers are labeled SciFort extensions in docstrings.
+
+Ordinary calls use derived buffer bounds and need no capacity-query evaluation.
+Composite operations such as order-selected ZPK design invoke the corresponding
+native stages. `output="zpk"` designs use root-domain prototypes, frequency maps
+and the bilinear transform directly. They retain repeated zeros without a
+polynomial root-recovery step. `tf2zpk` and `tf2sos` necessarily find roots from
+their supplied coefficients and retain the native conditioning limitations.
+
+The root-preserving native entry point is a SciFort extension named
+`scifort_signal_zpk_design:iirfilter_zpk`. It accepts orders 1..20 and Bessel
+phase/delay/magnitude normalization. Its existing `analog_zpk_result` record
+holds s-plane or z-plane roots according to the `analog` flag. It follows the
+existing analog designer's
+real-gain rule: reject an imaginary gain exceeding
+`1e-8 * max(1, abs(real(gain)))`, then store the real gain. Prewarping rejects an
+unrepresentable digital scale before multiplying it. The existing native
+prototype and transform bounds still apply.
+The pole count is `N` for low/highpass and `2*N` for band filters. Digital zeros
+have the same count as poles; analog zero counts can be smaller, including zero.
+
+The convenience `iirdesign` default is `ftype="ellip"`, following SciPy. Its raw
+counterpart retains native Butterworth default behavior. Public band aliases
+such as `"low"` map to native full names. Zero frequency-bin counts map to an
+explicit empty grid. Complex values are retained; only root-solver roundoff in
+`tf2sos` results from mathematically real coefficient inputs is passed through
+`numpy.real_if_close(tol=1000)`. Complex input coefficients never use that cleanup.
+The native `sos2tf` and analog `sosfreqs` paths require real SOS arrays; complex
+SOS response and root-conversion methods remain available separately.
 
 ## Python calls and result capacities
 
@@ -89,8 +134,13 @@ flags, string enumerations and shapes:
 - [Additional IIR design](signal_iir_extra_shapes.md)
 - [Analog SOS](signal_analog_sos_shapes.md)
 - [Elliptic helpers](signal_elliptic_shapes.md)
+- [Root-preserving design](signal_zpk_design_shapes.md)
 
-The production integration tests cover all 102 methods against public SciPy
+The production integration tests cover all 103 methods against public SciPy
 outputs, independent threads, empty arrays, optional fields, invalid inputs,
 capacities, band filters, NumPy layouts and strict C11/C++11 clients. Reference
 tests call installed SciPy; they copy no SciPy numerical implementation.
+Facade tests additionally exercise family/output combinations, all four band
+types, Bessel normalizations, exact repeated roots, automatic capacities and
+read-only inputs shared by independent threads. A compiled native client checks
+root-design endpoints and invalids with bounds checks and floating-point traps.

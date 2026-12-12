@@ -1,0 +1,136 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "order",
+        "cutoff",
+        "has_btype",
+        "btype",
+        "has_ftype",
+        "ftype",
+        "has_rp",
+        "rp",
+        "has_rs",
+        "rs",
+        "has_fs",
+        "fs",
+        "has_analog",
+        "analog",
+        "has_norm",
+        "norm",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "status"
+      ],
+      "character_inputs": {
+        "btype": {
+          "band": 6,
+          "bandpass": 2,
+          "bandstop": 3,
+          "high": 5,
+          "highpass": 1,
+          "low": 4,
+          "lowpass": 0,
+          "stop": 7
+        },
+        "ftype": {
+          "bessel": 9,
+          "butter": 0,
+          "butterworth": 1,
+          "cauer": 8,
+          "cheby1": 2,
+          "cheby2": 4,
+          "chebyshev1": 3,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7
+        },
+        "norm": {
+          "delay": 1,
+          "mag": 2,
+          "phase": 0
+        }
+      },
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_cutoff1",
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_cutoff1": 0,
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "analog": "has_analog",
+        "btype": "has_btype",
+        "fs": "has_fs",
+        "ftype": "has_ftype",
+        "norm": "has_norm",
+        "rp": "has_rp",
+        "rs": "has_rs"
+      },
+      "procedure": "iirfilter_zpk",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cutoff1": {
+            "argument": "cutoff",
+            "axis": 1
+          },
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cutoff1": 0,
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_zpk_design_iirfilter_zpk"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_zpk_design_bridge.f90",
+  "source_sha256": "38d1efd56d785d2cdb47f0d05133c34ed010d33219412735607bf81dce43ed98"
+}

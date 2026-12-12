@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_zpk_design_bridge.f90",
+  "module": "scifort_signal_zpk_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_zpk_design",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ZPK_DESIGN_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "iirfilter_zpk": {
+      "symbol": "scifort_signal_zpk_design_iirfilter_zpk",
+      "dimensions": [
+        {
+          "name": "n_cutoff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Design IIR roots without polynomial expansion.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "order": "prototype order, 1 through 20",
+        "cutoff": "positive critical frequencies; one or two band edges",
+        "btype": "lowpass default, highpass, bandpass or bandstop",
+        "ftype": "butter default, cheby1, cheby2, ellip or bessel",
+        "rp": "positive Chebyshev-I/elliptic passband ripple in dB",
+        "rs": "positive Chebyshev-II/elliptic stop loss in dB",
+        "fs": "digital sample rate, default 2; absent for analog",
+        "analog": "true selects analog rad/s design",
+        "norm": "Bessel-only normalization: phase default, delay or mag",
+        "out_zeros": "designed transmission zeros without polynomial root recovery",
+        "out_poles": "designed poles",
+        "out_gain": "native real root-domain gain",
+        "out_zeros_used1": "used zero count",
+        "out_poles_used1": "used pole count",
+        "status": "zero success; 1 native invalid/failure; 9 transport/capacity failure",
+        "has_btype": "zero absent; one present",
+        "has_ftype": "zero absent; one present",
+        "has_rp": "zero absent; one present",
+        "has_rs": "zero absent; one present",
+        "has_fs": "zero absent; one present",
+        "has_analog": "zero absent; one present",
+        "has_norm": "zero absent; one present"
+      },
+      "character_inputs": {
+        "btype": {
+          "lowpass": 0,
+          "highpass": 1,
+          "bandpass": 2,
+          "bandstop": 3,
+          "low": 4,
+          "high": 5,
+          "band": 6,
+          "stop": 7
+        },
+        "ftype": {
+          "butter": 0,
+          "butterworth": 1,
+          "cheby1": 2,
+          "chebyshev1": 3,
+          "cheby2": 4,
+          "chebyshev2": 5,
+          "ellip": 6,
+          "elliptic": 7,
+          "cauer": 8,
+          "bessel": 9
+        },
+        "norm": {
+          "phase": 0,
+          "delay": 1,
+          "mag": 2
+        }
+      },
+      "logical_inputs": {
+        "analog": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "btype": "has_btype",
+        "ftype": "has_ftype",
+        "rp": "has_rp",
+        "rs": "has_rs",
+        "fs": "has_fs",
+        "analog": "has_analog",
+        "norm": "has_norm"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_cutoff1": "caller buffer extent",
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_zpk_design_generated.f90",
+    "header": "include/scifort_generated_signal_zpk_design.h",
+    "coverage": "bindings/cabi_config/signal_zpk_design_coverage.json",
+    "shape_documentation": "docs/signal_zpk_design_shapes.md"
+  }
+}

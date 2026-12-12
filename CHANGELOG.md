@@ -1,3 +1,14 @@
+## 2026-12-12 - Python filter-design convenience methods
+
+- Add automatically sized Python methods for designs, prototypes, order
+  selection, responses, transforms, conversions and resonators.
+- Compose existing native root-domain operations in a new digital/analog IIR
+  entry point and generate its C/Python adapters, retaining repeated zeros
+  directly for ZPK output instead of recovering roots from BA polynomials.
+- Follow SciPy's elliptic default in the convenience iirdesign method while
+  retaining the raw native default, and document native limits and extensions.
+- Add checked/optimized facade, direct native, exact-root and concurrency tests.
+
 ## 2026-12-12 - Generated filter-design interfaces
 
 - Register 102 raw C/Python methods across nine filter-design, prototype,

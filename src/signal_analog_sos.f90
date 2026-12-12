@@ -23,9 +23,10 @@ module scifort_signal_analog_sos
     integer, parameter, public :: analog_output_status_invalid_input = 1
 
     type, public :: analog_zpk_result
-        complex(dp), allocatable :: zeros(:) !! finite s-plane transmission zeros
-        complex(dp), allocatable :: poles(:) !! s-plane poles
-        real(dp) :: gain = 0.0_dp !! gain times product(s-z)/product(s-p)
+        !! Root/gain record; the producing procedure specifies the s-plane or z-plane.
+        complex(dp), allocatable :: zeros(:) !! finite transmission zeros in the specified plane
+        complex(dp), allocatable :: poles(:) !! poles in the specified plane
+        real(dp) :: gain = 0.0_dp !! gain times the numerator/denominator root products
         integer :: status = analog_output_status_invalid_input
     end type analog_zpk_result
 

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3620,
+    "array_adapters": 3621,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4918,
-    "python": 4812,
+    "exports": 4919,
+    "python": 4813,
     "scalar": 1192
   },
   "procedures": [
@@ -31843,6 +31843,12 @@
       "module": "scifort_signal_zpk_conversion_bridge",
       "procedure": "zpk2tf_real_roots_complex_gain",
       "python": "signal_zpk_conversion.zpk2tf_real_roots_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_zpk_design_iirfilter_zpk",
+      "module": "scifort_signal_zpk_design_bridge",
+      "procedure": "iirfilter_zpk",
+      "python": "signal_zpk_design.iirfilter_zpk"
     },
     {
       "bulk": "scifort_skellam_cdf_vec_f64",

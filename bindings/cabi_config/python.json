@@ -31877,6 +31877,18 @@
           "n_out_poles1": 0
         }
       }
+    },
+    "signal_zpk_design": {
+      "manifests": [
+        "bindings/cabi_config/signal_zpk_design.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "iirfilter_zpk": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

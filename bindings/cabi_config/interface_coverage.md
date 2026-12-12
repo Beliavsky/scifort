@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4918 |
+| exports | 4919 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3620 |
+| array_adapters | 3621 |
 | elementwise | 1192 |
-| python | 4812 |
+| python | 4813 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4630,6 +4630,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_zpk_conversion_bridge | zpk2tf_real_gain |  |  | scifort_signal_zpk_conversion_zpk2tf_real_gain |  | signal_zpk_conversion.zpk2tf_real_gain |
 | scifort_signal_zpk_conversion_bridge | zpk2tf_real_roots |  |  | scifort_signal_zpk_conversion_zpk2tf_real_roots |  | signal_zpk_conversion.zpk2tf_real_roots |
 | scifort_signal_zpk_conversion_bridge | zpk2tf_real_roots_complex_gain |  |  | scifort_signal_zpk_conversion_zpk2tf_real_roots_complex_gain |  | signal_zpk_conversion.zpk2tf_real_roots_complex_gain |
+| scifort_signal_zpk_design_bridge | iirfilter_zpk |  |  | scifort_signal_zpk_design_iirfilter_zpk |  | signal_zpk_design.iirfilter_zpk |
 | scifort_skellam_probability_bridge | skellam_cdf | scifort_skellam_cdf_f64 | scifort_skellam_cdf_vec_f64 |  | scifort_skellam_cdf_elementwise_f64 | skellam.cdf |
 | scifort_skellam_probability_bridge | skellam_isf | scifort_skellam_isf_f64 | scifort_skellam_isf_vec_f64 |  | scifort_skellam_isf_elementwise_f64 | skellam.isf |
 | scifort_skellam_probability_bridge | skellam_logcdf | scifort_skellam_logcdf_f64 | scifort_skellam_logcdf_vec_f64 |  | scifort_skellam_logcdf_elementwise_f64 | skellam.logcdf |

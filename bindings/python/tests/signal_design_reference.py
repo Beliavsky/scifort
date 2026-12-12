@@ -86,6 +86,9 @@ def reference(row,entry,kw,result):
  elif target=='iirdesign':ba(signal.iirdesign(kw['wp'],kw['ws'],kw['gpass'],kw['gstop'],ftype=kw.get('ftype','butter')))
  elif target in ('iirnotch','iirpeak','iircomb'):ba(getattr(signal,target)(kw['w0'],kw['qfactor']))
  elif target=='gammatone':ba(signal.gammatone(kw['freq'],kw['ftype'],fs=kw['fs']))
+ elif target=='iirfilter_zpk' and group=='signal_zpk_design':
+  zpk(signal.iirfilter(kw['order'],kw['cutoff'],btype=kw['btype'],
+      ftype=kw.get('ftype','butter'),output='zpk'))
  elif target in ('iirfilter_zpk','iirfilter_sos'):
   expected=signal.iirfilter(kw['order'],kw['cutoff'],btype=kw['btype'],ftype=kw.get('ftype','butter'),analog=True,output='zpk')
   if target.endswith('zpk'):zpk(expected)

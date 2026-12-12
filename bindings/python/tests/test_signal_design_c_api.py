@@ -16,7 +16,7 @@ from signal_design_reference import cropped, reference
 
 GROUPS=('signal_design','signal_analog_design','signal_analog_prototypes',
         'signal_bessel_design','signal_frequency_transforms','signal_zpk_conversion',
-        'signal_iir_extra','signal_analog_sos','signal_elliptic')
+        'signal_iir_extra','signal_analog_sos','signal_elliptic','signal_zpk_design')
 
 
 class SignalDesignTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class SignalDesignTests(unittest.TestCase):
                     kwargs[dim]=6 if dim=='n_out_sos2' else 9 if dim=='n_values1' else 256
                 yield group,api,entry,kwargs
 
-    def test_all_102_methods_against_scipy(self):
+    def test_all_103_methods_against_scipy(self):
         count=0
         for group,api,entry,kwargs in self.cases():
             with self.subTest(group=group,method=entry['name']):
@@ -75,7 +75,7 @@ class SignalDesignTests(unittest.TestCase):
                 self.assertEqual(result.status,0)
                 reference({'provider':group},entry,kwargs,result)
                 count+=1
-        self.assertEqual(count,102)
+        self.assertEqual(count,103)
 
     def test_concurrent_calls_have_independent_storage(self):
         cases=[]
@@ -126,6 +126,14 @@ class SignalDesignTests(unittest.TestCase):
         self.assertNotEqual(result.status,0)
         api=self.groups['signal_analog_prototypes']
         self.assertNotEqual(api.buttap(-1,n_out_zeros1=0,n_out_poles1=0).status,0)
+        api=self.groups['signal_zpk_design']
+        result=api.iirfilter_zpk(3,[.3],n_out_zeros1=2,n_out_poles1=3)
+        self.assertEqual(result.status,9)
+        self.assertEqual(result.outputs['out_zeros_used1'],3)
+        self.assertEqual(result.outputs['out_poles_used1'],3)
+        result=api.iirfilter_zpk(3,[2.],analog=True,n_out_zeros1=0,n_out_poles1=3)
+        self.assertEqual(result.status,0)
+        self.assertEqual(cropped(result.outputs,'zeros').size,0)
 
     def test_band_filter_and_explicit_frequency_layout(self):
         api=self.groups['signal_design']
@@ -154,9 +162,9 @@ class SignalDesignTests(unittest.TestCase):
             for symbol,args in re.findall(r'void (\w+)\(([^;]+)\);',header.read_text()):
                 count+=1
                 lines.append('static void (* volatile p'+str(count)+')('+args+')=&'+symbol+';')
-        self.assertEqual(count,102)
+        self.assertEqual(count,103)
         lines+=['int main(void){double beta=-1;int status=-1;',
-            *['if(!p'+str(i)+')return 90;' for i in range(1,103)],
+            *['if(!p'+str(i)+')return 90;' for i in range(1,104)],
             'scifort_signal_design_kaiser_beta(0,&beta,&status);',
             'return status || beta!=0;}']
         client=self.folder/'filter_design_client.c';client.write_text('\n'.join(lines)+'\n')
@@ -167,6 +175,13 @@ class SignalDesignTests(unittest.TestCase):
             fixture.run([compiler,'-std='+standard,'-pedantic-errors','-Wall','-Wextra',
                 '-Werror','-I',ROOT/'include',client,self.path,'-o',executable])
             fixture.run([executable],env=self.environment)
+
+    def test_native_root_design_contract(self):
+        executable=self.folder/'native-root-design.exe'
+        fixture.run([self.compiler,*self.flags,'-ffpe-trap=invalid,zero,overflow',
+            '-I',self.folder,ROOT/'test/test_signal_zpk_design.f90',self.path,'-o',executable])
+        text=fixture.run([executable],env=self.environment)
+        self.assertIn('test_signal_zpk_design: PASS',text)
 
 
 if __name__=='__main__':unittest.main()

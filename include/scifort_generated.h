@@ -549,6 +549,7 @@
 #include "scifort_generated_signal_window_factory.h"
 #include "scifort_generated_signal_windows.h"
 #include "scifort_generated_signal_zpk_conversion.h"
+#include "scifort_generated_signal_zpk_design.h"
 #include "scifort_generated_skellam.h"
 #include "scifort_generated_skewcauchy.h"
 #include "scifort_generated_skewnorm.h"

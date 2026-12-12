@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_zpk_design.f90",
+  "native_module": "scifort_signal_zpk_design",
+  "module": "scifort_signal_zpk_design_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "iirfilter_zpk",
+      "target": "iirfilter_zpk",
+      "description": "Design IIR roots without polynomial expansion.",
+      "shapes": {
+        "cutoff": [
+          "n_cutoff1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "order": "prototype order, 1 through 20",
+        "cutoff": "positive critical frequencies; one or two band edges",
+        "btype": "lowpass default, highpass, bandpass or bandstop",
+        "ftype": "butter default, cheby1, cheby2, ellip or bessel",
+        "rp": "positive Chebyshev-I/elliptic passband ripple in dB",
+        "rs": "positive Chebyshev-II/elliptic stop loss in dB",
+        "fs": "digital sample rate, default 2; absent for analog",
+        "analog": "true selects analog rad/s design",
+        "norm": "Bessel-only normalization: phase default, delay or mag",
+        "out_zeros": "designed transmission zeros without polynomial root recovery",
+        "out_poles": "designed poles",
+        "out_gain": "native real root-domain gain",
+        "out_zeros_used1": "used zero count",
+        "out_poles_used1": "used pole count",
+        "status": "zero success; 1 native invalid/failure; 9 transport/capacity failure"
+      },
+      "result_record": {
+        "source": "src/signal_analog_sos.f90",
+        "module": "scifort_signal_analog_sos",
+        "type": "analog_zpk_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_zpk_design_bridge.f90"
+}

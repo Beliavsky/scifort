@@ -15618,3 +15618,27 @@ root-comparison test helper under tools/signal_reference is reused to match root
 sets independently of ordering; no SciPy numerical implementation is copied.
 See docs/filter_design_c_api.md for native defaults, capacity/status behavior,
 complex transport, and remaining convenience-facade work.
+
+## Root-preserving design composition and Python filter facade
+
+The new scifort_signal_zpk_design module is original SciFort MIT integration
+code composing existing native analog prototypes, lp2lp/lp2hp/lp2bp/lp2bs ZPK
+frequency maps and bilinear_zpk. Its call sequence and prewarping convention
+follow the inspected existing src/signal_bessel_design.f90 implementation;
+family construction uses src/signal_analog_sos.f90 and its existing provenance.
+It adds no fitted numerical coefficients or external implementation. The
+real-gain acceptance bound is retained from the existing analog SOS designer.
+Existing prototype, transform and bilinear source provenance and notices remain
+authoritative. New C adapters and raw Python methods are generated from the
+consuming SciFort configuration, without project-specific generator changes.
+
+The Python facade provides argument aliases, shape/category validation, output
+capacity bounds and cropping. Numerical design/response/transformation/root
+operations remain native. SciPy public outputs are test references; no SciPy
+algorithm implementation is copied. Root recovery from expanded design
+polynomials was rejected after the repeated-zero regression showed inaccurate
+zeros; the final design path retains those roots directly. Direct tf2zpk/tf2sos
+still perform the requested native polynomial-root operation. For mathematically
+real tf2sos coefficient inputs only, NumPy real_if_close with tol=1000 removes
+small root-solver imaginary residue; complex coefficient inputs retain their
+imaginary parts. See docs/filter_design_c_api.md for capacities and differences.
