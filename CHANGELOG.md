@@ -1,3 +1,17 @@
+## 2026-12-12 - Generated analog response and bilinear interfaces
+
+- Generate 18 C/Python methods for analog responses, automatic frequency grids,
+  polynomial roots, bilinear maps and the elliptic lowpass prototype.
+- Add seven automatically sized Python convenience methods, including the
+  native root helper's separate numerical success flag.
+- Document constrained provider/helper arrays and make reviewed call chains
+  recursive for concurrent foreign calls.
+- Reject nonfinite coefficients in the public polynomial-root helper before
+  arithmetic, retaining finite-input behavior and the existing zero-polynomial
+  convention.
+- Cover native/C/Python agreement, nonfinite inputs with floating-point traps,
+  independent threads, NumPy layouts, existing native regressions and C/C++ clients.
+
 ## 2026-12-12 - Explicit spectral test helper import
 
 - Import spectral_named_window from its defining module in the spectral test,

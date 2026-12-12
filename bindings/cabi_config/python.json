@@ -31889,6 +31889,133 @@
           "n_out_poles1": 0
         }
       }
+    },
+    "signal_analog": {
+      "manifests": [
+        "bindings/cabi_config/signal_analog.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "freqs_real": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_complex": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_roots": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_roots_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_zeros_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_zeros_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_poles_real_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "freqs_zpk_real_poles_complex_gain": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0
+        },
+        "findfreqs_real": {
+          "n_values1": 0
+        },
+        "findfreqs_complex": {
+          "n_values1": 0
+        },
+        "polynomial_roots": {
+          "n_roots1": 0
+        }
+      },
+      "dimension_defaults": {
+        "freqs_real": {
+          "n_a1": 0,
+          "n_w1": 0
+        },
+        "freqs_complex": {
+          "n_a1": 0,
+          "n_w1": 0
+        },
+        "freqs_zpk_real_gain": {
+          "n_w1": 0
+        },
+        "freqs_zpk_complex_gain": {
+          "n_w1": 0
+        },
+        "freqs_zpk_real_roots": {
+          "n_w1": 0
+        },
+        "freqs_zpk_real_roots_complex_gain": {
+          "n_w1": 0
+        },
+        "freqs_zpk_real_zeros_real_gain": {
+          "n_w1": 0
+        },
+        "freqs_zpk_real_zeros_complex_gain": {
+          "n_w1": 0
+        },
+        "freqs_zpk_real_poles_real_gain": {
+          "n_w1": 0
+        },
+        "freqs_zpk_real_poles_complex_gain": {
+          "n_w1": 0
+        }
+      }
+    },
+    "signal_bilinear": {
+      "manifests": [
+        "bindings/cabi_config/signal_bilinear.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "bilinear_real": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "bilinear_complex": {
+          "n_out_b1": 0,
+          "n_out_a1": 0
+        },
+        "bilinear_zpk_real_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        },
+        "bilinear_zpk_complex_gain": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
+    },
+    "signal_ellipap": {
+      "manifests": [
+        "bindings/cabi_config/signal_ellipap.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "ellipap": {
+          "n_out_zeros1": 0,
+          "n_out_poles1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

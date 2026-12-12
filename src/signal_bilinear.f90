@@ -24,12 +24,15 @@ module scifort_signal_bilinear
     end interface bilinear_zpk
 contains
     recursive pure logical function finite_complex(z) result(ok)
-        complex(dp), intent(in) :: z(:) !! complex array to validate
+        !! n_z = size(z) >= 0.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); complex array to validate
         ok = all(ieee_is_finite(real(z, dp))) .and. all(ieee_is_finite(aimag(z)))
     end function finite_complex
 
-    pure function linear_product(poly, c0, c1) result(out)
-        complex(dp), intent(in) :: poly(:) !! ascending polynomial coefficients
+    recursive pure function linear_product(poly, c0, c1) result(out)
+        !! n_poly = size(poly) >= 0.
+        !! Empty poly is accepted; the result has n_poly+1 entries.
+        complex(dp), intent(in) :: poly(:) !! shape (n_poly); ascending polynomial coefficients
         real(dp), intent(in) :: c0 !! constant factor of the linear polynomial
         real(dp), intent(in) :: c1 !! linear factor of the linear polynomial
         complex(dp) :: out(size(poly)+1)
@@ -41,8 +44,11 @@ contains
         end do
     end function linear_product
 
-    function substituted_poly(coeff, degree, q) result(out)
-        complex(dp), intent(in) :: coeff(:) !! descending analog coefficients
+    recursive function substituted_poly(coeff, degree, q) result(out)
+        !! n_coeff = size(coeff) >= 0.
+        !! degree >= 0. A nonzero coeff(j) requires n_coeff-j <= degree.
+        !! The caller uses degree >= n_coeff-1; an empty coefficient vector is accepted.
+        complex(dp), intent(in) :: coeff(:) !! shape (n_coeff); descending analog coefficients
         integer, intent(in) :: degree !! max analog polynomial degree
         real(dp), intent(in) :: q !! twice the sampling rate
         complex(dp) :: out(degree+1)
@@ -64,9 +70,13 @@ contains
         end do
     end function substituted_poly
 
-    function bilinear_complex(b, a, fs) result(out)
-        complex(dp), intent(in) :: b(:) !! analog numerator, descending powers of s
-        complex(dp), intent(in) :: a(:) !! analog denominator, descending powers of s
+    recursive function bilinear_complex(b, a, fs) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1, with max(n_b,n_a)-1 <= 32.
+        !! Lengths are independent; leading zeros still count toward this bound.
+        complex(dp), intent(in) :: b(:) !! shape (n_b); analog numerator, descending powers of s
+        complex(dp), intent(in) :: a(:) !! shape (n_a); analog denominator, descending powers of s
         real(dp), intent(in), optional :: fs !! sampling rate in hertz (default 1)
         type(analog_tf_transform_result) :: out
         complex(dp), allocatable :: pb(:), pa(:)
@@ -98,17 +108,24 @@ contains
         out%status = frequency_transform_success
     end function bilinear_complex
 
-    function bilinear_real(b, a, fs) result(out)
-        real(dp), intent(in) :: b(:) !! real analog numerator, descending powers
-        real(dp), intent(in) :: a(:) !! real analog denominator, descending powers
+    recursive function bilinear_real(b, a, fs) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_b >= 1 and n_a >= 1, with max(n_b,n_a)-1 <= 32.
+        !! Lengths are independent; leading zeros still count toward this bound.
+        real(dp), intent(in) :: b(:) !! shape (n_b); real analog numerator, descending powers
+        real(dp), intent(in) :: a(:) !! shape (n_a); real analog denominator, descending powers
         real(dp), intent(in), optional :: fs !! sampling rate in hertz (default 1)
         type(analog_tf_transform_result) :: out
         out = bilinear_complex(cmplx(b,0.0_dp,dp),cmplx(a,0.0_dp,dp),fs)
     end function bilinear_real
 
     recursive function bilinear_zpk_complex_gain(z, p, k, fs) result(out)
-        complex(dp), intent(in) :: z(:) !! analog zeros
-        complex(dp), intent(in) :: p(:) !! analog poles
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 128; either list can be empty when the inequality holds.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); analog zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); analog poles
         complex(dp), intent(in) :: k !! analog gain
         real(dp), intent(in) :: fs !! sampling rate in hertz
         type(analog_zpk_transform_result) :: out
@@ -144,8 +161,11 @@ contains
     end function bilinear_zpk_complex_gain
 
     recursive function bilinear_zpk_real_gain(z, p, k, fs) result(out)
-        complex(dp), intent(in) :: z(:) !! analog zeros
-        complex(dp), intent(in) :: p(:) !! analog poles
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! 0 <= n_z <= n_p <= 128; either list can be empty when the inequality holds.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); analog zeros
+        complex(dp), intent(in) :: p(:) !! shape (n_p); analog poles
         real(dp), intent(in) :: k !! real analog gain
         real(dp), intent(in) :: fs !! sampling rate in hertz
         type(analog_zpk_transform_result) :: out

@@ -7,7 +7,8 @@ from ._spectral import _integer
 
 DESIGN_GROUPS=('signal_design','signal_analog_design','signal_analog_prototypes',
     'signal_bessel_design','signal_frequency_transforms','signal_zpk_conversion',
-    'signal_iir_extra','signal_analog_sos','signal_elliptic','signal_zpk_design')
+    'signal_iir_extra','signal_analog_sos','signal_elliptic','signal_zpk_design',
+    'signal_analog','signal_bilinear','signal_ellipap')
 
 
 def _count(value,name,minimum=0,maximum=None):
@@ -500,3 +501,58 @@ class FilterDesign:
         out=self._fd_call('signal_iir_extra','gammatone',freq=freq,ftype=ftype,order=order,
             numtaps=numtaps,fs=fs,n_out_b1=bcap,n_out_a1=acap,n_out_sos1=0,n_out_sos2=6)
         return _ba(out)
+
+    def freqs(self,b,a=1,worN=200,plot=None):
+        """Return an analog rad/s response; SciFort extension: omitted a means [1]."""
+        if plot is not None and not callable(plot):raise TypeError('plot must be callable or None')
+        b,a,_=_pair(b,a);values=dict(b=b,a=a)
+        options,n=_grid(200 if worN is None else worN)
+        name=self._fd_select('signal_analog','freqs',values)
+        out=self._fd_call('signal_analog',name,**values,**options,
+            n_out_frequencies1=n,n_out_response1=n)
+        result=_field(out,'frequencies'),_field(out,'response')
+        if plot is not None:plot(*result)
+        return result
+
+    def freqs_zpk(self,z,p,k,worN=200):
+        """Return an analog root-domain response on an automatic or explicit rad/s grid."""
+        values=_roots(z,p,k);options,n=_grid(200 if worN is None else worN)
+        name=self._fd_select('signal_analog','freqs_zpk',values)
+        out=self._fd_call('signal_analog',name,**values,**options,
+            n_out_frequencies1=n,n_out_response1=n)
+        return _field(out,'frequencies'),_field(out,'response')
+
+    def findfreqs(self,num,den,N,kind='ba'):
+        """Select N >= 1 native logarithmic rad/s frequencies from coefficients or roots."""
+        num,den,category=_pair(num,den);n=_count(N,'N',minimum=1)
+        out=self._fd_call('signal_analog','findfreqs_'+category,num=num,den=den,n=n,
+            kind=kind,n_values1=_capacity(n))
+        return out['values'].copy()
+
+    def bilinear(self,b,a,fs=1.):
+        """Map analog coefficients to digital coefficients; prewarping is not performed."""
+        b,a,category=_pair(b,a);n=_capacity(min(33,max(b.size,a.size)))
+        return _ba(self._fd_call('signal_bilinear','bilinear_'+category,b=b,a=a,fs=fs,
+            n_out_b1=n,n_out_a1=n))
+
+    def bilinear_zpk(self,z,p,k,fs):
+        """Map proper analog roots and gain to digital roots; no frequency prewarping."""
+        z=_vector(z,'z').astype(complex);p=_vector(p,'p').astype(complex);k=_scalar(k,'k')
+        suffix='complex_gain' if np.iscomplexobj(k) else 'real_gain';n=_capacity(p.size)
+        return _zpk(self._fd_call('signal_bilinear','bilinear_zpk_'+suffix,z=z,p=p,k=k,
+            fs=fs,n_out_zeros1=n,n_out_poles1=n))
+
+    def ellipap(self,N,rp,rs):
+        """Return the native elliptic lowpass prototype, orders 0..20 and 0 < rp < rs <= 100 dB."""
+        n=_count(N,'N',maximum=20)
+        return _zpk(self._fd_call('signal_ellipap','ellipap',n=n,rp=rp,rs=rs,
+            n_out_zeros1=n,n_out_poles1=n))
+
+    def polynomial_roots(self,c):
+        """SciFort extension: native polynomial roots; raise when the numerical ok flag is false."""
+        c=_vector(c,'c').astype(complex);n=_capacity(max(0,c.size-1))
+        out=self._fd_call('signal_analog','polynomial_roots',c=c,n_roots1=n)
+        if not out['ok']:raise ValueError('native polynomial_roots could not resolve the coefficients')
+        used=int(out['roots_used1'])
+        if not 0<=used<=out['roots'].size:raise RuntimeError('invalid native root extent')
+        return out['roots'][:used].copy()

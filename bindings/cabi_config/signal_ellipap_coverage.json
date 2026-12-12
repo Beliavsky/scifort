@@ -1,0 +1,69 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "rp",
+        "rs",
+        "out_zeros",
+        "out_zeros_used1",
+        "out_poles",
+        "out_poles_used1",
+        "out_gain",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_poles": "interleaved_f64",
+        "out_zeros": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_out_zeros1",
+        "n_out_poles1"
+      ],
+      "dimensions": {
+        "n_out_poles1": 0,
+        "n_out_zeros1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "ellipap",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_poles1": {
+            "argument": "out_poles",
+            "axis": 1
+          },
+          "n_out_zeros1": {
+            "argument": "out_zeros",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_poles1": 0,
+          "n_out_zeros1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_poles": [
+          "n_out_poles1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_ellipap_ellipap"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/signal_ellipap_bridge.f90",
+  "source_sha256": "ca0882621e9b93b2120b731d5c44585104a29d4e34e273df00ef6dc7bbb6d784"
+}

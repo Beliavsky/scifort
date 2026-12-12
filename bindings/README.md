@@ -1,9 +1,11 @@
 # Language bindings
 
 The generated [filter-design interfaces](../docs/filter_design_c_api.md) expose
-103 raw C/Python methods for designs, prototypes, responses and TF/ZPK/SOS
+121 raw C/Python methods for designs, prototypes, responses and TF/ZPK/SOS
 conversion. Python convenience methods choose capacities and crop returned arrays;
 root-domain IIR design retains repeated zeros without polynomial root recovery.
+The [analog response and bilinear guide](../docs/analog_response_c_api.md) covers
+the 18 additional analog/grid/root, bilinear and elliptic-prototype entry points.
 
 The generated [convolution interfaces](../docs/convolution_c_api.md) cover 55
 methods, with Python array dispatch for ranks 1 through 15, matrix boundary

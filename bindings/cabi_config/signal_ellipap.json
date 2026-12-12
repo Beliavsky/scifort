@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_ellipap_bridge.f90",
+  "module": "scifort_signal_ellipap_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_ellipap",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_ELLIPAP_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "ellipap": {
+      "symbol": "scifort_signal_ellipap_ellipap",
+      "dimensions": [
+        {
+          "name": "n_out_zeros1",
+          "minimum": 0
+        },
+        {
+          "name": "n_out_poles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ellipap.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "n": "prototype order; supported orders 0 to 20",
+        "rp": "positive passband ripple in decibels",
+        "rs": "stopband attenuation in decibels",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "filter poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "multiplicative root-domain gain",
+        "status": "native status; 9 for invalid transport or result capacity"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_out_zeros1": "caller buffer extent",
+    "n_out_poles1": "caller buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_ellipap_generated.f90",
+    "header": "include/scifort_generated_signal_ellipap.h",
+    "coverage": "bindings/cabi_config/signal_ellipap_coverage.json",
+    "shape_documentation": "docs/signal_ellipap_shapes.md"
+  }
+}

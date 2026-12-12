@@ -13,7 +13,7 @@ module scifort_signal_ellipap
     private
     public :: ellipap
 contains
-    function ellipap(n, rp, rs) result(out)
+    recursive function ellipap(n, rp, rs) result(out)
         integer, intent(in) :: n !! prototype order; supported orders 0 to 20
         real(dp), intent(in) :: rp !! positive passband ripple in decibels
         real(dp), intent(in) :: rs !! stopband attenuation in decibels

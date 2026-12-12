@@ -1,0 +1,1225 @@
+{
+  "generated_symbol_count": 13,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "num",
+        "den",
+        "n",
+        "has_kind",
+        "kind",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "ba": 0,
+          "zp": 1
+        }
+      },
+      "complex_arrays": {
+        "den": "interleaved_f64",
+        "num": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_num1",
+        "n_den1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_den1": 0,
+        "n_num1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "kind": "has_kind"
+      },
+      "procedure": "findfreqs_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_den1": {
+            "argument": "den",
+            "axis": 1
+          },
+          "n_num1": {
+            "argument": "num",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_den1": 0,
+          "n_num1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "den": [
+          "n_den1"
+        ],
+        "num": [
+          "n_num1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_findfreqs_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "num",
+        "den",
+        "n",
+        "has_kind",
+        "kind",
+        "status",
+        "values"
+      ],
+      "character_inputs": {
+        "kind": {
+          "ba": 0,
+          "zp": 1
+        }
+      },
+      "dimension_order": [
+        "n_num1",
+        "n_den1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_den1": 0,
+        "n_num1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "kind": "has_kind"
+      },
+      "procedure": "findfreqs_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_den1": {
+            "argument": "den",
+            "axis": 1
+          },
+          "n_num1": {
+            "argument": "num",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_den1": 0,
+          "n_num1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "den": [
+          "n_den1"
+        ],
+        "num": [
+          "n_num1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_findfreqs_real"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "has_a",
+        "a",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "a": "interleaved_f64",
+        "b": "interleaved_f64",
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "b",
+        "has_a",
+        "a",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_a1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_b1": 0,
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "a": "has_a",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_b1": 0,
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1"
+        ],
+        "b": [
+          "n_b1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_real"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_complex_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_complex_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_poles_complex_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_poles_complex_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_poles_real_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_poles_real_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_roots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_roots"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_roots_complex_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_roots_complex_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "k": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_zeros_complex_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_zeros_complex_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "k",
+        "has_worn",
+        "worn",
+        "has_w",
+        "w",
+        "out_frequencies",
+        "out_frequencies_used1",
+        "out_response",
+        "out_response_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "out_response": "interleaved_f64",
+        "p": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_p1",
+        "n_w1",
+        "n_out_frequencies1",
+        "n_out_response1"
+      ],
+      "dimensions": {
+        "n_out_frequencies1": 0,
+        "n_out_response1": 0,
+        "n_p1": 0,
+        "n_w1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "worn": "has_worn"
+      },
+      "procedure": "freqs_zpk_real_zeros_real_gain",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_out_frequencies1": {
+            "argument": "out_frequencies",
+            "axis": 1
+          },
+          "n_out_response1": {
+            "argument": "out_response",
+            "axis": 1
+          },
+          "n_p1": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_out_frequencies1": 0,
+          "n_out_response1": 0,
+          "n_p1": 0,
+          "n_w1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_freqs_zpk_real_zeros_real_gain"
+      ]
+    },
+    {
+      "arguments": [
+        "c",
+        "roots",
+        "ok",
+        "roots_used1",
+        "status"
+      ],
+      "complex_arrays": {
+        "c": "interleaved_f64",
+        "roots": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_c1",
+        "n_roots1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_roots1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "ok": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "polynomial_roots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_roots1": {
+            "argument": "roots",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_roots1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1"
+        ],
+        "roots": [
+          "n_roots1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_analog_polynomial_roots"
+      ]
+    }
+  ],
+  "public_api_count": 13,
+  "source": "src/c_api/generated/signal_analog_bridge.f90",
+  "source_sha256": "edc8a3ceda3d52980df4630403dfcdf8f383ae40763b33c21d68d5beb78a8dd4"
+}

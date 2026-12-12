@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_analog.f90",
+  "native_module": "scifort_signal_analog",
+  "module": "scifort_signal_analog_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "freqs_real",
+      "target": "freqs",
+      "description": "Forward native freqs.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, highest power first",
+        "a": "denominator coefficients, default [1]",
+        "worn": "log-spaced frequency count, default 200",
+        "w": "explicit angular frequencies in rad/s",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_real",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_complex",
+      "target": "freqs",
+      "description": "Forward native freqs.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "b": "numerator coefficients, highest power first",
+        "a": "denominator coefficients, default [1]",
+        "worn": "log-spaced frequency count, default 200",
+        "w": "explicit angular frequencies in rad/s",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_complex",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros of the analog transfer function",
+        "p": "poles of the analog transfer function",
+        "k": "scalar gain",
+        "worn": "log-spaced frequency count, default 200",
+        "w": "explicitly specified angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_complex_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "zeros of the analog transfer function",
+        "p": "poles of the analog transfer function",
+        "k": "complex-valued scalar gain",
+        "worn": "log-spaced frequency count, default 200",
+        "w": "explicitly specified angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_roots",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "real scalar gain",
+        "worn": "log-spaced frequency count, default 200",
+        "w": "explicitly specified angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_roots",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_roots_complex_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "real zeros",
+        "p": "real poles",
+        "k": "complex-valued scalar gain",
+        "worn": "log-spaced frequency count, default 200",
+        "w": "explicitly specified angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_roots_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_zeros_real_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "logarithmic grid count",
+        "w": "explicit angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_zeros_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_zeros_complex_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "logarithmic grid count",
+        "w": "explicit angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_zeros_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_poles_real_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "logarithmic grid count",
+        "w": "explicit angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_poles_real_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "freqs_zpk_real_poles_complex_gain",
+      "target": "freqs_zpk",
+      "description": "Forward native freqs_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "out_frequencies": [
+          "n_out_frequencies1"
+        ],
+        "out_response": [
+          "n_out_response1"
+        ]
+      },
+      "argument_docs": {
+        "z": "filter zero locations",
+        "p": "filter pole locations",
+        "k": "scalar gain",
+        "worn": "logarithmic grid count",
+        "w": "explicit angular frequencies",
+        "out_frequencies": "selected angular frequencies in rad/s",
+        "out_frequencies_used1": "used result extent",
+        "out_response": "complex analog transfer response",
+        "out_response_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "freqs_zpk_real_poles_complex_gain",
+      "result_record": {
+        "source": "src/signal_design.f90",
+        "module": "scifort_signal_design",
+        "type": "frequency_response",
+        "status": "status",
+        "fields": {
+          "frequencies": {
+            "argument": "out_frequencies",
+            "sizes": [
+              "out_frequencies_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "response": {
+            "argument": "out_response",
+            "sizes": [
+              "out_response_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "findfreqs_real",
+      "target": "findfreqs",
+      "description": "Forward native findfreqs.",
+      "shapes": {
+        "num": [
+          "n_num1"
+        ],
+        "den": [
+          "n_den1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "num": "numerator polynomial or real zeros",
+        "den": "denominator polynomial or real poles",
+        "n": "number of frequencies",
+        "kind": "'ba' (default) or 'zp'",
+        "status": "success or invalid input",
+        "values": "selected frequency grid in an exact-size caller buffer"
+      },
+      "specific": "findfreqs_real",
+      "result_argument": "values"
+    },
+    {
+      "name": "findfreqs_complex",
+      "target": "findfreqs",
+      "description": "Forward native findfreqs.",
+      "shapes": {
+        "num": [
+          "n_num1"
+        ],
+        "den": [
+          "n_den1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "num": "numerator polynomial or zeros",
+        "den": "denominator polynomial or poles",
+        "n": "number of logarithmic frequencies",
+        "kind": "'ba' or 'zp'",
+        "status": "zero on success",
+        "values": "selected frequency grid in an exact-size caller buffer"
+      },
+      "specific": "findfreqs_complex",
+      "result_argument": "values"
+    },
+    {
+      "name": "polynomial_roots",
+      "target": "polynomial_roots",
+      "description": "Forward native polynomial_roots.",
+      "shapes": {
+        "c": [
+          "n_c1"
+        ],
+        "roots": [
+          "n_roots1"
+        ]
+      },
+      "argument_docs": {
+        "c": "descending polynomial coefficients",
+        "roots": "root storage capacity; use only the reported entries when ok is true",
+        "ok": "true if all roots were resolved",
+        "roots_used1": "used root count; numerical failure is reported separately through ok",
+        "status": "transport status only; also check the native ok flag"
+      },
+      "output_capacity": {
+        "roots": {
+          "sizes": [
+            "roots_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_analog_bridge.f90"
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_ellipap.f90",
+  "native_module": "scifort_signal_ellipap",
+  "module": "scifort_signal_ellipap_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "ellipap",
+      "target": "ellipap",
+      "description": "Forward native ellipap.",
+      "shapes": {
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "n": "prototype order; supported orders 0 to 20",
+        "rp": "positive passband ripple in decibels",
+        "rs": "stopband attenuation in decibels",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "filter poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "multiplicative root-domain gain",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "result_record": {
+        "source": "src/signal_analog_prototypes.f90",
+        "module": "scifort_signal_analog_prototypes",
+        "type": "analog_prototype_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_ellipap_bridge.f90"
+}

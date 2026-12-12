@@ -1,9 +1,12 @@
 # SciFort Python interface
 
-The [filter-design interfaces](../../docs/filter_design_c_api.md) provide 103
+The [filter-design interfaces](../../docs/filter_design_c_api.md) provide 121
 generated raw methods and `api.signal` convenience methods for FIR/IIR design,
 prototypes, frequency transforms, responses and TF/ZPK/SOS conversion. The facade
 chooses capacities and crops results; ZPK design preserves roots directly.
+The [analog-response methods](../../docs/analog_response_c_api.md) add automatic
+frequency grids, bilinear TF/ZPK maps, elliptic prototypes and a root helper
+whose numerical success flag remains distinct from transport status.
 
 The [resampling and signal utility interfaces](../../docs/signal_utilities_c_api.md)
 provide 86 generated entry points and Python methods for upfirdn, polyphase and

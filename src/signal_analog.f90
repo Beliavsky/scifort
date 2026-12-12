@@ -35,9 +35,13 @@ module scifort_signal_analog
 
 contains
 
-    function findfreqs_real(num, den, n, kind, status) result(w)
-        real(dp), intent(in) :: num(:) !! numerator polynomial or real zeros
-        real(dp), intent(in) :: den(:) !! denominator polynomial or real poles
+    recursive function findfreqs_real(num, den, n, kind, status) result(w)
+        !! n_num = size(num) >= 0.
+        !! n_den = size(den) >= 0.
+        !! For kind=ba, n_num >= 1 and n_den >= 1; the lengths are independent.
+        !! For kind=zp, independently sized zero/pole lists may be empty; n >= 1.
+        real(dp), intent(in) :: num(:) !! shape (n_num); numerator polynomial or real zeros
+        real(dp), intent(in) :: den(:) !! shape (n_den); denominator polynomial or real poles
         integer, intent(in) :: n !! number of frequencies
         character(*), intent(in), optional :: kind !! 'ba' (default) or 'zp'
         integer, intent(out), optional :: status !! success or invalid input
@@ -46,9 +50,13 @@ contains
         w = findfreqs_complex(cmplx(num,0.0_dp,dp),cmplx(den,0.0_dp,dp),n,kind,status)
     end function findfreqs_real
 
-    function findfreqs_complex(num, den, n, kind, status) result(w)
-        complex(dp), intent(in) :: num(:) !! numerator polynomial or zeros
-        complex(dp), intent(in) :: den(:) !! denominator polynomial or poles
+    recursive function findfreqs_complex(num, den, n, kind, status) result(w)
+        !! n_num = size(num) >= 0.
+        !! n_den = size(den) >= 0.
+        !! For kind=ba, n_num >= 1 and n_den >= 1; the lengths are independent.
+        !! For kind=zp, independently sized zero/pole lists may be empty; n >= 1.
+        complex(dp), intent(in) :: num(:) !! shape (n_num); numerator polynomial or zeros
+        complex(dp), intent(in) :: den(:) !! shape (n_den); denominator polynomial or poles
         integer, intent(in) :: n !! number of logarithmic frequencies
         character(*), intent(in), optional :: kind !! 'ba' or 'zp'
         integer, intent(out), optional :: status !! zero on success
@@ -86,12 +94,15 @@ contains
     end function findfreqs_complex
 
     recursive pure logical function valid_complex(x) result(ok)
-        complex(dp), intent(in) :: x(:) !! finite complex-valued coefficients or roots
+        !! n_x = size(x) >= 0.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); finite complex-valued coefficients or roots
         ok = all(ieee_is_finite(real(x,dp))) .and. all(ieee_is_finite(aimag(x)))
     end function valid_complex
 
-    pure complex(dp) function eval_poly(a, s) result(y)
-        complex(dp), intent(in) :: a(:) !! descending polynomial coefficients
+    recursive pure complex(dp) function eval_poly(a, s) result(y)
+        !! n_a = size(a) >= 0.
+        !! n_a >= 1; evaluate descending coefficients by Horner recurrence.
+        complex(dp), intent(in) :: a(:) !! shape (n_a); descending polynomial coefficients
         complex(dp), intent(in) :: s !! polynomial argument
         integer :: i
         y = a(1)
@@ -100,11 +111,16 @@ contains
         end do
     end function eval_poly
 
-    function freqs_real(b, a, worn, w) result(out)
-        real(dp), intent(in) :: b(:) !! numerator coefficients, highest power first
-        real(dp), intent(in), optional :: a(:) !! denominator coefficients, default [1]
+    recursive function freqs_real(b, a, worn, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0 when present.
+        !! n_w = size(w) >= 0 when present.
+        !! n_b >= 1; n_a >= 1 when present, independently sized; absent a means [1].
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        real(dp), intent(in) :: b(:) !! shape (n_b); numerator coefficients, highest power first
+        real(dp), intent(in), optional :: a(:) !! shape (n_a); denominator coefficients, default [1]
         integer, intent(in), optional :: worn !! log-spaced frequency count, default 200
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies in rad/s
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies in rad/s
         type(frequency_response) :: out
         complex(dp), allocatable :: ac(:)
 
@@ -113,11 +129,16 @@ contains
         out = freqs_core(cmplx(b,0.0_dp,dp),ac,worn,w)
     end function freqs_real
 
-    function freqs_complex(b, a, worn, w) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator coefficients, highest power first
-        complex(dp), intent(in), optional :: a(:) !! denominator coefficients, default [1]
+    recursive function freqs_complex(b, a, worn, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0 when present.
+        !! n_w = size(w) >= 0 when present.
+        !! n_b >= 1; n_a >= 1 when present, independently sized; absent a means [1].
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator coefficients, highest power first
+        complex(dp), intent(in), optional :: a(:) !! shape (n_a); denominator coefficients, default [1]
         integer, intent(in), optional :: worn !! log-spaced frequency count, default 200
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies in rad/s
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies in rad/s
         type(frequency_response) :: out
         complex(dp), allocatable :: ac(:)
 
@@ -126,11 +147,16 @@ contains
         out = freqs_core(b,ac,worn,w)
     end function freqs_complex
 
-    function freqs_core(b, a, worn, w) result(out)
-        complex(dp), intent(in) :: b(:) !! numerator polynomial in descending powers
-        complex(dp), intent(in) :: a(:) !! denominator polynomial in descending powers
+    recursive function freqs_core(b, a, worn, w) result(out)
+        !! n_b = size(b) >= 0.
+        !! n_a = size(a) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! n_b >= 1; n_a >= 1 when present, independently sized; absent a means [1].
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: b(:) !! shape (n_b); numerator polynomial in descending powers
+        complex(dp), intent(in) :: a(:) !! shape (n_a); denominator polynomial in descending powers
         integer, intent(in), optional :: worn !! number of automatically chosen frequencies
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies
         type(frequency_response) :: out
         complex(dp), allocatable :: z(:), p(:)
         complex(dp) :: numerator, denominator, s
@@ -171,101 +197,137 @@ contains
         end do
     end function freqs_core
 
-    function freqs_zpk_real_gain(z, p, k, worn, w) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros of the analog transfer function
-        complex(dp), intent(in) :: p(:) !! poles of the analog transfer function
+    recursive function freqs_zpk_real_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: z(:) !! shape (n_z); zeros of the analog transfer function
+        complex(dp), intent(in) :: p(:) !! shape (n_p); poles of the analog transfer function
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! log-spaced frequency count, default 200
-        real(dp), intent(in), optional :: w(:) !! explicitly specified angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicitly specified angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(z,p,cmplx(k,0.0_dp,dp),worn,w)
     end function freqs_zpk_real_gain
 
-    function freqs_zpk_complex_gain(z, p, k, worn, w) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros of the analog transfer function
-        complex(dp), intent(in) :: p(:) !! poles of the analog transfer function
+    recursive function freqs_zpk_complex_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: z(:) !! shape (n_z); zeros of the analog transfer function
+        complex(dp), intent(in) :: p(:) !! shape (n_p); poles of the analog transfer function
         complex(dp), intent(in) :: k !! complex-valued scalar gain
         integer, intent(in), optional :: worn !! log-spaced frequency count, default 200
-        real(dp), intent(in), optional :: w(:) !! explicitly specified angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicitly specified angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(z,p,k,worn,w)
     end function freqs_zpk_complex_gain
 
-    function freqs_zpk_real_roots(z, p, k, worn, w) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function freqs_zpk_real_roots(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        real(dp), intent(in) :: z(:) !! shape (n_z); real zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real poles
         real(dp), intent(in) :: k !! real scalar gain
         integer, intent(in), optional :: worn !! log-spaced frequency count, default 200
-        real(dp), intent(in), optional :: w(:) !! explicitly specified angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicitly specified angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp), &
             cmplx(k,0.0_dp,dp),worn,w)
     end function freqs_zpk_real_roots
 
-    function freqs_zpk_real_roots_complex_gain(z, p, k, worn, w) result(out)
-        real(dp), intent(in) :: z(:) !! real zeros
-        real(dp), intent(in) :: p(:) !! real poles
+    recursive function freqs_zpk_real_roots_complex_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        real(dp), intent(in) :: z(:) !! shape (n_z); real zeros
+        real(dp), intent(in) :: p(:) !! shape (n_p); real poles
         complex(dp), intent(in) :: k !! complex-valued scalar gain
         integer, intent(in), optional :: worn !! log-spaced frequency count, default 200
-        real(dp), intent(in), optional :: w(:) !! explicitly specified angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicitly specified angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(cmplx(z,0.0_dp,dp),cmplx(p,0.0_dp,dp),k,worn,w)
     end function freqs_zpk_real_roots_complex_gain
 
-    function freqs_zpk_real_zeros_real_gain(z, p, k, worn, w) result(out)
-        real(dp), intent(in) :: z(:) !! filter zero locations
-        complex(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqs_zpk_real_zeros_real_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        real(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        complex(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! logarithmic grid count
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(cmplx(z,0.0_dp,dp),p,cmplx(k,0.0_dp,dp),worn,w)
     end function freqs_zpk_real_zeros_real_gain
 
-    function freqs_zpk_real_zeros_complex_gain(z, p, k, worn, w) result(out)
-        real(dp), intent(in) :: z(:) !! filter zero locations
-        complex(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqs_zpk_real_zeros_complex_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        real(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        complex(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         complex(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! logarithmic grid count
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(cmplx(z,0.0_dp,dp),p,k,worn,w)
     end function freqs_zpk_real_zeros_complex_gain
 
-    function freqs_zpk_real_poles_real_gain(z, p, k, worn, w) result(out)
-        complex(dp), intent(in) :: z(:) !! filter zero locations
-        real(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqs_zpk_real_poles_real_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        real(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         real(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! logarithmic grid count
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(z,cmplx(p,0.0_dp,dp),cmplx(k,0.0_dp,dp),worn,w)
     end function freqs_zpk_real_poles_real_gain
 
-    function freqs_zpk_real_poles_complex_gain(z, p, k, worn, w) result(out)
-        complex(dp), intent(in) :: z(:) !! filter zero locations
-        real(dp), intent(in) :: p(:) !! filter pole locations
+    recursive function freqs_zpk_real_poles_complex_gain(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: z(:) !! shape (n_z); filter zero locations
+        real(dp), intent(in) :: p(:) !! shape (n_p); filter pole locations
         complex(dp), intent(in) :: k !! scalar gain
         integer, intent(in), optional :: worn !! logarithmic grid count
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies
         type(frequency_response) :: out
 
         out = freqs_zpk_core(z,cmplx(p,0.0_dp,dp),k,worn,w)
     end function freqs_zpk_real_poles_complex_gain
 
-    function freqs_zpk_core(z, p, k, worn, w) result(out)
-        complex(dp), intent(in) :: z(:) !! zeros of numerator transfer polynomial
-        complex(dp), intent(in) :: p(:) !! poles of denominator transfer polynomial
+    recursive function freqs_zpk_core(z, p, k, worn, w) result(out)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n_w = size(w) >= 0 when present.
+        !! Explicit w may be empty; without w, worn >= 1 (default 200).
+        complex(dp), intent(in) :: z(:) !! shape (n_z); zeros of numerator transfer polynomial
+        complex(dp), intent(in) :: p(:) !! shape (n_p); poles of denominator transfer polynomial
         complex(dp), intent(in) :: k !! scalar transfer-function gain
         integer, intent(in), optional :: worn !! number of automatically chosen frequencies
-        real(dp), intent(in), optional :: w(:) !! explicit angular frequencies
+        real(dp), intent(in), optional :: w(:) !! shape (n_w); explicit angular frequencies
         type(frequency_response) :: out
         complex(dp) :: numerator, denominator, s
         integer :: i, j, n
@@ -305,11 +367,15 @@ contains
         end do
     end function freqs_zpk_core
 
-    subroutine choose_frequencies(z, p, n, frequencies, ok)
-        complex(dp), intent(in) :: z(:) !! zeros defining interesting frequency regions
-        complex(dp), intent(in) :: p(:) !! poles defining interesting frequency regions
+    recursive subroutine choose_frequencies(z, p, n, frequencies, ok)
+        !! n_z = size(z) >= 0.
+        !! n_p = size(p) >= 0.
+        !! n >= 1; allocate n frequencies on success. Empty root lists are allowed.
+        !! Do not use the returned grid when ok is false.
+        complex(dp), intent(in) :: z(:) !! shape (n_z); zeros defining interesting frequency regions
+        complex(dp), intent(in) :: p(:) !! shape (n_p); poles defining interesting frequency regions
         integer, intent(in) :: n !! number of logarithmically spaced frequencies
-        real(dp), allocatable, intent(out) :: frequencies(:) !! selected angular frequencies
+        real(dp), allocatable, intent(out) :: frequencies(:) !! allocated shape (n) on success; selected angular frequencies
         logical, intent(out) :: ok !! success if frequency grid can be determined
         complex(dp), allocatable :: chosen(:), poles(:)
         complex(dp) :: root
@@ -362,7 +428,7 @@ contains
         ok = all(ieee_is_finite(frequencies))
     end subroutine choose_frequencies
 
-    pure real(dp) function nearest_even(x) result(y)
+    recursive pure real(dp) function nearest_even(x) result(y)
         real(dp), intent(in) :: x !! logarithmic decade exponent
         integer :: low
         real(dp) :: delta
@@ -384,6 +450,7 @@ contains
         !! nc = size(c) >= 1. After leading zeros, degree is the remaining length minus one.
         !! Allocate degree roots; all-zero coefficients return an empty list with ok true.
         !! Empty c returns an empty list with ok false; failed estimates must not be used.
+        !! Nonfinite coefficients also return an empty list with ok false.
         complex(dp), intent(in) :: c(:) !! shape (nc); descending polynomial coefficients
         complex(dp), allocatable, intent(out) :: roots(:) !! allocated shape (degree); estimated roots
         logical, intent(out) :: ok !! true if all roots were resolved
@@ -394,6 +461,7 @@ contains
 
         ok = .false.
         allocate(roots(0))
+        if (.not. valid_complex(c)) return
         if (size(c) == 0) return
         istart = 1
         do while (istart <= size(c))

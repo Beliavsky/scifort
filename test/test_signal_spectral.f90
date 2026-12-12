@@ -109,8 +109,9 @@ program test_signal_spectral
     print '(a)', 'test_signal_spectral passed'
 contains
     subroutine close_real(actual,expected)
-        real(dp), intent(in) :: actual(:) !! actual values
-        real(dp), intent(in) :: expected(:) !! reference values
+        !! n = size(expected) >= 0; the two vectors must have matching lengths.
+        real(dp), intent(in) :: actual(:) !! shape (n); actual values
+        real(dp), intent(in) :: expected(:) !! shape (n); reference values
         if (size(actual) /= size(expected)) error stop 'spectral real length mismatch'
         if (any(abs(actual-expected)>2.0e-10_dp)) then
             print *, 'actual ', actual
@@ -119,8 +120,9 @@ contains
         end if
     end subroutine close_real
     subroutine close_complex(actual,expected)
-        complex(dp), intent(in) :: actual(:) !! actual spectrum
-        complex(dp), intent(in) :: expected(:) !! reference spectrum
+        !! n = size(expected) >= 0; the two vectors must have matching lengths.
+        complex(dp), intent(in) :: actual(:) !! shape (n); actual spectrum
+        complex(dp), intent(in) :: expected(:) !! shape (n); reference spectrum
         if (size(actual) /= size(expected)) error stop 'spectral complex length mismatch'
         if (any(abs(actual-expected)>2.0e-10_dp)) error stop 'spectral complex values mismatch'
     end subroutine close_complex

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3621,
+    "array_adapters": 3639,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4919,
-    "python": 4813,
+    "exports": 4937,
+    "python": 4831,
     "scalar": 1192
   },
   "procedures": [
@@ -28281,6 +28281,84 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_signal_analog_findfreqs_complex",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "findfreqs_complex",
+      "python": "signal_analog.findfreqs_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_findfreqs_real",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "findfreqs_real",
+      "python": "signal_analog.findfreqs_real"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_complex",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_complex",
+      "python": "signal_analog.freqs_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_real",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_real",
+      "python": "signal_analog.freqs_real"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_complex_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_complex_gain",
+      "python": "signal_analog.freqs_zpk_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_gain",
+      "python": "signal_analog.freqs_zpk_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_poles_complex_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_poles_complex_gain",
+      "python": "signal_analog.freqs_zpk_real_poles_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_poles_real_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_poles_real_gain",
+      "python": "signal_analog.freqs_zpk_real_poles_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_roots",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_roots",
+      "python": "signal_analog.freqs_zpk_real_roots"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_roots_complex_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_roots_complex_gain",
+      "python": "signal_analog.freqs_zpk_real_roots_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_zeros_complex_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_zeros_complex_gain",
+      "python": "signal_analog.freqs_zpk_real_zeros_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_freqs_zpk_real_zeros_real_gain",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "freqs_zpk_real_zeros_real_gain",
+      "python": "signal_analog.freqs_zpk_real_zeros_real_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_analog_polynomial_roots",
+      "module": "scifort_signal_analog_bridge",
+      "procedure": "polynomial_roots",
+      "python": "signal_analog.polynomial_roots"
+    },
+    {
       "array_adapter": "scifort_signal_analog_design_analog_iir",
       "module": "scifort_signal_analog_design_bridge",
       "procedure": "analog_iir",
@@ -28387,6 +28465,30 @@
       "module": "scifort_signal_bessel_design_bridge",
       "procedure": "bessel_vector",
       "python": "signal_bessel_design.bessel_vector"
+    },
+    {
+      "array_adapter": "scifort_signal_bilinear_bilinear_complex",
+      "module": "scifort_signal_bilinear_bridge",
+      "procedure": "bilinear_complex",
+      "python": "signal_bilinear.bilinear_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_bilinear_bilinear_real",
+      "module": "scifort_signal_bilinear_bridge",
+      "procedure": "bilinear_real",
+      "python": "signal_bilinear.bilinear_real"
+    },
+    {
+      "array_adapter": "scifort_signal_bilinear_bilinear_zpk_complex_gain",
+      "module": "scifort_signal_bilinear_bridge",
+      "procedure": "bilinear_zpk_complex_gain",
+      "python": "signal_bilinear.bilinear_zpk_complex_gain"
+    },
+    {
+      "array_adapter": "scifort_signal_bilinear_bilinear_zpk_real_gain",
+      "module": "scifort_signal_bilinear_bridge",
+      "procedure": "bilinear_zpk_real_gain",
+      "python": "signal_bilinear.bilinear_zpk_real_gain"
     },
     {
       "array_adapter": "scifort_signal_convolution2d_convolve2d_complex",
@@ -28831,6 +28933,12 @@
       "module": "scifort_signal_dpss_bridge",
       "procedure": "dpss_native_default",
       "python": "signal_dpss.dpss_native_default"
+    },
+    {
+      "array_adapter": "scifort_signal_ellipap_ellipap",
+      "module": "scifort_signal_ellipap_bridge",
+      "procedure": "ellipap",
+      "python": "signal_ellipap.ellipap"
     },
     {
       "array_adapter": "scifort_signal_elliptic_elliptic_analog_zpk",

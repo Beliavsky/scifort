@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_bilinear.f90",
+  "native_module": "scifort_signal_bilinear",
+  "module": "scifort_signal_bilinear_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "bilinear_real",
+      "target": "bilinear",
+      "description": "Forward native bilinear.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "real analog numerator, descending powers",
+        "a": "real analog denominator, descending powers",
+        "fs": "sampling rate in hertz (default 1)",
+        "out_b": "descending digital numerator coefficients",
+        "out_b_used1": "used result extent",
+        "out_a": "descending digital denominator coefficients",
+        "out_a_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bilinear_real",
+      "result_record": {
+        "source": "src/signal_frequency_transforms.f90",
+        "module": "scifort_signal_frequency_transforms",
+        "type": "analog_tf_transform_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bilinear_complex",
+      "target": "bilinear",
+      "description": "Forward native bilinear.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "a": [
+          "n_a1"
+        ],
+        "out_b": [
+          "n_out_b1"
+        ],
+        "out_a": [
+          "n_out_a1"
+        ]
+      },
+      "argument_docs": {
+        "b": "analog numerator, descending powers of s",
+        "a": "analog denominator, descending powers of s",
+        "fs": "sampling rate in hertz (default 1)",
+        "out_b": "descending digital numerator coefficients",
+        "out_b_used1": "used result extent",
+        "out_a": "descending digital denominator coefficients",
+        "out_a_used1": "used result extent",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bilinear_complex",
+      "result_record": {
+        "source": "src/signal_frequency_transforms.f90",
+        "module": "scifort_signal_frequency_transforms",
+        "type": "analog_tf_transform_result",
+        "status": "status",
+        "fields": {
+          "b": {
+            "argument": "out_b",
+            "sizes": [
+              "out_b_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "a": {
+            "argument": "out_a",
+            "sizes": [
+              "out_a_used1"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bilinear_zpk_real_gain",
+      "target": "bilinear_zpk",
+      "description": "Forward native bilinear_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "real analog gain",
+        "fs": "sampling rate in hertz",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "filter poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "multiplicative root-domain gain",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bilinear_zpk_real_gain",
+      "result_record": {
+        "source": "src/signal_frequency_transforms.f90",
+        "module": "scifort_signal_frequency_transforms",
+        "type": "analog_zpk_transform_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "bilinear_zpk_complex_gain",
+      "target": "bilinear_zpk",
+      "description": "Forward native bilinear_zpk.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "p": [
+          "n_p1"
+        ],
+        "out_zeros": [
+          "n_out_zeros1"
+        ],
+        "out_poles": [
+          "n_out_poles1"
+        ]
+      },
+      "argument_docs": {
+        "z": "analog zeros",
+        "p": "analog poles",
+        "k": "analog gain",
+        "fs": "sampling rate in hertz",
+        "out_zeros": "transmission zeros",
+        "out_zeros_used1": "used result extent",
+        "out_poles": "filter poles",
+        "out_poles_used1": "used result extent",
+        "out_gain": "multiplicative root-domain gain",
+        "status": "native status; 9 for invalid transport or result capacity"
+      },
+      "specific": "bilinear_zpk_complex_gain",
+      "result_record": {
+        "source": "src/signal_frequency_transforms.f90",
+        "module": "scifort_signal_frequency_transforms",
+        "type": "analog_zpk_transform_result",
+        "status": "status",
+        "fields": {
+          "zeros": {
+            "argument": "out_zeros",
+            "sizes": [
+              "out_zeros_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "poles": {
+            "argument": "out_poles",
+            "sizes": [
+              "out_poles_used1"
+            ],
+            "allow_unallocated": false
+          },
+          "gain": {
+            "argument": "out_gain",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_bilinear_bridge.f90"
+}

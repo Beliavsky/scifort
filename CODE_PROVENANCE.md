@@ -15642,3 +15642,27 @@ still perform the requested native polynomial-root operation. For mathematically
 real tf2sos coefficient inputs only, NumPy real_if_close with tol=1000 removes
 small root-solver imaginary residue; complex coefficient inputs retain their
 imaginary parts. See docs/filter_design_c_api.md for capacities and differences.
+
+## Analog response, bilinear and elliptic prototype interfaces
+
+The three new forwarding recipes and C/Python configurations are original
+SciFort MIT transport/integration work over src/signal_analog.f90,
+src/signal_bilinear.f90 and src/signal_ellipap.f90. Existing analog-frequency,
+polynomial-root, bilinear and elliptic provenance above remains authoritative.
+No external implementation, numerical coefficients or dependency is imported.
+The reusable generator emits the Fortran/C adapters and raw Python groups;
+project-specific aliases, capacity formulas and plotting hooks stay in SciFort.
+
+Provider/helper recursion attributes and shape comments change no numerical
+formula. The public polynomial_roots helper additionally rejects nonfinite
+coefficients before arithmetic, returning allocated empty roots and ok=false.
+Finite-input arithmetic, stopping rules, root ordering and the successful empty
+list convention for an all-zero polynomial are unchanged. The C interface
+preserves numerical ok separately from transport/capacity status. Existing
+native callers and dependent signal providers are covered by focused regressions.
+
+Tests invoke installed SciPy public APIs and the existing original SciFort root
+comparison helper. They copy no SciPy algorithm. A genuinely complex bilinear
+TF is checked through the defining s=2*fs*(z-1)/(z+1) response identity, while
+native/C root values and failure flags are compared directly under floating-
+point traps. See docs/analog_response_c_api.md for shape and compatibility limits.

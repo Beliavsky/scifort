@@ -1,6 +1,6 @@
 # Generated filter-design interfaces
 
-Ten configured providers expose 103 C symbols and raw NumPy/ctypes methods:
+Thirteen configured providers expose 121 C symbols and raw NumPy/ctypes methods:
 
 | Python group | Methods | Coverage |
 | --- | ---: | --- |
@@ -14,13 +14,18 @@ Ten configured providers expose 103 C symbols and raw NumPy/ctypes methods:
 | `signal_analog_sos` | 6 | Analog root/SOS design, conversion and response |
 | `signal_elliptic` | 3 | Complete elliptic integrals and analog elliptic roots |
 | `signal_zpk_design` | 1 | Analog/digital IIR design retaining roots directly |
+| `signal_analog` | 13 | Analog TF/ZPK responses, frequency grids and polynomial roots |
+| `signal_bilinear` | 4 | Real/complex bilinear TF and ZPK maps |
+| `signal_ellipap` | 1 | Normalized elliptic analog prototype |
 
 The reusable generator creates native forwarding bridges and explicit-shape C
 adapters from [forwarding recipes](../bindings/cabi_config/forwarding) and
 [C policies](../bindings/cabi_config). Numerical algorithms stay native.
 These raw Python groups preserve native names, defaults, status codes and records.
-The 49 convenience methods under `api.signal` choose capacities, validate Python inputs
+The 56 convenience methods under `api.signal` choose capacities, validate Python inputs
 and return cropped, independently owned arrays or tuples.
+The [analog-response guide](analog_response_c_api.md) describes analog grids,
+bilinear maps, elliptic prototypes and the separate polynomial-root success flag.
 
 ## Python convenience methods
 
@@ -135,8 +140,11 @@ flags, string enumerations and shapes:
 - [Analog SOS](signal_analog_sos_shapes.md)
 - [Elliptic helpers](signal_elliptic_shapes.md)
 - [Root-preserving design](signal_zpk_design_shapes.md)
+- [Analog responses and roots](signal_analog_shapes.md)
+- [Bilinear maps](signal_bilinear_shapes.md)
+- [Elliptic prototype](signal_ellipap_shapes.md)
 
-The production integration tests cover all 103 methods against public SciPy
+The production integration tests cover all 121 methods against public SciPy
 outputs, independent threads, empty arrays, optional fields, invalid inputs,
 capacities, band filters, NumPy layouts and strict C11/C++11 clients. Reference
 tests call installed SciPy; they copy no SciPy numerical implementation.

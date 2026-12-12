@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4919 |
+| exports | 4937 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3621 |
+| array_adapters | 3639 |
 | elementwise | 1192 |
-| python | 4813 |
+| python | 4831 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4036,6 +4036,19 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_pdf | scifort_semicircular_pdf_f64 | scifort_semicircular_pdf_vec_f64 |  | scifort_semicircular_pdf_elementwise_f64 | semicircular.pdf |
 | scifort_semicircular_probability_bridge | semicircular_ppf | scifort_semicircular_ppf_f64 | scifort_semicircular_ppf_vec_f64 |  | scifort_semicircular_ppf_elementwise_f64 | semicircular.ppf |
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
+| scifort_signal_analog_bridge | findfreqs_complex |  |  | scifort_signal_analog_findfreqs_complex |  | signal_analog.findfreqs_complex |
+| scifort_signal_analog_bridge | findfreqs_real |  |  | scifort_signal_analog_findfreqs_real |  | signal_analog.findfreqs_real |
+| scifort_signal_analog_bridge | freqs_complex |  |  | scifort_signal_analog_freqs_complex |  | signal_analog.freqs_complex |
+| scifort_signal_analog_bridge | freqs_real |  |  | scifort_signal_analog_freqs_real |  | signal_analog.freqs_real |
+| scifort_signal_analog_bridge | freqs_zpk_complex_gain |  |  | scifort_signal_analog_freqs_zpk_complex_gain |  | signal_analog.freqs_zpk_complex_gain |
+| scifort_signal_analog_bridge | freqs_zpk_real_gain |  |  | scifort_signal_analog_freqs_zpk_real_gain |  | signal_analog.freqs_zpk_real_gain |
+| scifort_signal_analog_bridge | freqs_zpk_real_poles_complex_gain |  |  | scifort_signal_analog_freqs_zpk_real_poles_complex_gain |  | signal_analog.freqs_zpk_real_poles_complex_gain |
+| scifort_signal_analog_bridge | freqs_zpk_real_poles_real_gain |  |  | scifort_signal_analog_freqs_zpk_real_poles_real_gain |  | signal_analog.freqs_zpk_real_poles_real_gain |
+| scifort_signal_analog_bridge | freqs_zpk_real_roots |  |  | scifort_signal_analog_freqs_zpk_real_roots |  | signal_analog.freqs_zpk_real_roots |
+| scifort_signal_analog_bridge | freqs_zpk_real_roots_complex_gain |  |  | scifort_signal_analog_freqs_zpk_real_roots_complex_gain |  | signal_analog.freqs_zpk_real_roots_complex_gain |
+| scifort_signal_analog_bridge | freqs_zpk_real_zeros_complex_gain |  |  | scifort_signal_analog_freqs_zpk_real_zeros_complex_gain |  | signal_analog.freqs_zpk_real_zeros_complex_gain |
+| scifort_signal_analog_bridge | freqs_zpk_real_zeros_real_gain |  |  | scifort_signal_analog_freqs_zpk_real_zeros_real_gain |  | signal_analog.freqs_zpk_real_zeros_real_gain |
+| scifort_signal_analog_bridge | polynomial_roots |  |  | scifort_signal_analog_polynomial_roots |  | signal_analog.polynomial_roots |
 | scifort_signal_analog_design_bridge | analog_iir |  |  | scifort_signal_analog_design_analog_iir |  | signal_analog_design.analog_iir |
 | scifort_signal_analog_prototypes_bridge | besselap |  |  | scifort_signal_analog_prototypes_besselap |  | signal_analog_prototypes.besselap |
 | scifort_signal_analog_prototypes_bridge | buttap |  |  | scifort_signal_analog_prototypes_buttap |  | signal_analog_prototypes.buttap |
@@ -4054,6 +4067,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_analytic_nd_bridge | hilbert_into |  |  | scifort_signal_analytic_nd_hilbert_into |  | signal_analytic_nd.hilbert_into |
 | scifort_signal_bessel_design_bridge | bessel_scalar |  |  | scifort_signal_bessel_design_bessel_scalar |  | signal_bessel_design.bessel_scalar |
 | scifort_signal_bessel_design_bridge | bessel_vector |  |  | scifort_signal_bessel_design_bessel_vector |  | signal_bessel_design.bessel_vector |
+| scifort_signal_bilinear_bridge | bilinear_complex |  |  | scifort_signal_bilinear_bilinear_complex |  | signal_bilinear.bilinear_complex |
+| scifort_signal_bilinear_bridge | bilinear_real |  |  | scifort_signal_bilinear_bilinear_real |  | signal_bilinear.bilinear_real |
+| scifort_signal_bilinear_bridge | bilinear_zpk_complex_gain |  |  | scifort_signal_bilinear_bilinear_zpk_complex_gain |  | signal_bilinear.bilinear_zpk_complex_gain |
+| scifort_signal_bilinear_bridge | bilinear_zpk_real_gain |  |  | scifort_signal_bilinear_bilinear_zpk_real_gain |  | signal_bilinear.bilinear_zpk_real_gain |
 | scifort_signal_convolution2d_bridge | convolve2d_complex |  |  | scifort_signal_convolution2d_convolve2d_complex |  | signal_convolution2d.convolve2d_complex |
 | scifort_signal_convolution2d_bridge | convolve2d_complex_real |  |  | scifort_signal_convolution2d_convolve2d_complex_real |  | signal_convolution2d.convolve2d_complex_real |
 | scifort_signal_convolution2d_bridge | convolve2d_real |  |  | scifort_signal_convolution2d_convolve2d_real |  | signal_convolution2d.convolve2d_real |
@@ -4128,6 +4145,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_detrending_bridge | detrend_real_3d |  |  | scifort_signal_detrending_detrend_real_3d |  | signal_detrending.detrend_real_3d |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_ellipap_bridge | ellipap |  |  | scifort_signal_ellipap_ellipap |  | signal_ellipap.ellipap |
 | scifort_signal_elliptic_bridge | elliptic_analog_zpk |  |  | scifort_signal_elliptic_elliptic_analog_zpk |  | signal_elliptic.elliptic_analog_zpk |
 | scifort_signal_elliptic_bridge | elliptic_k |  |  | scifort_signal_elliptic_elliptic_k |  | signal_elliptic.elliptic_k |
 | scifort_signal_elliptic_bridge | elliptic_k_complement |  |  | scifort_signal_elliptic_elliptic_k_complement |  | signal_elliptic.elliptic_k_complement |
