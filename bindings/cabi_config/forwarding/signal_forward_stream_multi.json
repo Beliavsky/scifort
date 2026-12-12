@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_stream_multi.f90",
+  "native_module": "scifort_signal_stream_multi",
+  "module": "scifort_signal_forward_stream_multi_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
+  "entries": [
+    {
+      "name": "initialize",
+      "target": "stft_stream_multi_init",
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "description": "Forward native stft_stream_multi_init.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "nchannels": "positive fixed channel count",
+        "nperseg": "positive analysis/synthesis window length",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "fs": "positive sample rate; absence preserves native default",
+        "window": "named window; excludes explicit samples",
+        "noverlap": "nonnegative overlap smaller than window",
+        "nfft": "positive transform length",
+        "detrend": "native constant/linear/none mode",
+        "boundary": "native extension/removal option",
+        "padded": "append a final partial analysis frame",
+        "scaling": "native spectrum/psd or density/spectrum selection",
+        "window_values": "explicit periodic window samples",
+        "input_complex": "select complex input chunks when true",
+        "return_onesided": "one-sided real analysis when true"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "initialize_spectrogram",
+      "target": "spectrogram_stream_multi_init",
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "description": "Forward native spectrogram_stream_multi_init.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "nchannels": "positive fixed channel count",
+        "nperseg": "positive analysis/synthesis window length",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "fs": "positive sample rate; absence preserves native default",
+        "window": "named window; excludes explicit samples",
+        "noverlap": "nonnegative overlap smaller than window",
+        "nfft": "positive transform length",
+        "detrend": "native constant/linear/none mode",
+        "scaling": "native spectrum/psd or density/spectrum selection",
+        "window_values": "explicit periodic window samples",
+        "input_complex": "select complex input chunks when true",
+        "return_onesided": "one-sided real analysis when true"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "frequency_grid",
+      "target": "stft_stream_multi_frequencies",
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ]
+      },
+      "description": "Forward native stft_stream_multi_frequencies.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "frequencies": "frequency-grid capacity",
+        "frequencies_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "frequencies": {
+          "sizes": [
+            "frequencies_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "push_real",
+      "target": "stft_stream_multi_push",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2",
+          "values_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native stft_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "values": "frame buffer",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "values_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      },
+      "specific": "forward_push_real",
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2",
+            "values_used3"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "push_complex",
+      "target": "stft_stream_multi_push",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2",
+          "values_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native stft_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "values": "frame buffer",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "values_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      },
+      "specific": "forward_push_complex",
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2",
+            "values_used3"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "target": "stft_stream_multi_finish",
+      "shapes": {
+        "values": [
+          "values_capacity1",
+          "values_capacity2",
+          "values_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native stft_stream_multi_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "values": "frame buffer",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "values_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      },
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1",
+            "values_used2",
+            "values_used3"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "spectrogram_push_real",
+      "target": "spectrogram_stream_multi_push",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2",
+          "power_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native spectrogram_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "power": "power buffer",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "power_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      },
+      "specific": "spectrogram_push_real",
+      "output_capacity": {
+        "power": {
+          "sizes": [
+            "power_used1",
+            "power_used2",
+            "power_used3"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "spectrogram_push_complex",
+      "target": "spectrogram_stream_multi_push",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2",
+          "power_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native spectrogram_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "power": "power buffer",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "power_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      },
+      "specific": "spectrogram_push_complex",
+      "output_capacity": {
+        "power": {
+          "sizes": [
+            "power_used1",
+            "power_used2",
+            "power_used3"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "spectrogram_finish",
+      "target": "spectrogram_stream_multi_finish",
+      "shapes": {
+        "power": [
+          "power_capacity1",
+          "power_capacity2",
+          "power_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native spectrogram_stream_multi_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "power": "power buffer",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "power_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "forward_stream_multi",
+          "access": "transactional"
+        }
+      },
+      "output_capacity": {
+        "power": {
+          "sizes": [
+            "power_used1",
+            "power_used2",
+            "power_used3"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "owned_types": {
+    "forward_stream_multi": {
+      "source": "src/signal_stream_multi.f90",
+      "module": "scifort_signal_stream_multi",
+      "type": "stft_stream_multi",
+      "create": "create",
+      "destroy": "destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/signal_stft_stream.f90",
+          "module": "scifort_signal_stft_stream",
+          "type": "stft_stream"
+        },
+        {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "type": "fft_plan"
+        }
+      ]
+    }
+  }
+}

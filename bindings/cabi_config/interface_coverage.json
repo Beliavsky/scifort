@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3077,
+    "array_adapters": 3113,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4375,
-    "python": 4269,
+    "exports": 4411,
+    "python": 4305,
     "scalar": 1192
   },
   "procedures": [
@@ -28293,6 +28293,138 @@
       "python": "signal_dpss.dpss_native_default"
     },
     {
+      "array_adapter": "scifort_signal_forward_stream_create",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "create",
+      "python": "signal_forward_stream.create"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_destroy",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "destroy",
+      "python": "signal_forward_stream.destroy"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_finish",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "finish",
+      "python": "signal_forward_stream.finish"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_frequency_grid",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "frequency_grid",
+      "python": "signal_forward_stream.frequency_grid"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_initialize",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "initialize",
+      "python": "signal_forward_stream.initialize"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_initialize_spectrogram",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "initialize_spectrogram",
+      "python": "signal_forward_stream.initialize_spectrogram"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_push_complex",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "push_complex",
+      "python": "signal_forward_stream.push_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_push_real",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "push_real",
+      "python": "signal_forward_stream.push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_spectrogram_finish",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "spectrogram_finish",
+      "python": "signal_forward_stream.spectrogram_finish"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_spectrogram_push_complex",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "spectrogram_push_complex",
+      "python": "signal_forward_stream.spectrogram_push_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_spectrogram_push_real",
+      "module": "scifort_signal_forward_stream_bridge",
+      "procedure": "spectrogram_push_real",
+      "python": "signal_forward_stream.spectrogram_push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_create",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "create",
+      "python": "signal_forward_stream_multi.create"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_destroy",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "destroy",
+      "python": "signal_forward_stream_multi.destroy"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_finish",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "finish",
+      "python": "signal_forward_stream_multi.finish"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_frequency_grid",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "frequency_grid",
+      "python": "signal_forward_stream_multi.frequency_grid"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_initialize",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "initialize",
+      "python": "signal_forward_stream_multi.initialize"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_initialize_spectrogram",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "initialize_spectrogram",
+      "python": "signal_forward_stream_multi.initialize_spectrogram"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_push_complex",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "push_complex",
+      "python": "signal_forward_stream_multi.push_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_push_real",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "push_real",
+      "python": "signal_forward_stream_multi.push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_spectrogram_finish",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "spectrogram_finish",
+      "python": "signal_forward_stream_multi.spectrogram_finish"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_spectrogram_push_complex",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "spectrogram_push_complex",
+      "python": "signal_forward_stream_multi.spectrogram_push_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_forward_stream_multi_spectrogram_push_real",
+      "module": "scifort_signal_forward_stream_multi_bridge",
+      "procedure": "spectrogram_push_real",
+      "python": "signal_forward_stream_multi.spectrogram_push_real"
+    },
+    {
       "array_adapter": "scifort_signal_inverse_stft_istft_complex",
       "module": "scifort_signal_inverse_stft_bridge",
       "procedure": "istft_complex",
@@ -28315,6 +28447,90 @@
       "module": "scifort_signal_inverse_stft_nd_bridge",
       "procedure": "istft_into_real",
       "python": "signal_inverse_stft_nd.istft_into_real"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_create",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "create",
+      "python": "signal_inverse_stream.create"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_destroy",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "destroy",
+      "python": "signal_inverse_stream.destroy"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_finish_complex",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "finish_complex",
+      "python": "signal_inverse_stream.finish_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_finish_real",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "finish_real",
+      "python": "signal_inverse_stream.finish_real"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_initialize",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "initialize",
+      "python": "signal_inverse_stream.initialize"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_push_complex",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "push_complex",
+      "python": "signal_inverse_stream.push_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_push_real",
+      "module": "scifort_signal_inverse_stream_bridge",
+      "procedure": "push_real",
+      "python": "signal_inverse_stream.push_real"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_create",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "create",
+      "python": "signal_inverse_stream_multi.create"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_destroy",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "destroy",
+      "python": "signal_inverse_stream_multi.destroy"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_finish_complex",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "finish_complex",
+      "python": "signal_inverse_stream_multi.finish_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_finish_real",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "finish_real",
+      "python": "signal_inverse_stream_multi.finish_real"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_initialize",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "initialize",
+      "python": "signal_inverse_stream_multi.initialize"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_push_complex",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "push_complex",
+      "python": "signal_inverse_stream_multi.push_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stream_multi_push_real",
+      "module": "scifort_signal_inverse_stream_multi_bridge",
+      "procedure": "push_real",
+      "python": "signal_inverse_stream_multi.push_real"
     },
     {
       "array_adapter": "scifort_signal_overlap_checks_check_cola_named",

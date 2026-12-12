@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4375 |
+| exports | 4411 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3077 |
+| array_adapters | 3113 |
 | elementwise | 1192 |
-| python | 4269 |
+| python | 4305 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4038,10 +4038,46 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_forward_stream_bridge | create |  |  | scifort_signal_forward_stream_create |  | signal_forward_stream.create |
+| scifort_signal_forward_stream_bridge | destroy |  |  | scifort_signal_forward_stream_destroy |  | signal_forward_stream.destroy |
+| scifort_signal_forward_stream_bridge | finish |  |  | scifort_signal_forward_stream_finish |  | signal_forward_stream.finish |
+| scifort_signal_forward_stream_bridge | frequency_grid |  |  | scifort_signal_forward_stream_frequency_grid |  | signal_forward_stream.frequency_grid |
+| scifort_signal_forward_stream_bridge | initialize |  |  | scifort_signal_forward_stream_initialize |  | signal_forward_stream.initialize |
+| scifort_signal_forward_stream_bridge | initialize_spectrogram |  |  | scifort_signal_forward_stream_initialize_spectrogram |  | signal_forward_stream.initialize_spectrogram |
+| scifort_signal_forward_stream_bridge | push_complex |  |  | scifort_signal_forward_stream_push_complex |  | signal_forward_stream.push_complex |
+| scifort_signal_forward_stream_bridge | push_real |  |  | scifort_signal_forward_stream_push_real |  | signal_forward_stream.push_real |
+| scifort_signal_forward_stream_bridge | spectrogram_finish |  |  | scifort_signal_forward_stream_spectrogram_finish |  | signal_forward_stream.spectrogram_finish |
+| scifort_signal_forward_stream_bridge | spectrogram_push_complex |  |  | scifort_signal_forward_stream_spectrogram_push_complex |  | signal_forward_stream.spectrogram_push_complex |
+| scifort_signal_forward_stream_bridge | spectrogram_push_real |  |  | scifort_signal_forward_stream_spectrogram_push_real |  | signal_forward_stream.spectrogram_push_real |
+| scifort_signal_forward_stream_multi_bridge | create |  |  | scifort_signal_forward_stream_multi_create |  | signal_forward_stream_multi.create |
+| scifort_signal_forward_stream_multi_bridge | destroy |  |  | scifort_signal_forward_stream_multi_destroy |  | signal_forward_stream_multi.destroy |
+| scifort_signal_forward_stream_multi_bridge | finish |  |  | scifort_signal_forward_stream_multi_finish |  | signal_forward_stream_multi.finish |
+| scifort_signal_forward_stream_multi_bridge | frequency_grid |  |  | scifort_signal_forward_stream_multi_frequency_grid |  | signal_forward_stream_multi.frequency_grid |
+| scifort_signal_forward_stream_multi_bridge | initialize |  |  | scifort_signal_forward_stream_multi_initialize |  | signal_forward_stream_multi.initialize |
+| scifort_signal_forward_stream_multi_bridge | initialize_spectrogram |  |  | scifort_signal_forward_stream_multi_initialize_spectrogram |  | signal_forward_stream_multi.initialize_spectrogram |
+| scifort_signal_forward_stream_multi_bridge | push_complex |  |  | scifort_signal_forward_stream_multi_push_complex |  | signal_forward_stream_multi.push_complex |
+| scifort_signal_forward_stream_multi_bridge | push_real |  |  | scifort_signal_forward_stream_multi_push_real |  | signal_forward_stream_multi.push_real |
+| scifort_signal_forward_stream_multi_bridge | spectrogram_finish |  |  | scifort_signal_forward_stream_multi_spectrogram_finish |  | signal_forward_stream_multi.spectrogram_finish |
+| scifort_signal_forward_stream_multi_bridge | spectrogram_push_complex |  |  | scifort_signal_forward_stream_multi_spectrogram_push_complex |  | signal_forward_stream_multi.spectrogram_push_complex |
+| scifort_signal_forward_stream_multi_bridge | spectrogram_push_real |  |  | scifort_signal_forward_stream_multi_spectrogram_push_real |  | signal_forward_stream_multi.spectrogram_push_real |
 | scifort_signal_inverse_stft_bridge | istft_complex |  |  | scifort_signal_inverse_stft_istft_complex |  | signal_inverse_stft.istft_complex |
 | scifort_signal_inverse_stft_bridge | istft_real |  |  | scifort_signal_inverse_stft_istft_real |  | signal_inverse_stft.istft_real |
 | scifort_signal_inverse_stft_nd_bridge | istft_into_complex |  |  | scifort_signal_inverse_stft_nd_istft_into_complex |  | signal_inverse_stft_nd.istft_into_complex |
 | scifort_signal_inverse_stft_nd_bridge | istft_into_real |  |  | scifort_signal_inverse_stft_nd_istft_into_real |  | signal_inverse_stft_nd.istft_into_real |
+| scifort_signal_inverse_stream_bridge | create |  |  | scifort_signal_inverse_stream_create |  | signal_inverse_stream.create |
+| scifort_signal_inverse_stream_bridge | destroy |  |  | scifort_signal_inverse_stream_destroy |  | signal_inverse_stream.destroy |
+| scifort_signal_inverse_stream_bridge | finish_complex |  |  | scifort_signal_inverse_stream_finish_complex |  | signal_inverse_stream.finish_complex |
+| scifort_signal_inverse_stream_bridge | finish_real |  |  | scifort_signal_inverse_stream_finish_real |  | signal_inverse_stream.finish_real |
+| scifort_signal_inverse_stream_bridge | initialize |  |  | scifort_signal_inverse_stream_initialize |  | signal_inverse_stream.initialize |
+| scifort_signal_inverse_stream_bridge | push_complex |  |  | scifort_signal_inverse_stream_push_complex |  | signal_inverse_stream.push_complex |
+| scifort_signal_inverse_stream_bridge | push_real |  |  | scifort_signal_inverse_stream_push_real |  | signal_inverse_stream.push_real |
+| scifort_signal_inverse_stream_multi_bridge | create |  |  | scifort_signal_inverse_stream_multi_create |  | signal_inverse_stream_multi.create |
+| scifort_signal_inverse_stream_multi_bridge | destroy |  |  | scifort_signal_inverse_stream_multi_destroy |  | signal_inverse_stream_multi.destroy |
+| scifort_signal_inverse_stream_multi_bridge | finish_complex |  |  | scifort_signal_inverse_stream_multi_finish_complex |  | signal_inverse_stream_multi.finish_complex |
+| scifort_signal_inverse_stream_multi_bridge | finish_real |  |  | scifort_signal_inverse_stream_multi_finish_real |  | signal_inverse_stream_multi.finish_real |
+| scifort_signal_inverse_stream_multi_bridge | initialize |  |  | scifort_signal_inverse_stream_multi_initialize |  | signal_inverse_stream_multi.initialize |
+| scifort_signal_inverse_stream_multi_bridge | push_complex |  |  | scifort_signal_inverse_stream_multi_push_complex |  | signal_inverse_stream_multi.push_complex |
+| scifort_signal_inverse_stream_multi_bridge | push_real |  |  | scifort_signal_inverse_stream_multi_push_real |  | signal_inverse_stream_multi.push_real |
 | scifort_signal_overlap_checks_bridge | check_cola_named |  |  | scifort_signal_overlap_checks_check_cola_named |  | signal_overlap_checks.check_cola_named |
 | scifort_signal_overlap_checks_bridge | check_cola_values |  |  | scifort_signal_overlap_checks_check_cola_values |  | signal_overlap_checks.check_cola_values |
 | scifort_signal_overlap_checks_bridge | check_nola_named |  |  | scifort_signal_overlap_checks_check_nola_named |  | signal_overlap_checks.check_nola_named |

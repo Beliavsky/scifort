@@ -580,5 +580,9 @@
   "signal_timefreq_nd.json",
   "signal_inverse_stft.json",
   "signal_overlap_checks.json",
-  "signal_inverse_stft_nd.json"
+  "signal_inverse_stft_nd.json",
+  "signal_forward_stream.json",
+  "signal_inverse_stream.json",
+  "signal_forward_stream_multi.json",
+  "signal_inverse_stream_multi.json"
 ]

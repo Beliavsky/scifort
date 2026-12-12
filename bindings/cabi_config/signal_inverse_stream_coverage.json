@@ -1,0 +1,504 @@
+{
+  "generated_symbol_count": 7,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "status",
+        "times",
+        "samples_used1",
+        "times_used1",
+        "native_status"
+      ],
+      "complex_arrays": {
+        "samples": "interleaved_f64"
+      },
+      "dimension_order": [
+        "samples_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "samples_capacity1": 0,
+        "times_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "finish_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "samples_capacity1": {
+            "argument": "samples",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_finish_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "status",
+        "times",
+        "samples_used1",
+        "times_used1",
+        "native_status"
+      ],
+      "dimension_order": [
+        "samples_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "samples_capacity1": 0,
+        "times_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "finish_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "samples_capacity1": {
+            "argument": "samples",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_finish_real"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "nfreq",
+        "status",
+        "has_fs",
+        "fs",
+        "has_window",
+        "window",
+        "has_nperseg",
+        "nperseg",
+        "has_noverlap",
+        "noverlap",
+        "has_nfft",
+        "nfft",
+        "has_boundary",
+        "boundary",
+        "has_scaling",
+        "scaling",
+        "has_window_values",
+        "window_values",
+        "has_input_onesided",
+        "input_onesided"
+      ],
+      "character_inputs": {
+        "scaling": {
+          "psd": 1,
+          "spectrum": 0
+        },
+        "window": {
+          "bart": 15,
+          "barthann": 37,
+          "bartlett": 14,
+          "bkh": 33,
+          "black": 12,
+          "blackharr": 32,
+          "blackman": 11,
+          "blackmanharris": 31,
+          "blk": 13,
+          "bman": 29,
+          "bmn": 30,
+          "bohman": 28,
+          "box": 4,
+          "boxcar": 0,
+          "brt": 16,
+          "brthan": 38,
+          "bth": 39,
+          "cheb": 58,
+          "chebwin": 57,
+          "cosine": 40,
+          "dpss": 66,
+          "exponential": 44,
+          "flat": 20,
+          "flattop": 19,
+          "flt": 21,
+          "gauss": 47,
+          "gaussian": 46,
+          "general cosine": 65,
+          "general gauss": 52,
+          "general hamming": 56,
+          "general_cosine": 64,
+          "general_gauss": 53,
+          "general_gaussian": 51,
+          "general_hamming": 55,
+          "ggs": 54,
+          "gss": 48,
+          "halfcosine": 41,
+          "ham": 10,
+          "hamm": 9,
+          "hamming": 8,
+          "han": 7,
+          "hann": 5,
+          "hanning": 6,
+          "kaiser": 49,
+          "kaiser bessel derived": 62,
+          "kaiser_bessel_derived": 61,
+          "kbd": 63,
+          "ksr": 50,
+          "lanczos": 42,
+          "nut": 36,
+          "nutl": 35,
+          "nuttall": 34,
+          "ones": 2,
+          "par": 27,
+          "parz": 26,
+          "parzen": 25,
+          "poisson": 45,
+          "rect": 3,
+          "rectangular": 1,
+          "sinc": 43,
+          "slepian": 67,
+          "taylor": 59,
+          "taylorwin": 60,
+          "tri": 24,
+          "triang": 22,
+          "triangle": 23,
+          "tuk": 18,
+          "tukey": 17
+        }
+      },
+      "dimension_order": [
+        "n_window_values1"
+      ],
+      "dimensions": {
+        "n_window_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "boundary": {
+          "false": 0,
+          "true": 1
+        },
+        "input_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_arrays": {
+        "window_values": "has_window_values"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary": "has_boundary",
+        "fs": "has_fs",
+        "input_onesided": "has_input_onesided",
+        "nfft": "has_nfft",
+        "noverlap": "has_noverlap",
+        "nperseg": "has_nperseg",
+        "scaling": "has_scaling",
+        "window": "has_window"
+      },
+      "procedure": "initialize",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_window_values1": {
+            "argument": "window_values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_window_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_initialize"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "frame",
+        "samples",
+        "status",
+        "times",
+        "samples_used1",
+        "times_used1",
+        "native_status"
+      ],
+      "complex_arrays": {
+        "frame": "interleaved_f64",
+        "samples": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_frame1",
+        "samples_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "n_frame1": 0,
+        "samples_capacity1": 0,
+        "times_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "push_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_frame1": {
+            "argument": "frame",
+            "axis": 1
+          },
+          "samples_capacity1": {
+            "argument": "samples",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_frame1": 0,
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frame": [
+          "n_frame1"
+        ],
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_push_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "frame",
+        "samples",
+        "status",
+        "times",
+        "samples_used1",
+        "times_used1",
+        "native_status"
+      ],
+      "complex_arrays": {
+        "frame": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_frame1",
+        "samples_capacity1",
+        "times_capacity1"
+      ],
+      "dimensions": {
+        "n_frame1": 0,
+        "samples_capacity1": 0,
+        "times_capacity1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_signal_inverse_stream_destroy",
+          "type": "inverse_stream"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "push_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_frame1": {
+            "argument": "frame",
+            "axis": 1
+          },
+          "samples_capacity1": {
+            "argument": "samples",
+            "axis": 1
+          },
+          "times_capacity1": {
+            "argument": "times",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_frame1": 0,
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "frame": [
+          "n_frame1"
+        ],
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_signal_inverse_stream_push_real"
+      ]
+    }
+  ],
+  "public_api_count": 7,
+  "source": "src/c_api/generated/signal_inverse_stream_bridge.f90",
+  "source_sha256": "10476516ca46810dae1c6d7f4e54cc632e96a05452607be49e191e8a3a0c68c1"
+}

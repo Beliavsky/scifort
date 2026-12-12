@@ -37,8 +37,13 @@ module scifort_signal_istft_stream
 
 contains
 
-    subroutine istft_stream_init(state, nfreq, status, fs, window, nperseg, noverlap, &
+    recursive subroutine istft_stream_init(state, nfreq, status, fs, window, nperseg, noverlap, &
         nfft, boundary, scaling, window_values, input_onesided)
+        !! Initialize the stream without changing it on invalid configuration.
+        !! The effective window length nw must be positive; window_values, when
+        !! present, has nw entries and excludes the named window.
+        !! nw = nperseg when present, otherwise max(1,2*(nfreq-1)) for
+        !! one-sided input or nfreq for two-sided input.
         type(istft_stream), intent(inout) :: state !! streaming reconstruction state
         integer, intent(in) :: nfreq !! number of input STFT frequency bins
         integer, intent(out) :: status !! invalid parameters or success
@@ -49,7 +54,7 @@ contains
         integer, intent(in), optional :: nfft !! FFT length, inferred if absent
         logical, intent(in), optional :: boundary !! discard padded edges, default true
         character(*), intent(in), optional :: scaling !! spectrum or psd
-        real(dp), intent(in), optional :: window_values(:) !! explicit synthesis window
+        real(dp), intent(in), optional :: window_values(:) !! shape (nw); explicit periodic window samples
         logical, intent(in), optional :: input_onesided !! one-sided input, default true
         type(istft_stream) :: trial
         integer :: default_nfft, nw, nf, no, ierr
@@ -133,11 +138,15 @@ contains
         status = istft_status_success
     end subroutine istft_stream_init
 
-    subroutine stream_frame(state, frame, samples, times, status)
+    recursive subroutine stream_frame(state, frame, samples, times, status)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream), intent(inout) :: state !! previously initialized state
-        complex(dp), intent(in) :: frame(:) !! one frequency-domain frame
-        complex(dp), allocatable, intent(out) :: samples(:) !! completed reconstructed samples
-        real(dp), allocatable, intent(out) :: times(:) !! completed sample time coordinates
+        complex(dp), intent(in) :: frame(:) !! shape (nf); one frequency-domain frame
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
+        real(dp), allocatable, intent(out) :: times(:) !! shape (ns); sample times in seconds
         integer, intent(out) :: status !! success, noninvertible, or invalid input
         integer :: k, idx, start, emit_end, j, i, n
 
@@ -175,12 +184,15 @@ contains
         if (state%noninvertible) status = istft_status_noninvertible
     end subroutine stream_frame
 
-    subroutine collect(state, clear_end, keep_end, samples, times)
+    recursive subroutine collect(state, clear_end, keep_end, samples, times)
+        !! Collect finalized overlap samples and clear their ring-buffer entries.
+        !! ns = max(0,keep_end-max(state%consumed,state%edge_pad)).
+        !! state%consumed <= clear_end; keep_end <= clear_end.
         type(istft_stream), intent(inout) :: state !! current overlap and normalization state
         integer, intent(in) :: clear_end !! raw samples which are now final, exclusive
         integer, intent(in) :: keep_end !! raw samples before this bound are retained
-        complex(dp), allocatable, intent(out) :: samples(:) !! completed samples
-        real(dp), allocatable, intent(out) :: times(:) !! completed times
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
+        real(dp), allocatable, intent(out) :: times(:) !! shape (ns); sample times in seconds
         integer :: first, n, raw, index, j, k
         complex(dp) :: z
 
@@ -210,24 +222,32 @@ contains
         state%produced = state%produced+n
     end subroutine collect
 
-    subroutine stream_push_complex(state, frame, samples, status, times)
+    recursive subroutine stream_push_complex(state, frame, samples, status, times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream), intent(inout) :: state !! inverse STFT stream
-        complex(dp), intent(in) :: frame(:) !! complex STFT frame
-        complex(dp), allocatable, intent(out) :: samples(:) !! finalized samples
+        complex(dp), intent(in) :: frame(:) !! shape (nf); one frequency-domain frame
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
         integer, intent(out) :: status !! status of processing so far
-        real(dp), allocatable, intent(out), optional :: times(:) !! corresponding time values
+        real(dp), allocatable, intent(out), optional :: times(:) !! shape (ns); sample times in seconds
         real(dp), allocatable :: chunk_times(:)
 
         call stream_frame(state,frame,samples,chunk_times,status)
         if (present(times)) times = chunk_times
     end subroutine stream_push_complex
 
-    subroutine stream_push_real(state, frame, samples, status, times)
+    recursive subroutine stream_push_real(state, frame, samples, status, times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream), intent(inout) :: state !! inverse STFT stream
-        complex(dp), intent(in) :: frame(:) !! one-sided STFT frame
-        real(dp), allocatable, intent(out) :: samples(:) !! finalized real samples
+        complex(dp), intent(in) :: frame(:) !! shape (nf); one frequency-domain frame
+        real(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
         integer, intent(out) :: status !! status of processing so far
-        real(dp), allocatable, intent(out), optional :: times(:) !! corresponding time values
+        real(dp), allocatable, intent(out), optional :: times(:) !! shape (ns); sample times in seconds
         complex(dp), allocatable :: chunk(:)
         real(dp), allocatable :: chunk_times(:)
 
@@ -242,10 +262,14 @@ contains
         if (present(times)) times = chunk_times
     end subroutine stream_push_real
 
-    subroutine stream_end(state, samples, times, status)
+    recursive subroutine stream_end(state, samples, times, status)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream), intent(inout) :: state !! inverse STFT stream
-        complex(dp), allocatable, intent(out) :: samples(:) !! remaining reconstructed samples
-        real(dp), allocatable, intent(out) :: times(:) !! corresponding time values
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
+        real(dp), allocatable, intent(out) :: times(:) !! shape (ns); sample times in seconds
         integer, intent(out) :: status !! success, noninvertible, or invalid input
         integer :: nall, trim_end
 
@@ -260,22 +284,30 @@ contains
         if (state%noninvertible) status = istft_status_noninvertible
     end subroutine stream_end
 
-    subroutine stream_finish_complex(state, samples, status, times)
+    recursive subroutine stream_finish_complex(state, samples, status, times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream), intent(inout) :: state !! inverse STFT stream
-        complex(dp), allocatable, intent(out) :: samples(:) !! remaining complex samples
+        complex(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
         integer, intent(out) :: status !! final stream status
-        real(dp), allocatable, intent(out), optional :: times(:) !! corresponding time values
+        real(dp), allocatable, intent(out), optional :: times(:) !! shape (ns); sample times in seconds
         real(dp), allocatable :: chunk_times(:)
 
         call stream_end(state,samples,chunk_times,status)
         if (present(times)) times = chunk_times
     end subroutine stream_finish_complex
 
-    subroutine stream_finish_real(state, samples, status, times)
+    recursive subroutine stream_finish_real(state, samples, status, times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream), intent(inout) :: state !! inverse STFT stream
-        real(dp), allocatable, intent(out) :: samples(:) !! remaining real samples
+        real(dp), allocatable, intent(out) :: samples(:) !! shape (ns); completed reconstructed samples
         integer, intent(out) :: status !! final stream status
-        real(dp), allocatable, intent(out), optional :: times(:) !! corresponding time values
+        real(dp), allocatable, intent(out), optional :: times(:) !! shape (ns); sample times in seconds
         complex(dp), allocatable :: chunk(:)
         real(dp), allocatable :: chunk_times(:)
 

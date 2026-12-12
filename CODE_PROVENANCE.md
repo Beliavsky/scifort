@@ -1,3 +1,17 @@
+## Generated streaming signal interfaces
+
+The four forwarding configurations, generated bridges/C/Python methods, Python
+stream facades, native reference fixture and consuming tests are original MIT
+interface code. They call the existing single/multichannel STFT, spectrogram
+and inverse-stream implementations without copying numerical bodies. Native
+changes document argument shapes and mark reviewed call chains recursive.
+Existing signal/FFT/window provenance remains authoritative. No third-party
+implementation, numerical coefficient or transform is imported in this batch.
+SciPy is used as an independent test oracle. The generator's owning-value and
+capacity protocols remain project-independent; exact native type providers and
+accepted completion codes are consuming-project configuration. See the
+[stream contracts](docs/signal_stream_c_api.md).
+
 ## Generated owned-value and output-capacity protocols
 
 The native value-type declaration review, private owning-box factories,

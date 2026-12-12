@@ -27392,6 +27392,172 @@
           "n_window_coefficients": 0
         }
       }
+    },
+    "signal_forward_stream": {
+      "manifests": [
+        "bindings/cabi_config/signal_forward_stream.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "frequency_grid": {
+          "frequencies_capacity1": 0
+        },
+        "push_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "push_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "finish": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_push_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_push_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_finish": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "times_capacity1": 0
+        }
+      },
+      "dimension_defaults": {
+        "initialize": {
+          "n_window_values1": 0
+        },
+        "initialize_spectrogram": {
+          "n_window_values1": 0
+        }
+      }
+    },
+    "signal_inverse_stream": {
+      "manifests": [
+        "bindings/cabi_config/signal_inverse_stream.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "push_real": {
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "push_complex": {
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "finish_real": {
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        },
+        "finish_complex": {
+          "samples_capacity1": 0,
+          "times_capacity1": 0
+        }
+      },
+      "dimension_defaults": {
+        "initialize": {
+          "n_window_values1": 0
+        }
+      }
+    },
+    "signal_forward_stream_multi": {
+      "manifests": [
+        "bindings/cabi_config/signal_forward_stream_multi.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "frequency_grid": {
+          "frequencies_capacity1": 0
+        },
+        "push_real": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "times_capacity1": 0
+        },
+        "push_complex": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "times_capacity1": 0
+        },
+        "finish": {
+          "values_capacity1": 0,
+          "values_capacity2": 0,
+          "values_capacity3": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_push_real": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_push_complex": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "times_capacity1": 0
+        },
+        "spectrogram_finish": {
+          "power_capacity1": 0,
+          "power_capacity2": 0,
+          "power_capacity3": 0,
+          "times_capacity1": 0
+        }
+      },
+      "dimension_defaults": {
+        "initialize": {
+          "n_window_values1": 0
+        },
+        "initialize_spectrogram": {
+          "n_window_values1": 0
+        }
+      }
+    },
+    "signal_inverse_stream_multi": {
+      "manifests": [
+        "bindings/cabi_config/signal_inverse_stream_multi.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "push_real": {
+          "samples_capacity1": 0,
+          "samples_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "push_complex": {
+          "samples_capacity1": 0,
+          "samples_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "finish_real": {
+          "samples_capacity1": 0,
+          "samples_capacity2": 0,
+          "times_capacity1": 0
+        },
+        "finish_complex": {
+          "samples_capacity1": 0,
+          "samples_capacity2": 0,
+          "times_capacity1": 0
+        }
+      },
+      "dimension_defaults": {
+        "initialize": {
+          "n_window_values1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

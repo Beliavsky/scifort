@@ -55,9 +55,13 @@ module scifort_signal_stream_multi
 
 contains
 
-    subroutine stft_stream_multi_init(state, nchannels, nperseg, status, fs, window, &
+    recursive subroutine stft_stream_multi_init(state, nchannels, nperseg, status, fs, window, &
         noverlap, nfft, detrend, boundary, padded, scaling, window_values, &
         input_complex, return_onesided)
+        !! Initialize the stream without changing it on invalid configuration.
+        !! The effective window length nw must be positive; window_values, when
+        !! present, has nw entries and excludes the named window.
+        !! nw = nperseg; noverlap is in [0,nw), and nfft >= nw.
         type(stft_stream_multi), intent(inout) :: state !! unchanged on invalid configuration
         integer, intent(in) :: nchannels !! number of independent signals, positive
         integer, intent(in) :: nperseg !! analysis window length
@@ -70,7 +74,7 @@ contains
         character(*), optional, intent(in) :: boundary !! 'zeros' or 'none'
         logical, optional, intent(in) :: padded !! pad final frame
         character(*), optional, intent(in) :: scaling !! 'spectrum' or 'psd'
-        real(dp), optional, intent(in) :: window_values(:) !! explicit window
+        real(dp), optional, intent(in) :: window_values(:) !! shape (nw); explicit periodic window samples
         logical, optional, intent(in) :: input_complex !! complex chunk mode
         logical, optional, intent(in) :: return_onesided !! one-sided spectrum for real inputs
         type(stft_stream_multi) :: trial
@@ -92,9 +96,13 @@ contains
         state = trial
     end subroutine stft_stream_multi_init
 
-    subroutine spectrogram_stream_multi_init(state, nchannels, nperseg, status, fs, &
+    recursive subroutine spectrogram_stream_multi_init(state, nchannels, nperseg, status, fs, &
         window, noverlap, nfft, detrend, scaling, window_values, input_complex, &
         return_onesided)
+        !! Initialize the stream without changing it on invalid configuration.
+        !! The effective window length nw must be positive; window_values, when
+        !! present, has nw entries and excludes the named window.
+        !! nw = nperseg; noverlap is in [0,nw), and nfft >= nw.
         type(stft_stream_multi), intent(inout) :: state !! unchanged on invalid configuration
         integer, intent(in) :: nchannels !! number of independent signals, positive
         integer, intent(in) :: nperseg !! analysis window length
@@ -105,7 +113,7 @@ contains
         integer, optional, intent(in) :: nfft !! transform length
         character(*), optional, intent(in) :: detrend !! detrending mode
         character(*), optional, intent(in) :: scaling !! 'density' or 'spectrum'
-        real(dp), optional, intent(in) :: window_values(:) !! explicit window
+        real(dp), optional, intent(in) :: window_values(:) !! shape (nw); explicit periodic window samples
         logical, optional, intent(in) :: input_complex !! complex chunk mode
         logical, optional, intent(in) :: return_onesided !! one-sided spectrum for real inputs
         type(stft_stream_multi) :: trial
@@ -127,9 +135,11 @@ contains
         state = trial
     end subroutine spectrogram_stream_multi_init
 
-    subroutine stft_stream_multi_frequencies(state, frequencies, status)
+    recursive subroutine stft_stream_multi_frequencies(state, frequencies, status)
+        !! Return the initialized stream frequency grid.
+        !! nf is the configured frequency count, positive on success; zero on error.
         type(stft_stream_multi), intent(in) :: state !! initialized multichannel stream
-        real(dp), allocatable, intent(out) :: frequencies(:) !! common frequency bins
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (nf); one- or two-sided FFT bins
         integer, intent(out) :: status !! success or invalid input
 
         allocate(frequencies(0))
@@ -138,11 +148,16 @@ contains
         call stft_stream_frequencies(state%channels(1),frequencies,status)
     end subroutine stft_stream_multi_frequencies
 
-    subroutine forward_real_core(state,x,values,times,status,power_mode)
+    recursive subroutine forward_real_core(state,x,values,times,status,power_mode)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
+        !! n = size(x,1) >= 0; empty input chunks are permitted.
         type(stft_stream_multi), intent(inout) :: state !! active multichannel stream
-        real(dp), intent(in) :: x(:,:) !! incoming (sample,channel) chunk
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! (frequency,channel,frame)
-        real(dp), allocatable, intent(out) :: times(:) !! common frame coordinates
+        real(dp), intent(in) :: x(:,:) !! shape (n,nc); sample-by-channel input chunk
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
+        real(dp), allocatable, intent(out) :: times(:) !! shape (nt); frame times in seconds
         integer, intent(out) :: status !! spectral status code
         logical, intent(in) :: power_mode !! return power instead of STFT
         complex(dp), allocatable :: one(:,:)
@@ -180,11 +195,16 @@ contains
         end do
     end subroutine forward_real_core
 
-    subroutine forward_complex_core(state,x,values,times,status,power_mode)
+    recursive subroutine forward_complex_core(state,x,values,times,status,power_mode)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
+        !! n = size(x,1) >= 0; empty input chunks are permitted.
         type(stft_stream_multi), intent(inout) :: state !! active multichannel stream
-        complex(dp), intent(in) :: x(:,:) !! incoming (sample,channel) chunk
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! (frequency,channel,frame)
-        real(dp), allocatable, intent(out) :: times(:) !! common frame coordinates
+        complex(dp), intent(in) :: x(:,:) !! shape (n,nc); sample-by-channel input chunk
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
+        real(dp), allocatable, intent(out) :: times(:) !! shape (nt); frame times in seconds
         integer, intent(out) :: status !! spectral status code
         logical, intent(in) :: power_mode !! return power instead of STFT
         complex(dp), allocatable :: one(:,:)
@@ -223,36 +243,51 @@ contains
         end do
     end subroutine forward_complex_core
 
-    subroutine forward_push_real(state,x,values,status,times)
+    recursive subroutine forward_push_real(state,x,values,status,times)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
+        !! n = size(x,1) >= 0; empty input chunks are permitted.
         type(stft_stream_multi), intent(inout) :: state !! active multichannel stream
-        real(dp), intent(in) :: x(:,:) !! samples by channel
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! frequency by channel by frame
+        real(dp), intent(in) :: x(:,:) !! shape (n,nc); sample-by-channel input chunk
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
         integer, intent(out) :: status !! spectral status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! shared frame coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (nt); frame times in seconds
         real(dp), allocatable :: t(:)
 
         call forward_real_core(state,x,values,t,status,.false.)
         if (present(times)) times = t
     end subroutine forward_push_real
 
-    subroutine forward_push_complex(state,x,values,status,times)
+    recursive subroutine forward_push_complex(state,x,values,status,times)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
+        !! n = size(x,1) >= 0; empty input chunks are permitted.
         type(stft_stream_multi), intent(inout) :: state !! active multichannel stream
-        complex(dp), intent(in) :: x(:,:) !! samples by channel
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! frequency by channel by frame
+        complex(dp), intent(in) :: x(:,:) !! shape (n,nc); sample-by-channel input chunk
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
         integer, intent(out) :: status !! spectral status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! shared frame coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (nt); frame times in seconds
         real(dp), allocatable :: t(:)
 
         call forward_complex_core(state,x,values,t,status,.false.)
         if (present(times)) times = t
     end subroutine forward_push_complex
 
-    subroutine spectrogram_push_real(state,x,power,status,times)
+    recursive subroutine spectrogram_push_real(state,x,power,status,times)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
+        !! n = size(x,1) >= 0; empty input chunks are permitted.
         type(stft_stream_multi), intent(inout) :: state !! active spectrogram stream
-        real(dp), intent(in) :: x(:,:) !! samples by channel
-        real(dp), allocatable, intent(out) :: power(:,:,:) !! frequency by channel by frame
+        real(dp), intent(in) :: x(:,:) !! shape (n,nc); sample-by-channel input chunk
+        real(dp), allocatable, intent(out) :: power(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
         integer, intent(out) :: status !! spectral status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! shared frame coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (nt); frame times in seconds
         real(dp), allocatable :: t(:)
         complex(dp), allocatable :: values(:,:,:)
 
@@ -261,12 +296,17 @@ contains
         if (present(times)) times = t
     end subroutine spectrogram_push_real
 
-    subroutine spectrogram_push_complex(state,x,power,status,times)
+    recursive subroutine spectrogram_push_complex(state,x,power,status,times)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
+        !! n = size(x,1) >= 0; empty input chunks are permitted.
         type(stft_stream_multi), intent(inout) :: state !! active spectrogram stream
-        complex(dp), intent(in) :: x(:,:) !! samples by channel
-        real(dp), allocatable, intent(out) :: power(:,:,:) !! frequency by channel by frame
+        complex(dp), intent(in) :: x(:,:) !! shape (n,nc); sample-by-channel input chunk
+        real(dp), allocatable, intent(out) :: power(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
         integer, intent(out) :: status !! spectral status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! shared frame coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (nt); frame times in seconds
         real(dp), allocatable :: t(:)
         complex(dp), allocatable :: values(:,:,:)
 
@@ -275,10 +315,14 @@ contains
         if (present(times)) times = t
     end subroutine spectrogram_push_complex
 
-    subroutine forward_finish_core(state,values,times,status,power_mode)
+    recursive subroutine forward_finish_core(state,values,times,status,power_mode)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
         type(stft_stream_multi), intent(inout) :: state !! active stream
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! final spectral frames
-        real(dp), allocatable, intent(out) :: times(:) !! common frame coordinates
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
+        real(dp), allocatable, intent(out) :: times(:) !! shape (nt); frame times in seconds
         integer, intent(out) :: status !! spectral status code
         logical, intent(in) :: power_mode !! power spectrogram flag
         complex(dp), allocatable :: one(:,:)
@@ -314,22 +358,30 @@ contains
         state%finished = .true.
     end subroutine forward_finish_core
 
-    subroutine stft_stream_multi_finish(state,values,status,times)
+    recursive subroutine stft_stream_multi_finish(state,values,status,times)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
         type(stft_stream_multi), intent(inout) :: state !! active forward stream
-        complex(dp), allocatable, intent(out) :: values(:,:,:) !! final spectral frames
+        complex(dp), allocatable, intent(out) :: values(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
         integer, intent(out) :: status !! spectral status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! shared frame coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (nt); frame times in seconds
         real(dp), allocatable :: t(:)
 
         call forward_finish_core(state,values,t,status,.false.)
         if (present(times)) times = t
     end subroutine stft_stream_multi_finish
 
-    subroutine spectrogram_stream_multi_finish(state,power,status,times)
+    recursive subroutine spectrogram_stream_multi_finish(state,power,status,times)
+        !! Return newly completed spectral frames and matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! nt = size(times) >= 0 is the number of frames emitted by this call.
+        !! Output frequency/channel extents can be zero on error or an empty finish.
         type(stft_stream_multi), intent(inout) :: state !! active spectrogram stream
-        real(dp), allocatable, intent(out) :: power(:,:,:) !! final PSD frames
+        real(dp), allocatable, intent(out) :: power(:,:,:) !! shape (nf,nc,nt); frequency-by-channel-by-frame output
         integer, intent(out) :: status !! spectral status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! shared frame coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (nt); frame times in seconds
         complex(dp), allocatable :: values(:,:,:)
         real(dp), allocatable :: t(:)
 
@@ -338,8 +390,13 @@ contains
         if (present(times)) times = t
     end subroutine spectrogram_stream_multi_finish
 
-    subroutine istft_stream_multi_init(state,nchannels,nfreq,status,fs,window,nperseg, &
+    recursive subroutine istft_stream_multi_init(state,nchannels,nfreq,status,fs,window,nperseg, &
         noverlap,nfft,boundary,scaling,window_values,input_onesided)
+        !! Initialize the stream without changing it on invalid configuration.
+        !! The effective window length nw must be positive; window_values, when
+        !! present, has nw entries and excludes the named window.
+        !! nw = nperseg when present, otherwise max(1,2*(nfreq-1)) for
+        !! one-sided input or nfreq for two-sided input.
         type(istft_stream_multi), intent(inout) :: state !! unchanged on invalid configuration
         integer, intent(in) :: nchannels !! number of independent output signals
         integer, intent(in) :: nfreq !! number of input STFT bins
@@ -351,7 +408,7 @@ contains
         integer, optional, intent(in) :: nfft !! transform length
         logical, optional, intent(in) :: boundary !! trim analysis boundary padding
         character(*), optional, intent(in) :: scaling !! spectrum or psd
-        real(dp), optional, intent(in) :: window_values(:) !! synthesis window values
+        real(dp), optional, intent(in) :: window_values(:) !! shape (nw); explicit periodic window samples
         logical, optional, intent(in) :: input_onesided !! real-signal positive-frequency bins
         type(istft_stream_multi) :: trial
         integer :: j
@@ -372,11 +429,15 @@ contains
         state = trial
     end subroutine istft_stream_multi_init
 
-    subroutine inverse_push_core(state,frame,samples,times,status,real_output)
+    recursive subroutine inverse_push_core(state,frame,samples,times,status,real_output)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream_multi), intent(inout) :: state !! active inverse stream
-        complex(dp), intent(in) :: frame(:,:) !! frequency by channel input frame
-        complex(dp), allocatable, intent(out) :: samples(:,:) !! completed samples by channel
-        real(dp), allocatable, intent(out) :: times(:) !! common sample coordinates
+        complex(dp), intent(in) :: frame(:,:) !! shape (nf,nc); one frequency-by-channel frame
+        complex(dp), allocatable, intent(out) :: samples(:,:) !! shape (ns,nc); completed sample-by-channel output
+        real(dp), allocatable, intent(out) :: times(:) !! shape (ns); sample times in seconds
         integer, intent(out) :: status !! inverse STFT status code
         logical, intent(in) :: real_output !! request real-valued reconstruction
         complex(dp), allocatable :: one(:)
@@ -415,12 +476,16 @@ contains
         if (noninvertible) status = istft_status_noninvertible
     end subroutine inverse_push_core
 
-    subroutine inverse_push_real(state,frame,samples,status,times)
+    recursive subroutine inverse_push_real(state,frame,samples,status,times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream_multi), intent(inout) :: state !! inverse stream
-        complex(dp), intent(in) :: frame(:,:) !! frequency by channel frame
-        real(dp), allocatable, intent(out) :: samples(:,:) !! completed real samples
+        complex(dp), intent(in) :: frame(:,:) !! shape (nf,nc); one frequency-by-channel frame
+        real(dp), allocatable, intent(out) :: samples(:,:) !! shape (ns,nc); completed sample-by-channel output
         integer, intent(out) :: status !! inverse STFT status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! sample coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (ns); sample times in seconds
         complex(dp), allocatable :: values(:,:)
         real(dp), allocatable :: t(:)
 
@@ -429,22 +494,30 @@ contains
         if (present(times)) times = t
     end subroutine inverse_push_real
 
-    subroutine inverse_push_complex(state,frame,samples,status,times)
+    recursive subroutine inverse_push_complex(state,frame,samples,status,times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream_multi), intent(inout) :: state !! inverse stream
-        complex(dp), intent(in) :: frame(:,:) !! frequency by channel frame
-        complex(dp), allocatable, intent(out) :: samples(:,:) !! completed complex samples
+        complex(dp), intent(in) :: frame(:,:) !! shape (nf,nc); one frequency-by-channel frame
+        complex(dp), allocatable, intent(out) :: samples(:,:) !! shape (ns,nc); completed sample-by-channel output
         integer, intent(out) :: status !! inverse STFT status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! sample coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (ns); sample times in seconds
         real(dp), allocatable :: t(:)
 
         call inverse_push_core(state,frame,samples,t,status,.false.)
         if (present(times)) times = t
     end subroutine inverse_push_complex
 
-    subroutine inverse_finish_core(state,samples,times,status,real_output)
+    recursive subroutine inverse_finish_core(state,samples,times,status,real_output)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream_multi), intent(inout) :: state !! inverse stream
-        complex(dp), allocatable, intent(out) :: samples(:,:) !! remaining completed samples
-        real(dp), allocatable, intent(out) :: times(:) !! sample coordinates
+        complex(dp), allocatable, intent(out) :: samples(:,:) !! shape (ns,nc); completed sample-by-channel output
+        real(dp), allocatable, intent(out) :: times(:) !! shape (ns); sample times in seconds
         integer, intent(out) :: status !! inverse STFT status code
         logical, intent(in) :: real_output !! request real-valued samples
         complex(dp), allocatable :: one(:)
@@ -481,11 +554,15 @@ contains
         if (noninvertible) status = istft_status_noninvertible
     end subroutine inverse_finish_core
 
-    subroutine inverse_finish_real(state,samples,status,times)
+    recursive subroutine inverse_finish_real(state,samples,status,times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream_multi), intent(inout) :: state !! inverse stream
-        real(dp), allocatable, intent(out) :: samples(:,:) !! completed samples by channel
+        real(dp), allocatable, intent(out) :: samples(:,:) !! shape (ns,nc); completed sample-by-channel output
         integer, intent(out) :: status !! inverse STFT status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! sample coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (ns); sample times in seconds
         complex(dp), allocatable :: values(:,:)
         real(dp), allocatable :: t(:)
 
@@ -494,11 +571,15 @@ contains
         if (present(times)) times = t
     end subroutine inverse_finish_real
 
-    subroutine inverse_finish_complex(state,samples,status,times)
+    recursive subroutine inverse_finish_complex(state,samples,status,times)
+        !! Reconstruct and return completed samples with matching time coordinates.
+        !! nf and nc are the configured positive frequency and channel counts.
+        !! ns = size(samples,1) = size(times) >= 0 after a completed call.
+        !! Status 2 returns data and advances the stream despite incomplete normalization.
         type(istft_stream_multi), intent(inout) :: state !! inverse stream
-        complex(dp), allocatable, intent(out) :: samples(:,:) !! completed samples by channel
+        complex(dp), allocatable, intent(out) :: samples(:,:) !! shape (ns,nc); completed sample-by-channel output
         integer, intent(out) :: status !! inverse STFT status code
-        real(dp), allocatable, optional, intent(out) :: times(:) !! sample coordinates
+        real(dp), allocatable, optional, intent(out) :: times(:) !! shape (ns); sample times in seconds
         real(dp), allocatable :: t(:)
 
         call inverse_finish_core(state,samples,t,status,.false.)

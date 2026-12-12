@@ -1,0 +1,394 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_inverse_stream_bridge.f90",
+  "module": "scifort_signal_inverse_stream_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_inverse_stream",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_INVERSE_STREAM_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n_window_values1": "input extent or output capacity",
+    "n_frame1": "input extent or output capacity",
+    "samples_capacity1": "input extent or output capacity",
+    "times_capacity1": "input extent or output capacity"
+  },
+  "subroutines": {
+    "create": {
+      "symbol": "scifort_signal_inverse_stream_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "scalar_only": true,
+      "recursive_adapter": true,
+      "description": "Own a native streaming value.",
+      "opaque_handles": {
+        "handle": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning stream slot",
+        "status": "call status"
+      }
+    },
+    "destroy": {
+      "symbol": "scifort_signal_inverse_stream_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "scalar_only": true,
+      "recursive_adapter": true,
+      "description": "Own a native streaming value.",
+      "opaque_handles": {
+        "handle": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning stream slot",
+        "status": "call status"
+      }
+    },
+    "initialize": {
+      "symbol": "scifort_signal_inverse_stream_initialize",
+      "dimensions": [
+        {
+          "name": "n_window_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native istft_stream_init.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "nfreq": "positive input frequency count",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "fs": "positive sample rate; absence preserves native default",
+        "window": "named window; excludes explicit samples",
+        "nperseg": "positive analysis/synthesis window length",
+        "noverlap": "nonnegative overlap smaller than window",
+        "nfft": "positive transform length",
+        "boundary": "native extension/removal option",
+        "scaling": "native spectrum/psd or density/spectrum selection",
+        "window_values": "explicit periodic window samples",
+        "input_onesided": "expand one-sided inverse input when true",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_boundary": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_input_onesided": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "boundary": "has_boundary",
+        "scaling": "has_scaling",
+        "input_onesided": "has_input_onesided"
+      },
+      "optional_arrays": {
+        "window_values": "has_window_values"
+      },
+      "logical_inputs": {
+        "boundary": {
+          "false": 0,
+          "true": 1
+        },
+        "input_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "scaling": {
+          "spectrum": 0,
+          "psd": 1
+        }
+      }
+    },
+    "push_real": {
+      "symbol": "scifort_signal_inverse_stream_push_real",
+      "dimensions": [
+        {
+          "name": "n_frame1",
+          "minimum": 0
+        },
+        {
+          "name": "samples_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "frame": [
+          "n_frame1"
+        ],
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native istft_stream_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "frame": "one inverse transform frame",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      }
+    },
+    "push_complex": {
+      "symbol": "scifort_signal_inverse_stream_push_complex",
+      "dimensions": [
+        {
+          "name": "n_frame1",
+          "minimum": 0
+        },
+        {
+          "name": "samples_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "frame": [
+          "n_frame1"
+        ],
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native istft_stream_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "frame": "one inverse transform frame",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      }
+    },
+    "finish_real": {
+      "symbol": "scifort_signal_inverse_stream_finish_real",
+      "dimensions": [
+        {
+          "name": "samples_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native istft_stream_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      }
+    },
+    "finish_complex": {
+      "symbol": "scifort_signal_inverse_stream_finish_complex",
+      "dimensions": [
+        {
+          "name": "samples_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native istft_stream_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "inverse_stream",
+          "release_symbol": "scifort_signal_inverse_stream_destroy"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_inverse_stream_generated.f90",
+    "header": "include/scifort_generated_signal_inverse_stream.h",
+    "coverage": "bindings/cabi_config/signal_inverse_stream_coverage.json",
+    "shape_documentation": "docs/signal_inverse_stream_shapes.md"
+  }
+}

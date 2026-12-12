@@ -1,5 +1,10 @@
 # SciFort C ABI configuration
 
+The [streaming signal configuration](../../docs/signal_stream_c_api.md) selects
+36 generated methods across four owned single/multichannel stream types. It
+uses reusable owned-value forwarding and allocated-output capacity protocols;
+native type providers and completion codes remain SciFort configuration.
+
 The reusable implementation is in [tools/cabi_generator](../../tools/cabi_generator/README.md).
 This directory contains SciFort-specific interface and compatibility decisions.
 

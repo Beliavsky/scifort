@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_istft_stream.f90",
+  "native_module": "scifort_signal_istft_stream",
+  "module": "scifort_signal_inverse_stream_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/signal_inverse_stream_bridge.f90",
+  "entries": [
+    {
+      "name": "initialize",
+      "target": "istft_stream_init",
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "description": "Forward native istft_stream_init.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "nfreq": "positive input frequency count",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "fs": "positive sample rate; absence preserves native default",
+        "window": "named window; excludes explicit samples",
+        "nperseg": "positive analysis/synthesis window length",
+        "noverlap": "nonnegative overlap smaller than window",
+        "nfft": "positive transform length",
+        "boundary": "native extension/removal option",
+        "scaling": "native spectrum/psd or density/spectrum selection",
+        "window_values": "explicit periodic window samples",
+        "input_onesided": "expand one-sided inverse input when true"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "inverse_stream",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "push_real",
+      "target": "istft_stream_push",
+      "shapes": {
+        "frame": [
+          "n_frame1"
+        ],
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native istft_stream_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "frame": "one inverse transform frame",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "inverse_stream",
+          "access": "transactional"
+        }
+      },
+      "specific": "stream_push_real",
+      "output_capacity": {
+        "samples": {
+          "sizes": [
+            "samples_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_status",
+        "completed": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "name": "push_complex",
+      "target": "istft_stream_push",
+      "shapes": {
+        "frame": [
+          "n_frame1"
+        ],
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native istft_stream_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "frame": "one inverse transform frame",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "inverse_stream",
+          "access": "transactional"
+        }
+      },
+      "specific": "stream_push_complex",
+      "output_capacity": {
+        "samples": {
+          "sizes": [
+            "samples_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_status",
+        "completed": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "name": "finish_real",
+      "target": "istft_stream_finish",
+      "shapes": {
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native istft_stream_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "inverse_stream",
+          "access": "transactional"
+        }
+      },
+      "specific": "stream_finish_real",
+      "output_capacity": {
+        "samples": {
+          "sizes": [
+            "samples_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_status",
+        "completed": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "name": "finish_complex",
+      "target": "istft_stream_finish",
+      "shapes": {
+        "samples": [
+          "samples_capacity1"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "description": "Forward native istft_stream_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "samples": "sample buffer",
+        "samples_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent",
+        "native_status": "native completion code; 2 retains incompletely normalized samples"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "inverse_stream",
+          "access": "transactional"
+        }
+      },
+      "specific": "stream_finish_complex",
+      "output_capacity": {
+        "samples": {
+          "sizes": [
+            "samples_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "times": {
+          "sizes": [
+            "times_used1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_status",
+        "completed": [
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "owned_types": {
+    "inverse_stream": {
+      "source": "src/signal_istft_stream.f90",
+      "module": "scifort_signal_istft_stream",
+      "type": "istft_stream",
+      "create": "create",
+      "destroy": "destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "type": "fft_plan"
+        }
+      ]
+    }
+  }
+}

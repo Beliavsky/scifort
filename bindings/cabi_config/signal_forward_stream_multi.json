@@ -1,0 +1,789 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_forward_stream_multi_bridge.f90",
+  "module": "scifort_signal_forward_stream_multi_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_forward_stream_multi",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_FORWARD_STREAM_MULTI_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "n_window_values1": "input extent or output capacity",
+    "frequencies_capacity1": "input extent or output capacity",
+    "n_x1": "input extent or output capacity",
+    "n_x2": "input extent or output capacity",
+    "values_capacity1": "input extent or output capacity",
+    "values_capacity2": "input extent or output capacity",
+    "values_capacity3": "input extent or output capacity",
+    "times_capacity1": "input extent or output capacity",
+    "power_capacity1": "input extent or output capacity",
+    "power_capacity2": "input extent or output capacity",
+    "power_capacity3": "input extent or output capacity"
+  },
+  "subroutines": {
+    "create": {
+      "symbol": "scifort_signal_forward_stream_multi_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "scalar_only": true,
+      "recursive_adapter": true,
+      "description": "Own a native streaming value.",
+      "opaque_handles": {
+        "handle": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning stream slot",
+        "status": "call status"
+      }
+    },
+    "destroy": {
+      "symbol": "scifort_signal_forward_stream_multi_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "scalar_only": true,
+      "recursive_adapter": true,
+      "description": "Own a native streaming value.",
+      "opaque_handles": {
+        "handle": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "owning stream slot",
+        "status": "call status"
+      }
+    },
+    "initialize": {
+      "symbol": "scifort_signal_forward_stream_multi_initialize",
+      "dimensions": [
+        {
+          "name": "n_window_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native stft_stream_multi_init.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "nchannels": "positive fixed channel count",
+        "nperseg": "positive analysis/synthesis window length",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "fs": "positive sample rate; absence preserves native default",
+        "window": "named window; excludes explicit samples",
+        "noverlap": "nonnegative overlap smaller than window",
+        "nfft": "positive transform length",
+        "detrend": "native constant/linear/none mode",
+        "boundary": "native extension/removal option",
+        "padded": "append a final partial analysis frame",
+        "scaling": "native spectrum/psd or density/spectrum selection",
+        "window_values": "explicit periodic window samples",
+        "input_complex": "select complex input chunks when true",
+        "return_onesided": "one-sided real analysis when true",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_boundary": "0 absent; 1 present",
+        "has_padded": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_input_complex": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "boundary": "has_boundary",
+        "padded": "has_padded",
+        "scaling": "has_scaling",
+        "input_complex": "has_input_complex",
+        "return_onesided": "has_return_onesided"
+      },
+      "optional_arrays": {
+        "window_values": "has_window_values"
+      },
+      "logical_inputs": {
+        "padded": {
+          "false": 0,
+          "true": 1
+        },
+        "input_complex": {
+          "false": 0,
+          "true": 1
+        },
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "none": 0,
+          "constant": 1,
+          "linear": 2
+        },
+        "boundary": {
+          "zeros": 0,
+          "none": 1
+        },
+        "scaling": {
+          "spectrum": 0,
+          "psd": 1
+        }
+      }
+    },
+    "initialize_spectrogram": {
+      "symbol": "scifort_signal_forward_stream_multi_initialize_spectrogram",
+      "dimensions": [
+        {
+          "name": "n_window_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window_values": [
+          "n_window_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spectrogram_stream_multi_init.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "nchannels": "positive fixed channel count",
+        "nperseg": "positive analysis/synthesis window length",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "fs": "positive sample rate; absence preserves native default",
+        "window": "named window; excludes explicit samples",
+        "noverlap": "nonnegative overlap smaller than window",
+        "nfft": "positive transform length",
+        "detrend": "native constant/linear/none mode",
+        "scaling": "native spectrum/psd or density/spectrum selection",
+        "window_values": "explicit periodic window samples",
+        "input_complex": "select complex input chunks when true",
+        "return_onesided": "one-sided real analysis when true",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_input_complex": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "scaling": "has_scaling",
+        "input_complex": "has_input_complex",
+        "return_onesided": "has_return_onesided"
+      },
+      "optional_arrays": {
+        "window_values": "has_window_values"
+      },
+      "logical_inputs": {
+        "input_complex": {
+          "false": 0,
+          "true": 1
+        },
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "none": 0,
+          "constant": 1,
+          "linear": 2
+        },
+        "scaling": {
+          "density": 0,
+          "spectrum": 1
+        }
+      }
+    },
+    "frequency_grid": {
+      "symbol": "scifort_signal_forward_stream_multi_frequency_grid",
+      "dimensions": [
+        {
+          "name": "frequencies_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "frequencies": [
+          "frequencies_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native stft_stream_multi_frequencies.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "frequencies": "frequency-grid capacity",
+        "frequencies_used1": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    },
+    "push_real": {
+      "symbol": "scifort_signal_forward_stream_multi_push_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity2",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity3",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2",
+          "values_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native stft_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "values": "frame buffer",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "values_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    },
+    "push_complex": {
+      "symbol": "scifort_signal_forward_stream_multi_push_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity2",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity3",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "values_capacity1",
+          "values_capacity2",
+          "values_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native stft_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "values": "frame buffer",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "values_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    },
+    "finish": {
+      "symbol": "scifort_signal_forward_stream_multi_finish",
+      "dimensions": [
+        {
+          "name": "values_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity2",
+          "minimum": 0
+        },
+        {
+          "name": "values_capacity3",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "values_capacity1",
+          "values_capacity2",
+          "values_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native stft_stream_multi_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "values": "frame buffer",
+        "values_used1": "used result extent",
+        "values_used2": "used result extent",
+        "values_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    },
+    "spectrogram_push_real": {
+      "symbol": "scifort_signal_forward_stream_multi_spectrogram_push_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity2",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity3",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2",
+          "power_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spectrogram_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "power": "power buffer",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "power_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    },
+    "spectrogram_push_complex": {
+      "symbol": "scifort_signal_forward_stream_multi_spectrogram_push_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity2",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity3",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "power": [
+          "power_capacity1",
+          "power_capacity2",
+          "power_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spectrogram_stream_multi_push.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "x": "time-domain input chunk",
+        "power": "power buffer",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "power_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    },
+    "spectrogram_finish": {
+      "symbol": "scifort_signal_forward_stream_multi_spectrogram_finish",
+      "dimensions": [
+        {
+          "name": "power_capacity1",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity2",
+          "minimum": 0
+        },
+        {
+          "name": "power_capacity3",
+          "minimum": 0
+        },
+        {
+          "name": "times_capacity1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "power": [
+          "power_capacity1",
+          "power_capacity2",
+          "power_capacity3"
+        ],
+        "times": [
+          "times_capacity1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spectrogram_stream_multi_finish.",
+      "argument_docs": {
+        "state": "live owned stream",
+        "power": "power buffer",
+        "power_used1": "used result extent",
+        "power_used2": "used result extent",
+        "power_used3": "used result extent",
+        "status": "native call status; 8 allocation; 9 handle/capacity",
+        "times": "coordinate buffer",
+        "times_used1": "used result extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "forward_stream_multi",
+          "release_symbol": "scifort_signal_forward_stream_multi_destroy"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_forward_stream_multi_generated.f90",
+    "header": "include/scifort_generated_signal_forward_stream_multi.h",
+    "coverage": "bindings/cabi_config/signal_forward_stream_multi_coverage.json",
+    "shape_documentation": "docs/signal_forward_stream_multi_shapes.md"
+  }
+}

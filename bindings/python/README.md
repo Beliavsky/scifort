@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+The [streaming signal interfaces](../../docs/signal_stream_c_api.md) provide
+36 generated methods and owned Python STFT, PSD spectrogram and inverse-STFT
+streams, including fixed multichannel layouts and transactional buffer retries.
+
 The [transform interfaces](../../docs/fft_c_api.md) provide generated Fourier,
 cosine/sine, Hankel and frequency/shift methods, multidimensional rank 1-15
 dispatch, and owned reusable complex FFT plans.

@@ -1,3 +1,13 @@
+## 2026-12-12 - Owned streaming signal interfaces
+
+- Configure and generate 36 C/Python streaming STFT, PSD spectrogram and inverse
+  methods for single and fixed multichannel native states.
+- Add Python context managers, channel-axis policy, automatic capacity retries
+  and inverse warning handling while retaining usable samples and state progress.
+- Document native stream array constraints and explicitly mark the reviewed
+  call chains recursive; retain existing numerical implementations and defaults.
+- Add direct-native, SciPy, ownership, failure, concurrency and C/C++ checks.
+
 ## 2026-12-12 - Generated owned-value and capacity protocols
 
 - Generate private owning boxes for reviewed native value types, including

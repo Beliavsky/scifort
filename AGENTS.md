@@ -172,6 +172,8 @@ Never trade away correctness or provenance merely to add more functions.
   bridges also opt into the prototype. Reviewed binned-statistic bridges also opt in.
   Reviewed one-dimensional real/complex spectral-estimator record bridges also opt in.
   Reviewed multidimensional spectral, inverse-STFT and overlap-check bridges also opt in.
+  Reviewed owned single/multichannel STFT, spectrogram and inverse-stream bridges
+  also opt into the prototype.
   Reviewed matrix-free ID/SVD capacity bridges and dense/operator spectral-norm
   and randomized-rank estimator procedures also opt into the prototype.
   Reviewed Fourier/real-to-real/Hankel forwarding bridges and owned FFT-plan

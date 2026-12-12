@@ -9,5 +9,9 @@
   "forwarding/signal_timefreq_nd.json",
   "forwarding/signal_inverse_stft.json",
   "forwarding/signal_overlap_checks.json",
-  "forwarding/signal_inverse_stft_nd.json"
+  "forwarding/signal_inverse_stft_nd.json",
+  "forwarding/signal_forward_stream.json",
+  "forwarding/signal_inverse_stream.json",
+  "forwarding/signal_forward_stream_multi.json",
+  "forwarding/signal_inverse_stream_multi.json"
 ]
