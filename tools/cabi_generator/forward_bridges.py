@@ -216,6 +216,23 @@ def procedure(config,entry,tree,source,root):
                 actual='fb_'+n+'_'+str(rank) if n in dispatch['arrays'] else n
                 lines+=['                '+n+'='+actual+(', &' if i<len(names)-1 else ')')]
         lines+=['        end select']
+    elif function and any(a['optional'] and a['rank'] for a in args if a['name'] in names):
+        optional_arrays=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
+        if len(optional_arrays)>4:
+            raise ValueError('allocated-result forwarding supports at most four optional array inputs')
+        # Never construct a descriptor for an absent array at an allocated-result
+        # call. This also avoids a gfortran 17 -ftrapv null-descriptor read.
+        def branch(index,selected,indent):
+            if index==len(optional_arrays):
+                if not selected:return [indent+call+')']
+                return [indent+call+' &',*[
+                    indent+'    '+n+'='+n+(', &' if i<len(selected)-1 else ')')
+                    for i,n in enumerate(selected)]]
+            arg=optional_arrays[index]
+            return [indent+'if (present('+arg+')) then',
+                *branch(index+1,selected,indent+'    '),indent+'else',
+                *branch(index+1,[n for n in selected if n!=arg],indent+'    '),indent+'end if']
+        lines+=branch(0,names,'        ')
     elif not actuals:lines.append('        '+call+')')
     else:
         lines+=['        '+call+' &']

@@ -2547,6 +2547,12 @@ provider. Types/ownership outside the supported numeric, logical and character
 interface subset are rejected. The original provider and generated bridge must
 be compiled together; metadata inspection does not certify numerical behavior.
 
+Function calls with optional array inputs use explicit presence branches, so an
+absent descriptor is never forwarded into result-call lowering. Up to four
+optional array inputs are supported per function. This preserves absent versus
+present-empty inputs and avoids an observed gfortran 17 `-ftrapv` null read while
+retaining the checked fixture's diagnostics. Only one branch calls the provider.
+
 The independent fixture compiles original F2018 providers with generated F2008
 bridges in checked and optimized builds. C11, C++11 and Python calls cover every
 rank 0..15, real/complex buffers, fixed-rank forwarding, scalar/allocated results,

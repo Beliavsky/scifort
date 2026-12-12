@@ -1,3 +1,11 @@
+## 2026-12-11 - Absent arrays in generated function forwarding
+
+- Generate explicit presence branches for optional array inputs to native
+  function calls, avoiding absent descriptors in allocated-result call lowering.
+- Retain checked-build diagnostics while avoiding the observed gfortran 17
+  `-ftrapv` null-descriptor read; cover array and record results with two
+  independent optional arrays in C11, C++11 and Python checked/optimized tests.
+
 ## 2026-12-11 - Reusable allocated-record forwarding
 
 - Generate caller-capacity adapters for reviewed native numeric record results,

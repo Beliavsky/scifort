@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: MIT
 """Native allocated records copied once into checked caller-capacity buffers."""
 import copy
+import json
 import os
 import shutil
+import re
 import unittest
 import test_optional_arrays as fixture
 from test_generator import run
@@ -89,7 +91,7 @@ class ForwardRecordTests(unittest.TestCase):
             description='Copy a native record into caller capacities.',shape_contract=True,
             recursive_adapter=True,optional_scalars=dict(mode='has_mode'),
             argument_docs=dict(docs,has_mode='zero absent; one present')))
-        self.bridge['entries'].append(dict(name='label_default',target='select_label',shapes=shapes,
+        self.bridge['entries'].append(dict(name='label_default',target='select_label',shapes=copy.deepcopy(shapes),
             description='Preserve native optional character absence.',
             argument_docs={k:v for k,v in docs.items() if k not in ('n','mode')},
             result_record=copy.deepcopy(record),omit_optional=dict(label='retain the presence-dependent default')))
@@ -137,6 +139,81 @@ class ForwardRecordTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.emit()
         self.types.write_text(TYPES,encoding='ascii')
         self.emit()
+
+    @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
+    def test_optional_array_presence_for_allocated_results(self):
+        native=NATIVE.replace('public :: evaluate,select_label','public :: evaluate,select_label,array_value')
+        native=native.replace('evaluate(n,mode)','evaluate(n,mode,weights,extra)')
+        declaration=' real(c_double),optional,intent(in) :: weights(:),extra(:) !! optional coefficients\n'
+        native=native.replace(' type(renamed_packet) :: value',declaration+' type(renamed_packet) :: value',1)
+        native=native.replace(' value%status=0',
+            ' if(present(weights))value%score=value%score+100+sum(weights)\n'
+            ' if(present(extra))value%score=value%score+1000+sum(extra)\n value%status=0',1)
+        native=native.replace('end module','''recursive function array_value(n,weights,extra,status) result(value)
+ integer,intent(in) :: n !! result length
+ real(c_double),optional,intent(in) :: weights(:),extra(:) !! optional coefficients
+ integer,optional,intent(out) :: status !! zero success
+ real(c_double),allocatable :: value(:)
+ allocate(value(max(0,n)))
+ value=n
+ if(present(weights))value=value+100+sum(weights)
+ if(present(extra))value=value+1000+sum(extra)
+ if(present(status))status=0
+end function
+end module''')
+        self.native.write_text(native,encoding='ascii')
+        for key in ('shapes','argument_docs'):
+            self.bridge['entries'][0][key].update({n:['n_'+n] if key=='shapes' else 'optional coefficients'
+                                                 for n in ('weights','extra')})
+        entry=copy.deepcopy(self.bridge['entries'][0]);entry.pop('result_record')
+        entry.update(name='array_value',target='array_value',result_argument='value',
+            shapes=dict(weights=['n_weights'],extra=['n_extra'],value=['n_values']),
+            argument_docs=dict(n='result length',weights='optional coefficients',extra='optional coefficients',
+                               value='allocated result',status='status'))
+        self.bridge['entries'].append(entry)
+        policy=self.config['subroutines']['evaluate']
+        policy['shapes'].update(weights=['n_weights'],extra=['n_extra'])
+        policy['dimensions'] += [dict(name='n_'+n,minimum=0) for n in ('weights','extra')]
+        policy['optional_arrays']=dict(weights='has_weights',extra='has_extra')
+        policy['argument_docs'].update(weights='coefficients',extra='coefficients',has_weights='presence',has_extra='presence')
+        self.config['subroutines']['array_value']=dict(symbol='example_array_value',
+            dimensions=[dict(name=n,minimum=0) for n in ('n_weights','n_extra','n_values')],
+            shapes=entry['shapes'],status_argument='status',invalid_status=9,
+            description='Forward optional arrays to one allocated result.',shape_contract=True,recursive_adapter=True,
+            optional_arrays=policy['optional_arrays'],argument_docs=dict(entry['argument_docs'],
+                has_weights='presence',has_extra='presence'))
+        self.config['argument_docs'].update(n_weights='extent',n_extra='extent',n_values='extent')
+        settings=self.policy['array_groups']['optional']
+        settings['output_dimensions']['array_value']=dict(n_values=0)
+        settings['dimension_defaults']={n:dict(n_weights=0,n_extra=0) for n in ('evaluate','array_value')}
+        self.emit();outputs=self.python_outputs();outputs.update(generate.generate(self.config,self.root))
+        for path,text in outputs.items():
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8')
+        lines=['#include "adapter.h"','int main(void){',
+               'double w[1]={5},e[1]={7},a[6],z[6],score;int t[3],nr,nc,nz,nt,status;',
+               'for(int pw=0;pw<=1;pw++)for(int pe=0;pe<=1;pe++){']
+        for symbol,parameters in re.findall(r'void (\w+)\(([^;]+)\);',(self.root/'adapter.h').read_text()):
+            if symbol not in ('example_evaluate','example_array_value'):continue
+            values=dict(rows='3',cols='2',ns='3',nt='3',n_weights='1',n_extra='1',n_values='3',n='3',
+                has_weights='pw',weights='w',has_extra='pe',extra='e',has_mode='0',mode='0',matrix='a',
+                rows_used='&nr',cols_used='&nc',spectrum='z',spectrum_used='&nz',trace='t',trace_used='&nt',
+                score='&score',status='&status',value='a')
+            lines += [symbol+'('+','.join(values[n] for n in re.findall(r'\barg_(\w+)\b',parameters))+');',
+                      'if(status)return 1;',
+                      'if('+('score!=17' if symbol=='example_evaluate' else 'a[0]!=3')+'+105*pw+1007*pe)return 2;']
+        lines+=['}return 0;}'];(self.root/'client.c').write_text('\n'.join(lines),encoding='ascii')
+        (self.root/'check.py').write_text(OPTIONAL_PYTHON,encoding='ascii')
+        for label,flags in (('checked',['-O0','-g','-fcheck=all','-fbacktrace','-ftrapv']),('optimized',['-O3'])):
+            folder=self.root/label;folder.mkdir();lib=folder/('example.dll' if os.name=='nt' else 'example.so')
+            run(['gfortran',*flags,'-std=f2008','-fimplicit-none','-Werror=implicit-interface','-shared','-fPIC',
+                 self.types,self.native,self.source,self.root/'adapter.f90','-o',lib],folder)
+            for compiler,standard in (('gcc','c11'),('g++','c++11')):
+                if shutil.which(compiler):
+                    executable=folder/(compiler+'.exe')
+                    run([compiler,'-std='+standard,'-Wall','-Wextra','-Werror','-I',self.root,
+                         self.root/'client.c',lib,'-o',executable],folder)
+                    run([executable],folder)
+            run(['python',self.root/'check.py',self.root/'python',lib],folder)
 
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'GNU compilers required')
     def test_checked_optimized_native_c_cpp_python(self):
@@ -227,4 +304,25 @@ assert evaluate(ns=2).status==9
 assert evaluate(-1,rows=0,ns=0,nt=0).status==3
 with ThreadPoolExecutor(max_workers=4) as pool:
  for r in pool.map(lambda n:evaluate(n,1),[0,1,3,7]*8):assert r.status==0
+'''
+
+OPTIONAL_PYTHON='''import ctypes as C,sys
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+sys.path.insert(0,sys.argv[1])
+from example._generated import Optional
+api=Optional(C.CDLL(sys.argv[2]))
+def check(pair):
+ w,e=pair
+ options=dict(weights=w,extra=e)
+ increment=(0 if w is None else 100+sum(w))+(0 if e is None else 1000+sum(e))
+ r=api.evaluate(3,rows=3,cols=2,ns=3,nt=3,**options)
+ assert r.status==0 and r.outputs['score']==17+increment
+ r=api.array_value(3,n_values=3,**options)
+ assert r.status==0
+ np.testing.assert_array_equal(r.outputs['value'],3+increment)
+ return True
+pairs=[(w,e) for w in (None,[],[2.,3.]) for e in (None,[],[7.])]
+for pair in pairs:check(pair)
+with ThreadPoolExecutor(max_workers=4) as pool:assert all(pool.map(check,pairs*4))
 '''

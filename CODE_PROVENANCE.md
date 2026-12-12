@@ -14,6 +14,13 @@ The fixture's arithmetic record provider is independent of any consuming
 project. Numerical default policies remain in project configuration; omission
 preserves native absence rather than duplicating its mathematical consequences.
 
+Explicit optional-array presence branches in generated function calls are
+original MIT interface code. They avoid constructing an absent descriptor in
+allocated-result call lowering, including an observed gfortran 17 `-ftrapv`
+null read. Independent array/record fixtures exercise both optional arguments
+absent, empty or supplied, in checked and optimized C/C++/Python calls. The
+branches choose one native call and do not change its numerical implementation.
+
 ## Reusable forwarding bridge generator
 
 The forwarding-source emitter, interface/inventory parser corrections, reviewed
