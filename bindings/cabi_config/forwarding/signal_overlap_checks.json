@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_istft.f90",
+  "native_module": "scifort_signal_istft",
+  "module": "scifort_signal_overlap_checks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "check_cola_named",
+      "target": "check_cola",
+      "specific": "check_cola_named",
+      "description": "Forward native check_cola_named.",
+      "shapes": {
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "valid": "overlap condition is satisfied"
+      },
+      "result_argument": "valid"
+    },
+    {
+      "name": "check_cola_values",
+      "target": "check_cola",
+      "specific": "check_cola_values",
+      "description": "Forward native check_cola_values.",
+      "shapes": {
+        "window": [
+          "n_window"
+        ]
+      },
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "valid": "overlap condition is satisfied"
+      },
+      "result_argument": "valid"
+    },
+    {
+      "name": "check_nola_named",
+      "target": "check_nola",
+      "specific": "check_nola_named",
+      "description": "Forward native check_nola_named.",
+      "shapes": {
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "valid": "overlap condition is satisfied"
+      },
+      "result_argument": "valid"
+    },
+    {
+      "name": "check_nola_values",
+      "target": "check_nola",
+      "specific": "check_nola_values",
+      "description": "Forward native check_nola_values.",
+      "shapes": {
+        "window": [
+          "n_window"
+        ]
+      },
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "valid": "overlap condition is satisfied"
+      },
+      "result_argument": "valid"
+    }
+  ],
+  "output": "src/c_api/generated/signal_overlap_checks_bridge.f90"
+}

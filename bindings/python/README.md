@@ -5847,3 +5847,8 @@ caller-owned buffers with explicit used sizes.
 16 generated real/complex/mixed C/Python methods. `api.signal.periodogram`,
 `welch`, `csd`, `coherence`, `stft` and `spectrogram` dispatch by dtype, preserve
 native optional defaults and support synchronous detrending callbacks.
+
+[Multidimensional spectra and inverse STFT](../../docs/signal_nd_inverse_c_api.md)
+add 26 generated methods, rank-aware spectral `axis` support, arbitrary inverse
+frequency/frame axes and COLA/NOLA checks. Scalar inverse warning codes retain
+their reconstructed samples through a separate native completion-status output.

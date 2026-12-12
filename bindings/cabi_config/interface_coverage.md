@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4349 |
+| exports | 4375 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 3051 |
+| array_adapters | 3077 |
 | elementwise | 1192 |
-| python | 4243 |
+| python | 4269 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4038,6 +4038,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_semicircular_probability_bridge | semicircular_sf | scifort_semicircular_sf_f64 | scifort_semicircular_sf_vec_f64 |  | scifort_semicircular_sf_elementwise_f64 | semicircular.sf |
 | scifort_signal_dpss_bridge | dpss |  |  | scifort_signal_dpss_dpss |  | signal_dpss.dpss |
 | scifort_signal_dpss_bridge | dpss_native_default |  |  | scifort_signal_dpss_dpss_native_default |  | signal_dpss.dpss_native_default |
+| scifort_signal_inverse_stft_bridge | istft_complex |  |  | scifort_signal_inverse_stft_istft_complex |  | signal_inverse_stft.istft_complex |
+| scifort_signal_inverse_stft_bridge | istft_real |  |  | scifort_signal_inverse_stft_istft_real |  | signal_inverse_stft.istft_real |
+| scifort_signal_inverse_stft_nd_bridge | istft_into_complex |  |  | scifort_signal_inverse_stft_nd_istft_into_complex |  | signal_inverse_stft_nd.istft_into_complex |
+| scifort_signal_inverse_stft_nd_bridge | istft_into_real |  |  | scifort_signal_inverse_stft_nd_istft_into_real |  | signal_inverse_stft_nd.istft_into_real |
+| scifort_signal_overlap_checks_bridge | check_cola_named |  |  | scifort_signal_overlap_checks_check_cola_named |  | signal_overlap_checks.check_cola_named |
+| scifort_signal_overlap_checks_bridge | check_cola_values |  |  | scifort_signal_overlap_checks_check_cola_values |  | signal_overlap_checks.check_cola_values |
+| scifort_signal_overlap_checks_bridge | check_nola_named |  |  | scifort_signal_overlap_checks_check_nola_named |  | signal_overlap_checks.check_nola_named |
+| scifort_signal_overlap_checks_bridge | check_nola_values |  |  | scifort_signal_overlap_checks_check_nola_values |  | signal_overlap_checks.check_nola_values |
 | scifort_signal_spectral_complex_bridge | coherence_complex |  |  | scifort_signal_spectral_complex_coherence_complex |  | signal_spectral_complex.coherence_complex |
 | scifort_signal_spectral_complex_bridge | coherence_complex_real |  |  | scifort_signal_spectral_complex_coherence_complex_real |  | signal_spectral_complex.coherence_complex_real |
 | scifort_signal_spectral_complex_bridge | coherence_real_complex |  |  | scifort_signal_spectral_complex_coherence_real_complex |  | signal_spectral_complex.coherence_real_complex |
@@ -4048,12 +4056,30 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_signal_spectral_complex_bridge | spectrogram_complex |  |  | scifort_signal_spectral_complex_spectrogram_complex |  | signal_spectral_complex.spectrogram_complex |
 | scifort_signal_spectral_complex_bridge | stft_complex |  |  | scifort_signal_spectral_complex_stft_complex |  | signal_spectral_complex.stft_complex |
 | scifort_signal_spectral_complex_bridge | welch_complex |  |  | scifort_signal_spectral_complex_welch_complex |  | signal_spectral_complex.welch_complex |
+| scifort_signal_spectral_nd_complex_bridge | coherence_cc |  |  | scifort_signal_spectral_nd_complex_coherence_cc |  | signal_spectral_nd_complex.coherence_cc |
+| scifort_signal_spectral_nd_complex_bridge | coherence_cr |  |  | scifort_signal_spectral_nd_complex_coherence_cr |  | signal_spectral_nd_complex.coherence_cr |
+| scifort_signal_spectral_nd_complex_bridge | coherence_rc |  |  | scifort_signal_spectral_nd_complex_coherence_rc |  | signal_spectral_nd_complex.coherence_rc |
+| scifort_signal_spectral_nd_complex_bridge | csd_cc |  |  | scifort_signal_spectral_nd_complex_csd_cc |  | signal_spectral_nd_complex.csd_cc |
+| scifort_signal_spectral_nd_complex_bridge | csd_cr |  |  | scifort_signal_spectral_nd_complex_csd_cr |  | signal_spectral_nd_complex.csd_cr |
+| scifort_signal_spectral_nd_complex_bridge | csd_rc |  |  | scifort_signal_spectral_nd_complex_csd_rc |  | signal_spectral_nd_complex.csd_rc |
+| scifort_signal_spectral_nd_complex_bridge | periodogram_complex |  |  | scifort_signal_spectral_nd_complex_periodogram_complex |  | signal_spectral_nd_complex.periodogram_complex |
+| scifort_signal_spectral_nd_complex_bridge | welch_complex |  |  | scifort_signal_spectral_nd_complex_welch_complex |  | signal_spectral_nd_complex.welch_complex |
+| scifort_signal_spectral_nd_real_bridge | coherence_rr |  |  | scifort_signal_spectral_nd_real_coherence_rr |  | signal_spectral_nd_real.coherence_rr |
+| scifort_signal_spectral_nd_real_bridge | csd_rr |  |  | scifort_signal_spectral_nd_real_csd_rr |  | signal_spectral_nd_real.csd_rr |
+| scifort_signal_spectral_nd_real_bridge | periodogram_real |  |  | scifort_signal_spectral_nd_real_periodogram_real |  | signal_spectral_nd_real.periodogram_real |
+| scifort_signal_spectral_nd_real_bridge | welch_real |  |  | scifort_signal_spectral_nd_real_welch_real |  | signal_spectral_nd_real.welch_real |
 | scifort_signal_spectral_real_bridge | coherence |  |  | scifort_signal_spectral_real_coherence |  | signal_spectral_real.coherence |
 | scifort_signal_spectral_real_bridge | csd |  |  | scifort_signal_spectral_real_csd |  | signal_spectral_real.csd |
 | scifort_signal_spectral_real_bridge | periodogram |  |  | scifort_signal_spectral_real_periodogram |  | signal_spectral_real.periodogram |
 | scifort_signal_spectral_real_bridge | spectrogram |  |  | scifort_signal_spectral_real_spectrogram |  | signal_spectral_real.spectrogram |
 | scifort_signal_spectral_real_bridge | stft |  |  | scifort_signal_spectral_real_stft |  | signal_spectral_real.stft |
 | scifort_signal_spectral_real_bridge | welch |  |  | scifort_signal_spectral_real_welch |  | signal_spectral_real.welch |
+| scifort_signal_timefreq_nd_bridge | spectrogram_cc |  |  | scifort_signal_timefreq_nd_spectrogram_cc |  | signal_timefreq_nd.spectrogram_cc |
+| scifort_signal_timefreq_nd_bridge | spectrogram_cr |  |  | scifort_signal_timefreq_nd_spectrogram_cr |  | signal_timefreq_nd.spectrogram_cr |
+| scifort_signal_timefreq_nd_bridge | spectrogram_rc |  |  | scifort_signal_timefreq_nd_spectrogram_rc |  | signal_timefreq_nd.spectrogram_rc |
+| scifort_signal_timefreq_nd_bridge | spectrogram_rr |  |  | scifort_signal_timefreq_nd_spectrogram_rr |  | signal_timefreq_nd.spectrogram_rr |
+| scifort_signal_timefreq_nd_bridge | stft_complex |  |  | scifort_signal_timefreq_nd_stft_complex |  | signal_timefreq_nd.stft_complex |
+| scifort_signal_timefreq_nd_bridge | stft_real |  |  | scifort_signal_timefreq_nd_stft_real |  | signal_timefreq_nd.stft_real |
 | scifort_signal_window_factory_bridge | get_window |  |  | scifort_signal_window_factory_get_window |  | signal_window_factory.get_window |
 | scifort_signal_window_factory_bridge | spectral_named_window |  |  | scifort_signal_window_factory_spectral_named_window |  | signal_window_factory.spectral_named_window |
 | scifort_signal_windows_bridge | chebwin |  |  | scifort_signal_windows_chebwin |  | signal_windows.chebwin |

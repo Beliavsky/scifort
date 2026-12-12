@@ -27145,6 +27145,253 @@
           "n_window_values": 0
         }
       }
+    },
+    "signal_spectral_nd_real": {
+      "manifests": [
+        "bindings/cabi_config/signal_spectral_nd_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "periodogram_real": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "welch_real": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "csd_rr": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "coherence_rr": {
+          "n_result": 0,
+          "n_frequencies": 0
+        }
+      },
+      "dimension_defaults": {
+        "periodogram_real": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "welch_real": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_rr": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_rr": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        }
+      }
+    },
+    "signal_spectral_nd_complex": {
+      "manifests": [
+        "bindings/cabi_config/signal_spectral_nd_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "periodogram_complex": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "welch_complex": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "csd_cc": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "csd_rc": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "csd_cr": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "coherence_cc": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "coherence_rc": {
+          "n_result": 0,
+          "n_frequencies": 0
+        },
+        "coherence_cr": {
+          "n_result": 0,
+          "n_frequencies": 0
+        }
+      },
+      "dimension_defaults": {
+        "periodogram_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "welch_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_cc": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_rc": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "csd_cr": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_cc": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_rc": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "coherence_cr": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        }
+      }
+    },
+    "signal_timefreq_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_timefreq_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "stft_real": {
+          "n_result": 0,
+          "n_frequencies": 0,
+          "n_times": 0
+        },
+        "stft_complex": {
+          "n_result": 0,
+          "n_frequencies": 0,
+          "n_times": 0
+        },
+        "spectrogram_rr": {
+          "n_result": 0,
+          "n_frequencies": 0,
+          "n_times": 0
+        },
+        "spectrogram_cr": {
+          "n_result": 0,
+          "n_frequencies": 0,
+          "n_times": 0
+        },
+        "spectrogram_rc": {
+          "n_result": 0,
+          "n_frequencies": 0,
+          "n_times": 0
+        },
+        "spectrogram_cc": {
+          "n_result": 0,
+          "n_frequencies": 0,
+          "n_times": 0
+        }
+      },
+      "dimension_defaults": {
+        "stft_real": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "stft_complex": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "spectrogram_rr": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "spectrogram_cr": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "spectrogram_rc": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        },
+        "spectrogram_cc": {
+          "n_window_coefficients": 0,
+          "n_window_values": 0
+        }
+      }
+    },
+    "signal_inverse_stft": {
+      "manifests": [
+        "bindings/cabi_config/signal_inverse_stft.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "istft_real": {
+          "n_samples": 0,
+          "n_times": 0
+        },
+        "istft_complex": {
+          "n_samples": 0,
+          "n_times": 0
+        }
+      },
+      "dimension_defaults": {
+        "istft_real": {
+          "n_window_values": 0,
+          "n_window_coefficients": 0
+        },
+        "istft_complex": {
+          "n_window_values": 0,
+          "n_window_coefficients": 0
+        }
+      }
+    },
+    "signal_overlap_checks": {
+      "manifests": [
+        "bindings/cabi_config/signal_overlap_checks.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {
+        "check_cola_named": {
+          "n_window_coefficients": 0
+        },
+        "check_nola_named": {
+          "n_window_coefficients": 0
+        }
+      }
+    },
+    "signal_inverse_stft_nd": {
+      "manifests": [
+        "bindings/cabi_config/signal_inverse_stft_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "istft_into_real": {
+          "n_result": 0,
+          "n_times": 0
+        },
+        "istft_into_complex": {
+          "n_result": 0,
+          "n_times": 0
+        }
+      },
+      "dimension_defaults": {
+        "istft_into_real": {
+          "n_window_values": 0,
+          "n_window_coefficients": 0
+        },
+        "istft_into_complex": {
+          "n_window_values": 0,
+          "n_window_coefficients": 0
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_istft.f90",
+  "native_module": "scifort_signal_istft",
+  "module": "scifort_signal_inverse_stft_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "istft_real",
+      "target": "istft",
+      "specific": "istft_real",
+      "description": "Forward native istft_real.",
+      "shapes": {
+        "zxx": [
+          "n_frequency",
+          "n_frame"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "argument_docs": {
+        "zxx": "frequency by frame transform input",
+        "samples": "reconstructed signal",
+        "status": "call status; 9 shape; 11 output size",
+        "fs": "positive sample rate; default one",
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "nfft": "positive FFT length",
+        "boundary": "remove center extensions when true",
+        "scaling": "spectrum or psd",
+        "times": "sample times",
+        "window_values": "explicit synthesis window samples",
+        "input_onesided": "interpret one-sided transform input when true",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "native_status": "native completion code; 2 warns of incomplete overlap normalization"
+      },
+      "allocatable_outputs": [
+        "samples",
+        "times"
+      ],
+      "native_status_output": {
+        "argument": "native_status",
+        "completed": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "name": "istft_complex",
+      "target": "istft",
+      "specific": "istft_complex",
+      "description": "Forward native istft_complex.",
+      "shapes": {
+        "zxx": [
+          "n_frequency",
+          "n_frame"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "argument_docs": {
+        "zxx": "frequency by frame transform input",
+        "samples": "reconstructed signal",
+        "status": "call status; 9 shape; 11 output size",
+        "fs": "positive sample rate; default one",
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "nfft": "positive FFT length",
+        "boundary": "remove center extensions when true",
+        "scaling": "spectrum or psd",
+        "times": "sample times",
+        "window_values": "explicit synthesis window samples",
+        "input_onesided": "interpret one-sided transform input when true",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "native_status": "native completion code; 2 warns of incomplete overlap normalization"
+      },
+      "allocatable_outputs": [
+        "samples",
+        "times"
+      ],
+      "native_status_output": {
+        "argument": "native_status",
+        "completed": [
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_inverse_stft_bridge.f90"
+}

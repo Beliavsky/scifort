@@ -20,9 +20,13 @@ module scifort_signal_istft_nd
 
 contains
 
-    subroutine validate_inverse_shape(d, dout, axis, time_axis, freq_axis, a, fa, ta, status)
-        integer, intent(in) :: d(:) !! STFT input shape (rank 2 to 15)
-        integer, intent(in) :: dout(:) !! reconstructed signal shape (rank 1 to 14)
+    recursive subroutine validate_inverse_shape(d, dout, axis, time_axis, freq_axis, a, fa, ta, status)
+        !! Validate inverse-transform dimensions and resolve output/input axes.
+        !! r=size(dout), 1<=r<=14; size(d)=r+1; all valid extents are positive.
+        !! The frame axis is removed and the frequency axis becomes the output sample axis.
+        !! Other mapped extents must match; invalid dimensions or axes return nonzero status.
+        integer, intent(in) :: d(:) !! shape (r+1); input transform extents
+        integer, intent(in) :: dout(:) !! shape (r); reconstructed-signal extents
         integer, intent(in), optional :: axis !! one-based/negative output sample axis
         integer, intent(in), optional :: time_axis !! one-based/negative input frame axis
         integer, intent(in), optional :: freq_axis !! one-based/negative input frequency axis
@@ -73,18 +77,24 @@ contains
         status = istft_status_success
     end subroutine validate_inverse_shape
 
-    subroutine process_inverse(x, d, dout, a, fa, ta, real_output, staged, times, status, &
+    recursive subroutine process_inverse(x, d, dout, a, fa, ta, real_output, staged, times, status, &
         fs, window, nperseg, noverlap, nfft, boundary, scaling, window_values, input_onesided, &
         window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: x(:) !! flattened frequency/time coefficients
-        integer, intent(in) :: d(:) !! STFT dimensions
-        integer, intent(in) :: dout(:) !! reconstructed signal dimensions
+        !! Reconstruct and stage each channel with the selected transform axes.
+        !! r=size(dout), 1<=r<=14; size(d)=r+1; valid extents are positive.
+        !! n_x=product(d), n_staged=product(dout); a is the output sample axis in 1..r.
+        !! fa and ta are distinct input axes in 1..r+1; other mapped extents match.
+        !! n_times=size(times) is zero or dout(a), depending on completed channels; caller code clears it on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when supplied; n_window is the synthesis-window length.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); flat transform input
+        integer, intent(in) :: d(:) !! shape (r+1); input extents
+        integer, intent(in) :: dout(:) !! shape (r); output extents
         integer, intent(in) :: a !! output sample dimension
         integer, intent(in) :: fa !! input frequency dimension
         integer, intent(in) :: ta !! input frame dimension
         logical, intent(in) :: real_output !! reconstruct real rather than complex samples
-        complex(dp), intent(out) :: staged(:) !! private output buffer
-        real(dp), allocatable, intent(out) :: times(:) !! sample time coordinates
+        complex(dp), intent(out) :: staged(:) !! shape (n_staged); reconstructed output staging
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); sample grid
         integer, intent(out) :: status !! success only if all channels are invertible
         real(dp), intent(in), optional :: fs !! samples per unit time, default 1
         character(*), intent(in), optional :: window !! periodic window, default hann
@@ -93,11 +103,11 @@ contains
         integer, intent(in), optional :: nfft !! FFT length, inferred if omitted
         logical, intent(in), optional :: boundary !! discard extensions, default true
         character(*), intent(in), optional :: scaling !! spectrum (default) or psd
-        real(dp), intent(in), optional :: window_values(:) !! explicit analysis window
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit synthesis window
         logical, intent(in), optional :: input_onesided !! default true for real output
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine weights
 
         complex(dp), allocatable :: lane(:,:), reconstructed(:)
         real(dp), allocatable :: real_samples(:), lane_times(:)
@@ -189,12 +199,21 @@ contains
         status = istft_status_success
     end subroutine process_inverse
 
-    subroutine istft_into_real(zxx, result, times, fs, window, nperseg, noverlap, nfft, &
+    recursive subroutine istft_into_real(zxx, result, times, fs, window, nperseg, noverlap, nfft, &
         boundary, scaling, axis, status, window_values, input_onesided, time_axis, freq_axis, &
         window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: zxx(..) !! input rank 2..15, configurable transform axes
-        real(dp), intent(inout) :: result(..) !! caller-sized real signal, rank 1..14
-        real(dp), allocatable, intent(out) :: times(:) !! sample times, empty on error
+        !! Reconstruct channels with transactional writes to the caller result.
+        !! r=rank(zxx), 2<=r<=15; r_out=r-1; d_z=shape(zxx), d_out=shape(result).
+        !! All extents must be positive. fa and ta are distinct resolved input frequency/frame axes.
+        !! a is the output sample axis after removal of ta; other extents match their mapped input axes.
+        !! n_samples=d_out(a) must equal the native inverse-STFT length for the selected options.
+        !! n_times=n_samples on success and zero on failure; the result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! n_window equals the selected inverse synthesis-window length; it does not infer nperseg.
+        complex(dp), intent(in) :: zxx(..) !! shape (d_z); transform input in native axis order
+        real(dp), intent(inout) :: result(..) !! shape (d_out); reconstructed samples
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); sample coordinates
         real(dp), intent(in), optional :: fs !! sampling frequency, default 1
         character(*), intent(in), optional :: window !! periodic window, default hann
         integer, intent(in), optional :: nperseg !! samples per segment
@@ -204,11 +223,11 @@ contains
         character(*), intent(in), optional :: scaling !! spectrum or psd
         integer, intent(in), optional :: axis !! one-based/negative output sample dimension
         integer, intent(out), optional :: status !! zero if every channel succeeds
-        real(dp), intent(in), optional :: window_values(:) !! explicit synthesis window
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: input_onesided !! must be true, default true
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
         integer, intent(in), optional :: time_axis !! one-based/negative input frame axis
         integer, intent(in), optional :: freq_axis !! one-based/negative input frequency axis
         complex(dp), allocatable :: flat(:), staged(:)
@@ -232,12 +251,21 @@ contains
         if (present(status)) status = st
     end subroutine istft_into_real
 
-    subroutine istft_into_complex(zxx, result, times, fs, window, nperseg, noverlap, nfft, &
+    recursive subroutine istft_into_complex(zxx, result, times, fs, window, nperseg, noverlap, nfft, &
         boundary, scaling, axis, status, window_values, input_onesided, time_axis, freq_axis, &
         window_parameter, window_parameter2, window_coefficients)
-        complex(dp), intent(in) :: zxx(..) !! input rank 2..15, configurable transform axes
-        complex(dp), intent(inout) :: result(..) !! caller-sized complex signal, rank 1..14
-        real(dp), allocatable, intent(out) :: times(:) !! sample times, empty on error
+        !! Reconstruct channels with transactional writes to the caller result.
+        !! r=rank(zxx), 2<=r<=15; r_out=r-1; d_z=shape(zxx), d_out=shape(result).
+        !! All extents must be positive. fa and ta are distinct resolved input frequency/frame axes.
+        !! a is the output sample axis after removal of ta; other extents match their mapped input axes.
+        !! n_samples=d_out(a) must equal the native inverse-STFT length for the selected options.
+        !! n_times=n_samples on success and zero on failure; the result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! n_window equals the selected inverse synthesis-window length; it does not infer nperseg.
+        complex(dp), intent(in) :: zxx(..) !! shape (d_z); transform input in native axis order
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); reconstructed samples
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); sample coordinates
         real(dp), intent(in), optional :: fs !! sampling frequency, default 1
         character(*), intent(in), optional :: window !! periodic window, default hann
         integer, intent(in), optional :: nperseg !! samples per segment
@@ -247,11 +275,11 @@ contains
         character(*), intent(in), optional :: scaling !! spectrum or psd
         integer, intent(in), optional :: axis !! one-based/negative output sample dimension
         integer, intent(out), optional :: status !! zero if every channel succeeds
-        real(dp), intent(in), optional :: window_values(:) !! explicit synthesis window
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: input_onesided !! default false for complex output
         real(dp), intent(in), optional :: window_parameter !! first named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine weights
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
         integer, intent(in), optional :: time_axis !! one-based/negative input frame axis
         integer, intent(in), optional :: freq_axis !! one-based/negative input frequency axis
         complex(dp), allocatable :: flat(:), staged(:)

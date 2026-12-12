@@ -1,0 +1,1585 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_timefreq_nd_bridge.f90",
+  "module": "scifort_signal_timefreq_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_timefreq_nd",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_TIMEFREQ_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "stft_real": {
+      "symbol": "scifort_signal_timefreq_nd_stft_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_result",
+          "minimum": 0
+        },
+        {
+          "name": "n_frequencies",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native stft_into_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "boundary": "native boundary extension",
+        "padded": "append complete final frame",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return",
+        "callback_context": "borrowed callback context",
+        "has_window_coefficients": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_boundary": "0 absent; 1 present",
+        "has_padded": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "detrend_callback": {
+          "interface": "fb_pair_real_1",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 10,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "detrend_callback"
+      ],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients",
+        "window_values": "has_window_values"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "boundary": "has_boundary",
+        "padded": "has_padded",
+        "scaling": "has_scaling",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2",
+        "return_onesided": "has_return_onesided"
+      },
+      "logical_inputs": {
+        "padded": {
+          "false": 0,
+          "true": 1
+        },
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "constant": 0,
+          "linear": 1,
+          "none": 2
+        },
+        "boundary": {
+          "zeros": 0,
+          "even": 1,
+          "odd": 2,
+          "constant": 3,
+          "none": 4
+        },
+        "scaling": {
+          "spectrum": 0,
+          "psd": 1
+        }
+      }
+    },
+    "stft_complex": {
+      "symbol": "scifort_signal_timefreq_nd_stft_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_result",
+          "minimum": 0
+        },
+        {
+          "name": "n_frequencies",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native stft_into_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "boundary": "native boundary extension",
+        "padded": "append complete final frame",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return",
+        "callback_context": "borrowed callback context",
+        "has_window_coefficients": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_boundary": "0 absent; 1 present",
+        "has_padded": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "detrend_callback": {
+          "interface": "fb_pair_complex_1",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 10,
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "detrend_callback"
+      ],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients",
+        "window_values": "has_window_values"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "boundary": "has_boundary",
+        "padded": "has_padded",
+        "scaling": "has_scaling",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2",
+        "return_onesided": "has_return_onesided"
+      },
+      "logical_inputs": {
+        "padded": {
+          "false": 0,
+          "true": 1
+        },
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "constant": 0,
+          "linear": 1,
+          "none": 2
+        },
+        "boundary": {
+          "zeros": 0,
+          "even": 1,
+          "odd": 2,
+          "constant": 3,
+          "none": 4
+        },
+        "scaling": {
+          "spectrum": 0,
+          "psd": 1
+        }
+      }
+    },
+    "spectrogram_rr": {
+      "symbol": "scifort_signal_timefreq_nd_spectrogram_rr",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_result",
+          "minimum": 0
+        },
+        {
+          "name": "n_frequencies",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spectrogram_into_rr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return",
+        "callback_context": "borrowed callback context",
+        "has_window_coefficients": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_mode": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "detrend_callback": {
+          "interface": "fb_pair_real_1",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 10,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "detrend_callback"
+      ],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients",
+        "window_values": "has_window_values"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "scaling": "has_scaling",
+        "mode": "has_mode",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2",
+        "return_onesided": "has_return_onesided"
+      },
+      "logical_inputs": {
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "constant": 0,
+          "linear": 1,
+          "none": 2
+        },
+        "scaling": {
+          "density": 0,
+          "spectrum": 1
+        },
+        "mode": {
+          "psd": 0,
+          "complex": 1,
+          "magnitude": 2,
+          "angle": 3,
+          "phase": 4
+        }
+      }
+    },
+    "spectrogram_cr": {
+      "symbol": "scifort_signal_timefreq_nd_spectrogram_cr",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_result",
+          "minimum": 0
+        },
+        {
+          "name": "n_frequencies",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spectrogram_into_cr.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return",
+        "callback_context": "borrowed callback context",
+        "has_window_coefficients": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_mode": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "detrend_callback": {
+          "interface": "fb_pair_complex_1",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 10,
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "detrend_callback"
+      ],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients",
+        "window_values": "has_window_values"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "scaling": "has_scaling",
+        "mode": "has_mode",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2",
+        "return_onesided": "has_return_onesided"
+      },
+      "logical_inputs": {
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "constant": 0,
+          "linear": 1,
+          "none": 2
+        },
+        "scaling": {
+          "density": 0,
+          "spectrum": 1
+        },
+        "mode": {
+          "psd": 0,
+          "complex": 1,
+          "magnitude": 2,
+          "angle": 3,
+          "phase": 4
+        }
+      }
+    },
+    "spectrogram_rc": {
+      "symbol": "scifort_signal_timefreq_nd_spectrogram_rc",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_result",
+          "minimum": 0
+        },
+        {
+          "name": "n_frequencies",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spectrogram_into_rc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return",
+        "callback_context": "borrowed callback context",
+        "has_window_coefficients": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_mode": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "detrend_callback": {
+          "interface": "fb_pair_real_1",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 10,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "detrend_callback"
+      ],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients",
+        "window_values": "has_window_values"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "scaling": "has_scaling",
+        "mode": "has_mode",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2",
+        "return_onesided": "has_return_onesided"
+      },
+      "logical_inputs": {
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "constant": 0,
+          "linear": 1,
+          "none": 2
+        },
+        "scaling": {
+          "density": 0,
+          "spectrum": 1
+        },
+        "mode": {
+          "psd": 0,
+          "complex": 1,
+          "magnitude": 2,
+          "angle": 3,
+          "phase": 4
+        }
+      }
+    },
+    "spectrogram_cc": {
+      "symbol": "scifort_signal_timefreq_nd_spectrogram_cc",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_result",
+          "minimum": 0
+        },
+        {
+          "name": "n_frequencies",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spectrogram_into_cc.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return",
+        "callback_context": "borrowed callback context",
+        "has_window_coefficients": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_detrend": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_mode": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_return_onesided": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "detrend_callback": {
+          "interface": "fb_pair_complex_1",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 10,
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "detrend_callback"
+      ],
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients",
+        "window_values": "has_window_values"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "detrend": "has_detrend",
+        "scaling": "has_scaling",
+        "mode": "has_mode",
+        "axis": "has_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2",
+        "return_onesided": "has_return_onesided"
+      },
+      "logical_inputs": {
+        "return_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "detrend": {
+          "constant": 0,
+          "linear": 1,
+          "none": 2
+        },
+        "scaling": {
+          "density": 0,
+          "spectrum": 1
+        },
+        "mode": {
+          "psd": 0,
+          "complex": 1,
+          "magnitude": 2,
+          "angle": 3,
+          "phase": 4
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "native rank or extent",
+    "r_input": "native rank or extent",
+    "n_result": "native rank or extent",
+    "r_result": "native rank or extent",
+    "n_frequencies": "native rank or extent",
+    "n_times": "native rank or extent",
+    "n_window_coefficients": "native rank or extent",
+    "n_window_values": "native rank or extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_timefreq_nd_generated.f90",
+    "header": "include/scifort_generated_signal_timefreq_nd.h",
+    "coverage": "bindings/cabi_config/signal_timefreq_nd_coverage.json",
+    "shape_documentation": "docs/signal_timefreq_nd_shapes.md"
+  }
+}

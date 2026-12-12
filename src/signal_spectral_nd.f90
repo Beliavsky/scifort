@@ -50,10 +50,13 @@ module scifort_signal_spectral_nd
 
 contains
 
-    subroutine check_shapes(d1, d2, dout, axis, a, status)
-        integer, intent(in) :: d1(:) !! first input shape
-        integer, intent(in) :: d2(:) !! second input shape
-        integer, intent(in) :: dout(:) !! result shape
+    recursive subroutine check_shapes(d1, d2, dout, axis, a, status)
+        !! Validate dimensions and resolve the selected axis.
+        !! r=size(d1), 1<=r<=15; d2 and dout have length r. Valid extents are positive.
+        !! Nonselected dimensions match across all three vectors; invalid input returns nonzero status.
+        integer, intent(in) :: d1(:) !! shape (r); first input extents
+        integer, intent(in) :: d2(:) !! shape (r); second input extents
+        integer, intent(in) :: dout(:) !! shape (r); output extents
         integer, intent(in), optional :: axis !! one-based or negative, default last
         integer, intent(out) :: a !! resolved positive axis
         integer, intent(out) :: status !! validation status
@@ -74,11 +77,14 @@ contains
         status = spectral_status_success
     end subroutine check_shapes
 
-    function process_one(u, v, job, frequencies, status) result(power)
-        complex(dp), intent(in) :: u(:) !! first channel samples
-        complex(dp), intent(in) :: v(:) !! second channel samples, if used
+    recursive function process_one(u, v, job, frequencies, status) result(power)
+        !! Evaluate the configured one-dimensional estimator for one pair of channels.
+        !! n_u=size(u)>=0; n_v=size(v)>=0; v is ignored for unpaired methods.
+        !! n_f=size(frequencies) is the returned spectrum length on success and zero on error.
+        complex(dp), intent(in) :: u(:) !! shape (n_u); first channel samples
+        complex(dp), intent(in) :: v(:) !! shape (n_v); second channel, ignored for unpaired methods
         type(spectral_job), intent(in) :: job !! estimator arguments
-        real(dp), allocatable, intent(out) :: frequencies(:) !! spectral grid
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); returned frequency grid
         integer, intent(out) :: status !! one-dimensional estimator status
         complex(dp), allocatable :: power(:)
         type(spectral_result) :: r
@@ -256,16 +262,23 @@ contains
         end if
     end function process_one
 
-    subroutine process_lanes(first, second, d1, d2, dout, a, job, result, frequencies, status)
-        complex(dp), intent(in) :: first(:) !! flat first input array
-        complex(dp), intent(in) :: second(:) !! flat second input array
-        integer, intent(in) :: d1(:) !! first input extents
-        integer, intent(in) :: d2(:) !! second input extents
-        integer, intent(in) :: dout(:) !! output extents
+    recursive subroutine process_lanes(first, second, d1, d2, dout, a, job, result, frequencies, status)
+        !! Stage or commit spectra for the configured channel collection.
+        !! r=size(d1), 1<=r<=15; d2 and any dout vector have length r; valid extents are positive.
+        !! a is a resolved axis in 1..r; other dimensions match across input/output shapes.
+        !! n_first=product(d1); paired methods require n_second=product(d2); unpaired methods ignore it.
+        !! n_result=product(dout), or size(result) for an assumed-rank destination.
+        !! A successful frequency grid has dout(a) entries; internal failures may retain an earlier channel grid.
+        !! n_second=size(v) when the argument is v; n_f=size(frequencies).
+        complex(dp), intent(in) :: first(:) !! shape (n_first); first flat input
+        complex(dp), intent(in) :: second(:) !! shape (n_second); second flat input, ignored when unpaired
+        integer, intent(in) :: d1(:) !! shape (r); first input extents
+        integer, intent(in) :: d2(:) !! shape (r); second input extents
+        integer, intent(in) :: dout(:) !! shape (r); output extents
         integer, intent(in) :: a !! selected positive axis
         type(spectral_job), intent(in) :: job !! parameters
-        complex(dp), intent(out) :: result(:) !! flat complete output staging
-        real(dp), allocatable, intent(out) :: frequencies(:) !! returned grid
+        complex(dp), intent(out) :: result(:) !! shape (n_result); flat staging buffer
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); native grid, empty or from a completed channel
         integer, intent(out) :: status !! success only if all channels pass
         complex(dp), allocatable :: x(:), y(:), p(:)
         real(dp), allocatable :: grid(:)
@@ -308,9 +321,12 @@ contains
         status = spectral_status_success
     end subroutine process_lanes
 
-    subroutine flatten_real(x,flat)
-        real(dp), intent(in) :: x(..) !! rank-1..15 input
-        complex(dp), allocatable, intent(out) :: flat(:) !! column-major flat values
+    recursive subroutine flatten_real(x,flat)
+        !! Flatten supported native ranks in column-major order.
+        !! r=rank(x), d_x=shape(x); extents may be zero. n_flat=size(x) for 1<=r<=15.
+        !! Other ranks produce an empty flat result; input values are unchanged.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input values
+        complex(dp), allocatable, intent(out) :: flat(:) !! shape (n_flat); flattened values, or empty for unsupported rank
         select rank (x)
         ! BEGIN GENERATED FLATTEN REAL
         rank (1)
@@ -349,9 +365,12 @@ contains
         end select
     end subroutine flatten_real
 
-    subroutine flatten_complex(x,flat)
-        complex(dp), intent(in) :: x(..) !! rank-1..15 input
-        complex(dp), allocatable, intent(out) :: flat(:) !! column-major flat values
+    recursive subroutine flatten_complex(x,flat)
+        !! Flatten supported native ranks in column-major order.
+        !! r=rank(x), d_x=shape(x); extents may be zero. n_flat=size(x) for 1<=r<=15.
+        !! Other ranks produce an empty flat result; input values are unchanged.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input values
+        complex(dp), allocatable, intent(out) :: flat(:) !! shape (n_flat); flattened values, or empty for unsupported rank
         select rank (x)
         ! BEGIN GENERATED FLATTEN COMPLEX
         rank (1)
@@ -390,9 +409,13 @@ contains
         end select
     end subroutine flatten_complex
 
-    subroutine scatter_real(y,flat)
-        real(dp), intent(inout) :: y(..) !! preallocated result, rank 1..15
-        complex(dp), intent(in) :: flat(:) !! staged result values
+    recursive subroutine scatter_real(y,flat)
+        !! Copy staged values into a supported native destination rank.
+        !! r=rank(y), d_y=shape(y); extents may be zero. n_flat=size(flat).
+        !! For 1<=r<=15 require n_flat>=size(y); excess source entries are ignored.
+        !! Other ranks leave y unchanged.
+        real(dp), intent(inout) :: y(..) !! shape (d_y); destination values
+        complex(dp), intent(in) :: flat(:) !! shape (n_flat); staged values, capacity at least size(y)
         select rank (y)
         ! BEGIN GENERATED SCATTER REAL
         rank (1)
@@ -430,9 +453,13 @@ contains
         end select
     end subroutine scatter_real
 
-    subroutine scatter_complex(y,flat)
-        complex(dp), intent(inout) :: y(..) !! preallocated result, rank 1..15
-        complex(dp), intent(in) :: flat(:) !! staged result values
+    recursive subroutine scatter_complex(y,flat)
+        !! Copy staged values into a supported native destination rank.
+        !! r=rank(y), d_y=shape(y); extents may be zero. n_flat=size(flat).
+        !! For 1<=r<=15 require n_flat>=size(y); excess source entries are ignored.
+        !! Other ranks leave y unchanged.
+        complex(dp), intent(inout) :: y(..) !! shape (d_y); destination values
+        complex(dp), intent(in) :: flat(:) !! shape (n_flat); staged values, capacity at least size(y)
         select rank (y)
         ! BEGIN GENERATED SCATTER COMPLEX
         rank (1)
@@ -470,13 +497,22 @@ contains
         end select
     end subroutine scatter_complex
 
-    subroutine apply_to_real(d1,d2,u,v,result,frequencies,job,axis,status)
-        integer, intent(in) :: d1(:) !! first input shape
-        integer, intent(in) :: d2(:) !! second input shape
-        complex(dp), intent(in) :: u(:) !! flat first input
-        complex(dp), intent(in) :: v(:) !! flat second input or empty
-        real(dp), intent(inout) :: result(..) !! caller-provided rank-1..15 result
-        real(dp), allocatable, intent(out) :: frequencies(:) !! frequencies of output
+    recursive subroutine apply_to_real(d1,d2,u,v,result,frequencies,job,axis,status)
+        !! Stage or commit spectra for the configured channel collection.
+        !! r=size(d1), 1<=r<=15; d2 and any dout vector have length r; valid extents are positive.
+        !! a is a resolved axis in 1..r; other dimensions match across input/output shapes.
+        !! n_first=product(d1); paired methods require n_second=product(d2); unpaired methods ignore it.
+        !! n_result=product(dout), or size(result) for an assumed-rank destination.
+        !! A successful frequency grid has dout(a) entries; internal failures may retain an earlier channel grid.
+        !! d_out=shape(result) has rank r; its nonsignal extents match d1; failures leave it unchanged.
+        !! For the shape relationships above, dout denotes shape(result).
+        !! n_second=size(v) when the argument is v; n_f=size(frequencies).
+        integer, intent(in) :: d1(:) !! shape (r); first input extents
+        integer, intent(in) :: d2(:) !! shape (r); second input extents
+        complex(dp), intent(in) :: u(:) !! shape (n_first); first flat input
+        complex(dp), intent(in) :: v(:) !! shape (n_second); second flat input or empty
+        real(dp), intent(inout) :: result(..) !! shape (d_out); caller destination
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); native grid, empty or from a completed channel
         type(spectral_job), intent(in) :: job !! fixed estimator configuration
         integer, intent(in), optional :: axis !! one-based/negative; default last
         integer, intent(out) :: status !! zero on success
@@ -497,13 +533,22 @@ contains
         end if
     end subroutine apply_to_real
 
-    subroutine apply_to_complex(d1,d2,u,v,result,frequencies,job,axis,status)
-        integer, intent(in) :: d1(:) !! first input shape
-        integer, intent(in) :: d2(:) !! second input shape
-        complex(dp), intent(in) :: u(:) !! flat first input
-        complex(dp), intent(in) :: v(:) !! flat second input or empty
-        complex(dp), intent(inout) :: result(..) !! caller-provided rank-1..15 result
-        real(dp), allocatable, intent(out) :: frequencies(:) !! frequencies of output
+    recursive subroutine apply_to_complex(d1,d2,u,v,result,frequencies,job,axis,status)
+        !! Stage or commit spectra for the configured channel collection.
+        !! r=size(d1), 1<=r<=15; d2 and any dout vector have length r; valid extents are positive.
+        !! a is a resolved axis in 1..r; other dimensions match across input/output shapes.
+        !! n_first=product(d1); paired methods require n_second=product(d2); unpaired methods ignore it.
+        !! n_result=product(dout), or size(result) for an assumed-rank destination.
+        !! A successful frequency grid has dout(a) entries; internal failures may retain an earlier channel grid.
+        !! d_out=shape(result) has rank r; its nonsignal extents match d1; failures leave it unchanged.
+        !! For the shape relationships above, dout denotes shape(result).
+        !! n_second=size(v) when the argument is v; n_f=size(frequencies).
+        integer, intent(in) :: d1(:) !! shape (r); first input extents
+        integer, intent(in) :: d2(:) !! shape (r); second input extents
+        complex(dp), intent(in) :: u(:) !! shape (n_first); first flat input
+        complex(dp), intent(in) :: v(:) !! shape (n_second); second flat input or empty
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); caller destination
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); native grid, empty or from a completed channel
         type(spectral_job), intent(in) :: job !! fixed estimator configuration
         integer, intent(in), optional :: axis !! one-based/negative; default last
         integer, intent(out) :: status !! zero on success
@@ -525,22 +570,30 @@ contains
     end subroutine apply_to_complex
 
     ! BEGIN GENERATED PUBLIC WRAPPERS
-    subroutine periodogram_into_real(x,result,frequencies,fs,window,nfft,detrend,scaling,axis,status, &
+    recursive subroutine periodogram_into_real(x,result,frequencies,fs,window,nfft,detrend,scaling,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! n_window equals the retained channel length after any nfft truncation.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default boxcar
+        integer, intent(in), optional :: nfft !! FFT length, >0; shorter lengths truncate the channel
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -566,22 +619,30 @@ contains
         if (present(status)) status = st
     end subroutine periodogram_into_real
 
-    subroutine periodogram_into_complex(x,result,frequencies,fs,window,nfft,detrend,scaling,axis,status, &
+    recursive subroutine periodogram_into_complex(x,result,frequencies,fs,window,nfft,detrend,scaling,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! n_window equals the retained channel length after any nfft truncation.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default boxcar
+        integer, intent(in), optional :: nfft !! FFT length, >0; shorter lengths truncate the channel
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -607,25 +668,34 @@ contains
         if (present(status)) status = st
     end subroutine periodogram_into_complex
 
-    subroutine welch_into_real(x,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
+    recursive subroutine welch_into_real(x,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
-        character(*), intent(in), optional :: average !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
+        character(*), intent(in), optional :: average !! mean or median segment aggregation; default mean
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -654,25 +724,35 @@ contains
         if (present(status)) status = st
     end subroutine welch_into_real
 
-    subroutine welch_into_complex(x,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
+    recursive subroutine welch_into_complex(x,result,frequencies,fs,window,nperseg,noverlap, &
+        nfft,detrend,scaling,average,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
-        character(*), intent(in), optional :: average !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
+        character(*), intent(in), optional :: average !! mean or median segment aggregation; default mean
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -701,26 +781,36 @@ contains
         if (present(status)) status = st
     end subroutine welch_into_complex
 
-    subroutine csd_into_rr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
+    recursive subroutine csd_into_rr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(in) :: y(..) !! second input, rank 1-15
-        complex(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
-        character(*), intent(in), optional :: average !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=max(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
+        character(*), intent(in), optional :: average !! mean or median segment aggregation; default mean
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -749,26 +839,36 @@ contains
         if (present(status)) status = st
     end subroutine csd_into_rr
 
-    subroutine csd_into_cc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
+    recursive subroutine csd_into_cc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! first input, rank 1-15
-        complex(dp), intent(in) :: y(..) !! second input, rank 1-15
-        complex(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
-        character(*), intent(in), optional :: average !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=max(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
+        character(*), intent(in), optional :: average !! mean or median segment aggregation; default mean
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -797,26 +897,36 @@ contains
         if (present(status)) status = st
     end subroutine csd_into_cc
 
-    subroutine csd_into_rc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
+    recursive subroutine csd_into_rc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! first input, rank 1-15
-        complex(dp), intent(in) :: y(..) !! second input, rank 1-15
-        complex(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
-        character(*), intent(in), optional :: average !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=max(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
+        character(*), intent(in), optional :: average !! mean or median segment aggregation; default mean
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -845,26 +955,36 @@ contains
         if (present(status)) status = st
     end subroutine csd_into_rc
 
-    subroutine csd_into_cr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
+    recursive subroutine csd_into_cr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,scaling,average,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values,return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(in) :: y(..) !! second input, rank 1-15
-        complex(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
-        character(*), intent(in), optional :: scaling !! SciPy spectral option
-        character(*), intent(in), optional :: average !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=max(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
+        character(*), intent(in), optional :: scaling !! density or spectrum; default density
+        character(*), intent(in), optional :: average !! mean or median segment aggregation; default mean
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false retains FFT negative frequencies
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
@@ -893,24 +1013,35 @@ contains
         if (present(status)) status = st
     end subroutine csd_into_cr
 
-    subroutine coherence_into_rr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
+    recursive subroutine coherence_into_rr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values, detrend_callback)
-        real(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(in) :: y(..) !! second input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! Successful coherence requires compatible native auto/cross frequency grids.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=min(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
         complex(dp), allocatable :: u(:), v(:)
@@ -935,24 +1066,35 @@ contains
         if (present(status)) status = st
     end subroutine coherence_into_rr
 
-    subroutine coherence_into_cc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
+    recursive subroutine coherence_into_cc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! first input, rank 1-15
-        complex(dp), intent(in) :: y(..) !! second input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! Successful coherence requires compatible native auto/cross frequency grids.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=min(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
         complex(dp), allocatable :: u(:), v(:)
@@ -977,24 +1119,35 @@ contains
         if (present(status)) status = st
     end subroutine coherence_into_cc
 
-    subroutine coherence_into_rc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
+    recursive subroutine coherence_into_rc(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values, detrend_callback)
-        real(dp), intent(in) :: x(..) !! first input, rank 1-15
-        complex(dp), intent(in) :: y(..) !! second input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! Successful coherence requires compatible native auto/cross frequency grids.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=min(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
         complex(dp), allocatable :: u(:), v(:)
@@ -1019,24 +1172,35 @@ contains
         if (present(status)) status = st
     end subroutine coherence_into_rc
 
-    subroutine coherence_into_cr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
+    recursive subroutine coherence_into_cr(x,y,result,frequencies,fs,window,nperseg,noverlap,nfft,detrend,axis,status, &
         window_parameter,window_parameter2,window_coefficients,window_values, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! first input, rank 1-15
-        real(dp), intent(in) :: y(..) !! second input, rank 1-15
-        real(dp), intent(inout) :: result(..) !! caller-allocated spectrum
-        real(dp), allocatable, intent(out) :: frequencies(:) !! sample frequencies
-        real(dp), intent(in), optional :: fs !! SciPy spectral option
-        character(*), intent(in), optional :: window !! SciPy spectral option
-        integer, intent(in), optional :: nperseg !! SciPy spectral option
-        integer, intent(in), optional :: noverlap !! SciPy spectral option
-        integer, intent(in), optional :: nfft !! SciPy spectral option
-        character(*), intent(in), optional :: detrend !! SciPy spectral option
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=15; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! d_y=shape(y) has rank r; d_y(j)=d_x(j) for j/=a; channel lengths may differ.
+        !! rank(result)=r; d_out(j)=d_x(j) for j/=a; n_f=d_out(a) is the native spectrum length.
+        !! n_frequencies=n_f on success and zero on failure; result is unchanged on failure.
+        !! Successful coherence requires compatible native auto/cross frequency grids.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=min(d_x(a),d_y(a)).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(in) :: y(..) !! shape (d_y); second input channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), intent(in), optional :: fs !! sample rate, >0; default 1
+        character(*), intent(in), optional :: window !! periodic window name; default hann
+        integer, intent(in), optional :: nperseg !! requested segment length, >0; default min(256, channel length)
+        integer, intent(in), optional :: noverlap !! overlap samples, 0<=noverlap<nperseg; default half the segment
+        integer, intent(in), optional :: nfft !! FFT length; default segment length
+        character(*), intent(in), optional :: detrend !! constant, linear or none; default constant; excludes callback
         integer, intent(in), optional :: axis !! one-based or negative; default last
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(spectral_job) :: job
         complex(dp), allocatable :: u(:), v(:)

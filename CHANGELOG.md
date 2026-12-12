@@ -1,3 +1,14 @@
+## 2026-12-12 - Multidimensional spectral and inverse interfaces
+
+- Generate 26 C/Python methods for rank-aware periodogram, Welch, CSD, coherence,
+  STFT, spectrogram, real/complex inverse STFT and named/vector overlap checks.
+- Add Python axis/layout dispatch, inverse round trips, callable segment transforms
+  and a warning path retaining usable scalar inverse samples with native status 2.
+- Document native array constraints and scalar options; mark the reviewed native
+  call chains explicitly recursive for nested and concurrent calls.
+- Cover every new symbol with direct-native comparisons and C11/C++11 clients,
+  alongside checked/optimized Python references and the full generator regression.
+
 ## 2026-12-11 - Native ISTFT optional coefficients
 
 - Explicitly omit absent coefficient arrays from allocated window-function

@@ -43,9 +43,12 @@ module scifort_signal_timefreq_nd
             spectrogram_into_rc, spectrogram_into_cc
     end interface
 contains
-    subroutine validate_shapes(d, dout, axis, a, status)
-        integer, intent(in) :: d(:) !! input extents
-        integer, intent(in) :: dout(:) !! output extents
+    recursive subroutine validate_shapes(d, dout, axis, a, status)
+        !! Validate time-frequency dimensions and resolve the signal axis.
+        !! r=size(d), 1<=r<=14; size(dout)=r+1; all valid extents are positive.
+        !! Except for the signal axis and appended frame axis, output extents match the input.
+        integer, intent(in) :: d(:) !! shape (r); input extents
+        integer, intent(in) :: dout(:) !! shape (r+1); output extents
         integer, intent(in), optional :: axis !! one-based or negative signal axis
         integer, intent(out) :: a !! resolved one-based signal axis
         integer, intent(out) :: status !! validation result
@@ -63,7 +66,7 @@ contains
         status = spectral_status_success
     end subroutine validate_shapes
 
-    subroutine configure_mode(job, mode, complex_output)
+    recursive subroutine configure_mode(job, mode, complex_output)
         type(timefreq_job), intent(inout) :: job !! spectrogram job configuration
         character(*), intent(in), optional :: mode !! psd/complex/magnitude/angle/phase
         logical, intent(in) :: complex_output !! true for complex output argument
@@ -86,11 +89,15 @@ contains
         end select
     end subroutine configure_mode
 
-    subroutine compute_channel(x,job,values,frequencies,times,status)
-        complex(dp), intent(in) :: x(:) !! signal channel
+    recursive subroutine compute_channel(x,job,values,frequencies,times,status)
+        !! Evaluate one configured time-frequency channel.
+        !! n_x=size(x)>=0; values has returned shape (n_f,n_t), with matching coordinate lengths.
+        !! Empty input follows the one-dimensional native result convention.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); signal channel
         type(timefreq_job), intent(in) :: job !! fixed transform options
-        complex(dp), allocatable, intent(out) :: values(:,:) !! channel output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! coordinate vectors
+        complex(dp), allocatable, intent(out) :: values(:,:) !! shape (n_f,n_t); channel transform
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); frequency coordinates
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_t); time coordinates
         integer, intent(out) :: status !! zero for success
         type(stft_result) :: s
         type(spectrogram_result) :: p
@@ -211,14 +218,22 @@ contains
         status=spectral_status_success
     end subroutine compute_channel
 
-    subroutine process_lanes(x,d,dout,a,job,staged,frequencies,times,status)
-        complex(dp), intent(in) :: x(:) !! flattened Fortran input
-        integer, intent(in) :: d(:) !! signal extents
-        integer, intent(in) :: dout(:) !! output extents
+    recursive subroutine process_lanes(x,d,dout,a,job,staged,frequencies,times,status)
+        !! Stage or commit time-frequency results for all selected channels.
+        !! r=size(d), 1<=r<=14; valid d and dout extents are positive, with size(dout)=r+1.
+        !! dout denotes shape(result) when no explicit dout vector is supplied.
+        !! a is in 1..r; nonsignal extents match and the final output extent counts frames.
+        !! n_x=product(d); n_staged=product(dout). Internal coordinate lengths are zero or the computed grid sizes.
+        !! For a caller result, d_out=shape(result); failure leaves its data unchanged.
+        !! n_f=size(frequencies), n_t=size(times); public commit helpers clear both grids on failure.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); flat input samples
+        integer, intent(in) :: d(:) !! shape (r); input extents
+        integer, intent(in) :: dout(:) !! shape (r+1); output extents
         integer, intent(in) :: a !! selected signal dimension
         type(timefreq_job), intent(in) :: job !! options
-        complex(dp), intent(out) :: staged(:) !! staged output (no partial writes to caller)
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! coordinates
+        complex(dp), intent(out) :: staged(:) !! shape (n_staged); flat output staging
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); zero or dout(a) frequency coordinates
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_t); zero or dout(r+1) time coordinates
         integer, intent(out) :: status !! result code
         complex(dp), allocatable :: lane(:), z(:,:)
         real(dp), allocatable :: f(:), t(:)
@@ -258,11 +273,19 @@ contains
         status=spectral_status_success
     end subroutine process_lanes
 
-    subroutine apply_complex(x,d,result,frequencies,times,job,axis,status)
-        complex(dp), intent(in) :: x(:) !! column-major flat samples
-        integer, intent(in) :: d(:) !! input extents
-        complex(dp), intent(inout) :: result(..) !! rank+1 destination array
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! coordinates
+    recursive subroutine apply_complex(x,d,result,frequencies,times,job,axis,status)
+        !! Stage or commit time-frequency results for all selected channels.
+        !! r=size(d), 1<=r<=14; valid d and dout extents are positive, with size(dout)=r+1.
+        !! dout denotes shape(result) when no explicit dout vector is supplied.
+        !! a is in 1..r; nonsignal extents match and the final output extent counts frames.
+        !! n_x=product(d); n_staged=product(dout). Internal coordinate lengths are zero or the computed grid sizes.
+        !! For a caller result, d_out=shape(result); failure leaves its data unchanged.
+        !! n_f=size(frequencies), n_t=size(times); public commit helpers clear both grids on failure.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); flat input samples
+        integer, intent(in) :: d(:) !! shape (r); input extents
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); caller destination
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); zero or dout(a) frequency coordinates
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_t); zero or dout(r+1) time coordinates
         type(timefreq_job), intent(in) :: job !! transform options
         integer, intent(in), optional :: axis !! one-based or negative
         integer, intent(out) :: status !! zero if all lanes succeeded
@@ -283,11 +306,19 @@ contains
         end if
     end subroutine apply_complex
 
-    subroutine apply_real(x,d,result,frequencies,times,job,axis,status)
-        complex(dp), intent(in) :: x(:) !! column-major flat samples
-        integer, intent(in) :: d(:) !! input extents
-        real(dp), intent(inout) :: result(..) !! rank+1 destination array
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! coordinates
+    recursive subroutine apply_real(x,d,result,frequencies,times,job,axis,status)
+        !! Stage or commit time-frequency results for all selected channels.
+        !! r=size(d), 1<=r<=14; valid d and dout extents are positive, with size(dout)=r+1.
+        !! dout denotes shape(result) when no explicit dout vector is supplied.
+        !! a is in 1..r; nonsignal extents match and the final output extent counts frames.
+        !! n_x=product(d); n_staged=product(dout). Internal coordinate lengths are zero or the computed grid sizes.
+        !! For a caller result, d_out=shape(result); failure leaves its data unchanged.
+        !! n_f=size(frequencies), n_t=size(times); public commit helpers clear both grids on failure.
+        complex(dp), intent(in) :: x(:) !! shape (n_x); flat input samples
+        integer, intent(in) :: d(:) !! shape (r); input extents
+        real(dp), intent(inout) :: result(..) !! shape (d_out); caller destination
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_f); zero or dout(a) frequency coordinates
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_t); zero or dout(r+1) time coordinates
         type(timefreq_job), intent(in) :: job !! transform options
         integer, intent(in), optional :: axis !! one-based or negative
         integer, intent(out) :: status !! zero if all lanes succeeded
@@ -308,12 +339,24 @@ contains
         end if
     end subroutine apply_real
 
-    subroutine stft_into_real(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend, &
+    recursive subroutine stft_into_real(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend, &
         boundary,padded,scaling,axis,status, &
         window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! rank 1..14 input samples
-        complex(dp), intent(inout) :: result(..) !! rank+1 output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! frequency/time coordinates
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=14; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r+1; d_out(j)=d_x(j) for j/=a and j<=r; the final axis contains frames.
+        !! n_f=d_out(a) and n_t=d_out(r+1) must match the selected one-dimensional transform.
+        !! n_frequencies=n_f and n_times=n_t on success; both are zero on failure.
+        !! The caller result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); frame grid
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
         integer, intent(in), optional :: nperseg !! samples in each segment
@@ -327,8 +370,8 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false computes complete two-sided FFT
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(timefreq_job) :: job
@@ -356,12 +399,24 @@ contains
         if (present(status)) status=st
     end subroutine stft_into_real
 
-    subroutine stft_into_complex(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend, &
+    recursive subroutine stft_into_complex(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend, &
         boundary,padded,scaling,axis,status, &
         window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! rank 1..14 input samples
-        complex(dp), intent(inout) :: result(..) !! rank+1 output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! frequency/time coordinates
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=14; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r+1; d_out(j)=d_x(j) for j/=a and j<=r; the final axis contains frames.
+        !! n_f=d_out(a) and n_t=d_out(r+1) must match the selected one-dimensional transform.
+        !! n_frequencies=n_f and n_times=n_t on success; both are zero on failure.
+        !! The caller result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); frame grid
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
         integer, intent(in), optional :: nperseg !! samples in each segment
@@ -375,8 +430,8 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false computes complete two-sided FFT
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(timefreq_job) :: job
@@ -404,11 +459,24 @@ contains
         if (present(status)) status=st
     end subroutine stft_into_complex
 
-    subroutine spectrogram_into_rr(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend,scaling,mode,axis,status, &
+    recursive subroutine spectrogram_into_rr(x,result,frequencies,times,fs,window,nperseg, &
+        noverlap,nfft,detrend,scaling,mode,axis,status, &
         window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! rank 1..14 input samples
-        real(dp), intent(inout) :: result(..) !! rank+1 output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! frequency/time coordinates
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=14; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r+1; d_out(j)=d_x(j) for j/=a and j<=r; the final axis contains frames.
+        !! n_f=d_out(a) and n_t=d_out(r+1) must match the selected one-dimensional transform.
+        !! n_frequencies=n_f and n_times=n_t on success; both are zero on failure.
+        !! The caller result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); frame grid
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
         integer, intent(in), optional :: nperseg !! samples in each segment
@@ -421,8 +489,8 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false computes complete two-sided FFT
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(timefreq_job) :: job
@@ -448,11 +516,24 @@ contains
         if (present(status)) status=st
     end subroutine spectrogram_into_rr
 
-    subroutine spectrogram_into_cr(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend,scaling,mode,axis,status, &
+    recursive subroutine spectrogram_into_cr(x,result,frequencies,times,fs,window,nperseg, &
+        noverlap,nfft,detrend,scaling,mode,axis,status, &
         window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! rank 1..14 input samples
-        real(dp), intent(inout) :: result(..) !! rank+1 output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! frequency/time coordinates
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=14; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r+1; d_out(j)=d_x(j) for j/=a and j<=r; the final axis contains frames.
+        !! n_f=d_out(a) and n_t=d_out(r+1) must match the selected one-dimensional transform.
+        !! n_frequencies=n_f and n_times=n_t on success; both are zero on failure.
+        !! The caller result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        real(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); frame grid
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
         integer, intent(in), optional :: nperseg !! samples in each segment
@@ -465,8 +546,8 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false computes complete two-sided FFT
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(timefreq_job) :: job
@@ -492,11 +573,24 @@ contains
         if (present(status)) status=st
     end subroutine spectrogram_into_cr
 
-    subroutine spectrogram_into_rc(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend,scaling,mode,axis,status, &
+    recursive subroutine spectrogram_into_rc(x,result,frequencies,times,fs,window,nperseg, &
+        noverlap,nfft,detrend,scaling,mode,axis,status, &
         window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback)
-        real(dp), intent(in) :: x(..) !! rank 1..14 input samples
-        complex(dp), intent(inout) :: result(..) !! rank+1 output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! frequency/time coordinates
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=14; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r+1; d_out(j)=d_x(j) for j/=a and j<=r; the final axis contains frames.
+        !! n_f=d_out(a) and n_t=d_out(r+1) must match the selected one-dimensional transform.
+        !! n_frequencies=n_f and n_times=n_t on success; both are zero on failure.
+        !! The caller result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        real(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); frame grid
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
         integer, intent(in), optional :: nperseg !! samples in each segment
@@ -509,8 +603,8 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false computes complete two-sided FFT
         procedure(spectral_real_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(timefreq_job) :: job
@@ -536,11 +630,24 @@ contains
         if (present(status)) status=st
     end subroutine spectrogram_into_rc
 
-    subroutine spectrogram_into_cc(x,result,frequencies,times,fs,window,nperseg,noverlap,nfft,detrend,scaling,mode,axis,status, &
+    recursive subroutine spectrogram_into_cc(x,result,frequencies,times,fs,window,nperseg, &
+        noverlap,nfft,detrend,scaling,mode,axis,status, &
         window_parameter, window_parameter2, window_coefficients, window_values, return_onesided, detrend_callback)
-        complex(dp), intent(in) :: x(..) !! rank 1..14 input samples
-        complex(dp), intent(inout) :: result(..) !! rank+1 output
-        real(dp), allocatable, intent(out) :: frequencies(:),times(:) !! frequency/time coordinates
+        !! Evaluate independent signal channels along the selected native axis.
+        !! r=rank(x), 1<=r<=14; d_x=shape(x), d_out=shape(result); all extents are positive.
+        !! a is the resolved one-based signal axis; omitted axis selects r and negative axes count from the end.
+        !! rank(result)=r+1; d_out(j)=d_x(j) for j/=a and j<=r; the final axis contains frames.
+        !! n_f=d_out(a) and n_t=d_out(r+1) must match the selected one-dimensional transform.
+        !! n_frequencies=n_f and n_times=n_t on success; both are zero on failure.
+        !! The caller result is unchanged on failure.
+        !! n_coefficients=size(window_coefficients)>=0 when present; an empty series remains present.
+        !! n_window=size(window_values) when supplied; samples exclude a named window and its parameters.
+        !! A supplied window fixes the segment length; require 1<=n_window<=d_x(a).
+        !! A supplied nperseg must equal n_window.
+        complex(dp), intent(in) :: x(..) !! shape (d_x); input signal channels
+        complex(dp), intent(inout) :: result(..) !! shape (d_out); computed channel results
+        real(dp), allocatable, intent(out) :: frequencies(:) !! shape (n_frequencies); frequency grid
+        real(dp), allocatable, intent(out) :: times(:) !! shape (n_times); frame grid
         real(dp), intent(in), optional :: fs !! sampling frequency
         character(*), intent(in), optional :: window !! periodic window name
         integer, intent(in), optional :: nperseg !! samples in each segment
@@ -553,8 +660,8 @@ contains
         integer, intent(out), optional :: status !! zero on success
         real(dp), intent(in), optional :: window_parameter !! named window shape parameter
         real(dp), intent(in), optional :: window_parameter2 !! second named window parameter
-        real(dp), intent(in), optional :: window_coefficients(:) !! general cosine coefficients
-        real(dp), intent(in), optional :: window_values(:) !! explicit real window samples
+        real(dp), intent(in), optional :: window_coefficients(:) !! shape (n_coefficients); cosine-series weights
+        real(dp), intent(in), optional :: window_values(:) !! shape (n_window); explicit periodic window samples
         logical, intent(in), optional :: return_onesided !! false computes complete two-sided FFT
         procedure(spectral_complex_detrend_callback), optional :: detrend_callback !! segment callback; excludes detrend=
         type(timefreq_job) :: job

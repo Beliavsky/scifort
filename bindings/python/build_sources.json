@@ -366,8 +366,14 @@
     "schur_real_complex",
     "score_batch",
     "signal_dpss",
+    "signal_inverse_stft",
+    "signal_inverse_stft_nd",
+    "signal_overlap_checks",
     "signal_spectral_complex",
+    "signal_spectral_nd_complex",
+    "signal_spectral_nd_real",
     "signal_spectral_real",
+    "signal_timefreq_nd",
     "signal_window_factory",
     "signal_windows",
     "special_ortho_group",
@@ -3443,6 +3449,30 @@
       "src/c_api/generated/signal_dpss_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_inverse_stft_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_istft.f90"
+    ],
+    "src/c_api/generated/signal_inverse_stft_generated.f90": [
+      "src/c_api/generated/signal_inverse_stft_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_inverse_stft_nd_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_istft_nd.f90"
+    ],
+    "src/c_api/generated/signal_inverse_stft_nd_generated.f90": [
+      "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_overlap_checks_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_istft.f90"
+    ],
+    "src/c_api/generated/signal_overlap_checks_generated.f90": [
+      "src/c_api/generated/signal_overlap_checks_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_spectral_complex_bridge.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90",
@@ -3452,12 +3482,36 @@
       "src/c_api/generated/signal_spectral_complex_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/signal_spectral_nd_complex_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral_nd.f90"
+    ],
+    "src/c_api/generated/signal_spectral_nd_complex_generated.f90": [
+      "src/c_api/generated/signal_spectral_nd_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_spectral_nd_real_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral_nd.f90"
+    ],
+    "src/c_api/generated/signal_spectral_nd_real_generated.f90": [
+      "src/c_api/generated/signal_spectral_nd_real_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/signal_spectral_real_bridge.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
     ],
     "src/c_api/generated/signal_spectral_real_generated.f90": [
       "src/c_api/generated/signal_spectral_real_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/signal_timefreq_nd_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_timefreq_nd.f90"
+    ],
+    "src/c_api/generated/signal_timefreq_nd_generated.f90": [
+      "src/c_api/generated/signal_timefreq_nd_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/signal_window_factory_bridge.f90": [
@@ -5458,6 +5512,15 @@
     "src/signal_dpss.f90": [
       "src/kinds.f90"
     ],
+    "src/signal_istft.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90"
+    ],
+    "src/signal_istft_nd.f90": [
+      "src/kinds.f90",
+      "src/signal_istft.f90",
+      "src/signal_spectral_nd.f90"
+    ],
     "src/signal_spectral.f90": [
       "src/kinds.f90",
       "src/signal_dpss.f90",
@@ -5466,6 +5529,17 @@
     "src/signal_spectral_complex.f90": [
       "src/kinds.f90",
       "src/signal_spectral.f90"
+    ],
+    "src/signal_spectral_nd.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90",
+      "src/signal_spectral_complex.f90"
+    ],
+    "src/signal_timefreq_nd.f90": [
+      "src/kinds.f90",
+      "src/signal_spectral.f90",
+      "src/signal_spectral_complex.f90",
+      "src/signal_spectral_nd.f90"
     ],
     "src/signal_windows_extra.f90": [
       "src/kinds.f90"
@@ -7608,8 +7682,14 @@
     "scifort_c_api_generated_score_batch": "src/c_api/generated/score_batch_generated.f90",
     "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
     "scifort_c_api_generated_signal_dpss": "src/c_api/generated/signal_dpss_generated.f90",
+    "scifort_c_api_generated_signal_inverse_stft": "src/c_api/generated/signal_inverse_stft_generated.f90",
+    "scifort_c_api_generated_signal_inverse_stft_nd": "src/c_api/generated/signal_inverse_stft_nd_generated.f90",
+    "scifort_c_api_generated_signal_overlap_checks": "src/c_api/generated/signal_overlap_checks_generated.f90",
     "scifort_c_api_generated_signal_spectral_complex": "src/c_api/generated/signal_spectral_complex_generated.f90",
+    "scifort_c_api_generated_signal_spectral_nd_complex": "src/c_api/generated/signal_spectral_nd_complex_generated.f90",
+    "scifort_c_api_generated_signal_spectral_nd_real": "src/c_api/generated/signal_spectral_nd_real_generated.f90",
     "scifort_c_api_generated_signal_spectral_real": "src/c_api/generated/signal_spectral_real_generated.f90",
+    "scifort_c_api_generated_signal_timefreq_nd": "src/c_api/generated/signal_timefreq_nd_generated.f90",
     "scifort_c_api_generated_signal_window_factory": "src/c_api/generated/signal_window_factory_generated.f90",
     "scifort_c_api_generated_signal_windows": "src/c_api/generated/signal_windows_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
@@ -8152,10 +8232,20 @@
     "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
     "scifort_signal_dpss": "src/signal_dpss.f90",
     "scifort_signal_dpss_bridge": "src/c_api/generated/signal_dpss_bridge.f90",
+    "scifort_signal_inverse_stft_bridge": "src/c_api/generated/signal_inverse_stft_bridge.f90",
+    "scifort_signal_inverse_stft_nd_bridge": "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
+    "scifort_signal_istft": "src/signal_istft.f90",
+    "scifort_signal_istft_nd": "src/signal_istft_nd.f90",
+    "scifort_signal_overlap_checks_bridge": "src/c_api/generated/signal_overlap_checks_bridge.f90",
     "scifort_signal_spectral": "src/signal_spectral.f90",
     "scifort_signal_spectral_complex": "src/signal_spectral_complex.f90",
     "scifort_signal_spectral_complex_bridge": "src/c_api/generated/signal_spectral_complex_bridge.f90",
+    "scifort_signal_spectral_nd": "src/signal_spectral_nd.f90",
+    "scifort_signal_spectral_nd_complex_bridge": "src/c_api/generated/signal_spectral_nd_complex_bridge.f90",
+    "scifort_signal_spectral_nd_real_bridge": "src/c_api/generated/signal_spectral_nd_real_bridge.f90",
     "scifort_signal_spectral_real_bridge": "src/c_api/generated/signal_spectral_real_bridge.f90",
+    "scifort_signal_timefreq_nd": "src/signal_timefreq_nd.f90",
+    "scifort_signal_timefreq_nd_bridge": "src/c_api/generated/signal_timefreq_nd_bridge.f90",
     "scifort_signal_window_factory_bridge": "src/c_api/generated/signal_window_factory_bridge.f90",
     "scifort_signal_windows_bridge": "src/c_api/generated/signal_windows_bridge.f90",
     "scifort_signal_windows_extra": "src/signal_windows_extra.f90",
@@ -8984,10 +9074,22 @@
     "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
     "src/c_api/generated/signal_dpss_bridge.f90": "6097ecff1c3270c01f1a8f59ad4f101aa4eec03d7ef443243a1d5fbdfebd86de",
     "src/c_api/generated/signal_dpss_generated.f90": "ba1a73c7667461361b5274ba2cb4d151975e27d75fb02efcb5bd29c9c77679f4",
+    "src/c_api/generated/signal_inverse_stft_bridge.f90": "45d345582dd32d75dcaa00a230d3cb6f449bfed9aeeecaf626b60a39a9196016",
+    "src/c_api/generated/signal_inverse_stft_generated.f90": "2e93b47f66b2ea6b5cf109a21bf778937311609b6e83258a338ff49cd2d58cc3",
+    "src/c_api/generated/signal_inverse_stft_nd_bridge.f90": "a9571ba98c738a47137446f48744f651b3de45bf1ea46a02087718529cedb2af",
+    "src/c_api/generated/signal_inverse_stft_nd_generated.f90": "820591a533de130e4efed4b44568a1f24c9974a9435dd3ea102f6aa955170993",
+    "src/c_api/generated/signal_overlap_checks_bridge.f90": "578e969636cbdfac5b4cf12e24ab9dad3eaf48b577f4264e366b62f536983f50",
+    "src/c_api/generated/signal_overlap_checks_generated.f90": "5c620c3c252a6f3cf57ae8c226158fb8be35fafcb9620eb82e788616fb48cedf",
     "src/c_api/generated/signal_spectral_complex_bridge.f90": "22f5bc2928d6268695f74067b2cfe6e3d69420138a8fcd00b94e74d2fe09e0b0",
     "src/c_api/generated/signal_spectral_complex_generated.f90": "e2f79010939b69c17e80c7ac94b89f384306f438c6c423fa14baabb5b3afdfc9",
+    "src/c_api/generated/signal_spectral_nd_complex_bridge.f90": "68010f4c9144c95419461610646c5d4c282761b0a9c2ccd55f40e140cc5cc181",
+    "src/c_api/generated/signal_spectral_nd_complex_generated.f90": "6ad3b2fd8ae1df47aa80dad2240fc5670ed42993910e9960dc5048a443c164a3",
+    "src/c_api/generated/signal_spectral_nd_real_bridge.f90": "21866089f5a5aff980f8c4cfc96301242c9e16a09c9131a5b2d4a224eb180b56",
+    "src/c_api/generated/signal_spectral_nd_real_generated.f90": "edb22ac5abe853a6f0105215903c8abd792a0bcef38550ab5de933846999a609",
     "src/c_api/generated/signal_spectral_real_bridge.f90": "be51d343cf8bdd3d66a3d18a218d0d367ca0cc2300505aac54de1ee2880b605a",
     "src/c_api/generated/signal_spectral_real_generated.f90": "aa77f2514287fd2c11a2fd97a48f797a7d83ebade137c7ecbc469776eaa667b4",
+    "src/c_api/generated/signal_timefreq_nd_bridge.f90": "1ecf7b38974c7eccb2e5bede18782c3e3501b6771470e739d11b9c7cf0728217",
+    "src/c_api/generated/signal_timefreq_nd_generated.f90": "9d83fb5a8db9d35a15615eb9ca30b2feb15b01ed30f12db507ac23f31b476092",
     "src/c_api/generated/signal_window_factory_bridge.f90": "6ade436d46a35bf9007aa3639368b3667a027e5d68207f1b87f9a37b397355e8",
     "src/c_api/generated/signal_window_factory_generated.f90": "da6a4a6b63bea068c557139b8f13188f23dbf4c43463f987fbc7e9ebfdaedf1a",
     "src/c_api/generated/signal_windows_bridge.f90": "1c2463544ce405a9ba99c2b4fa44489c6c3d6156c00fedf41636deee34f56728",
@@ -9348,8 +9450,12 @@
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
     "src/signal_dpss.f90": "84df2f23795d05516548c4119749288e905ab014f4ce560bee65dc22e16230fa",
+    "src/signal_istft.f90": "d86af14e986de534d03ac8c35c1a2e2925c0352efeda6f09c8abe1446d555b19",
+    "src/signal_istft_nd.f90": "c9572aaac33bda16cd5cc577b419d8aef2207f8411a8e1fac3f9556c683a1624",
     "src/signal_spectral.f90": "b315920e040d1441038bd3af9be435c5cfbbfce1075cdc1a9d46ffc991c10ccc",
     "src/signal_spectral_complex.f90": "8fd4ec33639f39032b25e2ad02926cc0157201642301aab6722ceb0b7cb3773d",
+    "src/signal_spectral_nd.f90": "4ede28283566f877aaeb71b264d6a6e7b0840e557facc4994805ed41299deaca",
+    "src/signal_timefreq_nd.f90": "f7f7763730b590f022690e9491734fe8e237f5c70b432ec022bd5af288913722",
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
@@ -10798,11 +10904,27 @@
     "src/c_api/generated/semicircular_generated.f90",
     "src/c_api/generated/signal_dpss_bridge.f90",
     "src/c_api/generated/signal_dpss_generated.f90",
+    "src/signal_istft.f90",
+    "src/c_api/generated/signal_inverse_stft_bridge.f90",
+    "src/c_api/generated/signal_inverse_stft_generated.f90",
     "src/signal_spectral_complex.f90",
+    "src/signal_spectral_nd.f90",
+    "src/signal_istft_nd.f90",
+    "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
+    "src/c_api/generated/signal_inverse_stft_nd_generated.f90",
+    "src/c_api/generated/signal_overlap_checks_bridge.f90",
+    "src/c_api/generated/signal_overlap_checks_generated.f90",
     "src/c_api/generated/signal_spectral_complex_bridge.f90",
     "src/c_api/generated/signal_spectral_complex_generated.f90",
+    "src/c_api/generated/signal_spectral_nd_complex_bridge.f90",
+    "src/c_api/generated/signal_spectral_nd_complex_generated.f90",
+    "src/c_api/generated/signal_spectral_nd_real_bridge.f90",
+    "src/c_api/generated/signal_spectral_nd_real_generated.f90",
     "src/c_api/generated/signal_spectral_real_bridge.f90",
     "src/c_api/generated/signal_spectral_real_generated.f90",
+    "src/signal_timefreq_nd.f90",
+    "src/c_api/generated/signal_timefreq_nd_bridge.f90",
+    "src/c_api/generated/signal_timefreq_nd_generated.f90",
     "src/c_api/generated/signal_window_factory_bridge.f90",
     "src/c_api/generated/signal_window_factory_generated.f90",
     "src/c_api/generated/signal_windows_bridge.f90",

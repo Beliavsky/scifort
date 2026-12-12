@@ -3,5 +3,11 @@
   "forwarding/signal_window_factory.json",
   "forwarding/signal_dpss.json",
   "forwarding/signal_spectral_real.json",
-  "forwarding/signal_spectral_complex.json"
+  "forwarding/signal_spectral_complex.json",
+  "forwarding/signal_spectral_nd_real.json",
+  "forwarding/signal_spectral_nd_complex.json",
+  "forwarding/signal_timefreq_nd.json",
+  "forwarding/signal_inverse_stft.json",
+  "forwarding/signal_overlap_checks.json",
+  "forwarding/signal_inverse_stft_nd.json"
 ]

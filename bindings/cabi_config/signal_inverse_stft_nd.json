@@ -1,0 +1,464 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_inverse_stft_nd_bridge.f90",
+  "module": "scifort_signal_inverse_stft_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_inverse_stft_nd",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_INVERSE_STFT_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "istft_into_real": {
+      "symbol": "scifort_signal_inverse_stft_nd_istft_into_real",
+      "dimensions": [
+        {
+          "name": "n_zxx",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "zxx": [
+          "n_zxx"
+        ],
+        "zxx_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_output"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native istft_into_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "zxx": "frequency by frame transform input",
+        "zxx_shape": "native zxx extents",
+        "result": "reconstructed samples",
+        "result_shape": "native result extents",
+        "times": "sample times",
+        "fs": "positive sample rate; default one",
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "nfft": "positive FFT length",
+        "boundary": "remove center extensions when true",
+        "scaling": "spectrum or psd",
+        "axis": "one-based or negative output sample axis",
+        "status": "call status; 9 shape; 11 output size",
+        "window_values": "explicit synthesis window samples",
+        "input_onesided": "interpret one-sided transform input when true",
+        "time_axis": "one-based or negative input frame axis",
+        "freq_axis": "one-based or negative input frequency axis",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_boundary": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_input_onesided": "0 absent; 1 present",
+        "has_time_axis": "0 absent; 1 present",
+        "has_freq_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_window_coefficients": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "zxx": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "window_values": "has_window_values",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "boundary": "has_boundary",
+        "scaling": "has_scaling",
+        "axis": "has_axis",
+        "input_onesided": "has_input_onesided",
+        "time_axis": "has_time_axis",
+        "freq_axis": "has_freq_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "logical_inputs": {
+        "boundary": {
+          "false": 0,
+          "true": 1
+        },
+        "input_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "scaling": {
+          "spectrum": 0,
+          "psd": 1
+        }
+      }
+    },
+    "istft_into_complex": {
+      "symbol": "scifort_signal_inverse_stft_nd_istft_into_complex",
+      "dimensions": [
+        {
+          "name": "n_zxx",
+          "minimum": 0
+        },
+        {
+          "name": "r_input",
+          "minimum": 0
+        },
+        {
+          "name": "n_result",
+          "minimum": 0
+        },
+        {
+          "name": "r_output",
+          "minimum": 0
+        },
+        {
+          "name": "n_times",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "zxx": [
+          "n_zxx"
+        ],
+        "zxx_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_output"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native istft_into_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "zxx": "frequency by frame transform input",
+        "zxx_shape": "native zxx extents",
+        "result": "reconstructed samples",
+        "result_shape": "native result extents",
+        "times": "sample times",
+        "fs": "positive sample rate; default one",
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "nfft": "positive FFT length",
+        "boundary": "remove center extensions when true",
+        "scaling": "spectrum or psd",
+        "axis": "one-based or negative output sample axis",
+        "status": "call status; 9 shape; 11 output size",
+        "window_values": "explicit synthesis window samples",
+        "input_onesided": "interpret one-sided transform input when true",
+        "time_axis": "one-based or negative input frame axis",
+        "freq_axis": "one-based or negative input frequency axis",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "has_fs": "0 absent; 1 present",
+        "has_window": "0 absent; 1 present",
+        "has_nperseg": "0 absent; 1 present",
+        "has_noverlap": "0 absent; 1 present",
+        "has_nfft": "0 absent; 1 present",
+        "has_boundary": "0 absent; 1 present",
+        "has_scaling": "0 absent; 1 present",
+        "has_axis": "0 absent; 1 present",
+        "has_input_onesided": "0 absent; 1 present",
+        "has_time_axis": "0 absent; 1 present",
+        "has_freq_axis": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_window_values": "0 absent; 1 present",
+        "has_window_coefficients": "0 absent; 1 present"
+      },
+      "allocatable_outputs": [
+        "times"
+      ],
+      "output_error_status": 11,
+      "native_array_attributes": {
+        "zxx": [
+          "contiguous",
+          "target"
+        ],
+        "result": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "window_values": "has_window_values",
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_scalars": {
+        "fs": "has_fs",
+        "window": "has_window",
+        "nperseg": "has_nperseg",
+        "noverlap": "has_noverlap",
+        "nfft": "has_nfft",
+        "boundary": "has_boundary",
+        "scaling": "has_scaling",
+        "axis": "has_axis",
+        "input_onesided": "has_input_onesided",
+        "time_axis": "has_time_axis",
+        "freq_axis": "has_freq_axis",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "logical_inputs": {
+        "boundary": {
+          "false": 0,
+          "true": 1
+        },
+        "input_onesided": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        },
+        "scaling": {
+          "spectrum": 0,
+          "psd": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_zxx": "input or output extent",
+    "r_input": "input or output extent",
+    "n_result": "input or output extent",
+    "r_output": "input or output extent",
+    "n_times": "input or output extent",
+    "n_window_values": "input or output extent",
+    "n_window_coefficients": "input or output extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_inverse_stft_nd_generated.f90",
+    "header": "include/scifort_generated_signal_inverse_stft_nd.h",
+    "coverage": "bindings/cabi_config/signal_inverse_stft_nd_coverage.json",
+    "shape_documentation": "docs/signal_inverse_stft_nd_shapes.md"
+  }
+}

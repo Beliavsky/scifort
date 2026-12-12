@@ -1,0 +1,337 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/signal_overlap_checks_bridge.f90",
+  "module": "scifort_signal_overlap_checks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_signal_overlap_checks",
+  "header_guard": "SCIFORT_GENERATED_SIGNAL_OVERLAP_CHECKS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "check_cola_named": {
+      "symbol": "scifort_signal_overlap_checks_check_cola_named",
+      "dimensions": [
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native check_cola_named.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "valid": "overlap condition is satisfied",
+        "has_tol": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_window_coefficients": "0 absent; 1 present"
+      },
+      "logical_outputs": {
+        "valid": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      }
+    },
+    "check_cola_values": {
+      "symbol": "scifort_signal_overlap_checks_check_cola_values",
+      "dimensions": [
+        {
+          "name": "n_window",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window": [
+          "n_window"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native check_cola_values.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "valid": "overlap condition is satisfied",
+        "has_tol": "0 absent; 1 present"
+      },
+      "logical_outputs": {
+        "valid": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    },
+    "check_nola_named": {
+      "symbol": "scifort_signal_overlap_checks_check_nola_named",
+      "dimensions": [
+        {
+          "name": "n_window_coefficients",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native check_nola_named.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "valid": "overlap condition is satisfied",
+        "has_tol": "0 absent; 1 present",
+        "has_window_parameter": "0 absent; 1 present",
+        "has_window_parameter2": "0 absent; 1 present",
+        "has_window_coefficients": "0 absent; 1 present"
+      },
+      "logical_outputs": {
+        "valid": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_arrays": {
+        "window_coefficients": "has_window_coefficients"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "window_parameter": "has_window_parameter",
+        "window_parameter2": "has_window_parameter2"
+      },
+      "character_inputs": {
+        "window": {
+          "boxcar": 0,
+          "rectangular": 1,
+          "ones": 2,
+          "rect": 3,
+          "box": 4,
+          "hann": 5,
+          "hanning": 6,
+          "han": 7,
+          "hamming": 8,
+          "hamm": 9,
+          "ham": 10,
+          "blackman": 11,
+          "black": 12,
+          "blk": 13,
+          "bartlett": 14,
+          "bart": 15,
+          "brt": 16,
+          "tukey": 17,
+          "tuk": 18,
+          "flattop": 19,
+          "flat": 20,
+          "flt": 21,
+          "triang": 22,
+          "triangle": 23,
+          "tri": 24,
+          "parzen": 25,
+          "parz": 26,
+          "par": 27,
+          "bohman": 28,
+          "bman": 29,
+          "bmn": 30,
+          "blackmanharris": 31,
+          "blackharr": 32,
+          "bkh": 33,
+          "nuttall": 34,
+          "nutl": 35,
+          "nut": 36,
+          "barthann": 37,
+          "brthan": 38,
+          "bth": 39,
+          "cosine": 40,
+          "halfcosine": 41,
+          "lanczos": 42,
+          "sinc": 43,
+          "exponential": 44,
+          "poisson": 45,
+          "gaussian": 46,
+          "gauss": 47,
+          "gss": 48,
+          "kaiser": 49,
+          "ksr": 50,
+          "general_gaussian": 51,
+          "general gauss": 52,
+          "general_gauss": 53,
+          "ggs": 54,
+          "general_hamming": 55,
+          "general hamming": 56,
+          "chebwin": 57,
+          "cheb": 58,
+          "taylor": 59,
+          "taylorwin": 60,
+          "kaiser_bessel_derived": 61,
+          "kaiser bessel derived": 62,
+          "kbd": 63,
+          "general_cosine": 64,
+          "general cosine": 65,
+          "dpss": 66,
+          "slepian": 67
+        }
+      }
+    },
+    "check_nola_values": {
+      "symbol": "scifort_signal_overlap_checks_check_nola_values",
+      "dimensions": [
+        {
+          "name": "n_window",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "window": [
+          "n_window"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native check_nola_values.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "tol": "nonnegative absolute overlap tolerance",
+        "status": "call status; 9 shape; 11 output size",
+        "valid": "overlap condition is satisfied",
+        "has_tol": "0 absent; 1 present"
+      },
+      "logical_outputs": {
+        "valid": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_window_coefficients": "input or output extent",
+    "n_window": "input or output extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/signal_overlap_checks_generated.f90",
+    "header": "include/scifort_generated_signal_overlap_checks.h",
+    "coverage": "bindings/cabi_config/signal_overlap_checks_coverage.json",
+    "shape_documentation": "docs/signal_overlap_checks_shapes.md"
+  }
+}

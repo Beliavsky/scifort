@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: MIT
-"""Native one-dimensional spectral results with Python buffer/layout policy."""
+"""Native spectral results with Python buffer/layout policy."""
 import numpy as np
+from ._signal_arrays import axis as resolve_axis
 
 SPECTRAL_GROUPS=('signal_spectral_real','signal_spectral_complex')
+MULTIDIM_SPECTRAL_GROUPS=('signal_spectral_nd_real','signal_spectral_nd_complex','signal_timefreq_nd')
 
 
 def _integer(value,name):
@@ -94,12 +96,31 @@ def _geometry(method,n,complex_input,options):
     return frequencies,frames
 
 
-class Spectral:
-    """Generated real, complex and mixed one-dimensional spectral estimators."""
-    def _configure_spectral(self,groups):
-        self._spectral_groups={name:groups[name] for name in SPECTRAL_GROUPS if name in groups}
+def _prepare_detrend(options):
+    detrend=options.get('detrend')
+    if callable(detrend):
+        def transform(segment):
+            work=np.array(segment,copy=True)
+            result=detrend(work)
+            return work if result is None else result
+        options['detrend_callback']=transform;options['detrend']=None
+    elif isinstance(detrend,(bool,np.bool_)):
+        if detrend:raise ValueError('detrend must be a name, False, callable or None')
+        options['detrend']='none'
+    elif detrend is not None and not isinstance(detrend,str):
+        raise TypeError('detrend must be a name, False, callable or None')
 
-    def _estimate(self,method,x,y=None,**options):
+
+class Spectral:
+    """Generated real, complex and mixed spectral estimators."""
+    def _configure_spectral(self,groups):
+        self._spectral_groups={name:groups[name] for name in SPECTRAL_GROUPS+MULTIDIM_SPECTRAL_GROUPS if name in groups}
+
+    def _estimate(self,method,x,y=None,axis=-1,**options):
+        if np.ndim(x)>1 or y is not None and np.ndim(y)>1:
+            from ._spectral_nd import estimate
+            return estimate(self,method,x,y,axis,options)
+        resolve_axis(axis,1)
         x=_data(x,'x');y=None if y is None else _data(y,'y')
         is_complex=x.dtype.kind=='c' or y is not None and y.dtype.kind=='c'
         raw_name=method
@@ -109,18 +130,7 @@ class Spectral:
             else:raw_name+='_real_complex'
         group='signal_spectral_complex' if is_complex else 'signal_spectral_real'
         if group not in self._spectral_groups:raise RuntimeError('spectral interfaces are absent from this library configuration')
-        detrend=options.get('detrend')
-        if callable(detrend):
-            def transform(segment):
-                work=np.array(segment,copy=True)
-                result=detrend(work)
-                return work if result is None else result
-            options['detrend_callback']=transform;options['detrend']=None
-        elif isinstance(detrend,(bool,np.bool_)):
-            if detrend:raise ValueError('detrend must be a name, False, callable or None')
-            options['detrend']='none'
-        elif detrend is not None and not isinstance(detrend,str):
-            raise TypeError('detrend must be a name, False, callable or None')
+        _prepare_detrend(options)
         n=max(x.size,0 if y is None else y.size)
         nf,nt=_geometry(method,n,is_complex,options)
         arguments=dict(options,x=x,f_capacity=nf)
@@ -146,36 +156,36 @@ class Spectral:
         if values.shape!=(frequencies.size,times.size):raise RuntimeError('native time/frequency result shapes disagree')
         return frequencies,times,values
 
-    def periodogram(self,x,fs=None,window=None,nfft=None,detrend=None,return_onesided=None,scaling=None,**window_options):
+    def periodogram(self,x,fs=None,window=None,nfft=None,detrend=None,return_onesided=None,scaling=None,*,axis=-1,**window_options):
         options=_window_options(window,window_options)
-        return self._estimate('periodogram',x,fs=fs,nfft=nfft,detrend=detrend,
+        return self._estimate('periodogram',x,axis=axis,fs=fs,nfft=nfft,detrend=detrend,
                               return_onesided=return_onesided,scaling=scaling,**options)
 
     def welch(self,x,fs=None,window=None,nperseg=None,noverlap=None,nfft=None,detrend=None,
-              return_onesided=None,scaling=None,average=None,**window_options):
+              return_onesided=None,scaling=None,average=None,*,axis=-1,**window_options):
         options=_window_options(window,window_options)
-        return self._estimate('welch',x,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
+        return self._estimate('welch',x,axis=axis,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
             detrend=detrend,return_onesided=return_onesided,scaling=scaling,average=average,**options)
 
     def csd(self,x,y,fs=None,window=None,nperseg=None,noverlap=None,nfft=None,detrend=None,
-            return_onesided=None,scaling=None,average=None,**window_options):
+            return_onesided=None,scaling=None,average=None,*,axis=-1,**window_options):
         options=_window_options(window,window_options)
-        return self._estimate('csd',x,y,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
+        return self._estimate('csd',x,y,axis=axis,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
             detrend=detrend,return_onesided=return_onesided,scaling=scaling,average=average,**options)
 
-    def coherence(self,x,y,fs=None,window=None,nperseg=None,noverlap=None,nfft=None,detrend=None,**window_options):
+    def coherence(self,x,y,fs=None,window=None,nperseg=None,noverlap=None,nfft=None,detrend=None,*,axis=-1,**window_options):
         options=_window_options(window,window_options)
-        return self._estimate('coherence',x,y,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,detrend=detrend,**options)
+        return self._estimate('coherence',x,y,axis=axis,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,detrend=detrend,**options)
 
     def stft(self,x,fs=None,window=None,nperseg=None,noverlap=None,nfft=None,detrend=None,
-             return_onesided=None,boundary='zeros',padded=None,scaling=None,**window_options):
+             return_onesided=None,boundary='zeros',padded=None,scaling=None,*,axis=-1,**window_options):
         options=_window_options(window,window_options)
-        return self._estimate('stft',x,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
+        return self._estimate('stft',x,axis=axis,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
             detrend=detrend,return_onesided=return_onesided,boundary='none' if boundary is None else boundary,
             padded=padded,scaling=scaling,**options)
 
     def spectrogram(self,x,fs=None,window=None,nperseg=None,noverlap=None,nfft=None,detrend=None,
-                    return_onesided=None,scaling=None,mode=None,**window_options):
+                    return_onesided=None,scaling=None,mode=None,*,axis=-1,**window_options):
         options=_window_options(window,window_options)
-        return self._estimate('spectrogram',x,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
+        return self._estimate('spectrogram',x,axis=axis,fs=fs,nperseg=nperseg,noverlap=noverlap,nfft=nfft,
             detrend=detrend,return_onesided=return_onesided,scaling=scaling,mode=mode,**options)

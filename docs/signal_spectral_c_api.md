@@ -1,5 +1,8 @@
 # One-dimensional spectral interfaces
 
+For array axes and inversion, see the
+[multidimensional spectral and inverse interfaces](signal_nd_inverse_c_api.md).
+
 The generated `signal_spectral_real` group exposes `periodogram`, `welch`, `csd`,
 `coherence`, `stft` and `spectrogram`. `signal_spectral_complex` adds the six
 complex-input methods and real/complex and complex/real CSD/coherence overloads:

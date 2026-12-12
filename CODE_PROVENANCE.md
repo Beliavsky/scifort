@@ -1,3 +1,21 @@
+## Generated multidimensional spectral and inverse interfaces
+
+The six configuration groups, generated forwarding/C/Python adapters, Python
+axis/window facades, native reference fixture and consuming tests are original
+MIT interface code. They invoke the existing `scifort_signal_spectral_nd`,
+`scifort_signal_timefreq_nd`, `scifort_signal_istft` and `scifort_signal_istft_nd`
+providers. No transform, overlap-add formula, coefficient or external numerical
+implementation is imported. The existing spectral and inverse provenance below
+remains authoritative.
+
+Native changes in this batch are argument/shape documentation and explicit
+recursion for the reviewed call chains. The preceding absent-coefficient
+correction is recorded separately. Python buffer sizes follow the existing
+native shape contracts. SciPy 1.15.3 is an independent numerical oracle; its
+legacy inverse axis placement and first-dimension time-vector construction are
+accounted for explicitly in the tests, following the existing native comparison
+driver. See [the interface contract](docs/signal_nd_inverse_c_api.md).
+
 ## Native ISTFT optional coefficient forwarding
 
 The explicit presence branches at the three allocated `spectral_named_window`

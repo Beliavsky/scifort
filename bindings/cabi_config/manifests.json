@@ -574,5 +574,11 @@
   "signal_window_factory.json",
   "signal_dpss.json",
   "signal_spectral_real.json",
-  "signal_spectral_complex.json"
+  "signal_spectral_complex.json",
+  "signal_spectral_nd_real.json",
+  "signal_spectral_nd_complex.json",
+  "signal_timefreq_nd.json",
+  "signal_inverse_stft.json",
+  "signal_overlap_checks.json",
+  "signal_inverse_stft_nd.json"
 ]

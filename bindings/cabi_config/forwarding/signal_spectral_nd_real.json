@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spectral_nd.f90",
+  "native_module": "scifort_signal_spectral_nd",
+  "module": "scifort_signal_spectral_nd_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "periodogram_real",
+      "target": "periodogram_into",
+      "specific": "periodogram_into_real",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_input"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native periodogram_into_real.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "allocatable_outputs": [
+        "frequencies"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "welch_real",
+      "target": "welch_into",
+      "specific": "welch_into_real",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_input"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native welch_into_real.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "average": "mean or median",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "allocatable_outputs": [
+        "frequencies"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "csd_rr",
+      "target": "csd_into",
+      "specific": "csd_into_rr",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_input"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native csd_into_rr.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "y": "second input signal",
+        "y_shape": "native y dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "average": "mean or median",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "allocatable_outputs": [
+        "frequencies"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "coherence_rr",
+      "target": "coherence_into",
+      "specific": "coherence_into_rr",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_input"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native coherence_into_rr.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "y": "second input signal",
+        "y_shape": "native y dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "allocatable_outputs": [
+        "frequencies"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_spectral_nd_real_bridge.f90"
+}

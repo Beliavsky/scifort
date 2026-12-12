@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_istft_nd.f90",
+  "native_module": "scifort_signal_istft_nd",
+  "module": "scifort_signal_inverse_stft_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "istft_into_real",
+      "target": "istft_into",
+      "specific": "istft_into_real",
+      "description": "Forward native istft_into_real.",
+      "shapes": {
+        "zxx": [
+          "n_zxx"
+        ],
+        "zxx_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_output"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "argument_docs": {
+        "zxx": "frequency by frame transform input",
+        "zxx_shape": "native zxx extents",
+        "result": "reconstructed samples",
+        "result_shape": "native result extents",
+        "times": "sample times",
+        "fs": "positive sample rate; default one",
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "nfft": "positive FFT length",
+        "boundary": "remove center extensions when true",
+        "scaling": "spectrum or psd",
+        "axis": "one-based or negative output sample axis",
+        "status": "call status; 9 shape; 11 output size",
+        "window_values": "explicit synthesis window samples",
+        "input_onesided": "interpret one-sided transform input when true",
+        "time_axis": "one-based or negative input frame axis",
+        "freq_axis": "one-based or negative input frequency axis",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients"
+      },
+      "allocatable_outputs": [
+        "times"
+      ],
+      "rank_dispatch": {
+        "arrays": {
+          "zxx": "zxx_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15,
+        "rank_offsets": {
+          "result": -1
+        }
+      },
+      "initialize_inout": {
+        "result": "native staging writes a complete signal; select zero initial data"
+      }
+    },
+    {
+      "name": "istft_into_complex",
+      "target": "istft_into",
+      "specific": "istft_into_complex",
+      "description": "Forward native istft_into_complex.",
+      "shapes": {
+        "zxx": [
+          "n_zxx"
+        ],
+        "zxx_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_output"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_values": [
+          "n_window_values"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ]
+      },
+      "argument_docs": {
+        "zxx": "frequency by frame transform input",
+        "zxx_shape": "native zxx extents",
+        "result": "reconstructed samples",
+        "result_shape": "native result extents",
+        "times": "sample times",
+        "fs": "positive sample rate; default one",
+        "window": "periodic named window or explicit samples",
+        "nperseg": "positive synthesis window length",
+        "noverlap": "nonnegative overlap less than window length",
+        "nfft": "positive FFT length",
+        "boundary": "remove center extensions when true",
+        "scaling": "spectrum or psd",
+        "axis": "one-based or negative output sample axis",
+        "status": "call status; 9 shape; 11 output size",
+        "window_values": "explicit synthesis window samples",
+        "input_onesided": "interpret one-sided transform input when true",
+        "time_axis": "one-based or negative input frame axis",
+        "freq_axis": "one-based or negative input frequency axis",
+        "window_parameter": "first window shape parameter",
+        "window_parameter2": "second window shape parameter",
+        "window_coefficients": "cosine-series coefficients"
+      },
+      "allocatable_outputs": [
+        "times"
+      ],
+      "rank_dispatch": {
+        "arrays": {
+          "zxx": "zxx_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15,
+        "rank_offsets": {
+          "result": -1
+        }
+      },
+      "initialize_inout": {
+        "result": "native staging writes a complete signal; select zero initial data"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_inverse_stft_nd_bridge.f90"
+}

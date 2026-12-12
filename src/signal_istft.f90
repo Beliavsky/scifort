@@ -32,7 +32,7 @@ module scifort_signal_istft
 
 contains
 
-    subroutine istft_real(zxx, samples, status, fs, window, nperseg, noverlap, nfft, &
+    recursive subroutine istft_real(zxx, samples, status, fs, window, nperseg, noverlap, nfft, &
             boundary, scaling, times, window_values, input_onesided, &
             window_parameter, window_parameter2, window_coefficients)
         !! n_f=size(zxx,1)>=1 and n_t=size(zxx,2)>=1 for valid transform input.
@@ -77,7 +77,7 @@ contains
         if (present(times)) times = time_grid
     end subroutine istft_real
 
-    subroutine istft_complex(zxx, samples, status, fs, window, nperseg, noverlap, nfft, &
+    recursive subroutine istft_complex(zxx, samples, status, fs, window, nperseg, noverlap, nfft, &
             boundary, scaling, times, window_values, input_onesided, &
             window_parameter, window_parameter2, window_coefficients)
         !! n_f=size(zxx,1)>=1 and n_t=size(zxx,2)>=1 for valid transform input.
@@ -115,7 +115,7 @@ contains
         if (present(times)) times = time_grid
     end subroutine istft_complex
 
-    subroutine inverse_stft_kernel(zxx, samples, times, status, fs, window, nperseg, &
+    recursive subroutine inverse_stft_kernel(zxx, samples, times, status, fs, window, nperseg, &
             noverlap, nfft, onesided, boundary, scaling, window_values, &
             window_parameter, window_parameter2, window_coefficients)
         !! n_f=size(zxx,1)>=1 and n_t=size(zxx,2)>=1 for valid transform input.
@@ -261,7 +261,7 @@ contains
         if (onesided) samples = cmplx(real(samples,dp),0.0_dp,dp)
     end subroutine inverse_stft_kernel
 
-    logical function check_cola_named(window, nperseg, noverlap, tol, status, &
+    recursive logical function check_cola_named(window, nperseg, noverlap, tol, status, &
             window_parameter, window_parameter2, window_coefficients) result(valid)
         !! n_coefficients=size(window_coefficients)>=0 when supplied; an empty series stays present.
         !! A valid overlap check requires nperseg>=1 and 0<=noverlap<nperseg.
@@ -291,7 +291,7 @@ contains
         if (present(status)) status = istft_status_success
     end function check_cola_named
 
-    logical function check_nola_named(window, nperseg, noverlap, tol, status, &
+    recursive logical function check_nola_named(window, nperseg, noverlap, tol, status, &
             window_parameter, window_parameter2, window_coefficients) result(valid)
         !! n_coefficients=size(window_coefficients)>=0 when supplied; an empty series stays present.
         !! A valid overlap check requires nperseg>=1 and 0<=noverlap<nperseg.
@@ -321,7 +321,7 @@ contains
         if (present(status)) status = istft_status_success
     end function check_nola_named
 
-    logical function check_cola_values(window, nperseg, noverlap, tol, status) result(valid)
+    recursive logical function check_cola_values(window, nperseg, noverlap, tol, status) result(valid)
         !! n_w=size(window); valid checks require n_w=nperseg>=1 and 0<=noverlap<n_w.
         real(dp), intent(in) :: window(:) !! shape (n_w); explicit periodic or symmetric window samples
         integer, intent(in) :: nperseg !! segment length
@@ -338,7 +338,7 @@ contains
         if (present(status)) status = istft_status_success
     end function check_cola_values
 
-    logical function check_nola_values(window, nperseg, noverlap, tol, status) result(valid)
+    recursive logical function check_nola_values(window, nperseg, noverlap, tol, status) result(valid)
         !! n_w=size(window); valid checks require n_w=nperseg>=1 and 0<=noverlap<n_w.
         real(dp), intent(in) :: window(:) !! shape (n_w); explicit periodic or symmetric window samples
         integer, intent(in) :: nperseg !! segment length
@@ -355,7 +355,7 @@ contains
         if (present(status)) status = istft_status_success
     end function check_nola_values
 
-    logical function overlap_condition(w, noverlap, squared, tol) result(valid)
+    recursive logical function overlap_condition(w, noverlap, squared, tol) result(valid)
         !! n_w=size(w)>=0; an empty window returns false.
         !! A valid overlap check requires n_w>=1 and 0<=noverlap<n_w.
         real(dp), intent(in) :: w(:) !! shape (n_w); finite window samples

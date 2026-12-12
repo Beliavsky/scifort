@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_timefreq_nd.f90",
+  "native_module": "scifort_signal_timefreq_nd",
+  "module": "scifort_signal_timefreq_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "stft_real",
+      "target": "stft_into",
+      "specific": "stft_into_real",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native stft_into_real.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "boundary": "native boundary extension",
+        "padded": "append complete final frame",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "result": 1
+        }
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "stft_complex",
+      "target": "stft_into",
+      "specific": "stft_into_complex",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native stft_into_complex.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "boundary": "native boundary extension",
+        "padded": "append complete final frame",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "result": 1
+        }
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "spectrogram_rr",
+      "target": "spectrogram_into",
+      "specific": "spectrogram_into_rr",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native spectrogram_into_rr.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "result": 1
+        }
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "spectrogram_cr",
+      "target": "spectrogram_into",
+      "specific": "spectrogram_into_cr",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native spectrogram_into_cr.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "result": 1
+        }
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "spectrogram_rc",
+      "target": "spectrogram_into",
+      "specific": "spectrogram_into_rc",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native spectrogram_into_rc.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "result": 1
+        }
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral.f90",
+          "module": "scifort_signal_spectral",
+          "interface": "spectral_real_detrend_callback",
+          "category": "real",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "spectrogram_cc",
+      "target": "spectrogram_into",
+      "specific": "spectrogram_into_cc",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "r_input"
+        ],
+        "result": [
+          "n_result"
+        ],
+        "result_shape": [
+          "r_result"
+        ],
+        "frequencies": [
+          "n_frequencies"
+        ],
+        "times": [
+          "n_times"
+        ],
+        "window_coefficients": [
+          "n_window_coefficients"
+        ],
+        "window_values": [
+          "n_window_values"
+        ]
+      },
+      "description": "Forward native spectrogram_into_cc.",
+      "argument_docs": {
+        "x": "first input signal",
+        "x_shape": "native x dimensions in column-major order",
+        "result": "zero-initialized native result storage",
+        "result_shape": "native result dimensions in column-major order",
+        "frequencies": "native frequency grid",
+        "times": "native time grid",
+        "fs": "positive sample rate",
+        "window": "named window; absence preserves native defaults",
+        "nperseg": "positive segment length",
+        "noverlap": "nonnegative overlap less than segment length",
+        "nfft": "positive transform size",
+        "detrend": "constant, linear or none",
+        "scaling": "native spectrum/density or STFT spectrum/psd",
+        "mode": "spectrogram output selection",
+        "axis": "one-based or negative signal axis; omitted selects last",
+        "status": "native status; 9 shape; 10 callback; 11 output size",
+        "window_parameter": "first named-window parameter",
+        "window_parameter2": "second named-window parameter",
+        "window_coefficients": "cosine-series coefficients",
+        "window_values": "explicit periodic window samples",
+        "return_onesided": "one-sided real spectrum when true",
+        "detrend_callback": "paired segment transform; borrowed until return"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "result": "result_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "result": 1
+        }
+      },
+      "allocatable_outputs": [
+        "frequencies",
+        "times"
+      ],
+      "initialize_inout": {
+        "result": "native staging writes a complete result; select zero initial data"
+      },
+      "callback_adapters": {
+        "detrend_callback": {
+          "source": "src/signal_spectral_complex.f90",
+          "module": "scifort_signal_spectral_complex",
+          "interface": "spectral_complex_detrend_callback",
+          "category": "complex",
+          "rank": 1,
+          "lifetime": "call"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/signal_timefreq_nd_bridge.f90"
+}

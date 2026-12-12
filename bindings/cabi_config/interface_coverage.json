@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 3051,
+    "array_adapters": 3077,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4349,
-    "python": 4243,
+    "exports": 4375,
+    "python": 4269,
     "scalar": 1192
   },
   "procedures": [
@@ -28293,6 +28293,54 @@
       "python": "signal_dpss.dpss_native_default"
     },
     {
+      "array_adapter": "scifort_signal_inverse_stft_istft_complex",
+      "module": "scifort_signal_inverse_stft_bridge",
+      "procedure": "istft_complex",
+      "python": "signal_inverse_stft.istft_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stft_istft_real",
+      "module": "scifort_signal_inverse_stft_bridge",
+      "procedure": "istft_real",
+      "python": "signal_inverse_stft.istft_real"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stft_nd_istft_into_complex",
+      "module": "scifort_signal_inverse_stft_nd_bridge",
+      "procedure": "istft_into_complex",
+      "python": "signal_inverse_stft_nd.istft_into_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_inverse_stft_nd_istft_into_real",
+      "module": "scifort_signal_inverse_stft_nd_bridge",
+      "procedure": "istft_into_real",
+      "python": "signal_inverse_stft_nd.istft_into_real"
+    },
+    {
+      "array_adapter": "scifort_signal_overlap_checks_check_cola_named",
+      "module": "scifort_signal_overlap_checks_bridge",
+      "procedure": "check_cola_named",
+      "python": "signal_overlap_checks.check_cola_named"
+    },
+    {
+      "array_adapter": "scifort_signal_overlap_checks_check_cola_values",
+      "module": "scifort_signal_overlap_checks_bridge",
+      "procedure": "check_cola_values",
+      "python": "signal_overlap_checks.check_cola_values"
+    },
+    {
+      "array_adapter": "scifort_signal_overlap_checks_check_nola_named",
+      "module": "scifort_signal_overlap_checks_bridge",
+      "procedure": "check_nola_named",
+      "python": "signal_overlap_checks.check_nola_named"
+    },
+    {
+      "array_adapter": "scifort_signal_overlap_checks_check_nola_values",
+      "module": "scifort_signal_overlap_checks_bridge",
+      "procedure": "check_nola_values",
+      "python": "signal_overlap_checks.check_nola_values"
+    },
+    {
       "array_adapter": "scifort_signal_spectral_complex_coherence_complex",
       "module": "scifort_signal_spectral_complex_bridge",
       "procedure": "coherence_complex",
@@ -28353,6 +28401,78 @@
       "python": "signal_spectral_complex.welch_complex"
     },
     {
+      "array_adapter": "scifort_signal_spectral_nd_complex_coherence_cc",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "coherence_cc",
+      "python": "signal_spectral_nd_complex.coherence_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_coherence_cr",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "coherence_cr",
+      "python": "signal_spectral_nd_complex.coherence_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_coherence_rc",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "coherence_rc",
+      "python": "signal_spectral_nd_complex.coherence_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_csd_cc",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "csd_cc",
+      "python": "signal_spectral_nd_complex.csd_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_csd_cr",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "csd_cr",
+      "python": "signal_spectral_nd_complex.csd_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_csd_rc",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "csd_rc",
+      "python": "signal_spectral_nd_complex.csd_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_periodogram_complex",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "periodogram_complex",
+      "python": "signal_spectral_nd_complex.periodogram_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_complex_welch_complex",
+      "module": "scifort_signal_spectral_nd_complex_bridge",
+      "procedure": "welch_complex",
+      "python": "signal_spectral_nd_complex.welch_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_real_coherence_rr",
+      "module": "scifort_signal_spectral_nd_real_bridge",
+      "procedure": "coherence_rr",
+      "python": "signal_spectral_nd_real.coherence_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_real_csd_rr",
+      "module": "scifort_signal_spectral_nd_real_bridge",
+      "procedure": "csd_rr",
+      "python": "signal_spectral_nd_real.csd_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_real_periodogram_real",
+      "module": "scifort_signal_spectral_nd_real_bridge",
+      "procedure": "periodogram_real",
+      "python": "signal_spectral_nd_real.periodogram_real"
+    },
+    {
+      "array_adapter": "scifort_signal_spectral_nd_real_welch_real",
+      "module": "scifort_signal_spectral_nd_real_bridge",
+      "procedure": "welch_real",
+      "python": "signal_spectral_nd_real.welch_real"
+    },
+    {
       "array_adapter": "scifort_signal_spectral_real_coherence",
       "module": "scifort_signal_spectral_real_bridge",
       "procedure": "coherence",
@@ -28387,6 +28507,42 @@
       "module": "scifort_signal_spectral_real_bridge",
       "procedure": "welch",
       "python": "signal_spectral_real.welch"
+    },
+    {
+      "array_adapter": "scifort_signal_timefreq_nd_spectrogram_cc",
+      "module": "scifort_signal_timefreq_nd_bridge",
+      "procedure": "spectrogram_cc",
+      "python": "signal_timefreq_nd.spectrogram_cc"
+    },
+    {
+      "array_adapter": "scifort_signal_timefreq_nd_spectrogram_cr",
+      "module": "scifort_signal_timefreq_nd_bridge",
+      "procedure": "spectrogram_cr",
+      "python": "signal_timefreq_nd.spectrogram_cr"
+    },
+    {
+      "array_adapter": "scifort_signal_timefreq_nd_spectrogram_rc",
+      "module": "scifort_signal_timefreq_nd_bridge",
+      "procedure": "spectrogram_rc",
+      "python": "signal_timefreq_nd.spectrogram_rc"
+    },
+    {
+      "array_adapter": "scifort_signal_timefreq_nd_spectrogram_rr",
+      "module": "scifort_signal_timefreq_nd_bridge",
+      "procedure": "spectrogram_rr",
+      "python": "signal_timefreq_nd.spectrogram_rr"
+    },
+    {
+      "array_adapter": "scifort_signal_timefreq_nd_stft_complex",
+      "module": "scifort_signal_timefreq_nd_bridge",
+      "procedure": "stft_complex",
+      "python": "signal_timefreq_nd.stft_complex"
+    },
+    {
+      "array_adapter": "scifort_signal_timefreq_nd_stft_real",
+      "module": "scifort_signal_timefreq_nd_bridge",
+      "procedure": "stft_real",
+      "python": "signal_timefreq_nd.stft_real"
     },
     {
       "array_adapter": "scifort_signal_window_factory_get_window",
