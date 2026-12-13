@@ -1,3 +1,12 @@
+## 2026-12-13 - Generated public numeric record constructors
+
+- Add project-independent constructors for fully reviewed public numeric value
+  records, with copied scalar/allocated-array fields, dimension checks and
+  transactional destination replacement after native completion.
+- Verify the existing joint owned-result/allocated-output capacity protocol with
+  promoted optional continuation state and atomic state/result commits.
+- Add checked/optimized Fortran, C11, C++11 and Python regression fixtures.
+
 ## 2026-12-13 - Legacy interpolation, smoothing and root callback interfaces
 
 - Add 22 generated C/Python entry points for real/complex legacy interpolation,

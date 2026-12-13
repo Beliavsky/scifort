@@ -1,5 +1,52 @@
 # C ABI generator prototype
 
+## Reviewed public numeric record constructors
+
+A forwarding configuration may contain `value_constructors`, alongside or
+instead of ordinary entries and properties. Each entry reviews the full public
+record and requires `name`, `type`, `destination`, `components`, `completion`,
+`description` and `argument_docs`. `type` names an existing owned-type policy.
+For example, `components: {"samples": ["rows", "columns"], "weights": ["rows"],
+"count": []}` assigns input arguments of those names to all native components.
+The ordinary C policy reviews the same dimensions and destination handle.
+
+This initial protocol accepts entirely public, nonparameterized, noninherited
+records with default-integer or working-kind real/complex scalar components and
+inline deferred-shape allocated arrays of rank 1..15. All components must be
+listed. Private, pointer, character, logical, nested-record, fixed-array and
+unknown components are rejected. Existing ownership review still rejects
+finalizers and defined assignment. The constructor does not relax that review.
+
+The adapter allocates a fresh native record and each array with allocation
+status checks, copies input values, evaluates the existing reviewed completion
+method/component, and replaces the destination only after success. Inputs are
+required and copied, including empty arrays. Reused dimension names require
+matching extents, checked even for direct assumed-shape bridge calls. The
+destination must already be a live owning box. Failure preserves its previous
+value; no descriptors or allocator ownership cross C. Numerical validation and
+status policies belong in the consuming configuration/native completion method.
+
+`test_forward_value_constructors.py` covers metadata rejection, all-component
+review, copied real/complex arrays, empty extents, invalid completion, failure
+preservation and concurrent checked/optimized C/C++/Python clients.
+
+## Owned function results with allocated side outputs
+
+The existing `output_capacity` policy can accompany `owned_result`, without
+classifying those allocated arrays as ordinary `side_outputs`. An optional
+native allocated output becomes a required capacity-managed bridge output.
+Its native allocation is private; required extents are reported before checking
+all caller capacities. `owned_result.commit_inputs: true` explicitly includes
+transactional owned inputs in the same commit. Native error, completion failure,
+insufficient capacity or a required-but-unallocated output preserves both the
+destination and transactional inputs. Ordinary scalar side outputs remain
+unreadable on error. Probing/retrying may repeat the numerical calculation but
+does not advance continuation state until the buffers are adequate.
+
+`test_owned_result_allocated_outputs.py` independently verifies this existing
+combination, including optional-state promotion, zero extents, absent-result
+policies, alias rejection and checked/optimized C/C++/Python clients.
+
 ## Borrowed variable-length callback results
 
 `borrowed_vector_function` reviews a native non-pure callback of the form

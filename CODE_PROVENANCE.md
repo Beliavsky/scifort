@@ -1,3 +1,13 @@
+## Public numeric record construction protocol (2026-12-13)
+
+The generic all-component numeric record constructor, metadata review and
+compiled regression fixtures are original MIT code. No external implementation
+or numerical formula is imported. Native completion methods provide consuming
+project validation; allocations, copied fields and destination publication stay
+inside generated Fortran. The allocated-output/owned-result fixture verifies an
+existing capacity and transactional-input protocol without changing its logic.
+Other-project integrations remain deferred; no support claim is added.
+
 ## Legacy interpolation and smoothing foreign interfaces (2026-12-13)
 
 The reviewed ownership, forwarding/C/Python policies, generated adapters,
