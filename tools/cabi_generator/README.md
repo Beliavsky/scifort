@@ -47,6 +47,20 @@ does not advance continuation state until the buffers are adequate.
 combination, including optional-state promotion, zero extents, absent-result
 policies, alias rejection and checked/optimized C/C++/Python clients.
 
+## Explicit absence of optional mutable objects
+
+For separate stateless and stateful entries, `omit_optional` may map a native
+optional `intent(inout)` object to `{"type": "owned_label", "reason": "..."}`.
+The label must name a reviewed owner with the exact native type/provider. The
+generator applies its ordinary optional-object identity and attribute review,
+then omits the actual argument entirely; no temporary state or handle is passed.
+This policy preserves native `present(...)` behavior. The stateful entry can
+instead use `owned_arguments` with `access: "transactional"` and
+`promote_optional: true`. A string reason alone still cannot omit a mutable
+object. Numeric outputs, wrong types, pointer/array objects and unknown policies
+are rejected. The allocated-output fixture verifies observable stateless absence
+and stateful commit behavior through compiled interfaces.
+
 ## Borrowed variable-length callback results
 
 `borrowed_vector_function` reviews a native non-pure callback of the form

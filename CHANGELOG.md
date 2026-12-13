@@ -1,3 +1,10 @@
+## 2026-12-13 - Reviewed absence of optional mutable objects
+
+- Add explicit owned-type/provider review when omitting an optional mutable
+  object in a separate stateless forwarding entry. Preserve native presence
+  semantics and retain transactional promotion for stateful entries.
+- Verify absence, capacities and joint state/result commits in compiled fixtures.
+
 ## 2026-12-13 - Generated public numeric record constructors
 
 - Add project-independent constructors for fully reviewed public numeric value

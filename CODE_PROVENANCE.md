@@ -1,3 +1,10 @@
+## Explicit optional-object absence protocol (2026-12-13)
+
+The omitted optional-object policy and fixture extensions are original MIT code.
+They reuse existing owned-argument type/provider/intent validation and introduce
+no numerical implementation or external dependency. Consuming configurations
+explicitly select stateless absence versus a required transactional state.
+
 ## Public numeric record construction protocol (2026-12-13)
 
 The generic all-component numeric record constructor, metadata review and

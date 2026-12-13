@@ -26,6 +26,9 @@ class OwnedResultAllocatedOutputTests(fixture.OwnedSideOutputTests):
  if(present(history))then
   history%position=history%position+1
   history%storage%data=[real(history%position,c_double)]
+ else
+  out%position=out%position+100
+  out%storage%data=[real(out%position,c_double)]
  end if''')
         extra = extra.replace('if(present(matrix))matrix=reshape([1d0,2d0,3d0,4d0],[2,2])*sum(x)', '''if(present(matrix).and.mode/=3)then
  allocate(matrix(size(x),2))
@@ -55,6 +58,19 @@ end if''')
             policy['opaque_handles']['history'] = dict(type='counter', release_symbol='example_counter_destroy')
             self.config['subroutines'][name] = policy
             self.policy['array_groups']['optional']['output_dimensions'][name] = dict(rows=0, columns=0)
+        entry = copy.deepcopy(self.bridge['entries'][-2])
+        entry['name'] = 'stateless_summary'
+        entry.pop('owned_arguments')
+        entry['owned_result'].pop('commit_inputs')
+        entry['argument_docs'].pop('history')
+        entry['omit_optional'] = dict(history=dict(type='counter', reason='Preserve native absence of history.'))
+        self.bridge['entries'].append(entry)
+        policy = copy.deepcopy(self.config['subroutines']['allocated_summary'])
+        policy['symbol'] = 'example_stateless_summary'
+        policy['opaque_handles'].pop('history')
+        policy['argument_docs'] = entry['argument_docs']
+        self.config['subroutines']['stateless_summary'] = policy
+        self.policy['array_groups']['optional']['output_dimensions']['stateless_summary'] = dict(rows=0, columns=0)
         self.config['argument_docs'].update(rows='row capacity', columns='column capacity')
         self.emit()
 
@@ -63,10 +79,20 @@ end if''')
         baseline = copy.deepcopy(self.bridge)
         for change in ('commit_inputs', 'output_capacity', 'promote_optional'):
             self.bridge = copy.deepcopy(baseline)
-            entry = self.bridge['entries'][-1]
+            entry = self.bridge['entries'][-2]
             if change == 'commit_inputs': entry['owned_result'].pop(change)
             elif change == 'promote_optional': entry['owned_arguments']['history'].pop(change)
             else: entry.pop(change)
+            with self.assertRaises(ValueError): self.emit()
+        self.bridge = baseline
+        self.emit()
+
+    def test_explicit_optional_object_absence_review(self):
+        baseline = copy.deepcopy(self.bridge)
+        for rule in ('unreviewed mutable omission', {}, dict(type='missing', reason='absent'),
+                     dict(type='counter', reason=None), dict(type='counter', reason='absent', extra=True)):
+            self.bridge = copy.deepcopy(baseline)
+            self.bridge['entries'][-1]['omit_optional']['history'] = rule
             with self.assertRaises(ValueError): self.emit()
         self.bridge = baseline
         self.emit()
@@ -103,6 +129,9 @@ try:
  assert out.status==0 and out.outputs['used_rows']==out.outputs['used_columns']==0
  assert query(history)==(before[0]+1,before[0]+1) and query(h)==(9,9)
  assert api.allocated_summary([1],0,h,rows=1,columns=2,destination=h).status==9
+ before=query(history)
+ assert api.stateless_summary([2,3],0,rows=2,columns=2,destination=h).status==0
+ assert query(h)==(105,105) and query(history)==before
 finally:h.close();history.close()
 '''
         (self.root/'joint-check.py').write_text(script, encoding='ascii')

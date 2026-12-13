@@ -167,7 +167,20 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         raise ValueError('omit_optional must review known optional input arguments')
     for arg in args:
         if arg['name'] not in omitted:continue
-        comment(omitted[arg['name']])
+        omission=omitted[arg['name']]
+        if isinstance(omission,dict):
+            if set(omission)!={'type','reason'}:
+                raise ValueError('omitted optional objects require a reviewed type and reason')
+            comment(omission['reason'])
+            if not arg['optional'] or 'intent(inout)' not in arg['attributes']:
+                raise ValueError('reviewed object omission requires optional intent(inout)')
+            # Reuse the ordinary owned-input identity/attribute review on a
+            # scratch inventory. The omitted object has no C handle or copy.
+            forward_objects.bind({arg['name']:dict(type=omission['type'],
+                access='transactional',promote_optional=True)},[dict(arg)],node,
+                tree,config,owned_types or {})
+            continue
+        comment(omission)
         side_output=(any(k in entry for k in ('owned_array_output','owned_result',
                                             'output_capacity','result_capacity'))
                      and 'intent(out)' in arg['attributes']
@@ -480,7 +493,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines=parts+[line]
     else:lines=[heading+')']
     lines+=['        !! '+comment(entry['description'])]
-    for arg,reason in omitted.items():lines+=['        !! Native optional '+arg+' is absent: '+reason]
+    for arg,review in omitted.items():
+        reason=review['reason'] if isinstance(review,dict) else review
+        lines+=['        !! Native optional '+arg+' is absent: '+reason]
     for dim,(arg,axis) in definitions.items():
         lines+=['        !! @dimension '+dim+' = size('+arg+','+str(axis)+')',
                 '        !! @require '+dim+' >= '+str(minimums.get(dim,0))]
