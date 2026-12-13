@@ -38,6 +38,8 @@ jobs:
         if: runner.os != 'macOS'
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          # 0.14 passes archive members directly, avoiding Linux's shell-argument limit.
+          fpm-version: 'v0.14.0'
 
       # The downloaded macOS binary can require an unavailable GCC runtime.
       # Homebrew installs fpm together with its runtime dependencies.

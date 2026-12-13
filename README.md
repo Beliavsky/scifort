@@ -39,8 +39,9 @@ The [CI workflow](.github/workflows/ci.yml) requests GNU Fortran 16 on Ubuntu
 and GNU Fortran 14 on macOS and Windows. The Ubuntu change tests whether a newer
 compiler resolves the failing Linux run; it is not yet a confirmed passing
 configuration. Each job logs the selected Fortran, C and C++ compiler versions.
-Linux and Windows use `setup-fpm@v11`, which defaults to fpm 0.13.0;
-macOS uses the Homebrew version of fpm.
+Linux and Windows use `setup-fpm@v11` with fpm pinned to 0.14.0, which avoids
+the Linux shell-argument length limit when archiving the library's many object
+files. macOS uses the Homebrew version of fpm.
 
 From the repository directory, run these commands in CMD or a Unix shell:
 

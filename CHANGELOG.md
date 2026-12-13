@@ -1,3 +1,11 @@
+## 2026-12-13 - Avoid oversized Linux archive commands in CI
+
+- Pin the Linux and Windows CI jobs to fpm 0.14.0 instead of the setup action's
+  0.13.0 default. Its direct argument-vector launch avoids the Linux per-argument
+  limit hit by the 136,918-byte monolithic archive command. Keep the existing
+  compiler matrix, debug/release builds and full test command.
+- Update the README's CI tool versions; macOS retains its Homebrew installation.
+
 ## 2026-12-13 - Portable handwritten ODE callback adapters
 
 - Preserve explicit callback interfaces through local procedure pointers in the
