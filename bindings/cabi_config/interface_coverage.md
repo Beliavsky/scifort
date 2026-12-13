@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6299 |
+| exports | 6340 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4915 |
+| array_adapters | 4950 |
 | elementwise | 1192 |
-| python | 6107 |
+| python | 6142 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2922,6 +2922,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_delaunay_bridge | delaunay_2d |  |  | scifort_interpolate_delaunay_delaunay_2d |  | interpolate_delaunay.delaunay_2d |
 | scifort_interpolate_delaunay_bridge | delaunay_3d |  |  | scifort_interpolate_delaunay_delaunay_3d |  | interpolate_delaunay.delaunay_3d |
 | scifort_interpolate_delaunay_bridge | delaunay_nd |  |  | scifort_interpolate_delaunay_delaunay_nd |  | interpolate_delaunay.delaunay_nd |
+| scifort_interpolate_fitpack_bridge | make_splprep |  |  | scifort_interpolate_fitpack_make_splprep |  | interpolate_fitpack.make_splprep |
+| scifort_interpolate_fitpack_bridge | make_splrep |  |  | scifort_interpolate_fitpack_make_splrep |  | interpolate_fitpack.make_splrep |
+| scifort_interpolate_fitpack_bridge | splprep_stateful |  |  | scifort_interpolate_fitpack_splprep_stateful |  | interpolate_fitpack.splprep_stateful |
+| scifort_interpolate_fitpack_bridge | splprep_stateless |  |  | scifort_interpolate_fitpack_splprep_stateless |  | interpolate_fitpack.splprep_stateless |
+| scifort_interpolate_fitpack_bridge | splrep_stateful |  |  | scifort_interpolate_fitpack_splrep_stateful |  | interpolate_fitpack.splrep_stateful |
+| scifort_interpolate_fitpack_bridge | splrep_stateless |  |  | scifort_interpolate_fitpack_splrep_stateless |  | interpolate_fitpack.splrep_stateless |
 | scifort_interpolate_floater_complex_bridge | channels |  |  | scifort_interpolate_floater_complex_channels |  | interpolate_floater_complex.channels |
 | scifort_interpolate_floater_complex_bridge | degree |  |  | scifort_interpolate_floater_complex_degree |  | interpolate_floater_complex.degree |
 | scifort_interpolate_floater_complex_bridge | evaluate |  |  | scifort_interpolate_floater_complex_evaluate |  | interpolate_floater_complex.evaluate |
@@ -3064,6 +3070,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_box_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_tck_parametric |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_tck_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_tck_state |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bspline_channels |  |  |  |  |  |
@@ -3074,6 +3083,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_type_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_tck_parametric |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_tck_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_tck_state |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | legacy_complex_create |  |  | scifort_interpolate_legacy_complex_create |  | interpolate_polynomial_ownership.legacy_complex_create |
 | scifort_interpolate_polynomial_ownership | legacy_complex_destroy |  |  | scifort_interpolate_legacy_complex_destroy |  | interpolate_polynomial_ownership.legacy_complex_destroy |
 | scifort_interpolate_polynomial_ownership | legacy_real_create |  |  | scifort_interpolate_legacy_real_create |  | interpolate_polynomial_ownership.legacy_real_create |
@@ -3082,6 +3094,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | ppoly_complex_destroy |  |  | scifort_interpolate_ppoly_complex_destroy |  | interpolate_polynomial_ownership.ppoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | ppoly_real_create |  |  | scifort_interpolate_ppoly_real_create |  | interpolate_polynomial_ownership.ppoly_real_create |
 | scifort_interpolate_polynomial_ownership | ppoly_real_destroy |  |  | scifort_interpolate_ppoly_real_destroy |  | interpolate_polynomial_ownership.ppoly_real_destroy |
+| scifort_interpolate_polynomial_ownership | tck_parametric_create |  |  | scifort_interpolate_tck_parametric_create |  | interpolate_polynomial_ownership.tck_parametric_create |
+| scifort_interpolate_polynomial_ownership | tck_parametric_destroy |  |  | scifort_interpolate_tck_parametric_destroy |  | interpolate_polynomial_ownership.tck_parametric_destroy |
+| scifort_interpolate_polynomial_ownership | tck_scalar_create |  |  | scifort_interpolate_tck_scalar_create |  | interpolate_polynomial_ownership.tck_scalar_create |
+| scifort_interpolate_polynomial_ownership | tck_scalar_destroy |  |  | scifort_interpolate_tck_scalar_destroy |  | interpolate_polynomial_ownership.tck_scalar_destroy |
+| scifort_interpolate_polynomial_ownership | tck_state_create |  |  | scifort_interpolate_tck_state_create |  | interpolate_polynomial_ownership.tck_state_create |
+| scifort_interpolate_polynomial_ownership | tck_state_destroy |  |  | scifort_interpolate_tck_state_destroy |  | interpolate_polynomial_ownership.tck_state_destroy |
 | scifort_interpolate_ppoly_complex_bridge | antiderivative |  |  | scifort_interpolate_ppoly_complex_antiderivative |  | interpolate_ppoly_complex.antiderivative |
 | scifort_interpolate_ppoly_complex_bridge | channels |  |  | scifort_interpolate_ppoly_complex_channels |  | interpolate_ppoly_complex.channels |
 | scifort_interpolate_ppoly_complex_bridge | coefficients |  |  | scifort_interpolate_ppoly_complex_coefficients |  | interpolate_ppoly_complex.coefficients |
@@ -3169,6 +3187,29 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_scattered_ownership | rbf_real_destroy |  |  | scifort_interpolate_rbf_real_destroy |  | interpolate_scattered_ownership.rbf_real_destroy |
 | scifort_interpolate_smoothing_bridge | channels |  |  | scifort_interpolate_smoothing_channels |  | interpolate_smoothing.channels |
 | scifort_interpolate_smoothing_bridge | scalar |  |  | scifort_interpolate_smoothing_scalar |  | interpolate_smoothing.scalar |
+| scifort_interpolate_tck_parametric_bridge | channels |  |  | scifort_interpolate_tck_parametric_channels |  | interpolate_tck_parametric.channels |
+| scifort_interpolate_tck_parametric_bridge | coefficients |  |  | scifort_interpolate_tck_parametric_coefficients |  | interpolate_tck_parametric.coefficients |
+| scifort_interpolate_tck_parametric_bridge | degree |  |  | scifort_interpolate_tck_parametric_degree |  | interpolate_tck_parametric.degree |
+| scifort_interpolate_tck_parametric_bridge | evaluate_array |  |  | scifort_interpolate_tck_parametric_evaluate_array |  | interpolate_tck_parametric.evaluate_array |
+| scifort_interpolate_tck_parametric_bridge | evaluate_scalar |  |  | scifort_interpolate_tck_parametric_evaluate_scalar |  | interpolate_tck_parametric.evaluate_scalar |
+| scifort_interpolate_tck_parametric_bridge | from_values |  |  | scifort_interpolate_tck_parametric_from_values |  | interpolate_tck_parametric.from_values |
+| scifort_interpolate_tck_parametric_bridge | knots |  |  | scifort_interpolate_tck_parametric_knots |  | interpolate_tck_parametric.knots |
+| scifort_interpolate_tck_parametric_bridge | parameters |  |  | scifort_interpolate_tck_parametric_parameters |  | interpolate_tck_parametric.parameters |
+| scifort_interpolate_tck_parametric_bridge | valid |  |  | scifort_interpolate_tck_parametric_valid |  | interpolate_tck_parametric.valid |
+| scifort_interpolate_tck_scalar_bridge | antiderivative |  |  | scifort_interpolate_tck_scalar_antiderivative |  | interpolate_tck_scalar.antiderivative |
+| scifort_interpolate_tck_scalar_bridge | coefficients |  |  | scifort_interpolate_tck_scalar_coefficients |  | interpolate_tck_scalar.coefficients |
+| scifort_interpolate_tck_scalar_bridge | degree |  |  | scifort_interpolate_tck_scalar_degree |  | interpolate_tck_scalar.degree |
+| scifort_interpolate_tck_scalar_bridge | derivative |  |  | scifort_interpolate_tck_scalar_derivative |  | interpolate_tck_scalar.derivative |
+| scifort_interpolate_tck_scalar_bridge | derivatives |  |  | scifort_interpolate_tck_scalar_derivatives |  | interpolate_tck_scalar.derivatives |
+| scifort_interpolate_tck_scalar_bridge | evaluate_array |  |  | scifort_interpolate_tck_scalar_evaluate_array |  | interpolate_tck_scalar.evaluate_array |
+| scifort_interpolate_tck_scalar_bridge | evaluate_scalar |  |  | scifort_interpolate_tck_scalar_evaluate_scalar |  | interpolate_tck_scalar.evaluate_scalar |
+| scifort_interpolate_tck_scalar_bridge | from_values |  |  | scifort_interpolate_tck_scalar_from_values |  | interpolate_tck_scalar.from_values |
+| scifort_interpolate_tck_scalar_bridge | integral |  |  | scifort_interpolate_tck_scalar_integral |  | interpolate_tck_scalar.integral |
+| scifort_interpolate_tck_scalar_bridge | knots |  |  | scifort_interpolate_tck_scalar_knots |  | interpolate_tck_scalar.knots |
+| scifort_interpolate_tck_scalar_bridge | ncoeff |  |  | scifort_interpolate_tck_scalar_ncoeff |  | interpolate_tck_scalar.ncoeff |
+| scifort_interpolate_tck_scalar_bridge | valid |  |  | scifort_interpolate_tck_scalar_valid |  | interpolate_tck_scalar.valid |
+| scifort_interpolate_tck_state_bridge | reset |  |  | scifort_interpolate_tck_state_reset |  | interpolate_tck_state.reset |
+| scifort_interpolate_tck_state_bridge | valid |  |  | scifort_interpolate_tck_state_valid |  | interpolate_tck_state.valid |
 | scifort_interpolative_bridge | interp_decomp_tol |  |  | scifort_id_adaptive_complex_interp_decomp_tol |  | id_adaptive_complex.interp_decomp_tol |
 | scifort_interpolative_bridge | interpolative_svd_tol |  |  | scifort_id_adaptive_complex_interpolative_svd_tol |  | id_adaptive_complex.interpolative_svd_tol |
 | scifort_interpolative_bridge | randomized_interp_decomp_tol |  |  | scifort_id_adaptive_complex_randomized_interp_decomp_tol |  | id_adaptive_complex.randomized_interp_decomp_tol |

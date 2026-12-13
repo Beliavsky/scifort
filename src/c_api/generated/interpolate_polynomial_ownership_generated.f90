@@ -24,6 +24,12 @@ module scifort_c_api_generated_interpolate_polynomial_ownership
     use scifort_interpolate_polynomial_ownership, only : cg_native_17 => ppoly_complex_destroy
     use scifort_interpolate_polynomial_ownership, only : cg_native_18 => ppoly_real_create
     use scifort_interpolate_polynomial_ownership, only : cg_native_19 => ppoly_real_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_20 => tck_parametric_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_21 => tck_parametric_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_22 => tck_scalar_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_23 => tck_scalar_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_24 => tck_state_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_25 => tck_state_destroy
     implicit none
     private
     public :: scifort_interpolate_bpoly_complex_create
@@ -46,6 +52,12 @@ module scifort_c_api_generated_interpolate_polynomial_ownership
     public :: scifort_interpolate_ppoly_complex_destroy
     public :: scifort_interpolate_ppoly_real_create
     public :: scifort_interpolate_ppoly_real_destroy
+    public :: scifort_interpolate_tck_parametric_create
+    public :: scifort_interpolate_tck_parametric_destroy
+    public :: scifort_interpolate_tck_scalar_create
+    public :: scifort_interpolate_tck_scalar_destroy
+    public :: scifort_interpolate_tck_state_create
+    public :: scifort_interpolate_tck_state_destroy
 contains
 
     recursive subroutine scifort_interpolate_bpoly_complex_create( &
@@ -387,5 +399,107 @@ contains
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_real_destroy
+
+    recursive subroutine scifort_interpolate_tck_parametric_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_tck_parametric_create")
+        !! Manage caller-owned native tck_parametric values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_20( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_tck_parametric_create
+
+    recursive subroutine scifort_interpolate_tck_parametric_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_tck_parametric_destroy")
+        !! Manage caller-owned native tck_parametric values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_21( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_tck_parametric_destroy
+
+    recursive subroutine scifort_interpolate_tck_scalar_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_tck_scalar_create")
+        !! Manage caller-owned native tck_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_22( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_tck_scalar_create
+
+    recursive subroutine scifort_interpolate_tck_scalar_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_tck_scalar_destroy")
+        !! Manage caller-owned native tck_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_23( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_tck_scalar_destroy
+
+    recursive subroutine scifort_interpolate_tck_state_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_tck_state_create")
+        !! Manage caller-owned native tck_state values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_24( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_tck_state_create
+
+    recursive subroutine scifort_interpolate_tck_state_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_tck_state_destroy")
+        !! Manage caller-owned native tck_state values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_25( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_tck_state_destroy
 
 end module scifort_c_api_generated_interpolate_polynomial_ownership

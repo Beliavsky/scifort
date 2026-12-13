@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4915,
+    "array_adapters": 4950,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6299,
-    "python": 6107,
+    "exports": 6340,
+    "python": 6142,
     "scalar": 1192
   },
   "procedures": [
@@ -19860,6 +19860,42 @@
       "python": "interpolate_delaunay.delaunay_nd"
     },
     {
+      "array_adapter": "scifort_interpolate_fitpack_make_splprep",
+      "module": "scifort_interpolate_fitpack_bridge",
+      "procedure": "make_splprep",
+      "python": "interpolate_fitpack.make_splprep"
+    },
+    {
+      "array_adapter": "scifort_interpolate_fitpack_make_splrep",
+      "module": "scifort_interpolate_fitpack_bridge",
+      "procedure": "make_splrep",
+      "python": "interpolate_fitpack.make_splrep"
+    },
+    {
+      "array_adapter": "scifort_interpolate_fitpack_splprep_stateful",
+      "module": "scifort_interpolate_fitpack_bridge",
+      "procedure": "splprep_stateful",
+      "python": "interpolate_fitpack.splprep_stateful"
+    },
+    {
+      "array_adapter": "scifort_interpolate_fitpack_splprep_stateless",
+      "module": "scifort_interpolate_fitpack_bridge",
+      "procedure": "splprep_stateless",
+      "python": "interpolate_fitpack.splprep_stateless"
+    },
+    {
+      "array_adapter": "scifort_interpolate_fitpack_splrep_stateful",
+      "module": "scifort_interpolate_fitpack_bridge",
+      "procedure": "splrep_stateful",
+      "python": "interpolate_fitpack.splrep_stateful"
+    },
+    {
+      "array_adapter": "scifort_interpolate_fitpack_splrep_stateless",
+      "module": "scifort_interpolate_fitpack_bridge",
+      "procedure": "splrep_stateless",
+      "python": "interpolate_fitpack.splrep_stateless"
+    },
+    {
       "array_adapter": "scifort_interpolate_floater_complex_channels",
       "module": "scifort_interpolate_floater_complex_bridge",
       "procedure": "channels",
@@ -20737,6 +20773,27 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_tck_parametric",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_tck_scalar",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_tck_state",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_type_bpoly_complex",
       "scalar_generated": false
     },
@@ -20804,6 +20861,27 @@
       "scalar_generated": false
     },
     {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_tck_parametric",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_tck_scalar",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_tck_state",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_interpolate_legacy_complex_create",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "legacy_complex_create",
@@ -20850,6 +20928,42 @@
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "ppoly_real_destroy",
       "python": "interpolate_polynomial_ownership.ppoly_real_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "tck_parametric_create",
+      "python": "interpolate_polynomial_ownership.tck_parametric_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "tck_parametric_destroy",
+      "python": "interpolate_polynomial_ownership.tck_parametric_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "tck_scalar_create",
+      "python": "interpolate_polynomial_ownership.tck_scalar_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "tck_scalar_destroy",
+      "python": "interpolate_polynomial_ownership.tck_scalar_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_state_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "tck_state_create",
+      "python": "interpolate_polynomial_ownership.tck_state_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_state_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "tck_state_destroy",
+      "python": "interpolate_polynomial_ownership.tck_state_destroy"
     },
     {
       "array_adapter": "scifort_interpolate_ppoly_complex_antiderivative",
@@ -21388,6 +21502,144 @@
       "module": "scifort_interpolate_smoothing_bridge",
       "procedure": "scalar",
       "python": "interpolate_smoothing.scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_channels",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "channels",
+      "python": "interpolate_tck_parametric.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_coefficients",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "coefficients",
+      "python": "interpolate_tck_parametric.coefficients"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_degree",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "degree",
+      "python": "interpolate_tck_parametric.degree"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_evaluate_array",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "evaluate_array",
+      "python": "interpolate_tck_parametric.evaluate_array"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_evaluate_scalar",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "evaluate_scalar",
+      "python": "interpolate_tck_parametric.evaluate_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_from_values",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "from_values",
+      "python": "interpolate_tck_parametric.from_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_knots",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "knots",
+      "python": "interpolate_tck_parametric.knots"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_parameters",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "parameters",
+      "python": "interpolate_tck_parametric.parameters"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_parametric_valid",
+      "module": "scifort_interpolate_tck_parametric_bridge",
+      "procedure": "valid",
+      "python": "interpolate_tck_parametric.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_antiderivative",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "antiderivative",
+      "python": "interpolate_tck_scalar.antiderivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_coefficients",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "coefficients",
+      "python": "interpolate_tck_scalar.coefficients"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_degree",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "degree",
+      "python": "interpolate_tck_scalar.degree"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_derivative",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "derivative",
+      "python": "interpolate_tck_scalar.derivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_derivatives",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "derivatives",
+      "python": "interpolate_tck_scalar.derivatives"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_evaluate_array",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "evaluate_array",
+      "python": "interpolate_tck_scalar.evaluate_array"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_evaluate_scalar",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "evaluate_scalar",
+      "python": "interpolate_tck_scalar.evaluate_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_from_values",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "from_values",
+      "python": "interpolate_tck_scalar.from_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_integral",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "integral",
+      "python": "interpolate_tck_scalar.integral"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_knots",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "knots",
+      "python": "interpolate_tck_scalar.knots"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_ncoeff",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "ncoeff",
+      "python": "interpolate_tck_scalar.ncoeff"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_scalar_valid",
+      "module": "scifort_interpolate_tck_scalar_bridge",
+      "procedure": "valid",
+      "python": "interpolate_tck_scalar.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_state_reset",
+      "module": "scifort_interpolate_tck_state_bridge",
+      "procedure": "reset",
+      "python": "interpolate_tck_state.reset"
+    },
+    {
+      "array_adapter": "scifort_interpolate_tck_state_valid",
+      "module": "scifort_interpolate_tck_state_bridge",
+      "procedure": "valid",
+      "python": "interpolate_tck_state.valid"
     },
     {
       "array_adapter": "scifort_id_adaptive_complex_interp_decomp_tol",

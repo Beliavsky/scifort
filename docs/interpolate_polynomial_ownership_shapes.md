@@ -226,3 +226,69 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `interpolate_ppoly_real` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_interpolate_ppoly_real_destroy`; copied aliases become invalid.
+
+## tck_parametric_create
+
+Manage caller-owned native tck_parametric values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_parametric` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_parametric_destroy`; copied aliases become invalid.
+
+## tck_parametric_destroy
+
+Manage caller-owned native tck_parametric values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_parametric` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_parametric_destroy`; copied aliases become invalid.
+
+## tck_scalar_create
+
+Manage caller-owned native tck_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_scalar` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_scalar_destroy`; copied aliases become invalid.
+
+## tck_scalar_destroy
+
+Manage caller-owned native tck_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_scalar` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_scalar_destroy`; copied aliases become invalid.
+
+## tck_state_create
+
+Manage caller-owned native tck_state values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_state` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_state_destroy`; copied aliases become invalid.
+
+## tck_state_destroy
+
+Manage caller-owned native tck_state values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_state` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_state_destroy`; copied aliases become invalid.

@@ -164,6 +164,39 @@ class Interpolation:
         return smoothing_spline(self._groups, x, y, w=w, lam=lam,
                                 return_penalty=return_penalty)
 
+    def fitpack_tck(self, t, c, k, *, parameters=None):
+        return FitpackTCK(self._groups, t, c, k, parameters=parameters)
+
+    def fitpack_continuation(self):
+        return FitpackContinuation(self._groups)
+
+    def splrep(self, x, y, *, state=None, **options):
+        return fit_tuple(self._groups, False, x, y, state=state, **options)
+
+    def splprep(self, x, *, state=None, **options):
+        return fit_tuple(self._groups, True, x, state=state, **options)
+
+    def make_splrep(self, x, y, **options):
+        return modern_fit(self._groups, False, x, y, **options)
+
+    def make_splprep(self, x, **options):
+        return modern_fit(self._groups, True, x, **options)
+
+    def splev(self, x, tck, *, der=None, ext=None):
+        return tck(x, der=der, ext=ext)
+
+    def splint(self, a, b, tck):
+        return tck.integrate(a, b)
+
+    def splder(self, tck, n=None):
+        return tck.derivative(n)
+
+    def splantider(self, tck, n=None):
+        return tck.antiderivative(n)
+
+    def spalde(self, x, tck):
+        return tck.derivatives(x)
+
     def barycentric_interpolator(self, x, y):
         return BarycentricInterpolator(self._groups, x, y)
 
@@ -273,3 +306,5 @@ from ._global_interpolation import (
 INTERPOLATE_GROUPS += GLOBAL_INTERPOLATION_GROUPS
 from ._legacy_interpolation import LEGACY_INTERPOLATION_GROUPS, Interp1D, smoothing_spline
 INTERPOLATE_GROUPS += LEGACY_INTERPOLATION_GROUPS
+from ._fitpack import FITPACK_GROUPS, FitpackTCK, FitpackContinuation, fit_tuple, modern_fit
+INTERPOLATE_GROUPS += FITPACK_GROUPS

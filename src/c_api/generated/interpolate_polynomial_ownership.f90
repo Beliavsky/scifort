@@ -12,6 +12,9 @@ module scifort_interpolate_polynomial_ownership
     use scifort_interpolate_bspline, only: fb_owned_type_bspline_channels => bspline_array_interpolator_type
     use scifort_interpolate_legacy, only: fb_owned_type_legacy_real => interp1d_type
     use scifort_interpolate_legacy, only: fb_owned_type_legacy_complex => complex_interp1d_type
+    use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_scalar => fitpack_tck_type
+    use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_parametric => fitpack_parametric_tck_type
+    use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_state => fitpack_continuation_type
     implicit none
     private
     public :: bpoly_complex_create
@@ -36,6 +39,9 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_box_legacy_real
     public :: fb_owned_box_ppoly_complex
     public :: fb_owned_box_ppoly_real
+    public :: fb_owned_box_tck_parametric
+    public :: fb_owned_box_tck_scalar
+    public :: fb_owned_box_tck_state
     public :: fb_owned_type_bpoly_complex
     public :: fb_owned_type_bpoly_real
     public :: fb_owned_type_bspline_channels
@@ -46,6 +52,9 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_type_legacy_real
     public :: fb_owned_type_ppoly_complex
     public :: fb_owned_type_ppoly_real
+    public :: fb_owned_type_tck_parametric
+    public :: fb_owned_type_tck_scalar
+    public :: fb_owned_type_tck_state
     public :: legacy_complex_create
     public :: legacy_complex_destroy
     public :: legacy_real_create
@@ -54,6 +63,12 @@ module scifort_interpolate_polynomial_ownership
     public :: ppoly_complex_destroy
     public :: ppoly_real_create
     public :: ppoly_real_destroy
+    public :: tck_parametric_create
+    public :: tck_parametric_destroy
+    public :: tck_scalar_create
+    public :: tck_scalar_destroy
+    public :: tck_state_create
+    public :: tck_state_destroy
     type :: fb_owned_box_cubic_scalar
         type(fb_owned_type_cubic_scalar), allocatable :: value
     end type fb_owned_box_cubic_scalar
@@ -84,6 +99,15 @@ module scifort_interpolate_polynomial_ownership
     type :: fb_owned_box_legacy_complex
         type(fb_owned_type_legacy_complex), allocatable :: value
     end type fb_owned_box_legacy_complex
+    type :: fb_owned_box_tck_scalar
+        type(fb_owned_type_tck_scalar), allocatable :: value
+    end type fb_owned_box_tck_scalar
+    type :: fb_owned_box_tck_parametric
+        type(fb_owned_type_tck_parametric), allocatable :: value
+    end type fb_owned_box_tck_parametric
+    type :: fb_owned_box_tck_state
+        type(fb_owned_type_tck_state), allocatable :: value
+    end type fb_owned_box_tck_state
 contains
     recursive subroutine cubic_scalar_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -385,4 +409,94 @@ contains
         end if
         status=0
     end subroutine legacy_complex_destroy
+    recursive subroutine tck_scalar_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_tck_scalar), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine tck_scalar_create
+    recursive subroutine tck_scalar_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_tck_scalar), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine tck_scalar_destroy
+    recursive subroutine tck_parametric_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_tck_parametric), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine tck_parametric_create
+    recursive subroutine tck_parametric_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_tck_parametric), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine tck_parametric_destroy
+    recursive subroutine tck_state_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_tck_state), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine tck_state_create
+    recursive subroutine tck_state_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_tck_state), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine tck_state_destroy
 end module scifort_interpolate_polynomial_ownership

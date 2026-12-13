@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+Owned [FITPACK/TCK interfaces](../../docs/interpolate_fitpack_c_api.md) cover
+scalar/parametric fitting, supplied tuples, explicit continuation history,
+evaluation, scalar calculus and modern B-spline results with parameter sites.
+
 Owned [legacy interpolation, smoothing and root callback interfaces](../../docs/interpolate_legacy_smoothing_c_api.md)
 cover all nine native real/complex `interp1d` modes, smoothing with selected
 penalties, and snapshot-safe caller-supplied real-polynomial root solvers.

@@ -1,0 +1,347 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_tck_parametric_bridge.f90",
+  "module": "scifort_interpolate_tck_parametric_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_tck_parametric",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_TCK_PARAMETRIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_tck_parametric_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native parametric_tck_valid.",
+      "argument_docs": {
+        "self": "parametric spline",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_tck_parametric_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native parametric_tck_channels.",
+      "argument_docs": {
+        "self": "parametric spline",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_tck_parametric_evaluate_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splev_parametric_scalar.",
+      "argument_docs": {
+        "x": "parameter at which to evaluate curve",
+        "tck": "parametric spline",
+        "der": "derivative order 0 through stored degree, default zero",
+        "ext": "outside-domain policy 0..3, default zero; policy 3 clips every derivative query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_der": "zero absent; one present",
+        "has_ext": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "optional_scalars": {
+        "der": "has_der",
+        "ext": "has_ext"
+      }
+    },
+    "evaluate_array": {
+      "symbol": "scifort_interpolate_tck_parametric_evaluate_array",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splev_parametric_array.",
+      "argument_docs": {
+        "x": "parameter evaluation sites",
+        "tck": "parametric spline",
+        "der": "derivative order 0 through stored degree, default zero",
+        "ext": "outside-domain policy 0..3, default zero; policy 3 clips every derivative query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_der": "zero absent; one present",
+        "has_ext": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "optional_scalars": {
+        "der": "has_der",
+        "ext": "has_ext"
+      }
+    },
+    "from_values": {
+      "symbol": "scifort_interpolate_tck_parametric_from_values",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "u": [
+          "n_u1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct a native spline tuple from copied public components.",
+      "argument_docs": {
+        "t": "finite nondecreasing full knots; n_t1 >= 2*(k+1)",
+        "c": "finite unpadded coefficients; n_c1 = n_t1-k-1 and n_c2 >= 1",
+        "u": "finite increasing parameter sites; n_u1 >= k+1",
+        "k": "spline degree 1..5",
+        "destination": "live owning destination; preserved on failure",
+        "status": "zero success; native validation 1; allocation 8; transport 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_tck_parametric_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied t component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_tck_parametric_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied c component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      }
+    },
+    "parameters": {
+      "symbol": "scifort_interpolate_tck_parametric_parameters",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied u component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      }
+    },
+    "degree": {
+      "symbol": "scifort_interpolate_tck_parametric_degree",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied k component",
+        "status": "zero success; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_values1": "caller component capacity",
+    "n_x1": "explicit buffer extent",
+    "n_values2": "caller component capacity",
+    "n_t1": "explicit component extent",
+    "n_c1": "explicit component extent",
+    "n_c2": "explicit component extent",
+    "n_u1": "explicit component extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_tck_parametric_generated.f90",
+    "header": "include/scifort_generated_interpolate_tck_parametric.h",
+    "coverage": "bindings/cabi_config/interpolate_tck_parametric_coverage.json",
+    "shape_documentation": "docs/interpolate_tck_parametric_shapes.md"
+  }
+}

@@ -38929,6 +38929,125 @@
           "self": "polynomial"
         }
       }
+    },
+    "interpolate_fitpack": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_fitpack.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "make_splprep": {
+          "n_parameters1": 0
+        }
+      },
+      "dimension_defaults": {
+        "splrep_stateless": {
+          "n_w1": 0,
+          "n_t1": 0,
+          "n_bbox1": 0
+        },
+        "splrep_stateful": {
+          "n_w1": 0,
+          "n_t1": 0,
+          "n_bbox1": 0
+        },
+        "splprep_stateless": {
+          "n_u1": 0,
+          "n_w1": 0,
+          "n_t1": 0
+        },
+        "splprep_stateful": {
+          "n_u1": 0,
+          "n_w1": 0,
+          "n_t1": 0
+        },
+        "make_splrep": {
+          "n_w1": 0,
+          "n_t1": 0
+        },
+        "make_splprep": {
+          "n_w1": 0,
+          "n_u1": 0,
+          "n_t1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "interpolate_tck_scalar": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_tck_scalar.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "derivatives": {
+          "n_values1": 0
+        },
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "ncoeff": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_tck_parametric": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_tck_parametric.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "parameters": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_tck_state": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_tck_state.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "reset": {
+          "self": "polynomial"
+        }
+      }
     }
   },
   "reduction_facades": {

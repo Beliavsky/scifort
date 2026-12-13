@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_tck_state_bridge.f90",
+  "module": "scifort_interpolate_tck_state_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_tck_state",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_TCK_STATE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_tck_state_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native continuation_valid.",
+      "argument_docs": {
+        "self": "Caller-owned fitting history.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_state",
+          "release_symbol": "scifort_interpolate_tck_state_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "reset": {
+      "symbol": "scifort_interpolate_tck_state_reset",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native continuation_reset.",
+      "argument_docs": {
+        "self": "State to release and invalidate.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_state",
+          "release_symbol": "scifort_interpolate_tck_state_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {},
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_tck_state_generated.f90",
+    "header": "include/scifort_generated_interpolate_tck_state.h",
+    "coverage": "bindings/cabi_config/interpolate_tck_state_coverage.json",
+    "shape_documentation": "docs/interpolate_tck_state_shapes.md"
+  }
+}

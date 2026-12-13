@@ -1,0 +1,741 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "has_w",
+        "w",
+        "has_u",
+        "u",
+        "has_ub",
+        "ub",
+        "has_ue",
+        "ue",
+        "has_k",
+        "k",
+        "has_s",
+        "s",
+        "has_t",
+        "t",
+        "has_nest",
+        "nest",
+        "status",
+        "parameters",
+        "has_bc_type",
+        "bc_type",
+        "used_parameters1",
+        "destination"
+      ],
+      "character_inputs": {
+        "bc_type": {
+          "not-a-knot": 0,
+          "periodic": 1
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_w1",
+        "n_u1",
+        "n_t1",
+        "n_parameters1"
+      ],
+      "dimensions": {
+        "n_parameters1": 0,
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "u": "has_u",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bc_type": "has_bc_type",
+        "k": "has_k",
+        "nest": "has_nest",
+        "s": "has_s",
+        "ub": "has_ub",
+        "ue": "has_ue"
+      },
+      "procedure": "make_splprep",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_parameters1": {
+            "argument": "parameters",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_parameters1": 0,
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "parameters": [
+          "n_parameters1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_fitpack_make_splprep"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_w",
+        "w",
+        "has_xb",
+        "xb",
+        "has_xe",
+        "xe",
+        "has_k",
+        "k",
+        "has_s",
+        "s",
+        "has_t",
+        "t",
+        "has_nest",
+        "nest",
+        "status",
+        "has_bc_type",
+        "bc_type",
+        "destination"
+      ],
+      "character_inputs": {
+        "bc_type": {
+          "not-a-knot": 0,
+          "periodic": 1
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_w1",
+        "n_t1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bc_type": "has_bc_type",
+        "k": "has_k",
+        "nest": "has_nest",
+        "s": "has_s",
+        "xb": "has_xb",
+        "xe": "has_xe"
+      },
+      "procedure": "make_splrep",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_fitpack_make_splrep"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_u",
+        "u",
+        "has_w",
+        "w",
+        "has_k",
+        "k",
+        "has_s",
+        "s",
+        "has_task",
+        "task",
+        "has_t",
+        "t",
+        "has_ub",
+        "ub",
+        "has_ue",
+        "ue",
+        "has_per",
+        "per",
+        "status",
+        "state",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_u1",
+        "n_w1",
+        "n_t1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        },
+        "state": {
+          "release_symbol": "scifort_interpolate_tck_state_destroy",
+          "type": "interpolate_tck_state"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "u": "has_u",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k": "has_k",
+        "per": "has_per",
+        "s": "has_s",
+        "task": "has_task",
+        "ub": "has_ub",
+        "ue": "has_ue"
+      },
+      "procedure": "splprep_stateful",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_fitpack_splprep_stateful"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_u",
+        "u",
+        "has_w",
+        "w",
+        "has_k",
+        "k",
+        "has_s",
+        "s",
+        "has_task",
+        "task",
+        "has_t",
+        "t",
+        "has_ub",
+        "ub",
+        "has_ue",
+        "ue",
+        "has_per",
+        "per",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_u1",
+        "n_w1",
+        "n_t1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_u1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_arrays": {
+        "t": "has_t",
+        "u": "has_u",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k": "has_k",
+        "per": "has_per",
+        "s": "has_s",
+        "task": "has_task",
+        "ub": "has_ub",
+        "ue": "has_ue"
+      },
+      "procedure": "splprep_stateless",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_u1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_fitpack_splprep_stateless"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_w",
+        "w",
+        "has_k",
+        "k",
+        "has_s",
+        "s",
+        "has_task",
+        "task",
+        "has_t",
+        "t",
+        "has_bbox",
+        "bbox",
+        "status",
+        "has_per",
+        "per",
+        "state",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_w1",
+        "n_t1",
+        "n_bbox1"
+      ],
+      "dimensions": {
+        "n_bbox1": 0,
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy",
+          "type": "interpolate_tck_scalar"
+        },
+        "state": {
+          "release_symbol": "scifort_interpolate_tck_state_destroy",
+          "type": "interpolate_tck_state"
+        }
+      },
+      "optional_arrays": {
+        "bbox": "has_bbox",
+        "t": "has_t",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k": "has_k",
+        "per": "has_per",
+        "s": "has_s",
+        "task": "has_task"
+      },
+      "procedure": "splrep_stateful",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bbox1": {
+            "argument": "bbox",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bbox1": 0,
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bbox": [
+          "n_bbox1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_fitpack_splrep_stateful"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_w",
+        "w",
+        "has_k",
+        "k",
+        "has_s",
+        "s",
+        "has_task",
+        "task",
+        "has_t",
+        "t",
+        "has_bbox",
+        "bbox",
+        "status",
+        "has_per",
+        "per",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_w1",
+        "n_t1",
+        "n_bbox1"
+      ],
+      "dimensions": {
+        "n_bbox1": 0,
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy",
+          "type": "interpolate_tck_scalar"
+        }
+      },
+      "optional_arrays": {
+        "bbox": "has_bbox",
+        "t": "has_t",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "k": "has_k",
+        "per": "has_per",
+        "s": "has_s",
+        "task": "has_task"
+      },
+      "procedure": "splrep_stateless",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bbox1": {
+            "argument": "bbox",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bbox1": 0,
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bbox": [
+          "n_bbox1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_fitpack_splrep_stateless"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/interpolate_fitpack_bridge.f90",
+  "source_sha256": "0786fcee17f506b4688c7ed6b8109712a9aa2938d235d272ae28853520ced3b3"
+}

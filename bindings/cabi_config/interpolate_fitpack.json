@@ -1,0 +1,596 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_fitpack_bridge.f90",
+  "module": "scifort_interpolate_fitpack_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_fitpack",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_FITPACK_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "splrep_stateless": {
+      "symbol": "scifort_interpolate_fitpack_splrep_stateless",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_bbox1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "bbox": [
+          "n_bbox1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splrep.",
+      "argument_docs": {
+        "x": "increasing sample abscissae",
+        "y": "scalar observations",
+        "w": "positive residual weights, default one",
+        "k": "spline degree 1..5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional supplied fixed-fit knots",
+        "bbox": "finite enclosing support bounds, default observation endpoints",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "per": "Periodic fit over x(1):x(m), default false.",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_k": "zero absent; one present",
+        "has_s": "zero absent; one present",
+        "has_task": "zero absent; one present",
+        "has_per": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_t": "zero absent; one present",
+        "has_bbox": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "s": "has_s",
+        "task": "has_task",
+        "per": "has_per"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "t": "has_t",
+        "bbox": "has_bbox"
+      },
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "splrep_stateful": {
+      "symbol": "scifort_interpolate_fitpack_splrep_stateful",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_bbox1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "bbox": [
+          "n_bbox1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splrep.",
+      "argument_docs": {
+        "x": "increasing sample abscissae",
+        "y": "scalar observations",
+        "w": "positive residual weights, default one",
+        "k": "spline degree 1..5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional supplied fixed-fit knots",
+        "bbox": "finite enclosing support bounds, default observation endpoints",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "per": "Periodic fit over x(1):x(m), default false.",
+        "state": "Explicit task 0/1 history.",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_k": "zero absent; one present",
+        "has_s": "zero absent; one present",
+        "has_task": "zero absent; one present",
+        "has_per": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_t": "zero absent; one present",
+        "has_bbox": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "interpolate_tck_state",
+          "release_symbol": "scifort_interpolate_tck_state_destroy"
+        },
+        "destination": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "s": "has_s",
+        "task": "has_task",
+        "per": "has_per"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "t": "has_t",
+        "bbox": "has_bbox"
+      },
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "splprep_stateless": {
+      "symbol": "scifort_interpolate_fitpack_splprep_stateless",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splprep.",
+      "argument_docs": {
+        "x": "sample coordinates by channel",
+        "u": "increasing parameter sites, default normalized chord lengths",
+        "w": "positive residual weights, default one",
+        "k": "degree 1:5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional fixed-fit knots; full when nonperiodic, interior when periodic",
+        "ub": "left parameter domain bound",
+        "ue": "right parameter domain bound",
+        "per": "Closed periodic curve, default false.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_k": "zero absent; one present",
+        "has_s": "zero absent; one present",
+        "has_task": "zero absent; one present",
+        "has_ub": "zero absent; one present",
+        "has_ue": "zero absent; one present",
+        "has_per": "zero absent; one present",
+        "has_u": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_t": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "s": "has_s",
+        "task": "has_task",
+        "ub": "has_ub",
+        "ue": "has_ue",
+        "per": "has_per"
+      },
+      "optional_arrays": {
+        "u": "has_u",
+        "w": "has_w",
+        "t": "has_t"
+      },
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "splprep_stateful": {
+      "symbol": "scifort_interpolate_fitpack_splprep_stateful",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splprep.",
+      "argument_docs": {
+        "x": "sample coordinates by channel",
+        "u": "increasing parameter sites, default normalized chord lengths",
+        "w": "positive residual weights, default one",
+        "k": "degree 1:5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional fixed-fit knots; full when nonperiodic, interior when periodic",
+        "ub": "left parameter domain bound",
+        "ue": "right parameter domain bound",
+        "per": "Closed periodic curve, default false.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "state": "Explicit task 0/1 history.",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_k": "zero absent; one present",
+        "has_s": "zero absent; one present",
+        "has_task": "zero absent; one present",
+        "has_ub": "zero absent; one present",
+        "has_ue": "zero absent; one present",
+        "has_per": "zero absent; one present",
+        "has_u": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_t": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "interpolate_tck_state",
+          "release_symbol": "scifort_interpolate_tck_state_destroy"
+        },
+        "destination": {
+          "type": "interpolate_tck_parametric",
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "s": "has_s",
+        "task": "has_task",
+        "ub": "has_ub",
+        "ue": "has_ue",
+        "per": "has_per"
+      },
+      "optional_arrays": {
+        "u": "has_u",
+        "w": "has_w",
+        "t": "has_t"
+      },
+      "logical_inputs": {
+        "per": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "make_splrep": {
+      "symbol": "scifort_interpolate_fitpack_make_splrep",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native make_splrep.",
+      "argument_docs": {
+        "x": "finite increasing sample abscissae",
+        "y": "finite observations",
+        "w": "positive residual weights, default one",
+        "xb": "Left enclosing bound, default x(1).",
+        "xe": "Right enclosing bound, default x(m).",
+        "k": "Degree one through five, default three.",
+        "s": "Nonnegative squared-residual target, default zero.",
+        "t": "optional full spline knots for positive s",
+        "nest": "Knot-count target; positive s only; excludes t.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "bc_type": "'not-a-knot' default or 'periodic'.",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_xb": "zero absent; one present",
+        "has_xe": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_s": "zero absent; one present",
+        "has_nest": "zero absent; one present",
+        "has_bc_type": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_t": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "xb": "has_xb",
+        "xe": "has_xe",
+        "k": "has_k",
+        "s": "has_s",
+        "nest": "has_nest",
+        "bc_type": "has_bc_type"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "t": "has_t"
+      },
+      "character_inputs": {
+        "bc_type": {
+          "not-a-knot": 0,
+          "periodic": 1
+        }
+      }
+    },
+    "make_splprep": {
+      "symbol": "scifort_interpolate_fitpack_make_splprep",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_parameters1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "parameters": [
+          "n_parameters1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native make_splprep.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "w": "positive residual weights, default one",
+        "u": "increasing parameter sites, default normalized chord lengths",
+        "ub": "Left enclosing bound, default first parameter.",
+        "ue": "Right enclosing bound, default last parameter.",
+        "k": "Degree one through five, default three.",
+        "s": "Nonnegative total residual target, default zero.",
+        "t": "optional full spline knots for positive s",
+        "nest": "Knot-count target; positive s only; excludes t.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "parameters": "allocated selected parameter sites",
+        "bc_type": "'not-a-knot' default or 'periodic'.",
+        "destination": "distinct live owning destination; preserved on failure",
+        "used_parameters1": "required selected-parameter count",
+        "has_ub": "zero absent; one present",
+        "has_ue": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_s": "zero absent; one present",
+        "has_nest": "zero absent; one present",
+        "has_bc_type": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_u": "zero absent; one present",
+        "has_t": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "ub": "has_ub",
+        "ue": "has_ue",
+        "k": "has_k",
+        "s": "has_s",
+        "nest": "has_nest",
+        "bc_type": "has_bc_type"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "u": "has_u",
+        "t": "has_t"
+      },
+      "character_inputs": {
+        "bc_type": {
+          "not-a-knot": 0,
+          "periodic": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_w1": "explicit buffer extent",
+    "n_t1": "explicit buffer extent",
+    "n_bbox1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_u1": "explicit buffer extent",
+    "n_parameters1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_fitpack_generated.f90",
+    "header": "include/scifort_generated_interpolate_fitpack.h",
+    "coverage": "bindings/cabi_config/interpolate_fitpack_coverage.json",
+    "shape_documentation": "docs/interpolate_fitpack_shapes.md"
+  }
+}

@@ -250,6 +250,8 @@ Never trade away correctness or provenance merely to add more functions.
   evaluation, derivative, getter and transactional-update bridges also opt in.
   Reviewed real/complex legacy interpolation, smoothing with selected-penalty
   outputs and snapshot polynomial-root callback bridges also opt in.
+  Reviewed FITPACK tuple construction/getters, fitting, evaluation, scalar
+  calculus and explicit-continuation bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

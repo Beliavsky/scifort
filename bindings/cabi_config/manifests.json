@@ -722,5 +722,9 @@
   "interpolate_legacy_real.json",
   "interpolate_legacy_complex.json",
   "interpolate_smoothing.json",
-  "interpolate_piecewise_callbacks.json"
+  "interpolate_piecewise_callbacks.json",
+  "interpolate_fitpack.json",
+  "interpolate_tck_scalar.json",
+  "interpolate_tck_parametric.json",
+  "interpolate_tck_state.json"
 ]

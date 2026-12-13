@@ -7,9 +7,7 @@ module scifort_interpolate_fitpack_compat
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_value, ieee_quiet_nan
     use scifort_kinds, only : dp
     use scifort_interpolate_curfit_core, only : fitpack_smooth_curve,fitpack_smooth_parametric, &
-        fitpack_work_type
-    use scifort_interpolate_curfit_core, only : fitpack_periodic_curve
-    use scifort_interpolate_curfit_core, only : fitpack_periodic_parametric
+        fitpack_work_type,fitpack_periodic_curve,fitpack_periodic_parametric
     use scifort_interpolate_periodic_lsq, only: periodic_lsq
     use scifort_interpolate_generate_knots, only: generate_knots,knot_generator_type
     use scifort_interpolate_fixed_smoothing, only: fixed_knots_valid,fixed_smoothing
@@ -69,14 +67,12 @@ module scifort_interpolate_fitpack_compat
 
 contains
 
-    logical function continuation_valid(self) result(ok)
-        implicit none
+    recursive logical function continuation_valid(self) result(ok)
         class(fitpack_continuation_type), intent(in) :: self !! Caller-owned fitting history.
         ok=self%ready .and. self%work%valid()
     end function continuation_valid
 
-    subroutine continuation_reset(self)
-        implicit none
+    recursive subroutine continuation_reset(self)
         class(fitpack_continuation_type), intent(inout) :: self !! State to release and invalidate.
         type(fitpack_work_type) :: empty
         self%ready=.false.
@@ -87,12 +83,14 @@ contains
         self%k=-1
     end subroutine continuation_reset
 
-    logical function continuation_matches(state,u,x,w,k,bounds,periodic,scalar) result(ok)
-        implicit none
+    recursive logical function continuation_matches(state,u,x,w,k,bounds,periodic,scalar) result(ok)
+        !! n = size(u) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5.
+        !! active = n-1 for periodic fits, otherwise n; r = size(x,1) >= active.
+        !! nw = size(w) >= active when present; bounds contain two finite endpoints.
         type(fitpack_continuation_type), intent(in) :: state !! Previously committed successful fit.
-        real(dp), intent(in) :: u(:) !! Physical sites, including any period endpoint.
-        real(dp), intent(in) :: x(:,:) !! Sample coordinates; periodic closing row ignored.
-        real(dp), intent(in), optional :: w(:) !! Active residual weights; default one.
+        real(dp), intent(in) :: u(:) !! shape (n); increasing physical parameter sites
+        real(dp), intent(in) :: x(:,:) !! shape (r,d); first active sample rows are used
+        real(dp), intent(in), optional :: w(:) !! shape (nw); positive residual weights, default one
         integer, intent(in) :: k !! Requested degree.
         real(dp), intent(in) :: bounds(2) !! Requested physical domain.
         logical, intent(in) :: periodic !! Requested periodic constraint mode.
@@ -116,12 +114,14 @@ contains
         ok=.true.
     end function continuation_matches
 
-    subroutine commit_continuation(state,u,x,w,k,bounds,periodic,scalar,work)
-        implicit none
+    recursive subroutine commit_continuation(state,u,x,w,k,bounds,periodic,scalar,work)
+        !! n = size(u) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5.
+        !! active = n-1 for periodic fits, otherwise n; r = size(x,1) >= active.
+        !! nw = size(w) >= active when present; bounds contain two finite endpoints.
         type(fitpack_continuation_type), intent(inout) :: state !! State committed only after success.
-        real(dp), intent(in) :: u(:) !! Physical sites, including any period endpoint.
-        real(dp), intent(in) :: x(:,:) !! Active sample coordinates and any ignored closing row.
-        real(dp), intent(in), optional :: w(:) !! Residual weights; default one.
+        real(dp), intent(in) :: u(:) !! shape (n); increasing physical parameter sites
+        real(dp), intent(in) :: x(:,:) !! shape (r,d); first active sample rows are used
+        real(dp), intent(in), optional :: w(:) !! shape (nw); positive residual weights, default one
         integer, intent(in) :: k !! Degree of the successful fit.
         real(dp), intent(in) :: bounds(2) !! Physical support bounds.
         logical, intent(in) :: periodic !! Periodic fitting mode.
@@ -142,19 +142,23 @@ contains
         state%ready=.true.
     end subroutine commit_continuation
 
-    function make_splprep(x,w,u,ub,ue,k,s,t,nest,status,parameters,bc_type) result(fit)
-        implicit none
-        real(dp), intent(in) :: x(:,:) !! Finite coordinates (samples,channels), at least k+1 rows.
-        real(dp), intent(in), optional :: w(:) !! Positive residual multipliers, default one.
-        real(dp), intent(in), optional :: u(:) !! Increasing parameter sites; default chord lengths.
+    recursive function make_splprep(x,w,u,ub,ue,k,s,t,nest,status,parameters,bc_type) result(fit)
+        !! n = size(x,1) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5 (default 3).
+        !! Coordinates and increasing optional u are finite; weights are positive and finite.
+        !! nt = size(t); when supplied, full knots satisfy the native fixed-knot conditions.
+        !! Nonperiodic 2*(k+1) <= nt <= n+k+1; periodic nt <= n+2*k.
+        !! At s=0, weights, knots and nest must be absent; periodic curves must close.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in), optional :: w(:) !! shape (n); positive residual weights, default one
+        real(dp), intent(in), optional :: u(:) !! shape (n); increasing parameter sites, default normalized chords
         real(dp), intent(in), optional :: ub !! Left enclosing bound, default first parameter.
         real(dp), intent(in), optional :: ue !! Right enclosing bound, default last parameter.
         integer, intent(in), optional :: k !! Degree one through five, default three.
         real(dp), intent(in), optional :: s !! Nonnegative total residual target, default zero.
-        real(dp), intent(in), optional :: t(:) !! Full knots for positive s; interior multiplicity at most k+1.
+        real(dp), intent(in), optional :: t(:) !! shape (nt); optional full spline knots for positive s
         integer, intent(in), optional :: nest !! Knot-count target; positive s only; excludes t.
         integer, intent(out), optional :: status !! 0 success, 1 invalid, 2 unsupported, 3 numerical.
-        real(dp), allocatable, intent(out), optional :: parameters(:) !! Sites on success only.
+        real(dp), allocatable, intent(out), optional :: parameters(:) !! shape (n) on success; allocated selected parameter sites
         character(*), intent(in), optional :: bc_type !! 'not-a-knot' default or 'periodic'.
         type(bspline_array_interpolator_type) :: fit
         real(dp), allocatable :: param(:),delta(:),knots(:),coeff(:,:)
@@ -286,16 +290,20 @@ contains
 900     if (present(status)) status=code
     end function make_splprep
 
-    function make_splrep(x,y,w,xb,xe,k,s,t,nest,status,bc_type) result(fit)
-        implicit none
-        real(dp), intent(in) :: x(:) !! Finite strictly increasing sample abscissae.
-        real(dp), intent(in) :: y(:) !! Finite ordinates, one per abscissa.
-        real(dp), intent(in), optional :: w(:) !! Positive residual multipliers, default one.
+    recursive function make_splrep(x,y,w,xb,xe,k,s,t,nest,status,bc_type) result(fit)
+        !! n = size(x) >= k+1; 1 <= k <= 5 (default 3); x is finite and strictly increasing.
+        !! Weights are finite and positive; periodic endpoint ordinates must agree.
+        !! nt = size(t); supplied full knots obey native fixed-knot conditions.
+        !! Nonperiodic 2*(k+1) <= nt <= n+k+1; periodic nt <= n+2*k.
+        !! At s=0, weights, knots and nest must be absent.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing sample abscissae
+        real(dp), intent(in) :: y(:) !! shape (n); finite observations
+        real(dp), intent(in), optional :: w(:) !! shape (n); positive residual weights, default one
         real(dp), intent(in), optional :: xb !! Left enclosing bound, default x(1).
         real(dp), intent(in), optional :: xe !! Right enclosing bound, default x(m).
         integer, intent(in), optional :: k !! Degree one through five, default three.
         real(dp), intent(in), optional :: s !! Nonnegative squared-residual target, default zero.
-        real(dp), intent(in), optional :: t(:) !! Full knots for positive s; interior multiplicity at most k+1.
+        real(dp), intent(in), optional :: t(:) !! shape (nt); optional full spline knots for positive s
         integer, intent(in), optional :: nest !! Knot-count target; positive s only; excludes t.
         integer, intent(out), optional :: status !! 0 success, 1 invalid, 2 unsupported, 3 numerical
         character(*), intent(in), optional :: bc_type !! 'not-a-knot' default or 'periodic'.
@@ -399,20 +407,23 @@ contains
 900     if (present(status)) status=code
     end function make_splrep
 
-    subroutine automatic_fit(u,x,w,k,s,bounds,periodic,nest,knots,coeff,code,scalar)
-        implicit none
-        real(dp), intent(in) :: u(:) !! Increasing physical sample sites.
-        real(dp), intent(in) :: x(:,:) !! Finite coordinates (sites,channels).
-        real(dp), intent(in), optional :: w(:) !! Positive residual multipliers, default one.
+    recursive subroutine automatic_fit(u,x,w,k,s,bounds,periodic,nest,knots,coeff,code,scalar)
+        !! n = size(u) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5.
+        !! Sites are finite and strictly increasing; coordinates are finite; periodic data are closed.
+        !! nt is the selected full-knot count; p=nt-k-1 except in the scalar large-input fallback.
+        !! In scalar mode private callers supply d=1; for n>10000 the fallback pads p to nt.
+        real(dp), intent(in) :: u(:) !! shape (n); increasing physical parameter sites
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); observation coordinates by channel
+        real(dp), intent(in), optional :: w(:) !! shape (n); positive residual weights, default one
         integer, intent(in) :: k !! Degree, one through five.
         real(dp), intent(in) :: s !! Positive shared squared-residual bound.
         real(dp), intent(in) :: bounds(2) !! Physical enclosing interval endpoints.
         logical, intent(in) :: periodic !! Match endpoint derivatives through order k-1.
         integer, intent(in), optional :: nest !! Soft modern count; legacy capacity for large inputs.
-        real(dp), allocatable, intent(out) :: knots(:) !! Selected full knots on success.
-        real(dp), allocatable, intent(out) :: coeff(:,:) !! Unpadded physical coefficients.
+        real(dp), allocatable, intent(out) :: knots(:) !! shape (nt) on success; allocated full physical knots
+        real(dp), allocatable, intent(out) :: coeff(:,:) !! shape (p,d) on success; spline coefficients
         integer, intent(out) :: code !! Zero success; one invalid; three range/size/infeasible.
-        logical, intent(in), optional :: scalar !! Use established scalar smoothing arithmetic.
+        logical, intent(in), optional :: scalar !! Select scalar smoothing arithmetic, default false.
         type(knot_generator_type) :: gen
         real(dp), allocatable :: candidate(:),selected(:),c(:)
         real(dp) :: selected_bounds(2)
@@ -458,20 +469,24 @@ contains
         call supplied_fit(u,x,w,k,s,selected,selected_bounds,periodic,knots,coeff,code,scalar)
     end subroutine automatic_fit
 
-    subroutine supplied_fit(u,x,w,k,s,t,bounds,periodic,knots,coeff,code,scalar)
-        implicit none
-        real(dp), intent(in) :: u(:) !! Increasing physical parameter sites.
-        real(dp), intent(in) :: x(:,:) !! Finite sample coordinates by channel.
-        real(dp), intent(in), optional :: w(:) !! Positive residual multipliers, default one.
+    recursive subroutine supplied_fit(u,x,w,k,s,t,bounds,periodic,knots,coeff,code,scalar)
+        !! n = size(u) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5.
+        !! Sites are finite and strictly increasing; coordinates are finite; periodic data are closed.
+        !! nt is the selected full-knot count; coefficients have nt-k-1 rows on success.
+        !! Private callers supply d=1 when selecting scalar kernel arithmetic.
+        !! nt = size(t) >= 2*(k+1); supplied knots satisfy native fixed-knot constraints.
+        real(dp), intent(in) :: u(:) !! shape (n); increasing physical parameter sites
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); observation coordinates by channel
+        real(dp), intent(in), optional :: w(:) !! shape (n); positive residual weights, default one
         integer, intent(in) :: k !! Degree, one through five.
         real(dp), intent(in) :: s !! Positive shared squared-residual bound.
-        real(dp), intent(in) :: t(:) !! Validated full supplied knot vector.
+        real(dp), intent(in) :: t(:) !! shape (nt); validated full supplied knots
         real(dp), intent(in) :: bounds(2) !! Physical base interval endpoints.
         logical, intent(in) :: periodic !! Match endpoint derivatives through order k-1.
-        real(dp), allocatable, intent(out) :: knots(:) !! Full supplied knots on success.
-        real(dp), allocatable, intent(out) :: coeff(:,:) !! Unpadded physical coefficients.
+        real(dp), allocatable, intent(out) :: knots(:) !! shape (nt) on success; allocated full physical knots
+        real(dp), allocatable, intent(out) :: coeff(:,:) !! shape (nt-k-1,d) on success; allocated unpadded coefficients
         integer, intent(out) :: code !! Zero success; three numerical failure.
-        logical, intent(in), optional :: scalar !! Retain the established scalar kernel if true.
+        logical, intent(in), optional :: scalar !! Select the scalar kernel, default false.
         real(dp), allocatable :: c(:)
         logical :: classic,is_scalar
         integer :: nt
@@ -507,9 +522,10 @@ contains
         if (code==0) knots=t
     end subroutine supplied_fit
 
-    logical function periodic_knots_valid(t,k,m,bounds) result(ok)
-        implicit none
-        real(dp), intent(in) :: t(:) !! Full finite strictly increasing periodic knots.
+    recursive logical function periodic_knots_valid(t,k,m,bounds) result(ok)
+        !! nt = size(t); 1 <= k <= 5; m >= k+1 includes the closing site.
+        !! A valid vector has 2*(k+1) <= nt <= m+2*k and strictly increasing finite knots.
+        real(dp), intent(in) :: t(:) !! shape (nt); full periodic knots, with base endpoints at bounds
         integer, intent(in) :: k !! Degree one through five.
         integer, intent(in) :: m !! Sample count including the closing endpoint.
         real(dp), intent(in) :: bounds(2) !! First and final parameter sites.
@@ -539,13 +555,15 @@ contains
         ok=.true.
     end function periodic_knots_valid
 
-    subroutine periodic_interpolation(u,x,k,knots,coeff,code)
-        implicit none
-        real(dp), intent(in) :: u(:) !! Finite strictly increasing sites, including both endpoints.
-        real(dp), intent(in) :: x(:,:) !! Finite closed coordinates (samples,channels).
+    recursive subroutine periodic_interpolation(u,x,k,knots,coeff,code)
+        !! n = size(u) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5.
+        !! Sites are finite and strictly increasing; coordinates are finite; periodic data are closed.
+        !! nt is the selected full-knot count; coefficients have nt-k-1 rows on success.
+        real(dp), intent(in) :: u(:) !! shape (n); increasing physical parameter sites
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); observation coordinates by channel
         integer, intent(in) :: k !! Degree one through five.
-        real(dp), allocatable, intent(out) :: knots(:) !! Full physical knots on success.
-        real(dp), allocatable, intent(out) :: coeff(:,:) !! Unpadded coefficients by channel.
+        real(dp), allocatable, intent(out) :: knots(:) !! shape (nt) on success; allocated full physical knots
+        real(dp), allocatable, intent(out) :: coeff(:,:) !! shape (nt-k-1,d) on success; allocated unpadded coefficients
         integer, intent(out) :: code !! Zero success, three numerical failure.
         type(bspline_array_interpolator_type) :: normalized,physical
         real(dp), allocatable :: uu(:),t(:),c(:,:),prediction(:,:)
@@ -589,7 +607,6 @@ contains
     end subroutine periodic_interpolation
 
     pure elemental logical function closed_endpoint(a,b) result(matches)
-        implicit none
         real(dp), intent(in) :: a !! Finite first ordinate or coordinate component.
         real(dp), intent(in) :: b !! Finite final ordinate or coordinate component.
         real(dp) :: scale
@@ -597,7 +614,7 @@ contains
         matches=abs(chord_difference(a,b,scale))<=1e-12_dp
     end function closed_endpoint
 
-    pure logical function parametric_tck_valid(self) result(ok)
+    recursive pure logical function parametric_tck_valid(self) result(ok)
         class(fitpack_parametric_tck_type), intent(in) :: self !! parametric spline
         integer :: nc
         ok = allocated(self%t) .and. allocated(self%c) .and. allocated(self%u)
@@ -619,14 +636,13 @@ contains
         ok = self%t(self%k+1) < self%t(nc+1)
     end function parametric_tck_valid
 
-    pure integer function parametric_tck_channels(self) result(n)
+    recursive pure integer function parametric_tck_channels(self) result(n)
         class(fitpack_parametric_tck_type), intent(in) :: self !! parametric spline
         n = 0
         if (self%valid()) n = size(self%c,2)
     end function parametric_tck_channels
 
     pure elemental function chord_difference(a,b,scale) result(delta)
-        implicit none
         real(dp), intent(in) :: a !! Finite current coordinate component.
         real(dp), intent(in) :: b !! Finite preceding coordinate component.
         real(dp), intent(in) :: scale !! Common positive finite coordinate scale.
@@ -650,15 +666,19 @@ contains
     ! or supplied full knot vector (task=-1).
     ! Input ordinates are transposed relative to scipy.splprep's sequence:
     ! coordinates(sample,dimension), with up to arbitrary coordinate count.
-    function splprep(x,u,w,k,s,task,t,ub,ue,per,status,state) result(tck)
-        implicit none
-        real(dp), intent(in) :: x(:,:) !! curve coordinates (samples, dimensions)
-        real(dp), intent(in), optional :: u(:) !! strictly increasing parameter
-        real(dp), intent(in), optional :: w(:) !! positive FITPACK residual multipliers
+    recursive function splprep(x,u,w,k,s,task,t,ub,ue,per,status,state) result(tck)
+        !! n = size(x,1) >= k+1; d = size(x,2) >= 1; 1 <= k <= 5 (default 3).
+        !! Optional u is finite and strictly increasing; active coordinates/positive weights are finite.
+        !! A periodic closing row is ignored for fitting. nt = size(t) when supplied.
+        !! For task=-1, t is full knots when nonperiodic, and interior knots when periodic.
+        !! Task=1 requires matching explicit continuation state; task=-1 forbids state.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); sample coordinates by channel
+        real(dp), intent(in), optional :: u(:) !! shape (n); increasing parameter sites, default normalized chords
+        real(dp), intent(in), optional :: w(:) !! shape (n); positive residual weights, default one
         integer, intent(in), optional :: k !! degree 1:5 (default 3)
         real(dp), intent(in), optional :: s !! total weighted squared-residual target, default zero
-        integer, intent(in), optional :: task !! 0=fresh, 1=continue with state, -1=fixed knots
-        real(dp), intent(in), optional :: t(:) !! *complete* FITPACK knots if task=-1
+        integer, intent(in), optional :: task !! task 0=fresh (default), 1=continue, -1=fixed knots
+        real(dp), intent(in), optional :: t(:) !! shape (nt); fixed-fit knots, full if nonperiodic and interior if periodic
         real(dp), intent(in), optional :: ub !! left parameter domain bound
         real(dp), intent(in), optional :: ue !! right parameter domain bound
         logical, intent(in), optional :: per !! Closed periodic curve, default false.
@@ -853,11 +873,11 @@ contains
         if (present(status)) status = code
     end function splprep
 
-    function splev_parametric_scalar(x,tck,der,ext,status) result(v)
+    recursive function splev_parametric_scalar(x,tck,der,ext,status) result(v)
         real(dp), intent(in) :: x !! parameter at which to evaluate curve
         type(fitpack_parametric_tck_type), intent(in) :: tck !! parametric spline
-        integer, intent(in), optional :: der !! derivative order
-        integer, intent(in), optional :: ext !! outside-domain policy 0:3
+        integer, intent(in), optional :: der !! order 0..stored degree, default 0
+        integer, intent(in), optional :: ext !! outside-domain policy 0:3, default 0
         integer, intent(out), optional :: status !! evaluation status
         real(dp), allocatable :: v(:)
         real(dp), allocatable :: matrix(:,:)
@@ -867,11 +887,13 @@ contains
         if (present(status)) status = code
     end function splev_parametric_scalar
 
-    function splev_parametric_array(x,tck,der,ext,status) result(v)
-        real(dp), intent(in) :: x(:) !! parameter evaluation sites
+    recursive function splev_parametric_array(x,tck,der,ext,status) result(v)
+        !! q = size(x) >= 0; empty query arrays are permitted.
+        !! Query coordinates must be finite; ext selects the native outside-domain policy.
+        real(dp), intent(in) :: x(:) !! shape (q); parameter evaluation sites
         type(fitpack_parametric_tck_type), intent(in) :: tck !! parametric spline
-        integer, intent(in), optional :: der !! derivative order
-        integer, intent(in), optional :: ext !! FITPACK outside-domain policy
+        integer, intent(in), optional :: der !! order 0..stored degree, default 0
+        integer, intent(in), optional :: ext !! outside-domain policy 0:3, default 0
         integer, intent(out), optional :: status !! success, invalid or out-of-bounds
         real(dp), allocatable :: v(:,:) !! (evaluations, dimensions)
         type(fitpack_tck_type) :: single
@@ -893,10 +915,13 @@ contains
         if (present(status)) status = code
     end function splev_parametric_array
 
-    pure logical function tck_valid(self) result(ok)
+    recursive pure logical function tck_valid(self) result(ok)
         class(fitpack_tck_type), intent(in) :: self !! tuple to validate
         integer :: nc
         ok = allocated(self%t) .and. allocated(self%c) .and. self%k >= 0
+        if (.not. ok) return
+        ! Reject impossible degrees before evaluating k+1 or knot indices.
+        ok = self%k < size(self%t)
         if (.not. ok) return
         nc = size(self%t)-self%k-1
         ok = nc >= self%k+1 .and. size(self%c) >= nc
@@ -908,13 +933,13 @@ contains
         ok = self%t(self%k+1) < self%t(nc+1)
     end function tck_valid
 
-    pure integer function tck_ncoeff(self) result(nc)
+    recursive pure integer function tck_ncoeff(self) result(nc)
         class(fitpack_tck_type), intent(in) :: self !! tuple to query
         nc = 0
         if (self%valid()) nc = size(self%t)-self%k-1
     end function tck_ncoeff
 
-    function pack_tck(s) result(tck)
+    recursive function pack_tck(s) result(tck)
         type(bspline_interpolator_type), intent(in) :: s !! fitted B-spline
         type(fitpack_tck_type) :: tck
         real(dp), allocatable :: values(:)
@@ -927,16 +952,19 @@ contains
 
     ! Task 0: interpolation at s=0 or automatic-knot smoothing at s>0.
     ! Task -1: specified knots and LSQ.
-    function splrep(x,y,w,k,s,task,t,bbox,status,per,state) result(tck)
-        implicit none
-        real(dp), intent(in) :: x(:) !! increasing sample abscissae
-        real(dp), intent(in) :: y(:) !! scalar sample values
-        real(dp), intent(in), optional :: w(:) !! positive FITPACK residual multipliers
+    recursive function splrep(x,y,w,k,s,task,t,bbox,status,per,state) result(tck)
+        !! n = size(x) >= k+1; 1 <= k <= 5 (default 3); x is finite and strictly increasing.
+        !! Active ordinates and positive residual weights are finite; periodic closing values are ignored.
+        !! nt = size(t); task=-1 uses interior knots; nt may be zero only when nonperiodic.
+        !! Task=1 requires matching explicit continuation state; task=-1 forbids state.
+        real(dp), intent(in) :: x(:) !! shape (n); increasing sample abscissae
+        real(dp), intent(in) :: y(:) !! shape (n); scalar observations
+        real(dp), intent(in), optional :: w(:) !! shape (n); positive residual weights, default one
         integer, intent(in), optional :: k !! spline degree 1..5 (default 3)
-        real(dp), intent(in), optional :: s !! weighted residual target (s=0 for interpolation)
-        integer, intent(in), optional :: task !! 0=fresh, 1=continue with state, -1=fixed knots LSQ
-        real(dp), intent(in), optional :: t(:) !! interior knots when task=-1
-        real(dp), intent(in), optional :: bbox(:) !! left and right support bounds
+        real(dp), intent(in), optional :: s !! nonnegative residual target, default 0 (interpolation)
+        integer, intent(in), optional :: task !! task 0=fresh (default), 1=continue, -1=fixed knots LSQ
+        real(dp), intent(in), optional :: t(:) !! shape (nt); optional supplied fixed-fit knots
+        real(dp), intent(in), optional :: bbox(:) !! shape (2); finite enclosing bounds, default [x(1),x(n)]
         integer, intent(out), optional :: status !! success, invalid, unsupported, singular
         logical, intent(in), optional :: per !! Periodic fit over x(1):x(m), default false.
         type(fitpack_continuation_type), intent(inout), optional :: state !! Explicit task 0/1 history.
@@ -1044,7 +1072,7 @@ contains
         if (present(status)) status = code
     end function splrep
 
-    function make_spline(tck,code) result(s)
+    recursive function make_spline(tck,code) result(s)
         type(fitpack_tck_type), intent(in) :: tck !! SciPy tuple
         integer, intent(out) :: code !! construction status
         type(bspline_interpolator_type) :: s
@@ -1053,11 +1081,11 @@ contains
         s = bspline(tck%t,tck%c,tck%k,status=code)
     end function make_spline
 
-    function splev_scalar(x,tck,der,ext,status) result(v)
+    recursive function splev_scalar(x,tck,der,ext,status) result(v)
         real(dp), intent(in) :: x !! evaluation coordinate
         type(fitpack_tck_type), intent(in) :: tck !! tuple
-        integer, intent(in), optional :: der !! derivative order (default 0)
-        integer, intent(in), optional :: ext !! 0 extrapolate,1 zero,2 error,3 constant
+        integer, intent(in), optional :: der !! order 0..stored degree, default 0
+        integer, intent(in), optional :: ext !! 0 extrapolate,1 zero,2 error,3 clip; default 0
         integer, intent(out), optional :: status !! evaluation status
         real(dp) :: v
         real(dp) :: tmp(1)
@@ -1067,11 +1095,13 @@ contains
         if (present(status)) status=code
     end function splev_scalar
 
-    function splev_array(x,tck,der,ext,status) result(v)
-        real(dp), intent(in) :: x(:) !! evaluation coordinates
+    recursive function splev_array(x,tck,der,ext,status) result(v)
+        !! q = size(x) >= 0; empty query arrays are permitted.
+        !! Query coordinates must be finite; ext selects the native outside-domain policy.
+        real(dp), intent(in) :: x(:) !! shape (q); parameter evaluation sites
         type(fitpack_tck_type), intent(in) :: tck !! tuple
-        integer, intent(in), optional :: der !! derivative order (default 0)
-        integer, intent(in), optional :: ext !! outside-domain policy
+        integer, intent(in), optional :: der !! order 0..stored degree, default 0
+        integer, intent(in), optional :: ext !! outside-domain policy 0:3, default 0
         integer, intent(out), optional :: status !! success or invalid/out-of-bounds
         real(dp) :: v(size(x))
         type(bspline_interpolator_type) :: spline_obj
@@ -1116,7 +1146,7 @@ contains
 900     if (present(status)) status=code
     end function splev_array
 
-    function splint(a,b,tck,status) result(v)
+    recursive function splint(a,b,tck,status) result(v)
         real(dp), intent(in) :: a !! lower bound
         real(dp), intent(in) :: b !! upper bound
         type(fitpack_tck_type), intent(in) :: tck !! tuple
@@ -1139,9 +1169,9 @@ contains
 900     if (present(status)) status=code
     end function splint
 
-    function splder(tck,n,status) result(out)
+    recursive function splder(tck,n,status) result(out)
         type(fitpack_tck_type), intent(in) :: tck !! input tuple
-        integer, intent(in), optional :: n !! derivative order, default 1
+        integer, intent(in), optional :: n !! order 0..stored degree, default 1
         integer, intent(out), optional :: status !! status code
         type(fitpack_tck_type) :: out
         type(bspline_interpolator_type) :: a,b
@@ -1155,9 +1185,9 @@ contains
 900     if (present(status)) status=code
     end function splder
 
-    function splantider(tck,n,status) result(out)
+    recursive function splantider(tck,n,status) result(out)
         type(fitpack_tck_type), intent(in) :: tck !! input tuple
-        integer, intent(in), optional :: n !! antiderivative order, default 1
+        integer, intent(in), optional :: n !! nonnegative integration order, default 1
         integer, intent(out), optional :: status !! status code
         type(fitpack_tck_type) :: out
         type(bspline_interpolator_type) :: a,b
@@ -1171,7 +1201,7 @@ contains
 900     if (present(status)) status=code
     end function splantider
 
-    function spalde(x,tck,status) result(v)
+    recursive function spalde(x,tck,status) result(v)
         real(dp), intent(in) :: x !! evaluation coordinate, within domain
         type(fitpack_tck_type), intent(in) :: tck !! tuple
         integer, intent(out), optional :: status !! result status

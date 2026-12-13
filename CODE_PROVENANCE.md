@@ -1,3 +1,21 @@
+## FITPACK foreign interfaces and tuple validation (2026-12-13)
+
+The ownership/forwarding/C/Python policies, generated constructors and component
+getters, foreign-interface facades and tests are original MIT code. Existing
+FITPACK compatibility and BSD-adapted fitting-kernel notices and provenance are
+preserved. No new third-party implementation or numerical formula is imported.
+Native changes add shape documentation, recursive declarations, consolidated
+imports and an integer-overflow guard in scalar tuple validity. Fitting and
+spline evaluation expressions are unchanged. Installed SciPy 1.15.3 is used as
+a black-box reference; high derivative checks use identical tuple components
+and derivative-basis norms to account for conditioning of fitted coefficients.
+
+The generator provides project-independent component construction and explicit
+optional-object absence. SciFort policies retain its native record identities,
+state matching/commit rules, shape contracts, capacities and numerical statuses.
+Python handles layout and ownership and delegates numerical work to Fortran.
+No other-project integration or portability claim is added.
+
 ## Explicit optional-object absence protocol (2026-12-13)
 
 The omitted optional-object policy and fixture extensions are original MIT code.

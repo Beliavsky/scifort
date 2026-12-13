@@ -146,6 +146,42 @@
           "type": "bspline_interpolator_type"
         }
       ]
+    },
+    "tck_scalar": {
+      "source": "src/interpolate_fitpack_compat.f90",
+      "module": "scifort_interpolate_fitpack_compat",
+      "type": "fitpack_tck_type",
+      "create": "tck_scalar_create",
+      "destroy": "tck_scalar_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "tck_parametric": {
+      "source": "src/interpolate_fitpack_compat.f90",
+      "module": "scifort_interpolate_fitpack_compat",
+      "type": "fitpack_parametric_tck_type",
+      "create": "tck_parametric_create",
+      "destroy": "tck_parametric_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "tck_state": {
+      "source": "src/interpolate_fitpack_compat.f90",
+      "module": "scifort_interpolate_fitpack_compat",
+      "type": "fitpack_continuation_type",
+      "create": "tck_state_create",
+      "destroy": "tck_state_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_curfit_core.f90",
+          "module": "scifort_interpolate_curfit_core",
+          "type": "fitpack_work_type"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/interpolate_polynomial_ownership.f90"

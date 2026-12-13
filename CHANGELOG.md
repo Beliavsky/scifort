@@ -1,3 +1,16 @@
+## 2026-12-13 - Generated FITPACK tuple and fitting interfaces
+
+- Add 35 C/Python entry points for scalar/parametric TCK values, copied fields,
+  fitting, evaluation, scalar calculus and explicit continuation state.
+- Expose modern spline fits and their selected parameter sites without dropping
+  allocated side outputs; preserve destination/history rollback and absence.
+- Document constrained assumed-shape arguments in the FITPACK compatibility
+  provider, consolidate imports and remove redundant contained implicit none.
+- Reject impossible scalar TCK degrees before potentially overflowing k+1;
+  retain valid degree-zero and higher-degree tuple behavior and unused padding.
+- Document native defaults, coefficient layouts and derivative boundary policy;
+  use derivative-basis error bounds for sensitive high-order reference checks.
+
 ## 2026-12-13 - Reviewed absence of optional mutable objects
 
 - Add explicit owned-type/provider review when omitting an optional mutable

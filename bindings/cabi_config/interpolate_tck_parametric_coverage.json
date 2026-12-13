@@ -1,0 +1,466 @@
+{
+  "generated_symbol_count": 9,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "degree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_degree"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "tck",
+        "has_der",
+        "der",
+        "has_ext",
+        "ext",
+        "status",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "der": "has_der",
+        "ext": "has_ext"
+      },
+      "procedure": "evaluate_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_evaluate_array"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "tck",
+        "has_der",
+        "der",
+        "has_ext",
+        "ext",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "der": "has_der",
+        "ext": "has_ext"
+      },
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "c",
+        "u",
+        "k",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_c1",
+        "n_c2",
+        "n_u1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_t1": 0,
+        "n_u1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_values",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_t1": 0,
+          "n_u1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "u": [
+          "n_u1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_from_values"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_knots"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "parameters",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_parameters"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_tck_parametric_destroy",
+          "type": "interpolate_tck_parametric"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_parametric_valid"
+      ]
+    }
+  ],
+  "public_api_count": 9,
+  "source": "src/c_api/generated/interpolate_tck_parametric_bridge.f90",
+  "source_sha256": "926a4901f8883589d54123cc10e6a2a349fde70d4a9900c88896ec91ccadb4bc"
+}

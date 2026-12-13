@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_fitpack_compat.f90",
+  "native_module": "scifort_interpolate_fitpack_compat",
+  "module": "scifort_interpolate_tck_state_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native continuation_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "Caller-owned fitting history.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "tck_state",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "reset",
+      "target": "reset",
+      "description": "Forward native continuation_reset.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "State to release and invalidate.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "tck_state",
+          "access": "transactional"
+        }
+      },
+      "method_receiver": "self"
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_tck_state_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

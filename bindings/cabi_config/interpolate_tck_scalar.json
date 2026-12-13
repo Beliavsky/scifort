@@ -1,0 +1,392 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_tck_scalar_bridge.f90",
+  "module": "scifort_interpolate_tck_scalar_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_tck_scalar",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_TCK_SCALAR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_tck_scalar_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tck_valid.",
+      "argument_docs": {
+        "self": "tuple to validate",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "ncoeff": {
+      "symbol": "scifort_interpolate_tck_scalar_ncoeff",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tck_ncoeff.",
+      "argument_docs": {
+        "self": "tuple to query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_tck_scalar_evaluate_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splev_scalar.",
+      "argument_docs": {
+        "x": "evaluation coordinate",
+        "tck": "tuple",
+        "der": "derivative order 0 through stored degree, default zero",
+        "ext": "outside-domain policy 0..3, default zero; policy 3 clips every derivative query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_der": "zero absent; one present",
+        "has_ext": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "der": "has_der",
+        "ext": "has_ext"
+      }
+    },
+    "evaluate_array": {
+      "symbol": "scifort_interpolate_tck_scalar_evaluate_array",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splev_array.",
+      "argument_docs": {
+        "x": "parameter evaluation sites",
+        "tck": "tuple",
+        "der": "derivative order 0 through stored degree, default zero",
+        "ext": "outside-domain policy 0..3, default zero; policy 3 clips every derivative query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_der": "zero absent; one present",
+        "has_ext": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "der": "has_der",
+        "ext": "has_ext"
+      }
+    },
+    "integral": {
+      "symbol": "scifort_interpolate_tck_scalar_integral",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splint.",
+      "argument_docs": {
+        "a": "lower bound",
+        "b": "upper bound",
+        "tck": "tuple",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "derivative": {
+      "symbol": "scifort_interpolate_tck_scalar_derivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splder.",
+      "argument_docs": {
+        "tck": "input tuple",
+        "n": "derivative order zero through stored degree, default one",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_n": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        },
+        "destination": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "antiderivative": {
+      "symbol": "scifort_interpolate_tck_scalar_antiderivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native splantider.",
+      "argument_docs": {
+        "tck": "input tuple",
+        "n": "nonnegative antiderivative order, default one",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_n": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        },
+        "destination": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "n": "has_n"
+      }
+    },
+    "derivatives": {
+      "symbol": "scifort_interpolate_tck_scalar_derivatives",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spalde.",
+      "argument_docs": {
+        "x": "evaluation coordinate, within domain",
+        "tck": "tuple",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      }
+    },
+    "from_values": {
+      "symbol": "scifort_interpolate_tck_scalar_from_values",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "c": [
+          "n_c1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct a native spline tuple from copied public components.",
+      "argument_docs": {
+        "t": "finite nondecreasing full knots; n_t1 >= 2*(k+1)",
+        "c": "finite active coefficients; n_c1 >= n_t1-k-1; unused padding ignored",
+        "k": "nonnegative degree with a valid knot/coefficient layout",
+        "destination": "live owning destination; preserved on failure",
+        "status": "zero success; native validation 1; allocation 8; transport 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_tck_scalar_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied t component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_tck_scalar_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied c component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      }
+    },
+    "degree": {
+      "symbol": "scifort_interpolate_tck_scalar_degree",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied k component",
+        "status": "zero success; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_scalar",
+          "release_symbol": "scifort_interpolate_tck_scalar_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_values1": "caller component capacity",
+    "n_t1": "explicit component extent",
+    "n_c1": "explicit component extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_tck_scalar_generated.f90",
+    "header": "include/scifort_generated_interpolate_tck_scalar.h",
+    "coverage": "bindings/cabi_config/interpolate_tck_scalar_coverage.json",
+    "shape_documentation": "docs/interpolate_tck_scalar_shapes.md"
+  }
+}

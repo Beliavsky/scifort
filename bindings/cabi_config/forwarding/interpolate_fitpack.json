@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_fitpack_compat.f90",
+  "native_module": "scifort_interpolate_fitpack_compat",
+  "module": "scifort_interpolate_fitpack_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "splrep_stateless",
+      "target": "splrep",
+      "description": "Forward native splrep.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "bbox": [
+          "n_bbox1"
+        ]
+      },
+      "argument_docs": {
+        "x": "increasing sample abscissae",
+        "y": "scalar observations",
+        "w": "positive residual weights, default one",
+        "k": "spline degree 1..5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional supplied fixed-fit knots",
+        "bbox": "finite enclosing support bounds, default observation endpoints",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "per": "Periodic fit over x(1):x(m), default false.",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "omit_optional": {
+        "state": {
+          "type": "tck_state",
+          "reason": "Preserve absence of native continuation state."
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "splrep_stateful",
+      "target": "splrep",
+      "description": "Forward native splrep.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "bbox": [
+          "n_bbox1"
+        ]
+      },
+      "argument_docs": {
+        "x": "increasing sample abscissae",
+        "y": "scalar observations",
+        "w": "positive residual weights, default one",
+        "k": "spline degree 1..5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional supplied fixed-fit knots",
+        "bbox": "finite enclosing support bounds, default observation endpoints",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "per": "Periodic fit over x(1):x(m), default false.",
+        "state": "Explicit task 0/1 history.",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "tck_state",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    },
+    {
+      "name": "splprep_stateless",
+      "target": "splprep",
+      "description": "Forward native splprep.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "argument_docs": {
+        "x": "sample coordinates by channel",
+        "u": "increasing parameter sites, default normalized chord lengths",
+        "w": "positive residual weights, default one",
+        "k": "degree 1:5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional fixed-fit knots; full when nonperiodic, interior when periodic",
+        "ub": "left parameter domain bound",
+        "ue": "right parameter domain bound",
+        "per": "Closed periodic curve, default false.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "omit_optional": {
+        "state": {
+          "type": "tck_state",
+          "reason": "Preserve absence of native continuation state."
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_parametric",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "splprep_stateful",
+      "target": "splprep",
+      "description": "Forward native splprep.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "argument_docs": {
+        "x": "sample coordinates by channel",
+        "u": "increasing parameter sites, default normalized chord lengths",
+        "w": "positive residual weights, default one",
+        "k": "degree 1:5 (default 3)",
+        "s": "nonnegative weighted squared-residual target, default zero",
+        "task": "zero fresh (default), one explicit continuation, minus one fixed-knot fit",
+        "t": "optional fixed-fit knots; full when nonperiodic, interior when periodic",
+        "ub": "left parameter domain bound",
+        "ue": "right parameter domain bound",
+        "per": "Closed periodic curve, default false.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "state": "Explicit task 0/1 history.",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "tck_state",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_parametric",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    },
+    {
+      "name": "make_splrep",
+      "target": "make_splrep",
+      "description": "Forward native make_splrep.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing sample abscissae",
+        "y": "finite observations",
+        "w": "positive residual weights, default one",
+        "xb": "Left enclosing bound, default x(1).",
+        "xe": "Right enclosing bound, default x(m).",
+        "k": "Degree one through five, default three.",
+        "s": "Nonnegative squared-residual target, default zero.",
+        "t": "optional full spline knots for positive s",
+        "nest": "Knot-count target; positive s only; excludes t.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "bc_type": "'not-a-knot' default or 'periodic'.",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "make_splprep",
+      "target": "make_splprep",
+      "description": "Forward native make_splprep.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "parameters": [
+          "n_parameters1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "w": "positive residual weights, default one",
+        "u": "increasing parameter sites, default normalized chord lengths",
+        "ub": "Left enclosing bound, default first parameter.",
+        "ue": "Right enclosing bound, default last parameter.",
+        "k": "Degree one through five, default three.",
+        "s": "Nonnegative total residual target, default zero.",
+        "t": "optional full spline knots for positive s",
+        "nest": "Knot-count target; positive s only; excludes t.",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "parameters": "allocated selected parameter sites",
+        "bc_type": "'not-a-knot' default or 'periodic'.",
+        "destination": "distinct live owning destination; preserved on failure",
+        "used_parameters1": "required selected-parameter count"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "parameters": {
+          "sizes": [
+            "used_parameters1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_fitpack_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

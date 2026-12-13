@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_fitpack_compat.f90",
+  "native_module": "scifort_interpolate_fitpack_compat",
+  "module": "scifort_interpolate_tck_scalar_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native tck_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "tuple to validate",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "ncoeff",
+      "target": "ncoeff",
+      "description": "Forward native tck_ncoeff.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "tuple to query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_scalar",
+      "target": "splev",
+      "description": "Forward native splev_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "x": "evaluation coordinate",
+        "tck": "tuple",
+        "der": "derivative order 0 through stored degree, default zero",
+        "ext": "outside-domain policy 0..3, default zero; policy 3 clips every derivative query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "splev_scalar",
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "tck": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_array",
+      "target": "splev",
+      "description": "Forward native splev_array.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "x": "parameter evaluation sites",
+        "tck": "tuple",
+        "der": "derivative order 0 through stored degree, default zero",
+        "ext": "outside-domain policy 0..3, default zero; policy 3 clips every derivative query",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "splev_array",
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "tck": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "automatic_result": {
+        "argument": "x"
+      }
+    },
+    {
+      "name": "integral",
+      "target": "splint",
+      "description": "Forward native splint.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "lower bound",
+        "b": "upper bound",
+        "tck": "tuple",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "tck": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "derivative",
+      "target": "splder",
+      "description": "Forward native splder.",
+      "shapes": {},
+      "argument_docs": {
+        "tck": "input tuple",
+        "n": "derivative order zero through stored degree, default one",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "tck": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "antiderivative",
+      "target": "splantider",
+      "description": "Forward native splantider.",
+      "shapes": {},
+      "argument_docs": {
+        "tck": "input tuple",
+        "n": "nonnegative antiderivative order, default one",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "tck": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "derivatives",
+      "target": "spalde",
+      "description": "Forward native spalde.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "evaluation coordinate, within domain",
+        "tck": "tuple",
+        "status": "zero success; invalid 1; unsupported 2; numerical 3; bounds 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "tck": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_tck_scalar_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json",
+  "value_constructors": [
+    {
+      "name": "from_values",
+      "type": "tck_scalar",
+      "destination": "destination",
+      "components": {
+        "t": [
+          "n_t1"
+        ],
+        "c": [
+          "n_c1"
+        ],
+        "k": []
+      },
+      "completion": {
+        "method": "valid",
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Construct a native spline tuple from copied public components.",
+      "argument_docs": {
+        "t": "finite nondecreasing full knots; n_t1 >= 2*(k+1)",
+        "c": "finite active coefficients; n_c1 >= n_t1-k-1; unused padding ignored",
+        "k": "nonnegative degree with a valid knot/coefficient layout",
+        "destination": "live owning destination; preserved on failure",
+        "status": "zero success; native validation 1; allocation 8; transport 9"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "knots",
+      "type": "tck_scalar",
+      "component": "t",
+      "argument": "tck",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied t component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent"
+      }
+    },
+    {
+      "name": "coefficients",
+      "type": "tck_scalar",
+      "component": "c",
+      "argument": "tck",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied c component",
+        "status": "zero success; invalid handle/capacity 9",
+        "used_values1": "required native extent"
+      }
+    },
+    {
+      "name": "degree",
+      "type": "tck_scalar",
+      "component": "k",
+      "argument": "tck",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read copied native spline tuple components.",
+      "argument_docs": {
+        "tck": "live owning spline tuple",
+        "values": "copied k component",
+        "status": "zero success; invalid handle/capacity 9"
+      }
+    }
+  ]
+}
