@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_clough_tocher.f90",
+  "native_module": "scifort_interpolate_clough_tocher",
+  "module": "scifort_interpolate_clough_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_vector",
+      "target": "clough_tocher_2d_interpolator",
+      "description": "Forward native real_vector_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "planar observation sites",
+        "y": "observed values",
+        "rescale": "rescale axes to comparable ranges",
+        "fill_value": "out-of-hull fill, default NaN",
+        "tol": "iteration tolerance, default 1e-6",
+        "maxiter": "number of gradient iterations, default 400",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion code; 3 means valid but gradient iteration did not converge"
+      },
+      "specific": "real_vector_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "clough_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "clough_tocher_2d_interpolator",
+      "description": "Forward native real_matrix_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "planar observation sites",
+        "y": "observed values by channel",
+        "rescale": "rescale axes to comparable ranges",
+        "fill_value": "out-of-hull fill, default NaN",
+        "tol": "convergence tolerance, default 1e-6",
+        "maxiter": "gradient iterations, default 400",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion code; 3 means valid but gradient iteration did not converge"
+      },
+      "specific": "real_matrix_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "clough_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native real_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "real interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "get_channels",
+      "target": "channels",
+      "description": "Forward native real_channels.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "real interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "converged",
+      "target": "converged",
+      "description": "Forward native real_converged.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "real interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "value",
+      "target": "value",
+      "description": "Forward native real_value.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "real interpolator",
+        "x": "finite planar query coordinates",
+        "channel": "output channel, default 1",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_one",
+      "target": "evaluate",
+      "description": "Forward native real_one.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "real interpolator",
+        "x": "finite planar query coordinates",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "specific": "real_one",
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "evaluate_many",
+      "target": "evaluate",
+      "description": "Forward native real_many.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "real interpolator",
+        "x": "finite planar query points",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "specific": "real_many",
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "simplices",
+      "target": "simplices",
+      "description": "Forward native real_simplices.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "real interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "clough_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_clough_real_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_scattered_ownership.json"
+}

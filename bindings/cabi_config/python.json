@@ -37582,6 +37582,338 @@
           "self": "interpolator"
         }
       }
+    },
+    "interpolate_nearest_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_nearest_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "get_channels": {
+          "self": "interpolator"
+        },
+        "get_dimensions": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate_one": {
+          "self": "interpolator"
+        },
+        "evaluate_many": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_nearest_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_nearest_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "get_channels": {
+          "self": "interpolator"
+        },
+        "get_dimensions": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate_one": {
+          "self": "interpolator"
+        },
+        "evaluate_many": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_linear_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_linear_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "simplices": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "from_vector": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        },
+        "from_matrix": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "get_channels": {
+          "self": "interpolator"
+        },
+        "get_dimensions": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate_one": {
+          "self": "interpolator"
+        },
+        "evaluate_many": {
+          "self": "interpolator"
+        },
+        "simplices": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_linear_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_linear_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "simplices": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "from_vector": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        },
+        "from_matrix": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "get_channels": {
+          "self": "interpolator"
+        },
+        "get_dimensions": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate_one": {
+          "self": "interpolator"
+        },
+        "evaluate_many": {
+          "self": "interpolator"
+        },
+        "simplices": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_clough_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_clough_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "simplices": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "get_channels": {
+          "self": "interpolator"
+        },
+        "converged": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate_one": {
+          "self": "interpolator"
+        },
+        "evaluate_many": {
+          "self": "interpolator"
+        },
+        "simplices": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_clough_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_clough_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "simplices": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "get_channels": {
+          "self": "interpolator"
+        },
+        "converged": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate_one": {
+          "self": "interpolator"
+        },
+        "evaluate_many": {
+          "self": "interpolator"
+        },
+        "simplices": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_griddata": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_griddata.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "real_vector": {
+          "n_values1": 0
+        },
+        "real_matrix": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "complex_vector": {
+          "n_values1": 0
+        },
+        "complex_matrix": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_griddata_cubic": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_griddata_cubic.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "real_vector": {
+          "n_values1": 0
+        },
+        "real_matrix": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "complex_vector": {
+          "n_values1": 0
+        },
+        "complex_matrix": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_delaunay": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_delaunay.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "delaunay_2d": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        },
+        "delaunay_3d": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        },
+        "delaunay_nd": {
+          "n_simplices1": 0,
+          "n_simplices2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
     }
   },
   "reduction_facades": {

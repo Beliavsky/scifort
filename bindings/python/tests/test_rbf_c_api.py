@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 from scipy.interpolate import RBFInterpolator as Reference
 from scifort import _generated
-from scifort.interpolate import INTERPOLATE_GROUPS, Interpolation
+from scifort.interpolate import RBF_GROUPS as INTERPOLATE_GROUPS, Interpolation
 import test_quadrature_c_api as fixture
 
 

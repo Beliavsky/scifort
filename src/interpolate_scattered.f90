@@ -133,11 +133,11 @@ module scifort_interpolate_scattered
 
 contains
 
-    pure real(dp) function nan_real() result(v)
+    recursive pure real(dp) function nan_real() result(v)
         v = ieee_value(0.0_dp, ieee_quiet_nan)
     end function nan_real
 
-    pure logical function core_valid(p) result(ok)
+    recursive pure logical function core_valid(p) result(ok)
         type(scattered_core), intent(in) :: p !! coordinate and ordinate data
         ok = allocated(p%points) .and. allocated(p%values) .and. allocated(p%offset) .and. allocated(p%scale)
         if (.not. ok) return
@@ -163,75 +163,75 @@ contains
         end if
     end function core_valid
 
-    pure logical function nearest_real_valid(self) result(ok)
+    recursive pure logical function nearest_real_valid(self) result(ok)
         class(nearest_nd_interpolator_type), intent(in) :: self !! interpolator
         ok=core_valid(self%core)
     end function nearest_real_valid
 
-    pure logical function nearest_complex_valid(self) result(ok)
+    recursive pure logical function nearest_complex_valid(self) result(ok)
         class(complex_nearest_nd_interpolator_type), intent(in) :: self !! interpolator
         ok=core_valid(self%core)
     end function nearest_complex_valid
 
-    pure logical function linear_real_valid(self) result(ok)
+    recursive pure logical function linear_real_valid(self) result(ok)
         class(linear_nd_interpolator_type), intent(in) :: self !! interpolator
         ok=core_valid(self%core)
     end function linear_real_valid
 
-    pure logical function linear_complex_valid(self) result(ok)
+    recursive pure logical function linear_complex_valid(self) result(ok)
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! interpolator
         ok=core_valid(self%core)
     end function linear_complex_valid
 
-    pure integer function nearest_real_dimensions(self) result(n)
+    recursive pure integer function nearest_real_dimensions(self) result(n)
         class(nearest_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%points)) n=size(self%core%points,2)
     end function nearest_real_dimensions
 
-    pure integer function nearest_complex_dimensions(self) result(n)
+    recursive pure integer function nearest_complex_dimensions(self) result(n)
         class(complex_nearest_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%points)) n=size(self%core%points,2)
     end function nearest_complex_dimensions
 
-    pure integer function linear_real_dimensions(self) result(n)
+    recursive pure integer function linear_real_dimensions(self) result(n)
         class(linear_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%points)) n=size(self%core%points,2)
     end function linear_real_dimensions
 
-    pure integer function linear_complex_dimensions(self) result(n)
+    recursive pure integer function linear_complex_dimensions(self) result(n)
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%points)) n=size(self%core%points,2)
     end function linear_complex_dimensions
 
-    pure integer function nearest_real_channels(self) result(n)
+    recursive pure integer function nearest_real_channels(self) result(n)
         class(nearest_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%values)) n=size(self%core%values,2)
     end function nearest_real_channels
 
-    pure integer function nearest_complex_channels(self) result(n)
+    recursive pure integer function nearest_complex_channels(self) result(n)
         class(complex_nearest_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%values)) n=size(self%core%values,2)
     end function nearest_complex_channels
 
-    pure integer function linear_real_channels(self) result(n)
+    recursive pure integer function linear_real_channels(self) result(n)
         class(linear_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%values)) n=size(self%core%values,2)
     end function linear_real_channels
 
-    pure integer function linear_complex_channels(self) result(n)
+    recursive pure integer function linear_complex_channels(self) result(n)
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%values)) n=size(self%core%values,2)
     end function linear_complex_channels
 
-    function linear_real_simplices(self) result(v)
+    recursive function linear_real_simplices(self) result(v)
         class(linear_nd_interpolator_type), intent(in) :: self !! triangulation
         integer, allocatable :: v(:,:)
         allocate(v(3,0))
@@ -245,7 +245,7 @@ contains
         end if
     end function linear_real_simplices
 
-    function linear_complex_simplices(self) result(v)
+    recursive function linear_complex_simplices(self) result(v)
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! triangulation
         integer, allocatable :: v(:,:)
         allocate(v(3,0))
@@ -259,18 +259,22 @@ contains
         end if
     end function linear_complex_simplices
 
-    function nearest_real_vector_constructor(x,y,rescale,status) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions), at least one site
-        real(dp), intent(in) :: y(:) !! value at every site
+    recursive function nearest_real_vector_constructor(x,y,rescale,status) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); observed site values
         logical, intent(in), optional :: rescale !! rescale each coordinate to unit range
         integer, intent(out), optional :: status !! status code
         type(nearest_nd_interpolator_type) :: p
         p=nearest_real_matrix_constructor(x,reshape(y,[size(y),1]),rescale,status)
     end function nearest_real_vector_constructor
 
-    function nearest_real_matrix_constructor(x,y,rescale,status) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        real(dp), intent(in) :: y(:,:) !! (sites,channels)
+    recursive function nearest_real_matrix_constructor(x,y,rescale,status) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (n,c); values by channel
         logical, intent(in), optional :: rescale !! normalize coordinate axes
         integer, intent(out), optional :: status !! status code
         type(nearest_nd_interpolator_type) :: p
@@ -279,18 +283,22 @@ contains
         if (present(status)) status=code
     end function nearest_real_matrix_constructor
 
-    function nearest_complex_vector_constructor(x,y,rescale,status) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        complex(dp), intent(in) :: y(:) !! (sites)
+    recursive function nearest_complex_vector_constructor(x,y,rescale,status) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); observed site values
         logical, intent(in), optional :: rescale !! normalize coordinate axes
         integer, intent(out), optional :: status !! status code
         type(complex_nearest_nd_interpolator_type) :: p
         p=nearest_complex_matrix_constructor(x,reshape(y,[size(y),1]),rescale,status)
     end function nearest_complex_vector_constructor
 
-    function nearest_complex_matrix_constructor(x,y,rescale,status) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        complex(dp), intent(in) :: y(:,:) !! (sites,channels)
+    recursive function nearest_complex_matrix_constructor(x,y,rescale,status) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); values by channel
         logical, intent(in), optional :: rescale !! normalize coordinate axes
         integer, intent(out), optional :: status !! status code
         type(complex_nearest_nd_interpolator_type) :: p
@@ -299,24 +307,34 @@ contains
         if (present(status)) status=code
     end function nearest_complex_matrix_constructor
 
-    function linear_real_vector_constructor(x,y,rescale,fill_value,status,simplices) result(p)
-        real(dp), intent(in) :: x(:,:) !! scattered sites (n,ndim)
-        real(dp), intent(in) :: y(:) !! (sites)
+    recursive function linear_real_vector_constructor(x,y,rescale,fill_value,status,simplices) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        !! Linear fits require n >= d+1 and d=2..5 for native triangulation.
+        !! Supplied tessellations permit any d >= 2; s = size(simplices,2) >= 1.
+        !! Supplied vertex IDs lie in 1..n; the tessellation must cover the intended domain.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); observed site values
         logical, intent(in), optional :: rescale !! normalize axes
         real(dp), intent(in), optional :: fill_value !! outside-convex-hull value; default NaN
         integer, intent(out), optional :: status !! status code
-        integer, intent(in), optional :: simplices(:,:) !! (d+1,nsimplex) externally supplied tessellation
+        integer, intent(in), optional :: simplices(:,:) !! shape (d+1,s); optional one-based supplied simplex vertices
         type(linear_nd_interpolator_type) :: p
         p=linear_real_matrix_constructor(x,reshape(y,[size(y),1]),rescale,fill_value,status,simplices)
     end function linear_real_vector_constructor
 
-    function linear_real_matrix_constructor(x,y,rescale,fill_value,status,simplices) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,ndim)
-        real(dp), intent(in) :: y(:,:) !! (sites,channels)
+    recursive function linear_real_matrix_constructor(x,y,rescale,fill_value,status,simplices) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        !! Linear fits require n >= d+1 and d=2..5 for native triangulation.
+        !! Supplied tessellations permit any d >= 2; s = size(simplices,2) >= 1.
+        !! Supplied vertex IDs lie in 1..n; the tessellation must cover the intended domain.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (n,c); values by channel
         logical, intent(in), optional :: rescale !! normalize axes
         real(dp), intent(in), optional :: fill_value !! value beyond convex hull
         integer, intent(out), optional :: status !! status code
-        integer, intent(in), optional :: simplices(:,:) !! (d+1,nsimplex) externally supplied tessellation
+        integer, intent(in), optional :: simplices(:,:) !! shape (d+1,s); optional one-based supplied simplex vertices
         type(linear_nd_interpolator_type) :: p
         integer :: code
         call initialize(p%core,x,cmplx(y,0.0_dp,dp),.true.,rescale,code,simplices)
@@ -324,24 +342,34 @@ contains
         if (present(status)) status=code
     end function linear_real_matrix_constructor
 
-    function linear_complex_vector_constructor(x,y,rescale,fill_value,status,simplices) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,ndim)
-        complex(dp), intent(in) :: y(:) !! (sites)
+    recursive function linear_complex_vector_constructor(x,y,rescale,fill_value,status,simplices) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        !! Linear fits require n >= d+1 and d=2..5 for native triangulation.
+        !! Supplied tessellations permit any d >= 2; s = size(simplices,2) >= 1.
+        !! Supplied vertex IDs lie in 1..n; the tessellation must cover the intended domain.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); observed site values
         logical, intent(in), optional :: rescale !! normalize axes
         complex(dp), intent(in), optional :: fill_value !! outside-convex-hull value
         integer, intent(out), optional :: status !! status code
-        integer, intent(in), optional :: simplices(:,:) !! (d+1,nsimplex) externally supplied tessellation
+        integer, intent(in), optional :: simplices(:,:) !! shape (d+1,s); optional one-based supplied simplex vertices
         type(complex_linear_nd_interpolator_type) :: p
         p=linear_complex_matrix_constructor(x,reshape(y,[size(y),1]),rescale,fill_value,status,simplices)
     end function linear_complex_vector_constructor
 
-    function linear_complex_matrix_constructor(x,y,rescale,fill_value,status,simplices) result(p)
-        real(dp), intent(in) :: x(:,:) !! (sites,ndim)
-        complex(dp), intent(in) :: y(:,:) !! (sites,channels)
+    recursive function linear_complex_matrix_constructor(x,y,rescale,fill_value,status,simplices) result(p)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = 1 for vector data.
+        !! For matrix data, c = size(y,2) >= 1; each site has one data row.
+        !! Linear fits require n >= d+1 and d=2..5 for native triangulation.
+        !! Supplied tessellations permit any d >= 2; s = size(simplices,2) >= 1.
+        !! Supplied vertex IDs lie in 1..n; the tessellation must cover the intended domain.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); values by channel
         logical, intent(in), optional :: rescale !! normalize axes
         complex(dp), intent(in), optional :: fill_value !! value beyond convex hull
         integer, intent(out), optional :: status !! status code
-        integer, intent(in), optional :: simplices(:,:) !! (d+1,nsimplex) externally supplied tessellation
+        integer, intent(in), optional :: simplices(:,:) !! shape (d+1,s); optional one-based supplied simplex vertices
         type(complex_linear_nd_interpolator_type) :: p
         integer :: code
         call initialize(p%core,x,y,.true.,rescale,code,simplices)
@@ -349,14 +377,17 @@ contains
         if (present(status)) status=code
     end function linear_complex_matrix_constructor
 
-    subroutine initialize(p,x,y,linear,rescale,code,simplices)
+    recursive subroutine initialize(p,x,y,linear,rescale,code,simplices)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; c = size(y,2) >= 1.
+        !! For linear fits n >= d+1; native triangulation supports d=2..5.
+        !! Supplied simplices require d >= 2, s >= 1 and vertex IDs in 1..n.
         type(scattered_core), intent(out) :: p !! constructed interpolator core
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        complex(dp), intent(in) :: y(:,:) !! (sites,channels)
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); values by channel
         logical, intent(in) :: linear !! request simplicial interpolation; native Delaunay in 2D-5D
         logical, intent(in), optional :: rescale !! normalize each coordinate axis
         integer, intent(out) :: code !! result status
-        integer, intent(in), optional :: simplices(:,:) !! given (d+1,nsimplex), skips tessellation
+        integer, intent(in), optional :: simplices(:,:) !! shape (d+1,s); optional supplied tessellation
         integer :: n,d,j,i
         real(dp), allocatable :: weights(:)
         logical :: nonsingular
@@ -459,7 +490,7 @@ contains
     ! Build a balanced rank-two bounding-volume hierarchy. The coordinates
     ! are (nsite,ndim), and simplex bounds are (ndim,nsimplex); neither rank
     ! changes with geometric dimension.
-    subroutine build_simplex_bvh(p)
+    recursive subroutine build_simplex_bvh(p)
         type(scattered_core), intent(inout) :: p !! interpolator being constructed
         real(dp), allocatable :: centers(:,:)
         integer :: d,nt,j,root
@@ -489,9 +520,12 @@ contains
     end subroutine build_simplex_bvh
 
     recursive subroutine build_simplex_bvh_node(index,centers,boxlo,boxhi,lo,hi,node)
+        !! d = size(centers,1) >= 2; s = size(centers,2) >= 1.
+        !! 1 <= lo <= hi <= s; index%order contains IDs in 1..s.
         type(simplex_bvh_type), intent(inout) :: index !! index to populate
-        real(dp), intent(in) :: centers(:,:) !! simplex centroids, (ndim,nsimplex)
-        real(dp), intent(in) :: boxlo(:,:),boxhi(:,:) !! (ndim,nsimplex)
+        real(dp), intent(in) :: centers(:,:) !! shape (d,s); simplex centroids
+        real(dp), intent(in) :: boxlo(:,:) !! shape (d,s); lower simplex bounds
+        real(dp), intent(in) :: boxhi(:,:) !! shape (d,s); upper simplex bounds
         integer, intent(in) :: lo,hi !! range of simplex permutation
         integer, intent(out) :: node !! assigned node ID
         integer :: mid,axis,left,right,i,j
@@ -527,7 +561,7 @@ contains
     ! In high dimensions a BVH alone visits many overlapping bounding boxes;
     ! a deterministic neighbor walk started from the nearest observed site
     ! usually locates the simplex in a small number of steps.
-    subroutine build_simplex_neighbors(p)
+    recursive subroutine build_simplex_neighbors(p)
         type(scattered_core), intent(inout) :: p !! populated simplicial interpolator
         integer :: n,d,nt,j,k,m,i,position,h,cap,other,previous
         integer, allocatable :: keys(:,:),owner(:),facet(:),count(:)
@@ -606,9 +640,10 @@ contains
         p%spatial_index=kd_tree(p%points,status=code)
     end subroutine build_simplex_neighbors
 
-    pure subroutine inverse_small_matrix(a,ainv,valid)
-        real(geom_kind), intent(in) :: a(:,:) !! nonsingular small square matrix
-        real(geom_kind), intent(out) :: ainv(:,:) !! its inverse, if valid
+    recursive pure subroutine inverse_small_matrix(a,ainv,valid)
+        !! d = size(a,1) >= 1; both matrices are square with matching extents.
+        real(geom_kind), intent(in) :: a(:,:) !! shape (d,d); matrix to invert
+        real(geom_kind), intent(out) :: ainv(:,:) !! shape (d,d); inverse when valid
         logical, intent(out) :: valid !! numerical nonsingularity
         real(geom_kind) :: m(size(a,1),size(a,2)),row(size(a,1)),temp,scale
         integer :: d,i,j,pivot
@@ -641,11 +676,12 @@ contains
         valid=.true.
     end subroutine inverse_small_matrix
 
-    pure subroutine cached_barycentric(p,index,query,w,ok)
+    recursive pure subroutine cached_barycentric(p,index,query,w,ok)
+        !! d = size(p%points,2) >= 2; index selects a cached simplex.
         type(scattered_core), intent(in) :: p !! initialized simplex cache
         integer, intent(in) :: index !! simplex number
-        real(dp), intent(in) :: query(:) !! normalized location
-        real(dp), intent(out) :: w(:) !! barycentric weights
+        real(dp), intent(in) :: query(:) !! shape (d); normalized coordinates
+        real(dp), intent(out) :: w(:) !! shape (d+1); barycentric weights
         logical, intent(out) :: ok !! numerical validity
         real(geom_kind) :: v(size(query))
         if (p%simplex_inverse_valid(index)) then
@@ -660,7 +696,7 @@ contains
 
     ! Choose the lowest-numbered containing simplex, even on shared faces,
     ! preserving the deterministic behavior of the original full scan.
-    subroutine find_containing_simplex(p,query,best,weights,candidates)
+    recursive subroutine find_containing_simplex(p,query,best,weights,candidates)
         !! d=size(p%points,2)>=2; size(query)=d and size(weights)=d+1.
         !! A deep BVH falls back to the original simplices and the same boundary tolerances.
         type(scattered_core), intent(in) :: p !! constructed interpolator core
@@ -760,7 +796,7 @@ contains
     ! This is not a replacement for Qhull's adaptive exact predicates.
     ! Degenerate/cospherical configurations and very large clouds require
     ! a robust external triangulation supplied with simplices=.
-    subroutine delaunay_nd(x,simplices,code)
+    recursive subroutine delaunay_nd(x,simplices,code)
         !! n=size(x,1), d=size(x,2); d=2..5 and n>=d+1; d=4,5 additionally requires n<=160.
         !! ncells is the returned cell count; the output is defined only on success.
         real(dp), intent(in) :: x(:,:) !! shape (n,d); unique finite site coordinates
@@ -911,8 +947,9 @@ contains
         code=scattered_status_success
     end subroutine delaunay_nd
 
-    pure function nd_orientation(vertices) result(det)
-        real(dp), intent(in) :: vertices(:,:) !! (ndim+1,ndim) affine simplex
+    recursive pure function nd_orientation(vertices) result(det)
+        !! d = size(vertices,2) >= 2.
+        real(dp), intent(in) :: vertices(:,:) !! shape (d+1,d); affine simplex vertices
         real(geom_kind) :: det
         real(geom_kind) :: a(size(vertices,2),size(vertices,2))
         real(geom_kind) :: row(size(vertices,2)),v
@@ -940,10 +977,12 @@ contains
         end do
     end function nd_orientation
 
-    pure subroutine nd_circumsphere(points,ids,center,radius2,ok)
-        real(dp), intent(in) :: points(:,:) !! (sites,ndim)
-        integer, intent(in) :: ids(:) !! ndim+1 vertex indices
-        real(geom_kind), intent(out) :: center(:) !! center of circumsphere
+    recursive pure subroutine nd_circumsphere(points,ids,center,radius2,ok)
+        !! n = size(points,1); d = size(points,2) >= 2.
+        !! Vertex IDs lie in 1..n.
+        real(dp), intent(in) :: points(:,:) !! shape (n,d); site coordinates
+        integer, intent(in) :: ids(:) !! shape (d+1); one-based simplex vertex IDs
+        real(geom_kind), intent(out) :: center(:) !! shape (d); circumsphere center
         real(geom_kind), intent(out) :: radius2 !! squared radius
         logical, intent(out) :: ok !! nonsingular cell
         real(geom_kind) :: a(size(center),size(center)),rhs(size(center)), &
@@ -980,7 +1019,7 @@ contains
         ok=.true.
     end subroutine nd_circumsphere
 
-    subroutine nd_toggle_face(faces,nface,face)
+    recursive subroutine nd_toggle_face(faces,nface,face)
         !! d=size(face)>=2; size(faces,1)=d; capacity=size(faces,2)>=0.
         !! nface is -1 or lies in 0..capacity; capacity failure sets a sticky -1.
         integer, intent(inout) :: faces(:,:) !! shape (d,capacity); cavity face slots
@@ -1003,12 +1042,15 @@ contains
         faces(:,nface)=face
     end subroutine nd_toggle_face
 
-    subroutine nd_visible_hull_faces(points,cells,ns,p,faces,nfaces)
-        real(dp), intent(in) :: points(:,:) !! normalized sites, (n,d)
-        integer, intent(in) :: cells(:,:) !! (d+1,capacity)
+    recursive subroutine nd_visible_hull_faces(points,cells,ns,p,faces,nfaces)
+        !! n = size(points,1); d = size(p) >= 2.
+        !! 0 <= ns <= capacity; cells has capacity columns and vertex IDs in 1..n.
+        !! Faces has face_capacity columns; nfaces is -1 or in 0..face_capacity.
+        real(dp), intent(in) :: points(:,:) !! shape (n,d); normalized sites
+        integer, intent(in) :: cells(:,:) !! shape (d+1,capacity); cell vertex IDs
         integer, intent(in) :: ns !! current cell count
-        real(dp), intent(in) :: p(:) !! next site
-        integer, intent(inout) :: faces(:,:) !! cavity boundary faces
+        real(dp), intent(in) :: p(:) !! shape (d); new site
+        integer, intent(inout) :: faces(:,:) !! shape (d,face_capacity); cavity boundary slots
         integer, intent(inout) :: nfaces !! occupied or canceled face entries
         integer, allocatable :: keys(:,:),unsorted(:,:),opposite(:),count(:)
         integer :: d,cap,j,k,h,m,idx,vert
@@ -1065,7 +1107,7 @@ contains
         end do
     end subroutine nd_visible_hull_faces
 
-    pure function det3q(a,b,c) result(v)
+    recursive pure function det3q(a,b,c) result(v)
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
         real(qkind), intent(in) :: a(3) !! first column
@@ -1077,7 +1119,7 @@ contains
           a(3)*(b(1)*c(2)-b(2)*c(1))
     end function det3q
 
-    pure function orient3q(a,b,c,d) result(v)
+    recursive pure function orient3q(a,b,c,d) result(v)
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
         real(dp), intent(in) :: a(3) !! first vertex
@@ -1090,7 +1132,7 @@ contains
                 real(d,qkind)-real(a,qkind))
     end function orient3q
 
-    pure logical function insphere3d(a,b,c,d,p) result(inside)
+    recursive pure logical function insphere3d(a,b,c,d,p) result(inside)
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
         real(dp), intent(in) :: a(3) !! first vertex
@@ -1117,7 +1159,7 @@ contains
     ! tetrahedra before the extended-precision in-sphere determinant.  The
     ! center is formed in qkind to avoid gratuitous cancellation; borderline
     ! points always go through the original determinant predicate.
-    pure subroutine tetra_circumsphere(a,b,c,d,center,radius2)
+    recursive pure subroutine tetra_circumsphere(a,b,c,d,center,radius2)
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
         real(dp), intent(in) :: a(3) !! first site
@@ -1148,7 +1190,7 @@ contains
         end if
     end subroutine tetra_circumsphere
 
-    pure function cross3q(a,b) result(c)
+    recursive pure function cross3q(a,b) result(c)
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
         real(qkind), intent(in) :: a(3) !! first vector
@@ -1159,7 +1201,7 @@ contains
 
     ! True only for points safely outside the approximate circumsphere.
     ! Near its boundary, never skip the exact in-sphere predicate.
-    pure logical function outside_circumsphere(point,center,radius2) result(outside)
+    recursive pure logical function outside_circumsphere(point,center,radius2) result(outside)
         real(dp), intent(in) :: point(3) !! candidate site
         real(dp), intent(in) :: center(3) !! cached center
         real(dp), intent(in) :: radius2 !! cached squared radius
@@ -1176,12 +1218,13 @@ contains
     ! Coordinates have SHAPE (ndim+1,ndim), irrespective of ndim: assumed-
     ! SHAPE rank-two arrays already support arbitrary geometric dimension.
     ! Gauss elimination is carried out in extended precision where available.
-    pure subroutine simplex_barycentric(vertices,point,w,good)
+    recursive pure subroutine simplex_barycentric(vertices,point,w,good)
+        !! d = size(point) >= 2; invalid shape combinations return good=false.
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
-        real(dp), intent(in) :: vertices(:,:) !! (dimension+1,dimension)
-        real(dp), intent(in) :: point(:) !! (dimension)
-        real(dp), intent(out) :: w(:) !! (dimension+1), barycentric weights
+        real(dp), intent(in) :: vertices(:,:) !! shape (d+1,d); affine simplex vertices
+        real(dp), intent(in) :: point(:) !! shape (d); query coordinates
+        real(dp), intent(out) :: w(:) !! shape (d+1); barycentric weights
         logical, intent(out) :: good !! true if the affine simplex is nonsingular
         integer :: d,i,j,k,pivot
         real(qkind) :: matrix(size(point),size(point)), rhs(size(point)), &
@@ -1221,7 +1264,7 @@ contains
         good=all(ieee_is_finite(w))
     end subroutine simplex_barycentric
 
-    pure subroutine tetrahedron_barycentric(a,b,c,d,x,w)
+    recursive pure subroutine tetrahedron_barycentric(a,b,c,d,x,w)
         integer, parameter :: wanted_kind=selected_real_kind(33,4931)
         integer, parameter :: qkind=merge(wanted_kind,dp,wanted_kind>0)
         real(dp), intent(in) :: a(3) !! first vertex
@@ -1252,9 +1295,11 @@ contains
     ! unless the input is already numerically ill-conditioned.  A small
     ! axis-specific margin admits the same near-boundary points as the
     ! barycentric tolerance used by the original linear scan.
-    subroutine build_tetra_bvh(points,tetra,index)
-        real(dp), intent(in) :: points(:,:)          !! (sites,3), normalized sites
-        integer, intent(in) :: tetra(:,:)            !! (4,ntet), tetra vertex IDs
+    recursive subroutine build_tetra_bvh(points,tetra,index)
+        !! n = size(points,1); t = size(tetra,2) >= 0; vertex IDs lie in 1..n.
+        !! An empty tetrahedron list leaves the output index empty.
+        real(dp), intent(in) :: points(:,:) !! shape (n,3); normalized sites
+        integer, intent(in) :: tetra(:,:) !! shape (4,t); one-based tetrahedron vertices
         type(tetra_bvh_type), intent(out) :: index    !! output spatial index
         real(dp), allocatable :: centers(:,:)
         real(dp) :: extent(3), magnitude(3)
@@ -1288,18 +1333,23 @@ contains
 
     ! Order centroid keys lexicographically by (coordinate, tetrahedron id).
     ! The tie break prevents Quickselect from stalling on coplanar centroids.
-    pure logical function bvh_key_before(a,b,axis,centers) result(is_before)
+    recursive pure logical function bvh_key_before(a,b,axis,centers) result(is_before)
+        !! d = size(centers,1) >= 1; t = size(centers,2).
+        !! 1 <= axis <= d; a and b lie in 1..t. Used for tetrahedra and general simplices.
         integer, intent(in) :: a !! first tetra ID
         integer, intent(in) :: b !! second tetra ID
         integer, intent(in) :: axis !! sort dimension
-        real(dp), intent(in) :: centers(:,:) !! (3,ntet)
+        real(dp), intent(in) :: centers(:,:) !! shape (d,t); cell centroids
         is_before = centers(axis,a)<centers(axis,b)
         if (centers(axis,a)==centers(axis,b)) is_before=a<b
     end function bvh_key_before
 
-    subroutine bvh_partition_median(order,centers,axis,lo,hi,median)
-        integer, intent(inout) :: order(:)            !! index permutation
-        real(dp), intent(in) :: centers(:,:)          !! tetra centroids
+    recursive subroutine bvh_partition_median(order,centers,axis,lo,hi,median)
+        !! r = size(order); t = size(centers,2); d = size(centers,1) >= 1.
+        !! 1 <= lo <= median <= hi <= r; 1 <= axis <= d.
+        !! Active order entries in lo:hi contain cell IDs in 1..t.
+        integer, intent(inout) :: order(:) !! shape (r); mutable cell permutation capacity
+        real(dp), intent(in) :: centers(:,:) !! shape (d,t); cell centroids
         integer, intent(in) :: axis                   !! partition dimension
         integer, intent(in) :: lo                     !! first index
         integer, intent(in) :: hi                     !! last index
@@ -1337,8 +1387,10 @@ contains
     end subroutine bvh_partition_median
 
     recursive subroutine build_bvh_node(index,centers,lo,hi,node)
+        !! t = size(centers,2) >= 1; 1 <= lo <= hi <= t.
+        !! The allocated index storage has capacity for the constructed subtree.
         type(tetra_bvh_type), intent(inout) :: index !! index being populated
-        real(dp), intent(in) :: centers(:,:)         !! tetra centroids (3,nt)
+        real(dp), intent(in) :: centers(:,:) !! shape (3,t); tetrahedron centroids
         integer, intent(in) :: lo                    !! initial permutation position
         integer, intent(in) :: hi                    !! final permutation position
         integer, intent(out) :: node                 !! allocated node number
@@ -1374,7 +1426,7 @@ contains
     ! Return the lowest-numbered containing tetrahedron, matching the
     ! historical full scan on shared faces.  This preserves deterministic
     ! near-edge selection while typically testing only a handful of tets.
-    subroutine find_containing_tetra(p,xyz,best,wbest,candidates)
+    recursive subroutine find_containing_tetra(p,xyz,best,wbest,candidates)
         type(scattered_core), intent(in) :: p         !! valid 3D linear interpolator
         real(dp), intent(in) :: xyz(3)                !! normalized query coordinates
         integer, intent(out) :: best                 !! matching tetra ID; 0 outside
@@ -1442,7 +1494,7 @@ contains
 
     ! Save a face unless its opposite-oriented partner is already present.
     ! Faces are compared without regard to vertex order.
-    subroutine add_cavity_face(faces,nfaces,f)
+    recursive subroutine add_cavity_face(faces,nfaces,f)
         !! capacity=size(faces,2)>=0; size(faces,1)=3.
         !! nfaces is -1 or lies in 0..capacity; capacity failure sets a sticky -1.
         integer, intent(inout) :: faces(:,:) !! shape (3,capacity); cavity face slots
@@ -1469,12 +1521,14 @@ contains
     ! table, then add the faces visible from the new point to the cavity.
     ! The 3D hull is never represented by artificial/super-tetra vertices:
     ! that avoids losing thin hull tetrahedra upon supertet removal.
-    subroutine append_visible_hull_faces(points,tetra,nt,p,faces,nfaces)
-        real(dp), intent(in) :: points(:,:) !! (sites,3), uniformly scaled
-        integer, intent(in) :: tetra(:,:) !! (4,capacity), positively oriented
+    recursive subroutine append_visible_hull_faces(points,tetra,nt,p,faces,nfaces)
+        !! n = size(points,1); 0 <= nt <= capacity; vertex IDs lie in 1..n.
+        !! faces has face_capacity columns; nfaces is -1 or in 0..face_capacity.
+        real(dp), intent(in) :: points(:,:) !! shape (n,3); uniformly scaled sites
+        integer, intent(in) :: tetra(:,:) !! shape (4,capacity); oriented tetrahedron slots
         integer, intent(in) :: nt !! number of current tetrahedra
         real(dp), intent(in) :: p(3) !! point about to be inserted
-        integer, intent(inout) :: faces(:,:) !! cavity face list
+        integer, intent(inout) :: faces(:,:) !! shape (3,face_capacity); cavity boundary slots
         integer, intent(inout) :: nfaces !! occupied or canceled cavity slots
         integer, allocatable :: keys(:,:),outward(:,:),count(:)
         integer :: cap,j,k,h,u(3),f(3),v(4),tmp
@@ -1533,7 +1587,7 @@ contains
         end do
     end subroutine append_visible_hull_faces
 
-    subroutine delaunay_3d(x,simplices,code)
+    recursive subroutine delaunay_3d(x,simplices,code)
         !! n=size(x,1)>=4; size(x,2)=3; nt is the returned tetrahedron count.
         !! The output is defined only on success.
         real(dp), intent(in) :: x(:,:) !! shape (n,3); unique finite sites
@@ -1680,14 +1734,14 @@ contains
         code=scattered_status_success
     end subroutine delaunay_3d
 
-    pure function cross3(a,b) result(c)
+    recursive pure function cross3(a,b) result(c)
         real(dp), intent(in) :: a(3) !! vector A
         real(dp), intent(in) :: b(3) !! vector B
         real(dp) :: c(3)
         c=[a(2)*b(3)-a(3)*b(2),a(3)*b(1)-a(1)*b(3),a(1)*b(2)-a(2)*b(1)]
     end function cross3
 
-    pure logical function point_in_tetra3d(p,a,b,c,d) result(inside)
+    recursive pure logical function point_in_tetra3d(p,a,b,c,d) result(inside)
         real(dp), intent(in) :: p(3) !! candidate point
         real(dp), intent(in) :: a(3) !! first vertex
         real(dp), intent(in) :: b(3) !! second vertex
@@ -1698,7 +1752,7 @@ contains
         inside=all(w>=-1.0e-13_dp)
     end function point_in_tetra3d
 
-    pure real(dp) function cross2(a,b,c) result(area)
+    recursive pure real(dp) function cross2(a,b,c) result(area)
         real(dp), intent(in) :: a(2),b(2),c(2) !! triangle vertices
         area=(b(1)-a(1))*(c(2)-a(2))-(b(2)-a(2))*(c(1)-a(1))
     end function cross2
@@ -1706,7 +1760,7 @@ contains
     ! Use extended precision for the determinant of the in-circle test.
     ! Double precision cancellation around the enclosing supertriangle can
     ! otherwise leave thin wedges of the true convex hull untriangulated.
-    pure logical function incircle(a,b,c,p) result(inside)
+    recursive pure logical function incircle(a,b,c,p) result(inside)
         real(dp), intent(in) :: a(2),b(2),c(2),p(2) !! triangle and inserted point
         integer, parameter :: wide_kind=selected_real_kind(33,4931)
         ! Fall back to double precision on compilers lacking IEEE quad.
@@ -1730,16 +1784,21 @@ contains
                (det<0.0_qkind .and. orient<0.0_qkind)
     end function incircle
 
-    subroutine delaunay_2d(x,simplices,code)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) or (sites,3), unique finite coordinates
-        integer, allocatable, intent(out) :: simplices(:,:) !! resulting oriented triangles, 3 x nt
-        integer, intent(out) :: code !! success or degenerate
+    recursive subroutine delaunay_2d(x,simplices,code)
+        !! n = size(x,1) >= 3; sites must be unique and finite.
+        !! t is the number of returned triangles; output is defined only on success.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar observation sites
+        integer, allocatable, intent(out) :: simplices(:,:) !! shape (3,t) on success; one-based triangle vertices
+        integer, intent(out) :: code !! success, invalid input or degenerate geometry
         real(dp), allocatable :: q(:,:)
         integer, allocatable :: t(:,:),edges(:,:)
         logical, allocatable :: bad(:)
         integer :: n,nt,max_t,i,j,k,l,ne,kept,a,b,nt_final
         real(dp) :: cx,cy,span,area,mesh_area,hull_area
         n=size(x,1)
+        code=scattered_status_invalid_input
+        if (n<3 .or. size(x,2)/=2) return
+        if (.not.all(ieee_is_finite(x))) return
         code=scattered_status_degenerate
         allocate(q(n+3,2))
         q(:n,:)=x
@@ -1838,9 +1897,11 @@ contains
         code=scattered_status_success
     end subroutine delaunay_2d
 
-    subroutine legalize_delaunay_edges(x,tri,nt)
-        real(dp), intent(in) :: x(:,:) !! finite sites (sites,2)
-        integer, intent(inout) :: tri(:,:) !! (3,max_t) CCW oriented triangles
+    recursive subroutine legalize_delaunay_edges(x,tri,nt)
+        !! n = size(x,1); 0 <= nt <= capacity.
+        !! Active triangle vertex IDs lie in 1..n.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); finite planar sites
+        integer, intent(inout) :: tri(:,:) !! shape (3,capacity); oriented triangle slots
         integer, intent(in) :: nt !! active triangle count
         integer :: pass,i,j,k,common(2),nc,a,b,c,d,temp(3)
         real(dp) :: side1,side2
@@ -1893,8 +1954,9 @@ contains
         end do
     end subroutine legalize_delaunay_edges
 
-    pure integer function triangle_edge_count(tri,a,b,ntri) result(nedge)
-        integer, intent(in) :: tri(:,:) !! triangle indices (3,max_t)
+    recursive pure integer function triangle_edge_count(tri,a,b,ntri) result(nedge)
+        !! 0 <= ntri <= capacity; a and b identify the requested edge.
+        integer, intent(in) :: tri(:,:) !! shape (3,capacity); triangle vertex IDs
         integer, intent(in) :: a !! first endpoint
         integer, intent(in) :: b !! second endpoint
         integer, intent(in) :: ntri !! active triangle count
@@ -1905,8 +1967,10 @@ contains
         end do
     end function triangle_edge_count
 
-    pure function convex_hull_indices_2d(x) result(hull)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) or (sites,3) planar data
+    recursive pure function convex_hull_indices_2d(x) result(hull)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 2.
+        !! Orientation uses the first two columns; distance ties use all columns.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite planar sites
         integer, allocatable :: hull(:)
         integer, allocatable :: path(:)
         integer :: n,first,p,q,j,step,nh
@@ -1949,9 +2013,11 @@ contains
         hull=path(:nh)
     end function convex_hull_indices_2d
 
-    subroutine repair_hull_notches(x,tri,nt,max_t)
-        real(dp), intent(in) :: x(:,:) !! (n,2) source points
-        integer, intent(inout) :: tri(:,:) !! triangles with scratch capacity
+    recursive subroutine repair_hull_notches(x,tri,nt,max_t)
+        !! n = size(x,1) >= 3; 0 <= nt <= max_t <= size(tri,2).
+        !! Active triangle vertex IDs lie in 1..n.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar sites
+        integer, intent(inout) :: tri(:,:) !! shape (3,capacity); mutable triangle slots
         integer, intent(inout) :: nt !! number of completed triangles
         integer, intent(in) :: max_t !! capacity of the triangle array
         integer, allocatable :: hull(:),path(:)
@@ -2005,10 +2071,12 @@ contains
         end do
     end subroutine repair_hull_notches
 
-    subroutine triangulate_boundary_notch(x,path,tri,nt,max_t)
-        real(dp), intent(in) :: x(:,:) !! (n,2) coordinates
-        integer, intent(in) :: path(:) !! polygon along concave native boundary
-        integer, intent(inout) :: tri(:,:) !! CCW triangles with scratch capacity
+    recursive subroutine triangulate_boundary_notch(x,path,tri,nt,max_t)
+        !! n = size(x,1); m = size(path) >= 3; path IDs lie in 1..n.
+        !! 0 <= nt <= max_t <= size(tri,2).
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar sites
+        integer, intent(in) :: path(:) !! shape (m); boundary polygon vertex IDs
+        integer, intent(inout) :: tri(:,:) !! shape (3,capacity); mutable triangle slots
         integer, intent(inout) :: nt !! active triangle count
         integer, intent(in) :: max_t !! capacity
         integer, allocatable :: polygon(:)
@@ -2062,8 +2130,10 @@ contains
 
     ! Jarvis march determines the enclosing convex hull independently from
     ! the triangulation, for detecting missing or overlapping triangles.
-    pure real(dp) function convex_hull_area_2d(x) result(area)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) or (sites,3) planar points
+    recursive pure real(dp) function convex_hull_area_2d(x) result(area)
+        !! n = size(x,1) >= 0; d = size(x,2) >= 2 when n >= 3.
+        !! Fewer than three sites return zero area; orientation uses the first two columns.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); planar sites
         integer :: n,first,p,q,j,step
         real(dp) :: cross,dist1,dist2
         n=size(x,1)
@@ -2099,7 +2169,7 @@ contains
         area=abs(area)*0.5_dp
     end function convex_hull_area_2d
 
-    pure logical function point_in_triangle(x,a,b,c) result(inside)
+    recursive pure logical function point_in_triangle(x,a,b,c) result(inside)
         real(dp), intent(in) :: x(2),a(2),b(2),c(2) !! query and vertices
         real(dp) :: det,wa,wb,wc
         inside=.false.
@@ -2111,9 +2181,10 @@ contains
         inside=min(wa,wb,wc)>=-1.0e-12_dp
     end function point_in_triangle
 
-    function core_evaluate(p,x,code) result(v)
+    recursive function core_evaluate(p,x,code) result(v)
+        !! d = size(p%points,2) for a valid fit; returns one value per channel.
         type(scattered_core), intent(in) :: p !! interpolator
-        real(dp), intent(in) :: x(:) !! evaluation position
+        real(dp), intent(in) :: x(:) !! shape (d); finite query coordinates
         integer, intent(out) :: code !! status for malformed query
         complex(dp), allocatable :: v(:)
         integer :: j,best,a,b,c,found_tetra,k
@@ -2175,9 +2246,11 @@ contains
         end do
     end function core_evaluate
 
-    function core_evaluate_many(p,x,code) result(v)
+    recursive function core_evaluate_many(p,x,code) result(v)
+        !! d = size(p%points,2) for a valid fit; q = size(x,1) >= 0.
+        !! The result has q rows and size(p%values,2) channels.
         type(scattered_core), intent(in) :: p !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (query points,dimensions)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); finite query points
         integer, intent(out) :: code !! status
         complex(dp), allocatable :: v(:,:),temp(:)
         integer :: i,stat
@@ -2195,9 +2268,11 @@ contains
         end do
     end function core_evaluate_many
 
-    function nearest_real_one(self,x,status) result(v)
+    recursive function nearest_real_one(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(nearest_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! success/invalid
         real(dp), allocatable :: v(:)
         complex(dp), allocatable :: temp(:)
@@ -2207,9 +2282,11 @@ contains
         if (present(status)) status=code
     end function nearest_real_one
 
-    function nearest_real_many(self,x,status) result(v)
+    recursive function nearest_real_many(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! q = size(x,1) >= 0; evaluate returns shape (q,c).
         class(nearest_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries,dimensions)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row
         integer, intent(out), optional :: status !! success/invalid
         real(dp), allocatable :: v(:,:)
         complex(dp), allocatable :: temp(:,:)
@@ -2219,9 +2296,11 @@ contains
         if (present(status)) status=code
     end function nearest_real_many
 
-    function nearest_complex_one(self,x,status) result(v)
+    recursive function nearest_complex_one(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(complex_nearest_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! success/invalid
         complex(dp), allocatable :: v(:)
         integer :: code
@@ -2229,9 +2308,11 @@ contains
         if (present(status)) status=code
     end function nearest_complex_one
 
-    function nearest_complex_many(self,x,status) result(v)
+    recursive function nearest_complex_many(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! q = size(x,1) >= 0; evaluate returns shape (q,c).
         class(complex_nearest_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries,dimensions)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row
         integer, intent(out), optional :: status !! success/invalid
         complex(dp), allocatable :: v(:,:)
         integer :: code
@@ -2239,9 +2320,11 @@ contains
         if (present(status)) status=code
     end function nearest_complex_many
 
-    function linear_real_one(self,x,status) result(v)
+    recursive function linear_real_one(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(linear_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! (ndim) coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! success/invalid
         real(dp), allocatable :: v(:)
         complex(dp), allocatable :: temp(:)
@@ -2251,9 +2334,11 @@ contains
         if (present(status)) status=code
     end function linear_real_one
 
-    function linear_real_many(self,x,status) result(v)
+    recursive function linear_real_many(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! q = size(x,1) >= 0; evaluate returns shape (q,c).
         class(linear_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries,ndim)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row
         integer, intent(out), optional :: status !! success/invalid
         real(dp), allocatable :: v(:,:)
         complex(dp), allocatable :: temp(:,:)
@@ -2263,9 +2348,11 @@ contains
         if (present(status)) status=code
     end function linear_real_many
 
-    function linear_complex_one(self,x,status) result(v)
+    recursive function linear_complex_one(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! (ndim) coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! success/invalid
         complex(dp), allocatable :: v(:)
         integer :: code
@@ -2273,9 +2360,11 @@ contains
         if (present(status)) status=code
     end function linear_complex_one
 
-    function linear_complex_many(self,x,status) result(v)
+    recursive function linear_complex_many(self,x,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! q = size(x,1) >= 0; evaluate returns shape (q,c).
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries,ndim)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row
         integer, intent(out), optional :: status !! success/invalid
         complex(dp), allocatable :: v(:,:)
         integer :: code
@@ -2283,9 +2372,11 @@ contains
         if (present(status)) status=code
     end function linear_complex_many
 
-    function nearest_real_value(self,x,channel,status) result(v)
+    recursive function nearest_real_value(self,x,channel,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(nearest_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! coordinate vector
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(in), optional :: channel !! output channel; default 1
         integer, intent(out), optional :: status !! success/invalid
         real(dp) :: v
@@ -2300,9 +2391,11 @@ contains
         if (present(status)) status=code
     end function nearest_real_value
 
-    function nearest_complex_value(self,x,channel,status) result(v)
+    recursive function nearest_complex_value(self,x,channel,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(complex_nearest_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! coordinate vector
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(in), optional :: channel !! output channel; default 1
         integer, intent(out), optional :: status !! success/invalid
         complex(dp) :: v
@@ -2317,9 +2410,11 @@ contains
         if (present(status)) status=code
     end function nearest_complex_value
 
-    function linear_real_value(self,x,channel,status) result(v)
+    recursive function linear_real_value(self,x,channel,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(linear_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(in), optional :: channel !! output channel; default 1
         integer, intent(out), optional :: status !! success/invalid
         real(dp) :: v
@@ -2334,9 +2429,11 @@ contains
         if (present(status)) status=code
     end function linear_real_value
 
-    function linear_complex_value(self,x,channel,status) result(v)
+    recursive function linear_complex_value(self,x,channel,status) result(v)
+        !! d = self%dimensions(); c = self%channels() for a valid interpolator.
+        !! A point evaluation returns c channels; value selects channel 1..c.
         class(complex_linear_nd_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(in), optional :: channel !! output channel; default 1
         integer, intent(out), optional :: status !! success/invalid
         complex(dp) :: v
@@ -2354,10 +2451,13 @@ contains
     ! SciPy-style convenience interface: nearest for any dimension and native
     ! automatic Delaunay linear interpolation for 2D-5D. An explicit
     ! simplices= array enables higher-dimensional LinearND constructors.
-    function griddata_real_vector(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        real(dp), intent(in) :: y(:) !! site values
-        real(dp), intent(in) :: xi(:,:) !! (queries,dimensions)
+    recursive function griddata_real_vector(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); observed values
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! linear (default) or nearest
         real(dp), intent(in), optional :: fill_value !! linear outside-hull value
         logical, intent(in), optional :: rescale !! rescale to unit cube
@@ -2372,10 +2472,13 @@ contains
         end if
     end function griddata_real_vector
 
-    function griddata_real_matrix(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        real(dp), intent(in) :: y(:,:) !! (sites,channels)
-        real(dp), intent(in) :: xi(:,:) !! (queries,dimensions)
+    recursive function griddata_real_matrix(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (n,c); observed values by channel
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! linear (default), nearest
         real(dp), intent(in), optional :: fill_value !! value beyond hull
         logical, intent(in), optional :: rescale !! unit-cube scaling
@@ -2400,10 +2503,13 @@ contains
         if (present(status)) status=code
     end function griddata_real_matrix
 
-    function griddata_complex_vector(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        complex(dp), intent(in) :: y(:) !! complex site values
-        real(dp), intent(in) :: xi(:,:) !! query positions
+    recursive function griddata_complex_vector(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); observed values
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! linear (default), nearest
         complex(dp), intent(in), optional :: fill_value !! linear outside-hull value
         logical, intent(in), optional :: rescale !! normalize coordinate axes
@@ -2418,10 +2524,13 @@ contains
         end if
     end function griddata_complex_vector
 
-    function griddata_complex_matrix(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! (sites,dimensions)
-        complex(dp), intent(in) :: y(:,:) !! (sites,channels)
-        real(dp), intent(in) :: xi(:,:) !! query positions
+    recursive function griddata_complex_matrix(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); observed values by channel
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! linear (default), nearest
         complex(dp), intent(in), optional :: fill_value !! linear outside-hull value
         logical, intent(in), optional :: rescale !! rescale to unit cube

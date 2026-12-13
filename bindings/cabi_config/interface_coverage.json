@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4608,
+    "array_adapters": 4671,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5960,
-    "python": 5800,
+    "exports": 6023,
+    "python": 5863,
     "scalar": 1192
   },
   "procedures": [
@@ -19018,6 +19018,384 @@
       "module": "scifort_integrals_bridge",
       "procedure": "integrals_sici_array",
       "python": "integrals.sici_array"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_converged",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "converged",
+      "python": "interpolate_clough_complex.converged"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_evaluate_many",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_clough_complex.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_evaluate_one",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_clough_complex.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_from_matrix",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_clough_complex.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_from_vector",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_clough_complex.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_get_channels",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_clough_complex.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_simplices",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "simplices",
+      "python": "interpolate_clough_complex.simplices"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_valid",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_clough_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_value",
+      "module": "scifort_interpolate_clough_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_clough_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_converged",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "converged",
+      "python": "interpolate_clough_real.converged"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_evaluate_many",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_clough_real.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_evaluate_one",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_clough_real.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_from_matrix",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_clough_real.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_from_vector",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_clough_real.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_get_channels",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_clough_real.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_simplices",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "simplices",
+      "python": "interpolate_clough_real.simplices"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_valid",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_clough_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_value",
+      "module": "scifort_interpolate_clough_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_clough_real.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_delaunay_delaunay_2d",
+      "module": "scifort_interpolate_delaunay_bridge",
+      "procedure": "delaunay_2d",
+      "python": "interpolate_delaunay.delaunay_2d"
+    },
+    {
+      "array_adapter": "scifort_interpolate_delaunay_delaunay_3d",
+      "module": "scifort_interpolate_delaunay_bridge",
+      "procedure": "delaunay_3d",
+      "python": "interpolate_delaunay.delaunay_3d"
+    },
+    {
+      "array_adapter": "scifort_interpolate_delaunay_delaunay_nd",
+      "module": "scifort_interpolate_delaunay_bridge",
+      "procedure": "delaunay_nd",
+      "python": "interpolate_delaunay.delaunay_nd"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_complex_matrix",
+      "module": "scifort_interpolate_griddata_bridge",
+      "procedure": "complex_matrix",
+      "python": "interpolate_griddata.complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_complex_vector",
+      "module": "scifort_interpolate_griddata_bridge",
+      "procedure": "complex_vector",
+      "python": "interpolate_griddata.complex_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_real_matrix",
+      "module": "scifort_interpolate_griddata_bridge",
+      "procedure": "real_matrix",
+      "python": "interpolate_griddata.real_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_real_vector",
+      "module": "scifort_interpolate_griddata_bridge",
+      "procedure": "real_vector",
+      "python": "interpolate_griddata.real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_cubic_complex_matrix",
+      "module": "scifort_interpolate_griddata_cubic_bridge",
+      "procedure": "complex_matrix",
+      "python": "interpolate_griddata_cubic.complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_cubic_complex_vector",
+      "module": "scifort_interpolate_griddata_cubic_bridge",
+      "procedure": "complex_vector",
+      "python": "interpolate_griddata_cubic.complex_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_cubic_real_matrix",
+      "module": "scifort_interpolate_griddata_cubic_bridge",
+      "procedure": "real_matrix",
+      "python": "interpolate_griddata_cubic.real_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_griddata_cubic_real_vector",
+      "module": "scifort_interpolate_griddata_cubic_bridge",
+      "procedure": "real_vector",
+      "python": "interpolate_griddata_cubic.real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_evaluate_many",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_linear_complex.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_evaluate_one",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_linear_complex.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_from_matrix",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_linear_complex.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_from_vector",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_linear_complex.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_get_channels",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_linear_complex.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_get_dimensions",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "get_dimensions",
+      "python": "interpolate_linear_complex.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_simplices",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "simplices",
+      "python": "interpolate_linear_complex.simplices"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_valid",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_linear_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_value",
+      "module": "scifort_interpolate_linear_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_linear_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_evaluate_many",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_linear_real.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_evaluate_one",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_linear_real.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_from_matrix",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_linear_real.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_from_vector",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_linear_real.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_get_channels",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_linear_real.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_get_dimensions",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "get_dimensions",
+      "python": "interpolate_linear_real.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_simplices",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "simplices",
+      "python": "interpolate_linear_real.simplices"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_valid",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_linear_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_value",
+      "module": "scifort_interpolate_linear_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_linear_real.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_evaluate_many",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_nearest_complex.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_evaluate_one",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_nearest_complex.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_from_matrix",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_nearest_complex.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_from_vector",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_nearest_complex.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_get_channels",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_nearest_complex.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_get_dimensions",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "get_dimensions",
+      "python": "interpolate_nearest_complex.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_valid",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_nearest_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_value",
+      "module": "scifort_interpolate_nearest_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_nearest_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_evaluate_many",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_nearest_real.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_evaluate_one",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_nearest_real.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_from_matrix",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_nearest_real.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_from_vector",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_nearest_real.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_get_channels",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_nearest_real.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_get_dimensions",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "get_dimensions",
+      "python": "interpolate_nearest_real.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_valid",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_nearest_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_value",
+      "module": "scifort_interpolate_nearest_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_nearest_real.value"
     },
     {
       "array_adapter": "scifort_interpolate_rbf_complex_evaluate_many",

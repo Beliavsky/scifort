@@ -1,0 +1,403 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_clough_complex_bridge.f90",
+  "module": "scifort_interpolate_clough_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_clough_complex",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_CLOUGH_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_vector": {
+      "symbol": "scifort_interpolate_clough_complex_from_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_vector_constructor.",
+      "argument_docs": {
+        "x": "planar observation sites",
+        "y": "observed values",
+        "rescale": "rescale axes",
+        "fill_value": "out-of-hull fill",
+        "tol": "convergence tolerance",
+        "maxiter": "gradient iterations",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion code; 3 means valid but gradient iteration did not converge",
+        "has_rescale": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rescale": "has_rescale",
+        "fill_value": "has_fill_value",
+        "tol": "has_tol",
+        "maxiter": "has_maxiter"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_matrix": {
+      "symbol": "scifort_interpolate_clough_complex_from_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_matrix_constructor.",
+      "argument_docs": {
+        "x": "planar observation sites",
+        "y": "observed values by channel",
+        "rescale": "rescale axes",
+        "fill_value": "out-of-hull fill",
+        "tol": "convergence tolerance",
+        "maxiter": "gradient iterations",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion code; 3 means valid but gradient iteration did not converge",
+        "has_rescale": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rescale": "has_rescale",
+        "fill_value": "has_fill_value",
+        "tol": "has_tol",
+        "maxiter": "has_maxiter"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_clough_complex_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_valid.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_channels": {
+      "symbol": "scifort_interpolate_clough_complex_get_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_channels.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "converged": {
+      "symbol": "scifort_interpolate_clough_complex_converged",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_converged.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "value": {
+      "symbol": "scifort_interpolate_clough_complex_value",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_value.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "x": "finite planar query coordinates",
+        "channel": "output channel, default 1",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_channel": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "channel": "has_channel"
+      }
+    },
+    "evaluate_one": {
+      "symbol": "scifort_interpolate_clough_complex_evaluate_one",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_one.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "x": "finite planar query coordinates",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      }
+    },
+    "evaluate_many": {
+      "symbol": "scifort_interpolate_clough_complex_evaluate_many",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_many.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "x": "finite planar query points",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      }
+    },
+    "simplices": {
+      "symbol": "scifort_interpolate_clough_complex_simplices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_simplices.",
+      "argument_docs": {
+        "self": "complex interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_clough_complex_generated.f90",
+    "header": "include/scifort_generated_interpolate_clough_complex.h",
+    "coverage": "bindings/cabi_config/interpolate_clough_complex_coverage.json",
+    "shape_documentation": "docs/interpolate_clough_complex_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_scattered_ownership.json"
+  ]
+}

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5960 |
+| exports | 6023 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4608 |
+| array_adapters | 4671 |
 | elementwise | 1192 |
-| python | 5800 |
+| python | 5863 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2782,6 +2782,69 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |
 | scifort_integrals_bridge | integrals_sici_array |  |  | scifort_sici_array_f64 |  | integrals.sici_array |
+| scifort_interpolate_clough_complex_bridge | converged |  |  | scifort_interpolate_clough_complex_converged |  | interpolate_clough_complex.converged |
+| scifort_interpolate_clough_complex_bridge | evaluate_many |  |  | scifort_interpolate_clough_complex_evaluate_many |  | interpolate_clough_complex.evaluate_many |
+| scifort_interpolate_clough_complex_bridge | evaluate_one |  |  | scifort_interpolate_clough_complex_evaluate_one |  | interpolate_clough_complex.evaluate_one |
+| scifort_interpolate_clough_complex_bridge | from_matrix |  |  | scifort_interpolate_clough_complex_from_matrix |  | interpolate_clough_complex.from_matrix |
+| scifort_interpolate_clough_complex_bridge | from_vector |  |  | scifort_interpolate_clough_complex_from_vector |  | interpolate_clough_complex.from_vector |
+| scifort_interpolate_clough_complex_bridge | get_channels |  |  | scifort_interpolate_clough_complex_get_channels |  | interpolate_clough_complex.get_channels |
+| scifort_interpolate_clough_complex_bridge | simplices |  |  | scifort_interpolate_clough_complex_simplices |  | interpolate_clough_complex.simplices |
+| scifort_interpolate_clough_complex_bridge | valid |  |  | scifort_interpolate_clough_complex_valid |  | interpolate_clough_complex.valid |
+| scifort_interpolate_clough_complex_bridge | value |  |  | scifort_interpolate_clough_complex_value |  | interpolate_clough_complex.value |
+| scifort_interpolate_clough_real_bridge | converged |  |  | scifort_interpolate_clough_real_converged |  | interpolate_clough_real.converged |
+| scifort_interpolate_clough_real_bridge | evaluate_many |  |  | scifort_interpolate_clough_real_evaluate_many |  | interpolate_clough_real.evaluate_many |
+| scifort_interpolate_clough_real_bridge | evaluate_one |  |  | scifort_interpolate_clough_real_evaluate_one |  | interpolate_clough_real.evaluate_one |
+| scifort_interpolate_clough_real_bridge | from_matrix |  |  | scifort_interpolate_clough_real_from_matrix |  | interpolate_clough_real.from_matrix |
+| scifort_interpolate_clough_real_bridge | from_vector |  |  | scifort_interpolate_clough_real_from_vector |  | interpolate_clough_real.from_vector |
+| scifort_interpolate_clough_real_bridge | get_channels |  |  | scifort_interpolate_clough_real_get_channels |  | interpolate_clough_real.get_channels |
+| scifort_interpolate_clough_real_bridge | simplices |  |  | scifort_interpolate_clough_real_simplices |  | interpolate_clough_real.simplices |
+| scifort_interpolate_clough_real_bridge | valid |  |  | scifort_interpolate_clough_real_valid |  | interpolate_clough_real.valid |
+| scifort_interpolate_clough_real_bridge | value |  |  | scifort_interpolate_clough_real_value |  | interpolate_clough_real.value |
+| scifort_interpolate_delaunay_bridge | delaunay_2d |  |  | scifort_interpolate_delaunay_delaunay_2d |  | interpolate_delaunay.delaunay_2d |
+| scifort_interpolate_delaunay_bridge | delaunay_3d |  |  | scifort_interpolate_delaunay_delaunay_3d |  | interpolate_delaunay.delaunay_3d |
+| scifort_interpolate_delaunay_bridge | delaunay_nd |  |  | scifort_interpolate_delaunay_delaunay_nd |  | interpolate_delaunay.delaunay_nd |
+| scifort_interpolate_griddata_bridge | complex_matrix |  |  | scifort_interpolate_griddata_complex_matrix |  | interpolate_griddata.complex_matrix |
+| scifort_interpolate_griddata_bridge | complex_vector |  |  | scifort_interpolate_griddata_complex_vector |  | interpolate_griddata.complex_vector |
+| scifort_interpolate_griddata_bridge | real_matrix |  |  | scifort_interpolate_griddata_real_matrix |  | interpolate_griddata.real_matrix |
+| scifort_interpolate_griddata_bridge | real_vector |  |  | scifort_interpolate_griddata_real_vector |  | interpolate_griddata.real_vector |
+| scifort_interpolate_griddata_cubic_bridge | complex_matrix |  |  | scifort_interpolate_griddata_cubic_complex_matrix |  | interpolate_griddata_cubic.complex_matrix |
+| scifort_interpolate_griddata_cubic_bridge | complex_vector |  |  | scifort_interpolate_griddata_cubic_complex_vector |  | interpolate_griddata_cubic.complex_vector |
+| scifort_interpolate_griddata_cubic_bridge | real_matrix |  |  | scifort_interpolate_griddata_cubic_real_matrix |  | interpolate_griddata_cubic.real_matrix |
+| scifort_interpolate_griddata_cubic_bridge | real_vector |  |  | scifort_interpolate_griddata_cubic_real_vector |  | interpolate_griddata_cubic.real_vector |
+| scifort_interpolate_linear_complex_bridge | evaluate_many |  |  | scifort_interpolate_linear_complex_evaluate_many |  | interpolate_linear_complex.evaluate_many |
+| scifort_interpolate_linear_complex_bridge | evaluate_one |  |  | scifort_interpolate_linear_complex_evaluate_one |  | interpolate_linear_complex.evaluate_one |
+| scifort_interpolate_linear_complex_bridge | from_matrix |  |  | scifort_interpolate_linear_complex_from_matrix |  | interpolate_linear_complex.from_matrix |
+| scifort_interpolate_linear_complex_bridge | from_vector |  |  | scifort_interpolate_linear_complex_from_vector |  | interpolate_linear_complex.from_vector |
+| scifort_interpolate_linear_complex_bridge | get_channels |  |  | scifort_interpolate_linear_complex_get_channels |  | interpolate_linear_complex.get_channels |
+| scifort_interpolate_linear_complex_bridge | get_dimensions |  |  | scifort_interpolate_linear_complex_get_dimensions |  | interpolate_linear_complex.get_dimensions |
+| scifort_interpolate_linear_complex_bridge | simplices |  |  | scifort_interpolate_linear_complex_simplices |  | interpolate_linear_complex.simplices |
+| scifort_interpolate_linear_complex_bridge | valid |  |  | scifort_interpolate_linear_complex_valid |  | interpolate_linear_complex.valid |
+| scifort_interpolate_linear_complex_bridge | value |  |  | scifort_interpolate_linear_complex_value |  | interpolate_linear_complex.value |
+| scifort_interpolate_linear_real_bridge | evaluate_many |  |  | scifort_interpolate_linear_real_evaluate_many |  | interpolate_linear_real.evaluate_many |
+| scifort_interpolate_linear_real_bridge | evaluate_one |  |  | scifort_interpolate_linear_real_evaluate_one |  | interpolate_linear_real.evaluate_one |
+| scifort_interpolate_linear_real_bridge | from_matrix |  |  | scifort_interpolate_linear_real_from_matrix |  | interpolate_linear_real.from_matrix |
+| scifort_interpolate_linear_real_bridge | from_vector |  |  | scifort_interpolate_linear_real_from_vector |  | interpolate_linear_real.from_vector |
+| scifort_interpolate_linear_real_bridge | get_channels |  |  | scifort_interpolate_linear_real_get_channels |  | interpolate_linear_real.get_channels |
+| scifort_interpolate_linear_real_bridge | get_dimensions |  |  | scifort_interpolate_linear_real_get_dimensions |  | interpolate_linear_real.get_dimensions |
+| scifort_interpolate_linear_real_bridge | simplices |  |  | scifort_interpolate_linear_real_simplices |  | interpolate_linear_real.simplices |
+| scifort_interpolate_linear_real_bridge | valid |  |  | scifort_interpolate_linear_real_valid |  | interpolate_linear_real.valid |
+| scifort_interpolate_linear_real_bridge | value |  |  | scifort_interpolate_linear_real_value |  | interpolate_linear_real.value |
+| scifort_interpolate_nearest_complex_bridge | evaluate_many |  |  | scifort_interpolate_nearest_complex_evaluate_many |  | interpolate_nearest_complex.evaluate_many |
+| scifort_interpolate_nearest_complex_bridge | evaluate_one |  |  | scifort_interpolate_nearest_complex_evaluate_one |  | interpolate_nearest_complex.evaluate_one |
+| scifort_interpolate_nearest_complex_bridge | from_matrix |  |  | scifort_interpolate_nearest_complex_from_matrix |  | interpolate_nearest_complex.from_matrix |
+| scifort_interpolate_nearest_complex_bridge | from_vector |  |  | scifort_interpolate_nearest_complex_from_vector |  | interpolate_nearest_complex.from_vector |
+| scifort_interpolate_nearest_complex_bridge | get_channels |  |  | scifort_interpolate_nearest_complex_get_channels |  | interpolate_nearest_complex.get_channels |
+| scifort_interpolate_nearest_complex_bridge | get_dimensions |  |  | scifort_interpolate_nearest_complex_get_dimensions |  | interpolate_nearest_complex.get_dimensions |
+| scifort_interpolate_nearest_complex_bridge | valid |  |  | scifort_interpolate_nearest_complex_valid |  | interpolate_nearest_complex.valid |
+| scifort_interpolate_nearest_complex_bridge | value |  |  | scifort_interpolate_nearest_complex_value |  | interpolate_nearest_complex.value |
+| scifort_interpolate_nearest_real_bridge | evaluate_many |  |  | scifort_interpolate_nearest_real_evaluate_many |  | interpolate_nearest_real.evaluate_many |
+| scifort_interpolate_nearest_real_bridge | evaluate_one |  |  | scifort_interpolate_nearest_real_evaluate_one |  | interpolate_nearest_real.evaluate_one |
+| scifort_interpolate_nearest_real_bridge | from_matrix |  |  | scifort_interpolate_nearest_real_from_matrix |  | interpolate_nearest_real.from_matrix |
+| scifort_interpolate_nearest_real_bridge | from_vector |  |  | scifort_interpolate_nearest_real_from_vector |  | interpolate_nearest_real.from_vector |
+| scifort_interpolate_nearest_real_bridge | get_channels |  |  | scifort_interpolate_nearest_real_get_channels |  | interpolate_nearest_real.get_channels |
+| scifort_interpolate_nearest_real_bridge | get_dimensions |  |  | scifort_interpolate_nearest_real_get_dimensions |  | interpolate_nearest_real.get_dimensions |
+| scifort_interpolate_nearest_real_bridge | valid |  |  | scifort_interpolate_nearest_real_valid |  | interpolate_nearest_real.valid |
+| scifort_interpolate_nearest_real_bridge | value |  |  | scifort_interpolate_nearest_real_value |  | interpolate_nearest_real.value |
 | scifort_interpolate_rbf_complex_bridge | evaluate_many |  |  | scifort_interpolate_rbf_complex_evaluate_many |  | interpolate_rbf_complex.evaluate_many |
 | scifort_interpolate_rbf_complex_bridge | evaluate_one |  |  | scifort_interpolate_rbf_complex_evaluate_one |  | interpolate_rbf_complex.evaluate_one |
 | scifort_interpolate_rbf_complex_bridge | from_matrix |  |  | scifort_interpolate_rbf_complex_from_matrix |  | interpolate_rbf_complex.from_matrix |

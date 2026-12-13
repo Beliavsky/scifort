@@ -687,5 +687,14 @@
   "spatial_kdtree.json",
   "interpolate_scattered_ownership.json",
   "interpolate_rbf_real.json",
-  "interpolate_rbf_complex.json"
+  "interpolate_rbf_complex.json",
+  "interpolate_nearest_real.json",
+  "interpolate_nearest_complex.json",
+  "interpolate_linear_real.json",
+  "interpolate_linear_complex.json",
+  "interpolate_clough_real.json",
+  "interpolate_clough_complex.json",
+  "interpolate_griddata.json",
+  "interpolate_griddata_cubic.json",
+  "interpolate_delaunay.json"
 ]

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate.f90",
+  "native_module": "scifort_interpolate",
+  "module": "scifort_interpolate_griddata_cubic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "real_vector",
+      "target": "griddata",
+      "description": "Forward native griddata_real_vector_ct.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values",
+        "xi": "finite query points",
+        "method": "cubic, linear (default), or nearest",
+        "fill_value": "out-of-hull value for cubic/linear",
+        "rescale": "rescale coordinate ranges",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients"
+      },
+      "specific": "griddata_real_vector_ct",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "name": "real_matrix",
+      "target": "griddata",
+      "description": "Forward native griddata_real_matrix_ct.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values by channel",
+        "xi": "finite query points",
+        "method": "cubic, linear (default), nearest",
+        "fill_value": "convex-hull fill value",
+        "rescale": "rescale coordinate ranges",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients"
+      },
+      "specific": "griddata_real_matrix_ct",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "name": "complex_vector",
+      "target": "griddata",
+      "description": "Forward native griddata_complex_vector_ct.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values",
+        "xi": "finite query points",
+        "method": "cubic, linear, nearest",
+        "fill_value": "out-of-hull fill",
+        "rescale": "rescale coordinate ranges",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients"
+      },
+      "specific": "griddata_complex_vector_ct",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "name": "complex_matrix",
+      "target": "griddata",
+      "description": "Forward native griddata_complex_matrix_ct.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values by channel",
+        "xi": "finite query points",
+        "method": "cubic, linear, or nearest",
+        "fill_value": "out-of-hull fill",
+        "rescale": "scale spatial axes",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients"
+      },
+      "specific": "griddata_complex_matrix_ct",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          3
+        ]
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_griddata_cubic_bridge.f90"
+}

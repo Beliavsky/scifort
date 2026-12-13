@@ -1,0 +1,213 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "simplices",
+        "code",
+        "used_simplices1",
+        "used_simplices2"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_simplices1",
+        "n_simplices2"
+      ],
+      "dimensions": {
+        "n_simplices1": 0,
+        "n_simplices2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "delaunay_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_simplices1": {
+            "argument": "simplices",
+            "axis": 1
+          },
+          "n_simplices2": {
+            "argument": "simplices",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_simplices1": 0,
+          "n_simplices2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "code",
+      "symbols": [
+        "scifort_interpolate_delaunay_delaunay_2d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "simplices",
+        "code",
+        "used_simplices1",
+        "used_simplices2"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_simplices1",
+        "n_simplices2"
+      ],
+      "dimensions": {
+        "n_simplices1": 0,
+        "n_simplices2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "delaunay_3d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_simplices1": {
+            "argument": "simplices",
+            "axis": 1
+          },
+          "n_simplices2": {
+            "argument": "simplices",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_simplices1": 0,
+          "n_simplices2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "code",
+      "symbols": [
+        "scifort_interpolate_delaunay_delaunay_3d"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "simplices",
+        "code",
+        "used_simplices1",
+        "used_simplices2"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_simplices1",
+        "n_simplices2"
+      ],
+      "dimensions": {
+        "n_simplices1": 0,
+        "n_simplices2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "delaunay_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_simplices1": {
+            "argument": "simplices",
+            "axis": 1
+          },
+          "n_simplices2": {
+            "argument": "simplices",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_simplices1": 0,
+          "n_simplices2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "code",
+      "symbols": [
+        "scifort_interpolate_delaunay_delaunay_nd"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/generated/interpolate_delaunay_bridge.f90",
+  "source_sha256": "e42c7f410ce463359c31bfc9fcee3b2502a789b16a31910a6e539499da82eb83"
+}

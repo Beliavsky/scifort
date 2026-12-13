@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_scattered.f90",
+  "native_module": "scifort_interpolate_scattered",
+  "module": "scifort_interpolate_delaunay_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "code",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "delaunay_2d",
+      "target": "delaunay_2d",
+      "description": "Forward native delaunay_2d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ]
+      },
+      "argument_docs": {
+        "x": "planar observation sites",
+        "simplices": "one-based triangle vertices",
+        "used_simplices1": "required native result extent",
+        "used_simplices2": "required native result extent",
+        "code": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9"
+      },
+      "output_capacity": {
+        "simplices": {
+          "sizes": [
+            "used_simplices1",
+            "used_simplices2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "delaunay_3d",
+      "target": "delaunay_3d",
+      "description": "Forward native delaunay_3d.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ]
+      },
+      "argument_docs": {
+        "x": "unique finite sites",
+        "simplices": "one-based tetrahedron vertices",
+        "used_simplices1": "required native result extent",
+        "used_simplices2": "required native result extent",
+        "code": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9"
+      },
+      "output_capacity": {
+        "simplices": {
+          "sizes": [
+            "used_simplices1",
+            "used_simplices2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "delaunay_nd",
+      "target": "delaunay_nd",
+      "description": "Forward native delaunay_nd.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ]
+      },
+      "argument_docs": {
+        "x": "unique finite site coordinates",
+        "simplices": "one-based cell vertices",
+        "used_simplices1": "required native result extent",
+        "used_simplices2": "required native result extent",
+        "code": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9"
+      },
+      "output_capacity": {
+        "simplices": {
+          "sizes": [
+            "used_simplices1",
+            "used_simplices2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_delaunay_bridge.f90"
+}

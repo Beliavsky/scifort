@@ -177,10 +177,14 @@ contains
     ! Extend the existing nearest/linear griddata wrappers with SciPy's
     ! 2-D cubic (Clough-Tocher) method without introducing a circular module
     ! dependency between the triangulation and patch implementations.
-    function griddata_real_vector_ct(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! observation sites, (sites,dimensions)
-        real(dp), intent(in) :: y(:) !! scalar ordinate at each site
-        real(dp), intent(in) :: xi(:,:) !! query points, (queries,dimensions)
+    recursive function griddata_real_vector_ct(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        !! Cubic requires d=2 and at least three sites.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); observed values
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! cubic, linear (default), or nearest
         real(dp), intent(in), optional :: fill_value !! out-of-hull value for cubic/linear
         logical, intent(in), optional :: rescale !! rescale coordinate ranges
@@ -194,10 +198,14 @@ contains
         end if
     end function griddata_real_vector_ct
 
-    function griddata_real_matrix_ct(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! observation sites, (sites,dimensions)
-        real(dp), intent(in) :: y(:,:) !! multichannel ordinates, (sites,channels)
-        real(dp), intent(in) :: xi(:,:) !! query points, (queries,dimensions)
+    recursive function griddata_real_matrix_ct(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        !! Cubic requires d=2 and at least three sites.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (n,c); observed values by channel
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! cubic, linear (default), nearest
         real(dp), intent(in), optional :: fill_value !! convex-hull fill value
         logical, intent(in), optional :: rescale !! rescale coordinate ranges
@@ -222,10 +230,14 @@ contains
         if (present(status)) status=code
     end function griddata_real_matrix_ct
 
-    function griddata_complex_vector_ct(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! observation sites, (sites,dimensions)
-        complex(dp), intent(in) :: y(:) !! complex ordinate at each site
-        real(dp), intent(in) :: xi(:,:) !! query points, (queries,dimensions)
+    recursive function griddata_complex_vector_ct(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        !! Cubic requires d=2 and at least three sites.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); observed values
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! cubic, linear, nearest
         complex(dp), intent(in), optional :: fill_value !! out-of-hull fill
         logical, intent(in), optional :: rescale !! rescale coordinate ranges
@@ -239,10 +251,14 @@ contains
         end if
     end function griddata_complex_vector_ct
 
-    function griddata_complex_matrix_ct(x,y,xi,method,fill_value,rescale,status) result(v)
-        real(dp), intent(in) :: x(:,:) !! scattered data positions
-        complex(dp), intent(in) :: y(:,:) !! multichannel complex ordinates
-        real(dp), intent(in) :: xi(:,:) !! query points
+    recursive function griddata_complex_matrix_ct(x,y,xi,method,fill_value,rescale,status) result(v)
+        !! n = size(x,1) >= 1; d = size(x,2) >= 1; q = size(xi,1) >= 0.
+        !! c = 1 for vector data, or size(y,2) >= 1 for matrix data.
+        !! Nearest permits any d; native linear triangulation requires d=2..5 and n>=d+1.
+        !! Cubic requires d=2 and at least three sites.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); finite observation coordinates
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); observed values by channel
+        real(dp), intent(in) :: xi(:,:) !! shape (q,d); finite query points
         character(len=*), intent(in), optional :: method !! cubic, linear, or nearest
         complex(dp), intent(in), optional :: fill_value !! out-of-hull fill
         logical, intent(in), optional :: rescale !! scale spatial axes

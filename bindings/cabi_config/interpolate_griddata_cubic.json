@@ -1,0 +1,383 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_griddata_cubic_bridge.f90",
+  "module": "scifort_interpolate_griddata_cubic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_griddata_cubic",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_GRIDDATA_CUBIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "real_vector": {
+      "symbol": "scifort_interpolate_griddata_cubic_real_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native griddata_real_vector_ct.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values",
+        "xi": "finite query points",
+        "method": "cubic, linear (default), or nearest",
+        "fill_value": "out-of-hull value for cubic/linear",
+        "rescale": "rescale coordinate ranges",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients",
+        "has_method": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_rescale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "fill_value": "has_fill_value",
+        "rescale": "has_rescale"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "cubic": 2
+        }
+      }
+    },
+    "real_matrix": {
+      "symbol": "scifort_interpolate_griddata_cubic_real_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native griddata_real_matrix_ct.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values by channel",
+        "xi": "finite query points",
+        "method": "cubic, linear (default), nearest",
+        "fill_value": "convex-hull fill value",
+        "rescale": "rescale coordinate ranges",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients",
+        "has_method": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_rescale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "fill_value": "has_fill_value",
+        "rescale": "has_rescale"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "cubic": 2
+        }
+      }
+    },
+    "complex_vector": {
+      "symbol": "scifort_interpolate_griddata_cubic_complex_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native griddata_complex_vector_ct.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values",
+        "xi": "finite query points",
+        "method": "cubic, linear, nearest",
+        "fill_value": "out-of-hull fill",
+        "rescale": "rescale coordinate ranges",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients",
+        "has_method": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_rescale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "fill_value": "has_fill_value",
+        "rescale": "has_rescale"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "cubic": 2
+        }
+      }
+    },
+    "complex_matrix": {
+      "symbol": "scifort_interpolate_griddata_cubic_complex_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xi2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "xi": [
+          "n_xi1",
+          "n_xi2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native griddata_complex_matrix_ct.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed values by channel",
+        "xi": "finite query points",
+        "method": "cubic, linear, or nearest",
+        "fill_value": "out-of-hull fill",
+        "rescale": "scale spatial axes",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "native_code": "native completion; 3 denotes usable unconverged cubic gradients",
+        "has_method": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_rescale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "fill_value": "has_fill_value",
+        "rescale": "has_rescale"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "cubic": 2
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_xi1": "explicit buffer extent",
+    "n_xi2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_griddata_cubic_generated.f90",
+    "header": "include/scifort_generated_interpolate_griddata_cubic.h",
+    "coverage": "bindings/cabi_config/interpolate_griddata_cubic_coverage.json",
+    "shape_documentation": "docs/interpolate_griddata_cubic_shapes.md"
+  }
+}

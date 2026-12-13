@@ -78,62 +78,64 @@ module scifort_interpolate_clough_tocher
 
 contains
 
-    pure logical function core_valid(p) result(ok)
+    recursive pure logical function core_valid(p) result(ok)
         type(ct_core), intent(in) :: p !! triangulated interpolation data
         ok = allocated(p%points) .and. allocated(p%values) .and. allocated(p%grads) .and. &
              allocated(p%triangles) .and. allocated(p%neighbors) .and. &
              allocated(p%controls) .and. allocated(p%bary_map)
     end function core_valid
 
-    pure logical function real_valid(self) result(ok)
+    recursive pure logical function real_valid(self) result(ok)
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
         ok = core_valid(self%core)
     end function real_valid
 
-    pure logical function complex_valid(self) result(ok)
+    recursive pure logical function complex_valid(self) result(ok)
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
         ok = core_valid(self%core)
     end function complex_valid
 
-    pure logical function real_converged(self) result(ok)
+    recursive pure logical function real_converged(self) result(ok)
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
         ok = self%core%converged
     end function real_converged
 
-    pure logical function complex_converged(self) result(ok)
+    recursive pure logical function complex_converged(self) result(ok)
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
         ok = self%core%converged
     end function complex_converged
 
-    pure integer function real_channels(self) result(n)
+    recursive pure integer function real_channels(self) result(n)
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
         n = 0
         if (allocated(self%core%values)) n = size(self%core%values,2)
     end function real_channels
 
-    pure integer function complex_channels(self) result(n)
+    recursive pure integer function complex_channels(self) result(n)
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
         n = 0
         if (allocated(self%core%values)) n = size(self%core%values,2)
     end function complex_channels
 
-    function real_simplices(self) result(tri)
+    recursive function real_simplices(self) result(tri)
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
         integer, allocatable :: tri(:,:)
         allocate(tri(3,0))
         if (self%valid()) tri = self%core%triangles
     end function real_simplices
 
-    function complex_simplices(self) result(tri)
+    recursive function complex_simplices(self) result(tri)
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
         integer, allocatable :: tri(:,:)
         allocate(tri(3,0))
         if (self%valid()) tri = self%core%triangles
     end function complex_simplices
 
-    function real_vector_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) scattered coordinates
-        real(dp), intent(in) :: y(:) !! value at each site
+    recursive function real_vector_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
+        !! n = size(x,1) >= 3; c = 1 for vector data, or size(y,2) >= 1.
+        !! Sites and ordinates must be finite. Code 3 returns a usable unconverged fit.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar observation sites
+        real(dp), intent(in) :: y(:) !! shape (n); observed values
         logical, intent(in), optional :: rescale !! rescale axes to comparable ranges
         real(dp), intent(in), optional :: fill_value !! out-of-hull fill, default NaN
         real(dp), intent(in), optional :: tol !! iteration tolerance, default 1e-6
@@ -143,9 +145,11 @@ contains
         out = real_matrix_constructor(x,reshape(y,[size(y),1]),rescale,fill_value,tol,maxiter,status)
     end function real_vector_constructor
 
-    function real_matrix_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) scattered coordinates
-        real(dp), intent(in) :: y(:,:) !! (sites,channels)
+    recursive function real_matrix_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
+        !! n = size(x,1) >= 3; c = 1 for vector data, or size(y,2) >= 1.
+        !! Sites and ordinates must be finite. Code 3 returns a usable unconverged fit.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar observation sites
+        real(dp), intent(in) :: y(:,:) !! shape (n,c); observed values by channel
         logical, intent(in), optional :: rescale !! rescale axes to comparable ranges
         real(dp), intent(in), optional :: fill_value !! out-of-hull fill, default NaN
         real(dp), intent(in), optional :: tol !! convergence tolerance, default 1e-6
@@ -158,9 +162,11 @@ contains
         if (present(status)) status=code
     end function real_matrix_constructor
 
-    function complex_vector_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) coordinates
-        complex(dp), intent(in) :: y(:) !! site ordinates
+    recursive function complex_vector_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
+        !! n = size(x,1) >= 3; c = 1 for vector data, or size(y,2) >= 1.
+        !! Sites and ordinates must be finite. Code 3 returns a usable unconverged fit.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar observation sites
+        complex(dp), intent(in) :: y(:) !! shape (n); observed values
         logical, intent(in), optional :: rescale !! rescale axes
         complex(dp), intent(in), optional :: fill_value !! out-of-hull fill
         real(dp), intent(in), optional :: tol !! convergence tolerance
@@ -170,9 +176,11 @@ contains
         out=complex_matrix_constructor(x,reshape(y,[size(y),1]),rescale,fill_value,tol,maxiter,status)
     end function complex_vector_constructor
 
-    function complex_matrix_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
-        real(dp), intent(in) :: x(:,:) !! (sites,2) coordinates
-        complex(dp), intent(in) :: y(:,:) !! (sites,channels)
+    recursive function complex_matrix_constructor(x,y,rescale,fill_value,tol,maxiter,status) result(out)
+        !! n = size(x,1) >= 3; c = 1 for vector data, or size(y,2) >= 1.
+        !! Sites and ordinates must be finite. Code 3 returns a usable unconverged fit.
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); planar observation sites
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); observed values by channel
         logical, intent(in), optional :: rescale !! rescale axes
         complex(dp), intent(in), optional :: fill_value !! out-of-hull fill
         real(dp), intent(in), optional :: tol !! convergence tolerance
@@ -185,10 +193,12 @@ contains
         if (present(status)) status=code
     end function complex_matrix_constructor
 
-    subroutine initialize(p,x,y,rescale,tol,maxiter,code)
+    recursive subroutine initialize(p,x,y,rescale,tol,maxiter,code)
+        !! n = size(x,1) >= 3; c = size(y,2) >= 1.
+        !! Sites and ordinates are finite; code 3 leaves a valid fit with converged=false.
         type(ct_core), intent(out) :: p !! initialized Clough-Tocher core
-        real(dp), intent(in) :: x(:,:) !! input sites, (n,2)
-        complex(dp), intent(in) :: y(:,:) !! complex site ordinates (n,channels)
+        real(dp), intent(in) :: x(:,:) !! shape (n,2); finite planar sites
+        complex(dp), intent(in) :: y(:,:) !! shape (n,c); finite values by channel
         logical, intent(in), optional :: rescale !! normalize coordinates
         real(dp), intent(in), optional :: tol !! gradient relative/absolute convergence
         integer, intent(in), optional :: maxiter !! iteration limit
@@ -251,7 +261,7 @@ contains
         end if
     end subroutine initialize
 
-    subroutine reset(p)
+    recursive subroutine reset(p)
         type(ct_core), intent(inout) :: p !! interpolator to invalidate on error
         if (allocated(p%points)) deallocate(p%points)
         if (allocated(p%values)) deallocate(p%values)
@@ -268,7 +278,8 @@ contains
     ! Edge sort allows mesh adjacency and per-vertex neighbors to be built in
     ! O(ntri log(ntri)) without quadratic per-site scratch arrays.
     recursive subroutine sort_edges(edges,left,right)
-        integer, intent(inout) :: edges(:,:) !! 4 x nedge [endpoint1,endpoint2,triangle,opposite]
+        !! n = size(edges,2) >= 0. For left < right, 1 <= left <= right <= n.
+        integer, intent(inout) :: edges(:,:) !! shape (4,n); endpoints, triangle and opposite-vertex records
         integer, intent(in) :: left !! first sorted column
         integer, intent(in) :: right !! last sorted column
         integer :: i,j,m,tmp(4),pivot(2)
@@ -298,13 +309,13 @@ contains
         if (i<right) call sort_edges(edges,i,right)
     end subroutine sort_edges
 
-    pure logical function less_edge(a,b) result(less)
+    recursive pure logical function less_edge(a,b) result(less)
         integer, intent(in) :: a(2) !! first edge endpoints
         integer, intent(in) :: b(2) !! second edge endpoints
         less=(a(1)<b(1)) .or. (a(1)==b(1) .and. a(2)<b(2))
     end function less_edge
 
-    subroutine build_topology(p,code)
+    recursive subroutine build_topology(p,code)
         type(ct_core), intent(inout) :: p !! core with triangulation, augmented with neighboring triangles
         integer, intent(out) :: code !! zero if manifold triangulation and valid edge list
         integer, allocatable :: edges(:,:),degree(:)
@@ -347,7 +358,7 @@ contains
         code=ct_status_success
     end subroutine build_topology
 
-    subroutine estimate_gradients(p,tol,maxiter,converged,code)
+    recursive subroutine estimate_gradients(p,tol,maxiter,converged,code)
         type(ct_core), intent(inout) :: p !! stores estimated vertex gradients
         real(dp), intent(in) :: tol !! convergence threshold
         integer, intent(in) :: maxiter !! maximum Gauss-Seidel passes
@@ -449,7 +460,8 @@ contains
     end subroutine estimate_gradients
 
     recursive subroutine sort_pairs(pairs,left,right)
-        integer, intent(inout) :: pairs(:,:) !! sorted endpoint pair columns
+        !! n = size(pairs,2) >= 0. For left < right, 1 <= left <= right <= n.
+        integer, intent(inout) :: pairs(:,:) !! shape (2,n); endpoint pairs by column
         integer, intent(in) :: left !! lower column
         integer, intent(in) :: right !! upper column
         integer :: i,j,m,tmp(2),pivot(2)
@@ -479,14 +491,14 @@ contains
         if (i<right) call sort_pairs(pairs,i,right)
     end subroutine sort_pairs
 
-    pure real(dp) function orient(a,b,c) result(o)
+    recursive pure real(dp) function orient(a,b,c) result(o)
         real(dp), intent(in) :: a(2) !! first vertex
         real(dp), intent(in) :: b(2) !! second vertex
         real(dp), intent(in) :: c(2) !! third vertex
         o=(b(1)-a(1))*(c(2)-a(2))-(b(2)-a(2))*(c(1)-a(1))
     end function orient
 
-    pure function barycentric(p,a,b,c) result(w)
+    recursive pure function barycentric(p,a,b,c) result(w)
         real(dp), intent(in) :: p(2) !! query
         real(dp), intent(in) :: a(2) !! vertex 1
         real(dp), intent(in) :: b(2) !! vertex 2
@@ -502,7 +514,7 @@ contains
     ! This removes all of the neighbor-centroid and vertex-gradient work from
     ! individual queries. The 19 coefficients are the nonzero basis terms on
     ! the three Clough-Tocher subtriangles (one barycentric component vanishes).
-    subroutine prepare_patches(p)
+    recursive subroutine prepare_patches(p)
         type(ct_core), intent(inout) :: p !! converged (or usable) gradient interpolation core
         real(dp) :: a(2),b(2),c(2),det
         integer :: t,v(3),j
@@ -527,7 +539,7 @@ contains
         end do
     end subroutine prepare_patches
 
-    pure function patch_weights(b) result(w)
+    recursive pure function patch_weights(b) result(w)
         real(dp), intent(in) :: b(3) !! triangle barycentric coordinates
         real(dp) :: w(19),u(4),m
         m=minval(b)
@@ -546,7 +558,7 @@ contains
     ! many bins, in which case the exact linear search is retained instead.
     ! Triangle ids within each bin remain increasing, preserving the original
     ! deterministic choice on shared edges.
-    subroutine build_spatial_index(p)
+    recursive subroutine build_spatial_index(p)
         type(ct_core), intent(inout) :: p !! core with triangulation and vertices
         integer, allocatable :: counts(:),cursor(:)
         integer :: nt,nx,ny,ncell,t,j,i,v(3),lo(2),hi(2),cell,entries
@@ -601,7 +613,7 @@ contains
         p%bin_shape=[nx,ny]
     end subroutine build_spatial_index
 
-    pure function triangle_barycentric(p,t,q) result(b)
+    recursive pure function triangle_barycentric(p,t,q) result(b)
         type(ct_core), intent(in) :: p !! core with vertices
         integer, intent(in) :: t !! triangle index
         real(dp), intent(in) :: q(2) !! normalized query
@@ -611,7 +623,7 @@ contains
         b=barycentric(q,p%points(v(1),:),p%points(v(2),:),p%points(v(3),:))
     end function triangle_barycentric
 
-    subroutine locate_triangle(p,q,t,b)
+    recursive subroutine locate_triangle(p,q,t,b)
         type(ct_core), intent(in) :: p !! indexed triangulation
         real(dp), intent(in) :: q(2) !! normalized query
         integer, intent(out) :: t !! triangle id or zero outside the convex hull
@@ -648,9 +660,10 @@ contains
         end if
     end subroutine locate_triangle
 
-    function evaluate_core(p,x,status) result(out)
+    recursive function evaluate_core(p,x,status) result(out)
+        !! A valid fit has c = size(p%values,2) channels; output has c entries on success.
         type(ct_core), intent(in) :: p !! constructed interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates, length 2
+        real(dp), intent(in) :: x(:) !! shape (2); finite planar query coordinates
         integer, intent(out) :: status !! success or malformed query
         complex(dp), allocatable :: out(:)
         real(dp) :: q(2),b(3),weights(19)
@@ -672,7 +685,7 @@ contains
         end do
     end function evaluate_core
 
-    subroutine make_patch_controls(p,t,channel,c)
+    recursive subroutine make_patch_controls(p,t,channel,c)
         type(ct_core), intent(in) :: p !! triangulation, gradients, ordinates
         integer, intent(in) :: t !! selected triangle
         integer, intent(in) :: channel !! output column
@@ -743,9 +756,11 @@ contains
            c1002,c0102,c0012,c1101,c1011,c0111]
     end subroutine make_patch_controls
 
-    function evaluate_many(p,x,status) result(out)
+    recursive function evaluate_many(p,x,status) result(out)
+        !! q = size(x,1) >= 0; c = size(p%values,2) for a valid fit.
+        !! The output has shape (q,c) on success.
         type(ct_core), intent(in) :: p !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (query,2)
+        real(dp), intent(in) :: x(:,:) !! shape (q,2); finite planar query points
         integer, intent(out) :: status !! status code
         complex(dp), allocatable :: out(:,:),tmp(:)
         integer :: i,code
@@ -765,9 +780,11 @@ contains
         end do
     end function evaluate_many
 
-    function real_one(self,x,status) result(out)
+    recursive function real_one(self,x,status) result(out)
+        !! c = self%channels() for a valid interpolator.
+        !! Point evaluation returns c channels; value selects channel 1..c.
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
-        real(dp), intent(in) :: x(:) !! position, length 2
+        real(dp), intent(in) :: x(:) !! shape (2); finite planar query coordinates
         integer, intent(out), optional :: status !! status code
         real(dp), allocatable :: out(:)
         complex(dp), allocatable :: tmp(:)
@@ -777,9 +794,11 @@ contains
         if (present(status)) status=code
     end function real_one
 
-    function real_many(self,x,status) result(out)
+    recursive function real_many(self,x,status) result(out)
+        !! c = self%channels() for a valid interpolator.
+        !! q = size(x,1) >= 0; evaluation returns shape (q,c).
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
-        real(dp), intent(in) :: x(:,:) !! query array, (query,2)
+        real(dp), intent(in) :: x(:,:) !! shape (q,2); finite planar query points
         integer, intent(out), optional :: status !! status code
         real(dp), allocatable :: out(:,:)
         complex(dp), allocatable :: tmp(:,:)
@@ -789,9 +808,11 @@ contains
         if (present(status)) status=code
     end function real_many
 
-    function complex_one(self,x,status) result(out)
+    recursive function complex_one(self,x,status) result(out)
+        !! c = self%channels() for a valid interpolator.
+        !! Point evaluation returns c channels; value selects channel 1..c.
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
-        real(dp), intent(in) :: x(:) !! query location, length 2
+        real(dp), intent(in) :: x(:) !! shape (2); finite planar query coordinates
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: out(:)
         integer :: code
@@ -799,9 +820,11 @@ contains
         if (present(status)) status=code
     end function complex_one
 
-    function complex_many(self,x,status) result(out)
+    recursive function complex_many(self,x,status) result(out)
+        !! c = self%channels() for a valid interpolator.
+        !! q = size(x,1) >= 0; evaluation returns shape (q,c).
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries,2)
+        real(dp), intent(in) :: x(:,:) !! shape (q,2); finite planar query points
         integer, intent(out), optional :: status !! status code
         complex(dp), allocatable :: out(:,:)
         integer :: code
@@ -809,9 +832,11 @@ contains
         if (present(status)) status=code
     end function complex_many
 
-    function real_value(self,x,channel,status) result(out)
+    recursive function real_value(self,x,channel,status) result(out)
+        !! c = self%channels() for a valid interpolator.
+        !! Point evaluation returns c channels; value selects channel 1..c.
         class(clough_tocher_2d_interpolator_type), intent(in) :: self !! real interpolator
-        real(dp), intent(in) :: x(:) !! query, (2)
+        real(dp), intent(in) :: x(:) !! shape (2); finite planar query coordinates
         integer, intent(in), optional :: channel !! output channel, default 1
         integer, intent(out), optional :: status !! status code
         real(dp) :: out
@@ -826,9 +851,11 @@ contains
         if (present(status)) status=code
     end function real_value
 
-    function complex_value(self,x,channel,status) result(out)
+    recursive function complex_value(self,x,channel,status) result(out)
+        !! c = self%channels() for a valid interpolator.
+        !! Point evaluation returns c channels; value selects channel 1..c.
         class(complex_clough_tocher_2d_interpolator_type), intent(in) :: self !! complex interpolator
-        real(dp), intent(in) :: x(:) !! query, (2)
+        real(dp), intent(in) :: x(:) !! shape (2); finite planar query coordinates
         integer, intent(in), optional :: channel !! output channel, default 1
         integer, intent(out), optional :: status !! status code
         complex(dp) :: out

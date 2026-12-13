@@ -1,5 +1,11 @@
 # SciFort Python interface
 
+Owned [scattered interpolation and triangulation](../../docs/interpolate_scattered_c_api.md)
+interfaces cover real/complex nearest, linear and Clough-Tocher fits, supplied
+simplices, native Delaunay triangulation and nearest/linear/cubic griddata.
+`lib.interpolate` preserves query/channel shapes and exposes nonconverged
+Clough-Tocher completion diagnostics.
+
 `lib.interpolate.rbf_interpolator(sites, data, **options)` creates an owned
 real or complex native RBF fit. The facade preserves trailing data-channel and
 query-batch shapes; generated groups expose scalar and batched evaluation with

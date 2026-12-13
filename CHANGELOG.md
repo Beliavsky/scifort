@@ -1,3 +1,19 @@
+## 2026-12-13 - Generated scattered interpolation and triangulation interfaces
+
+- Add 63 generated C/Python entry points: real/complex nearest, linear and
+  Clough-Tocher constructors and methods; ordinary and cubic-enabled griddata
+  overloads; and native 2D, 3D and rank-generic Delaunay triangulation.
+- Add owned Python interpolation conveniences, copied zero-based simplex rows,
+  supplied higher-dimensional tessellations and preserved query/channel shapes.
+  Preserve usable nonconverged Clough-Tocher fits with separate native completion
+  diagnostics; failed construction retains existing owners.
+- Document native assumed-shape constraints throughout the scattered and
+  Clough-Tocher modules, plus the selected griddata dispatchers, and mark their
+  call paths recursive for independent concurrent calls.
+- Guard direct planar Delaunay calls against wrong shapes, too few sites and
+  nonfinite coordinates before geometry allocation. Add native and foreign
+  interface regressions, including C11/C++11 clients and native/SciPy comparisons.
+
 ## 2026-12-13 - Reuse shared owned-type provider inspection
 
 - Parse each distinct owned-type provider path/content once within a review,

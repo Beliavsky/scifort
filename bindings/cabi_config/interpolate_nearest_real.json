@@ -1,0 +1,340 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_nearest_real_bridge.f90",
+  "module": "scifort_interpolate_nearest_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_nearest_real",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_NEAREST_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_vector": {
+      "symbol": "scifort_interpolate_nearest_real_from_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_vector_constructor.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "observed site values",
+        "rescale": "rescale each coordinate to unit range",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_rescale": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rescale": "has_rescale"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_matrix": {
+      "symbol": "scifort_interpolate_nearest_real_from_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_matrix_constructor.",
+      "argument_docs": {
+        "x": "finite observation coordinates",
+        "y": "values by channel",
+        "rescale": "normalize coordinate axes",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_rescale": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rescale": "has_rescale"
+      },
+      "logical_inputs": {
+        "rescale": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_nearest_real_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_valid.",
+      "argument_docs": {
+        "self": "interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_channels": {
+      "symbol": "scifort_interpolate_nearest_real_get_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_channels.",
+      "argument_docs": {
+        "self": "interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "get_dimensions": {
+      "symbol": "scifort_interpolate_nearest_real_get_dimensions",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_dimensions.",
+      "argument_docs": {
+        "self": "interpolator",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "value": {
+      "symbol": "scifort_interpolate_nearest_real_value",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_value.",
+      "argument_docs": {
+        "self": "interpolator",
+        "x": "query coordinates",
+        "channel": "output channel; default 1",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_channel": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "channel": "has_channel"
+      }
+    },
+    "evaluate_one": {
+      "symbol": "scifort_interpolate_nearest_real_evaluate_one",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_one.",
+      "argument_docs": {
+        "self": "interpolator",
+        "x": "query coordinates",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      }
+    },
+    "evaluate_many": {
+      "symbol": "scifort_interpolate_nearest_real_evaluate_many",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native nearest_real_many.",
+      "argument_docs": {
+        "self": "interpolator",
+        "x": "query points by row",
+        "status": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_nearest_real_generated.f90",
+    "header": "include/scifort_generated_interpolate_nearest_real.h",
+    "coverage": "bindings/cabi_config/interpolate_nearest_real_coverage.json",
+    "shape_documentation": "docs/interpolate_nearest_real_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_scattered_ownership.json"
+  ]
+}

@@ -1,3 +1,21 @@
+## Scattered interpolation foreign interfaces (2026-12-13)
+
+The reviewed forwarding/C/Python configuration, generated transports, Python
+facades, shape documentation and regression tests are original MIT code. Native
+nearest/linear/Delaunay and Clough-Tocher implementations retain their existing
+provenance and notices. No external implementation is imported or translated.
+The native edits document shape contracts, add recursive attributes, and reject
+malformed/nonfinite public planar Delaunay inputs before geometry allocation.
+Existing numerical formulas, triangulation logic and convergence rules remain
+unchanged. The generator's per-review provider-parse reuse is project-independent;
+all interpolation names, status/completion codes and index policies are configured
+or implemented in the consuming SciFort integration layer.
+
+Installed SciPy interpolators and griddata are black-box numerical references.
+Independent tests additionally use affine reproduction, unit-simplex geometry,
+site-value recovery, transactional replacement and the existing native programs.
+No SciPy or Qhull source is copied.
+
 ## RBF interpolation foreign interfaces (2026-12-13)
 
 The reviewed ownership/forwarding configuration, generated C/Python adapters,

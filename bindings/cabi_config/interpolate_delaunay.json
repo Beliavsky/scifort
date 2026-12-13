@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_delaunay_bridge.f90",
+  "module": "scifort_interpolate_delaunay_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_delaunay",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_DELAUNAY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "delaunay_2d": {
+      "symbol": "scifort_interpolate_delaunay_delaunay_2d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_simplices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_simplices2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ]
+      },
+      "status_argument": "code",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native delaunay_2d.",
+      "argument_docs": {
+        "x": "planar observation sites",
+        "simplices": "one-based triangle vertices",
+        "used_simplices1": "required native result extent",
+        "used_simplices2": "required native result extent",
+        "code": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9"
+      }
+    },
+    "delaunay_3d": {
+      "symbol": "scifort_interpolate_delaunay_delaunay_3d",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_simplices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_simplices2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ]
+      },
+      "status_argument": "code",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native delaunay_3d.",
+      "argument_docs": {
+        "x": "unique finite sites",
+        "simplices": "one-based tetrahedron vertices",
+        "used_simplices1": "required native result extent",
+        "used_simplices2": "required native result extent",
+        "code": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9"
+      }
+    },
+    "delaunay_nd": {
+      "symbol": "scifort_interpolate_delaunay_delaunay_nd",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_simplices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_simplices2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "simplices": [
+          "n_simplices1",
+          "n_simplices2"
+        ]
+      },
+      "status_argument": "code",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native delaunay_nd.",
+      "argument_docs": {
+        "x": "unique finite site coordinates",
+        "simplices": "one-based cell vertices",
+        "used_simplices1": "required native result extent",
+        "used_simplices2": "required native result extent",
+        "code": "zero success; invalid native input/fit 1; degenerate geometry 2; allocation 8; transport/capacity 9"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_simplices1": "explicit buffer extent",
+    "n_simplices2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_delaunay_generated.f90",
+    "header": "include/scifort_generated_interpolate_delaunay.h",
+    "coverage": "bindings/cabi_config/interpolate_delaunay_coverage.json",
+    "shape_documentation": "docs/interpolate_delaunay_shapes.md"
+  }
+}

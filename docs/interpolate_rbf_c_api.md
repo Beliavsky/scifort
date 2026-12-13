@@ -48,8 +48,8 @@ can execute concurrently. Returned arrays are copies.
 | `interpolate_rbf_complex` | The same operations with complex observations/results |
 | `interpolate_scattered_ownership` | Create/destroy pairs for real/complex RBF, nearest, linear and Clough-Tocher owners |
 
-Only the RBF methods are wired in this increment; factories for the remaining
-interpolator types prepare ownership for their subsequent method interfaces.
+Nearest, linear and Clough-Tocher owner methods are described in the
+[scattered interpolation guide](interpolate_scattered_c_api.md).
 
 C clients include the [real](../include/scifort_generated_interpolate_rbf_real.h),
 [complex](../include/scifort_generated_interpolate_rbf_complex.h), and
