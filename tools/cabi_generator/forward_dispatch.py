@@ -20,7 +20,9 @@ def prepare(policy,args):
     if first in fixed or native[first]['optional']:
         raise ValueError('dispatch first array must have a required, varying rank')
     options=[a['name'] for a in args if a['optional'] and (a.get('rank') or a.get('assumed_rank'))]
-    limit=6 if policy.get('coupled_arrays') else 4
+    limit=policy.get('optional_array_limit',6 if policy.get('coupled_arrays') else 4)
+    if type(limit) is not int or not 1<=limit<=6:
+        raise ValueError('optional_array_limit must be a reviewed integer in 1..6')
     if len(options)>limit:
         raise ValueError('optional rank dispatch exceeds its reviewed optional-array limit')
     return set(optional),fixed

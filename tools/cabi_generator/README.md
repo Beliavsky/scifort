@@ -390,8 +390,12 @@ Native calls grow with the shared interval and bounded presence combinations,
 rather than the Cartesian product of both rank intervals. Descriptors stay
 inside Fortran. The existing `omit_internal_implementations` opt-in is required
 for every public wrapper containing this helper. Coupled dispatch allows up to
-six optional array arguments in total; the previous limit of four remains for
-other optional rank policies. Additional fixed-rank optional arrays, including
+six optional array arguments in total; other optional rank policies default to
+four. A consuming configuration can explicitly review a different ceiling with
+`"optional_array_limit": 6` inside `rank_dispatch`. The value must be an integer
+in 1..6 and must cover every optional array argument, including fixed-rank
+vectors. This only controls policy acceptance; it does not change generated
+calls for an already accepted configuration. Additional optional arrays, including
 decoded `character_array_inputs`, retain their individual presence semantics.
 
 `test_coupled_rank_dispatch` compiles checked/optimized C11/C++11/Python clients.

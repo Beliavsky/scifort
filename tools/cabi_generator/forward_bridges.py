@@ -214,7 +214,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     dispatch_independent={}
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
-        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks','independent_arrays','coupled_arrays'}!={'arrays','minimum_rank','maximum_rank'}
+        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks','independent_arrays','coupled_arrays','optional_array_limit'}!={'arrays','minimum_rank','maximum_rank'}
                 or not isinstance(dispatch['arrays'],dict) or set(dispatch['arrays'])!=assumed or not assumed
                 or type(dispatch['minimum_rank']) is not int or type(dispatch['maximum_rank']) is not int
                 or not 0<=dispatch['minimum_rank']<=dispatch['maximum_rank']<=15 or 'ranks' in entry):
@@ -231,7 +231,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if set(shape_names)&{a['name'] for a in args}:raise ValueError('dispatch shape names must be new arguments')
         if config['status_argument'] in shape_names:raise ValueError('dispatch shapes must not shadow status')
         if isinstance(node,F.Function_Subprogram):raise ValueError('rank_dispatch currently requires a subroutine')
-        if 'optional_arrays' in dispatch or 'fixed_ranks' in dispatch:
+        if 'optional_arrays' in dispatch or 'fixed_ranks' in dispatch or 'optional_array_limit' in dispatch:
             dispatch_optional,dispatch_fixed=forward_dispatch.prepare(dispatch,args)
         dispatch_independent=forward_independent_ranks.prepare(dispatch,args)
     ranks=entry.get('ranks',{})

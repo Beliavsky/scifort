@@ -1,3 +1,10 @@
+## 2026-12-12 - Reviewed optional-array ceilings
+
+- Allow an explicit `rank_dispatch.optional_array_limit` in 1..6 for wide
+  filtering signatures with one independent stencil, retaining existing default
+  ceilings and generated calls for accepted configurations.
+- Check opt-in wide forwarding and reject invalid or insufficient ceilings.
+
 ## 2026-12-12 - Generated packed runtime-array callbacks
 
 - Adapt reviewed mixed array/scalar/status callbacks through the existing

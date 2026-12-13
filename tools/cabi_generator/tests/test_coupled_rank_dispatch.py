@@ -107,6 +107,17 @@ class CoupledRankTests(unittest.TestCase):
         self.assertLess(text.count('call fb_native_wide'),150)
         self.assertIn('fb_group_rank',text)
         original=copy.deepcopy(self.bridge)
+        # Wide consumers may explicitly review up to six optional arrays even
+        # when there is only one independently ranked member.
+        self.bridge['entries'][1]['rank_dispatch'].pop('coupled_arrays')
+        self.bridge['entries'][1]['rank_dispatch']['optional_array_limit']=6
+        self.emit()
+        self.bridge=copy.deepcopy(original)
+        for limit in (None,True,0,7,2):
+            self.bridge=copy.deepcopy(original)
+            self.bridge['entries'][1]['rank_dispatch']['optional_array_limit']=limit
+            with self.assertRaises(ValueError):self.emit()
+        self.bridge=copy.deepcopy(original)
         for rule in (None,{},dict(x='mask'),dict(structure='x'),dict(mask='mask'),
                      dict(structure='missing'),dict(missing='mask'),dict(structure=True),
                      dict(structure='structure')):
