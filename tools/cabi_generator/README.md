@@ -57,8 +57,8 @@ callback result lengths, protected outputs on failure and concurrent calls.
 
 ## Independently ranked arrays
 
-A `rank_dispatch` policy may select one additional required numeric array with
-an independent rank interval:
+A `rank_dispatch` policy may select one additional array with an independent
+rank interval:
 
 ```json
 "rank_dispatch": {
@@ -71,11 +71,16 @@ an independent rank interval:
 ```
 
 The first array still defines the base rank. The independent array cannot be
-the first array, optional, logical, fixed-rank or offset-ranked. It must be a
-required numeric input or output; native `contiguous`/`target` attributes are
-permitted. Every shape vector, rank interval and buffer product is validated
-before pointer association. Empty extents and rank-zero scalars retain the
-existing transport rules; native mathematical restrictions still apply.
+the first array, fixed-rank or offset-ranked. It may be a required numeric input
+or output, or a required/optional default-logical input with reviewed
+`logical_array_inputs` conversion. Optional numeric inputs are also supported.
+Optional members must appear in `optional_arrays`; optional independent outputs
+are rejected. Native `contiguous`/`target` attributes are permitted. Every present
+shape vector, rank interval and buffer product is validated before pointer
+association. An absent independent member is omitted from the native call,
+without interpreting its shape vector or constructing its descriptor. Empty
+extents and rank-zero scalars retain the existing transport rules; native
+mathematical restrictions still apply.
 
 Generated internal Fortran helpers forward the related arrays as assumed-rank
 arguments and select the independent rank separately. Native call sites grow
@@ -101,8 +106,11 @@ C++11 and Python clients. It exercises all 240 combinations of source ranks
 0..15 and destination ranks 0..14, related derivative ranks, optional inputs,
 empty arrays, invalid ranks/products, protected complex outputs, concurrency,
 bounded generated call counts and strict public-interface parsing/line spans.
+`test_forward_logical_rank_inputs.py` additionally exercises all 256 rank pairs
+for optional independent logical and real inputs alongside a required logical
+input, plus absent inputs with deliberately invalid ignored shape vectors.
 
-## Required logical array inputs
+## Logical array inputs
 
 A forwarding entry can review a fixed-rank default-logical input with
 `logical_array_inputs`, for example:
@@ -122,13 +130,33 @@ The usual C manifest configures dimensions and integer buffers, and the Python
 raw method accepts encoded integer arrays. Language conveniences may convert
 boolean masks in their consuming project's layer.
 
-This protocol requires read-only, required, assumed-shape logical arrays of
-fixed rank 1 through 15. Optional logical arrays, runtime-rank dispatch,
-polymorphic inputs, and argument aliases are rejected. Scalar logical mappings
-and existing logical-output policies retain their existing contracts.
+Fixed-rank inputs require read-only, required assumed-shape arrays of rank 1
+through 15. The same policy also supports reviewed `rank_dispatch` members at
+ranks 0 through 15, including optional runtime-rank inputs listed in
+`rank_dispatch.optional_arrays`. Their flat integer transports are decoded into
+local logical targets and remapped to native ranks without `c_f_pointer`.
+Absent optional inputs remain absent and their shape vectors are ignored.
+Fixed-rank optional logical inputs, polymorphic inputs and argument aliases
+remain unsupported. Scalar logical mappings retain their existing contracts.
 `test_forward_logical_inputs.py` checks policy rejection, ranks 1/3/15 compilation,
 checked/optimized C11/C++11/Python clients, empty arrays, invalid encodings,
 protected complex outputs, layouts and concurrent calls.
+
+`test_forward_logical_rank_inputs.py` covers related-rank required/optional
+logical inputs at all ranks 0..15, empty extents, invalid encodings, protected
+logical results, concurrency and independent optional logical/real input ranks.
+It also checks success-only required/promoted scalar publication. The compiled
+checks use GNU Fortran/GCC/G++ 17.0.0 20261129 (experimental), with checked flags
+`-O0 -g -fcheck=all -fbacktrace -ftrapv` and optimized `-O3`; both profiles use
+`-std=f2018 -fimplicit-none -Werror=implicit-interface`. Strict C11/C++11 clients
+and generated Python clients use the same libraries.
+
+Run the focused generator tests with CMD:
+
+```bat
+set PYTHONPATH=tools\cabi_generator;tools\cabi_generator\tests
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_logical_rank_inputs.LogicalRankInputTests test_independent_rank_dispatch.IndependentRankTests test_optional_rank_dispatch.OptionalRankDispatchTests -v
+```
 
 ## Required scalar preconditions
 
@@ -179,8 +207,10 @@ Rank dispatch also accepts required default-logical output buffers. Review an
 `initialize_inout` reason when adapting a native logical inout buffer to a fresh
 output. It is initialized to `.false.`. Configure the C manifest's existing
 `logical_outputs` integer mapping, allocation error status and reviewed
-`native_array_attributes`. Logical inputs and optional logical runtime buffers
-are rejected by this initial protocol.
+`native_array_attributes`. Runtime logical inputs require explicit
+`logical_array_inputs` encodings; optional runtime inputs additionally require
+the ordinary reviewed presence policy. Optional logical runtime outputs remain
+unsupported.
 
 The generated Fortran uses contiguous rank-one pointer remapping for logical
 views, including scalar rank zero and empty extents. It never exposes default
@@ -1129,8 +1159,9 @@ arguments to distinct C-int values, for example
 local Fortran logical and encodes the result into a caller-owned C `int` output.
 Neither Fortran logical layout nor C/C++ bool representation crosses the ABI.
 Generated Python methods return bool for scalars and NumPy boolean arrays for
-assumed-shape ranks one through fifteen. Other logical kinds, INOUT, logical
-inputs with array rank and allocatable logical native outputs remain unsupported.
+assumed-shape ranks one through fifteen. Other logical kinds, INOUT,
+logical-array inputs without forwarding conversion, and allocatable logical
+native outputs remain unsupported.
 
 Array outputs use reviewed `shapes`, ordinary explicit C-int element buffers and
 local native logical stages. Supply positive `output_error_status` for stage
@@ -1139,13 +1170,23 @@ before native execution; a count above the default/C integer maximum returns
 `invalid_status`. Empty extents are permitted when the configured minima allow
 them. Presence-controlled arrays use the existing `optional_outputs` protocol;
 promoted optional arrays use `required_optional_outputs`. Required/promoted
-stages publish native failure metadata, so the reviewed native procedure must
+stages publish native failure metadata by default, so the reviewed native procedure must
 define every element on every return path. Optional stages publish only on
 native success. Caller-provided Python `out` arrays hold the mapped C integers;
 the result object contains separate decoded boolean arrays. No Fortran logical
 layout or C/C++ bool layout is assumed.
 
-Required outputs and `required_optional_outputs` retain native failure metadata;
+For a required or promoted result defined only on native success, add
+`"publish_on_error": false` to that result's mapping, for example
+`{"mask": {"false": 0, "true": 1, "publish_on_error": false}}`.
+The C adapter then reads and publishes that native logical stage only on status
+zero, preserving the caller's integer buffer on failure. The omitted/default
+policy remains publication of native failure metadata. The field must be a JSON
+boolean and is rejected for presence-controlled optional outputs, which already
+publish only on success. This policy applies to scalars and arrays and is
+recorded in coverage, Python metadata and the C header.
+
+By default, required outputs and `required_optional_outputs` retain native failure metadata;
 the reviewed native procedure must define those outputs on every return path.
 Combining `logical_outputs` with `optional_outputs` preserves absence and publishes
 only on native success; Python returns None for absence/failure. Invalid adapter
@@ -3530,8 +3571,10 @@ descriptor byte strides, then uses local pointers with the selected ranks.
 Column-major views are created within Fortran; no descriptor or C complex layout
 is exported. Empty arrays use local nonempty address placeholders with zero-size
 views. All state is invocation-local. Original native shape, parameter and
-numerical checks remain authoritative. Runtime dispatch currently supports
-required numeric arrays and a common rank in a reviewed interval within 0..15.
+numerical checks remain authoritative. Runtime dispatch supports reviewed numeric
+arrays and default-logical outputs/decoded read-only inputs within 0..15. The
+optional/fixed, rank-offset and independent-rank policies above extend this base
+dispatch without exposing descriptors to C.
 
 Functions with declared scalar or allocated assumed-shape results
 can be forwarded as subroutines with a `result_argument` (default `value`). Array

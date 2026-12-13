@@ -59,6 +59,11 @@ def dtype(info,kind):
     raise ValueError('forwarding supports configured real/complex kind and default integer/logical/character')
 
 
+def view_dtype(info,kind):
+    """Runtime native views retain logical typing after integer transport conversion."""
+    return 'logical' if info.get('_native_logical_input') else dtype(info,kind)
+
+
 def fixed_extents(info):
     """Return only directly declared literal extents; never evaluate expressions."""
     shape=(info.get('shape') or '').replace(' ','').split(',')
@@ -242,8 +247,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             if dispatch:
                 if not a['type'].startswith(('real','complex','integer','logical')):
                     raise ValueError('runtime dispatch requires numeric arrays or logical outputs')
-                if a['type']=='logical' and (a['intent']!='out' or a['optional']):
-                    raise ValueError('runtime logical arrays must be required output buffers')
+                logical_rules=entry.get('logical_array_inputs',{})
+                decoded=(isinstance(logical_rules,dict) and a['name'] in logical_rules and a['intent']=='in')
+                if a['type']=='logical' and not (a['intent']=='out' and not a['optional'] or decoded):
+                    raise ValueError('runtime logical arrays need required outputs or reviewed input encodings')
                 if a['optional'] and a['name'] not in dispatch_optional:
                     raise ValueError('runtime arrays must be required arguments or explicitly reviewed optional arrays')
                 a['runtime_array']=True
@@ -442,7 +449,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines+=['        integer :: '+forward_independent_ranks.variable(n) for n in dispatch_independent]
         for a in args:
             if not a.get('runtime_array'):continue
-            n=a['name'];typ=dtype(a,config['kind_name'])
+            n=a['name'];typ=view_dtype(a,config['kind_name'])
             if typ!='logical':lines+=['        type(c_ptr) :: fb_address_'+n]
             lines+=['        '+typ+', target :: fb_dummy_'+n+'(1)']
             rule=dispatch_independent.get(n,dispatch)
@@ -463,15 +470,19 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 '        if (fb_rank<'+str(dispatch['minimum_rank'])+'.or.fb_rank>'+str(dispatch['maximum_rank'])+') return']
         for n,rule in dispatch_independent.items():
             variable=forward_independent_ranks.variable(n)
-            lines+=['        '+variable+'=size('+dispatch['arrays'][n]+')',
+            checks=['        '+variable+'=size('+dispatch['arrays'][n]+')',
                 '        if ('+variable+'<'+str(rule['minimum_rank'])+'.or.'+variable+'>'+str(rule['maximum_rank'])+') return']
+            if n in dispatch_optional:
+                lines+=['        '+variable+'=-1','        if (present('+n+')) then',
+                        *['    '+s for s in checks],'        end if']
+            else:lines+=checks
         for n,shape in dispatch['arrays'].items():
             shifted=('+'+str(offsets[n]) if offsets.get(n,0)>0 else str(offsets[n]) if offsets.get(n,0)<0 else '')
             expected=(forward_independent_ranks.variable(n) if n in dispatch_independent else
                       str(dispatch_fixed[n]) if n in dispatch_fixed else 'fb_rank'+shifted)
             checks=['        if (size('+shape+')/='+expected+') return',
                     '        if (.not.fb_valid_shape('+shape+',size('+n+'),storage_size(fb_dummy_'+n+')/8)) return']
-            if next(a for a in args if a['name']==n)['type']!='logical':
+            if view_dtype(next(a for a in args if a['name']==n),config['kind_name'])!='logical':
                 checks+=['        fb_dummy_'+n+'=0','        fb_address_'+n+'=c_loc(fb_dummy_'+n+')',
                          '        if (size('+n+')>0) fb_address_'+n+'=c_loc('+n+')']
             if n in dispatch_optional:
@@ -510,9 +521,10 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             for n,shape in dispatch['arrays'].items():
                 if n in dispatch_independent:continue
                 native_rank=forward_dispatch.rank(dispatch,n,rank)
-                if next(a for a in args if a['name']==n)['type']=='logical':
+                if view_dtype(next(a for a in args if a['name']==n),config['kind_name'])=='logical':
                     bounds=','.join('1:'+shape+'('+str(i+1)+')' for i in range(native_rank))
-                    pointer='fb_'+n+'_'+str(native_rank)+('('+bounds+')' if native_rank else '')+' => '+n+('' if native_rank else '(1)')
+                    storage=logical_inputs['actuals'].get(n,n)
+                    pointer='fb_'+n+'_'+str(native_rank)+('('+bounds+')' if native_rank else '')+' => '+storage+('' if native_rank else '(1)')
                 else:
                     pointer='call c_f_pointer(fb_address_'+n+',fb_'+n+'_'+str(native_rank)+(','+shape if native_rank else '')+')'
                 if n in dispatch_optional:
@@ -576,7 +588,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
                 '        end if']
     helpers=(forward_independent_ranks.helper(dispatch,dispatch_independent,args,names,
-                native_actuals,call,dtype,config['kind_name']) if dispatch_independent else [])
+                native_actuals,call,view_dtype,config['kind_name']) if dispatch_independent else [])
     if callbacks['adapters'] or helpers:lines+=['    contains',*callbacks['adapters'],*helpers]
     lines+=['    end subroutine '+name]
     lines=fortran_lines.fold(lines)

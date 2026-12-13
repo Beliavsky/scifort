@@ -8,10 +8,14 @@ def prepare(policy,native_args):
             or set(mapping)-set(native_args)):
         raise ValueError('logical_outputs must name native logical outputs')
     for arg,values in mapping.items():
-        if (not isinstance(values,dict) or set(values)!={'false','true'}
-                or any(type(v) is not int or not -2147483647<=v<=2147483647 for v in values.values())
+        if (not isinstance(values,dict) or set(values)-{'publish_on_error'}!={'false','true'}
+                or any(type(values[k]) is not int or not -2147483647<=values[k]<=2147483647
+                       for k in ('false','true'))
                 or values['false']==values['true']):
             raise ValueError('logical outputs need distinct C int false/true values')
+        if ('publish_on_error' in values and
+                (type(values['publish_on_error']) is not bool or arg in policy.get('optional_outputs',{}))):
+            raise ValueError('publish_on_error must be boolean and applies to required/promoted logical outputs')
         if arg==policy['status_argument'] or arg in policy.get('logical_inputs',{}):
             raise ValueError('logical output conflicts with status or logical input policy')
         for key in ('optional_arrays','allocatable_outputs','state_codecs','opaque_handles',
@@ -48,10 +52,16 @@ def encode(mapping,value):
 
 
 def publish(entry):
-    # Required/promoted outputs retain the native failure metadata contract.
-    return [f'        {arg}='+encode(mapping,local(entry,arg))
-            for arg,mapping in entry['policy'].get('logical_outputs',{}).items()
-            if arg not in entry.get('optional_outputs',{})]
+    # Required/promoted outputs default to the native failure metadata contract.
+    lines=[]
+    for arg,mapping in entry['policy'].get('logical_outputs',{}).items():
+        if arg in entry.get('optional_outputs',{}):continue
+        statement=f'        {arg}='+encode(mapping,local(entry,arg))
+        if mapping.get('publish_on_error',True):lines.append(statement)
+        else:
+            lines += [f"        if ({entry['policy']['status_argument']} == 0_c_int) then",
+                      '    '+statement,'        end if']
+    return lines
 
 
 def has_arrays(policy):

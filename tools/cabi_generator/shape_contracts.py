@@ -203,14 +203,18 @@ def markdown(config, entries):
             lines += [f'`{arg}` has native literal explicit shape `{tuple(extents)}`.',
                       'Matching C extents are checked before native execution; no redundant shape comment is required.', '']
         for arg in entry.get('required_optional_outputs',[]):
+            success_only=not entry['policy'].get('logical_outputs',{}).get(arg,{}).get('publish_on_error',True)
             lines += [f'`{arg}` is optional natively but always required/present through C.',
-                      'Ordinary adapter publication rules apply, including native scalar failure metadata.', '']
+                      ('Publication requires status 0; native failure preserves the caller buffer.' if success_only else
+                       'Ordinary adapter publication rules apply, including native scalar failure metadata.'), '']
         for arg,mapping in entry['policy'].get('logical_outputs',{}).items():
             lines += [f"`{arg}` is a C int logical output: false={mapping['false']}, true={mapping['true']}.",
                       ('Python returns a NumPy boolean array; C buffers contain mapped integers.'
                        if entry['metadata'][arg]['rank'] else 'Python returns bool;')+
                       ' presence-controlled absence or failure returns None.',
-                      'Required/promoted logical outputs retain native failure metadata.', '']
+                      ('Publication requires status 0; native failure preserves the caller buffer.'
+                       if not mapping.get('publish_on_error',True) else
+                       'Required/promoted logical outputs retain native failure metadata.'), '']
         for arg, flag in entry.get('optional_outputs',{}).items():
             lines += [f'`{arg}` is optional natively: C flag `{flag}` is 0 absent or 1 present.',
                       'Its buffer remains valid/full-sized when absent; absence and native failure leave it unchanged.',

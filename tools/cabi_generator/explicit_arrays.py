@@ -1192,7 +1192,12 @@ def emit(entry, index, config):
         record['logical_outputs']=policy['logical_outputs']
         for arg,mapping in policy['logical_outputs'].items():
             header[-3:-3]=[f" * {arg}: C int output, false={mapping['false']}, true={mapping['true']}."]
-        header[-3:-3]=[' * Required logical outputs retain native failure metadata; optional outputs publish only on success.']
+            if not mapping.get('publish_on_error',True):
+                header[-3:-3]=[f' * {arg}: publishes only on status 0; failure preserves the caller buffer.']
+        if any(not m.get('publish_on_error',True) for m in policy['logical_outputs'].values()):
+            header[-3:-3]=[' * Other required logical outputs retain native failure metadata; optional outputs publish only on success.']
+        else:
+            header[-3:-3]=[' * Required logical outputs retain native failure metadata; optional outputs publish only on success.']
         logical_arrays=[a for a in policy['logical_outputs'] if metadata[a]['rank']]
         if logical_arrays:
             record['logical_array_outputs']=logical_arrays

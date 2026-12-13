@@ -1,3 +1,14 @@
+## 2026-12-12 - Rank-dispatched logical-mask interface foundation
+
+- Decode reviewed integer mask buffers into required and optional native logical
+  inputs at ranks 0 through 15, preserving absence and empty-array semantics.
+- Support one independently ranked optional numeric/logical input, validating
+  only present shape vectors and keeping all descriptors inside Fortran.
+- Add opt-in `publish_on_error: false` for required/promoted logical outputs;
+  preserve caller buffers on failure without changing existing metadata defaults.
+- Add checked/optimized logical-mask, rank-pair, presence, encoding, buffer,
+  concurrency and strict C11/C++11/Python checks for the next image API batch.
+
 ## 2026-12-12 - Generated N-dimensional spline interfaces
 
 - Generate all 65 native numerical overloads plus shared plan creation/release,
