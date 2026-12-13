@@ -1,3 +1,13 @@
+## 2026-12-12 - Generated string-vector enum inputs
+
+- Decode reviewed integer enum vectors into native fixed/assumed-length string
+  inputs using invocation-local storage, with no character descriptors in C.
+- Preserve optional absence and present-empty vectors alongside numeric rank
+  dispatch, rejecting unknown codes before the native numerical call.
+- Check ranks 1..15, quoted choices, minimum C integer codes, fixed character
+  lengths, C error buffers, function forwarding and concurrent calls in checked
+  and optimized C11/C++11/Python integration tests.
+
 ## 2026-12-12 - Numeric reduction callback generation
 
 - Extend reviewed vector-reduction forwarding with explicit real/complex input

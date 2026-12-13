@@ -141,6 +141,57 @@ set PYTHONPATH=tools\cabi_generator;tools\cabi_generator\tests
 build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_vector_reductions test_forward_numeric_reductions -v
 ```
 
+## String-vector input enums
+
+`character_array_inputs` in a forwarding entry maps reviewed default-kind string
+vectors to integer enum vectors. Each argument policy has `choices` and a
+positive C-range `allocation_status`, for example:
+
+```json
+"character_array_inputs": {
+  "modes": {
+    "choices": {"reflect": 0, "nearest": 1, "wrap": 2},
+    "allocation_status": 8
+  }
+}
+```
+
+The native dummy must be a rank-one default-bound assumed-shape
+`character(len=*), intent(in)` vector, optionally `optional`. A literal character
+length is also accepted when every choice fits; the generated temporary retains
+that exact length. Choices are nonempty printable ASCII strings without trailing
+spaces, with distinct signed C integer codes. Codes may include the most
+negative C integer. Other ranks, assumed-rank strings, writable inputs,
+allocatable/pointer dummies and choices that would be truncated are rejected.
+
+The forwarding interface exposes an integer vector with the same extent and
+presence as the original string vector. Its shape policy remains mandatory.
+At each invocation, generated Fortran allocates a local string vector and decodes
+every present element. Unknown codes return the forwarding `invalid_status`
+before calling the numerical provider. Allocation failure returns the configured
+status. Absent optional vectors stay absent, and present-empty vectors stay
+present-empty. No character descriptors or hidden string lengths cross the C
+boundary. Existing C optional-array policies handle presence flags and preserve
+caller outputs on errors. The Python convenience layer translates user strings
+to project-specific codes; low-level generated Python accepts integer vectors.
+
+String vectors can accompany rank-dispatched numeric inputs. Their rank remains
+one and independent of the image rank. Presence branches omit an absent
+temporary explicitly. The current implementation rejects argument-alias,
+polymorphic-input and `copy_optional_arrays` combinations; ordinary independent
+numeric/logical rank policies retain their existing constraints. No mode names,
+numerical defaults or project-specific behavior are built into the generator.
+
+`test_forward_character_arrays` checks fixed/assumed character lengths, required
+and optional vectors, empty vectors, order and quoting, the minimum C integer,
+invalid encodings and protected C outputs, function/subroutine forwarding,
+numeric ranks 1..15 and concurrent checked/optimized C11/C++11/Python calls.
+
+```bat
+set PYTHONPATH=tools\cabi_generator;tools\cabi_generator\tests
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_character_arrays -v
+```
+
 ## Independently ranked arrays
 
 A `rank_dispatch` policy may select one additional array with an independent
