@@ -1065,5 +1065,5 @@
   ],
   "public_api_count": 12,
   "source": "src/c_api/generated/signal_cwt_peaks_bridge.f90",
-  "source_sha256": "40f7736eaf6387c8bd07e6d29ab28146e3a0cd56c69b1458fd6f7ee0c5c627ba"
+  "source_sha256": "e1f2b5829f2d2e7d13e996d2e4bbee04d54f2f3efcf47ec106924ba9b818db6c"
 }

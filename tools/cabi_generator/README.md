@@ -1,5 +1,12 @@
 # C ABI generator prototype
 
+Optional allocated-result callback adapters capture the supplied procedure in an
+explicitly typed, call-local procedure pointer before invoking it from an internal
+function. This preserves the callback interface on gfortran 16, including real
+and complex results. Initialize both callback and native-adapter pointers on each
+call, and associate them only when the optional callback is present; otherwise
+the native default remains active. The pointers have no saved or global state.
+
 ## Owned usable results with native completion codes
 
 An `owned_result` function with an ordinary native status output may also use:

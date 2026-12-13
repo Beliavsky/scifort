@@ -10785,7 +10785,7 @@
     "src/c_api/generated/signal_convolution_generated.f90": "409022757e0584dca2f54ed7a854f11d33d6291f97712588d88b763b328a1794",
     "src/c_api/generated/signal_convolution_nd_bridge.f90": "c18589f50ccaa0afc9281c53af4578452df82f3691da7897b638b3e74d705d4a",
     "src/c_api/generated/signal_convolution_nd_generated.f90": "ddfba5abeb56318b76563a5ae4c048858eeff4866ebc80bde77577be65025dd9",
-    "src/c_api/generated/signal_cwt_peaks_bridge.f90": "40f7736eaf6387c8bd07e6d29ab28146e3a0cd56c69b1458fd6f7ee0c5c627ba",
+    "src/c_api/generated/signal_cwt_peaks_bridge.f90": "e1f2b5829f2d2e7d13e996d2e4bbee04d54f2f3efcf47ec106924ba9b818db6c",
     "src/c_api/generated/signal_cwt_peaks_generated.f90": "ba40c7de1379a9a87b7ac183f59c3e911ceae54a8c325620a38de92d6305926f",
     "src/c_api/generated/signal_czt_bridge.f90": "e8cc6c992c04cdd8ebf79c587b850ddb279ae7af1910a5a4c4718d9d93cbd16e",
     "src/c_api/generated/signal_czt_generated.f90": "a16db613a2dfc50f3bf0602dd6eb46a02acd91658ffe2fba6b1a7be2fce00af9",

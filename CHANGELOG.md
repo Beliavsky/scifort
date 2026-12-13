@@ -1,3 +1,13 @@
+## 2026-12-13 - Portable optional allocated-result callbacks
+
+- Generate an explicitly typed, call-local procedure pointer for optional
+  allocated-result callbacks before invoking them from internal adapters.
+  This avoids gfortran 16 losing the host-associated optional dummy's interface
+  in the generated wavelet bridge. Absent callbacks retain native defaults;
+  C symbols and buffer contracts are unchanged.
+- Add generator regression assertions alongside compiled real/complex callback,
+  capacity, error, nested-call and concurrent-call tests.
+
 ## 2026-12-13 - Scattered interpolation returns instead of aborting
 
 - Replace fixed-depth simplex/tetrahedron BVH aborts with full containment scans

@@ -276,11 +276,16 @@ contains
         integer, intent(out) :: value(:) !! shape (n_value1); native result or result capacity
         integer :: fb_callback_failure
         procedure(fb_alloc_native_real_2_complex), pointer :: fb_proc_wavelet
+        procedure(fb_alloc_pair_real_2_complex), pointer :: fb_callback_wavelet
         integer, allocatable :: fb_capacity_value(:)
         value=0
         fb_callback_failure=0
         nullify(fb_proc_wavelet)
-        if (present(wavelet)) fb_proc_wavelet => fb_adapter_wavelet
+        nullify(fb_callback_wavelet)
+        if (present(wavelet)) then
+            fb_callback_wavelet => wavelet
+            fb_proc_wavelet => fb_adapter_wavelet
+        end if
         value_used1=0
         value=0
         status=0
@@ -349,7 +354,7 @@ contains
                 return
             end if
             fb_result=0
-            call wavelet([fb_x1,fb_x2],fb_result)
+            call fb_callback_wavelet([fb_x1,fb_x2],fb_result)
         end function fb_adapter_wavelet
     end subroutine find_peaks_cwt_complex_real
     recursive subroutine find_peaks_cwt_complex_complex(x,widths,max_distances,gap_thresh, &
@@ -378,11 +383,16 @@ contains
         integer, intent(out) :: value(:) !! shape (n_value1); native result or result capacity
         integer :: fb_callback_failure
         procedure(fb_alloc_native_real_2_complex), pointer :: fb_proc_wavelet
+        procedure(fb_alloc_pair_real_2_complex), pointer :: fb_callback_wavelet
         integer, allocatable :: fb_capacity_value(:)
         value=0
         fb_callback_failure=0
         nullify(fb_proc_wavelet)
-        if (present(wavelet)) fb_proc_wavelet => fb_adapter_wavelet
+        nullify(fb_callback_wavelet)
+        if (present(wavelet)) then
+            fb_callback_wavelet => wavelet
+            fb_proc_wavelet => fb_adapter_wavelet
+        end if
         value_used1=0
         value=0
         status=0
@@ -451,7 +461,7 @@ contains
                 return
             end if
             fb_result=0
-            call wavelet([fb_x1,fb_x2],fb_result)
+            call fb_callback_wavelet([fb_x1,fb_x2],fb_result)
         end function fb_adapter_wavelet
     end subroutine find_peaks_cwt_complex_complex
     recursive subroutine cwt_ricker(x,widths,status,value)
@@ -571,11 +581,16 @@ contains
         integer, intent(out) :: value(:) !! shape (n_value1); native result or result capacity
         integer :: fb_callback_failure
         procedure(fb_alloc_native_real_2_real), pointer :: fb_proc_wavelet
+        procedure(fb_alloc_pair_real_2_real), pointer :: fb_callback_wavelet
         integer, allocatable :: fb_capacity_value(:)
         value=0
         fb_callback_failure=0
         nullify(fb_proc_wavelet)
-        if (present(wavelet)) fb_proc_wavelet => fb_adapter_wavelet
+        nullify(fb_callback_wavelet)
+        if (present(wavelet)) then
+            fb_callback_wavelet => wavelet
+            fb_proc_wavelet => fb_adapter_wavelet
+        end if
         value_used1=0
         value=0
         status=0
@@ -642,7 +657,7 @@ contains
                 return
             end if
             fb_result=0
-            call wavelet([fb_x1,fb_x2],fb_result)
+            call fb_callback_wavelet([fb_x1,fb_x2],fb_result)
         end function fb_adapter_wavelet
     end subroutine find_peaks_cwt
     recursive subroutine find_peaks_cwt_magnitude(coefficients,widths,max_distances,gap_thresh, &

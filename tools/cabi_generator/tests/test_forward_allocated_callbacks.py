@@ -68,6 +68,12 @@ class ForwardAllocatedCallbackTests(unittest.TestCase):
 
     def test_review_and_rejections(self):
         self.assertEqual(self.emit(),self.emit())
+        text=self.source.read_text(encoding='ascii')
+        self.assertIn('procedure(fb_alloc_pair_real_2_real), pointer :: fb_callback_func',text)
+        self.assertIn('nullify(fb_callback_func)',text)
+        self.assertIn('fb_callback_func => func',text)
+        self.assertIn('call fb_callback_func([fb_x1,fb_x2],fb_result)',text)
+        self.assertNotIn('call func([fb_x1,fb_x2],fb_result)',text)
         generate.generate(self.config,self.root)
         baseline=copy.deepcopy(self.bridge)
         for change in (dict(scalar_count=True),dict(scalar_count=0),dict(scalar_count=9),

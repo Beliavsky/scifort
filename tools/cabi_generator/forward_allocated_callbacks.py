@@ -71,7 +71,7 @@ def prepare(rule,arg,tree,imports,config,root):
     optional=arg['optional']
     arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
                _paired_procedure=paired)
-    declarations=[];initialize=[];actual=adapter
+    declarations=[];initialize=[];actual=adapter;callback=arg['name']
     if optional:
         interfaces[native]=[
             '    abstract interface','        function '+native+'('+','.join(inputs)+') result(fb_result)',
@@ -79,8 +79,16 @@ def prepare(rule,arg,tree,imports,config,root):
             '            '+category+'('+kind+'), allocatable :: fb_result(:)',
             '        end function '+native,'    end interface']
         actual='fb_proc_'+arg['name'];generate.identifier(actual)
-        declarations=['        procedure('+native+'), pointer :: '+actual]
-        initialize=['        nullify('+actual+')','        if (present('+arg['name']+')) '+actual+' => '+adapter]
+        # Some supported compilers lose the interface of an optional procedure
+        # dummy when it is called from an internal function. Capture it through
+        # an explicitly typed, per-call pointer before entering that function.
+        callback='fb_callback_'+arg['name'];generate.identifier(callback)
+        declarations=['        procedure('+native+'), pointer :: '+actual,
+                      '        procedure('+paired+'), pointer :: '+callback]
+        initialize=['        nullify('+actual+')','        nullify('+callback+')',
+                    '        if (present('+arg['name']+')) then',
+                    '            '+callback+' => '+arg['name'],
+                    '            '+actual+' => '+adapter,'        end if']
     adapters=[
         '        recursive function '+adapter+'('+','.join(inputs)+') result(fb_result)',
         '            use, intrinsic :: ieee_arithmetic, only: ieee_is_finite',
@@ -102,7 +110,7 @@ def prepare(rule,arg,tree,imports,config,root):
         '                fb_callback_failure='+str(config['invalid_status']),
         '                return','            end if',
         '            fb_result=0',
-        '            call '+arg['name']+'(['+','.join(inputs)+'],fb_result)',
+        '            call '+callback+'(['+','.join(inputs)+'],fb_result)',
         '        end function '+adapter]
     return dict(interfaces=interfaces,adapters=adapters,declarations=declarations,
                 initialize=initialize,actual=actual)
