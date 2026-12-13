@@ -467,11 +467,12 @@ class CallbackFrame:
         types=[]
         for record in records:
             if (not isinstance(record,dict) or set(record)!={'category','rank','intent'}
-                    or record['category'] not in ('real','complex')
+                    or record['category'] not in ('real','complex','integer')
                     or type(record['rank']) is not int or record['rank'] not in (1,2,3)
-                    or record['intent'] not in ('in','out')):
+                    or record['intent'] not in ('in','out')
+                    or record['category']=='integer' and record['intent']!='in'):
                 raise ValueError('invalid multiple-array callback argument record')
-            types += [C.c_int]*record['rank']+[C.POINTER(C.c_double)]
+            types += [C.c_int]*record['rank']+[C.POINTER(C.c_int if record['category']=='integer' else C.c_double)]
         if {r['intent'] for r in records}!={'in','out'}:
             raise ValueError('multiple-array callback needs inputs and outputs')
         def invoke(*arguments):
@@ -489,7 +490,11 @@ class CallbackFrame:
                     if width*count>2**31-1 or count and not pointer:
                         raise ValueError('native callback supplied invalid array storage')
                     if record['intent']=='in':
-                        inputs.append(self._callback_values(pointer,count,shape,complex_value))
+                        if record['category']=='integer':
+                            values=(np.ctypeslib.as_array(pointer,shape=(count,)).copy() if count else np.empty(0,dtype=np.intc))
+                            values=values.reshape(shape,order='F');values.flags.writeable=False
+                            inputs.append(values)
+                        else:inputs.append(self._callback_values(pointer,count,shape,complex_value))
                     else:outputs.append((pointer,count,shape,complex_value))
                 result=function(*inputs)
                 if len(outputs)==1:result=(result,)
