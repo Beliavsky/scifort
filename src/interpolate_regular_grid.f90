@@ -654,28 +654,34 @@ contains
     end function grid_channels
 
     function evaluate_one(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured grid
-        real(dp), intent(in) :: x(:) !! one query of length N
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! success, invalid, or out of bounds
         character(len=*), intent(in), optional :: method !! override nearest, linear or B-spline
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         real(dp) :: y
         real(dp), allocatable :: channels(:)
         integer :: code
         y = ieee_value(0.0_dp,ieee_quiet_nan)
         code = grid_status_invalid_input
         if (self%channels() /= 1) goto 900
-        channels = self%evaluate_channels(x, status=code, method=method, nu=nu)
+        if (present(nu)) then
+            channels = self%evaluate_channels(x, status=code, method=method, nu=nu)
+        else
+            channels = self%evaluate_channels(x, status=code, method=method)
+        end if
         if (code == grid_status_success) y = channels(1)
 900     if (present(status)) status = code
     end function evaluate_one
 
     recursive function evaluate_many(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured grid
-        real(dp), intent(in) :: x(:,:) !! row-oriented queries, shape (nquery,ndim)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! first failure code, or zero
         character(len=*), intent(in), optional :: method !! override interpolation method
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         real(dp), allocatable :: y(:,:)
         real(dp), allocatable :: yi(:)
         integer :: i, code, first_error
@@ -688,14 +694,22 @@ contains
                 call initialize_grid(override_grid, self%axes, self%values, method, self%bounds_error, &
                     self%fill_value, .not. self%use_fill, code)
                 if (code == grid_status_success) then
-                    y = override_grid%evaluate(x, status=code, nu=nu)
+                    if (present(nu)) then
+                        y = override_grid%evaluate(x, status=code, nu=nu)
+                    else
+                        y = override_grid%evaluate(x, status=code)
+                    end if
                 end if
                 if (present(status)) status = code
                 return
             end if
         end if
         do i = 1, size(x,1)
-            yi = self%evaluate_channels(x(i,:),status=code,method=method,nu=nu)
+            if (present(nu)) then
+                yi = self%evaluate_channels(x(i,:),status=code,method=method,nu=nu)
+            else
+                yi = self%evaluate_channels(x(i,:),status=code,method=method)
+            end if
             if (code == grid_status_success) y(i,:) = yi
             if (code /= grid_status_success .and. first_error == grid_status_success) first_error = code
         end do
@@ -704,15 +718,20 @@ contains
     end function evaluate_many
 
     function evaluate_scalar_batch(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured single-channel grid
-        real(dp), intent(in) :: x(:,:) !! row-oriented queries, shape (nquery,ndim)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! zero if all requests succeed
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         real(dp), allocatable :: y(:)
         integer :: code
         real(dp), allocatable :: matrix(:,:)
-        matrix = self%evaluate(x,status=code,method=method,nu=nu)
+        if (present(nu)) then
+            matrix = self%evaluate(x,status=code,method=method,nu=nu)
+        else
+            matrix = self%evaluate(x,status=code,method=method)
+        end if
         allocate(y(size(x,1)))
         y = ieee_value(0.0_dp,ieee_quiet_nan)
         if (self%channels() == 1) then
@@ -724,11 +743,12 @@ contains
     end function evaluate_scalar_batch
 
     recursive function evaluate_all_channels(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured grid
-        real(dp), intent(in) :: x(:) !! coordinates of one interpolation point
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! zero on success
         character(len=*), intent(in), optional :: method !! interpolation method override
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         real(dp), allocatable :: y(:)
         integer :: idx(max_grid_dim), k, mask, offset, nch, nd, code, ncorners, loc
         type(regular_grid_interpolator_type) :: override_grid
@@ -759,7 +779,13 @@ contains
         if (is_spline_method(how) .and. how /= self%method) then
             call initialize_grid(override_grid, self%axes, self%values, how, self%bounds_error, &
                 self%fill_value, .not. self%use_fill, code)
-            if (code == grid_status_success) y = override_grid%evaluate_channels(x, status=code, nu=nu)
+            if (code == grid_status_success) then
+                if (present(nu)) then
+                    y = override_grid%evaluate_channels(x, status=code, nu=nu)
+                else
+                    y = override_grid%evaluate_channels(x, status=code)
+                end if
+            end if
             goto 900
         end if
         code = grid_status_success
@@ -904,11 +930,12 @@ contains
     end function complex_grid_channels
 
     function evaluate_complex_channels(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex-valued interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! zero on success
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         complex(dp), allocatable :: y(:)
         real(dp), allocatable :: a(:), b(:)
         integer :: code, code2
@@ -920,8 +947,16 @@ contains
                 return
             end if
         end if
-        a = self%real_part%evaluate_channels(x,status=code,method=method,nu=nu)
-        b = self%imag_part%evaluate_channels(x,status=code2,method=method,nu=nu)
+        if (present(nu)) then
+            a = self%real_part%evaluate_channels(x,status=code,method=method,nu=nu)
+        else
+            a = self%real_part%evaluate_channels(x,status=code,method=method)
+        end if
+        if (present(nu)) then
+            b = self%imag_part%evaluate_channels(x,status=code2,method=method,nu=nu)
+        else
+            b = self%imag_part%evaluate_channels(x,status=code2,method=method)
+        end if
         y = cmplx(a,b,kind=dp)
         if (any(ieee_is_nan(x))) then
             y = cmplx(ieee_value(0.0_dp,ieee_quiet_nan),0.0_dp,kind=dp)
@@ -931,11 +966,12 @@ contains
     end function evaluate_complex_channels
 
     function evaluate_complex_one(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex-valued interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! zero on success
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         complex(dp) :: y
         complex(dp), allocatable :: z(:)
         integer :: code
@@ -943,17 +979,22 @@ contains
             ieee_value(0.0_dp,ieee_quiet_nan),kind=dp)
         code = grid_status_invalid_input
         if (self%channels() /= 1) goto 900
-        z = self%evaluate_channels(x,status=code,method=method,nu=nu)
+        if (present(nu)) then
+            z = self%evaluate_channels(x,status=code,method=method,nu=nu)
+        else
+            z = self%evaluate_channels(x,status=code,method=method)
+        end if
         if (code == grid_status_success) y = z(1)
 900     if (present(status)) status = code
     end function evaluate_complex_one
 
     function evaluate_complex_many(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex grid
-        real(dp), intent(in) :: x(:,:) !! queries shaped (nqueries,ndim)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! first nonzero query status
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         complex(dp), allocatable :: y(:,:)
         real(dp), allocatable :: a(:,:), b(:,:)
         integer :: code, code2, i
@@ -965,8 +1006,16 @@ contains
                 return
             end if
         end if
-        a = self%real_part%evaluate(x,status=code,method=method,nu=nu)
-        b = self%imag_part%evaluate(x,status=code2,method=method,nu=nu)
+        if (present(nu)) then
+            a = self%real_part%evaluate(x,status=code,method=method,nu=nu)
+        else
+            a = self%real_part%evaluate(x,status=code,method=method)
+        end if
+        if (present(nu)) then
+            b = self%imag_part%evaluate(x,status=code2,method=method,nu=nu)
+        else
+            b = self%imag_part%evaluate(x,status=code2,method=method)
+        end if
         y = cmplx(a,b,kind=dp)
         do i = 1, size(x,1)
             if (any(ieee_is_nan(x(i,:)))) &
@@ -977,15 +1026,20 @@ contains
     end function evaluate_complex_many
 
     function evaluate_complex_values(self, x, status, method, nu) result(y)
+        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex grid
-        real(dp), intent(in) :: x(:,:) !! queries shaped (nqueries,ndim)
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! zero on success
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
-        integer, intent(in), optional :: nu(:) !! partial derivative order along each grid axis
+        integer, intent(in), optional :: nu(:) !! shape (d); partial derivative order per grid axis
         complex(dp), allocatable :: y(:)
         complex(dp), allocatable :: m(:,:)
         integer :: code
-        m = self%evaluate(x,status=code,method=method,nu=nu)
+        if (present(nu)) then
+            m = self%evaluate(x,status=code,method=method,nu=nu)
+        else
+            m = self%evaluate(x,status=code,method=method)
+        end if
         allocate(y(size(x,1)))
         y = cmplx(ieee_value(0.0_dp,ieee_quiet_nan), &
             ieee_value(0.0_dp,ieee_quiet_nan),kind=dp)

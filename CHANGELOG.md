@@ -1,3 +1,12 @@
+## 2026-12-13 - Portable regular-grid derivative-vector absence
+
+- Branch explicitly on optional derivative-vector presence in real/complex
+  scalar, batch, channel and method-override calls. This avoids a local MinGW
+  gfortran 16.2 checked-build crash when forwarding an absent assumed-shape
+  optional argument, while retaining the native interpolation calculations.
+- Add real/complex absent/present derivative-order regressions, method overrides
+  and invalid derivative shapes; document affected query argument shapes.
+
 ## 2026-12-13 - Reviewed automatic array-result forwarding
 
 - Add opt-in forwarding for numeric vector results declared with exactly

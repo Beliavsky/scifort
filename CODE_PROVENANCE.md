@@ -1,3 +1,13 @@
+## Regular-grid optional derivative forwarding (2026-12-13)
+
+The optional-presence branches and regression tests are original MIT code.
+No numerical implementation is imported. The local MinGW gfortran 16.2 checked
+crash was reproduced by compiling the unchanged regular-grid provider and kinds
+module directly, independently of the polynomial-interface changes. The fix
+omits the optional derivative vector when absent instead of forwarding the absent
+descriptor through another type-bound call. Interpolation formulas, data layouts,
+method selection and native public signatures remain unchanged.
+
 ## Scattered interpolation foreign interfaces (2026-12-13)
 
 The reviewed forwarding/C/Python configuration, generated transports, Python
