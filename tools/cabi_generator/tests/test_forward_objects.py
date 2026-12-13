@@ -5,10 +5,13 @@ import os
 import re
 import shutil
 import unittest
+from unittest.mock import patch
 import test_optional_arrays as fixture
 from test_generator import run
 import forward_bridges
 import generate
+import audit_parser
+import forward_objects
 
 SOURCE='''module original
 use iso_c_binding,only:c_double
@@ -79,6 +82,19 @@ end module
 class ForwardObjectTests(unittest.TestCase):
     setup_fixture=fixture.OptionalArrayTests.setUp
     python_outputs=fixture.OptionalArrayTests.python_outputs
+
+    def test_shared_provider_review_reuses_parse_without_stale_validation(self):
+        policies=self.bridge['owned_types']
+        with patch.object(audit_parser,'parse',wraps=audit_parser.parse) as parser:
+            first=forward_objects.prepare(policies,self.bridge,self.root)
+        self.assertEqual(parser.call_count,1)
+        self.assertEqual(set(first),{'counter','other'})
+        self.assertEqual(first,forward_objects.prepare(copy.deepcopy(policies),self.bridge,self.root))
+        # A fresh call must inspect changed source, including private storage.
+        self.native.write_text(SOURCE.replace('real(c_double),allocatable :: data(:)',
+                                              'real(c_double),pointer :: data(:)'),encoding='ascii')
+        with self.assertRaisesRegex(ValueError,'pointer'):
+            forward_objects.prepare(policies,self.bridge,self.root)
 
     def setUp(self):
         self.setup_fixture();self.native=self.root/'native.f90';self.native.write_text(SOURCE,encoding='ascii')

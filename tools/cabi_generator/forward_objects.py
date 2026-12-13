@@ -12,7 +12,7 @@ import generation_cache
 def prepare(policies,config,root):
     if not isinstance(policies,dict) or not policies:
         raise ValueError('owned_types requires a nonempty named type policy')
-    result={};factories=set()
+    result={};factories=set();parsed={}
     for label,policy in policies.items():
         generate.identifier(label)
         fields={'source','module','type','create','destroy','copy_policy','allocation_status','component_types'}
@@ -43,9 +43,14 @@ def prepare(policies,config,root):
             if identity in providers:raise ValueError('owned component type providers must be distinct')
             source=(root/descriptor['source']).resolve();text=source.read_text(encoding='utf-8')
             if not generation_cache.cacheable_source(text):raise ValueError('owned types require tracked plain Fortran')
-            try:tree,_=audit_parser.parse(text)
-            except (AssertionError,generate.FortranSyntaxError) as error:
-                raise ValueError('owned provider cannot be inspected as supported Fortran') from error
+            # Several roots/components may share one provider. Reuse its AST
+            # only within this review, keyed by exact path and current content.
+            key=(source,text)
+            if key not in parsed:
+                try:parsed[key],_=audit_parser.parse(text)
+                except (AssertionError,generate.FortranSyntaxError) as error:
+                    raise ValueError('owned provider cannot be inspected as supported Fortran') from error
+            tree=parsed[key]
             modules=[m for m in walk(tree,F.Module) if str(m.content[0].items[1]).lower()==identity[0]]
             if len(modules)!=1:raise ValueError('owned provider must define its reviewed module')
             module=modules[0]

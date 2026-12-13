@@ -1,3 +1,11 @@
+## 2026-12-13 - Reuse shared owned-type provider inspection
+
+- Parse each distinct owned-type provider path/content once within a review,
+  instead of reparsing it for each root and nested component. Keep type identity,
+  visibility, pointer/finalizer and component-provider validation unchanged.
+- Add a regression covering repeated providers and rejection of newly introduced
+  pointer storage on a subsequent review; the cache is local to each call.
+
 ## 2026-12-13 - Generated real/complex RBF interpolation interfaces
 
 - Add generated C/Python interfaces for both RBF constructors and every native
