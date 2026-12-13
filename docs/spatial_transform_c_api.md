@@ -13,11 +13,13 @@ allocation descriptors and derived-type layouts remain inside Fortran.
 | `api.spatial_rotation_rng` | Full-width seed construction, validity, uniform draws and scalar/stack random rotations |
 | `api.spatial_rotation_grid` | All 24 rank-two rotation overloads, explicit random streams and axis means |
 | `api.spatial_rigid_grid` | All 28 rank-two rigid overloads, generic constructors, broadcasting and reductions |
+| `api.spatial_rotation_spline` | Cubic orientation paths, body angular rates and accelerations |
+| `api.spatial_rotation_nd` / `api.spatial_rigid_nd` | Arbitrary-rank native constructors, representations, broadcasting and application |
 | `api.spatial_rigid` | Scalar constructors, conversions, apply, inverse, composition and powers |
 | `api.spatial_rigid_stack` | Constructors including borrowed rotations, conversions, indexing, broadcasting, inverse, composition, powers and mean |
 
 These groups use the generated `ArrayResult` convention: inspect `status` before
-reading `outputs`. Together they expose 145 operation entry points and fourteen ownership
+reading `outputs`. Together they expose 185 operation entry points and twenty ownership
 entry points. They complement `api.spatial.distance` and the owned rotation
 object layer at `api.spatial.transform`. Existing native APIs are unchanged.
 
@@ -229,13 +231,13 @@ The generated shape guides give exact signatures and enums:
 [include](../include/). Native mathematical contracts remain documented in
 [rotation utilities](spatial_transform.md) and the source procedures.
 
-## Coverage still to add
+## Additional coverage
 
 Borrowed native object-array inputs are implemented for rotation means, rotation
 stack construction/concatenation and rigid-stack construction. Interfaces still
-to add include rotation splines and N-dimensional transforms. Python grid object
-conveniences also remain to be added; raw grid operations are generated. These
-remain part of the interface objective.
+now include [rotation splines and arbitrary-rank transforms](spatial_spline_nd_c_api.md).
+Python grid object conveniences, finite rotation groups and symmetry-aware
+reduction remain to be added; the raw grid operations are generated.
 
 ## Focused checks
 

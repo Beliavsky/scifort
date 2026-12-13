@@ -61,7 +61,7 @@ module scifort_spatial_transform_nd
 
 contains
 
-    pure subroutine set_status(status, value)
+    recursive pure subroutine set_status(status, value)
         integer, intent(out), optional :: status !! zero=success, nonzero=invalid input
         integer, intent(in) :: value !! requested status
         if (present(status)) status = value
@@ -69,11 +69,13 @@ contains
 
     ! Last-axis flattening accepts any Fortran array rank 1 through 15.
     ! Input shape (*batch_dims, ncomp) becomes flat(product(batch_dims),ncomp).
-    subroutine flatten_components(array, ncomp, flat, dims, ok)
-        real(dp), intent(in) :: array(..) !! components in the final dimension
+    recursive subroutine flatten_components(array, ncomp, flat, dims, ok)
+        !! r=rank(array), 1<=r<=15; batch extents are positive; p=product(batch).
+        !! An empty batch shape represents one scalar; ncomp is the final extent.
+        real(dp), intent(in) :: array(..) !! shape (*batch,ncomp); components in the final axis
         integer, intent(in) :: ncomp !! number of trailing components
-        real(dp), allocatable, intent(out) :: flat(:,:) !! Fortran-order component rows
-        integer, allocatable, intent(out) :: dims(:) !! arbitrary batch dimensions
+        real(dp), allocatable, intent(out) :: flat(:,:) !! shape (p,ncomp) on success; column-major component rows
+        integer, allocatable, intent(out) :: dims(:) !! shape (r-1) on success; batch extents
         logical, intent(out) :: ok !! validity flag
         integer, allocatable :: extents(:)
         ok = .false.
@@ -175,11 +177,13 @@ contains
     end subroutine flatten_components
 
     ! Last-two-axis flattening; matrices have batch axes followed by (n,n).
-    subroutine flatten_matrices(array, n, flat, dims, ok)
-        real(dp), intent(in) :: array(..) !! (*batch_dims,n,n) matrices
+    recursive subroutine flatten_matrices(array, n, flat, dims, ok)
+        !! r=rank(array), 2<=r<=15; batch extents are positive; p=product(batch).
+        !! An empty batch shape represents one scalar.
+        real(dp), intent(in) :: array(..) !! shape (*batch,n,n); matrices in the final two axes
         integer, intent(in) :: n !! spatial matrix order (3 or 4)
-        real(dp), allocatable, intent(out) :: flat(:,:) !! rows with n*n components
-        integer, allocatable, intent(out) :: dims(:) !! batch dimensions
+        real(dp), allocatable, intent(out) :: flat(:,:) !! shape (p,n*n) on success; flattened matrix rows
+        integer, allocatable, intent(out) :: dims(:) !! shape (r-2) on success; batch extents
         logical, intent(out) :: ok !! validity flag
         integer, allocatable :: extents(:)
         ok = .false.
@@ -276,7 +280,7 @@ contains
 
     ! NumPy right-aligned broadcasting, returning a zero-length shape for
     ! a scalar batch. Invalid or empty input dimensions are rejected.
-    function broadcast_shape(left, right, ok) result(dims)
+    recursive function broadcast_shape(left, right, ok) result(dims)
         integer, intent(in) :: left(:) !! left batch shape
         integer, intent(in) :: right(:) !! right batch shape
         logical, intent(out) :: ok !! shape compatibility
@@ -306,7 +310,7 @@ contains
         ok = .true.
     end function broadcast_shape
 
-    pure integer function checked_count(dims) result(n)
+    recursive pure integer function checked_count(dims) result(n)
         integer, intent(in) :: dims(:) !! positive batch lengths; empty shape means one scalar
         integer :: i
         n = 1
@@ -324,10 +328,12 @@ contains
     end function checked_count
 
     ! Convert one-based Fortran-order output index to an operand index.
-    pure integer function source_index(output_index, output_dims, source_dims) result(index)
+    recursive pure integer function source_index(output_index, output_dims, source_dims) result(index)
+        !! ro=size(output_dims)>=rs=size(source_dims)>=0; right-aligned extents agree or source=1.
+        !! 1<=output_index<=product(output_dims); products fit default integer; empty shapes mean scalars.
         integer, intent(in) :: output_index !! flat, one-based output index
-        integer, intent(in) :: output_dims(:) !! broadcast result shape
-        integer, intent(in) :: source_dims(:) !! original operand shape
+        integer, intent(in) :: output_dims(:) !! shape (ro); positive broadcast extents
+        integer, intent(in) :: source_dims(:) !! shape (rs); positive source extents
         integer :: remainder, i, j, coord, stride
         remainder = output_index-1
         stride = 1
@@ -343,7 +349,7 @@ contains
         end do
     end function source_index
 
-    pure logical function valid_dims(dims, count) result(ok)
+    recursive pure logical function valid_dims(dims, count) result(ok)
         integer, intent(in) :: dims(:) !! proposed batch dimensions
         integer, intent(in) :: count !! expected number of stored scalars
         ok = .false.
@@ -351,9 +357,10 @@ contains
         ok = checked_count(dims)==count
     end function valid_dims
 
-    function rotation_nd_from_rotations(rotations, batch_shape, status) result(out)
-        type(rotation_type), intent(in) :: rotations(:) !! flat, Fortran-order rotations
-        integer, intent(in) :: batch_shape(:) !! shape, rank 0..14
+    recursive function rotation_nd_from_rotations(rotations, batch_shape, status) result(out)
+        !! r=size(batch_shape), 0<=r<=14; p=product(batch_shape)>=1; the product fits default integer.
+        type(rotation_type), intent(in) :: rotations(:) !! shape (p); flat column-major native values
+        integer, intent(in) :: batch_shape(:) !! shape (r); positive batch extents; scalar when empty
         integer, intent(out), optional :: status !! zero on success
         type(rotation_nd_type) :: out
         integer :: i
@@ -367,8 +374,9 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_from_rotations
 
-    function rotation_nd_identity(batch_shape, status) result(out)
-        integer, intent(in) :: batch_shape(:) !! strictly positive axes, rank 0..14
+    recursive function rotation_nd_identity(batch_shape, status) result(out)
+        !! r=size(batch_shape), 0<=r<=14; product(batch_shape) fits default integer; empty product is one.
+        integer, intent(in) :: batch_shape(:) !! shape (r); positive batch extents; scalar when empty
         integer, intent(out), optional :: status !! zero on success
         type(rotation_nd_type) :: out
         integer :: i, n
@@ -384,8 +392,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_identity
 
-    function rotation_nd_from_quat(quats, scalar_first, status) result(out)
-        real(dp), intent(in) :: quats(..) !! (*batch,4), rank 1..15
+    recursive function rotation_nd_from_quat(quats, scalar_first, status) result(out)
+        !! r=rank(quats), 1<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        real(dp), intent(in) :: quats(..) !! shape (*batch,4); column-major values with trailing component axes
         logical, intent(in), optional :: scalar_first !! scalar component first when true
         integer, intent(out), optional :: status !! zero on success
         type(rotation_nd_type) :: out
@@ -408,8 +418,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_from_quat
 
-    function rotation_nd_from_rotvec(rotvecs, degrees, status) result(out)
-        real(dp), intent(in) :: rotvecs(..) !! (*batch,3), rank 1..15
+    recursive function rotation_nd_from_rotvec(rotvecs, degrees, status) result(out)
+        !! r=rank(rotvecs), 1<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        real(dp), intent(in) :: rotvecs(..) !! shape (*batch,3); column-major values with trailing component axes
         logical, intent(in), optional :: degrees !! input is in degrees
         integer, intent(out), optional :: status !! zero on success
         type(rotation_nd_type) :: out
@@ -432,8 +444,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_from_rotvec
 
-    function rotation_nd_from_matrix(matrices, status) result(out)
-        real(dp), intent(in) :: matrices(..) !! (*batch,3,3), rank 2..15
+    recursive function rotation_nd_from_matrix(matrices, status) result(out)
+        !! r=rank(matrices), 2<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        real(dp), intent(in) :: matrices(..) !! shape (*batch,3,3); column-major values with trailing component axes
         integer, intent(out), optional :: status !! zero on success
         type(rotation_nd_type) :: out
         real(dp), allocatable :: flat(:,:)
@@ -455,7 +469,7 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_from_matrix
 
-    pure logical function rotation_nd_valid(self) result(ok)
+    recursive pure logical function rotation_nd_valid(self) result(ok)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         integer :: i
         ok = .false.
@@ -467,7 +481,7 @@ contains
         ok = .true.
     end function rotation_nd_valid
 
-    pure function rotation_nd_shape(self) result(dims)
+    recursive pure function rotation_nd_shape(self) result(dims)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         integer, allocatable :: dims(:) !! batch shape, empty for invalid arrays
         if (allocated(self%dims)) then
@@ -477,15 +491,16 @@ contains
         end if
     end function rotation_nd_shape
 
-    pure integer function rotation_nd_size(self) result(n)
+    recursive pure integer function rotation_nd_size(self) result(n)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         n = 0
         if (allocated(self%values)) n = size(self%values)
     end function rotation_nd_size
 
-    pure integer function index_from_coords(coords, dims) result(i)
-        integer, intent(in) :: coords(:) !! one-based multidimensional coordinates
-        integer, intent(in) :: dims(:) !! batch dimensions
+    recursive pure integer function index_from_coords(coords, dims) result(i)
+        !! r=size(dims)>=0; coordinate and dimension lengths agree; dimension products fit default integer.
+        integer, intent(in) :: coords(:) !! shape (r); one-based coordinates within dims
+        integer, intent(in) :: dims(:) !! shape (r); positive batch extents
         integer :: j, stride
         i = 1
         stride = 1
@@ -495,9 +510,10 @@ contains
         end do
     end function index_from_coords
 
-    function rotation_nd_at(self, indices) result(value)
+    recursive function rotation_nd_at(self, indices) result(value)
+        !! r=size(self%shape()); empty coordinates select a scalar; each coordinate is in its batch extent.
         class(rotation_nd_type), intent(in) :: self !! rotation array
-        integer, intent(in) :: indices(:) !! one-based batch indices
+        integer, intent(in) :: indices(:) !! shape (r); one-based batch coordinates
         type(rotation_type) :: value
         value = rotation_from_quat([0.0_dp,0.0_dp,0.0_dp,0.0_dp])
         if (.not. self%valid()) return
@@ -506,7 +522,7 @@ contains
         value = self%values(index_from_coords(indices,self%dims))
     end function rotation_nd_at
 
-    function rotation_nd_as_quat(self, scalar_first) result(quats)
+    recursive function rotation_nd_as_quat(self, scalar_first) result(quats)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         logical, intent(in), optional :: scalar_first !! scalar-first convention
         real(dp), allocatable :: quats(:,:) !! (product(batch_shape),4)
@@ -518,7 +534,7 @@ contains
         end do
     end function rotation_nd_as_quat
 
-    function rotation_nd_as_rotvec(self, degrees) result(rotvecs)
+    recursive function rotation_nd_as_rotvec(self, degrees) result(rotvecs)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         logical, intent(in), optional :: degrees !! output angles in degrees
         real(dp), allocatable :: rotvecs(:,:) !! (product(batch_shape),3)
@@ -530,7 +546,7 @@ contains
         end do
     end function rotation_nd_as_rotvec
 
-    function rotation_nd_as_matrix(self) result(matrices)
+    recursive function rotation_nd_as_matrix(self) result(matrices)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         real(dp), allocatable :: matrices(:,:,:) !! (product(batch_shape),3,3)
         integer :: i
@@ -541,7 +557,7 @@ contains
         end do
     end function rotation_nd_as_matrix
 
-    function rotation_nd_inverse(self) result(out)
+    recursive function rotation_nd_inverse(self) result(out)
         class(rotation_nd_type), intent(in) :: self !! rotation array
         type(rotation_nd_type) :: out
         integer :: i
@@ -553,7 +569,7 @@ contains
         end do
     end function rotation_nd_inverse
 
-    function rotation_nd_compose(self, other, status) result(out)
+    recursive function rotation_nd_compose(self, other, status) result(out)
         class(rotation_nd_type), intent(in) :: self !! outer rotations
         type(rotation_nd_type), intent(in) :: other !! inner rotations
         integer, intent(out), optional :: status !! zero on success
@@ -579,10 +595,12 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_compose
 
-    function rotation_nd_apply(self, points, result_shape, status, inverse) result(mapped)
+    recursive function rotation_nd_apply(self, points, result_shape, status, inverse) result(mapped)
+        !! 1<=rank(points)<=15; point batch extents are positive and broadcast against self%shape().
+        !! s is the broadcast batch rank; s=0 represents a scalar; mapped rows are in column-major order.
         class(rotation_nd_type), intent(in) :: self !! rotations (batch dimensions)
-        real(dp), intent(in) :: points(..) !! points (*batch,3), rank 1..15
-        integer, allocatable, intent(out), optional :: result_shape(:) !! broadcast shape
+        real(dp), intent(in) :: points(..) !! shape (*batch,3); Cartesian points with trailing component axis
+        integer, allocatable, intent(out), optional :: result_shape(:) !! shape (s) on success; broadcast batch extents
         integer, intent(out), optional :: status !! zero on success
         logical, intent(in), optional :: inverse !! apply inverse rotations
         real(dp), allocatable :: mapped(:,:) !! flattened output (n,3)
@@ -609,9 +627,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rotation_nd_apply
 
-    function rigid_nd_from_transforms(transforms, batch_shape, status) result(out)
-        type(rigid_transform_type), intent(in) :: transforms(:) !! Fortran-order flat SE(3) transforms
-        integer, intent(in) :: batch_shape(:) !! batch axes, rank 0..14
+    recursive function rigid_nd_from_transforms(transforms, batch_shape, status) result(out)
+        !! r=size(batch_shape), 0<=r<=14; p=product(batch_shape)>=1; the product fits default integer.
+        type(rigid_transform_type), intent(in) :: transforms(:) !! shape (p); flat column-major native values
+        integer, intent(in) :: batch_shape(:) !! shape (r); positive batch extents; scalar when empty
         integer, intent(out), optional :: status !! zero on success
         type(rigid_nd_type) :: out
         integer :: i
@@ -625,8 +644,9 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_from_transforms
 
-    function rigid_nd_identity(batch_shape, status) result(out)
-        integer, intent(in) :: batch_shape(:) !! strictly positive dimensions, rank 0..14
+    recursive function rigid_nd_identity(batch_shape, status) result(out)
+        !! r=size(batch_shape), 0<=r<=14; product(batch_shape) fits default integer; empty product is one.
+        integer, intent(in) :: batch_shape(:) !! shape (r); positive batch extents; scalar when empty
         integer, intent(out), optional :: status !! zero on success
         type(rigid_nd_type) :: out
         integer :: n,i
@@ -642,8 +662,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_identity
 
-    function rigid_nd_from_matrix(matrices, status) result(out)
-        real(dp), intent(in) :: matrices(..) !! (*batch,4,4), rank 2..15
+    recursive function rigid_nd_from_matrix(matrices, status) result(out)
+        !! r=rank(matrices), 2<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        real(dp), intent(in) :: matrices(..) !! shape (*batch,4,4); column-major values with trailing component axes
         integer, intent(out), optional :: status !! zero on success
         type(rigid_nd_type) :: out
         real(dp), allocatable :: flat(:,:)
@@ -665,8 +687,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_from_matrix
 
-    function rigid_nd_from_exp_coords(coords, status) result(out)
-        real(dp), intent(in) :: coords(..) !! (*batch,6) rotation/translation twists
+    recursive function rigid_nd_from_exp_coords(coords, status) result(out)
+        !! r=rank(coords), 1<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        real(dp), intent(in) :: coords(..) !! shape (*batch,6); column-major values with trailing component axes
         integer, intent(out), optional :: status !! zero on success
         type(rigid_nd_type) :: out
         real(dp), allocatable :: flat(:,:)
@@ -688,8 +712,10 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_from_exp_coords
 
-    function rigid_nd_from_dual_quat(dual_quats, scalar_first, status) result(out)
-        real(dp), intent(in) :: dual_quats(..) !! (*batch,8) dual quaternions
+    recursive function rigid_nd_from_dual_quat(dual_quats, scalar_first, status) result(out)
+        !! r=rank(dual_quats), 1<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        real(dp), intent(in) :: dual_quats(..) !! shape (*batch,8); column-major values with trailing component axes
         logical, intent(in), optional :: scalar_first !! w-first input convention
         integer, intent(out), optional :: status !! zero on success
         type(rigid_nd_type) :: out
@@ -712,8 +738,11 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_from_dual_quat
 
-    function rigid_nd_from_components(translations, rotations, status) result(out)
-        real(dp), intent(in) :: translations(..) !! (*batch,3) translation vectors
+    recursive function rigid_nd_from_components(translations, rotations, status) result(out)
+        !! r=rank(translations), 1<=r<=15; batch extents are positive.
+        !! An empty batch shape means one scalar; component axes are excluded from batch dimensions.
+        !! Translation and rotation batch shapes use right-aligned size-one broadcasting.
+        real(dp), intent(in) :: translations(..) !! shape (*batch,3); column-major values with trailing component axes
         type(rotation_nd_type), intent(in) :: rotations !! rotations with compatible batch shape
         integer, intent(out), optional :: status !! zero on success
         type(rigid_nd_type) :: out
@@ -742,7 +771,7 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_from_components
 
-    pure logical function rigid_nd_valid(self) result(ok)
+    recursive pure logical function rigid_nd_valid(self) result(ok)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         integer :: i
         ok = .false.
@@ -754,7 +783,7 @@ contains
         ok = .true.
     end function rigid_nd_valid
 
-    pure function rigid_nd_shape(self) result(dims)
+    recursive pure function rigid_nd_shape(self) result(dims)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         integer, allocatable :: dims(:) !! batch shape, empty for invalid inputs
         if (allocated(self%dims)) then
@@ -764,15 +793,16 @@ contains
         end if
     end function rigid_nd_shape
 
-    pure integer function rigid_nd_size(self) result(n)
+    recursive pure integer function rigid_nd_size(self) result(n)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         n = 0
         if (allocated(self%values)) n = size(self%values)
     end function rigid_nd_size
 
-    function rigid_nd_at(self, indices) result(value)
+    recursive function rigid_nd_at(self, indices) result(value)
+        !! r=size(self%shape()); empty coordinates select a scalar; each coordinate is in its batch extent.
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
-        integer, intent(in) :: indices(:) !! one-based batch indices
+        integer, intent(in) :: indices(:) !! shape (r); one-based batch coordinates
         type(rigid_transform_type) :: value
         value = rigid_from_exp_coords([0.0_dp,0.0_dp,0.0_dp,0.0_dp,0.0_dp])
         if (.not. self%valid()) return
@@ -781,7 +811,7 @@ contains
         value = self%values(index_from_coords(indices,self%dims))
     end function rigid_nd_at
 
-    function rigid_nd_as_matrix(self) result(matrices)
+    recursive function rigid_nd_as_matrix(self) result(matrices)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         real(dp), allocatable :: matrices(:,:,:) !! flattened (n,4,4)
         integer :: i
@@ -792,7 +822,7 @@ contains
         end do
     end function rigid_nd_as_matrix
 
-    function rigid_nd_as_exp_coords(self) result(coords)
+    recursive function rigid_nd_as_exp_coords(self) result(coords)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         real(dp), allocatable :: coords(:,:) !! flattened (n,6)
         integer :: i
@@ -803,7 +833,7 @@ contains
         end do
     end function rigid_nd_as_exp_coords
 
-    function rigid_nd_as_dual_quat(self, scalar_first) result(quats)
+    recursive function rigid_nd_as_dual_quat(self, scalar_first) result(quats)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         logical, intent(in), optional :: scalar_first !! w-first convention
         real(dp), allocatable :: quats(:,:) !! flattened (n,8)
@@ -815,7 +845,7 @@ contains
         end do
     end function rigid_nd_as_dual_quat
 
-    function rigid_nd_translation(self) result(vecs)
+    recursive function rigid_nd_translation(self) result(vecs)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         real(dp), allocatable :: vecs(:,:) !! flattened (n,3)
         integer :: i
@@ -826,7 +856,7 @@ contains
         end do
     end function rigid_nd_translation
 
-    function rigid_nd_inverse(self) result(out)
+    recursive function rigid_nd_inverse(self) result(out)
         class(rigid_nd_type), intent(in) :: self !! SE(3) array
         type(rigid_nd_type) :: out
         integer :: i
@@ -838,7 +868,7 @@ contains
         end do
     end function rigid_nd_inverse
 
-    function rigid_nd_compose(self, other, status) result(out)
+    recursive function rigid_nd_compose(self, other, status) result(out)
         class(rigid_nd_type), intent(in) :: self !! outer transformations
         type(rigid_nd_type), intent(in) :: other !! inner transformations
         integer, intent(out), optional :: status !! zero on success
@@ -864,10 +894,12 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_compose
 
-    function rigid_nd_apply(self, points, result_shape, status, inverse) result(mapped)
+    recursive function rigid_nd_apply(self, points, result_shape, status, inverse) result(mapped)
+        !! 1<=rank(points)<=15; point batch extents are positive and broadcast against self%shape().
+        !! s is the broadcast batch rank; s=0 represents a scalar; mapped rows are in column-major order.
         class(rigid_nd_type), intent(in) :: self !! SE(3) transformations
-        real(dp), intent(in) :: points(..) !! points (*batch,3), rank 1..15
-        integer, allocatable, intent(out), optional :: result_shape(:) !! broadcast shape
+        real(dp), intent(in) :: points(..) !! shape (*batch,3); Cartesian points with trailing component axis
+        integer, allocatable, intent(out), optional :: result_shape(:) !! shape (s) on success; broadcast batch extents
         integer, intent(out), optional :: status !! zero on success
         logical, intent(in), optional :: inverse !! apply inverse transformations
         real(dp), allocatable :: mapped(:,:) !! flattened (n,3)
@@ -894,7 +926,7 @@ contains
         call set_status(status,spatial_nd_success)
     end function rigid_nd_apply
 
-    function rigid_nd_power(self, exponent, status) result(out)
+    recursive function rigid_nd_power(self, exponent, status) result(out)
         class(rigid_nd_type), intent(in) :: self !! SE(3) transformations
         real(dp), intent(in) :: exponent !! common real exponent
         integer, intent(out), optional :: status !! zero on success

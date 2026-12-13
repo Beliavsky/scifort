@@ -560,6 +560,8 @@ class SpatialTransforms:
         self._rigid_stack = groups['spatial_rigid_stack']
         self.rotation = _RotationFactory(self)
         self.rigid = _RigidFactory(self)
+        from ._spatial_extended import attach_extended
+        attach_extended(self, groups)
 
     def _accept(self, value):
         if not isinstance(value, Rotation) or value._interface is not self:
@@ -594,3 +596,8 @@ class SpatialTransforms:
 
     def slerp(self, times, rotations):
         return RotationSlerp(self, times, rotations)
+
+    def spline(self, times, rotations):
+        """Construct an independently owned native cubic rotation spline."""
+        from ._spatial_extended import RotationSpline
+        return RotationSpline(self, times, rotations)

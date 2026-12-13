@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rotation_spline.f90",
+  "native_module": "scifort_spatial_rotation_spline",
+  "module": "scifort_spatial_rotation_spline_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_rotations",
+      "target": "rotation_spline",
+      "description": "Forward native rotation_spline.",
+      "shapes": {
+        "times": [
+          "n_times1"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ]
+      },
+      "argument_docs": {
+        "times": "finite strictly increasing keyframe times",
+        "rotations": "corresponding orientations",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_spline",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native spline_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline to inspect",
+        "values": "native method result",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_spline",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "at",
+      "target": "at",
+      "description": "Forward native spline_at.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "constructed spline",
+        "time": "sample timestamp; extrapolation allowed",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_spline",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "angular_rate",
+      "target": "angular_rate",
+      "description": "Forward native spline_angular_rate.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "constructed spline",
+        "time": "evaluation timestamp, extrapolation allowed",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "values": "native method result"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_spline",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "angular_acceleration",
+      "target": "angular_acceleration",
+      "description": "Forward native spline_angular_acceleration.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "constructed spline",
+        "time": "evaluation timestamp, extrapolation allowed",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "values": "native method result"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_spline",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_path_derivatives",
+      "target": "evaluate_path",
+      "description": "Forward native spline_evaluate_path.",
+      "shapes": {
+        "sample_times": [
+          "n_sample_times1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "angular_rates": [
+          "n_angular_rates1",
+          "n_angular_rates2"
+        ],
+        "angular_accelerations": [
+          "n_angular_accelerations1",
+          "n_angular_accelerations2"
+        ]
+      },
+      "argument_docs": {
+        "self": "constructed spline",
+        "sample_times": "finite query times; unordered; extrapolation allowed",
+        "values": "interpolated orientations",
+        "angular_rates": "angular velocity, rad/time",
+        "used_angular_rates1": "returned side-output extent",
+        "used_angular_rates2": "returned side-output extent",
+        "angular_accelerations": "angular acceleration, rad/time**2",
+        "used_angular_accelerations1": "returned side-output extent",
+        "used_angular_accelerations2": "returned side-output extent",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "used_values": "actual returned rotation count; zero on native failure"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_spline",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "angular_rates": {
+          "sizes": [
+            "used_angular_rates1",
+            "used_angular_rates2"
+          ],
+          "allow_unallocated": false
+        },
+        "angular_accelerations": {
+          "sizes": [
+            "used_angular_accelerations1",
+            "used_angular_accelerations2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_array_output": {
+        "argument": "values",
+        "type": "rotation",
+        "size": "used_values"
+      }
+    },
+    {
+      "name": "evaluate_path",
+      "target": "evaluate_path",
+      "description": "Forward native spline_evaluate_path.",
+      "shapes": {
+        "sample_times": [
+          "n_sample_times1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "constructed spline",
+        "sample_times": "finite query times; unordered; extrapolation allowed",
+        "values": "interpolated orientations",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "used_values": "actual returned rotation count; zero on native failure"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_spline",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_array_output": {
+        "argument": "values",
+        "type": "rotation",
+        "size": "used_values"
+      },
+      "omit_optional": {
+        "angular_rates": "Derivative arrays are not requested.",
+        "angular_accelerations": "Derivative arrays are not requested."
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rotation_spline_bridge.f90"
+}

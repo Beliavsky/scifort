@@ -1,0 +1,313 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_rotation_spline_bridge.f90",
+  "module": "scifort_spatial_rotation_spline_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_rotation_spline",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_ROTATION_SPLINE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_rotations": {
+      "symbol": "scifort_spatial_rotation_spline_from_rotations",
+      "dimensions": [
+        {
+          "name": "n_times1",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotations1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "times": [
+          "n_times1"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_spline.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "times": "finite strictly increasing keyframe times",
+        "rotations": "corresponding orientations",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_rotation_spline_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_valid.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "spline to inspect",
+        "values": "native method result",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "at": {
+      "symbol": "scifort_spatial_rotation_spline_at",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_at.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "constructed spline",
+        "time": "sample timestamp; extrapolation allowed",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "angular_rate": {
+      "symbol": "scifort_spatial_rotation_spline_angular_rate",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_angular_rate.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "constructed spline",
+        "time": "evaluation timestamp, extrapolation allowed",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "values": "native method result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        }
+      }
+    },
+    "angular_acceleration": {
+      "symbol": "scifort_spatial_rotation_spline_angular_acceleration",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_angular_acceleration.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "constructed spline",
+        "time": "evaluation timestamp, extrapolation allowed",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "values": "native method result"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        }
+      }
+    },
+    "evaluate_path_derivatives": {
+      "symbol": "scifort_spatial_rotation_spline_evaluate_path_derivatives",
+      "dimensions": [
+        {
+          "name": "n_sample_times1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_angular_rates1",
+          "minimum": 0
+        },
+        {
+          "name": "n_angular_rates2",
+          "minimum": 0
+        },
+        {
+          "name": "n_angular_accelerations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_angular_accelerations2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample_times": [
+          "n_sample_times1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "angular_rates": [
+          "n_angular_rates1",
+          "n_angular_rates2"
+        ],
+        "angular_accelerations": [
+          "n_angular_accelerations1",
+          "n_angular_accelerations2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_evaluate_path.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "constructed spline",
+        "sample_times": "finite query times; unordered; extrapolation allowed",
+        "values": "interpolated orientations",
+        "angular_rates": "angular velocity, rad/time",
+        "used_angular_rates1": "returned side-output extent",
+        "used_angular_rates2": "returned side-output extent",
+        "angular_accelerations": "angular acceleration, rad/time**2",
+        "used_angular_accelerations1": "returned side-output extent",
+        "used_angular_accelerations2": "returned side-output extent",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "used_values": "actual returned rotation count; zero on native failure"
+      },
+      "borrowed_handle_arrays": {
+        "values": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        }
+      }
+    },
+    "evaluate_path": {
+      "symbol": "scifort_spatial_rotation_spline_evaluate_path",
+      "dimensions": [
+        {
+          "name": "n_sample_times1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample_times": [
+          "n_sample_times1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native spline_evaluate_path.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "constructed spline",
+        "sample_times": "finite query times; unordered; extrapolation allowed",
+        "values": "interpolated orientations",
+        "status": "zero success; native failure 1/2; allocation 8; transport/capacity 9",
+        "used_values": "actual returned rotation count; zero on native failure"
+      },
+      "borrowed_handle_arrays": {
+        "values": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_spline",
+          "release_symbol": "scifort_spatial_rotation_spline_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_times1": "explicit buffer extent",
+    "n_rotations1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_sample_times1": "explicit buffer extent",
+    "n_angular_rates1": "explicit buffer extent",
+    "n_angular_rates2": "explicit buffer extent",
+    "n_angular_accelerations1": "explicit buffer extent",
+    "n_angular_accelerations2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_rotation_spline_generated.f90",
+    "header": "include/scifort_generated_spatial_rotation_spline.h",
+    "coverage": "bindings/cabi_config/spatial_rotation_spline_coverage.json",
+    "shape_documentation": "docs/spatial_rotation_spline_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_transform_ownership.json"
+  ]
+}

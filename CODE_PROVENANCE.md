@@ -15998,3 +15998,19 @@ Synthetic fixtures use sums, doubled flat arrays and counter values to verify
 ranks, layout and transactional behavior; no upstream numerical implementation
 is imported. Project numerical operations and shape policies remain in consuming
 provider/configuration layers.
+
+## Rotation-spline and arbitrary-rank transform interfaces (2026-12-13)
+
+The configurations, generated adapters, Python ownership/shape conveniences and
+interface tests are original MIT integration code. They call existing providers
+in `src/spatial_rotation_spline.f90` and `src/spatial_transform_nd.f90`; numerical
+statements and existing mathematical provenance/attribution are retained.
+Native edits add recursive qualifiers and constrained-array documentation,
+including private block solvers and shape/index helpers. No numerical algorithm
+or third-party implementation is imported into the wrappers or Python facade.
+
+Installed SciPy Rotation/RotationSpline operations and existing native programs
+serve as external references. Independent homogeneous-matrix multiplication and
+inversion check rigid behavior; exact index-coded layouts and all supported
+runtime input ranks check transport. The spline's published-formulation and
+native implementation provenance remain documented in its earlier record.

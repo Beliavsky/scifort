@@ -1,3 +1,16 @@
+## 2026-12-13 - Generated rotation splines and arbitrary-rank transform interfaces
+
+- Expose all spline and arbitrary-rank rotation/rigid native entries, with one
+  stable runtime-rank C signature per operation and six ownership entry points.
+- Offer orientation-only spline paths and paths with both body derivatives,
+  jointly checking output capacities before replacing caller-owned slots.
+- Add owned Python splines and transform tensors with native broadcasting,
+  representation conversion, coordinate indexing and deterministic release.
+- Document public/private constrained arrays and make spline/ND call chains
+  recursive; preserve every executable numerical statement and attribution.
+- Verify every supported constructor/application rank, SciPy/native references,
+  capacities, failure rollback, ownership and strict C11/C++11 callers.
+
 ## 2026-12-13 - Generated runtime-rank function and joint owned-array protocols
 
 - Dispatch required arbitrary-rank function inputs into owned or capacity-checked

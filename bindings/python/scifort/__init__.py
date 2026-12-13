@@ -48,6 +48,7 @@ from .cluster import CLUSTER_GROUPS, Clustering, ClusterNode
 from .spatial import Spatial
 from ._spatial_transforms import (
     SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
+from ._spatial_extended import EXTENDED_TRANSFORM_GROUPS, RotationSpline, TransformArray
 from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -83,7 +84,8 @@ class Scifort(API):
         self.ndimage = NDImage({name:getattr(self,name) for name in NDIMAGE_GROUPS})
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
-                               {name: getattr(self, name) for name in SPATIAL_TRANSFORM_GROUPS})
+                               {name: getattr(self, name) for name in
+                                SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS})
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)
@@ -179,4 +181,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
            'ODEResult', 'DenseSolution', 'SplinePlan', 'SplineGradientResult', 'SplineHessianResult',
            'SplineAffineGradientResult', 'SplineAffineHessianResult', 'ClusterNode',
-           'Rotation', 'RotationRNG', 'RotationSlerp', 'RigidTransform']
+           'Rotation', 'RotationRNG', 'RotationSlerp', 'RigidTransform',
+           'RotationSpline', 'TransformArray']

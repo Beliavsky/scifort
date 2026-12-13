@@ -9,34 +9,49 @@ module scifort_spatial_transform_ownership
     use scifort_spatial_rotation_stack, only: fb_owned_type_rotation_rng => rotation_rng_type
     use scifort_spatial_rotation_grid, only: fb_owned_type_rotation_grid => rotation_grid_type
     use scifort_spatial_rigid_transform_grid, only: fb_owned_type_rigid_grid => rigid_transform_grid_type
+    use scifort_spatial_rotation_spline, only: fb_owned_type_rotation_spline => rotation_spline_type
+    use scifort_spatial_transform_nd, only: fb_owned_type_rotation_nd => rotation_nd_type
+    use scifort_spatial_transform_nd, only: fb_owned_type_rigid_nd => rigid_nd_type
     implicit none
     private
     public :: fb_owned_box_rigid
     public :: fb_owned_box_rigid_grid
+    public :: fb_owned_box_rigid_nd
     public :: fb_owned_box_rigid_stack
     public :: fb_owned_box_rotation
     public :: fb_owned_box_rotation_grid
+    public :: fb_owned_box_rotation_nd
     public :: fb_owned_box_rotation_rng
+    public :: fb_owned_box_rotation_spline
     public :: fb_owned_box_rotation_stack
     public :: fb_owned_type_rigid
     public :: fb_owned_type_rigid_grid
+    public :: fb_owned_type_rigid_nd
     public :: fb_owned_type_rigid_stack
     public :: fb_owned_type_rotation
     public :: fb_owned_type_rotation_grid
+    public :: fb_owned_type_rotation_nd
     public :: fb_owned_type_rotation_rng
+    public :: fb_owned_type_rotation_spline
     public :: fb_owned_type_rotation_stack
     public :: rigid_create
     public :: rigid_destroy
     public :: rigid_grid_create
     public :: rigid_grid_destroy
+    public :: rigid_nd_create
+    public :: rigid_nd_destroy
     public :: rigid_stack_create
     public :: rigid_stack_destroy
     public :: rotation_create
     public :: rotation_destroy
     public :: rotation_grid_create
     public :: rotation_grid_destroy
+    public :: rotation_nd_create
+    public :: rotation_nd_destroy
     public :: rotation_rng_create
     public :: rotation_rng_destroy
+    public :: rotation_spline_create
+    public :: rotation_spline_destroy
     public :: rotation_stack_create
     public :: rotation_stack_destroy
     type :: fb_owned_box_rotation
@@ -60,6 +75,15 @@ module scifort_spatial_transform_ownership
     type :: fb_owned_box_rigid_grid
         type(fb_owned_type_rigid_grid), allocatable :: value
     end type fb_owned_box_rigid_grid
+    type :: fb_owned_box_rotation_spline
+        type(fb_owned_type_rotation_spline), allocatable :: value
+    end type fb_owned_box_rotation_spline
+    type :: fb_owned_box_rotation_nd
+        type(fb_owned_type_rotation_nd), allocatable :: value
+    end type fb_owned_box_rotation_nd
+    type :: fb_owned_box_rigid_nd
+        type(fb_owned_type_rigid_nd), allocatable :: value
+    end type fb_owned_box_rigid_nd
 contains
     recursive subroutine rotation_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -271,4 +295,94 @@ contains
         end if
         status=0
     end subroutine rigid_grid_destroy
+    recursive subroutine rotation_spline_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_rotation_spline), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine rotation_spline_create
+    recursive subroutine rotation_spline_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_rotation_spline), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine rotation_spline_destroy
+    recursive subroutine rotation_nd_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_rotation_nd), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine rotation_nd_create
+    recursive subroutine rotation_nd_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_rotation_nd), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine rotation_nd_destroy
+    recursive subroutine rigid_nd_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_rigid_nd), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine rigid_nd_create
+    recursive subroutine rigid_nd_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_rigid_nd), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine rigid_nd_destroy
 end module scifort_spatial_transform_ownership

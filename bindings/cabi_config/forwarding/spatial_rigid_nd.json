@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_transform_nd.f90",
+  "native_module": "scifort_spatial_transform_nd",
+  "module": "scifort_spatial_rigid_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_components",
+      "target": "rigid_nd_from_components",
+      "description": "Forward native rigid_nd_from_components.",
+      "shapes": {
+        "translations": [
+          "n_translations1"
+        ],
+        "translations_shape": [
+          "n_translations_shape1"
+        ]
+      },
+      "argument_docs": {
+        "translations": "column-major values with trailing component axes",
+        "rotations": "rotations with compatible batch shape",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "translations_shape": "native array dimensions; column-major flat buffer"
+      },
+      "owned_arguments": {
+        "rotations": {
+          "type": "rotation_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "rotations": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "translations": "translations_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "from_dual_quat",
+      "target": "rigid_nd_from_dual_quat",
+      "description": "Forward native rigid_nd_from_dual_quat.",
+      "shapes": {
+        "dual_quats": [
+          "n_dual_quats1"
+        ],
+        "dual_quats_shape": [
+          "n_dual_quats_shape1"
+        ]
+      },
+      "argument_docs": {
+        "dual_quats": "column-major values with trailing component axes",
+        "scalar_first": "w-first input convention",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "dual_quats_shape": "native array dimensions; column-major flat buffer"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "dual_quats": "dual_quats_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "from_exp_coords",
+      "target": "rigid_nd_from_exp_coords",
+      "description": "Forward native rigid_nd_from_exp_coords.",
+      "shapes": {
+        "coords": [
+          "n_coords1"
+        ],
+        "coords_shape": [
+          "n_coords_shape1"
+        ]
+      },
+      "argument_docs": {
+        "coords": "column-major values with trailing component axes",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "coords_shape": "native array dimensions; column-major flat buffer"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "coords": "coords_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "rigid_nd_from_matrix",
+      "description": "Forward native rigid_nd_from_matrix.",
+      "shapes": {
+        "matrices": [
+          "n_matrices1"
+        ],
+        "matrices_shape": [
+          "n_matrices_shape1"
+        ]
+      },
+      "argument_docs": {
+        "matrices": "column-major values with trailing component axes",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "matrices_shape": "native array dimensions; column-major flat buffer"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "matrices": "matrices_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "from_transforms",
+      "target": "rigid_nd_from_transforms",
+      "description": "Forward native rigid_nd_from_transforms.",
+      "shapes": {
+        "transforms": [
+          "n_transforms1"
+        ],
+        "batch_shape": [
+          "n_batch_shape1"
+        ]
+      },
+      "argument_docs": {
+        "transforms": "flat column-major native values",
+        "batch_shape": "positive batch extents; scalar when empty",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "transforms": {
+          "type": "rigid",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "identity",
+      "target": "rigid_nd_identity",
+      "description": "Forward native rigid_nd_identity.",
+      "shapes": {
+        "batch_shape": [
+          "n_batch_shape1"
+        ]
+      },
+      "argument_docs": {
+        "batch_shape": "positive batch extents; scalar when empty",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native rigid_nd_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "SE(3) array",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "get_shape",
+      "target": "shape",
+      "description": "Forward native rigid_nd_shape.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) array",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "get_size",
+      "target": "size",
+      "description": "Forward native rigid_nd_size.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "SE(3) array",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "at",
+      "target": "at",
+      "description": "Forward native rigid_nd_at.",
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) array",
+        "indices": "one-based batch coordinates",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "as_matrix",
+      "target": "as_matrix",
+      "description": "Forward native rigid_nd_as_matrix.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) array",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_exp_coords",
+      "target": "as_exp_coords",
+      "description": "Forward native rigid_nd_as_exp_coords.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) array",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_dual_quat",
+      "target": "as_dual_quat",
+      "description": "Forward native rigid_nd_as_dual_quat.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) array",
+        "scalar_first": "w-first convention",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "translation",
+      "target": "translation",
+      "description": "Forward native rigid_nd_translation.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) array",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "inverse",
+      "target": "inverse",
+      "description": "Forward native rigid_nd_inverse.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "SE(3) array",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose",
+      "target": "compose",
+      "description": "Forward native rigid_nd_compose.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "outer transformations",
+        "other": "inner transformations",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        },
+        "other": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "apply",
+      "target": "apply",
+      "description": "Forward native rigid_nd_apply.",
+      "shapes": {
+        "result_shape": [
+          "n_result_shape1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "points": [
+          "n_points1"
+        ],
+        "points_shape": [
+          "n_points_shape1"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) transformations",
+        "points": "Cartesian points with trailing component axis",
+        "result_shape": "broadcast batch extents",
+        "used_result_shape1": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "inverse": "apply inverse transformations",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "points_shape": "native array dimensions; column-major flat buffer"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "result_shape": {
+          "sizes": [
+            "used_result_shape1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "points": "points_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "power",
+      "target": "power",
+      "description": "Forward native rigid_nd_power.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "SE(3) transformations",
+        "exponent": "common real exponent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_nd",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_nd",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rigid_nd_bridge.f90"
+}

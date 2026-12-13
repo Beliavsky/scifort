@@ -37,18 +37,18 @@ module scifort_spatial_rotation_spline
 
 contains
 
-    pure subroutine set_status(status, code)
+    recursive pure subroutine set_status(status, code)
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         integer, intent(in) :: code !! status value to return
         if (present(status)) status = code
     end subroutine set_status
 
-    pure logical function spline_valid(self) result(ok)
+    recursive pure logical function spline_valid(self) result(ok)
         class(rotation_spline_type), intent(in) :: self !! spline to inspect
         ok = self%defined
     end function spline_valid
 
-    pure function skew(v) result(m)
+    recursive pure function skew(v) result(m)
         real(dp), intent(in) :: v(3) !! vector to cross with a second vector
         real(dp) :: m(3,3)
         m(1,:) = [0.0_dp, -v(3), v(2)]
@@ -56,7 +56,7 @@ contains
         m(3,:) = [-v(2), v(1), 0.0_dp]
     end function skew
 
-    pure function cross(a,b) result(c)
+    recursive pure function cross(a,b) result(c)
         real(dp), intent(in) :: a(3) !! first input vector
         real(dp), intent(in) :: b(3) !! second input vector
         real(dp) :: c(3)
@@ -64,7 +64,7 @@ contains
              a(1)*b(2)-a(2)*b(1)]
     end function cross
 
-    pure function identity3() result(m)
+    recursive pure function identity3() result(m)
         real(dp) :: m(3,3)
         integer :: i
         m = 0.0_dp
@@ -73,7 +73,7 @@ contains
         end do
     end function identity3
 
-    pure function angular_to_rotvec_derivative(rotvec) result(m)
+    recursive pure function angular_to_rotvec_derivative(rotvec) result(m)
         real(dp), intent(in) :: rotvec(3) !! relative rotation vector, radians
         real(dp) :: m(3,3), s(3,3), theta, theta2, k
         theta2 = sum(rotvec**2)
@@ -87,7 +87,7 @@ contains
         m = identity3() + 0.5_dp*s + k*matmul(s,s)
     end function angular_to_rotvec_derivative
 
-    pure function rotvec_derivative_to_angular(rotvec) result(m)
+    recursive pure function rotvec_derivative_to_angular(rotvec) result(m)
         real(dp), intent(in) :: rotvec(3) !! relative rotation vector, radians
         real(dp) :: m(3,3), s(3,3), theta, theta2, k1, k2
         theta2 = sum(rotvec**2)
@@ -103,7 +103,7 @@ contains
         m = identity3() - k1*s + k2*matmul(s,s)
     end function rotvec_derivative_to_angular
 
-    pure function nonlinear_angular_acceleration(rotvec, rotvec_dot) result(term)
+    recursive pure function nonlinear_angular_acceleration(rotvec, rotvec_dot) result(term)
         real(dp), intent(in) :: rotvec(3) !! relative rotation vector, radians
         real(dp), intent(in) :: rotvec_dot(3) !! time derivative of relative rotation vector
         real(dp) :: term(3), theta, theta2, k1, k2, k3, cp(3), ccp(3), dccp(3)
@@ -125,10 +125,11 @@ contains
     end function nonlinear_angular_acceleration
 
     ! Solve a 3x3 system with four right-hand sides, pivoting rows.
-    pure subroutine solve3(a, rhs, result, ok)
+    recursive pure subroutine solve3(a, rhs, result, ok)
+        !! k=size(rhs,2); result and rhs have identical extents; k>=0.
         real(dp), intent(in) :: a(3,3) !! nonsingular 3x3 matrix
-        real(dp), intent(in) :: rhs(3,4) !! right sides, 3 matrix columns and one vector
-        real(dp), intent(out) :: result(3,4) !! solutions to the four systems
+        real(dp), intent(in) :: rhs(3,4) !! shape (3,k); right-hand sides
+        real(dp), intent(out) :: result(3,4) !! shape (3,k); solutions
         logical, intent(out) :: ok !! true when all pivots are usable
         real(dp) :: m(3,3), b(3,4), tmp(4), row(3), fac, tol, scale
         integer :: i, j, pivot
@@ -163,12 +164,13 @@ contains
         ok = all(ieee_is_finite(result))
     end subroutine solve3
 
-    pure subroutine solve_block_tridiagonal(lower, diagonal, upper, rhs, solution, ok)
-        real(dp), intent(in) :: lower(:,:,:) !! (3,3,n), first unused
-        real(dp), intent(in) :: diagonal(:,:,:) !! (3,3,n) block diagonal
-        real(dp), intent(in) :: upper(:,:,:) !! (3,3,n), last unused
-        real(dp), intent(in) :: rhs(:,:) !! (3,n) right-hand side
-        real(dp), intent(out) :: solution(:,:) !! (3,n) block solution
+    recursive pure subroutine solve_block_tridiagonal(lower, diagonal, upper, rhs, solution, ok)
+        !! n=size(rhs,2)>=1; all block arrays share n.
+        real(dp), intent(in) :: lower(:,:,:) !! shape (3,3,n); lower blocks; first unused
+        real(dp), intent(in) :: diagonal(:,:,:) !! shape (3,3,n); diagonal blocks
+        real(dp), intent(in) :: upper(:,:,:) !! shape (3,3,n); upper blocks; last unused
+        real(dp), intent(in) :: rhs(:,:) !! shape (3,n); right-hand side
+        real(dp), intent(out) :: solution(:,:) !! shape (3,n); solution
         logical, intent(out) :: ok !! success flag
         real(dp) :: ubar(3,3,size(rhs,2)), ybar(3,size(rhs,2))
         real(dp) :: a(3,3), input(3,4), output(3,4)
@@ -196,9 +198,10 @@ contains
         ok = all(ieee_is_finite(solution))
     end subroutine solve_block_tridiagonal
 
-    function rotation_spline(times, rotations, status) result(spline)
-        real(dp), intent(in) :: times(:) !! finite strictly increasing keyframe times, at least two
-        type(rotation_type), intent(in) :: rotations(:) !! corresponding orientations
+    recursive function rotation_spline(times, rotations, status) result(spline)
+        !! n=size(times)>=2; size(rotations)=n.
+        real(dp), intent(in) :: times(:) !! shape (n); finite strictly increasing keyframe times
+        type(rotation_type), intent(in) :: rotations(:) !! shape (n); corresponding orientations
         integer, intent(out), optional :: status !! zero on success, one for invalid input
         type(rotation_spline_type) :: spline
         integer :: n, m, num_interior, i, iteration
@@ -306,7 +309,7 @@ contains
         call set_status(status,spatial_rotation_success)
     end function rotation_spline
 
-    pure integer function segment_index(self, time) result(segment)
+    recursive pure integer function segment_index(self, time) result(segment)
         class(rotation_spline_type), intent(in) :: self !! initialized rotation spline
         real(dp), intent(in) :: time !! query timestamp
         integer :: lo, hi, mid, m
@@ -325,7 +328,7 @@ contains
         segment = min(m,lo)
     end function segment_index
 
-    pure subroutine evaluate_rotvec(self,time,interval,rv,rdot,rddot)
+    recursive pure subroutine evaluate_rotvec(self,time,interval,rv,rdot,rddot)
         class(rotation_spline_type), intent(in) :: self !! initialized spline
         real(dp), intent(in) :: time !! finite evaluation time
         integer, intent(out) :: interval !! selected segment, 1-based
@@ -342,7 +345,7 @@ contains
         rddot = 6.0_dp*self%coefficients(:,1,interval)*s + 2.0_dp*self%coefficients(:,2,interval)
     end subroutine evaluate_rotvec
 
-    function spline_at(self,time,status) result(r)
+    recursive function spline_at(self,time,status) result(r)
         class(rotation_spline_type), intent(in) :: self !! constructed spline
         real(dp), intent(in) :: time !! sample timestamp; extrapolation allowed
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -359,7 +362,7 @@ contains
         if (r%valid()) call set_status(status,spatial_rotation_success)
     end function spline_at
 
-    function spline_angular_rate(self,time,status) result(rate)
+    recursive function spline_angular_rate(self,time,status) result(rate)
         class(rotation_spline_type), intent(in) :: self !! constructed spline
         real(dp), intent(in) :: time !! evaluation timestamp, extrapolation allowed
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -373,7 +376,7 @@ contains
         if (all(ieee_is_finite(rate))) call set_status(status,spatial_rotation_success)
     end function spline_angular_rate
 
-    function spline_angular_acceleration(self,time,status) result(acc)
+    recursive function spline_angular_acceleration(self,time,status) result(acc)
         class(rotation_spline_type), intent(in) :: self !! constructed spline
         real(dp), intent(in) :: time !! evaluation timestamp, extrapolation allowed
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -387,12 +390,15 @@ contains
         if (all(ieee_is_finite(acc))) call set_status(status,spatial_rotation_success)
     end function spline_angular_acceleration
 
-    subroutine spline_evaluate_path(self, sample_times, values, angular_rates, angular_accelerations, status)
+    recursive subroutine spline_evaluate_path(self, sample_times, values, angular_rates, angular_accelerations, status)
+        !! n=size(sample_times)>=0; empty queries are permitted.
+        !! Output arrays have zero rows on native failure.
         class(rotation_spline_type), intent(in) :: self !! constructed spline
-        real(dp), intent(in) :: sample_times(:) !! evaluation timestamps; unordered, extrapolation allowed
-        type(rotation_type), allocatable, intent(out) :: values(:) !! interpolated orientations
-        real(dp), allocatable, intent(out), optional :: angular_rates(:,:) !! (n,3), rad/time
-        real(dp), allocatable, intent(out), optional :: angular_accelerations(:,:) !! (n,3), rad/time**2
+        real(dp), intent(in) :: sample_times(:) !! shape (n); finite query times; unordered; extrapolation allowed
+        type(rotation_type), allocatable, intent(out) :: values(:) !! shape (n) on success; interpolated orientations
+        real(dp), allocatable, intent(out), optional :: angular_rates(:,:) !! shape (n,3) on success; angular velocity, rad/time
+        real(dp), allocatable, intent(out), optional :: angular_accelerations(:,:) !! shape (n,3) on success; angular
+        !! acceleration, rad/time**2
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         integer :: i,n,s
         call set_status(status,spatial_rotation_invalid_input)

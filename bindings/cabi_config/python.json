@@ -36927,6 +36927,181 @@
           "self": "rigid_grid"
         }
       }
+    },
+    "spatial_rotation_spline": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rotation_spline.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "angular_rate": {
+          "n_values1": 3
+        },
+        "angular_acceleration": {
+          "n_values1": 3
+        },
+        "evaluate_path_derivatives": {
+          "n_angular_rates1": 0,
+          "n_angular_rates2": 0,
+          "n_angular_accelerations1": 0,
+          "n_angular_accelerations2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "rotation_spline"
+        },
+        "at": {
+          "self": "rotation_spline"
+        },
+        "angular_rate": {
+          "self": "rotation_spline"
+        },
+        "angular_acceleration": {
+          "self": "rotation_spline"
+        },
+        "evaluate_path_derivatives": {
+          "self": "rotation_spline"
+        },
+        "evaluate_path": {
+          "self": "rotation_spline"
+        }
+      }
+    },
+    "spatial_rotation_nd": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rotation_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_shape": {
+          "n_values1": 0
+        },
+        "as_quat": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_rotvec": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_matrix": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "apply": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_result_shape1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "rotation_nd"
+        },
+        "get_shape": {
+          "self": "rotation_nd"
+        },
+        "get_size": {
+          "self": "rotation_nd"
+        },
+        "at": {
+          "self": "rotation_nd"
+        },
+        "as_quat": {
+          "self": "rotation_nd"
+        },
+        "as_rotvec": {
+          "self": "rotation_nd"
+        },
+        "as_matrix": {
+          "self": "rotation_nd"
+        },
+        "inverse": {
+          "self": "rotation_nd"
+        },
+        "compose": {
+          "self": "rotation_nd"
+        },
+        "apply": {
+          "self": "rotation_nd"
+        }
+      }
+    },
+    "spatial_rigid_nd": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rigid_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_shape": {
+          "n_values1": 0
+        },
+        "as_matrix": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_exp_coords": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_dual_quat": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "translation": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "apply": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_result_shape1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "rigid_nd"
+        },
+        "get_shape": {
+          "self": "rigid_nd"
+        },
+        "get_size": {
+          "self": "rigid_nd"
+        },
+        "at": {
+          "self": "rigid_nd"
+        },
+        "as_matrix": {
+          "self": "rigid_nd"
+        },
+        "as_exp_coords": {
+          "self": "rigid_nd"
+        },
+        "as_dual_quat": {
+          "self": "rigid_nd"
+        },
+        "translation": {
+          "self": "rigid_nd"
+        },
+        "inverse": {
+          "self": "rigid_nd"
+        },
+        "compose": {
+          "self": "rigid_nd"
+        },
+        "apply": {
+          "self": "rigid_nd"
+        },
+        "power": {
+          "self": "rigid_nd"
+        }
+      }
     }
   },
   "reduction_facades": {

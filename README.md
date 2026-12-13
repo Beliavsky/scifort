@@ -213,7 +213,8 @@ condensed/cross-distance batches and square-matrix conversion.
 rotation stacks, explicit rotation RNGs and rigid transforms, including borrowed
 object lists, Slerp output slots, rank-two grids and vector alignment.
 `api.spatial.transform` provides owned Python rotation and rigid-transform objects
-over the generated interfaces.
+over the generated interfaces. [Spline and tensor interfaces](docs/spatial_spline_nd_c_api.md)
+add cubic attitude interpolation and arbitrary-rank rotation/rigid arrays.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

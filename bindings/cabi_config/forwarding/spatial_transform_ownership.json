@@ -112,6 +112,59 @@
           "type": "rotation_type"
         }
       ]
+    },
+    "rotation_spline": {
+      "source": "src/spatial_rotation_spline.f90",
+      "module": "scifort_spatial_rotation_spline",
+      "type": "rotation_spline_type",
+      "create": "rotation_spline_create",
+      "destroy": "rotation_spline_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/spatial_transform.f90",
+          "module": "scifort_spatial_transform",
+          "type": "rotation_type"
+        }
+      ]
+    },
+    "rotation_nd": {
+      "source": "src/spatial_transform_nd.f90",
+      "module": "scifort_spatial_transform_nd",
+      "type": "rotation_nd_type",
+      "create": "rotation_nd_create",
+      "destroy": "rotation_nd_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/spatial_transform.f90",
+          "module": "scifort_spatial_transform",
+          "type": "rotation_type"
+        }
+      ]
+    },
+    "rigid_nd": {
+      "source": "src/spatial_transform_nd.f90",
+      "module": "scifort_spatial_transform_nd",
+      "type": "rigid_nd_type",
+      "create": "rigid_nd_create",
+      "destroy": "rigid_nd_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/spatial_rigid_transform.f90",
+          "module": "scifort_spatial_rigid_transform",
+          "type": "rigid_transform_type"
+        },
+        {
+          "source": "src/spatial_transform.f90",
+          "module": "scifort_spatial_transform",
+          "type": "rotation_type"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/spatial_transform_ownership.f90"
