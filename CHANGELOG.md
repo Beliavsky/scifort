@@ -1,3 +1,14 @@
+## 2026-12-12 - Generated packed runtime-array callbacks
+
+- Adapt reviewed mixed array/scalar/status callbacks through the existing
+  descriptor-free vector callback protocol, including enum strings and complex
+  scalar metadata; keep numerical policies in consuming configurations.
+- Preserve independently ranked arrays, noncontiguous view order and protected
+  outputs, with invocation-local buffers and explicit callback failure status.
+- Check real/complex category pairs and integer inputs, all 256 rank pairs,
+  empty arrays, native enum failures, restricted intervals, C status failures,
+  Python exceptions, reentry and concurrency in checked/optimized C11/C++11 calls.
+
 ## 2026-12-12 - Generated coupled input-rank groups
 
 - Let reviewed logical/numeric input arrays share a rank independently of the

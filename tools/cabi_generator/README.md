@@ -55,6 +55,107 @@ Its combined-dispatch case additionally checks all 225 source/destination rank
 pairs in 1..15 through an integer-coordinate callback, including independent
 callback result lengths, protected outputs on failure and concurrent calls.
 
+## Packed runtime-array callbacks
+
+`packed_array_subroutine` adapts a reviewed native callback that combines one
+runtime-rank input array, one runtime-rank output array, input scalars and a
+trailing integer status. It uses the existing `arrays_to_arrays` C/Python
+protocol. This is useful for array operators that also receive an axis selector,
+an enum string and a fill value; their meanings belong to the consuming project.
+
+```json
+"callback_adapters": {
+  "operator": {
+    "mode": "packed_array_subroutine",
+    "source": "src/provider.f90",
+    "module": "example_provider",
+    "interface": "array_operator",
+    "minimum_rank": 0,
+    "maximum_rank": 15,
+    "status_argument": "status",
+    "lifetime": "call",
+    "arguments": [
+      {"category": "real", "rank": "runtime", "intent": "in"},
+      {"category": "integer", "rank": 0, "intent": "in"},
+      {"category": "real", "rank": "runtime", "intent": "out"},
+      {"category": "character", "rank": 0, "intent": "in",
+       "choices": {"reflect": 0, "wrap": 1}},
+      {"category": "real", "rank": 0, "intent": "in"}
+    ]
+  }
+}
+```
+
+The source must contain the named local abstract non-pure subroutine. Arguments
+must match the ordered records exactly, followed by the named required default
+integer `intent(out)` status. Zero status means success. Optional/pointer
+procedures, pure callbacks, argument ownership attributes, default initialization
+and entity-specific lengths are rejected. Native numeric scalars use default
+integer or the configured real/complex kind. Runtime inputs may be integer,
+real or complex; runtime outputs are real or complex. Scalar arguments must be
+inputs. Character scalars must have default kind and assumed length, with
+reviewed nonempty printable ASCII choices and distinct signed C integer codes.
+No numerical interpretation of the scalar arguments is inferred.
+
+The reviewed rank interval applies independently to both arrays, in 0..15.
+Their ranks and extents may differ. Empty extents are permitted by the transport;
+native mathematical restrictions still apply. Each native runtime array becomes
+two rank-one callback records: an integer shape vector, followed by its elements
+packed in Fortran order. An input scalar becomes a one-element input vector;
+character scalars become one-element integer enum vectors. Preserve native
+argument order when expanding records. For the example above, the callback
+vectors are:
+
+| Position | Meaning | Category | Intent |
+| ---: | --- | --- | --- |
+| 1 | Input array extents | Integer | In |
+| 2 | Input array elements | Real | In |
+| 3 | Caller-provided scalar selector | Integer | In |
+| 4 | Output array extents | Integer | In |
+| 5 | Output array elements | Real | Out |
+| 6 | Encoded enum scalar | Integer | In |
+| 7 | Caller-provided fill scalar | Real | In |
+
+The shape vector has length equal to its array's rank; rank-zero shapes are
+empty and describe one element. Packed array lengths are products of their
+shapes. Complex arrays and scalars retain the existing interleaved-double C
+representation. C callbacks fill the supplied output vector and return zero on
+success. At most six native data arguments and eight expanded vector records
+are supported. There must be exactly one runtime input and one runtime output.
+
+Use `forward_packed_callbacks.layout(records)` to obtain the ordered
+`arrays_to_arrays` argument records and `interface_name(records)` for the
+deterministic generated paired interface. Configure that interface, the borrowed
+context, a positive `error_status`, and `"native_status_argument": "status"` in
+the C manifest. The final native status is separate from the vector records.
+Python callbacks receive independent read-only copies of all input vectors and
+return one flat output vector of the requested length. The consuming project's
+convenience layer can reconstruct native shapes and adapt its scalar/string
+conventions. Descriptors and character lengths never cross the C boundary.
+
+Generated Fortran validates ranks, sizes and enum strings, allocates local
+packing buffers and preserves noncontiguous native view order. It scatters the
+returned array only on success. Packing/allocation failures and unknown native
+strings use the forwarding configuration's `invalid_status`; nonzero C callback
+statuses use the C manifest's configured `error_status`. Later callbacks are
+skipped after failure. Python exceptions preserve identity, and the C adapter
+preserves caller output buffers on failure; caller-context side effects cannot
+be rolled back. No hidden mutable state is introduced.
+
+Each wrapper contains an internal Fortran 2018 adapter, so its C manifest must
+explicitly select `omit_internal_implementations`, as for independent-rank
+helpers. The original provider and complete generated source must compile.
+`test_forward_packed_callbacks` checks every real/complex category pair and
+integer inputs, all 256 input/output rank pairs in 0..15, empty arrays, scalar
+metadata and enum transport, noncontiguous views, restricted intervals, foreign
+errors and protected outputs, exception identity, reentry and concurrency in
+checked/optimized C11/C++11/Python integration tests.
+
+```bat
+set PYTHONPATH=tools\cabi_generator;tools\cabi_generator\tests
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_packed_callbacks -v
+```
+
 ## Vector-reduction callbacks
 
 `callback_adapters` can forward a required real-vector to real-scalar native
