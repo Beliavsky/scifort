@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "module": "scifort_spatial_geometry_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "hull": {
+      "source": "src/spatial_convex_hull.f90",
+      "module": "scifort_spatial_convex_hull",
+      "type": "convex_hull_type",
+      "create": "hull_create",
+      "destroy": "hull_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "halfspace": {
+      "source": "src/spatial_halfspace.f90",
+      "module": "scifort_spatial_halfspace",
+      "type": "halfspace_intersection_type",
+      "create": "halfspace_create",
+      "destroy": "halfspace_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "voronoi": {
+      "source": "src/spatial_voronoi.f90",
+      "module": "scifort_spatial_voronoi",
+      "type": "spherical_voronoi_type",
+      "create": "voronoi_create",
+      "destroy": "voronoi_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "kdtree": {
+      "source": "src/interpolate_kdtree.f90",
+      "module": "scifort_interpolate_kdtree",
+      "type": "kd_tree_type",
+      "create": "kdtree_create",
+      "destroy": "kdtree_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/spatial_geometry_ownership.f90"
+}

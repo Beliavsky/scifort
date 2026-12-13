@@ -30,23 +30,24 @@ module scifort_spatial_halfspace
 
     public :: halfspace_intersection
 contains
-    pure logical function halfspace_valid(self) result(ok)
+    recursive pure logical function halfspace_valid(self) result(ok)
         class(halfspace_intersection_type), intent(in) :: self !! polytope to inspect
         ok = self%status == spatial_distance_success .and. &
              allocated(self%intersections) .and. allocated(self%dual_points) .and. &
              allocated(self%dual_facets) .and. allocated(self%dual_vertices)
     end function halfspace_valid
 
-    pure function cross3(a,b) result(c)
+    recursive pure function cross3(a,b) result(c)
         real(dp), intent(in) :: a(3) !! first 3D vector
         real(dp), intent(in) :: b(3) !! second 3D vector
         real(dp) :: c(3)
         c = [a(2)*b(3)-a(3)*b(2), a(3)*b(1)-a(1)*b(3), a(1)*b(2)-a(2)*b(1)]
     end function cross3
 
-    pure logical function recession_ray(q,direction) result(recedes)
-        real(dp), intent(in) :: q(:,:) !! scaled polar constraints (n,d)
-        real(dp), intent(in) :: direction(:) !! trial ray (d)
+    recursive pure logical function recession_ray(q,direction) result(recedes)
+        !! n=size(q,1)>=1, d=size(q,2); d=2 or 3 and size(direction)=d.
+        real(dp), intent(in) :: q(:,:) !! shape (n,d); scaled polar constraints
+        real(dp), intent(in) :: direction(:) !! shape (d); trial ray
         real(dp) :: mag
         recedes = .false.
         mag = norm2(direction)
@@ -57,8 +58,9 @@ contains
     ! A bounded nonempty 2D/3D polytope has no recession direction.
     ! The extreme rays of a polyhedral cone in 3D occur on the crossing
     ! of two boundary planes (or within a nontrivial common nullspace).
-    pure logical function is_unbounded(q) result(unbounded)
-        real(dp), intent(in) :: q(:,:) !! scaled polar points (n,d)
+    recursive pure logical function is_unbounded(q) result(unbounded)
+        !! n=size(q,1)>=1, d=size(q,2); d=2 or 3.
+        real(dp), intent(in) :: q(:,:) !! shape (n,d); scaled polar points
         real(dp) :: ray(3)
         integer :: i,j,k,d,n
         d = size(q,2)
@@ -93,10 +95,12 @@ contains
         end if
     end function is_unbounded
 
-    subroutine add_vertex(q,z,vertices,nvertices)
-        real(dp), intent(in) :: q(:,:) !! polar points (n,d), q*x<=1
-        real(dp), intent(in) :: z(:) !! candidate normalized primal vertex (d)
-        real(dp), intent(inout) :: vertices(:,:) !! accepted vertices (capacity,d)
+    recursive subroutine add_vertex(q,z,vertices,nvertices)
+        !! n=size(q,1)>=1, d=size(q,2); d=2 or 3; size(z)=size(vertices,2)=d.
+        !! capacity=size(vertices,1)>=0; 0<=nvertices<=capacity; a full buffer is unchanged.
+        real(dp), intent(in) :: q(:,:) !! shape (n,d); polar points, q*x<=1
+        real(dp), intent(in) :: z(:) !! shape (d); candidate normalized primal vertex
+        real(dp), intent(inout) :: vertices(:,:) !! shape (capacity,d); accepted vertices
         integer, intent(inout) :: nvertices !! number of accepted vertices
         real(dp) :: tol
         integer :: j
@@ -115,9 +119,10 @@ contains
     ! follow SciPy's row convention sum(a*x)+b<=0. The supplied point must
     ! satisfy every inequality strictly. Status=1 denotes invalid, unbounded,
     ! or numerically degenerate/unsupported geometry.
-    function halfspace_intersection(halfspaces, interior_point, status) result(poly)
-        real(dp), intent(in) :: halfspaces(:,:) !! inequalities (n,d+1), A*x+b<=0
-        real(dp), intent(in) :: interior_point(:) !! strictly feasible point (d)
+    recursive function halfspace_intersection(halfspaces, interior_point, status) result(poly)
+        !! d=size(interior_point), n=size(halfspaces,1); d=2 or 3, n>=d+1.
+        real(dp), intent(in) :: halfspaces(:,:) !! shape (n,d+1); inequalities, A*x+b<=0
+        real(dp), intent(in) :: interior_point(:) !! shape (d); strictly feasible point
         integer, intent(out), optional :: status !! 0=success, 1=invalid geometry
         type(halfspace_intersection_type) :: poly
         type(convex_hull_type) :: face_hull, dual_hull

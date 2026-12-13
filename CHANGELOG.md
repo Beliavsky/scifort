@@ -1,3 +1,15 @@
+## 2026-12-13 - Generated KD-tree and owned geometry interfaces
+
+- Generate 61 C/Python entries for four owning types, both KD-tree constructors,
+  every tree query/count method, hull/halfspace/Voronoi methods and all public
+  geometry components. Preserve existing symbols and generated Python methods.
+- Add owned Python factories, copied geometry and zero-based indices, native
+  periodic/weighted/bin queries, exact int64 counts and deterministic release.
+- Document 98 constrained native array arguments and mark call chains recursive;
+  replace the internal KD-tree abort with its existing failure-status return.
+- Check all generated entries, native/public interpolation dependents, independent
+  and SciPy references, capacities, rollback, C11/C++11 clients and concurrency.
+
 ## 2026-12-13 - Exact-width integer forwarding results and arrays
 
 - Forward reviewed 32/64-bit scalar and allocated integer function results,

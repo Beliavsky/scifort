@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_halfspace.f90",
+  "native_module": "scifort_spatial_halfspace",
+  "module": "scifort_spatial_halfspace_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_halfspaces",
+      "target": "halfspace_intersection",
+      "description": "Forward native halfspace_intersection.",
+      "shapes": {
+        "halfspaces": [
+          "n_halfspaces1",
+          "n_halfspaces2"
+        ],
+        "interior_point": [
+          "n_interior_point1"
+        ]
+      },
+      "argument_docs": {
+        "halfspaces": "inequalities, A*x+b<=0",
+        "interior_point": "strictly feasible point",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "halfspace",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native halfspace_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "polytope to inspect",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "halfspace",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    }
+  ],
+  "properties": [
+    {
+      "name": "get_halfspaces",
+      "type": "halfspace",
+      "component": "halfspaces",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native halfspaces without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native halfspaces",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      }
+    },
+    {
+      "name": "get_interior_point",
+      "type": "halfspace",
+      "component": "interior_point",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native interior_point without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native interior_point",
+        "status": "call status",
+        "used_values1": "required native extent"
+      }
+    },
+    {
+      "name": "get_intersections",
+      "type": "halfspace",
+      "component": "intersections",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native intersections without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native intersections",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      }
+    },
+    {
+      "name": "get_dual_points",
+      "type": "halfspace",
+      "component": "dual_points",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native dual_points without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_points",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      }
+    },
+    {
+      "name": "get_dual_facets",
+      "type": "halfspace",
+      "component": "dual_facets",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native dual_facets without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_facets",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      }
+    },
+    {
+      "name": "get_dual_vertices",
+      "type": "halfspace",
+      "component": "dual_vertices",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native dual_vertices without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_vertices",
+        "status": "call status",
+        "used_values1": "required native extent"
+      }
+    },
+    {
+      "name": "get_dual_equations",
+      "type": "halfspace",
+      "component": "dual_equations",
+      "argument": "self",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Read native dual_equations without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_equations",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      }
+    },
+    {
+      "name": "get_dual_area",
+      "type": "halfspace",
+      "component": "dual_area",
+      "argument": "self",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read native dual_area without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_area",
+        "status": "call status"
+      }
+    },
+    {
+      "name": "get_dual_volume",
+      "type": "halfspace",
+      "component": "dual_volume",
+      "argument": "self",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read native dual_volume without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_volume",
+        "status": "call status"
+      }
+    },
+    {
+      "name": "get_status",
+      "type": "halfspace",
+      "component": "status",
+      "argument": "self",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read native status without exposing storage.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native status",
+        "status": "call status"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spatial_halfspace_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_geometry_ownership.json"
+}

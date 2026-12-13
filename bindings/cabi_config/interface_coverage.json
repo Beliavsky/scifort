@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4515,
+    "array_adapters": 4576,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5843,
-    "python": 5707,
+    "exports": 5912,
+    "python": 5768,
     "scalar": 1192
   },
   "procedures": [
@@ -35741,6 +35741,182 @@
       "python": "spatial_distance.squareform_to_vector"
     },
     {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_box_halfspace",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_box_hull",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_box_kdtree",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_box_voronoi",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_type_halfspace",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_type_hull",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_type_kdtree",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "fb_owned_type_voronoi",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_create",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "halfspace_create",
+      "python": "spatial_geometry_ownership.halfspace_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_destroy",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "halfspace_destroy",
+      "python": "spatial_geometry_ownership.halfspace_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_create",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "hull_create",
+      "python": "spatial_geometry_ownership.hull_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_destroy",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "hull_destroy",
+      "python": "spatial_geometry_ownership.hull_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_create",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "kdtree_create",
+      "python": "spatial_geometry_ownership.kdtree_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_destroy",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "kdtree_destroy",
+      "python": "spatial_geometry_ownership.kdtree_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_create",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "voronoi_create",
+      "python": "spatial_geometry_ownership.voronoi_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_destroy",
+      "module": "scifort_spatial_geometry_ownership",
+      "procedure": "voronoi_destroy",
+      "python": "spatial_geometry_ownership.voronoi_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_from_halfspaces",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "from_halfspaces",
+      "python": "spatial_halfspace.from_halfspaces"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_dual_area",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_dual_area",
+      "python": "spatial_halfspace.get_dual_area"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_dual_equations",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_dual_equations",
+      "python": "spatial_halfspace.get_dual_equations"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_dual_facets",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_dual_facets",
+      "python": "spatial_halfspace.get_dual_facets"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_dual_points",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_dual_points",
+      "python": "spatial_halfspace.get_dual_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_dual_vertices",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_dual_vertices",
+      "python": "spatial_halfspace.get_dual_vertices"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_dual_volume",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_dual_volume",
+      "python": "spatial_halfspace.get_dual_volume"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_halfspaces",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_halfspaces",
+      "python": "spatial_halfspace.get_halfspaces"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_interior_point",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_interior_point",
+      "python": "spatial_halfspace.get_interior_point"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_intersections",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_intersections",
+      "python": "spatial_halfspace.get_intersections"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_get_status",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "get_status",
+      "python": "spatial_halfspace.get_status"
+    },
+    {
+      "array_adapter": "scifort_spatial_halfspace_valid",
+      "module": "scifort_spatial_halfspace_bridge",
+      "procedure": "valid",
+      "python": "spatial_halfspace.valid"
+    },
+    {
       "array_adapter": "scifort_spatial_hausdorff_directed_hausdorff",
       "module": "scifort_spatial_hausdorff_bridge",
       "procedure": "directed_hausdorff",
@@ -35751,6 +35927,174 @@
       "module": "scifort_spatial_hausdorff_bridge",
       "procedure": "hausdorff_distance",
       "python": "spatial_hausdorff.hausdorff_distance"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_from_points",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "from_points",
+      "python": "spatial_hull.from_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_area",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_area",
+      "python": "spatial_hull.get_area"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_equations",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_equations",
+      "python": "spatial_hull.get_equations"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_neighbors",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_neighbors",
+      "python": "spatial_hull.get_neighbors"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_points",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_points",
+      "python": "spatial_hull.get_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_simplices",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_simplices",
+      "python": "spatial_hull.get_simplices"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_status",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_status",
+      "python": "spatial_hull.get_status"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_vertices",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_vertices",
+      "python": "spatial_hull.get_vertices"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_get_volume",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "get_volume",
+      "python": "spatial_hull.get_volume"
+    },
+    {
+      "array_adapter": "scifort_spatial_hull_valid",
+      "module": "scifort_spatial_hull_bridge",
+      "procedure": "valid",
+      "python": "spatial_hull.valid"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_count_neighbors_radii",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "count_neighbors_radii",
+      "python": "spatial_kdtree.count_neighbors_radii"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_count_neighbors_scalar",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "count_neighbors_scalar",
+      "python": "spatial_kdtree.count_neighbors_scalar"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_from_points",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "from_points",
+      "python": "spatial_kdtree.from_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_from_points_scalar_box",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "from_points_scalar_box",
+      "python": "spatial_kdtree.from_points_scalar_box"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_get_dimensions",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "get_dimensions",
+      "python": "spatial_kdtree.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_get_size",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "get_size",
+      "python": "spatial_kdtree.get_size"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_nearest",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "nearest",
+      "python": "spatial_kdtree.nearest"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query",
+      "python": "spatial_kdtree.query"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query_ball_point",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query_ball_point",
+      "python": "spatial_kdtree.query_ball_point"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query_ball_tree",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query_ball_tree",
+      "python": "spatial_kdtree.query_ball_tree"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query_distances",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query_distances",
+      "python": "spatial_kdtree.query_distances"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query_indices",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query_indices",
+      "python": "spatial_kdtree.query_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query_pairs",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query_pairs",
+      "python": "spatial_kdtree.query_pairs"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_query_squared",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "query_squared",
+      "python": "spatial_kdtree.query_squared"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_sparse_distance_matrix",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "sparse_distance_matrix",
+      "python": "spatial_kdtree.sparse_distance_matrix"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_valid",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "valid",
+      "python": "spatial_kdtree.valid"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_weighted_count_neighbors_radii",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "weighted_count_neighbors_radii",
+      "python": "spatial_kdtree.weighted_count_neighbors_radii"
+    },
+    {
+      "array_adapter": "scifort_spatial_kdtree_weighted_count_neighbors_scalar",
+      "module": "scifort_spatial_kdtree_bridge",
+      "procedure": "weighted_count_neighbors_scalar",
+      "python": "spatial_kdtree.weighted_count_neighbors_scalar"
     },
     {
       "array_adapter": "scifort_spatial_procrustes_orthogonal_procrustes",
@@ -37247,6 +37591,84 @@
       "module": "scifort_spatial_transform_ownership",
       "procedure": "rotation_stack_destroy",
       "python": "spatial_transform_ownership.rotation_stack_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_calculate_areas",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "calculate_areas",
+      "python": "spatial_voronoi.calculate_areas"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_from_points",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "from_points",
+      "python": "spatial_voronoi.from_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_center",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_center",
+      "python": "spatial_voronoi.get_center"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_points",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_points",
+      "python": "spatial_voronoi.get_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_radius",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_radius",
+      "python": "spatial_voronoi.get_radius"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_region_offsets",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_region_offsets",
+      "python": "spatial_voronoi.get_region_offsets"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_region_vertices",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_region_vertices",
+      "python": "spatial_voronoi.get_region_vertices"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_simplices",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_simplices",
+      "python": "spatial_voronoi.get_simplices"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_status",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_status",
+      "python": "spatial_voronoi.get_status"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_get_vertices",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "get_vertices",
+      "python": "spatial_voronoi.get_vertices"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_region",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "region",
+      "python": "spatial_voronoi.region"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_region_measures",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "region_measures",
+      "python": "spatial_voronoi.region_measures"
+    },
+    {
+      "array_adapter": "scifort_spatial_voronoi_valid",
+      "module": "scifort_spatial_voronoi_bridge",
+      "procedure": "valid",
+      "python": "spatial_voronoi.valid"
     },
     {
       "array_adapter": "scifort_special_ortho_group_rvs_f64",

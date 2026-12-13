@@ -1,0 +1,578 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "halfspaces",
+        "interior_point",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_halfspaces1",
+        "n_halfspaces2",
+        "n_interior_point1"
+      ],
+      "dimensions": {
+        "n_halfspaces1": 0,
+        "n_halfspaces2": 0,
+        "n_interior_point1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_halfspaces",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_halfspaces1": {
+            "argument": "halfspaces",
+            "axis": 1
+          },
+          "n_halfspaces2": {
+            "argument": "halfspaces",
+            "axis": 2
+          },
+          "n_interior_point1": {
+            "argument": "interior_point",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_halfspaces1": 0,
+          "n_halfspaces2": 0,
+          "n_interior_point1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "halfspaces": [
+          "n_halfspaces1",
+          "n_halfspaces2"
+        ],
+        "interior_point": [
+          "n_interior_point1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_from_halfspaces"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dual_area",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_dual_area"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dual_equations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_dual_equations"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dual_facets",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_dual_facets"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dual_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_dual_points"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dual_vertices",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_dual_vertices"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dual_volume",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_dual_volume"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_halfspaces",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_halfspaces"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_interior_point",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_interior_point"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_intersections",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_intersections"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_get_status"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_halfspace_destroy",
+          "type": "spatial_halfspace"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_halfspace_valid"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/spatial_halfspace_bridge.f90",
+  "source_sha256": "6463ddba70e055787cad875231aba490d01ffdbf65576b9ee6977ade0079b56d"
+}

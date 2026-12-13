@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5843 |
+| exports | 5912 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4515 |
+| array_adapters | 4576 |
 | elementwise | 1192 |
-| python | 5707 |
+| python | 5768 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5262,8 +5262,64 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_distance_bridge | point_distance |  |  | scifort_spatial_distance_point_distance |  | spatial_distance.point_distance |
 | scifort_spatial_distance_bridge | squareform_to_matrix |  |  | scifort_spatial_distance_squareform_to_matrix |  | spatial_distance.squareform_to_matrix |
 | scifort_spatial_distance_bridge | squareform_to_vector |  |  | scifort_spatial_distance_squareform_to_vector |  | spatial_distance.squareform_to_vector |
+| scifort_spatial_geometry_ownership | fb_owned_box_halfspace |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_box_hull |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_box_kdtree |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_box_voronoi |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_type_halfspace |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_type_hull |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_type_kdtree |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | fb_owned_type_voronoi |  |  |  |  |  |
+| scifort_spatial_geometry_ownership | halfspace_create |  |  | scifort_spatial_halfspace_create |  | spatial_geometry_ownership.halfspace_create |
+| scifort_spatial_geometry_ownership | halfspace_destroy |  |  | scifort_spatial_halfspace_destroy |  | spatial_geometry_ownership.halfspace_destroy |
+| scifort_spatial_geometry_ownership | hull_create |  |  | scifort_spatial_hull_create |  | spatial_geometry_ownership.hull_create |
+| scifort_spatial_geometry_ownership | hull_destroy |  |  | scifort_spatial_hull_destroy |  | spatial_geometry_ownership.hull_destroy |
+| scifort_spatial_geometry_ownership | kdtree_create |  |  | scifort_spatial_kdtree_create |  | spatial_geometry_ownership.kdtree_create |
+| scifort_spatial_geometry_ownership | kdtree_destroy |  |  | scifort_spatial_kdtree_destroy |  | spatial_geometry_ownership.kdtree_destroy |
+| scifort_spatial_geometry_ownership | voronoi_create |  |  | scifort_spatial_voronoi_create |  | spatial_geometry_ownership.voronoi_create |
+| scifort_spatial_geometry_ownership | voronoi_destroy |  |  | scifort_spatial_voronoi_destroy |  | spatial_geometry_ownership.voronoi_destroy |
+| scifort_spatial_halfspace_bridge | from_halfspaces |  |  | scifort_spatial_halfspace_from_halfspaces |  | spatial_halfspace.from_halfspaces |
+| scifort_spatial_halfspace_bridge | get_dual_area |  |  | scifort_spatial_halfspace_get_dual_area |  | spatial_halfspace.get_dual_area |
+| scifort_spatial_halfspace_bridge | get_dual_equations |  |  | scifort_spatial_halfspace_get_dual_equations |  | spatial_halfspace.get_dual_equations |
+| scifort_spatial_halfspace_bridge | get_dual_facets |  |  | scifort_spatial_halfspace_get_dual_facets |  | spatial_halfspace.get_dual_facets |
+| scifort_spatial_halfspace_bridge | get_dual_points |  |  | scifort_spatial_halfspace_get_dual_points |  | spatial_halfspace.get_dual_points |
+| scifort_spatial_halfspace_bridge | get_dual_vertices |  |  | scifort_spatial_halfspace_get_dual_vertices |  | spatial_halfspace.get_dual_vertices |
+| scifort_spatial_halfspace_bridge | get_dual_volume |  |  | scifort_spatial_halfspace_get_dual_volume |  | spatial_halfspace.get_dual_volume |
+| scifort_spatial_halfspace_bridge | get_halfspaces |  |  | scifort_spatial_halfspace_get_halfspaces |  | spatial_halfspace.get_halfspaces |
+| scifort_spatial_halfspace_bridge | get_interior_point |  |  | scifort_spatial_halfspace_get_interior_point |  | spatial_halfspace.get_interior_point |
+| scifort_spatial_halfspace_bridge | get_intersections |  |  | scifort_spatial_halfspace_get_intersections |  | spatial_halfspace.get_intersections |
+| scifort_spatial_halfspace_bridge | get_status |  |  | scifort_spatial_halfspace_get_status |  | spatial_halfspace.get_status |
+| scifort_spatial_halfspace_bridge | valid |  |  | scifort_spatial_halfspace_valid |  | spatial_halfspace.valid |
 | scifort_spatial_hausdorff_bridge | directed_hausdorff |  |  | scifort_spatial_hausdorff_directed_hausdorff |  | spatial_hausdorff.directed_hausdorff |
 | scifort_spatial_hausdorff_bridge | hausdorff_distance |  |  | scifort_spatial_hausdorff_hausdorff_distance |  | spatial_hausdorff.hausdorff_distance |
+| scifort_spatial_hull_bridge | from_points |  |  | scifort_spatial_hull_from_points |  | spatial_hull.from_points |
+| scifort_spatial_hull_bridge | get_area |  |  | scifort_spatial_hull_get_area |  | spatial_hull.get_area |
+| scifort_spatial_hull_bridge | get_equations |  |  | scifort_spatial_hull_get_equations |  | spatial_hull.get_equations |
+| scifort_spatial_hull_bridge | get_neighbors |  |  | scifort_spatial_hull_get_neighbors |  | spatial_hull.get_neighbors |
+| scifort_spatial_hull_bridge | get_points |  |  | scifort_spatial_hull_get_points |  | spatial_hull.get_points |
+| scifort_spatial_hull_bridge | get_simplices |  |  | scifort_spatial_hull_get_simplices |  | spatial_hull.get_simplices |
+| scifort_spatial_hull_bridge | get_status |  |  | scifort_spatial_hull_get_status |  | spatial_hull.get_status |
+| scifort_spatial_hull_bridge | get_vertices |  |  | scifort_spatial_hull_get_vertices |  | spatial_hull.get_vertices |
+| scifort_spatial_hull_bridge | get_volume |  |  | scifort_spatial_hull_get_volume |  | spatial_hull.get_volume |
+| scifort_spatial_hull_bridge | valid |  |  | scifort_spatial_hull_valid |  | spatial_hull.valid |
+| scifort_spatial_kdtree_bridge | count_neighbors_radii |  |  | scifort_spatial_kdtree_count_neighbors_radii |  | spatial_kdtree.count_neighbors_radii |
+| scifort_spatial_kdtree_bridge | count_neighbors_scalar |  |  | scifort_spatial_kdtree_count_neighbors_scalar |  | spatial_kdtree.count_neighbors_scalar |
+| scifort_spatial_kdtree_bridge | from_points |  |  | scifort_spatial_kdtree_from_points |  | spatial_kdtree.from_points |
+| scifort_spatial_kdtree_bridge | from_points_scalar_box |  |  | scifort_spatial_kdtree_from_points_scalar_box |  | spatial_kdtree.from_points_scalar_box |
+| scifort_spatial_kdtree_bridge | get_dimensions |  |  | scifort_spatial_kdtree_get_dimensions |  | spatial_kdtree.get_dimensions |
+| scifort_spatial_kdtree_bridge | get_size |  |  | scifort_spatial_kdtree_get_size |  | spatial_kdtree.get_size |
+| scifort_spatial_kdtree_bridge | nearest |  |  | scifort_spatial_kdtree_nearest |  | spatial_kdtree.nearest |
+| scifort_spatial_kdtree_bridge | query |  |  | scifort_spatial_kdtree_query |  | spatial_kdtree.query |
+| scifort_spatial_kdtree_bridge | query_ball_point |  |  | scifort_spatial_kdtree_query_ball_point |  | spatial_kdtree.query_ball_point |
+| scifort_spatial_kdtree_bridge | query_ball_tree |  |  | scifort_spatial_kdtree_query_ball_tree |  | spatial_kdtree.query_ball_tree |
+| scifort_spatial_kdtree_bridge | query_distances |  |  | scifort_spatial_kdtree_query_distances |  | spatial_kdtree.query_distances |
+| scifort_spatial_kdtree_bridge | query_indices |  |  | scifort_spatial_kdtree_query_indices |  | spatial_kdtree.query_indices |
+| scifort_spatial_kdtree_bridge | query_pairs |  |  | scifort_spatial_kdtree_query_pairs |  | spatial_kdtree.query_pairs |
+| scifort_spatial_kdtree_bridge | query_squared |  |  | scifort_spatial_kdtree_query_squared |  | spatial_kdtree.query_squared |
+| scifort_spatial_kdtree_bridge | sparse_distance_matrix |  |  | scifort_spatial_kdtree_sparse_distance_matrix |  | spatial_kdtree.sparse_distance_matrix |
+| scifort_spatial_kdtree_bridge | valid |  |  | scifort_spatial_kdtree_valid |  | spatial_kdtree.valid |
+| scifort_spatial_kdtree_bridge | weighted_count_neighbors_radii |  |  | scifort_spatial_kdtree_weighted_count_neighbors_radii |  | spatial_kdtree.weighted_count_neighbors_radii |
+| scifort_spatial_kdtree_bridge | weighted_count_neighbors_scalar |  |  | scifort_spatial_kdtree_weighted_count_neighbors_scalar |  | spatial_kdtree.weighted_count_neighbors_scalar |
 | scifort_spatial_procrustes_bridge | orthogonal_procrustes |  |  | scifort_spatial_procrustes_orthogonal_procrustes |  | spatial_procrustes.orthogonal_procrustes |
 | scifort_spatial_procrustes_bridge | procrustes |  |  | scifort_spatial_procrustes_procrustes |  | spatial_procrustes.procrustes |
 | scifort_spatial_rigid_bridge | apply_points |  |  | scifort_spatial_rigid_apply_points |  | spatial_rigid.apply_points |
@@ -5510,6 +5566,19 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_transform_ownership | rotation_spline_destroy |  |  | scifort_spatial_rotation_spline_destroy |  | spatial_transform_ownership.rotation_spline_destroy |
 | scifort_spatial_transform_ownership | rotation_stack_create |  |  | scifort_spatial_rotation_stack_create |  | spatial_transform_ownership.rotation_stack_create |
 | scifort_spatial_transform_ownership | rotation_stack_destroy |  |  | scifort_spatial_rotation_stack_destroy |  | spatial_transform_ownership.rotation_stack_destroy |
+| scifort_spatial_voronoi_bridge | calculate_areas |  |  | scifort_spatial_voronoi_calculate_areas |  | spatial_voronoi.calculate_areas |
+| scifort_spatial_voronoi_bridge | from_points |  |  | scifort_spatial_voronoi_from_points |  | spatial_voronoi.from_points |
+| scifort_spatial_voronoi_bridge | get_center |  |  | scifort_spatial_voronoi_get_center |  | spatial_voronoi.get_center |
+| scifort_spatial_voronoi_bridge | get_points |  |  | scifort_spatial_voronoi_get_points |  | spatial_voronoi.get_points |
+| scifort_spatial_voronoi_bridge | get_radius |  |  | scifort_spatial_voronoi_get_radius |  | spatial_voronoi.get_radius |
+| scifort_spatial_voronoi_bridge | get_region_offsets |  |  | scifort_spatial_voronoi_get_region_offsets |  | spatial_voronoi.get_region_offsets |
+| scifort_spatial_voronoi_bridge | get_region_vertices |  |  | scifort_spatial_voronoi_get_region_vertices |  | spatial_voronoi.get_region_vertices |
+| scifort_spatial_voronoi_bridge | get_simplices |  |  | scifort_spatial_voronoi_get_simplices |  | spatial_voronoi.get_simplices |
+| scifort_spatial_voronoi_bridge | get_status |  |  | scifort_spatial_voronoi_get_status |  | spatial_voronoi.get_status |
+| scifort_spatial_voronoi_bridge | get_vertices |  |  | scifort_spatial_voronoi_get_vertices |  | spatial_voronoi.get_vertices |
+| scifort_spatial_voronoi_bridge | region |  |  | scifort_spatial_voronoi_region |  | spatial_voronoi.region |
+| scifort_spatial_voronoi_bridge | region_measures |  |  | scifort_spatial_voronoi_region_measures |  | spatial_voronoi.region_measures |
+| scifort_spatial_voronoi_bridge | valid |  |  | scifort_spatial_voronoi_valid |  | spatial_voronoi.valid |
 | scifort_special_ortho_group | special_ortho_group_rvs |  |  | scifort_special_ortho_group_rvs_f64 |  | special_ortho_group.rvs |
 | scifort_special_ortho_group | special_ortho_group_rvs_array |  |  | scifort_special_ortho_group_rvs_array_f64 |  | special_ortho_group.rvs_array |
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |

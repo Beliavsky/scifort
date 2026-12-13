@@ -1,0 +1,1265 @@
+{
+  "generated_symbol_count": 18,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "other",
+        "radii",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "has_cumulative",
+        "cumulative",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_radii1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_radii1": 0,
+        "n_values1": 0
+      },
+      "integer_kinds": {
+        "values": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "cumulative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "other": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "cumulative": "has_cumulative",
+        "p": "has_p"
+      },
+      "procedure": "count_neighbors_radii",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_radii1": {
+            "argument": "radii",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_radii1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "radii": [
+          "n_radii1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_count_neighbors_radii"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "radius",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "values"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "values": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "other": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "count_neighbors_scalar",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_count_neighbors_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "points",
+        "status",
+        "has_boxsize",
+        "boxsize",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_points1",
+        "n_points2",
+        "n_boxsize1"
+      ],
+      "dimensions": {
+        "n_boxsize1": 0,
+        "n_points1": 0,
+        "n_points2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_arrays": {
+        "boxsize": "has_boxsize"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_boxsize1": {
+            "argument": "boxsize",
+            "axis": 1
+          },
+          "n_points1": {
+            "argument": "points",
+            "axis": 1
+          },
+          "n_points2": {
+            "argument": "points",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_boxsize1": 0,
+          "n_points1": 0,
+          "n_points2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "boxsize": [
+          "n_boxsize1"
+        ],
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_from_points"
+      ]
+    },
+    {
+      "arguments": [
+        "points",
+        "boxsize",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_points1",
+        "n_points2"
+      ],
+      "dimensions": {
+        "n_points1": 0,
+        "n_points2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_points_scalar_box",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_points1": {
+            "argument": "points",
+            "axis": 1
+          },
+          "n_points2": {
+            "argument": "points",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_points1": 0,
+          "n_points2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_from_points_scalar_box"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dimensions",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_get_dimensions"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_size",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_get_size"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "nearest",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_nearest"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "indices",
+        "distance2",
+        "has_k",
+        "k",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "distance",
+        "used_indices1",
+        "used_distance21",
+        "used_distance1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_indices1",
+        "n_distance21",
+        "n_distance1"
+      ],
+      "dimensions": {
+        "n_distance1": 0,
+        "n_distance21": 0,
+        "n_indices1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "procedure": "query",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distance1": {
+            "argument": "distance",
+            "axis": 1
+          },
+          "n_distance21": {
+            "argument": "distance2",
+            "axis": 1
+          },
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_distance1": 0,
+          "n_distance21": 0,
+          "n_indices1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distance": [
+          "n_distance1"
+        ],
+        "distance2": [
+          "n_distance21"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "radius",
+        "indices",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "used_indices1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_indices1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "query_ball_point",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_indices1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query_ball_point"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "radius",
+        "row_ptr",
+        "indices",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "used_row_ptr1",
+        "used_indices1"
+      ],
+      "dimension_order": [
+        "n_row_ptr1",
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_indices1": 0,
+        "n_row_ptr1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "other": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "query_ball_tree",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_row_ptr1": {
+            "argument": "row_ptr",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_indices1": 0,
+          "n_row_ptr1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ],
+        "row_ptr": [
+          "n_row_ptr1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query_ball_tree"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "indices",
+        "has_k",
+        "k",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "distance",
+        "used_indices1",
+        "used_distance1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_indices1",
+        "n_distance1"
+      ],
+      "dimensions": {
+        "n_distance1": 0,
+        "n_indices1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "procedure": "query_distances",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distance1": {
+            "argument": "distance",
+            "axis": 1
+          },
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_distance1": 0,
+          "n_indices1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distance": [
+          "n_distance1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query_distances"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "indices",
+        "has_k",
+        "k",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "used_indices1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_indices1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "procedure": "query_indices",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_indices1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query_indices"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "radius",
+        "pairs",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "used_pairs1",
+        "used_pairs2"
+      ],
+      "dimension_order": [
+        "n_pairs1",
+        "n_pairs2"
+      ],
+      "dimensions": {
+        "n_pairs1": 0,
+        "n_pairs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "query_pairs",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_pairs1": {
+            "argument": "pairs",
+            "axis": 1
+          },
+          "n_pairs2": {
+            "argument": "pairs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_pairs1": 0,
+          "n_pairs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pairs": [
+          "n_pairs1",
+          "n_pairs2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query_pairs"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "indices",
+        "distance2",
+        "has_k",
+        "k",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "used_indices1",
+        "used_distance21"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_indices1",
+        "n_distance21"
+      ],
+      "dimensions": {
+        "n_distance21": 0,
+        "n_indices1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "procedure": "query_squared",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distance21": {
+            "argument": "distance2",
+            "axis": 1
+          },
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_distance21": 0,
+          "n_indices1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distance2": [
+          "n_distance21"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_query_squared"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "max_distance",
+        "row",
+        "column",
+        "distance",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "used_row1",
+        "used_column1",
+        "used_distance1"
+      ],
+      "dimension_order": [
+        "n_row1",
+        "n_column1",
+        "n_distance1"
+      ],
+      "dimensions": {
+        "n_column1": 0,
+        "n_distance1": 0,
+        "n_row1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "other": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "sparse_distance_matrix",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_column1": {
+            "argument": "column",
+            "axis": 1
+          },
+          "n_distance1": {
+            "argument": "distance",
+            "axis": 1
+          },
+          "n_row1": {
+            "argument": "row",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_column1": 0,
+          "n_distance1": 0,
+          "n_row1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "column": [
+          "n_column1"
+        ],
+        "distance": [
+          "n_distance1"
+        ],
+        "row": [
+          "n_row1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_sparse_distance_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_valid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "radii",
+        "has_weights_self",
+        "weights_self",
+        "has_weights_other",
+        "weights_other",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "has_cumulative",
+        "cumulative",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_radii1",
+        "n_weights_self1",
+        "n_weights_other1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_radii1": 0,
+        "n_values1": 0,
+        "n_weights_other1": 0,
+        "n_weights_self1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "cumulative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "other": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_arrays": {
+        "weights_other": "has_weights_other",
+        "weights_self": "has_weights_self"
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "cumulative": "has_cumulative",
+        "p": "has_p"
+      },
+      "procedure": "weighted_count_neighbors_radii",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_radii1": {
+            "argument": "radii",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_weights_other1": {
+            "argument": "weights_other",
+            "axis": 1
+          },
+          "n_weights_self1": {
+            "argument": "weights_self",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_radii1": 0,
+          "n_values1": 0,
+          "n_weights_other1": 0,
+          "n_weights_self1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "radii": [
+          "n_radii1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "weights_other": [
+          "n_weights_other1"
+        ],
+        "weights_self": [
+          "n_weights_self1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_weighted_count_neighbors_radii"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "radius",
+        "has_weights_self",
+        "weights_self",
+        "has_weights_other",
+        "weights_other",
+        "status",
+        "visited",
+        "has_p",
+        "p",
+        "values"
+      ],
+      "dimension_order": [
+        "n_weights_self1",
+        "n_weights_other1"
+      ],
+      "dimensions": {
+        "n_weights_other1": 0,
+        "n_weights_self1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "other": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_kdtree_destroy",
+          "type": "spatial_kdtree"
+        }
+      },
+      "optional_arrays": {
+        "weights_other": "has_weights_other",
+        "weights_self": "has_weights_self"
+      },
+      "optional_promoted_to_required": [
+        "visited"
+      ],
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "procedure": "weighted_count_neighbors_scalar",
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_weights_other1": {
+            "argument": "weights_other",
+            "axis": 1
+          },
+          "n_weights_self1": {
+            "argument": "weights_self",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_weights_other1": 0,
+          "n_weights_self1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "weights_other": [
+          "n_weights_other1"
+        ],
+        "weights_self": [
+          "n_weights_self1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_kdtree_weighted_count_neighbors_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 18,
+  "source": "src/c_api/generated/spatial_kdtree_bridge.f90",
+  "source_sha256": "6000b1cf379e33f7b5bec1f4fff509639b8a46341906ef79630a56759f75358a"
+}

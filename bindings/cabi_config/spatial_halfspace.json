@@ -1,0 +1,413 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_halfspace_bridge.f90",
+  "module": "scifort_spatial_halfspace_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_halfspace",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_HALFSPACE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_halfspaces": {
+      "symbol": "scifort_spatial_halfspace_from_halfspaces",
+      "dimensions": [
+        {
+          "name": "n_halfspaces1",
+          "minimum": 0
+        },
+        {
+          "name": "n_halfspaces2",
+          "minimum": 0
+        },
+        {
+          "name": "n_interior_point1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "halfspaces": [
+          "n_halfspaces1",
+          "n_halfspaces2"
+        ],
+        "interior_point": [
+          "n_interior_point1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry from_halfspaces.",
+      "argument_docs": {
+        "halfspaces": "inequalities, A*x+b<=0",
+        "interior_point": "strictly feasible point",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_halfspace_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry valid.",
+      "argument_docs": {
+        "self": "polytope to inspect",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_halfspaces": {
+      "symbol": "scifort_spatial_halfspace_get_halfspaces",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_halfspaces.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native halfspaces",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_interior_point": {
+      "symbol": "scifort_spatial_halfspace_get_interior_point",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_interior_point.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native interior_point",
+        "status": "call status",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_intersections": {
+      "symbol": "scifort_spatial_halfspace_get_intersections",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_intersections.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native intersections",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_dual_points": {
+      "symbol": "scifort_spatial_halfspace_get_dual_points",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_dual_points.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_points",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_dual_facets": {
+      "symbol": "scifort_spatial_halfspace_get_dual_facets",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_dual_facets.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_facets",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_dual_vertices": {
+      "symbol": "scifort_spatial_halfspace_get_dual_vertices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_dual_vertices.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_vertices",
+        "status": "call status",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_dual_equations": {
+      "symbol": "scifort_spatial_halfspace_get_dual_equations",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_dual_equations.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_equations",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_dual_area": {
+      "symbol": "scifort_spatial_halfspace_get_dual_area",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_dual_area.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_area",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_dual_volume": {
+      "symbol": "scifort_spatial_halfspace_get_dual_volume",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_dual_volume.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native dual_volume",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    },
+    "get_status": {
+      "symbol": "scifort_spatial_halfspace_get_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_status.",
+      "argument_docs": {
+        "self": "live owned halfspace",
+        "values": "copy of native status",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_halfspaces1": "explicit buffer extent",
+    "n_halfspaces2": "explicit buffer extent",
+    "n_interior_point1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_halfspace_generated.f90",
+    "header": "include/scifort_generated_spatial_halfspace.h",
+    "coverage": "bindings/cabi_config/spatial_halfspace_coverage.json",
+    "shape_documentation": "docs/spatial_halfspace_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_geometry_ownership.json"
+  ]
+}

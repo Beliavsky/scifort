@@ -50,10 +50,11 @@ module scifort_interpolate_kdtree
 
 contains
 
-    function kd_tree_vector(points,status,boxsize) result(tree)
-        real(dp), intent(in) :: points(:,:) !! sites: (observations, coordinates)
+    recursive function kd_tree_vector(points,status,boxsize) result(tree)
+        !! n=size(points,1)>=1, d=size(points,2)>=1; when present size(boxsize)=d.
+        real(dp), intent(in) :: points(:,:) !! shape (n,d); sites: (observations, coordinates)
         integer, intent(out), optional :: status !! 0 valid, 1 invalid dimensions or nonfinite coordinates
-        real(dp), intent(in), optional :: boxsize(:) !! periodic box lengths per dimension; zero disables wrapping
+        real(dp), intent(in), optional :: boxsize(:) !! shape (d); periodic box lengths per dimension; zero disables wrapping
         type(kd_tree_type) :: tree
         integer, allocatable :: order(:)
         integer :: n, d, i, code
@@ -88,8 +89,9 @@ contains
 900     if (present(status)) status=code
     end function kd_tree_vector
 
-    function kd_tree_scalar(points,boxsize,status) result(tree)
-        real(dp), intent(in) :: points(:,:) !! sites: (observations, coordinates)
+    recursive function kd_tree_scalar(points,boxsize,status) result(tree)
+        !! n=size(points,1)>=1, d=size(points,2)>=1.
+        real(dp), intent(in) :: points(:,:) !! shape (n,d); sites: (observations, coordinates)
         real(dp), intent(in) :: boxsize !! same periodic box length on each axis; 0 disables wrapping
         integer, intent(out), optional :: status !! 0 valid, 1 invalid dimensions or box size
         type(kd_tree_type) :: tree
@@ -98,33 +100,34 @@ contains
         tree=kd_tree_vector(points,status=status,boxsize=periods)
     end function kd_tree_scalar
 
-    pure logical function tree_valid(self) result(ok)
+    recursive pure logical function tree_valid(self) result(ok)
         class(kd_tree_type), intent(in) :: self !! index to validate
         ok = allocated(self%sites) .and. allocated(self%site)
         if (ok) ok=self%root>0
     end function tree_valid
 
-    pure integer function tree_dimensions(self) result(d)
+    recursive pure integer function tree_dimensions(self) result(d)
         class(kd_tree_type), intent(in) :: self !! index to examine
         d=0
         if (allocated(self%sites)) d=size(self%sites,2)
     end function tree_dimensions
 
-    pure integer function tree_size(self) result(n)
+    recursive pure integer function tree_size(self) result(n)
         class(kd_tree_type), intent(in) :: self !! index to examine
         n=0
         if (allocated(self%sites)) n=size(self%sites,1)
     end function tree_size
 
-    pure logical function valid_p(p) result(ok)
+    recursive pure logical function valid_p(p) result(ok)
         real(dp), intent(in) :: p !! Minkowski order; 1 <= p <= infinity
         ok=p>=1.0_dp .and. (ieee_is_finite(p) .or. p==ieee_value(0.0_dp,ieee_positive_inf))
     end function valid_p
 
     ! Evaluate a p-norm without forming unscaled powers of large or tiny
     ! coordinate gaps. Infinity gives the Chebyshev (maximum) norm.
-    pure real(dp) function scaled_lp(gaps,p) result(distance)
-        real(dp), intent(in) :: gaps(:) !! absolute coordinate gaps
+    recursive pure real(dp) function scaled_lp(gaps,p) result(distance)
+        !! d=size(gaps)>=1; gaps are nonnegative coordinate separations.
+        real(dp), intent(in) :: gaps(:) !! shape (d); absolute coordinate gaps
         real(dp), intent(in) :: p !! valid Minkowski order
         real(dp) :: scale
         scale=maxval(gaps)
@@ -140,10 +143,11 @@ contains
         end if
     end function scaled_lp
 
-    pure real(dp) function point_lp(self,a,b,p) result(distance)
+    recursive pure real(dp) function point_lp(self,a,b,p) result(distance)
+        !! d=self%dimensions()>=1; size(a)=size(b)=d.
         class(kd_tree_type), intent(in) :: self !! supplying tree and periodic topology
-        real(dp), intent(in) :: a(:) !! first point
-        real(dp), intent(in) :: b(:) !! second point
+        real(dp), intent(in) :: a(:) !! shape (d); first point
+        real(dp), intent(in) :: b(:) !! shape (d); second point
         real(dp), intent(in) :: p !! Minkowski order
         real(dp) :: gaps(size(a)),delta,wrapped
         integer :: i
@@ -162,10 +166,11 @@ contains
 
     ! Minimum/maximum possible separations from a point to an axis-aligned
     ! node box.  Periodic maxima use a conservative L/2 bound.
-    pure real(dp) function point_box_lp(self,node,x,p,upper_bound) result(distance)
+    recursive pure real(dp) function point_box_lp(self,node,x,p,upper_bound) result(distance)
+        !! d=self%dimensions()>=1; size(x)=d.
         class(kd_tree_type), intent(in) :: self !! tree of node boxes
         integer, intent(in) :: node !! subtree identifier
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         real(dp), intent(in) :: p !! Minkowski order
         logical, intent(in) :: upper_bound !! true for a safe maximum
         real(dp) :: gaps(size(x)),q,lo,hi,l
@@ -192,7 +197,7 @@ contains
         distance=scaled_lp(gaps,p)
     end function point_box_lp
 
-    pure real(dp) function box_box_lp(self,node,other,other_node,p,upper_bound) result(distance)
+    recursive pure real(dp) function box_box_lp(self,node,other,other_node,p,upper_bound) result(distance)
         class(kd_tree_type), intent(in) :: self !! first tree
         integer, intent(in) :: node !! first subtree
         class(kd_tree_type), intent(in) :: other !! second tree
@@ -223,7 +228,7 @@ contains
         distance=scaled_lp(gaps,p)
     end function box_box_lp
 
-    pure logical function matching_topology(self,other) result(ok)
+    recursive pure logical function matching_topology(self,other) result(ok)
         class(kd_tree_type), intent(in) :: self !! source tree
         class(kd_tree_type), intent(in) :: other !! destination tree
         ok=.false.
@@ -232,7 +237,7 @@ contains
         ok=all(self%period==other%period)
     end function matching_topology
 
-    pure logical function less_site(self,i,j,axis) result(before)
+    recursive pure logical function less_site(self,i,j,axis) result(before)
         type(kd_tree_type), intent(in) :: self !! index containing coordinates
         integer, intent(in) :: i !! first input site
         integer, intent(in) :: j !! second input site
@@ -242,9 +247,10 @@ contains
         if (.not.before .and. .not.(self%sites(i,axis)>self%sites(j,axis))) before=i<j
     end function less_site
 
-    subroutine partition_median(self,order,lo,hi,median,axis)
+    recursive subroutine partition_median(self,order,lo,hi,median,axis)
+        !! n=self%size(); size(order)=n; 1<=lo<=median<=hi<=n.
         type(kd_tree_type), intent(in) :: self !! immutable site coordinates
-        integer, intent(inout) :: order(:) !! permuted original input indices
+        integer, intent(inout) :: order(:) !! shape (n); permuted original input indices
         integer, intent(in) :: lo !! start of active segment
         integer, intent(in) :: hi !! end of active segment
         integer, intent(in) :: median !! requested order statistic
@@ -282,8 +288,10 @@ contains
     end subroutine partition_median
 
     recursive integer function build_node(self,order,lo,hi,depth) result(node)
+        !! n=self%size(); size(order)=n; 1<=lo<=n+1, 0<=hi<=n.
+        !! A segment with lo>hi is empty and returns node zero.
         type(kd_tree_type), intent(inout) :: self !! index being built
-        integer, intent(inout) :: order(:) !! in-place partitioned input indices
+        integer, intent(inout) :: order(:) !! shape (n); in-place partitioned input indices
         integer, intent(in) :: lo !! first input index in partition
         integer, intent(in) :: hi !! last input index in partition
         integer, intent(in) :: depth !! one-based tree depth
@@ -313,7 +321,7 @@ contains
         end if
     end function build_node
 
-    pure logical function worse(da,ia,db,ib) result(bad)
+    recursive pure logical function worse(da,ia,db,ib) result(bad)
         real(dp), intent(in) :: da !! first squared distance
         integer, intent(in) :: ia !! first original site index
         real(dp), intent(in) :: db !! second squared distance
@@ -321,9 +329,11 @@ contains
         bad=da>db .or. (.not.(da>db) .and. .not.(da<db) .and. ia>ib)
     end function worse
 
-    subroutine heap_down(ids,dist,start,last)
-        integer, intent(inout) :: ids(:) !! max-heap of original site indices
-        real(dp), intent(inout) :: dist(:) !! corresponding squared distances
+    recursive subroutine heap_down(ids,dist,start,last)
+        !! ni=size(ids), nd=size(dist); 0<=last<=min(ni,nd).
+        !! start>=1; only the first last entries form the heap.
+        integer, intent(inout) :: ids(:) !! shape (ni); max-heap of original site indices
+        real(dp), intent(inout) :: dist(:) !! shape (nd); corresponding squared distances
         integer, intent(in) :: start !! node to sift
         integer, intent(in) :: last !! last valid heap node
         integer :: parent,child,tmpid
@@ -345,9 +355,10 @@ contains
         end do
     end subroutine heap_down
 
-    subroutine heap_insert(ids,dist,count,k,index,d2)
-        integer, intent(inout) :: ids(:) !! selected site indices
-        real(dp), intent(inout) :: dist(:) !! selected squared distances
+    recursive subroutine heap_insert(ids,dist,count,k,index,d2)
+        !! ni=size(ids)>=k, nd=size(dist)>=k; k>=1 and 0<=count<=k.
+        integer, intent(inout) :: ids(:) !! shape (ni); selected site indices
+        real(dp), intent(inout) :: dist(:) !! shape (nd); selected squared distances
         integer, intent(inout) :: count !! current number of selected sites
         integer, intent(in) :: k !! requested neighbor count
         integer, intent(in) :: index !! candidate site index
@@ -372,20 +383,23 @@ contains
         end if
     end subroutine heap_insert
 
-    pure real(dp) function min_distance2(self,node,x) result(distance)
+    recursive pure real(dp) function min_distance2(self,node,x) result(distance)
+        !! d=self%dimensions()>=1; size(x)=d.
         class(kd_tree_type), intent(in) :: self !! index with bounding boxes
         integer, intent(in) :: node !! index of subtree
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         distance=sum(max(max(self%low(:,node)-x,x-self%high(:,node)),0.0_dp)**2)
     end function min_distance2
 
     recursive subroutine search_node(self,node,x,k,ids,dist,count,visited)
+        !! d=self%dimensions()>=1; size(x)=d; ni=size(ids)>=k, nd=size(dist)>=k.
+        !! k>=1; 0<=count<=k; node is zero or a valid node of self.
         class(kd_tree_type), intent(in) :: self !! balanced index
         integer, intent(in) :: node !! subtree node identifier
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(in) :: k !! requested neighbor count
-        integer, intent(inout) :: ids(:) !! candidate index max-heap
-        real(dp), intent(inout) :: dist(:) !! candidate distance max-heap
+        integer, intent(inout) :: ids(:) !! shape (ni); candidate index max-heap
+        real(dp), intent(inout) :: dist(:) !! shape (nd); candidate distance max-heap
         integer, intent(inout) :: count !! heap entries stored
         integer, intent(inout) :: visited !! exact site distances calculated
         integer :: a,b,t
@@ -418,13 +432,15 @@ contains
     end subroutine search_node
 
     recursive subroutine search_node_lp(self,node,x,p,k,ids,dist,count,visited)
+        !! d=self%dimensions()>=1; size(x)=d; ni=size(ids)>=k, nd=size(dist)>=k.
+        !! k>=1; 0<=count<=k; node is zero or a valid node of self.
         class(kd_tree_type), intent(in) :: self !! search tree with optional periodic topology
         integer, intent(in) :: node !! subtree to examine
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         real(dp), intent(in) :: p !! Minkowski order
         integer, intent(in) :: k !! number of nearest neighbors
-        integer, intent(inout) :: ids(:) !! max heap of site identifiers
-        real(dp), intent(inout) :: dist(:) !! max heap of Minkowski distances
+        integer, intent(inout) :: ids(:) !! shape (ni); max heap of site identifiers
+        real(dp), intent(inout) :: dist(:) !! shape (nd); max heap of Minkowski distances
         integer, intent(inout) :: count !! current heap size
         integer, intent(inout) :: visited !! exact point distances evaluated
         integer :: a,b,t
@@ -456,16 +472,20 @@ contains
         end if
     end subroutine search_node_lp
 
-    subroutine tree_query(self,x,indices,distance2,k,status,visited,p,distance)
+    recursive subroutine tree_query(self,x,indices,distance2,k,status,visited,p,distance)
+        !! d=self%dimensions()>=1; size(x)=d; 1<=k<=self%size(), default k=1.
+        !! On success indices and present distance arrays have shape (k); empty arrays on error.
         class(kd_tree_type), intent(in) :: self !! index to query
-        real(dp), intent(in) :: x(:) !! coordinates (dimension)
-        integer, allocatable, intent(out) :: indices(:) !! original 1-based site indices in ascending distance order
-        real(dp), allocatable, intent(out), optional :: distance2(:) !! squared Euclidean distances in same order
+        real(dp), intent(in) :: x(:) !! shape (d); coordinates (dimension)
+        integer, allocatable, intent(out) :: indices(:) !!  shape (k) on success;
+        !! original 1-based site indices in ascending distance order
+        real(dp), allocatable, intent(out), optional :: distance2(:) !!  shape (k) on success;
+        !! squared selected Minkowski distances in nearest-first order
         integer, intent(in), optional :: k !! number of nearest sites (default 1)
         integer, intent(out), optional :: status !! 0 success, 1 invalid request
         integer, intent(out), optional :: visited !! number of exact site-distance computations
         real(dp), intent(in), optional :: p !! Minkowski order (default 2, may be +infinity)
-        real(dp), allocatable, intent(out), optional :: distance(:) !! unsquared Minkowski distances
+        real(dp), allocatable, intent(out), optional :: distance(:) !! shape (k) on success; unsquared Minkowski distances
         real(dp), allocatable :: dist(:)
         real(dp) :: tmpdist
         real(dp) :: normp
@@ -496,7 +516,12 @@ contains
         else
             call search_node(self,self%root,x,want,indices,dist,count,seen)
         end if
-        if (count/=want) error stop 'kd_tree internal error: incomplete nearest-neighbor heap'
+        if (count/=want) then
+            ! Report an incomplete internal search through the ordinary failure path.
+            deallocate(indices)
+            allocate(indices(0))
+            goto 900
+        end if
         ! Max-heap sort yields nearest-first order; ties favor lowest input index.
         do last=want,2,-1
             tmpid=indices(1)
@@ -526,9 +551,10 @@ contains
         if (present(visited)) visited=seen
     end subroutine tree_query
 
-    integer function tree_nearest(self,x,status,visited,p) result(id)
+    recursive integer function tree_nearest(self,x,status,visited,p) result(id)
+        !! d=self%dimensions()>=1; size(x)=d.
         class(kd_tree_type), intent(in) :: self !! index to query
-        real(dp), intent(in) :: x(:) !! position
+        real(dp), intent(in) :: x(:) !! shape (d); position
         integer, intent(out), optional :: status !! 0 success, 1 invalid
         integer, intent(out), optional :: visited !! exact point evaluations
         real(dp), intent(in), optional :: p !! Minkowski order (default 2)
@@ -545,11 +571,13 @@ contains
         if (present(visited)) visited=seen
     end function tree_nearest
 
-    subroutine tree_radius(self,x,radius,indices,status,visited,p)
+    recursive subroutine tree_radius(self,x,radius,indices,status,visited,p)
+        !! d=self%dimensions()>=1; size(x)=d; m is the returned match count, 0<=m<=self%size().
         class(kd_tree_type), intent(in) :: self !! index to query
-        real(dp), intent(in) :: x(:) !! position
+        real(dp), intent(in) :: x(:) !! shape (d); position
         real(dp), intent(in) :: radius !! finite nonnegative search radius
-        integer, allocatable, intent(out) :: indices(:) !! indices of sites within closed ball, ascending input order
+        integer, allocatable, intent(out) :: indices(:) !!  shape (m) on success;
+        !! indices of sites within closed ball, ascending input order
         integer, intent(out), optional :: status !! 0 success, 1 invalid
         integer, intent(out), optional :: visited !! actual site distances evaluated
         real(dp), intent(in), optional :: p !! Minkowski order (default 2)
@@ -577,12 +605,15 @@ contains
     end subroutine tree_radius
 
     recursive subroutine radius_node(self,node,x,radius,p,buffer,count,visited,min_index)
+        !! d=self%dimensions()>=1; size(x)=d; capacity=size(buffer).
+        !! 0<=count<=capacity; provide capacity for all appended subtree matches.
+        !! A buffer of self%size() entries is sufficient for an initially empty search.
         class(kd_tree_type), intent(in) :: self !! index to search
         integer, intent(in) :: node !! subtree root
-        real(dp), intent(in) :: x(:) !! query point
+        real(dp), intent(in) :: x(:) !! shape (d); query point
         real(dp), intent(in) :: radius !! nonnegative inclusive Minkowski search radius
         real(dp), intent(in) :: p !! Minkowski order
-        integer, intent(inout) :: buffer(:) !! matched original site indices
+        integer, intent(inout) :: buffer(:) !! shape (capacity); matched original site indices
         integer, intent(inout) :: count !! number of matches
         integer, intent(inout) :: visited !! exact site distances evaluated
         integer, intent(in), optional :: min_index !! retain original site indices strictly greater than this
@@ -603,9 +634,10 @@ contains
     end subroutine radius_node
 
     recursive subroutine count_point_node(self,node,x,radius,p,count,visited)
+        !! d=self%dimensions()>=1; size(x)=d.
         class(kd_tree_type), intent(in) :: self !! tree to count points in
         integer, intent(in) :: node !! subtree root
-        real(dp), intent(in) :: x(:) !! external query point
+        real(dp), intent(in) :: x(:) !! shape (d); external query point
         real(dp), intent(in) :: radius !! closed-ball radius
         real(dp), intent(in) :: p !! Minkowski order
         integer(int64), intent(inout) :: count !! accumulated qualifying point pairs
@@ -651,8 +683,10 @@ contains
     end subroutine count_tree_nodes
 
     ! Dynamic results grow geometrically, avoiding O(n**2) storage for sparse queries.
-    subroutine reserve_indices(buffer,needed,used)
-        integer, allocatable, intent(inout) :: buffer(:) !! storage capacity to grow
+    recursive subroutine reserve_indices(buffer,needed,used)
+        !! capacity=size(buffer)>=0 on entry; 0<=used<=capacity, needed>=0.
+        !! The allocated result capacity is at least needed and preserves the first used entries.
+        integer, allocatable, intent(inout) :: buffer(:) !! shape (capacity) on success; storage capacity to grow
         integer, intent(in) :: needed !! required number of entries
         integer, intent(in) :: used !! initialized entries to preserve
         integer, allocatable :: work(:)
@@ -671,8 +705,10 @@ contains
         call move_alloc(work,buffer)
     end subroutine reserve_indices
 
-    subroutine reserve_pairs(buffer,needed,used)
-        integer, allocatable, intent(inout) :: buffer(:,:) !! pair rows, capacity by two
+    recursive subroutine reserve_pairs(buffer,needed,used)
+        !! capacity=size(buffer,1)>=0; size(buffer,2)=2; 0<=used<=capacity, needed>=0.
+        !! The allocated result capacity is at least needed and preserves the first used rows.
+        integer, allocatable, intent(inout) :: buffer(:,:) !! shape (capacity,2) on success; pair rows, capacity by two
         integer, intent(in) :: needed !! required pair count
         integer, intent(in) :: used !! initialized pair rows to preserve
         integer, allocatable :: work(:,:)
@@ -691,10 +727,11 @@ contains
         call move_alloc(work,buffer)
     end subroutine reserve_pairs
 
-    subroutine tree_query_pairs(self,radius,pairs,status,visited,p)
+    recursive subroutine tree_query_pairs(self,radius,pairs,status,visited,p)
+        !! m is the returned pair count, m>=0; rows contain one-based indices i<j.
         class(kd_tree_type), intent(in) :: self !! tree to search for unordered site pairs
         real(dp), intent(in) :: radius !! nonnegative inclusive Euclidean distance
-        integer, allocatable, intent(out) :: pairs(:,:) !! (npairs,2), 1-based i<j, lexicographic order
+        integer, allocatable, intent(out) :: pairs(:,:) !! shape (m,2) on success; 1-based i<j, lexicographic order
         integer, intent(out), optional :: status !! zero on success; one on invalid request or overflow
         integer, intent(out), optional :: visited !! number of exact site-pair distances evaluated
         real(dp), intent(in), optional :: p !! Minkowski order (default 2)
@@ -729,12 +766,14 @@ contains
         if (present(visited)) visited=seen
     end subroutine tree_query_pairs
 
-    subroutine tree_query_ball_tree(self,other,radius,row_ptr,indices,status,visited,p)
+    recursive subroutine tree_query_ball_tree(self,other,radius,row_ptr,indices,status,visited,p)
+        !! n=self%size(); m is the returned match count, m>=0.
+        !! On success row_ptr has n+1 entries and indices has m; both are empty on failure.
         class(kd_tree_type), intent(in) :: self !! source tree, one output row per source site
         class(kd_tree_type), intent(in) :: other !! destination tree, column site indices
         real(dp), intent(in) :: radius !! nonnegative inclusive Euclidean distance
-        integer, allocatable, intent(out) :: row_ptr(:) !! one-based CSR starts; length nsource+1
-        integer, allocatable, intent(out) :: indices(:) !! 1-based destination indices, sorted within rows
+        integer, allocatable, intent(out) :: row_ptr(:) !! shape (n+1) on success; one-based CSR starts; length nsource+1
+        integer, allocatable, intent(out) :: indices(:) !! shape (m) on success; 1-based destination indices, sorted within rows
         integer, intent(out), optional :: status !! zero on success; one on invalid request or overflow
         integer, intent(out), optional :: visited !! actual exact site-to-site distance evaluations
         real(dp), intent(in), optional :: p !! Minkowski order (default 2)
@@ -776,7 +815,7 @@ contains
         if (present(visited)) visited=seen
     end subroutine tree_query_ball_tree
 
-    integer(int64) function tree_count_neighbors(self,other,radius,status,visited,p) result(count)
+    recursive integer(int64) function tree_count_neighbors(self,other,radius,status,visited,p) result(count)
         class(kd_tree_type), intent(in) :: self !! first tree (ordered pair source)
         class(kd_tree_type), intent(in) :: other !! second tree (ordered pair destination)
         real(dp), intent(in) :: radius !! nonnegative inclusive Euclidean distance
@@ -804,8 +843,9 @@ contains
     ! fully enclosed subtree pair updates a whole interval in O(1), while
     ! partial pairs are split only for the smaller, unresolved radii. This
     ! avoids a separate tree traversal for every histogram bin.
-    pure integer function radius_lower_bound(radii,value) result(position)
-        real(dp), intent(in) :: radii(:) !! sorted nondecreasing radii
+    recursive pure integer function radius_lower_bound(radii,value) result(position)
+        !! m=size(radii)>=0; radii are sorted nondecreasing; an empty input is permitted.
+        real(dp), intent(in) :: radii(:) !! shape (m); sorted nondecreasing radii
         real(dp), intent(in) :: value !! distance to find; inclusive threshold
         integer :: lo,hi,middle
         lo=1
@@ -821,9 +861,10 @@ contains
         position=lo
     end function radius_lower_bound
 
-    subroutine radius_sort_order(radii,order)
-        real(dp), intent(in) :: radii(:) !! finite input radii, possibly unsorted
-        integer, intent(out) :: order(:) !! permutation: sorted(i)=radii(order(i))
+    recursive subroutine radius_sort_order(radii,order)
+        !! m=size(radii)>=0; size(order)=m; an empty input is permitted.
+        real(dp), intent(in) :: radii(:) !! shape (m); finite input radii, possibly unsorted
+        integer, intent(out) :: order(:) !! shape (m); permutation: sorted(i)=radii(order(i))
         integer, allocatable :: work(:)
         integer :: n,width,first,middle,last,i,j,k
         n=size(radii)
@@ -861,10 +902,11 @@ contains
     end subroutine radius_sort_order
 
     recursive real(dp) function subtree_weight(self,node,weights,sums) result(result_sum)
+        !! n=self%size(); size(weights)=size(sums)=n; node is zero or valid for self.
         class(kd_tree_type), intent(in) :: self !! tree defining subtree topology
         integer, intent(in) :: node !! subtree root, or zero
-        real(dp), intent(in) :: weights(:) !! original site weights
-        real(dp), intent(inout) :: sums(:) !! output subtree weight sums
+        real(dp), intent(in) :: weights(:) !! shape (n); original site weights
+        real(dp), intent(inout) :: sums(:) !! shape (n); output subtree weight sums
         result_sum=0.0_dp
         if (node==0) return
         result_sum=weights(self%site(node)) &
@@ -873,7 +915,9 @@ contains
         sums(node)=result_sum
     end function subtree_weight
 
-    subroutine add_count_range(first,last,count1,count2,weight1,weight2,weighted,delta_int,delta_real)
+    recursive subroutine add_count_range(first,last,count1,count2,weight1,weight2,weighted,delta_int,delta_real)
+        !! ni=size(delta_int), nr=size(delta_real). When first<=last, first>=1 and
+        !! the selected difference array has capacity at least last+1; the other is not accessed.
         integer, intent(in) :: first !! first qualifying radius index
         integer, intent(in) :: last !! final radius index accounted for by this subtree
         integer, intent(in) :: count1 !! number of source points
@@ -881,8 +925,8 @@ contains
         real(dp), intent(in) :: weight1 !! source subtree weight sum
         real(dp), intent(in) :: weight2 !! destination subtree weight sum
         logical, intent(in) :: weighted !! select weighted vs integer counting
-        integer(int64), intent(inout) :: delta_int(:) !! integer difference array
-        real(dp), intent(inout) :: delta_real(:) !! weighted difference array
+        integer(int64), intent(inout) :: delta_int(:) !! shape (ni); integer difference array
+        real(dp), intent(inout) :: delta_real(:) !! shape (nr); weighted difference array
         real(dp) :: product
         integer(int64) :: pair_count
         if (first>last) return
@@ -899,19 +943,22 @@ contains
 
     recursive subroutine count_radii_point_node(point_tree,point_id,other,node,radii,limit,p, &
         point_weights,other_weights,other_sums,weighted,delta_int,delta_real,visited)
+        !! m=size(radii)>=0, na=point_tree%size(), nb=other%size(); 0<=limit<=m.
+        !! ni=size(delta_int), nr=size(delta_real); the selected difference array needs limit+1
+        !! entries for nonempty work; the unselected array is not accessed.
         class(kd_tree_type), intent(in) :: point_tree !! tree containing the fixed point
         integer, intent(in) :: point_id !! original 1-based fixed site index
         class(kd_tree_type), intent(in) :: other !! tree being searched
         integer, intent(in) :: node !! subtree being searched
-        real(dp), intent(in) :: radii(:) !! sorted radii
+        real(dp), intent(in) :: radii(:) !! shape (m); sorted radii
         integer, intent(in) :: limit !! last unresolved radius index
         real(dp), intent(in) :: p !! Minkowski norm order
-        real(dp), intent(in) :: point_weights(:) !! site weights on fixed-point side
-        real(dp), intent(in) :: other_weights(:) !! site weights on searched side
-        real(dp), intent(in) :: other_sums(:) !! subtree weights on searched side
+        real(dp), intent(in) :: point_weights(:) !! shape (na); site weights on fixed-point side
+        real(dp), intent(in) :: other_weights(:) !! shape (nb); site weights on searched side
+        real(dp), intent(in) :: other_sums(:) !! shape (nb); subtree weights on searched side
         logical, intent(in) :: weighted !! weighted result when true
-        integer(int64), intent(inout) :: delta_int(:) !! cumulative differences
-        real(dp), intent(inout) :: delta_real(:) !! weighted cumulative differences
+        integer(int64), intent(inout) :: delta_int(:) !! shape (ni); cumulative differences
+        real(dp), intent(inout) :: delta_real(:) !! shape (nr); weighted cumulative differences
         integer, intent(inout) :: visited !! exact distance evaluations
         real(dp) :: min_dist,max_dist,dist
         integer :: complete,remaining,k
@@ -941,20 +988,23 @@ contains
 
     recursive subroutine count_radii_tree_nodes(self,node,other,other_node,radii,limit,p, &
         weight_a,weight_b,sum_a,sum_b,weighted,delta_int,delta_real,visited)
+        !! m=size(radii)>=0, na=self%size(), nb=other%size(); 0<=limit<=m.
+        !! ni=size(delta_int), nr=size(delta_real); the selected difference array needs limit+1
+        !! entries for nonempty work; the unselected array is not accessed.
         class(kd_tree_type), intent(in) :: self !! source tree
         integer, intent(in) :: node !! source subtree root
         class(kd_tree_type), intent(in) :: other !! destination tree
         integer, intent(in) :: other_node !! destination subtree root
-        real(dp), intent(in) :: radii(:) !! sorted radius thresholds
+        real(dp), intent(in) :: radii(:) !! shape (m); sorted radius thresholds
         integer, intent(in) :: limit !! last unresolved radius index
         real(dp), intent(in) :: p !! Minkowski order
-        real(dp), intent(in) :: weight_a(:) !! original source weights
-        real(dp), intent(in) :: weight_b(:) !! original destination weights
-        real(dp), intent(in) :: sum_a(:) !! source node sums
-        real(dp), intent(in) :: sum_b(:) !! destination node sums
+        real(dp), intent(in) :: weight_a(:) !! shape (na); original source weights
+        real(dp), intent(in) :: weight_b(:) !! shape (nb); original destination weights
+        real(dp), intent(in) :: sum_a(:) !! shape (na); source node sums
+        real(dp), intent(in) :: sum_b(:) !! shape (nb); destination node sums
         logical, intent(in) :: weighted !! weighted result when true
-        integer(int64), intent(inout) :: delta_int(:) !! integer cumulative differences
-        real(dp), intent(inout) :: delta_real(:) !! weighted cumulative differences
+        integer(int64), intent(inout) :: delta_int(:) !! shape (ni); integer cumulative differences
+        real(dp), intent(inout) :: delta_real(:) !! shape (nr); weighted cumulative differences
         integer, intent(inout) :: visited !! exact point distances
         real(dp) :: min_dist,max_dist
         integer :: complete,remaining
@@ -989,18 +1039,21 @@ contains
     ! Shared engine for weighted and unweighted vector-radius counting.
     ! No uninitialized outputs on invalid input. A zero-length radius array
     ! is valid and returns zero-length results without any traversal.
-    subroutine count_radii_engine(self,other,radii,cumulative,p,weighted, &
+    recursive subroutine count_radii_engine(self,other,radii,cumulative,p,weighted, &
         weights_self,weights_other,integer_result,real_result,status,visited)
+        !! m=size(radii)>=0, na=self%size(), nb=other%size(); empty radii are permitted.
+        !! Present weights_self and weights_other have na and nb entries, respectively.
+        !! Both output arrays have m entries on success and zero entries on failure.
         class(kd_tree_type), intent(in) :: self !! source index
         class(kd_tree_type), intent(in) :: other !! destination index
-        real(dp), intent(in) :: radii(:) !! radii to evaluate
+        real(dp), intent(in) :: radii(:) !! shape (m); radii to evaluate
         logical, intent(in) :: cumulative !! cumulative if true; disjoint bins otherwise
         real(dp), intent(in) :: p !! Minkowski exponent
         logical, intent(in) :: weighted !! weighted vs integer count
-        real(dp), intent(in), optional :: weights_self(:) !! source site weights
-        real(dp), intent(in), optional :: weights_other(:) !! destination site weights
-        integer(int64), allocatable, intent(out) :: integer_result(:) !! unweighted result
-        real(dp), allocatable, intent(out) :: real_result(:) !! weighted result
+        real(dp), intent(in), optional :: weights_self(:) !! shape (na); source site weights
+        real(dp), intent(in), optional :: weights_other(:) !! shape (nb); destination site weights
+        integer(int64), allocatable, intent(out) :: integer_result(:) !! shape (m) on success; unweighted result
+        real(dp), allocatable, intent(out) :: real_result(:) !! shape (m) on success; weighted result
         integer, intent(out) :: status !! zero on success
         integer, intent(out) :: visited !! number of exact distances evaluated
         integer, allocatable :: order(:)
@@ -1079,10 +1132,12 @@ contains
         end if
     end subroutine count_radii_engine
 
-    function tree_count_neighbors_radii(self,other,radii,status,visited,p,cumulative) result(counts)
+    recursive function tree_count_neighbors_radii(self,other,radii,status,visited,p,cumulative) result(counts)
+        !! m=size(radii)>=0; an empty radius vector returns an empty result.
+        !! The allocated result has shape (m) on success.
         class(kd_tree_type), intent(in) :: self !! source tree
         class(kd_tree_type), intent(in) :: other !! destination tree
-        real(dp), intent(in) :: radii(:) !! radius thresholds, any order if cumulative
+        real(dp), intent(in) :: radii(:) !! shape (m); radius thresholds, any order if cumulative
         integer, intent(out), optional :: status !! zero success; one invalid input
         integer, intent(out), optional :: visited !! actual point-distance evaluations
         real(dp), intent(in), optional :: p !! Minkowski order (default 2)
@@ -1104,13 +1159,14 @@ contains
         if (present(visited)) visited=seen
     end function tree_count_neighbors_radii
 
-    real(dp) function tree_weighted_count_neighbors(self,other,radius,weights_self,weights_other, &
+    recursive real(dp) function tree_weighted_count_neighbors(self,other,radius,weights_self,weights_other, &
         status,visited,p) result(weight_sum)
+        !! na=self%size(), nb=other%size(); present weights have matching site counts.
         class(kd_tree_type), intent(in) :: self !! first tree
         class(kd_tree_type), intent(in) :: other !! second tree
         real(dp), intent(in) :: radius !! scalar radius threshold
-        real(dp), intent(in), optional :: weights_self(:) !! source site weights
-        real(dp), intent(in), optional :: weights_other(:) !! destination site weights
+        real(dp), intent(in), optional :: weights_self(:) !! shape (na); source site weights
+        real(dp), intent(in), optional :: weights_other(:) !! shape (nb); destination site weights
         integer, intent(out), optional :: status !! 0 valid, 1 invalid input
         integer, intent(out), optional :: visited !! exact point-distance evaluations
         real(dp), intent(in), optional :: p !! Minkowski order
@@ -1129,13 +1185,15 @@ contains
         if (present(visited)) visited=seen
     end function tree_weighted_count_neighbors
 
-    function tree_weighted_count_neighbors_radii(self,other,radii,weights_self,weights_other, &
+    recursive function tree_weighted_count_neighbors_radii(self,other,radii,weights_self,weights_other, &
         status,visited,p,cumulative) result(weight_sums)
+        !! m=size(radii)>=0, na=self%size(), nb=other%size(); empty radii are permitted.
+        !! Present weights have matching site counts; the allocated result has shape (m) on success.
         class(kd_tree_type), intent(in) :: self !! source tree
         class(kd_tree_type), intent(in) :: other !! destination tree
-        real(dp), intent(in) :: radii(:) !! threshold radii
-        real(dp), intent(in), optional :: weights_self(:) !! source site weights
-        real(dp), intent(in), optional :: weights_other(:) !! destination site weights
+        real(dp), intent(in) :: radii(:) !! shape (m); threshold radii
+        real(dp), intent(in), optional :: weights_self(:) !! shape (na); source site weights
+        real(dp), intent(in), optional :: weights_other(:) !! shape (nb); destination site weights
         integer, intent(out), optional :: status !! 0 valid, 1 invalid input
         integer, intent(out), optional :: visited !! actual point-distance evaluations
         real(dp), intent(in), optional :: p !! Minkowski order
@@ -1158,13 +1216,16 @@ contains
         if (present(visited)) visited=seen
     end function tree_weighted_count_neighbors_radii
 
-    subroutine tree_sparse_distance_matrix(self,other,max_distance,row,column,distance,status,visited,p)
+    recursive subroutine tree_sparse_distance_matrix(self,other,max_distance,row,column,distance,status,visited,p)
+        !! m is the returned ordered-pair count, m>=0.
+        !! All output arrays have m entries on success and zero entries on failure.
         class(kd_tree_type), intent(in) :: self !! first tree (matrix row sites)
         class(kd_tree_type), intent(in) :: other !! second tree (matrix column sites)
         real(dp), intent(in) :: max_distance !! inclusive Euclidean distance cutoff
-        integer, allocatable, intent(out) :: row(:) !! one-based row subscripts in ascending order
-        integer, allocatable, intent(out) :: column(:) !! one-based column subscripts in ascending order per row
-        real(dp), allocatable, intent(out) :: distance(:) !! Euclidean distances, including explicit zeros
+        integer, allocatable, intent(out) :: row(:) !! shape (m) on success; one-based row subscripts in ascending order
+        integer, allocatable, intent(out) :: column(:) !!  shape (m) on success;
+        !! one-based column subscripts in ascending order per row
+        real(dp), allocatable, intent(out) :: distance(:) !! shape (m) on success; Euclidean distances, including explicit zeros
         integer, intent(out), optional :: status !! zero on success, one on invalid request
         integer, intent(out), optional :: visited !! exact search site-pair distances evaluated
         real(dp), intent(in), optional :: p !! Minkowski order (default 2)
@@ -1190,8 +1251,9 @@ contains
         if (present(visited)) visited=seen
     end subroutine tree_sparse_distance_matrix
 
-    subroutine sort_indices(ids,n)
-        integer, intent(inout) :: ids(:) !! input IDs; sort first n in ascending order
+    recursive subroutine sort_indices(ids,n)
+        !! capacity=size(ids)>=0; 0<=n<=capacity; only the first n entries are sorted.
+        integer, intent(inout) :: ids(:) !! shape (capacity); input IDs; sort first n in ascending order
         integer, intent(in) :: n !! number of relevant IDs
         integer :: i,last,t
         ! Sorting by original index makes the radius query deterministic.
@@ -1207,8 +1269,9 @@ contains
         end do
     end subroutine sort_indices
 
-    subroutine sift_integer(ids,first,last)
-        integer, intent(inout) :: ids(:) !! integer max heap
+    recursive subroutine sift_integer(ids,first,last)
+        !! capacity=size(ids)>=0; 0<=last<=capacity, first>=1; only the active heap is accessed.
+        integer, intent(inout) :: ids(:) !! shape (capacity); integer max heap
         integer, intent(in) :: first !! node to sift
         integer, intent(in) :: last !! valid heap length
         integer :: parent,child,tmp

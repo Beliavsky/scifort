@@ -1,0 +1,454 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_voronoi_bridge.f90",
+  "module": "scifort_spatial_voronoi_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_voronoi",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_VORONOI_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_points": {
+      "symbol": "scifort_spatial_voronoi_from_points",
+      "dimensions": [
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        },
+        {
+          "name": "n_center1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "center": [
+          "n_center1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry from_points.",
+      "argument_docs": {
+        "points": "generators, d=2 or 3",
+        "radius": "sphere radius, default 1",
+        "center": "center, default zeros",
+        "threshold": "relative duplicate/on-sphere tolerance, default 1e-6",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_center": "zero absent; one present",
+        "has_radius": "zero absent; one present",
+        "has_threshold": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      },
+      "optional_arrays": {
+        "center": "has_center"
+      },
+      "optional_scalars": {
+        "radius": "has_radius",
+        "threshold": "has_threshold"
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_voronoi_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry valid.",
+      "argument_docs": {
+        "self": "diagram",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "region": {
+      "symbol": "scifort_spatial_voronoi_region",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry region.",
+      "argument_docs": {
+        "self": "diagram",
+        "generator": "1-based generator number",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result",
+        "used_values1": "returned native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "calculate_areas": {
+      "symbol": "scifort_spatial_voronoi_calculate_areas",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry calculate_areas.",
+      "argument_docs": {
+        "self": "finished diagram",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result",
+        "used_values1": "returned native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "region_measures": {
+      "symbol": "scifort_spatial_voronoi_region_measures",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry region_measures.",
+      "argument_docs": {
+        "self": "finished diagram",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result",
+        "used_values1": "returned native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_points": {
+      "symbol": "scifort_spatial_voronoi_get_points",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_points.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native points",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_vertices": {
+      "symbol": "scifort_spatial_voronoi_get_vertices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_vertices.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native vertices",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_center": {
+      "symbol": "scifort_spatial_voronoi_get_center",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_center.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native center",
+        "status": "call status",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_radius": {
+      "symbol": "scifort_spatial_voronoi_get_radius",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_radius.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native radius",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_simplices": {
+      "symbol": "scifort_spatial_voronoi_get_simplices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_simplices.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native simplices",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_region_offsets": {
+      "symbol": "scifort_spatial_voronoi_get_region_offsets",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_region_offsets.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native region_offsets",
+        "status": "call status",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_region_vertices": {
+      "symbol": "scifort_spatial_voronoi_get_region_vertices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_region_vertices.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native region_vertices",
+        "status": "call status",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    },
+    "get_status": {
+      "symbol": "scifort_spatial_voronoi_get_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_status.",
+      "argument_docs": {
+        "self": "live owned voronoi",
+        "values": "copy of native status",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_points1": "explicit buffer extent",
+    "n_points2": "explicit buffer extent",
+    "n_center1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_voronoi_generated.f90",
+    "header": "include/scifort_generated_spatial_voronoi.h",
+    "coverage": "bindings/cabi_config/spatial_voronoi_coverage.json",
+    "shape_documentation": "docs/spatial_voronoi_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_geometry_ownership.json"
+  ]
+}

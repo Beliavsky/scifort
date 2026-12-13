@@ -5979,3 +5979,12 @@ Python converts witness and group indices to zero-based values and manages
 repeated handles. Point-geometry conveniences are on `api.spatial`. The generated
 C interfaces retain native one-based indices, explicit capacities and ASCII byte
 lengths for group names. See the guide for endpoint and error contracts.
+
+[Owned spatial objects](../../docs/spatial_objects_c_api.md) add 61 generated
+entries: ownership factories, all native KD-tree constructors/queries, and hull,
+halfspace and spherical-Voronoi methods/components. Factories at `api.spatial`
+return context-managed owners with independent NumPy arrays, zero-based indices
+and row-oriented facets. Neighbor counts retain exact int64 transport; periodic
+searches, weighted counts, disjoint bins and native visit metadata are available.
+See the guide for native dimensional limits, single-point query scope, sparse
+output conventions, self-comparison cloning and C capacity/error contracts.

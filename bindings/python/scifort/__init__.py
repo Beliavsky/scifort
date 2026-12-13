@@ -50,6 +50,7 @@ from ._spatial_transforms import (
     SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
 from ._spatial_extended import EXTENDED_TRANSFORM_GROUPS, RotationSpline, TransformArray
 from ._spatial_geometry import GEOMETRY_GROUPS
+from ._spatial_objects import OBJECT_GROUPS, ConvexHull, HalfspaceIntersection, SphericalVoronoi, KDTree
 from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -86,7 +87,7 @@ class Scifort(API):
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
                                {name: getattr(self, name) for name in
-                                SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS})
+                                SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS+OBJECT_GROUPS})
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)
@@ -183,4 +184,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'ODEResult', 'DenseSolution', 'SplinePlan', 'SplineGradientResult', 'SplineHessianResult',
            'SplineAffineGradientResult', 'SplineAffineHessianResult', 'ClusterNode',
            'Rotation', 'RotationRNG', 'RotationSlerp', 'RigidTransform',
-           'RotationSpline', 'TransformArray']
+           'RotationSpline', 'TransformArray', 'ConvexHull', 'HalfspaceIntersection',
+           'SphericalVoronoi', 'KDTree']

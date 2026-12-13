@@ -27,17 +27,18 @@ module scifort_spatial_convex_hull
 
     public :: convex_hull
 contains
-    pure logical function hull_valid(self)
+    recursive pure logical function hull_valid(self) result(ok)
         class(convex_hull_type), intent(in) :: self !! hull to inspect
-        hull_valid = self%status == spatial_distance_success .and. &
+        ok = self%status == spatial_distance_success .and. &
             allocated(self%simplices) .and. allocated(self%equations) .and. &
             allocated(self%vertices) .and. allocated(self%neighbors)
     end function hull_valid
 
     ! Form the complete hull of points (n,d). Only full-dimensional d=2,3
     ! geometries are supported. Invalid/degenerate inputs return status=1.
-    function convex_hull(points, status) result(hull)
-        real(dp), intent(in) :: points(:,:) !! input coordinates (n,d)
+    recursive function convex_hull(points, status) result(hull)
+        !! n=size(points,1), d=size(points,2); d=2 or 3 and n>=d+1.
+        real(dp), intent(in) :: points(:,:) !! shape (n,d); input coordinates
         integer, intent(out), optional :: status !! 0=success, 1=invalid geometry
         type(convex_hull_type) :: hull
         real(dp), allocatable :: scaled(:,:)
@@ -93,24 +94,25 @@ contains
         if (present(status)) status = spatial_distance_success
     end function convex_hull
 
-    pure real(dp) function cross2(a,b,c) result(z)
+    recursive pure real(dp) function cross2(a,b,c) result(z)
         real(dp), intent(in) :: a(2) !! first point
         real(dp), intent(in) :: b(2) !! second point
         real(dp), intent(in) :: c(2) !! third point
         z = (b(1)-a(1))*(c(2)-a(2))-(b(2)-a(2))*(c(1)-a(1))
     end function cross2
 
-    pure function cross3(a,b) result(c)
+    recursive pure function cross3(a,b) result(c)
         real(dp), intent(in) :: a(3) !! first vector
         real(dp), intent(in) :: b(3) !! second vector
         real(dp) :: c(3)
         c = [a(2)*b(3)-a(3)*b(2), a(3)*b(1)-a(1)*b(3), a(1)*b(2)-a(2)*b(1)]
     end function cross3
 
-    subroutine build_planar(hull,p,original,scale,ok,tolerance)
+    recursive subroutine build_planar(hull,p,original,scale,ok,tolerance)
+        !! n=size(p,1)>=3; original shares n and both coordinate extents are two.
         type(convex_hull_type), intent(inout) :: hull !! populated 2D hull
-        real(dp), intent(in) :: p(:,:) !! centered/scaled points (n,2)
-        real(dp), intent(in) :: original(:,:) !! original points (n,2)
+        real(dp), intent(in) :: p(:,:) !! shape (n,2); centered/scaled points
+        real(dp), intent(in) :: original(:,:) !! shape (n,2); original points
         real(dp), intent(in) :: scale !! coordinate scaling factor
         logical, intent(out) :: ok !! true when full-dimensional
         real(dp), intent(in), optional :: tolerance !! minimum positive orientation
@@ -200,9 +202,10 @@ contains
              ieee_is_finite(hull%volume)
     end subroutine build_planar
 
-    pure subroutine orient_triangle(tri,p,inside)
+    recursive pure subroutine orient_triangle(tri,p,inside)
+        !! n=size(p,1)>=3; every tri index lies in 1..n.
         integer, intent(inout) :: tri(3) !! facet indices, oriented outward
-        real(dp), intent(in) :: p(:,:) !! scaled point coordinates
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); scaled point coordinates
         real(dp), intent(in) :: inside(3) !! guaranteed interior point
         real(dp) :: normal(3)
         integer :: t
@@ -214,10 +217,11 @@ contains
         end if
     end subroutine orient_triangle
 
-    subroutine build_solid(hull,p,original,scale,ok)
+    recursive subroutine build_solid(hull,p,original,scale,ok)
+        !! n=size(p,1)>=4; original shares n and both coordinate extents are three.
         type(convex_hull_type), intent(inout) :: hull !! populated 3D hull
-        real(dp), intent(in) :: p(:,:) !! centered/scaled points (n,3)
-        real(dp), intent(in) :: original(:,:) !! original coordinates (n,3)
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); centered/scaled points
+        real(dp), intent(in) :: original(:,:) !! shape (n,3); original coordinates
         real(dp), intent(in) :: scale !! isotropic coordinate scale
         logical, intent(out) :: ok !! full-dimensional and watertight
         integer, allocatable :: faces(:,:), horizon(:,:), triangles(:,:)
@@ -350,13 +354,14 @@ contains
     ! Construct the public hull representation from an outward-oriented
     ! simplicial boundary. The same path is used for incremental and
     ! supporting-plane hulls, ensuring identical adjacency conventions.
-    subroutine assemble_solid(hull,p,original,scale,inside,triangles,ok)
+    recursive subroutine assemble_solid(hull,p,original,scale,inside,triangles,ok)
+        !! n=size(p,1)>=4, nf=size(triangles,2)>=0; triangle indices lie in 1..n.
         type(convex_hull_type), intent(inout) :: hull !! hull to populate
-        real(dp), intent(in) :: p(:,:) !! centered/scaled coordinates (n,3)
-        real(dp), intent(in) :: original(:,:) !! original coordinates (n,3)
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); centered/scaled coordinates
+        real(dp), intent(in) :: original(:,:) !! shape (n,3); original coordinates
         real(dp), intent(in) :: scale !! isotropic coordinate scale
         real(dp), intent(in) :: inside(3) !! point inside the convex solid
-        integer, intent(in) :: triangles(:,:) !! outward triangles (3,nfacets)
+        integer, intent(in) :: triangles(:,:) !! shape (3,nf); outward triangles
         logical, intent(out) :: ok !! true if manifold and positive volume
         logical, allocatable :: is_vertex(:)
         real(dp) :: normal(3), facearea, volume_sum
@@ -422,9 +427,10 @@ contains
     ! A topologically closed triangulation is not necessarily the convex hull:
     ! all input sites must satisfy every outward supporting halfspace. Test
     ! in centered/scaled coordinates to avoid subtracting large world offsets.
-    subroutine validate_solid(hull,p,ok)
+    recursive subroutine validate_solid(hull,p,ok)
+        !! n=size(p,1)>=4; hull facets and vertex indices refer to these sites.
         type(convex_hull_type), intent(in) :: hull !! candidate hull
-        real(dp), intent(in) :: p(:,:) !! centered/scaled coordinates (n,3)
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); centered/scaled coordinates
         logical, intent(out) :: ok !! true if complete convex polytope
         real(dp) :: normal(3), unit(3), origin(3), tol
         integer :: nfaces, f, a, b, c
@@ -455,11 +461,12 @@ contains
     ! shuffled orders before invoking the slower supporting-plane fallback.
     ! All results are remapped to the caller's original point indices and
     ! validated against *every* original point, never against jittered data.
-    subroutine retry_solid(hull,p,original,scale,ok)
+    recursive subroutine retry_solid(hull,p,original,scale,ok)
+        !! n=size(p,1)>=4; original shares n and both coordinate extents are three.
         use, intrinsic :: iso_fortran_env, only : int64
         type(convex_hull_type), intent(inout) :: hull !! output hull
-        real(dp), intent(in) :: p(:,:) !! centered/scaled coordinates (n,3)
-        real(dp), intent(in) :: original(:,:) !! original coordinates (n,3)
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); centered/scaled coordinates
+        real(dp), intent(in) :: original(:,:) !! shape (n,3); original coordinates
         real(dp), intent(in) :: scale !! isotropic scale
         logical, intent(out) :: ok !! true if a complete hull is recovered
         type(convex_hull_type) :: candidate
@@ -509,10 +516,11 @@ contains
     ! This handles multiple coplanar facets and difficult insertion horizons.
     ! O(n^4) worst case; only called if the fast incremental hull fails its
     ! manifold or geometric containment checks.
-    subroutine build_solid_fallback(hull,p,original,scale,ok)
+    recursive subroutine build_solid_fallback(hull,p,original,scale,ok)
+        !! n=size(p,1)>=4; original shares n and both coordinate extents are three.
         type(convex_hull_type), intent(inout) :: hull !! populated fallback hull
-        real(dp), intent(in) :: p(:,:) !! centered/scaled coordinates (n,3)
-        real(dp), intent(in) :: original(:,:) !! original coordinates (n,3)
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); centered/scaled coordinates
+        real(dp), intent(in) :: original(:,:) !! shape (n,3); original coordinates
         real(dp), intent(in) :: scale !! isotropic coordinate scale
         logical, intent(out) :: ok !! true for complete fallback hull
         integer, allocatable :: triangles(:,:), ids(:)

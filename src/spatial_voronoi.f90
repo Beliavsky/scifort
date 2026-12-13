@@ -30,21 +30,21 @@ module scifort_spatial_voronoi
 
     public :: spherical_voronoi
 contains
-    pure function cross3(a,b) result(c)
+    recursive pure function cross3(a,b) result(c)
         real(dp), intent(in) :: a(3) !! first vector
         real(dp), intent(in) :: b(3) !! second vector
         real(dp) :: c(3)
         c = [a(2)*b(3)-a(3)*b(2), a(3)*b(1)-a(1)*b(3), a(1)*b(2)-a(2)*b(1)]
     end function cross3
 
-    pure logical function voronoi_valid(self)
+    recursive pure logical function voronoi_valid(self) result(ok)
         class(spherical_voronoi_type), intent(in) :: self !! diagram
-        voronoi_valid = self%status == spatial_distance_success .and. &
+        ok = self%status == spatial_distance_success .and. &
             allocated(self%vertices) .and. allocated(self%region_offsets) .and. &
             allocated(self%region_vertices)
     end function voronoi_valid
 
-    function voronoi_region(self, generator) result(indices)
+    recursive function voronoi_region(self, generator) result(indices)
         class(spherical_voronoi_type), intent(in) :: self !! diagram
         integer, intent(in) :: generator !! 1-based generator number
         integer, allocatable :: indices(:)
@@ -58,10 +58,12 @@ contains
     end function voronoi_region
 
     ! Returns an object with status=1 and no vertices if validation or hull construction fails.
-    function spherical_voronoi(points, radius, center, threshold, status) result(diagram)
-        real(dp), intent(in) :: points(:,:) !! generators (n,d), d=2 or 3
+    recursive function spherical_voronoi(points, radius, center, threshold, status) result(diagram)
+        !! n=size(points,1), d=size(points,2); d=2 or 3 and n>=d+1.
+        !! When present, size(center)=d; all generators lie on the specified sphere.
+        real(dp), intent(in) :: points(:,:) !! shape (n,d); generators, d=2 or 3
         real(dp), intent(in), optional :: radius !! sphere radius, default 1
-        real(dp), intent(in), optional :: center(:) !! center (d), default zeros
+        real(dp), intent(in), optional :: center(:) !! shape (d); center, default zeros
         real(dp), intent(in), optional :: threshold !! relative duplicate/on-sphere tolerance, default 1e-6
         integer, intent(out), optional :: status !! zero success; one invalid geometry
         type(spherical_voronoi_type) :: diagram
@@ -119,9 +121,10 @@ contains
         if (present(status)) status = spatial_distance_success
     end function spherical_voronoi
 
-    subroutine build_circle(diagram, p, ok)
+    recursive subroutine build_circle(diagram, p, ok)
+        !! n=size(p,1)>=3; diagram and p describe the same generators.
         type(spherical_voronoi_type), intent(inout) :: diagram !! circle diagram to populate
-        real(dp), intent(in) :: p(:,:) !! normalized generators (n,2)
+        real(dp), intent(in) :: p(:,:) !! shape (n,2); normalized generators
         logical, intent(out) :: ok !! valid diagram produced
         real(dp), allocatable :: angle(:)
         integer, allocatable :: order(:), inverse(:)
@@ -172,9 +175,10 @@ contains
     ! Incremental triangular convex hull. All input sites lie on the same
     ! sphere; facets are stored in consistent outward orientation. The seed
     ! tetrahedron centroid is strictly inside every subsequent hull.
-    subroutine build_sphere(diagram, p, ok)
+    recursive subroutine build_sphere(diagram, p, ok)
+        !! n=size(p,1)>=4; diagram and p describe the same generators.
         type(spherical_voronoi_type), intent(inout) :: diagram !! diagram being constructed
-        real(dp), intent(in) :: p(:,:) !! normalized generators (n,3)
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); normalized generators
         logical, intent(out) :: ok !! true if closed triangular hull was constructed
         integer, allocatable :: faces(:,:), hull(:,:), edges(:,:), neighbor(:,:), offsets(:), region(:)
         logical, allocatable :: alive(:), seed(:), visible(:)
@@ -366,9 +370,10 @@ contains
         ok = .true.
     end subroutine build_sphere
 
-    pure subroutine orient_face(face, p, interior)
+    recursive pure subroutine orient_face(face, p, interior)
+        !! n=size(p,1)>=3; every face index lies in 1..n.
         integer, intent(inout) :: face(3) !! triangle indices, returned outward
-        real(dp), intent(in) :: p(:,:) !! normalized sites
+        real(dp), intent(in) :: p(:,:) !! shape (n,3); normalized sites
         real(dp), intent(in) :: interior(3) !! interior point
         real(dp) :: n(3)
         integer :: tmp
@@ -384,7 +389,7 @@ contains
     ! solid angles, each computed using atan2 for stable small angles.
     ! In 2D, match SciPy: return the circular arc associated with each hull
     ! edge (Voronoi vertex), not the individual generator-region arc.
-    function voronoi_areas(self) result(areas)
+    recursive function voronoi_areas(self) result(areas)
         class(spherical_voronoi_type), intent(in) :: self !! finished diagram
         real(dp), allocatable :: areas(:)
         real(dp) :: a(3), b(3), c(3), den, det, alpha, beta
@@ -428,7 +433,7 @@ contains
     end function voronoi_areas
     ! Per-generator Voronoi region measures (2D arc length or 3D spherical area).
     ! In 2D, SciPy's calculate_areas instead returns the hull-edge arc lengths.
-    function voronoi_region_measures(self) result(areas)
+    recursive function voronoi_region_measures(self) result(areas)
         class(spherical_voronoi_type), intent(in) :: self !! finished diagram
         real(dp), allocatable :: areas(:)
         real(dp) :: alpha, beta

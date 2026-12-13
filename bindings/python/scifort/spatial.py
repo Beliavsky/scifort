@@ -107,6 +107,8 @@ class Spatial:
         self.distance = Distances(distance)
         from ._spatial_geometry import Geometry
         self._geometry = Geometry(transforms or {})
+        from ._spatial_objects import SpatialObjects
+        self._objects = SpatialObjects(transforms or {})
         if transforms is not None:
             from ._spatial_transforms import SpatialTransforms
             self.transform = SpatialTransforms(transforms)
@@ -126,3 +128,20 @@ class Spatial:
 
     def geometric_slerp(self, start, finish, t, *, tol=None):
         return self._geometry.geometric_slerp(start, finish, t, tol=tol)
+
+    def convex_hull(self, points):
+        return self._objects.convex_hull(points)
+
+    def halfspace_intersection(self, halfspaces, interior_point):
+        return self._objects.halfspace_intersection(halfspaces, interior_point)
+
+    def spherical_voronoi(self, points, *, radius=None, center=None, threshold=None):
+        return self._objects.spherical_voronoi(points, radius=radius, center=center, threshold=threshold)
+
+    def kd_tree(self, points, *, boxsize=None):
+        return self._objects.kd_tree(points, boxsize=boxsize)
+
+    ConvexHull = convex_hull
+    HalfspaceIntersection = halfspace_intersection
+    SphericalVoronoi = spherical_voronoi
+    KDTree = kd_tree

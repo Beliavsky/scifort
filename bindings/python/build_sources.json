@@ -456,7 +456,11 @@
     "signal_zpk_conversion",
     "signal_zpk_design",
     "spatial_distance",
+    "spatial_geometry_ownership",
+    "spatial_halfspace",
     "spatial_hausdorff",
+    "spatial_hull",
+    "spatial_kdtree",
     "spatial_procrustes",
     "spatial_rigid",
     "spatial_rigid_grid",
@@ -471,6 +475,7 @@
     "spatial_slerp",
     "spatial_symmetry",
     "spatial_transform_ownership",
+    "spatial_voronoi",
     "special_ortho_group",
     "spectral_dense_complex",
     "spectral_dense_real",
@@ -4303,12 +4308,49 @@
       "src/c_api/generated/spatial_distance_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/spatial_geometry_ownership.f90": [
+      "src/interpolate_kdtree.f90",
+      "src/spatial_convex_hull.f90",
+      "src/spatial_halfspace.f90",
+      "src/spatial_voronoi.f90"
+    ],
+    "src/c_api/generated/spatial_geometry_ownership_generated.f90": [
+      "src/c_api/generated/spatial_geometry_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spatial_halfspace_bridge.f90": [
+      "src/c_api/generated/spatial_geometry_ownership.f90",
+      "src/kinds.f90",
+      "src/spatial_halfspace.f90"
+    ],
+    "src/c_api/generated/spatial_halfspace_generated.f90": [
+      "src/c_api/generated/spatial_halfspace_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/spatial_hausdorff_bridge.f90": [
       "src/kinds.f90",
       "src/spatial_hausdorff.f90"
     ],
     "src/c_api/generated/spatial_hausdorff_generated.f90": [
       "src/c_api/generated/spatial_hausdorff_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spatial_hull_bridge.f90": [
+      "src/c_api/generated/spatial_geometry_ownership.f90",
+      "src/kinds.f90",
+      "src/spatial_convex_hull.f90"
+    ],
+    "src/c_api/generated/spatial_hull_generated.f90": [
+      "src/c_api/generated/spatial_hull_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spatial_kdtree_bridge.f90": [
+      "src/c_api/generated/spatial_geometry_ownership.f90",
+      "src/interpolate_kdtree.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spatial_kdtree_generated.f90": [
+      "src/c_api/generated/spatial_kdtree_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/spatial_procrustes_bridge.f90": [
@@ -4437,6 +4479,15 @@
     ],
     "src/c_api/generated/spatial_transform_ownership_generated.f90": [
       "src/c_api/generated/spatial_transform_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spatial_voronoi_bridge.f90": [
+      "src/c_api/generated/spatial_geometry_ownership.f90",
+      "src/kinds.f90",
+      "src/spatial_voronoi.f90"
+    ],
+    "src/c_api/generated/spatial_voronoi_generated.f90": [
+      "src/c_api/generated/spatial_voronoi_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/special_ortho_group_generated.f90": [
@@ -5837,6 +5888,9 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/interpolate_kdtree.f90": [
+      "src/kinds.f90"
+    ],
     "src/kinds.f90": [],
     "src/likelihood.f90": [
       "src/kinds.f90",
@@ -6784,8 +6838,17 @@
       "src/signal_bilinear.f90",
       "src/signal_frequency_transforms.f90"
     ],
+    "src/spatial_convex_hull.f90": [
+      "src/kinds.f90",
+      "src/spatial_distance.f90"
+    ],
     "src/spatial_distance.f90": [
       "src/kinds.f90"
+    ],
+    "src/spatial_halfspace.f90": [
+      "src/kinds.f90",
+      "src/spatial_convex_hull.f90",
+      "src/spatial_distance.f90"
     ],
     "src/spatial_hausdorff.f90": [
       "src/kinds.f90",
@@ -6834,6 +6897,10 @@
       "src/kinds.f90",
       "src/spatial_rigid_transform.f90",
       "src/spatial_transform.f90"
+    ],
+    "src/spatial_voronoi.f90": [
+      "src/kinds.f90",
+      "src/spatial_distance.f90"
     ],
     "src/special/airy.f90": [
       "src/constants.f90",
@@ -9066,7 +9133,11 @@
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
     "scifort_c_api_generated_spatial_distance": "src/c_api/generated/spatial_distance_generated.f90",
+    "scifort_c_api_generated_spatial_geometry_ownership": "src/c_api/generated/spatial_geometry_ownership_generated.f90",
+    "scifort_c_api_generated_spatial_halfspace": "src/c_api/generated/spatial_halfspace_generated.f90",
     "scifort_c_api_generated_spatial_hausdorff": "src/c_api/generated/spatial_hausdorff_generated.f90",
+    "scifort_c_api_generated_spatial_hull": "src/c_api/generated/spatial_hull_generated.f90",
+    "scifort_c_api_generated_spatial_kdtree": "src/c_api/generated/spatial_kdtree_generated.f90",
     "scifort_c_api_generated_spatial_procrustes": "src/c_api/generated/spatial_procrustes_generated.f90",
     "scifort_c_api_generated_spatial_rigid": "src/c_api/generated/spatial_rigid_generated.f90",
     "scifort_c_api_generated_spatial_rigid_grid": "src/c_api/generated/spatial_rigid_grid_generated.f90",
@@ -9081,6 +9152,7 @@
     "scifort_c_api_generated_spatial_slerp": "src/c_api/generated/spatial_slerp_generated.f90",
     "scifort_c_api_generated_spatial_symmetry": "src/c_api/generated/spatial_symmetry_generated.f90",
     "scifort_c_api_generated_spatial_transform_ownership": "src/c_api/generated/spatial_transform_ownership_generated.f90",
+    "scifort_c_api_generated_spatial_voronoi": "src/c_api/generated/spatial_voronoi_generated.f90",
     "scifort_c_api_generated_special_ortho_group": "src/c_api/generated/special_ortho_group_generated.f90",
     "scifort_c_api_generated_spectral_dense_complex": "src/c_api/generated/spectral_dense_complex_generated.f90",
     "scifort_c_api_generated_spectral_dense_real": "src/c_api/generated/spectral_dense_real_generated.f90",
@@ -9380,6 +9452,7 @@
     "scifort_integrate_sparse_jacobian": "src/integrate/sparse_jacobian.f90",
     "scifort_integrate_sparse_lu": "src/integrate/sparse_lu.f90",
     "scifort_integrate_tanhsinh": "src/integrate/tanhsinh.f90",
+    "scifort_interpolate_kdtree": "src/interpolate_kdtree.f90",
     "scifort_interpolative_bridge": "src/c_api/interpolative_bridge.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
     "scifort_invgamma_probability_bridge": "src/c_api/invgamma_probability_bridge.f90",
@@ -9794,10 +9867,16 @@
     "scifort_skewcauchy_probability_bridge": "src/c_api/skewcauchy_probability_bridge.f90",
     "scifort_skewnorm": "src/stats/skewnorm.f90",
     "scifort_skewnorm_probability_bridge": "src/c_api/skewnorm_probability_bridge.f90",
+    "scifort_spatial_convex_hull": "src/spatial_convex_hull.f90",
     "scifort_spatial_distance": "src/spatial_distance.f90",
     "scifort_spatial_distance_bridge": "src/c_api/generated/spatial_distance_bridge.f90",
+    "scifort_spatial_geometry_ownership": "src/c_api/generated/spatial_geometry_ownership.f90",
+    "scifort_spatial_halfspace": "src/spatial_halfspace.f90",
+    "scifort_spatial_halfspace_bridge": "src/c_api/generated/spatial_halfspace_bridge.f90",
     "scifort_spatial_hausdorff": "src/spatial_hausdorff.f90",
     "scifort_spatial_hausdorff_bridge": "src/c_api/generated/spatial_hausdorff_bridge.f90",
+    "scifort_spatial_hull_bridge": "src/c_api/generated/spatial_hull_bridge.f90",
+    "scifort_spatial_kdtree_bridge": "src/c_api/generated/spatial_kdtree_bridge.f90",
     "scifort_spatial_procrustes": "src/spatial_procrustes.f90",
     "scifort_spatial_procrustes_bridge": "src/c_api/generated/spatial_procrustes_bridge.f90",
     "scifort_spatial_rigid_bridge": "src/c_api/generated/spatial_rigid_bridge.f90",
@@ -9822,6 +9901,8 @@
     "scifort_spatial_transform": "src/spatial_transform.f90",
     "scifort_spatial_transform_nd": "src/spatial_transform_nd.f90",
     "scifort_spatial_transform_ownership": "src/c_api/generated/spatial_transform_ownership.f90",
+    "scifort_spatial_voronoi": "src/spatial_voronoi.f90",
+    "scifort_spatial_voronoi_bridge": "src/c_api/generated/spatial_voronoi_bridge.f90",
     "scifort_special_distribution_helpers": "src/special/distribution_helpers.f90",
     "scifort_special_elementary": "src/special/elementary.f90",
     "scifort_special_noncentral_distribution_helpers": "src/special/noncentral_distribution_helpers.f90",
@@ -10829,8 +10910,16 @@
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
     "src/c_api/generated/spatial_distance_bridge.f90": "ece94d8eab32cb0fc87c7b9be6c7daa1f5efb26673dbcebb15688e4d10e6ea55",
     "src/c_api/generated/spatial_distance_generated.f90": "61a53f3b3296d5fd09d72aa564a57d9bca7e3f2c2da5adafe8425b7a9431838a",
+    "src/c_api/generated/spatial_geometry_ownership.f90": "1024e07e9c941d6fe06dd9a0d891199178d77f417b2e63ee388924305673208e",
+    "src/c_api/generated/spatial_geometry_ownership_generated.f90": "ac9d2a4edb77319a13f8d3219e20a5259b2ac8496dbe417046deb368e3d0188b",
+    "src/c_api/generated/spatial_halfspace_bridge.f90": "6463ddba70e055787cad875231aba490d01ffdbf65576b9ee6977ade0079b56d",
+    "src/c_api/generated/spatial_halfspace_generated.f90": "fe2ffd61203d43b686aa8558b68fc8a696df969d1f79b50151f56add45d660fe",
     "src/c_api/generated/spatial_hausdorff_bridge.f90": "86332c3c6bd069fa896b9aa9a7af854ba111507068b4d8cfa12621b9da342a30",
     "src/c_api/generated/spatial_hausdorff_generated.f90": "15ac7c123b3443f90545211a1c479a03b54d0654585b965a2cf594b4f140ce99",
+    "src/c_api/generated/spatial_hull_bridge.f90": "1f15295dc30bc8a2a8ea02ed91e4b4d3dbb127e535997bb5e44e63f5ebb9a6cd",
+    "src/c_api/generated/spatial_hull_generated.f90": "10a79802f8b1ba2571cf81918903f51b46bf9cb584add11ed2399a81315d9bae",
+    "src/c_api/generated/spatial_kdtree_bridge.f90": "6000b1cf379e33f7b5bec1f4fff509639b8a46341906ef79630a56759f75358a",
+    "src/c_api/generated/spatial_kdtree_generated.f90": "592c1b2a17432be589bb0d8ffde6b9244063d86f08e4ffb6ccfc37b1b1bfb8dd",
     "src/c_api/generated/spatial_procrustes_bridge.f90": "58168b524da3f2ca80bc684d4c8ac215315ce4465deca9e3594d63f508f4824f",
     "src/c_api/generated/spatial_procrustes_generated.f90": "a3c8b773c8f476852af036c608a002d9f515f98a8097b4e3411c1c8186273518",
     "src/c_api/generated/spatial_rigid_bridge.f90": "119897bb63f364cf64f6e0fbe35ddd9a310d082b30634ca657e448b5a44a8de5",
@@ -10859,6 +10948,8 @@
     "src/c_api/generated/spatial_symmetry_generated.f90": "19e5a29701c3f5ba5f3c37dabca5b33cc3416239ea3749966847599e0e46df2b",
     "src/c_api/generated/spatial_transform_ownership.f90": "a7e47eb2412985417840bacf9607783cc09fb42614b40d2a48a4b5a8c621d031",
     "src/c_api/generated/spatial_transform_ownership_generated.f90": "19742f0c8535497fd764ad71b240a3ccd9f73c3024312e889994f8790b5333b8",
+    "src/c_api/generated/spatial_voronoi_bridge.f90": "4bc4a802a17c027606e2ca4c03f8be821fe48f546fd5f12491dc88f392085f8b",
+    "src/c_api/generated/spatial_voronoi_generated.f90": "cc3cf67e5a91b318be991d7bd5fbce0169a680c6ddc59541bc71ea969d2e9424",
     "src/c_api/generated/special_ortho_group_generated.f90": "9559dcf5f3aa726d01fb8788484722774b543d2709b191fccf8051d7a6890d16",
     "src/c_api/generated/spectral_dense_complex_generated.f90": "352ea7c99cb72dedc0ca4ff8b9f6be3577bbef625e31fe7892c5a450746b312a",
     "src/c_api/generated/spectral_dense_real_generated.f90": "e6e5d18ce7239bfacb003c19d78e8a86dc0e15b0b84e490fc02265a764ce0d77",
@@ -11149,6 +11240,7 @@
     "src/integrate/sparse_jacobian.f90": "54bb752bdaa2264d8f9295feadff9bca28213b87ec03e14d9022b620b2ae2f34",
     "src/integrate/sparse_lu.f90": "cf1866865d8ec71222049be5894dbdc5a89db4d6ebdf4b2e4869f9012a6da4ae",
     "src/integrate/tanhsinh.f90": "5313534ee799928436d87a13963a18a7f5fcbaaf652fb361b9ac43e34730e5b3",
+    "src/interpolate_kdtree.f90": "6b86dd5d008c035785c9f013d64a1136b62bfd5608f5f164d714386114a3e457",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "126e3f1db743fe9f8e4bdf9e06d2f181a40d499a76b22062792c512013bd6b49",
@@ -11298,7 +11390,9 @@
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/signal_zpk_conversion.f90": "322d9d8615c5d5fa4f0059896708ffff82eb2fa5f059ce5e916484981c7ff812",
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
+    "src/spatial_convex_hull.f90": "d3ef79bbd62346d8b2fe85f2ad4166b7ff7bed63b773322c9be6a41ad136b4ea",
     "src/spatial_distance.f90": "cc6a87936f8e88c06ae1d1786064b9e5f0a2d822db1a25e181b3c3974293475d",
+    "src/spatial_halfspace.f90": "c5e0f005fdb2c119b19b20eda5e8de4b137759bf6d349afd85fa194459020b79",
     "src/spatial_hausdorff.f90": "2584a224d36a4addb047da86867a3368ecd151b1e90f9d2ea9e9b6c5dc5c415b",
     "src/spatial_procrustes.f90": "40321981f6948a9e844990d26603ee448cb3026f61ead852013d951414f9c117",
     "src/spatial_rigid_transform.f90": "179db03898cac8624e44fc50ed93361ecfb39e70ada10eeef592e156f242c7f6",
@@ -11310,6 +11404,7 @@
     "src/spatial_slerp.f90": "fc43e357177c9d36f31f680f36bad9bb8aa996aa94e58ea03b22813b5069346d",
     "src/spatial_transform.f90": "3716d622f369f0188aee2926551a87c1b1dd65d37035635ed4ebd750e949b3d3",
     "src/spatial_transform_nd.f90": "23e311ddcefd70b1a985230f1fe35b78ab85ebbb2c3f909f68d56fbc6e4c1e84",
+    "src/spatial_voronoi.f90": "66dbd6b52764012515d37a80c16fae943168d180db6f8a6203186334f5e1e553",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
@@ -13016,9 +13111,21 @@
     "src/c_api/generated/skewnorm_generated.f90",
     "src/c_api/generated/spatial_distance_bridge.f90",
     "src/c_api/generated/spatial_distance_generated.f90",
+    "src/interpolate_kdtree.f90",
+    "src/spatial_convex_hull.f90",
+    "src/spatial_halfspace.f90",
+    "src/spatial_voronoi.f90",
+    "src/c_api/generated/spatial_geometry_ownership.f90",
+    "src/c_api/generated/spatial_geometry_ownership_generated.f90",
+    "src/c_api/generated/spatial_halfspace_bridge.f90",
+    "src/c_api/generated/spatial_halfspace_generated.f90",
     "src/spatial_hausdorff.f90",
     "src/c_api/generated/spatial_hausdorff_bridge.f90",
     "src/c_api/generated/spatial_hausdorff_generated.f90",
+    "src/c_api/generated/spatial_hull_bridge.f90",
+    "src/c_api/generated/spatial_hull_generated.f90",
+    "src/c_api/generated/spatial_kdtree_bridge.f90",
+    "src/c_api/generated/spatial_kdtree_generated.f90",
     "src/spatial_procrustes.f90",
     "src/c_api/generated/spatial_procrustes_bridge.f90",
     "src/c_api/generated/spatial_procrustes_generated.f90",
@@ -13057,6 +13164,8 @@
     "src/c_api/generated/spatial_symmetry_bridge.f90",
     "src/c_api/generated/spatial_symmetry_generated.f90",
     "src/c_api/generated/spatial_transform_ownership_generated.f90",
+    "src/c_api/generated/spatial_voronoi_bridge.f90",
+    "src/c_api/generated/spatial_voronoi_generated.f90",
     "src/stats/special_ortho_group.f90",
     "src/c_api/generated/special_ortho_group_generated.f90",
     "src/linalg_spectral_norm.f90",

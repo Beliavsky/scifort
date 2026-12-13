@@ -1,0 +1,336 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_hull_bridge.f90",
+  "module": "scifort_spatial_hull_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_hull",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_HULL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_points": {
+      "symbol": "scifort_spatial_hull_from_points",
+      "dimensions": [
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry from_points.",
+      "argument_docs": {
+        "points": "input coordinates",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_hull_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry valid.",
+      "argument_docs": {
+        "self": "hull to inspect",
+        "status": "zero success; native invalid geometry 1; allocation 8; transport/capacity 9",
+        "values": "native result"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_points": {
+      "symbol": "scifort_spatial_hull_get_points",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_points.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native points",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_vertices": {
+      "symbol": "scifort_spatial_hull_get_vertices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_vertices.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native vertices",
+        "status": "call status",
+        "used_values1": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_simplices": {
+      "symbol": "scifort_spatial_hull_get_simplices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_simplices.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native simplices",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_neighbors": {
+      "symbol": "scifort_spatial_hull_get_neighbors",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_neighbors.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native neighbors",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_equations": {
+      "symbol": "scifort_spatial_hull_get_equations",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_equations.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native equations",
+        "status": "call status",
+        "used_values1": "required native extent",
+        "used_values2": "required native extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_area": {
+      "symbol": "scifort_spatial_hull_get_area",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_area.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native area",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_volume": {
+      "symbol": "scifort_spatial_hull_get_volume",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_volume.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native volume",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    },
+    "get_status": {
+      "symbol": "scifort_spatial_hull_get_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometry get_status.",
+      "argument_docs": {
+        "self": "live owned hull",
+        "values": "copy of native status",
+        "status": "call status"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_points1": "explicit buffer extent",
+    "n_points2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_hull_generated.f90",
+    "header": "include/scifort_generated_spatial_hull.h",
+    "coverage": "bindings/cabi_config/spatial_hull_coverage.json",
+    "shape_documentation": "docs/spatial_hull_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_geometry_ownership.json"
+  ]
+}

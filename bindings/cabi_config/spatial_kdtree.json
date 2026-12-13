@@ -1,0 +1,947 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_kdtree_bridge.f90",
+  "module": "scifort_spatial_kdtree_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_kdtree",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_KDTREE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_points": {
+      "symbol": "scifort_spatial_kdtree_from_points",
+      "dimensions": [
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        },
+        {
+          "name": "n_boxsize1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "boxsize": [
+          "n_boxsize1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native kd_tree_vector.",
+      "argument_docs": {
+        "points": "sites: (observations, coordinates)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "boxsize": "periodic box lengths per dimension; zero disables wrapping",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_boxsize": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_arrays": {
+        "boxsize": "has_boxsize"
+      }
+    },
+    "from_points_scalar_box": {
+      "symbol": "scifort_spatial_kdtree_from_points_scalar_box",
+      "dimensions": [
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native kd_tree_scalar.",
+      "argument_docs": {
+        "points": "sites: (observations, coordinates)",
+        "boxsize": "same periodic box length on each axis; 0 disables wrapping",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_kdtree_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_valid.",
+      "argument_docs": {
+        "self": "index to validate",
+        "values": "native result",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_dimensions": {
+      "symbol": "scifort_spatial_kdtree_get_dimensions",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_dimensions.",
+      "argument_docs": {
+        "self": "index to examine",
+        "values": "native result",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "get_size": {
+      "symbol": "scifort_spatial_kdtree_get_size",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_size.",
+      "argument_docs": {
+        "self": "index to examine",
+        "values": "native result",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "nearest": {
+      "symbol": "scifort_spatial_kdtree_nearest",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_nearest.",
+      "argument_docs": {
+        "self": "index to query",
+        "x": "position",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "exact point evaluations",
+        "p": "Minkowski order (default 2)",
+        "values": "native result",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query": {
+      "symbol": "scifort_spatial_kdtree_query",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distance21",
+          "minimum": 0
+        },
+        {
+          "name": "n_distance1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "distance2": [
+          "n_distance21"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_query.",
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "distance2": "squared selected Minkowski distances in nearest-first order",
+        "used_distance21": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)",
+        "distance": "unsquared Minkowski distances",
+        "used_distance1": "required native extent",
+        "has_k": "zero absent; one present",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query_indices": {
+      "symbol": "scifort_spatial_kdtree_query_indices",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_query.",
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)",
+        "has_k": "zero absent; one present",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query_squared": {
+      "symbol": "scifort_spatial_kdtree_query_squared",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distance21",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "distance2": [
+          "n_distance21"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_query.",
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "distance2": "squared selected Minkowski distances in nearest-first order",
+        "used_distance21": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)",
+        "has_k": "zero absent; one present",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query_distances": {
+      "symbol": "scifort_spatial_kdtree_query_distances",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distance1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_query.",
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)",
+        "distance": "unsquared Minkowski distances",
+        "used_distance1": "required native extent",
+        "has_k": "zero absent; one present",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "k": "has_k",
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query_ball_point": {
+      "symbol": "scifort_spatial_kdtree_query_ball_point",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_radius.",
+      "argument_docs": {
+        "self": "index to query",
+        "x": "position",
+        "radius": "finite nonnegative search radius",
+        "indices": "indices of sites within closed ball, ascending input order",
+        "used_indices1": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual site distances evaluated",
+        "p": "Minkowski order (default 2)",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query_pairs": {
+      "symbol": "scifort_spatial_kdtree_query_pairs",
+      "dimensions": [
+        {
+          "name": "n_pairs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_pairs2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "pairs": [
+          "n_pairs1",
+          "n_pairs2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_query_pairs.",
+      "argument_docs": {
+        "self": "tree to search for unordered site pairs",
+        "radius": "nonnegative inclusive Euclidean distance",
+        "pairs": "1-based i<j, lexicographic order",
+        "used_pairs1": "required native extent",
+        "used_pairs2": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-pair distances evaluated",
+        "p": "Minkowski order (default 2)",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "query_ball_tree": {
+      "symbol": "scifort_spatial_kdtree_query_ball_tree",
+      "dimensions": [
+        {
+          "name": "n_row_ptr1",
+          "minimum": 0
+        },
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "row_ptr": [
+          "n_row_ptr1"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_query_ball_tree.",
+      "argument_docs": {
+        "self": "source tree, one output row per source site",
+        "other": "destination tree, column site indices",
+        "radius": "nonnegative inclusive Euclidean distance",
+        "row_ptr": "one-based CSR starts; length nsource+1",
+        "used_row_ptr1": "required native extent",
+        "indices": "1-based destination indices, sorted within rows",
+        "used_indices1": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual exact site-to-site distance evaluations",
+        "p": "Minkowski order (default 2)",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        },
+        "other": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "count_neighbors_scalar": {
+      "symbol": "scifort_spatial_kdtree_count_neighbors_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_count_neighbors.",
+      "argument_docs": {
+        "self": "first tree (ordered pair source)",
+        "other": "second tree (ordered pair destination)",
+        "radius": "nonnegative inclusive Euclidean distance",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual evaluated site-to-site distances",
+        "p": "Minkowski order (default 2)",
+        "values": "native result",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        },
+        "other": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "integer_kinds": {
+        "values": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    "count_neighbors_radii": {
+      "symbol": "scifort_spatial_kdtree_count_neighbors_radii",
+      "dimensions": [
+        {
+          "name": "n_radii1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "radii": [
+          "n_radii1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_count_neighbors_radii.",
+      "argument_docs": {
+        "self": "source tree",
+        "other": "destination tree",
+        "radii": "radius thresholds, any order if cumulative",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual point-distance evaluations",
+        "p": "Minkowski order (default 2)",
+        "cumulative": "true cumulative, false disjoint bins",
+        "values": "native result",
+        "used_values1": "required native extent",
+        "has_p": "zero absent; one present",
+        "has_cumulative": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        },
+        "other": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p",
+        "cumulative": "has_cumulative"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "logical_inputs": {
+        "cumulative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_kinds": {
+        "values": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    "weighted_count_neighbors_scalar": {
+      "symbol": "scifort_spatial_kdtree_weighted_count_neighbors_scalar",
+      "dimensions": [
+        {
+          "name": "n_weights_self1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights_other1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "weights_self": [
+          "n_weights_self1"
+        ],
+        "weights_other": [
+          "n_weights_other1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_weighted_count_neighbors.",
+      "argument_docs": {
+        "self": "first tree",
+        "other": "second tree",
+        "radius": "scalar radius threshold",
+        "weights_self": "source site weights",
+        "weights_other": "destination site weights",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "exact point-distance evaluations",
+        "p": "Minkowski order",
+        "values": "native result",
+        "has_p": "zero absent; one present",
+        "has_weights_self": "zero absent; one present",
+        "has_weights_other": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        },
+        "other": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "optional_arrays": {
+        "weights_self": "has_weights_self",
+        "weights_other": "has_weights_other"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    },
+    "weighted_count_neighbors_radii": {
+      "symbol": "scifort_spatial_kdtree_weighted_count_neighbors_radii",
+      "dimensions": [
+        {
+          "name": "n_radii1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights_self1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights_other1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "radii": [
+          "n_radii1"
+        ],
+        "weights_self": [
+          "n_weights_self1"
+        ],
+        "weights_other": [
+          "n_weights_other1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_weighted_count_neighbors_radii.",
+      "argument_docs": {
+        "self": "source tree",
+        "other": "destination tree",
+        "radii": "threshold radii",
+        "weights_self": "source site weights",
+        "weights_other": "destination site weights",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual point-distance evaluations",
+        "p": "Minkowski order",
+        "cumulative": "false for disjoint bins",
+        "values": "native result",
+        "used_values1": "required native extent",
+        "has_p": "zero absent; one present",
+        "has_cumulative": "zero absent; one present",
+        "has_weights_self": "zero absent; one present",
+        "has_weights_other": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        },
+        "other": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p",
+        "cumulative": "has_cumulative"
+      },
+      "optional_arrays": {
+        "weights_self": "has_weights_self",
+        "weights_other": "has_weights_other"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ],
+      "logical_inputs": {
+        "cumulative": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "sparse_distance_matrix": {
+      "symbol": "scifort_spatial_kdtree_sparse_distance_matrix",
+      "dimensions": [
+        {
+          "name": "n_row1",
+          "minimum": 0
+        },
+        {
+          "name": "n_column1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distance1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "row": [
+          "n_row1"
+        ],
+        "column": [
+          "n_column1"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native tree_sparse_distance_matrix.",
+      "argument_docs": {
+        "self": "first tree (matrix row sites)",
+        "other": "second tree (matrix column sites)",
+        "max_distance": "inclusive Euclidean distance cutoff",
+        "row": "one-based row subscripts in ascending order",
+        "used_row1": "required native extent",
+        "column": "one-based column subscripts in ascending order per row",
+        "used_column1": "required native extent",
+        "distance": "Euclidean distances, including explicit zeros",
+        "used_distance1": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "exact search site-pair distances evaluated",
+        "p": "Minkowski order (default 2)",
+        "has_p": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        },
+        "other": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "optional_scalars": {
+        "p": "has_p"
+      },
+      "required_optional_outputs": [
+        "visited"
+      ]
+    }
+  },
+  "argument_docs": {
+    "n_points1": "explicit buffer extent",
+    "n_points2": "explicit buffer extent",
+    "n_boxsize1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_indices1": "explicit buffer extent",
+    "n_distance21": "explicit buffer extent",
+    "n_distance1": "explicit buffer extent",
+    "n_pairs1": "explicit buffer extent",
+    "n_pairs2": "explicit buffer extent",
+    "n_row_ptr1": "explicit buffer extent",
+    "n_radii1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_weights_self1": "explicit buffer extent",
+    "n_weights_other1": "explicit buffer extent",
+    "n_row1": "explicit buffer extent",
+    "n_column1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_geometry_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_kdtree_generated.f90",
+    "header": "include/scifort_generated_spatial_kdtree.h",
+    "coverage": "bindings/cabi_config/spatial_kdtree_coverage.json",
+    "shape_documentation": "docs/spatial_kdtree_shapes.md"
+  }
+}

@@ -1,3 +1,24 @@
+## KD-tree and owned spatial geometry interfaces (2026-12-13)
+
+The generator configuration, generated C/Python interfaces, ownership conventions,
+Python conveniences and regression tests are original MIT code. No third-party
+implementation is imported. Calculations remain in `src/interpolate_kdtree.f90`,
+`src/spatial_convex_hull.f90`, `src/spatial_halfspace.f90` and
+`src/spatial_voronoi.f90`; their existing notices and numerical provenance remain
+authoritative. Source changes document constrained arguments and mark call chains
+recursive. Two validity functions gain explicit result names with unchanged
+expressions. The KD-tree incomplete-heap guard now returns its existing invalid
+status and empty indices instead of terminating the calling process. Other
+executable numerical statements are retained.
+
+Installed SciPy hull, halfspace and spherical-Voronoi classes are external test
+references. No SciPy implementation is copied. Independent tests use supporting
+plane equations, exact rectangle/cube geometry, circle arcs, direct Minkowski
+pair distances and weighted/bin counts. A whole-subtree count of 50,000 coincident
+sites yields 2,500,000,000, exercising native and C/Python int64 results beyond the
+default signed-integer range. Python KD-tree self comparisons rebuild an independent
+native owner from retained copied inputs rather than sharing raw handles.
+
 ## Exact-width integer result forwarding (2026-12-13)
 
 The generic integer argument/result transport and its regression fixtures are

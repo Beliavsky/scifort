@@ -37166,6 +37166,330 @@
           "n_value2": 0
         }
       }
+    },
+    "spatial_geometry_ownership": {
+      "manifests": [
+        "bindings/cabi_config/spatial_geometry_ownership.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {}
+    },
+    "spatial_hull": {
+      "manifests": [
+        "bindings/cabi_config/spatial_hull.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_points": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_vertices": {
+          "n_values1": 0
+        },
+        "get_simplices": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_neighbors": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_equations": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "hull"
+        },
+        "get_points": {
+          "self": "hull"
+        },
+        "get_vertices": {
+          "self": "hull"
+        },
+        "get_simplices": {
+          "self": "hull"
+        },
+        "get_neighbors": {
+          "self": "hull"
+        },
+        "get_equations": {
+          "self": "hull"
+        },
+        "get_area": {
+          "self": "hull"
+        },
+        "get_volume": {
+          "self": "hull"
+        },
+        "get_status": {
+          "self": "hull"
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "spatial_halfspace": {
+      "manifests": [
+        "bindings/cabi_config/spatial_halfspace.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_halfspaces": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_interior_point": {
+          "n_values1": 0
+        },
+        "get_intersections": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_dual_points": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_dual_facets": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_dual_vertices": {
+          "n_values1": 0
+        },
+        "get_dual_equations": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "halfspace"
+        },
+        "get_halfspaces": {
+          "self": "halfspace"
+        },
+        "get_interior_point": {
+          "self": "halfspace"
+        },
+        "get_intersections": {
+          "self": "halfspace"
+        },
+        "get_dual_points": {
+          "self": "halfspace"
+        },
+        "get_dual_facets": {
+          "self": "halfspace"
+        },
+        "get_dual_vertices": {
+          "self": "halfspace"
+        },
+        "get_dual_equations": {
+          "self": "halfspace"
+        },
+        "get_dual_area": {
+          "self": "halfspace"
+        },
+        "get_dual_volume": {
+          "self": "halfspace"
+        },
+        "get_status": {
+          "self": "halfspace"
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "spatial_voronoi": {
+      "manifests": [
+        "bindings/cabi_config/spatial_voronoi.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "region": {
+          "n_values1": 0
+        },
+        "calculate_areas": {
+          "n_values1": 0
+        },
+        "region_measures": {
+          "n_values1": 0
+        },
+        "get_points": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_vertices": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_center": {
+          "n_values1": 0
+        },
+        "get_simplices": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "get_region_offsets": {
+          "n_values1": 0
+        },
+        "get_region_vertices": {
+          "n_values1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "voronoi"
+        },
+        "region": {
+          "self": "voronoi"
+        },
+        "calculate_areas": {
+          "self": "voronoi"
+        },
+        "region_measures": {
+          "self": "voronoi"
+        },
+        "get_points": {
+          "self": "voronoi"
+        },
+        "get_vertices": {
+          "self": "voronoi"
+        },
+        "get_center": {
+          "self": "voronoi"
+        },
+        "get_radius": {
+          "self": "voronoi"
+        },
+        "get_simplices": {
+          "self": "voronoi"
+        },
+        "get_region_offsets": {
+          "self": "voronoi"
+        },
+        "get_region_vertices": {
+          "self": "voronoi"
+        },
+        "get_status": {
+          "self": "voronoi"
+        }
+      },
+      "dimension_defaults": {
+        "from_points": {
+          "n_center1": 0
+        }
+      }
+    },
+    "spatial_kdtree": {
+      "manifests": [
+        "bindings/cabi_config/spatial_kdtree.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "query": {
+          "n_indices1": 0,
+          "n_distance21": 0,
+          "n_distance1": 0
+        },
+        "query_indices": {
+          "n_indices1": 0
+        },
+        "query_squared": {
+          "n_indices1": 0,
+          "n_distance21": 0
+        },
+        "query_distances": {
+          "n_indices1": 0,
+          "n_distance1": 0
+        },
+        "query_ball_point": {
+          "n_indices1": 0
+        },
+        "query_pairs": {
+          "n_pairs1": 0,
+          "n_pairs2": 0
+        },
+        "query_ball_tree": {
+          "n_row_ptr1": 0,
+          "n_indices1": 0
+        },
+        "count_neighbors_radii": {
+          "n_values1": 0
+        },
+        "weighted_count_neighbors_radii": {
+          "n_values1": 0
+        },
+        "sparse_distance_matrix": {
+          "n_row1": 0,
+          "n_column1": 0,
+          "n_distance1": 0
+        }
+      },
+      "dimension_defaults": {
+        "from_points": {
+          "n_boxsize1": 0
+        },
+        "weighted_count_neighbors_scalar": {
+          "n_weights_self1": 0,
+          "n_weights_other1": 0
+        },
+        "weighted_count_neighbors_radii": {
+          "n_weights_self1": 0,
+          "n_weights_other1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "tree"
+        },
+        "get_dimensions": {
+          "self": "tree"
+        },
+        "get_size": {
+          "self": "tree"
+        },
+        "nearest": {
+          "self": "tree"
+        },
+        "query": {
+          "self": "tree"
+        },
+        "query_indices": {
+          "self": "tree"
+        },
+        "query_squared": {
+          "self": "tree"
+        },
+        "query_distances": {
+          "self": "tree"
+        },
+        "query_ball_point": {
+          "self": "tree"
+        },
+        "query_pairs": {
+          "self": "tree"
+        },
+        "query_ball_tree": {
+          "self": "tree"
+        },
+        "count_neighbors_scalar": {
+          "self": "tree"
+        },
+        "count_neighbors_radii": {
+          "self": "tree"
+        },
+        "weighted_count_neighbors_scalar": {
+          "self": "tree"
+        },
+        "weighted_count_neighbors_radii": {
+          "self": "tree"
+        },
+        "sparse_distance_matrix": {
+          "self": "tree"
+        }
+      }
     }
   },
   "reduction_facades": {

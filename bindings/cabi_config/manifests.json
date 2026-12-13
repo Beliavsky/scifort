@@ -679,5 +679,10 @@
   "spatial_symmetry.json",
   "spatial_hausdorff.json",
   "spatial_procrustes.json",
-  "spatial_slerp.json"
+  "spatial_slerp.json",
+  "spatial_geometry_ownership.json",
+  "spatial_hull.json",
+  "spatial_halfspace.json",
+  "spatial_voronoi.json",
+  "spatial_kdtree.json"
 ]

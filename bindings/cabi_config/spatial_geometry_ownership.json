@@ -1,0 +1,197 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_geometry_ownership.f90",
+  "module": "scifort_spatial_geometry_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_geometry_ownership",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_GEOMETRY_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_hull": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_hull": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_type_halfspace": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_halfspace": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_type_voronoi": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_voronoi": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_type_kdtree": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_kdtree": "Internal native ownership type; C uses opaque handles."
+  },
+  "subroutines": {
+    "hull_create": {
+      "symbol": "scifort_spatial_hull_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native hull values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "hull_destroy": {
+      "symbol": "scifort_spatial_hull_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native hull values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_hull",
+          "release_symbol": "scifort_spatial_hull_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "halfspace_create": {
+      "symbol": "scifort_spatial_halfspace_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native halfspace values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "halfspace_destroy": {
+      "symbol": "scifort_spatial_halfspace_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native halfspace values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_halfspace",
+          "release_symbol": "scifort_spatial_halfspace_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "voronoi_create": {
+      "symbol": "scifort_spatial_voronoi_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native voronoi values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "voronoi_destroy": {
+      "symbol": "scifort_spatial_voronoi_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native voronoi values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_voronoi",
+          "release_symbol": "scifort_spatial_voronoi_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "kdtree_create": {
+      "symbol": "scifort_spatial_kdtree_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native kdtree values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "kdtree_destroy": {
+      "symbol": "scifort_spatial_kdtree_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native kdtree values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_kdtree",
+          "release_symbol": "scifort_spatial_kdtree_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_geometry_ownership_generated.f90",
+    "header": "include/scifort_generated_spatial_geometry_ownership.h",
+    "coverage": "bindings/cabi_config/spatial_geometry_ownership_coverage.json",
+    "shape_documentation": "docs/spatial_geometry_ownership_shapes.md"
+  }
+}

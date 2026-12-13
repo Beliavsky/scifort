@@ -1,0 +1,836 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_kdtree.f90",
+  "native_module": "scifort_interpolate_kdtree",
+  "module": "scifort_spatial_kdtree_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_points",
+      "target": "kd_tree",
+      "description": "Forward native kd_tree_vector.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "boxsize": [
+          "n_boxsize1"
+        ]
+      },
+      "argument_docs": {
+        "points": "sites: (observations, coordinates)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "boxsize": "periodic box lengths per dimension; zero disables wrapping",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "kd_tree_vector",
+      "owned_result": {
+        "argument": "destination",
+        "type": "kdtree",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_points_scalar_box",
+      "target": "kd_tree",
+      "description": "Forward native kd_tree_scalar.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "argument_docs": {
+        "points": "sites: (observations, coordinates)",
+        "boxsize": "same periodic box length on each axis; 0 disables wrapping",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "kd_tree_scalar",
+      "owned_result": {
+        "argument": "destination",
+        "type": "kdtree",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native tree_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "index to validate",
+        "values": "native result",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "get_dimensions",
+      "target": "dimensions",
+      "description": "Forward native tree_dimensions.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "index to examine",
+        "values": "native result",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "get_size",
+      "target": "size",
+      "description": "Forward native tree_size.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "index to examine",
+        "values": "native result",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "nearest",
+      "target": "nearest",
+      "description": "Forward native tree_nearest.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "index to query",
+        "x": "position",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "exact point evaluations",
+        "p": "Minkowski order (default 2)",
+        "values": "native result"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "query",
+      "target": "query",
+      "description": "Forward native tree_query.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "distance2": [
+          "n_distance21"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "distance2": "squared selected Minkowski distances in nearest-first order",
+        "used_distance21": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)",
+        "distance": "unsquared Minkowski distances",
+        "used_distance1": "required native extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "indices": {
+          "sizes": [
+            "used_indices1"
+          ],
+          "allow_unallocated": false
+        },
+        "distance2": {
+          "sizes": [
+            "used_distance21"
+          ],
+          "allow_unallocated": false
+        },
+        "distance": {
+          "sizes": [
+            "used_distance1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "query_indices",
+      "target": "query",
+      "description": "Forward native tree_query.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)"
+      },
+      "omit_optional": {
+        "distance2": "Only indices are requested.",
+        "distance": "Only indices are requested."
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "indices": {
+          "sizes": [
+            "used_indices1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "query_squared",
+      "target": "query",
+      "description": "Forward native tree_query.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "distance2": [
+          "n_distance21"
+        ]
+      },
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "distance2": "squared selected Minkowski distances in nearest-first order",
+        "used_distance21": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)"
+      },
+      "omit_optional": {
+        "distance": "Unsquared distances are not requested."
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "indices": {
+          "sizes": [
+            "used_indices1"
+          ],
+          "allow_unallocated": false
+        },
+        "distance2": {
+          "sizes": [
+            "used_distance21"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "query_distances",
+      "target": "query",
+      "description": "Forward native tree_query.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "argument_docs": {
+        "self": "index to query",
+        "x": "coordinates (dimension)",
+        "indices": "original 1-based site indices in ascending distance order",
+        "used_indices1": "required native extent",
+        "k": "number of nearest sites (default 1)",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-distance computations",
+        "p": "Minkowski order (default 2, may be +infinity)",
+        "distance": "unsquared Minkowski distances",
+        "used_distance1": "required native extent"
+      },
+      "omit_optional": {
+        "distance2": "Squared distances are not requested."
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "indices": {
+          "sizes": [
+            "used_indices1"
+          ],
+          "allow_unallocated": false
+        },
+        "distance": {
+          "sizes": [
+            "used_distance1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "query_ball_point",
+      "target": "query_ball_point",
+      "description": "Forward native tree_radius.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "self": "index to query",
+        "x": "position",
+        "radius": "finite nonnegative search radius",
+        "indices": "indices of sites within closed ball, ascending input order",
+        "used_indices1": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual site distances evaluated",
+        "p": "Minkowski order (default 2)"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "indices": {
+          "sizes": [
+            "used_indices1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "query_pairs",
+      "target": "query_pairs",
+      "description": "Forward native tree_query_pairs.",
+      "shapes": {
+        "pairs": [
+          "n_pairs1",
+          "n_pairs2"
+        ]
+      },
+      "argument_docs": {
+        "self": "tree to search for unordered site pairs",
+        "radius": "nonnegative inclusive Euclidean distance",
+        "pairs": "1-based i<j, lexicographic order",
+        "used_pairs1": "required native extent",
+        "used_pairs2": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "number of exact site-pair distances evaluated",
+        "p": "Minkowski order (default 2)"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "pairs": {
+          "sizes": [
+            "used_pairs1",
+            "used_pairs2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "query_ball_tree",
+      "target": "query_ball_tree",
+      "description": "Forward native tree_query_ball_tree.",
+      "shapes": {
+        "row_ptr": [
+          "n_row_ptr1"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source tree, one output row per source site",
+        "other": "destination tree, column site indices",
+        "radius": "nonnegative inclusive Euclidean distance",
+        "row_ptr": "one-based CSR starts; length nsource+1",
+        "used_row_ptr1": "required native extent",
+        "indices": "1-based destination indices, sorted within rows",
+        "used_indices1": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual exact site-to-site distance evaluations",
+        "p": "Minkowski order (default 2)"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        },
+        "other": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "row_ptr": {
+          "sizes": [
+            "used_row_ptr1"
+          ],
+          "allow_unallocated": false
+        },
+        "indices": {
+          "sizes": [
+            "used_indices1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "count_neighbors_scalar",
+      "target": "count_neighbors",
+      "description": "Forward native tree_count_neighbors.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "first tree (ordered pair source)",
+        "other": "second tree (ordered pair destination)",
+        "radius": "nonnegative inclusive Euclidean distance",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual evaluated site-to-site distances",
+        "p": "Minkowski order (default 2)",
+        "values": "native result"
+      },
+      "specific": "count_neighbors_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        },
+        "other": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_integer_kind": {
+        "module": "iso_fortran_env",
+        "kind": "int64",
+        "bits": 64
+      }
+    },
+    {
+      "name": "count_neighbors_radii",
+      "target": "count_neighbors",
+      "description": "Forward native tree_count_neighbors_radii.",
+      "shapes": {
+        "radii": [
+          "n_radii1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source tree",
+        "other": "destination tree",
+        "radii": "radius thresholds, any order if cumulative",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual point-distance evaluations",
+        "p": "Minkowski order (default 2)",
+        "cumulative": "true cumulative, false disjoint bins",
+        "values": "native result",
+        "used_values1": "required native extent"
+      },
+      "specific": "count_neighbors_radii",
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        },
+        "other": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "result_integer_kind": {
+        "module": "iso_fortran_env",
+        "kind": "int64",
+        "bits": 64
+      }
+    },
+    {
+      "name": "weighted_count_neighbors_scalar",
+      "target": "weighted_count_neighbors",
+      "description": "Forward native tree_weighted_count_neighbors.",
+      "shapes": {
+        "weights_self": [
+          "n_weights_self1"
+        ],
+        "weights_other": [
+          "n_weights_other1"
+        ]
+      },
+      "argument_docs": {
+        "self": "first tree",
+        "other": "second tree",
+        "radius": "scalar radius threshold",
+        "weights_self": "source site weights",
+        "weights_other": "destination site weights",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "exact point-distance evaluations",
+        "p": "Minkowski order",
+        "values": "native result"
+      },
+      "specific": "weighted_count_neighbors_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        },
+        "other": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "weighted_count_neighbors_radii",
+      "target": "weighted_count_neighbors",
+      "description": "Forward native tree_weighted_count_neighbors_radii.",
+      "shapes": {
+        "radii": [
+          "n_radii1"
+        ],
+        "weights_self": [
+          "n_weights_self1"
+        ],
+        "weights_other": [
+          "n_weights_other1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source tree",
+        "other": "destination tree",
+        "radii": "threshold radii",
+        "weights_self": "source site weights",
+        "weights_other": "destination site weights",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "actual point-distance evaluations",
+        "p": "Minkowski order",
+        "cumulative": "false for disjoint bins",
+        "values": "native result",
+        "used_values1": "required native extent"
+      },
+      "specific": "weighted_count_neighbors_radii",
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        },
+        "other": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "sparse_distance_matrix",
+      "target": "sparse_distance_matrix",
+      "description": "Forward native tree_sparse_distance_matrix.",
+      "shapes": {
+        "row": [
+          "n_row1"
+        ],
+        "column": [
+          "n_column1"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "argument_docs": {
+        "self": "first tree (matrix row sites)",
+        "other": "second tree (matrix column sites)",
+        "max_distance": "inclusive Euclidean distance cutoff",
+        "row": "one-based row subscripts in ascending order",
+        "used_row1": "required native extent",
+        "column": "one-based column subscripts in ascending order per row",
+        "used_column1": "required native extent",
+        "distance": "Euclidean distances, including explicit zeros",
+        "used_distance1": "required native extent",
+        "status": "zero success; native invalid request 1; allocation 8; transport/capacity 9",
+        "visited": "exact search site-pair distances evaluated",
+        "p": "Minkowski order (default 2)"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "kdtree",
+          "access": "read"
+        },
+        "other": {
+          "type": "kdtree",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "row": {
+          "sizes": [
+            "used_row1"
+          ],
+          "allow_unallocated": false
+        },
+        "column": {
+          "sizes": [
+            "used_column1"
+          ],
+          "allow_unallocated": false
+        },
+        "distance": {
+          "sizes": [
+            "used_distance1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spatial_kdtree_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_geometry_ownership.json"
+}
