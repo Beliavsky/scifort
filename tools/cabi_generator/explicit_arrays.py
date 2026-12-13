@@ -1178,10 +1178,17 @@ def emit(entry, index, config):
             ' * Optional-output flags: 0 absent, 1 present; other values return invalid status unchanged.',
             ' * Output buffers remain valid/full-sized when absent and are never accessed in that case.',
             ' * Optional outputs publish only on native success; absence and failure preserve caller buffers.']
-    if entry.get('text_inputs'):record['text_inputs']=entry['text_inputs']
+    if entry.get('text_inputs'):
+        record['text_inputs']=entry['text_inputs']
+        header[-3:-3] = [
+            ' * Text inputs use printable ASCII bytes with explicit lengths; exclude the NUL terminator.',
+            ' * Invalid text lengths or bytes return invalid status without native execution or output writes.']
     if entry.get('character_inputs'):
         record['character_inputs']=entry['character_inputs']
-        header[-3:-3] = [' * Character inputs use reviewed integer enums; no character buffers cross the ABI.',
+        enum_note = (' * Enum character inputs use reviewed integer codes; text inputs use separate byte buffers.'
+                     if entry.get('text_inputs') else
+                     ' * Character inputs use reviewed integer enums; no character buffers cross the ABI.')
+        header[-3:-3] = [enum_note,
                         ' * Unknown enum values return invalid status without native execution or output writes.']
     if entry.get('optional_scalars'):
         record['optional_scalars']=entry['optional_scalars']

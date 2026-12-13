@@ -52,6 +52,10 @@ class TextInputTests(unittest.TestCase):
         self.emit()
 
     def test_metadata_and_rejections(self):
+        header = '\n'.join(text for path, text in generate.generate(self.config,self.root).items()
+                           if path.suffix=='.h')
+        self.assertIn('printable ASCII bytes with explicit lengths', header)
+        self.assertIn('exclude the NUL terminator', header)
         baseline=copy.deepcopy(self.bridge)
         for rule in ({},dict(encoding='utf8',minimum_length=0,maximum_length=32,allocation_status=8),
                      dict(encoding='ascii',minimum_length=-1,maximum_length=32,allocation_status=8),
