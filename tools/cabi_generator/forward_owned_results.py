@@ -151,6 +151,7 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
     if (objects['mutable'] and not commit_inputs) or any(a['intent'] != 'in' and a['name'] != config['status_argument']
                                  and not a.get('_owned_side_output')
                                  and not a.get('_capacity_output')
+                                 and not a.get('_native_completion_output')
                                  for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
     finish = completion_lines(policy['completion'],label,tree,config,root,types)

@@ -1,3 +1,11 @@
+## Usable owned-result completion transport (2026-12-13)
+
+The generic owned-result/native-completion protocol and its assignment-only test
+fixtures are original MIT code. No external numerical implementation is imported.
+Consumers explicitly configure eligible completion codes; the generator contains
+no project-specific numerical status policy. Existing object validation, capacity
+checks and transactional publication remain authoritative.
+
 ## KD-tree and owned spatial geometry interfaces (2026-12-13)
 
 The generator configuration, generated C/Python interfaces, ownership conventions,

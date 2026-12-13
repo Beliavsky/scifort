@@ -1,3 +1,12 @@
+## 2026-12-13 - Usable owned results with separate native completion codes
+
+- Allow reviewed native completion codes alongside owned function results,
+  retaining both call-level and native status information.
+- Require valid returned objects and all capacities before publication; retain
+  existing owners on unaccepted native errors, invalid values or short buffers.
+- Check ordinary and nonzero completed states in checked/optimized C11/C++11/
+  Python clients, with existing owned-result and capacity regressions.
+
 ## 2026-12-13 - Generated KD-tree and owned geometry interfaces
 
 - Generate 61 C/Python entries for four owning types, both KD-tree constructors,

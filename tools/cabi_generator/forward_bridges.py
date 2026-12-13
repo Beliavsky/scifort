@@ -333,7 +333,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         output=generate.identifier(completion['argument'])
         if output.startswith('fb_') or output in {a['name'] for a in args}:
             raise ValueError('native status output must name a new bridge argument')
-        args.append(dict(name=output,type='integer',rank=0,shape='',intent='out',optional=False,attributes=['intent(out)']))
+        args.append(dict(name=output,type='integer',rank=0,shape='',intent='out',optional=False,
+                         attributes=['intent(out)'],_native_completion_output=True))
     function=isinstance(node,F.Function_Subprogram)
     result=None
     result_capacity=None
@@ -343,7 +344,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if 'owned_result' in entry:
         if (not function or callbacks['adapters']
                 or any(k in entry for k in ('result_record','result_argument','character_result',
-                    'object_status','native_status_output','output_record'))):
+                    'object_status','output_record'))):
             raise ValueError('owned_result needs a function without another result/completion protocol')
     if 'result_integer_kind' in entry and (not function or any(k in entry for k in
             ('owned_result','result_record','character_result'))):

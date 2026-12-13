@@ -1,5 +1,28 @@
 # C ABI generator prototype
 
+## Owned usable results with native completion codes
+
+An `owned_result` function with an ordinary native status output may also use:
+
+```json
+"native_status_output": {"argument": "native_code", "completed": [0, 3]}
+```
+
+The consumer must review every completed code against the native contract.
+The example does not establish a generic meaning for code 3. The bridge records
+the native code separately and treats only the configured completed codes as
+eligible for publication. The owned-result validity/completion method and every
+side-buffer capacity still have to succeed before replacing the destination or
+transactional inputs. Unaccepted native codes, invalid returned values and short
+capacities preserve existing owners. The call-level status remains independent
+of the recorded native code. Completion metadata is usable only after native
+execution; it is not initialized by rejected transport calls.
+
+`test_owned_completion_codes.py` checks accepted nonzero results, ordinary success,
+unaccepted errors, invalid returned values, missing allocations and short side
+capacities with checked/optimized C11/C++11/Python clients. No project-specific
+status convention is embedded in the generator.
+
 ## Exact-width integer function results and arrays
 
 Forwarding `integer_kinds` policies support required 32/64-bit scalar arguments
