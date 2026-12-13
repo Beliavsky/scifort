@@ -73,10 +73,12 @@ class ForwardIntegerResultTests(unittest.TestCase):
                 self.config['argument_docs'].update({d:'result capacity extent' for d in dims})
                 dimensions[name]={d:0 for d in dims}
         names.append('copy_array')
-        bodies+=['recursive subroutine copy_array(x,y,status)',
+        bodies+=['recursive subroutine copy_array(x,y,status,unused)',
             'integer(int64),intent(in)::x(:,:)',
             'integer(int64),allocatable,intent(out)::y(:,:)',
-            'integer,intent(out)::status','y=x','status=0','end subroutine']
+            'integer(int64),allocatable,intent(out),optional::unused(:)',
+            'integer,intent(out)::status','y=x','status=0',
+            'if(present(unused))status=7','end subroutine']
         rule=dict(module='iso_fortran_env',kind='int64',bits=64)
         docs=dict(x='exact signed input matrix',y='copied exact signed matrix',
                   used1='required rows',used2='required columns',status='completion')
@@ -84,6 +86,7 @@ class ForwardIntegerResultTests(unittest.TestCase):
         self.bridge['entries'].append(dict(name='copy_array',target='copy_array',
             description='Copy an exact integer matrix.',argument_docs=docs,shapes=shapes,
             integer_kinds=dict(x=rule,y=rule),
+            omit_optional=dict(unused='This allocated side result is not requested.'),
             output_capacity=dict(y=dict(sizes=['used1','used2'],allow_unallocated=False))))
         self.config['subroutines']['copy_array']=dict(symbol='example_copy_array',
             dimensions=[dict(name=d,minimum=0) for d in ('n','m','cap1','cap2')],
@@ -109,6 +112,9 @@ class ForwardIntegerResultTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.emit()
         self.bridge=copy.deepcopy(baseline)
         self.bridge['entries'][-1]['result_integer_kind']=dict(module='iso_fortran_env',kind='int64',bits=64)
+        with self.assertRaises(ValueError):self.emit()
+        self.bridge=copy.deepcopy(baseline)
+        self.bridge['entries'][-1]['omit_optional']=dict(y='Required outputs cannot be omitted.')
         with self.assertRaises(ValueError):self.emit()
         self.bridge=baseline;self.emit()
 

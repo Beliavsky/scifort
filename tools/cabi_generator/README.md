@@ -4914,3 +4914,11 @@ outputs cannot be omitted. This supports values both with and without index
 arrays without allocating unnecessary results. `test_owned_result_capacities.py`
 checks native/completion failure precedence, missing allocation, insufficient
 capacity, omission and strict C11/C++11/Python calls in both profiles.
+
+The same reviewed omission rule applies to optional allocated numeric output
+arrays in ordinary `output_capacity` or `result_capacity` procedures. Each omitted
+array needs an explicit `omit_optional` reason; required outputs and status cannot
+be omitted. This preserves native `present`-dependent computation paths when
+only selected side results are requested. The integer forwarding fixture checks
+that an omitted optional allocation is actually absent in compiled C/Python calls
+and that omitting a required allocation is rejected.

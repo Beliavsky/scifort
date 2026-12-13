@@ -166,13 +166,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     for arg in args:
         if arg['name'] not in omitted:continue
         comment(omitted[arg['name']])
-        side_output=(any(k in entry for k in ('owned_array_output','owned_result'))
+        side_output=(any(k in entry for k in ('owned_array_output','owned_result',
+                                            'output_capacity','result_capacity'))
                      and 'intent(out)' in arg['attributes']
                      and 'allocatable' in arg['attributes'] and arg['rank']>0
                      and arg['type'].startswith(('real','complex','integer','logical')))
         if (not arg['optional'] or not ('intent(in)' in arg['attributes']
                 or arg.get('_procedure') or side_output) or arg['name']==config['status_argument']):
-            raise ValueError('only optional inputs or reviewed owned-array side outputs can be omitted')
+            raise ValueError('only optional inputs or reviewed allocated side outputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
     if 'owned_result' in entry:
         args=forward_owned_results.side_outputs(entry['owned_result'],args,node,config)

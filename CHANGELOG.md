@@ -4,6 +4,8 @@
   including typed-prefix declarations, without narrowing or floating conversion.
 - Permit reviewed required integer array arguments and allocated side outputs;
   retain native kind identity, C width assertions and caller capacity checks.
+- Permit explicit omission of optional allocated numeric side outputs in ordinary
+  capacity procedures while retaining required-output validation.
 - Check signed endpoints, ranks through fifteen, empty/short capacities, native
   failures and C11/C++11/Python transport in checked and optimized builds.
 
