@@ -162,8 +162,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     for arg in args:
         if arg['name'] not in omitted:continue
         comment(omitted[arg['name']])
-        if not arg['optional'] or ('intent(in)' not in arg['attributes'] and not arg.get('_procedure')) or arg['name']==config['status_argument']:
-            raise ValueError('only native optional data/procedure inputs can be omitted')
+        side_output=('owned_array_output' in entry and 'intent(out)' in arg['attributes']
+                     and 'allocatable' in arg['attributes'] and arg['rank']>0
+                     and arg['type'].startswith(('real','complex','integer','logical')))
+        if (not arg['optional'] or not ('intent(in)' in arg['attributes']
+                or arg.get('_procedure') or side_output) or arg['name']==config['status_argument']):
+            raise ValueError('only optional inputs or reviewed owned-array side outputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
     if 'owned_result' in entry:
         args=forward_owned_results.side_outputs(entry['owned_result'],args,node,config)
@@ -186,11 +190,11 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     owned_array_output=None
     if 'owned_array_output' in entry:
         if any(k in entry for k in ('callback_adapters','rank_dispatch','result_record','result_argument',
-                'result_capacity','owned_result','output_record','output_capacity','allocatable_outputs',
+                'result_capacity','owned_result','output_record','allocatable_outputs',
                 'native_status_output','object_status')):
             raise ValueError('owned_array_output cannot combine other result/callback/dispatch protocols')
         owned_array_output=forward_owned_array_output.prepare(entry['owned_array_output'],args,node,
-            tree,config,owned_types or {},objects)
+            tree,config,owned_types or {},objects,side_outputs=entry.get('output_capacity',{}))
     capacity=dict(declarations=[],initial=[],finish=[],actuals={})
     if 'output_capacity' in entry:
         if not isinstance(entry['output_capacity'],dict):
@@ -258,7 +262,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if len(set(shape_names))!=len(shape_names):raise ValueError('dispatch shape arguments must be distinct')
         if set(shape_names)&{a['name'] for a in args}:raise ValueError('dispatch shape names must be new arguments')
         if config['status_argument'] in shape_names:raise ValueError('dispatch shapes must not shadow status')
-        if isinstance(node,F.Function_Subprogram):raise ValueError('rank_dispatch currently requires a subroutine')
+        if isinstance(node,F.Function_Subprogram):
+            varying=[a for a in args if a.get('assumed_rank')]
+            if (callbacks['adapters'] or not any(k in entry for k in ('owned_result','result_capacity'))
+                    or len(varying)!=1 or varying[0]['optional']
+                    or 'intent(in)' not in varying[0]['attributes']
+                    or any(k in dispatch for k in ('optional_arrays','fixed_ranks',
+                        'independent_arrays','coupled_arrays','rank_offsets'))):
+                raise ValueError('function rank dispatch requires one required input and reviewed owned/capacity result')
         if 'optional_arrays' in dispatch or 'fixed_ranks' in dispatch or 'optional_array_limit' in dispatch:
             dispatch_optional,dispatch_fixed=forward_dispatch.prepare(dispatch,args)
         dispatch_independent=forward_independent_ranks.prepare(dispatch,args)
@@ -323,7 +334,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     character_result=None
     owned_result=None
     if 'owned_result' in entry:
-        if (not function or callbacks['adapters'] or dispatch
+        if (not function or callbacks['adapters']
                 or any(k in entry for k in ('result_record','result_argument','character_result',
                     'object_status','native_status_output','output_record'))):
             raise ValueError('owned_result needs a function without another result/completion protocol')
@@ -463,13 +474,16 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
     if record:lines+=record['declarations']
+    result_initial=[]
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
-        lines+=['        '+result['name']+('=.false.' if result['type']=='logical' else '=0')]
+        result_initial=['        '+result['name']+('=.false.' if result['type']=='logical' else '=0')]
+        if not dispatch:lines+=result_initial
     initial=list(capacity['initial'])
     if owned_array_output:initial+=owned_array_output['initial']
     if result_capacity:initial+=result_capacity['initial']
+    if dispatch:initial=result_initial+initial
     if character_result:initial+=['        '+result['name']+'=0']
     if completion:initial+=['        '+completion['argument']+'=-1']
     for n,reason in initialized.items():
@@ -627,8 +641,16 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if owned_result:
         if native_status:lines+=['        if ('+status+'/=0) return']
         lines+=owned_result
-    if not joint_capacity:lines+=capacity['finish']
-    if owned_array_output:lines+=owned_array_output['finish']
+    joint_owned_capacity=owned_array_output is not None and bool(capacity['actuals'])
+    if joint_owned_capacity:
+        lines+=['        if ('+status+'/=0) return',
+                '        '+status+'='+str(config['invalid_status']),
+                *owned_array_output['metadata'],*capacity['metadata'],
+                *owned_array_output['checks'],*capacity['checks'],
+                *owned_array_output['stage'],*capacity['copies']]
+    else:
+        if not joint_capacity:lines+=capacity['finish']
+        if owned_array_output:lines+=owned_array_output['finish']
     if objects['commit']:
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
                 '        end if']

@@ -15989,3 +15989,12 @@ Tests use installed SciPy rotation/alignment operations and direct native grid
 regressions as external references. Homogeneous-matrix multiplication, inversion
 and weighted translations provide independent test references for rigid
 transforms. No numerical algorithm is copied into the Python convenience layer.
+
+## Runtime-rank functions and joint owned-array capacities (2026-12-13)
+
+The generator dispatch/completion composition, side-output omission review and
+joint result-capacity staging are original MIT transport implementation code.
+Synthetic fixtures use sums, doubled flat arrays and counter values to verify
+ranks, layout and transactional behavior; no upstream numerical implementation
+is imported. Project numerical operations and shape policies remain in consuming
+provider/configuration layers.

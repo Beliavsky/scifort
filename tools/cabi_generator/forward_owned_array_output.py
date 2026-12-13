@@ -7,7 +7,7 @@ import discover
 import generate
 
 
-def prepare(policy,args,node,tree,config,types,objects):
+def prepare(policy,args,node,tree,config,types,objects,side_outputs=()):
     if (not isinstance(policy,dict) or set(policy)!={'argument','type','size'}
             or not isinstance(policy['type'],str) or policy['type'] not in types):
         raise ValueError('owned_array_output requires argument/type/size and a reviewed value type')
@@ -23,7 +23,8 @@ def prepare(policy,args,node,tree,config,types,objects):
             or info['shape'].replace(' ','')!=':'
             or set(info['attributes'])!={'intent(out)','allocatable'}):
         raise ValueError('owned array output requires a required allocated rank-one native value array')
-    if any('intent(out)' in a['attributes'] and a['name'] not in (name,config['status_argument']) for a in args):
+    if any('intent(out)' in a['attributes'] and a['name'] not in (name,config['status_argument'])
+           and a['name'] not in side_outputs for a in args):
         raise ValueError('owned array output cannot combine ordinary native output arguments')
     spec=types[policy['type']];owner=spec['policy']
     module=next(m for m in walk(tree,F.Module) if str(m.content[0].items[1]).lower()==config['native_module'])
@@ -61,13 +62,17 @@ def prepare(policy,args,node,tree,config,types,objects):
         '        end do']
     info.update(type='type(c_ptr)',intent='in',attributes=['intent(in)'],optional=False,_owned_array=True)
     args.append(dict(name=used,type='integer',rank=0,shape='',intent='out',attributes=['intent(out)'],optional=False))
-    finish=['        if ('+status+'/=0) return','        '+status+'='+invalid,
-        '        if (.not.allocated('+native+')) return',
+    metadata=['        if (.not.allocated('+native+')) return',
         '        if (size('+native+',kind=fb_owned_array_size_kind)>'+
         'int(huge('+used+'),fb_owned_array_size_kind)) return',
-        '        '+used+'=size('+native+')','        if (size('+name+')<'+used+') return',
-        '        '+status+'='+failed,'        allocate('+trials+'('+used+'),stat='+allocation+')',
+        '        '+used+'=size('+native+')']
+    bounds=['        if (size('+name+')<'+used+') return']
+    stage=['        '+status+'='+failed,'        allocate('+trials+'('+used+'),stat='+allocation+')',
         '        if ('+allocation+'/=0) return','        do '+i+'=1,'+used,
         '            allocate('+trials+'('+i+')%value,source='+native+'('+i+'),stat='+allocation+')',
         '            if ('+allocation+'/=0) return','        end do','        '+status+'=0']
-    return dict(initial=['        '+used+'=0'],finish=finish)
+    finish=['        if ('+status+'/=0) return','        '+status+'='+invalid,
+            *metadata,*bounds,*stage]
+    # Keep the established no-side-output path byte-for-byte unchanged.
+    return dict(initial=['        '+used+'=0'],finish=finish,
+                metadata=metadata,checks=bounds,stage=stage)

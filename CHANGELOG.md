@@ -1,3 +1,13 @@
+## 2026-12-13 - Generated runtime-rank function and joint owned-array protocols
+
+- Dispatch required arbitrary-rank function inputs into owned or capacity-checked
+  results, retaining one stable flat-buffer C signature per operation.
+- Check owned result-slot and numeric side-output capacities together before
+  committing native values or transactional inputs.
+- Permit reviewed omission of optional allocated side outputs for owned arrays.
+- Compile every input rank 1..15, malformed shapes, rollback and strict
+  checked/optimized C11/C++11/Python clients in focused regressions.
+
 ## 2026-12-13 - Generated transform grids, vector alignment and owned rigid objects
 
 - Expose all 24 rotation-grid and 28 rigid-grid native overloads, including both

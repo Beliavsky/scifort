@@ -4815,3 +4815,33 @@ Rank-one policies retain their existing signatures and omit `shape_argument`.
 `test_forward_object_grids.py` compiles rank-two and rank-fifteen providers,
 checks column-major order, zero extents, overflow/mismatched shapes and strict
 C11/C++11/Python clients in both build profiles.
+
+## Runtime-rank native function results
+
+`rank_dispatch` can forward a native function when it has exactly one required
+assumed-rank input and either `owned_result` or `result_capacity` is explicitly
+reviewed. Its flat C input and separate integer shape vector retain one stable
+symbol across the configured rank range. The generator reconstructs native
+rank-specific views inside Fortran and assigns the native result through the
+existing completion/capacity protocol. Optional scalar inputs are preserved.
+Independent/coupled rank groups, offsets and optional runtime arrays remain
+excluded for functions; the established subroutine protocols are unchanged.
+Allocated numeric side outputs use `output_capacity`, with joint metadata and
+capacity checks before result copies. `test_forward_rank_functions.py` compiles
+both owned and allocated-result functions at every rank 1..15, checks malformed
+and overflowing shapes, failure rollback, and strict C11/C++11/Python callers.
+
+## Owned array results with numeric side outputs
+
+`owned_array_output` can combine with `output_capacity` for reviewed allocated
+numeric side arrays. Native status is checked first; all slot and numeric
+capacities are checked together, and every native value is staged before any
+owned slot or transactional input is replaced. Numeric output buffers remain
+unreadable on error. Required-count metadata can report insufficient capacities.
+Optional allocated numeric side outputs may instead be explicitly absent via
+`omit_optional` with a reviewed reason. This omission does not apply to required
+outputs or arbitrary ordinary output buffers. Separate entries can expose an
+orientation-only path and a path with derivatives without forcing extra native
+calculations on the former. `test_forward_owned_joint_outputs.py` checks mixed
+capacity failures, missing native allocations, empty arrays, native error,
+rollback and checked/optimized strict C11/C++11/Python clients.
