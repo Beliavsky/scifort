@@ -41,6 +41,7 @@ import forward_object_arrays
 import forward_integer_kinds
 import forward_owned_array_output
 import forward_text_inputs
+import forward_automatic_results
 
 
 def comment(value):
@@ -109,7 +110,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind','automatic_result'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -398,9 +399,11 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             result=dict(result,type='integer')
         if result and set(result['attributes'])-{'allocatable'}:
             raise ValueError('function results may only use allocatable ownership')
+        if 'automatic_result' in entry:
+            forward_automatic_results.prepare(entry['automatic_result'],result,args,entry)
         if result and result['rank'] and (result['shape'].replace(' ','')!=','.join(':' for _ in range(result['rank']))
                                or 'allocatable' not in result['attributes']):
-            if result['attributes'] or fixed_extents(result) is None:
+            if result['attributes'] or (fixed_extents(result) is None and 'automatic_result' not in entry):
                 raise ValueError('array results need allocated assumed shape or literal explicit extents')
         if result:
             output=generate.identifier(entry.get('result_argument','value'))
@@ -417,7 +420,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 args.extend(selected[1:])
             result=dict(result,name=output,intent='out',optional=False,attributes=['intent(out)'])
             args.append(result)
-    elif 'result_argument' in entry or 'result_record' in entry:
+    elif 'result_argument' in entry or 'result_record' in entry or 'automatic_result' in entry:
         raise ValueError('result policies are function-only')
     if 'result_capacity' in entry and result_capacity is None:
         raise ValueError('result_capacity requires an allocated numeric array function result')

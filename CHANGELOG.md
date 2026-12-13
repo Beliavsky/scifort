@@ -1,3 +1,12 @@
+## 2026-12-13 - Reviewed automatic array-result forwarding
+
+- Add opt-in forwarding for numeric vector results declared with exactly
+  `size(required_input_vector)`, preserving the native procedure and using the
+  same reviewed input/output extent at the C boundary.
+- Reject unsupported expressions, optional source vectors, mismatched reviewed
+  dimensions and competing capacity policies. Add checked/optimized native,
+  C11/C++11 and Python regressions for real/complex results and error paths.
+
 ## 2026-12-13 - Generated scattered interpolation and triangulation interfaces
 
 - Add 63 generated C/Python entry points: real/complex nearest, linear and

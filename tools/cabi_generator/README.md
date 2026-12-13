@@ -1,5 +1,31 @@
 # C ABI generator prototype
 
+## Reviewed input-sized automatic function results
+
+A forwarding entry can review a numeric rank-one result declared with exactly
+`size(x)` for a required numeric input vector `x`:
+
+```json
+"result_argument": "values",
+"automatic_result": {"argument": "x"},
+"shapes": {"x": ["n"], "values": ["n"]}
+```
+
+The result has no ownership attributes; `x` must be a required rank-one
+assumed-shape numeric `intent(in)` array without pointer/allocatable attributes.
+The input and result use the same reviewed dimension. Optional vectors, arbitrary
+expressions, higher ranks and a simultaneous `result_capacity` are rejected.
+Existing automatic results remain rejected unless this policy is present.
+
+The bridge assigns the native result to a private allocatable temporary, checks
+its shape and copies it into the output. No native declaration is rewritten and
+no Fortran descriptor crosses C. Empty inputs/results are permitted. Ordinary
+result initialization and native-status propagation remain in effect; this is
+an exact-size protocol, distinct from allocated-result capacity queries.
+`test_forward_automatic_results.py` checks policy rejection, native shape errors,
+real/complex results, empty/strided/endian inputs and native failures with
+checked/optimized Fortran and strict C11/C++11/Python clients.
+
 Optional callback adapters capture the supplied procedure in an
 explicitly typed, call-local procedure pointer before invoking it from an internal
 procedure. This preserves the callback interface on gfortran 16, including real
