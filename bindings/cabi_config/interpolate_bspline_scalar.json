@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_bspline_scalar_bridge.f90",
+  "module": "scifort_interpolate_bspline_scalar_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_bspline_scalar",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_BSPLINE_SCALAR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_bspline_scalar_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_valid.",
+      "argument_docs": {
+        "self": "spline to validate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_bspline_scalar_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_knots.",
+      "argument_docs": {
+        "self": "spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_bspline_scalar_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_coefficients.",
+      "argument_docs": {
+        "self": "spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      }
+    },
+    "degree": {
+      "symbol": "scifort_interpolate_bspline_scalar_degree",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_degree.",
+      "argument_docs": {
+        "self": "spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "integrate": {
+      "symbol": "scifort_interpolate_bspline_scalar_integrate",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_integrate.",
+      "argument_docs": {
+        "self": "spline",
+        "a": "integration lower limit",
+        "b": "integration upper limit",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "insert_knot": {
+      "symbol": "scifort_interpolate_bspline_scalar_insert_knot",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_insert_knot.",
+      "argument_docs": {
+        "self": "original spline",
+        "x": "new knot within the base interval",
+        "m": "number of insertions, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_m": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "m": "has_m"
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_bspline_scalar_evaluate_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_eval_scalar.",
+      "argument_docs": {
+        "self": "spline",
+        "x": "evaluation point",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "evaluate_vector": {
+      "symbol": "scifort_interpolate_bspline_scalar_evaluate_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_eval_vector.",
+      "argument_docs": {
+        "self": "spline",
+        "x": "query coordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      }
+    },
+    "derivative_values_scalar": {
+      "symbol": "scifort_interpolate_bspline_scalar_derivative_values_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_deriv_scalar.",
+      "argument_docs": {
+        "self": "spline",
+        "x": "evaluation point",
+        "nu": "derivative order, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "derivative_values_vector": {
+      "symbol": "scifort_interpolate_bspline_scalar_derivative_values_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_deriv_vector.",
+      "argument_docs": {
+        "self": "spline",
+        "x": "query coordinates",
+        "nu": "derivative order",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "derivative_spline": {
+      "symbol": "scifort_interpolate_bspline_scalar_derivative_spline",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_derivative_spline.",
+      "argument_docs": {
+        "self": "spline to differentiate",
+        "nu": "nonnegative derivative order, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "antiderivative": {
+      "symbol": "scifort_interpolate_bspline_scalar_antiderivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native spline_antiderivative.",
+      "argument_docs": {
+        "self": "spline to integrate",
+        "nu": "positive integral count (default 1)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bspline_scalar",
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_bspline_scalar_generated.f90",
+    "header": "include/scifort_generated_interpolate_bspline_scalar.h",
+    "coverage": "bindings/cabi_config/interpolate_bspline_scalar_coverage.json",
+    "shape_documentation": "docs/interpolate_bspline_scalar_shapes.md"
+  }
+}

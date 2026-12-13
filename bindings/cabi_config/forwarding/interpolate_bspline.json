@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_bspline.f90",
+  "native_module": "scifort_interpolate_bspline",
+  "module": "scifort_interpolate_bspline_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_coefficients_scalar",
+      "target": "bspline",
+      "description": "Forward native create_bspline.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "c": [
+          "n_c1"
+        ]
+      },
+      "argument_docs": {
+        "t": "finite nondecreasing knots with positive base span",
+        "c": "first n coefficients must be finite",
+        "k": "polynomial degree, nonnegative",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extend endpoint polynomial pieces (default true)",
+        "periodic": "periodically wrap queries instead (default false)",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_bspline",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_coefficients_channels",
+      "target": "bspline",
+      "description": "Forward native create_bspline_array.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "c": [
+          "n_c1",
+          "n_c2"
+        ]
+      },
+      "argument_docs": {
+        "t": "finite nondecreasing knots with positive base span",
+        "c": "first n coefficients must be finite",
+        "k": "polynomial degree",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "allow endpoint extrapolation",
+        "periodic": "periodic evaluation",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_bspline_array",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "make_interp_spline_scalar",
+      "target": "make_interp_spline",
+      "description": "Forward native make_interp_spline_scalar.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "knots": [
+          "n_knots1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing sample positions",
+        "y": "finite sampled ordinates",
+        "k": "spline polynomial degree, default 3",
+        "bc_type": "not-a-knot (default), natural, clamped, periodic",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate or wrap for periodic splines (default true)",
+        "knots": "optional complete finite nondecreasing knot sequence",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "make_interp_spline_scalar",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "make_interp_spline_channels",
+      "target": "make_interp_spline",
+      "description": "Forward native make_interp_spline_array.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "knots": [
+          "n_knots1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing sample positions",
+        "y": "finite sampled ordinates",
+        "k": "spline polynomial degree, default 3",
+        "bc_type": "not-a-knot, natural, clamped, periodic",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate or wrap for periodic splines (default true)",
+        "knots": "optional complete finite nondecreasing knot sequence",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "make_interp_spline_array",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "make_lsq_spline_scalar",
+      "target": "make_lsq_spline",
+      "description": "Forward native make_lsq_spline_scalar.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite nondecreasing observation coordinates",
+        "y": "finite observations",
+        "t": "complete finite nondecreasing knot vector",
+        "k": "degree 0:15, default 3",
+        "w": "optional finite nonnegative residual weights",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "polynomial extrapolation (default true)",
+        "method": "'qr' only; other methods rejected",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "make_lsq_spline_scalar",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "make_lsq_spline_channels",
+      "target": "make_lsq_spline",
+      "description": "Forward native make_lsq_spline_channels.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite nondecreasing observation coordinates",
+        "y": "finite observations",
+        "t": "complete finite nondecreasing knot vector",
+        "k": "degree 0:15, default 3",
+        "w": "optional finite nonnegative residual weights",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "polynomial extrapolation (default true)",
+        "method": "'qr' only",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "make_lsq_spline_channels",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lsq_univariate_spline_scalar",
+      "target": "lsq_univariate_spline",
+      "description": "Forward native lsq_spline_scalar.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "bbox": [
+          "n_bbox1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing observation coordinates",
+        "y": "finite sampled ordinates",
+        "t": "strictly increasing finite interior knots, possibly empty",
+        "w": "optional positive finite residual weights",
+        "k": "degree 1:5, default 3",
+        "bbox": "optional finite support bounds [left,right]",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "allow extrapolation (default true)",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "lsq_spline_scalar",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lsq_univariate_spline_channels",
+      "target": "lsq_univariate_spline",
+      "description": "Forward native lsq_spline_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "bbox": [
+          "n_bbox1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing observation coordinates",
+        "y": "finite sampled ordinates",
+        "t": "strictly increasing finite interior knots, possibly empty",
+        "w": "optional positive finite residual weights",
+        "k": "spline degree 1:5, default 3",
+        "bbox": "optional finite support bounds [left,right]",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "allow extrapolation (default true)",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "lsq_spline_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "interpolated_scalar",
+      "target": "interpolated_univariate_spline",
+      "description": "Forward native interpolated_spline_scalar.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing observations",
+        "y": "finite sampled ordinates",
+        "k": "polynomial degree, default 3",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "endpoint extrapolation",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "interpolated_spline_scalar",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "interpolated_channels",
+      "target": "interpolated_univariate_spline",
+      "description": "Forward native interpolated_spline_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing observations",
+        "y": "finite sampled ordinates",
+        "k": "degree, default 3",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "endpoint extrapolation",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "interpolated_spline_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "design_matrix",
+      "target": "bspline_design_matrix",
+      "description": "Forward native bspline_design_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite evaluation coordinates",
+        "t": "complete nondecreasing knot vector",
+        "k": "polynomial degree",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "evaluate outside the base interval (default false)",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_bspline_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

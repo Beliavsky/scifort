@@ -704,5 +704,9 @@
   "interpolate_ppoly_real.json",
   "interpolate_ppoly_complex.json",
   "interpolate_bpoly_real.json",
-  "interpolate_bpoly_complex.json"
+  "interpolate_bpoly_complex.json",
+  "interpolate_bspline.json",
+  "interpolate_bspline_scalar.json",
+  "interpolate_bspline_channels.json",
+  "interpolate_bspline_conversion.json"
 ]

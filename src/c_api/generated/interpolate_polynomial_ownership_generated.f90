@@ -8,20 +8,28 @@ module scifort_c_api_generated_interpolate_polynomial_ownership
     use scifort_interpolate_polynomial_ownership, only : cg_native_1 => bpoly_complex_destroy
     use scifort_interpolate_polynomial_ownership, only : cg_native_2 => bpoly_real_create
     use scifort_interpolate_polynomial_ownership, only : cg_native_3 => bpoly_real_destroy
-    use scifort_interpolate_polynomial_ownership, only : cg_native_4 => cubic_channels_create
-    use scifort_interpolate_polynomial_ownership, only : cg_native_5 => cubic_channels_destroy
-    use scifort_interpolate_polynomial_ownership, only : cg_native_6 => cubic_scalar_create
-    use scifort_interpolate_polynomial_ownership, only : cg_native_7 => cubic_scalar_destroy
-    use scifort_interpolate_polynomial_ownership, only : cg_native_8 => ppoly_complex_create
-    use scifort_interpolate_polynomial_ownership, only : cg_native_9 => ppoly_complex_destroy
-    use scifort_interpolate_polynomial_ownership, only : cg_native_10 => ppoly_real_create
-    use scifort_interpolate_polynomial_ownership, only : cg_native_11 => ppoly_real_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_4 => bspline_channels_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_5 => bspline_channels_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_6 => bspline_scalar_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_7 => bspline_scalar_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_8 => cubic_channels_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_9 => cubic_channels_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_10 => cubic_scalar_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_11 => cubic_scalar_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_12 => ppoly_complex_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_13 => ppoly_complex_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_14 => ppoly_real_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_15 => ppoly_real_destroy
     implicit none
     private
     public :: scifort_interpolate_bpoly_complex_create
     public :: scifort_interpolate_bpoly_complex_destroy
     public :: scifort_interpolate_bpoly_real_create
     public :: scifort_interpolate_bpoly_real_destroy
+    public :: scifort_interpolate_bspline_channels_create
+    public :: scifort_interpolate_bspline_channels_destroy
+    public :: scifort_interpolate_bspline_scalar_create
+    public :: scifort_interpolate_bspline_scalar_destroy
     public :: scifort_interpolate_cubic_channels_create
     public :: scifort_interpolate_cubic_channels_destroy
     public :: scifort_interpolate_cubic_scalar_create
@@ -100,6 +108,74 @@ contains
             status=status)
     end subroutine scifort_interpolate_bpoly_real_destroy
 
+    recursive subroutine scifort_interpolate_bspline_channels_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_bspline_channels_create")
+        !! Manage caller-owned native bspline_channels values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_4( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_bspline_channels_create
+
+    recursive subroutine scifort_interpolate_bspline_channels_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_bspline_channels_destroy")
+        !! Manage caller-owned native bspline_channels values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_5( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_bspline_channels_destroy
+
+    recursive subroutine scifort_interpolate_bspline_scalar_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_bspline_scalar_create")
+        !! Manage caller-owned native bspline_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_6( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_bspline_scalar_create
+
+    recursive subroutine scifort_interpolate_bspline_scalar_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_bspline_scalar_destroy")
+        !! Manage caller-owned native bspline_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_7( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_bspline_scalar_destroy
+
     recursive subroutine scifort_interpolate_cubic_channels_create( &
         handle, status) &
         bind(c, name="scifort_interpolate_cubic_channels_create")
@@ -112,7 +188,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_4( &
+        call cg_native_8( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_cubic_channels_create
@@ -129,7 +205,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_5( &
+        call cg_native_9( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_cubic_channels_destroy
@@ -146,7 +222,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_6( &
+        call cg_native_10( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_cubic_scalar_create
@@ -163,7 +239,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_7( &
+        call cg_native_11( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_cubic_scalar_destroy
@@ -180,7 +256,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_8( &
+        call cg_native_12( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_complex_create
@@ -197,7 +273,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_9( &
+        call cg_native_13( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_complex_destroy
@@ -214,7 +290,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_10( &
+        call cg_native_14( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_real_create
@@ -231,7 +307,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_11( &
+        call cg_native_15( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_real_destroy

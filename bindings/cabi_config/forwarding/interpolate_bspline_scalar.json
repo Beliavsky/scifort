@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_bspline.f90",
+  "native_module": "scifort_interpolate_bspline",
+  "module": "scifort_interpolate_bspline_scalar_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native spline_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline to validate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "knots",
+      "target": "knots",
+      "description": "Forward native spline_knots.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "coefficients",
+      "target": "coefficients",
+      "description": "Forward native spline_coefficients.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "degree",
+      "target": "degree",
+      "description": "Forward native spline_degree.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "integrate",
+      "target": "integrate",
+      "description": "Forward native spline_integrate.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline",
+        "a": "integration lower limit",
+        "b": "integration upper limit",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "insert_knot",
+      "target": "insert_knot",
+      "description": "Forward native spline_insert_knot.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "original spline",
+        "x": "new knot within the base interval",
+        "m": "number of insertions, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "evaluate_scalar",
+      "target": "evaluate",
+      "description": "Forward native spline_eval_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline",
+        "x": "evaluation point",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "spline_eval_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_vector",
+      "target": "evaluate",
+      "description": "Forward native spline_eval_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "spline",
+        "x": "query coordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "spline_eval_vector",
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "automatic_result": {
+        "argument": "x"
+      }
+    },
+    {
+      "name": "derivative_values_scalar",
+      "target": "derivative",
+      "description": "Forward native spline_deriv_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline",
+        "x": "evaluation point",
+        "nu": "derivative order, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "spline_deriv_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "derivative_values_vector",
+      "target": "derivative",
+      "description": "Forward native spline_deriv_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "spline",
+        "x": "query coordinates",
+        "nu": "derivative order",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "spline_deriv_vector",
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "automatic_result": {
+        "argument": "x"
+      }
+    },
+    {
+      "name": "derivative_spline",
+      "target": "derivative_spline",
+      "description": "Forward native spline_derivative_spline.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline to differentiate",
+        "nu": "nonnegative derivative order, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "antiderivative",
+      "target": "antiderivative",
+      "description": "Forward native spline_antiderivative.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "spline to integrate",
+        "nu": "positive integral count (default 1)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bspline_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_bspline_scalar_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

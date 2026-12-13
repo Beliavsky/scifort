@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate.f90",
+  "native_module": "scifort_interpolate",
+  "module": "scifort_interpolate_bspline_conversion_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "ppoly_from_scalar",
+      "target": "ppoly_from_spline",
+      "description": "Forward native ppoly_from_spline_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "spline": "source 1D B-spline",
+        "extrapolate": "allow endpoint polynomial extension (default true)",
+        "periodic": "periodic PPoly evaluation (default false)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "ppoly_from_spline_scalar",
+      "owned_arguments": {
+        "spline": {
+          "type": "bspline_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "spline": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "ppoly_from_channels",
+      "target": "ppoly_from_spline",
+      "description": "Forward native ppoly_from_spline_matrix.",
+      "shapes": {},
+      "argument_docs": {
+        "spline": "multichannel B-spline",
+        "extrapolate": "allow endpoint extrapolation (default true)",
+        "periodic": "use periodic PPoly extrapolation (default false)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "ppoly_from_spline_matrix",
+      "owned_arguments": {
+        "spline": {
+          "type": "bspline_channels",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "spline": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_bspline_conversion_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

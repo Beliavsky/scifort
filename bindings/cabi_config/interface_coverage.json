@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4780,
+    "array_adapters": 4819,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6144,
-    "python": 5972,
+    "exports": 6187,
+    "python": 6011,
     "scalar": 1192
   },
   "procedures": [
@@ -19236,6 +19236,216 @@
       "python": "interpolate_bpoly_real.values_single_channel"
     },
     {
+      "array_adapter": "scifort_interpolate_bspline_design_matrix",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "design_matrix",
+      "python": "interpolate_bspline.design_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_from_coefficients_channels",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "from_coefficients_channels",
+      "python": "interpolate_bspline.from_coefficients_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_from_coefficients_scalar",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "from_coefficients_scalar",
+      "python": "interpolate_bspline.from_coefficients_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_interpolated_channels",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "interpolated_channels",
+      "python": "interpolate_bspline.interpolated_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_interpolated_scalar",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "interpolated_scalar",
+      "python": "interpolate_bspline.interpolated_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_lsq_univariate_spline_channels",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "lsq_univariate_spline_channels",
+      "python": "interpolate_bspline.lsq_univariate_spline_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_lsq_univariate_spline_scalar",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "lsq_univariate_spline_scalar",
+      "python": "interpolate_bspline.lsq_univariate_spline_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_make_interp_spline_channels",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "make_interp_spline_channels",
+      "python": "interpolate_bspline.make_interp_spline_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_make_interp_spline_scalar",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "make_interp_spline_scalar",
+      "python": "interpolate_bspline.make_interp_spline_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_make_lsq_spline_channels",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "make_lsq_spline_channels",
+      "python": "interpolate_bspline.make_lsq_spline_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_make_lsq_spline_scalar",
+      "module": "scifort_interpolate_bspline_bridge",
+      "procedure": "make_lsq_spline_scalar",
+      "python": "interpolate_bspline.make_lsq_spline_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_channels",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "channels",
+      "python": "interpolate_bspline_channels.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_coefficients",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "coefficients",
+      "python": "interpolate_bspline_channels.coefficients"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_derivative_values_scalar",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "derivative_values_scalar",
+      "python": "interpolate_bspline_channels.derivative_values_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_derivative_values_vector",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "derivative_values_vector",
+      "python": "interpolate_bspline_channels.derivative_values_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_evaluate_scalar",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "evaluate_scalar",
+      "python": "interpolate_bspline_channels.evaluate_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_evaluate_vector",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "evaluate_vector",
+      "python": "interpolate_bspline_channels.evaluate_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_insert_knot",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "insert_knot",
+      "python": "interpolate_bspline_channels.insert_knot"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_integrate",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "integrate",
+      "python": "interpolate_bspline_channels.integrate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_knots",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "knots",
+      "python": "interpolate_bspline_channels.knots"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_valid",
+      "module": "scifort_interpolate_bspline_channels_bridge",
+      "procedure": "valid",
+      "python": "interpolate_bspline_channels.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_conversion_ppoly_from_channels",
+      "module": "scifort_interpolate_bspline_conversion_bridge",
+      "procedure": "ppoly_from_channels",
+      "python": "interpolate_bspline_conversion.ppoly_from_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_conversion_ppoly_from_scalar",
+      "module": "scifort_interpolate_bspline_conversion_bridge",
+      "procedure": "ppoly_from_scalar",
+      "python": "interpolate_bspline_conversion.ppoly_from_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_antiderivative",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "antiderivative",
+      "python": "interpolate_bspline_scalar.antiderivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_coefficients",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "coefficients",
+      "python": "interpolate_bspline_scalar.coefficients"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_degree",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "degree",
+      "python": "interpolate_bspline_scalar.degree"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_derivative_spline",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "derivative_spline",
+      "python": "interpolate_bspline_scalar.derivative_spline"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_derivative_values_scalar",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "derivative_values_scalar",
+      "python": "interpolate_bspline_scalar.derivative_values_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_derivative_values_vector",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "derivative_values_vector",
+      "python": "interpolate_bspline_scalar.derivative_values_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_evaluate_scalar",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "evaluate_scalar",
+      "python": "interpolate_bspline_scalar.evaluate_scalar"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_evaluate_vector",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "evaluate_vector",
+      "python": "interpolate_bspline_scalar.evaluate_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_insert_knot",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "insert_knot",
+      "python": "interpolate_bspline_scalar.insert_knot"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_integrate",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "integrate",
+      "python": "interpolate_bspline_scalar.integrate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_knots",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "knots",
+      "python": "interpolate_bspline_scalar.knots"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_valid",
+      "module": "scifort_interpolate_bspline_scalar_bridge",
+      "procedure": "valid",
+      "python": "interpolate_bspline_scalar.valid"
+    },
+    {
       "array_adapter": "scifort_interpolate_clough_complex_converged",
       "module": "scifort_interpolate_clough_complex_bridge",
       "procedure": "converged",
@@ -19782,6 +19992,30 @@
       "python": "interpolate_polynomial_ownership.bpoly_real_destroy"
     },
     {
+      "array_adapter": "scifort_interpolate_bspline_channels_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "bspline_channels_create",
+      "python": "interpolate_polynomial_ownership.bspline_channels_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_channels_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "bspline_channels_destroy",
+      "python": "interpolate_polynomial_ownership.bspline_channels_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "bspline_scalar_create",
+      "python": "interpolate_polynomial_ownership.bspline_scalar_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_bspline_scalar_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "bspline_scalar_destroy",
+      "python": "interpolate_polynomial_ownership.bspline_scalar_destroy"
+    },
+    {
       "array_adapter": "scifort_interpolate_cubic_channels_create",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "cubic_channels_create",
@@ -19817,6 +20051,20 @@
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_box_bpoly_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_bspline_channels",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_bspline_scalar",
       "scalar_generated": false
     },
     {
@@ -19859,6 +20107,20 @@
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_type_bpoly_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_bspline_channels",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_bspline_scalar",
       "scalar_generated": false
     },
     {

@@ -157,6 +157,25 @@ class Interpolation:
     def __init__(self, groups):
         self._groups = groups
 
+    def bspline(self, t, c, k, **options):
+        return BSpline(self._groups, t, c, k, **options)
+
+    def make_interp_spline(self, x, y, **options):
+        return BSpline.from_samples(self._groups, 'make_interp_spline', x, y, **options)
+
+    def make_lsq_spline(self, x, y, t, **options):
+        return BSpline.from_samples(self._groups, 'make_lsq_spline', x, y, t=t, **options)
+
+    def lsq_univariate_spline(self, x, y, t, **options):
+        return BSpline.from_samples(self._groups, 'lsq_univariate_spline', x, y, t=t, **options)
+
+    def interpolated_univariate_spline(self, x, y, **options):
+        return BSpline.from_samples(self._groups, 'interpolated', x, y, **options)
+
+    def bspline_design_matrix(self, x, t, k, *, extrapolate=None):
+        return _capacity(self._groups['interpolate_bspline'], 'design_matrix',
+                         _real(x, 1), _real(t, 1), k, extrapolate=extrapolate)['values']
+
     def rbf_interpolator(self, y, d, **options):
         """Fit real/complex RBF data; options are kernel, epsilon, degree,
         smoothing or smoothing_values, and neighbors. Matern kernels are
@@ -224,3 +243,5 @@ class Interpolation:
 
 from ._piecewise import POLYNOMIAL_GROUPS, PPoly, BPoly, CubicInterpolator, from_derivatives
 INTERPOLATE_GROUPS += POLYNOMIAL_GROUPS
+from ._bspline import BSPLINE_GROUPS, BSpline
+INTERPOLATE_GROUPS += BSPLINE_GROUPS

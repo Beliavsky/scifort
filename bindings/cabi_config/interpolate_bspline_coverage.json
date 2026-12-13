@@ -1,0 +1,1050 @@
+{
+  "generated_symbol_count": 11,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "t",
+        "k",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_t1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "design_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_design_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "c",
+        "k",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_c1",
+        "n_c2"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_t1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "from_coefficients_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_t1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_from_coefficients_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "t",
+        "c",
+        "k",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_c1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_t1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "from_coefficients_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_t1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1"
+        ],
+        "t": [
+          "n_t1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_from_coefficients_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_k",
+        "k",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "k": "has_k"
+      },
+      "procedure": "interpolated_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_interpolated_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_k",
+        "k",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "k": "has_k"
+      },
+      "procedure": "interpolated_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_interpolated_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "t",
+        "has_w",
+        "w",
+        "has_k",
+        "k",
+        "has_bbox",
+        "bbox",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_t1",
+        "n_w1",
+        "n_bbox1"
+      ],
+      "dimensions": {
+        "n_bbox1": 0,
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_arrays": {
+        "bbox": "has_bbox",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "k": "has_k"
+      },
+      "procedure": "lsq_univariate_spline_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bbox1": {
+            "argument": "bbox",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_bbox1": 0,
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bbox": [
+          "n_bbox1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_lsq_univariate_spline_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "t",
+        "has_w",
+        "w",
+        "has_k",
+        "k",
+        "has_bbox",
+        "bbox",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_t1",
+        "n_w1",
+        "n_bbox1"
+      ],
+      "dimensions": {
+        "n_bbox1": 0,
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_arrays": {
+        "bbox": "has_bbox",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "k": "has_k"
+      },
+      "procedure": "lsq_univariate_spline_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bbox1": {
+            "argument": "bbox",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bbox1": 0,
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bbox": [
+          "n_bbox1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_lsq_univariate_spline_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_k",
+        "k",
+        "has_bc_type",
+        "bc_type",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_knots",
+        "knots",
+        "destination"
+      ],
+      "character_inputs": {
+        "bc_type": {
+          "clamped": 2,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_knots1"
+      ],
+      "dimensions": {
+        "n_knots1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_arrays": {
+        "knots": "has_knots"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bc_type": "has_bc_type",
+        "extrapolate": "has_extrapolate",
+        "k": "has_k"
+      },
+      "procedure": "make_interp_spline_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_knots1": {
+            "argument": "knots",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_knots1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "knots": [
+          "n_knots1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_make_interp_spline_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_k",
+        "k",
+        "has_bc_type",
+        "bc_type",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_knots",
+        "knots",
+        "destination"
+      ],
+      "character_inputs": {
+        "bc_type": {
+          "clamped": 2,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_knots1"
+      ],
+      "dimensions": {
+        "n_knots1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_arrays": {
+        "knots": "has_knots"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bc_type": "has_bc_type",
+        "extrapolate": "has_extrapolate",
+        "k": "has_k"
+      },
+      "procedure": "make_interp_spline_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_knots1": {
+            "argument": "knots",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_knots1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "knots": [
+          "n_knots1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_make_interp_spline_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "t",
+        "has_k",
+        "k",
+        "has_w",
+        "w",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_method",
+        "method",
+        "destination"
+      ],
+      "character_inputs": {
+        "method": {
+          "qr": 0
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_t1",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "k": "has_k",
+        "method": "has_method"
+      },
+      "procedure": "make_lsq_spline_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_make_lsq_spline_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "t",
+        "has_k",
+        "k",
+        "has_w",
+        "w",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_method",
+        "method",
+        "destination"
+      ],
+      "character_inputs": {
+        "method": {
+          "qr": 0
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_t1",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "k": "has_k",
+        "method": "has_method"
+      },
+      "procedure": "make_lsq_spline_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_make_lsq_spline_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 11,
+  "source": "src/c_api/generated/interpolate_bspline_bridge.f90",
+  "source_sha256": "5ab1724ed8820dcb35a24156282b05dace7504f26a3d70574217e3e2cff50e8f"
+}

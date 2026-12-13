@@ -68,6 +68,32 @@
       "copy_policy": "allocatable_value",
       "allocation_status": 8,
       "component_types": []
+    },
+    "bspline_scalar": {
+      "source": "src/interpolate_bspline.f90",
+      "module": "scifort_interpolate_bspline",
+      "type": "bspline_interpolator_type",
+      "create": "bspline_scalar_create",
+      "destroy": "bspline_scalar_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "bspline_channels": {
+      "source": "src/interpolate_bspline.f90",
+      "module": "scifort_interpolate_bspline",
+      "type": "bspline_array_interpolator_type",
+      "create": "bspline_channels_create",
+      "destroy": "bspline_channels_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_bspline.f90",
+          "module": "scifort_interpolate_bspline",
+          "type": "bspline_interpolator_type"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/interpolate_polynomial_ownership.f90"

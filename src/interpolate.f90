@@ -287,11 +287,13 @@ contains
     ! SciPy's PPoly.from_spline: construct Taylor/power coefficients at
     ! every B-spline knot, retaining repeated knots and the full knot array.
     recursive function ppoly_from_spline_scalar(spline,extrapolate,periodic,status) result(poly)
+        !! Taylor coefficients are independent of the source evaluation flags.
         type(bspline_interpolator_type), intent(in) :: spline !! source 1D B-spline
         logical, intent(in), optional :: extrapolate !! allow endpoint polynomial extension (default true)
         logical, intent(in), optional :: periodic !! periodic PPoly evaluation (default false)
         integer, intent(out), optional :: status !! zero success, 1 invalid input
         type(ppoly_type) :: poly
+        type(bspline_interpolator_type) :: polynomial_source
         real(dp), allocatable :: c(:,:), knots(:)
         real(dp) :: factorial
         integer :: k, j, d, code
@@ -300,12 +302,15 @@ contains
         if (.not. spline%valid()) goto 900
         k = spline%degree()
         knots = spline%knots()
+        polynomial_source = bspline(knots,spline%coefficients(),k,status=code, &
+            extrapolate=.true.,periodic=.false.)
+        if (code /= bspline_status_success) goto 900
         allocate(c(k+1,size(knots)-1))
         do j = 1,size(knots)-1
             factorial = 1.0_dp
             do d = 0,k
                 if (d>0) factorial = factorial*real(d,dp)
-                c(k+1-d,j) = spline%derivative(knots(j),nu=d)/factorial
+                c(k+1-d,j) = polynomial_source%derivative(knots(j),nu=d)/factorial
             end do
         end do
         ext = .true.
@@ -317,11 +322,13 @@ contains
     end function ppoly_from_spline_scalar
 
     recursive function ppoly_from_spline_matrix(spline,extrapolate,periodic,status) result(poly)
+        !! Taylor coefficients are independent of the source evaluation flags.
         type(bspline_array_interpolator_type), intent(in) :: spline !! multichannel B-spline
         logical, intent(in), optional :: extrapolate !! allow endpoint extrapolation (default true)
         logical, intent(in), optional :: periodic !! use periodic PPoly extrapolation (default false)
         integer, intent(out), optional :: status !! zero success, 1 invalid input
         type(ppoly_type) :: poly
+        type(bspline_array_interpolator_type) :: polynomial_source
         real(dp), allocatable :: c(:,:,:), knots(:), bs_coeff(:,:)
         real(dp) :: factorial
         integer :: k, j, d, channels, code
@@ -334,12 +341,15 @@ contains
         ! in every channel. Find the common degree via coefficient counts.
         bs_coeff = spline%coefficients()
         k = size(knots)-size(bs_coeff,1)-1
+        polynomial_source = bspline(knots,bs_coeff,k,status=code, &
+            extrapolate=.true.,periodic=.false.)
+        if (code /= bspline_status_success) goto 900
         allocate(c(k+1,size(knots)-1,channels))
         do j = 1,size(knots)-1
             factorial = 1.0_dp
             do d = 0,k
                 if (d>0) factorial = factorial*real(d,dp)
-                c(k+1-d,j,:) = spline%derivative(knots(j),nu=d)/factorial
+                c(k+1-d,j,:) = polynomial_source%derivative(knots(j),nu=d)/factorial
             end do
         end do
         ext = .true.

@@ -1,0 +1,115 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "spline",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        },
+        "spline": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "ppoly_from_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_conversion_ppoly_from_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "spline",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        },
+        "spline": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "ppoly_from_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_conversion_ppoly_from_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/interpolate_bspline_conversion_bridge.f90",
+  "source_sha256": "a9c0d694356209a66ff5c64b613904f0f9a2b70f6144ac83f2f9acd8412aa5d9"
+}

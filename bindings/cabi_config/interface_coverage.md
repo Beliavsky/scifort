@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6144 |
+| exports | 6187 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4780 |
+| array_adapters | 4819 |
 | elementwise | 1192 |
-| python | 5972 |
+| python | 6011 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2818,6 +2818,41 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_bpoly_real_bridge | valid |  |  | scifort_interpolate_bpoly_real_valid |  | interpolate_bpoly_real.valid |
 | scifort_interpolate_bpoly_real_bridge | value |  |  | scifort_interpolate_bpoly_real_value |  | interpolate_bpoly_real.value |
 | scifort_interpolate_bpoly_real_bridge | values_single_channel |  |  | scifort_interpolate_bpoly_real_values_single_channel |  | interpolate_bpoly_real.values_single_channel |
+| scifort_interpolate_bspline_bridge | design_matrix |  |  | scifort_interpolate_bspline_design_matrix |  | interpolate_bspline.design_matrix |
+| scifort_interpolate_bspline_bridge | from_coefficients_channels |  |  | scifort_interpolate_bspline_from_coefficients_channels |  | interpolate_bspline.from_coefficients_channels |
+| scifort_interpolate_bspline_bridge | from_coefficients_scalar |  |  | scifort_interpolate_bspline_from_coefficients_scalar |  | interpolate_bspline.from_coefficients_scalar |
+| scifort_interpolate_bspline_bridge | interpolated_channels |  |  | scifort_interpolate_bspline_interpolated_channels |  | interpolate_bspline.interpolated_channels |
+| scifort_interpolate_bspline_bridge | interpolated_scalar |  |  | scifort_interpolate_bspline_interpolated_scalar |  | interpolate_bspline.interpolated_scalar |
+| scifort_interpolate_bspline_bridge | lsq_univariate_spline_channels |  |  | scifort_interpolate_bspline_lsq_univariate_spline_channels |  | interpolate_bspline.lsq_univariate_spline_channels |
+| scifort_interpolate_bspline_bridge | lsq_univariate_spline_scalar |  |  | scifort_interpolate_bspline_lsq_univariate_spline_scalar |  | interpolate_bspline.lsq_univariate_spline_scalar |
+| scifort_interpolate_bspline_bridge | make_interp_spline_channels |  |  | scifort_interpolate_bspline_make_interp_spline_channels |  | interpolate_bspline.make_interp_spline_channels |
+| scifort_interpolate_bspline_bridge | make_interp_spline_scalar |  |  | scifort_interpolate_bspline_make_interp_spline_scalar |  | interpolate_bspline.make_interp_spline_scalar |
+| scifort_interpolate_bspline_bridge | make_lsq_spline_channels |  |  | scifort_interpolate_bspline_make_lsq_spline_channels |  | interpolate_bspline.make_lsq_spline_channels |
+| scifort_interpolate_bspline_bridge | make_lsq_spline_scalar |  |  | scifort_interpolate_bspline_make_lsq_spline_scalar |  | interpolate_bspline.make_lsq_spline_scalar |
+| scifort_interpolate_bspline_channels_bridge | channels |  |  | scifort_interpolate_bspline_channels_channels |  | interpolate_bspline_channels.channels |
+| scifort_interpolate_bspline_channels_bridge | coefficients |  |  | scifort_interpolate_bspline_channels_coefficients |  | interpolate_bspline_channels.coefficients |
+| scifort_interpolate_bspline_channels_bridge | derivative_values_scalar |  |  | scifort_interpolate_bspline_channels_derivative_values_scalar |  | interpolate_bspline_channels.derivative_values_scalar |
+| scifort_interpolate_bspline_channels_bridge | derivative_values_vector |  |  | scifort_interpolate_bspline_channels_derivative_values_vector |  | interpolate_bspline_channels.derivative_values_vector |
+| scifort_interpolate_bspline_channels_bridge | evaluate_scalar |  |  | scifort_interpolate_bspline_channels_evaluate_scalar |  | interpolate_bspline_channels.evaluate_scalar |
+| scifort_interpolate_bspline_channels_bridge | evaluate_vector |  |  | scifort_interpolate_bspline_channels_evaluate_vector |  | interpolate_bspline_channels.evaluate_vector |
+| scifort_interpolate_bspline_channels_bridge | insert_knot |  |  | scifort_interpolate_bspline_channels_insert_knot |  | interpolate_bspline_channels.insert_knot |
+| scifort_interpolate_bspline_channels_bridge | integrate |  |  | scifort_interpolate_bspline_channels_integrate |  | interpolate_bspline_channels.integrate |
+| scifort_interpolate_bspline_channels_bridge | knots |  |  | scifort_interpolate_bspline_channels_knots |  | interpolate_bspline_channels.knots |
+| scifort_interpolate_bspline_channels_bridge | valid |  |  | scifort_interpolate_bspline_channels_valid |  | interpolate_bspline_channels.valid |
+| scifort_interpolate_bspline_conversion_bridge | ppoly_from_channels |  |  | scifort_interpolate_bspline_conversion_ppoly_from_channels |  | interpolate_bspline_conversion.ppoly_from_channels |
+| scifort_interpolate_bspline_conversion_bridge | ppoly_from_scalar |  |  | scifort_interpolate_bspline_conversion_ppoly_from_scalar |  | interpolate_bspline_conversion.ppoly_from_scalar |
+| scifort_interpolate_bspline_scalar_bridge | antiderivative |  |  | scifort_interpolate_bspline_scalar_antiderivative |  | interpolate_bspline_scalar.antiderivative |
+| scifort_interpolate_bspline_scalar_bridge | coefficients |  |  | scifort_interpolate_bspline_scalar_coefficients |  | interpolate_bspline_scalar.coefficients |
+| scifort_interpolate_bspline_scalar_bridge | degree |  |  | scifort_interpolate_bspline_scalar_degree |  | interpolate_bspline_scalar.degree |
+| scifort_interpolate_bspline_scalar_bridge | derivative_spline |  |  | scifort_interpolate_bspline_scalar_derivative_spline |  | interpolate_bspline_scalar.derivative_spline |
+| scifort_interpolate_bspline_scalar_bridge | derivative_values_scalar |  |  | scifort_interpolate_bspline_scalar_derivative_values_scalar |  | interpolate_bspline_scalar.derivative_values_scalar |
+| scifort_interpolate_bspline_scalar_bridge | derivative_values_vector |  |  | scifort_interpolate_bspline_scalar_derivative_values_vector |  | interpolate_bspline_scalar.derivative_values_vector |
+| scifort_interpolate_bspline_scalar_bridge | evaluate_scalar |  |  | scifort_interpolate_bspline_scalar_evaluate_scalar |  | interpolate_bspline_scalar.evaluate_scalar |
+| scifort_interpolate_bspline_scalar_bridge | evaluate_vector |  |  | scifort_interpolate_bspline_scalar_evaluate_vector |  | interpolate_bspline_scalar.evaluate_vector |
+| scifort_interpolate_bspline_scalar_bridge | insert_knot |  |  | scifort_interpolate_bspline_scalar_insert_knot |  | interpolate_bspline_scalar.insert_knot |
+| scifort_interpolate_bspline_scalar_bridge | integrate |  |  | scifort_interpolate_bspline_scalar_integrate |  | interpolate_bspline_scalar.integrate |
+| scifort_interpolate_bspline_scalar_bridge | knots |  |  | scifort_interpolate_bspline_scalar_knots |  | interpolate_bspline_scalar.knots |
+| scifort_interpolate_bspline_scalar_bridge | valid |  |  | scifort_interpolate_bspline_scalar_valid |  | interpolate_bspline_scalar.valid |
 | scifort_interpolate_clough_complex_bridge | converged |  |  | scifort_interpolate_clough_complex_converged |  | interpolate_clough_complex.converged |
 | scifort_interpolate_clough_complex_bridge | evaluate_many |  |  | scifort_interpolate_clough_complex_evaluate_many |  | interpolate_clough_complex.evaluate_many |
 | scifort_interpolate_clough_complex_bridge | evaluate_one |  |  | scifort_interpolate_clough_complex_evaluate_one |  | interpolate_clough_complex.evaluate_one |
@@ -2909,18 +2944,26 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | bpoly_complex_destroy |  |  | scifort_interpolate_bpoly_complex_destroy |  | interpolate_polynomial_ownership.bpoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | bpoly_real_create |  |  | scifort_interpolate_bpoly_real_create |  | interpolate_polynomial_ownership.bpoly_real_create |
 | scifort_interpolate_polynomial_ownership | bpoly_real_destroy |  |  | scifort_interpolate_bpoly_real_destroy |  | interpolate_polynomial_ownership.bpoly_real_destroy |
+| scifort_interpolate_polynomial_ownership | bspline_channels_create |  |  | scifort_interpolate_bspline_channels_create |  | interpolate_polynomial_ownership.bspline_channels_create |
+| scifort_interpolate_polynomial_ownership | bspline_channels_destroy |  |  | scifort_interpolate_bspline_channels_destroy |  | interpolate_polynomial_ownership.bspline_channels_destroy |
+| scifort_interpolate_polynomial_ownership | bspline_scalar_create |  |  | scifort_interpolate_bspline_scalar_create |  | interpolate_polynomial_ownership.bspline_scalar_create |
+| scifort_interpolate_polynomial_ownership | bspline_scalar_destroy |  |  | scifort_interpolate_bspline_scalar_destroy |  | interpolate_polynomial_ownership.bspline_scalar_destroy |
 | scifort_interpolate_polynomial_ownership | cubic_channels_create |  |  | scifort_interpolate_cubic_channels_create |  | interpolate_polynomial_ownership.cubic_channels_create |
 | scifort_interpolate_polynomial_ownership | cubic_channels_destroy |  |  | scifort_interpolate_cubic_channels_destroy |  | interpolate_polynomial_ownership.cubic_channels_destroy |
 | scifort_interpolate_polynomial_ownership | cubic_scalar_create |  |  | scifort_interpolate_cubic_scalar_create |  | interpolate_polynomial_ownership.cubic_scalar_create |
 | scifort_interpolate_polynomial_ownership | cubic_scalar_destroy |  |  | scifort_interpolate_cubic_scalar_destroy |  | interpolate_polynomial_ownership.cubic_scalar_destroy |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bpoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bpoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_bspline_channels |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_bspline_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_channels |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_bspline_channels |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_bspline_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_channels |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_complex |  |  |  |  |  |

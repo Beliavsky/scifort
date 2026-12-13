@@ -1,0 +1,499 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "has_nu",
+        "nu",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        },
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "antiderivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_antiderivative"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "degree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_degree"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_nu",
+        "nu",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        },
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "derivative_spline",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_derivative_spline"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_nu",
+        "nu",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "derivative_values_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_derivative_values_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_nu",
+        "nu",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "derivative_values_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_x1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_derivative_values_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "evaluate_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_x1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_evaluate_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_m",
+        "m",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        },
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "m": "has_m"
+      },
+      "procedure": "insert_knot",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_insert_knot"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "a",
+        "b",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "integrate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_integrate"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_knots"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_scalar_destroy",
+          "type": "interpolate_bspline_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_scalar_valid"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/interpolate_bspline_scalar_bridge.f90",
+  "source_sha256": "550b26eaa54c2a223b2d7b12c57da5e2e3ebeeecbb76b4eb1494eb7caccc12d3"
+}

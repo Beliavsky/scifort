@@ -1,3 +1,22 @@
+## B-spline foreign interfaces and validation safety (2026-12-13)
+
+The forwarding/C/Python policies, generated transports, facades and regression
+tests are original MIT code. Existing B-spline implementation notices and recorded
+provenance, including the periodic collocation adaptation, are preserved.
+Installed SciPy is a black-box reference; no new upstream implementation is copied.
+Native edits document shape constraints, mark call paths recursive, and move
+degree validation ahead of potentially overflowing arithmetic or large automatic
+temporaries. PPoly conversion uses a native spline copy with polynomial
+extrapolation to compute Taylor coefficients independently of source flags.
+The existing derivative recurrence and Taylor formulas are unchanged.
+
+Python multichannel owned calculus calls native scalar transformations and a
+native shared-basis constructor. Python conversion trims exterior intervals
+through the native PPoly constructor to preserve the B-spline base period.
+No numerical recurrence is reimplemented in Python, and no B-spline-specific
+policy is added to the reusable generator. Other-project integrations remain
+deferred.
+
 ## Cubic and piecewise-polynomial foreign interfaces (2026-12-13)
 
 The reviewed configurations, generated C/Fortran transports, Python facades,

@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated owned B-spline interfaces
+
+- Add 39 generated C/Python entry points covering all native scalar/channel
+  B-spline constructors and methods, dense design matrices and PPoly conversion.
+  Python preserves trailing channel/query shapes and uses native scalar calculus
+  to assemble multichannel derivative/antiderivative owners.
+- Document native constrained assumed-shape arrays and recursive call paths.
+  Reject invalid extreme degrees before integer arithmetic or temporary allocation.
+- Compute conversion Taylor coefficients independently of source evaluation flags;
+  preserve source owners and trim Python PPoly periods to the B-spline base span.
+
 ## 2026-12-13 - Generated cubic and piecewise-polynomial interfaces
 
 - Add 109 generated C/Python entry points for six owned real cubic and

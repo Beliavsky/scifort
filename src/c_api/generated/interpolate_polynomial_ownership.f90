@@ -8,24 +8,34 @@ module scifort_interpolate_polynomial_ownership
     use scifort_interpolate_piecewise, only: fb_owned_type_bpoly_real => bpoly_type
     use scifort_interpolate_piecewise, only: fb_owned_type_ppoly_complex => complex_ppoly_type
     use scifort_interpolate_piecewise, only: fb_owned_type_bpoly_complex => complex_bpoly_type
+    use scifort_interpolate_bspline, only: fb_owned_type_bspline_scalar => bspline_interpolator_type
+    use scifort_interpolate_bspline, only: fb_owned_type_bspline_channels => bspline_array_interpolator_type
     implicit none
     private
     public :: bpoly_complex_create
     public :: bpoly_complex_destroy
     public :: bpoly_real_create
     public :: bpoly_real_destroy
+    public :: bspline_channels_create
+    public :: bspline_channels_destroy
+    public :: bspline_scalar_create
+    public :: bspline_scalar_destroy
     public :: cubic_channels_create
     public :: cubic_channels_destroy
     public :: cubic_scalar_create
     public :: cubic_scalar_destroy
     public :: fb_owned_box_bpoly_complex
     public :: fb_owned_box_bpoly_real
+    public :: fb_owned_box_bspline_channels
+    public :: fb_owned_box_bspline_scalar
     public :: fb_owned_box_cubic_channels
     public :: fb_owned_box_cubic_scalar
     public :: fb_owned_box_ppoly_complex
     public :: fb_owned_box_ppoly_real
     public :: fb_owned_type_bpoly_complex
     public :: fb_owned_type_bpoly_real
+    public :: fb_owned_type_bspline_channels
+    public :: fb_owned_type_bspline_scalar
     public :: fb_owned_type_cubic_channels
     public :: fb_owned_type_cubic_scalar
     public :: fb_owned_type_ppoly_complex
@@ -52,6 +62,12 @@ module scifort_interpolate_polynomial_ownership
     type :: fb_owned_box_bpoly_complex
         type(fb_owned_type_bpoly_complex), allocatable :: value
     end type fb_owned_box_bpoly_complex
+    type :: fb_owned_box_bspline_scalar
+        type(fb_owned_type_bspline_scalar), allocatable :: value
+    end type fb_owned_box_bspline_scalar
+    type :: fb_owned_box_bspline_channels
+        type(fb_owned_type_bspline_channels), allocatable :: value
+    end type fb_owned_box_bspline_channels
 contains
     recursive subroutine cubic_scalar_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -233,4 +249,64 @@ contains
         end if
         status=0
     end subroutine bpoly_complex_destroy
+    recursive subroutine bspline_scalar_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_bspline_scalar), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine bspline_scalar_create
+    recursive subroutine bspline_scalar_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_bspline_scalar), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine bspline_scalar_destroy
+    recursive subroutine bspline_channels_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_bspline_channels), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine bspline_channels_create
+    recursive subroutine bspline_channels_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_bspline_channels), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine bspline_channels_destroy
 end module scifort_interpolate_polynomial_ownership

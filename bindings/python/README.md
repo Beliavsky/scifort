@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+Owned [B-spline interfaces](../../docs/interpolate_bspline_c_api.md) cover explicit
+coefficients, interpolation, complete/interior-knot least squares, all scalar and
+channel methods, dense design matrices and PPoly conversion. `BSpline` objects
+preserve query/data-channel shapes and expose owned calculus and knot insertion.
+
 Owned [cubic and piecewise-polynomial interfaces](../../docs/interpolate_polynomial_c_api.md)
 provide PCHIP, Akima/MAKIMA, Hermite, CubicSpline and real/complex PPoly/BPoly
 objects, including calculus, conversion, extension and native real-root solving.

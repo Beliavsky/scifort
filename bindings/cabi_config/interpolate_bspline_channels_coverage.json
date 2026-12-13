@@ -1,0 +1,510 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_nu",
+        "nu",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "derivative_values_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_derivative_values_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_nu",
+        "nu",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "derivative_values_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_derivative_values_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "evaluate_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_evaluate_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_m",
+        "m",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        },
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "m": "has_m"
+      },
+      "procedure": "insert_knot",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_insert_knot"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "a",
+        "b",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "integrate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_integrate"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_knots"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy",
+          "type": "interpolate_bspline_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bspline_channels_valid"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/generated/interpolate_bspline_channels_bridge.f90",
+  "source_sha256": "c08ab2cd1f612816624b4b8530b9939908b19868aa791eddbafd9d665bcf25a6"
+}

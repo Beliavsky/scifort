@@ -51,6 +51,50 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_interpolate_bpoly_real_destroy`; copied aliases become invalid.
 
+## bspline_channels_create
+
+Manage caller-owned native bspline_channels values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_bspline_channels` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_bspline_channels_destroy`; copied aliases become invalid.
+
+## bspline_channels_destroy
+
+Manage caller-owned native bspline_channels values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_bspline_channels` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_bspline_channels_destroy`; copied aliases become invalid.
+
+## bspline_scalar_create
+
+Manage caller-owned native bspline_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_bspline_scalar` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_bspline_scalar_destroy`; copied aliases become invalid.
+
+## bspline_scalar_destroy
+
+Manage caller-owned native bspline_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_bspline_scalar` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_bspline_scalar_destroy`; copied aliases become invalid.
+
 ## cubic_channels_create
 
 Manage caller-owned native cubic_channels values.

@@ -38348,6 +38348,168 @@
           "self": "polynomial"
         }
       }
+    },
+    "interpolate_bspline": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_bspline.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "design_matrix": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "make_interp_spline_scalar": {
+          "n_knots1": 0
+        },
+        "make_interp_spline_channels": {
+          "n_knots1": 0
+        },
+        "make_lsq_spline_scalar": {
+          "n_w1": 0
+        },
+        "make_lsq_spline_channels": {
+          "n_w1": 0
+        },
+        "lsq_univariate_spline_scalar": {
+          "n_w1": 0,
+          "n_bbox1": 0
+        },
+        "lsq_univariate_spline_channels": {
+          "n_w1": 0,
+          "n_bbox1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "interpolate_bspline_scalar": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_bspline_scalar.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "degree": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "insert_knot": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_vector": {
+          "self": "polynomial"
+        },
+        "derivative_values_scalar": {
+          "self": "polynomial"
+        },
+        "derivative_values_vector": {
+          "self": "polynomial"
+        },
+        "derivative_spline": {
+          "self": "polynomial"
+        },
+        "antiderivative": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_bspline_channels": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_bspline_channels.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "integrate": {
+          "n_values1": 0
+        },
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_vector": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "derivative_values_scalar": {
+          "n_values1": 0
+        },
+        "derivative_values_vector": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "insert_knot": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_vector": {
+          "self": "polynomial"
+        },
+        "derivative_values_scalar": {
+          "self": "polynomial"
+        },
+        "derivative_values_vector": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_bspline_conversion": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_bspline_conversion.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
     }
   },
   "reduction_facades": {

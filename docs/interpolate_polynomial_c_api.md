@@ -60,9 +60,9 @@ must agree; derivative counts may differ by knot. Optional `order` or per-interv
 PPoly `roots` and `solve` use the native real-root backend. For multichannel
 objects, `channel` is a zero-based flattened channel index in Fortran order.
 The raw generated methods are explicitly named `roots_native` and `solve_native`.
-Complex polynomial roots are unsupported. Custom root-solver callbacks and
-`ppoly_from_spline` conversions require further interface work; they are not
-silently substituted or advertised as covered.
+Complex polynomial roots are unsupported. Custom root-solver callbacks require
+further interface work. Owned B-splines and `ppoly_from_spline` conversions are
+covered by the [B-spline interfaces](interpolate_bspline_c_api.md).
 
 ## C buffers and generated groups
 
@@ -75,7 +75,7 @@ The groups are `interpolate_polynomial_ownership`, `interpolate_cubic`,
 
 | Reviewed group | Entry points | Generated transport contracts |
 | --- | ---: | --- |
-| Owner lifecycle | 12 | [Ownership](interpolate_polynomial_ownership_shapes.md) |
+| Polynomial owner lifecycle | 12 | [Shared ownership](interpolate_polynomial_ownership_shapes.md) |
 | Cubic construction and conversion | 9 | [Constructors](interpolate_cubic_shapes.md) |
 | Scalar cubic methods | 8 | [Scalar](interpolate_cubic_scalar_shapes.md) |
 | Multichannel cubic methods | 7 | [Channels](interpolate_cubic_channels_shapes.md) |

@@ -48,6 +48,38 @@ void scifort_interpolate_bpoly_real_create(void ** arg_handle, int *arg_status);
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_interpolate_bpoly_real_destroy(void ** arg_handle, int *arg_status);
 
+/* Manage caller-owned native bspline_channels values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_bspline_channels_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native bspline_channels values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_bspline_channels_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native bspline_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_bspline_scalar_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native bspline_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_bspline_scalar_destroy(void ** arg_handle, int *arg_status);
+
 /* Manage caller-owned native cubic_channels values.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.

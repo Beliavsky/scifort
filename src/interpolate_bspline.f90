@@ -86,19 +86,19 @@ module scifort_interpolate_bspline
 
 contains
 
-    pure function nan_value() result(v)
+    recursive pure function nan_value() result(v)
         real(dp) :: v
         v = ieee_value(0.0_dp, ieee_quiet_nan)
     end function nan_value
 
-    pure logical function spline_valid(self) result(ok)
+    recursive pure logical function spline_valid(self) result(ok)
         class(bspline_interpolator_type), intent(in) :: self !! spline to validate
         ok = allocated(self%t) .and. allocated(self%c) .and. self%k >= 0
         if (.not. ok) return
         ok = size(self%t) == size(self%c)+self%k+1
     end function spline_valid
 
-    pure logical function array_valid(self) result(ok)
+    recursive pure logical function array_valid(self) result(ok)
         class(bspline_array_interpolator_type), intent(in) :: self !! array spline to validate
         integer :: j
         ok = allocated(self%columns)
@@ -110,18 +110,18 @@ contains
         end do
     end function array_valid
 
-    pure integer function array_channels(self) result(n)
+    recursive pure integer function array_channels(self) result(n)
         class(bspline_array_interpolator_type), intent(in) :: self !! possibly uninitialized spline
         n = 0
         if (allocated(self%columns)) n = size(self%columns)
     end function array_channels
 
-    pure integer function spline_degree(self) result(k)
+    recursive pure integer function spline_degree(self) result(k)
         class(bspline_interpolator_type), intent(in) :: self !! spline
         k = self%k
     end function spline_degree
 
-    function spline_knots(self) result(t)
+    recursive function spline_knots(self) result(t)
         class(bspline_interpolator_type), intent(in) :: self !! spline
         real(dp), allocatable :: t(:)
         if (allocated(self%t)) then
@@ -131,7 +131,7 @@ contains
         end if
     end function spline_knots
 
-    function spline_coefficients(self) result(c)
+    recursive function spline_coefficients(self) result(c)
         class(bspline_interpolator_type), intent(in) :: self !! spline
         real(dp), allocatable :: c(:)
         if (allocated(self%c)) then
@@ -141,14 +141,14 @@ contains
         end if
     end function spline_coefficients
 
-    function array_knots(self) result(t)
+    recursive function array_knots(self) result(t)
         class(bspline_array_interpolator_type), intent(in) :: self !! multichannel spline
         real(dp), allocatable :: t(:)
         allocate(t(0))
         if (self%valid()) t = self%columns(1)%knots()
     end function array_knots
 
-    function array_coefficients(self) result(c)
+    recursive function array_coefficients(self) result(c)
         class(bspline_array_interpolator_type), intent(in) :: self !! multichannel spline
         real(dp), allocatable :: c(:,:)
         integer :: j
@@ -162,9 +162,11 @@ contains
     end function array_coefficients
 
     ! SciPy's BSpline(t,c,k): c may contain extra trailing entries, ignored.
-    function create_bspline(t, c, k, status, extrapolate, periodic) result(s)
-        real(dp), intent(in) :: t(:) !! nondecreasing finite knots, length >= 2*k+2
-        real(dp), intent(in) :: c(:) !! real coefficients, at least size(t)-k-1
+    recursive function create_bspline(t, c, k, status, extrapolate, periodic) result(s)
+        !! nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        !! capacity = size(c,1) >= n; only the first n coefficients per channel are retained.
+        real(dp), intent(in) :: t(:) !! shape (nt); finite nondecreasing knots with positive base span
+        real(dp), intent(in) :: c(:) !! shape (capacity); first n coefficients must be finite
         integer, intent(in) :: k !! polynomial degree, nonnegative
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         logical, intent(in), optional :: extrapolate !! extend endpoint polynomial pieces (default true)
@@ -174,7 +176,8 @@ contains
 
         code = bspline_status_invalid_input
         if (k < 0) goto 900
-        if (size(t) < 2*k+2) goto 900
+        if (size(t) < 2) goto 900
+        if (k > (size(t)-2)/2) goto 900
         nc = size(t)-k-1
         if (size(c) < nc) goto 900
         if (.not. all(ieee_is_finite(t))) goto 900
@@ -190,9 +193,12 @@ contains
 900     if (present(status)) status = code
     end function create_bspline
 
-    function create_bspline_array(t, c, k, status, extrapolate, periodic) result(s)
-        real(dp), intent(in) :: t(:) !! shared nondecreasing knots
-        real(dp), intent(in) :: c(:,:) !! coefficients: (coefficient, channel)
+    recursive function create_bspline_array(t, c, k, status, extrapolate, periodic) result(s)
+        !! nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        !! capacity = size(c,1) >= n; only the first n coefficients per channel are retained.
+        !! q = size(c,2) >= 1; all channels share the same knots and degree.
+        real(dp), intent(in) :: t(:) !! shape (nt); finite nondecreasing knots with positive base span
+        real(dp), intent(in) :: c(:,:) !! shape (capacity,q); first n coefficients must be finite
         integer, intent(in) :: k !! polynomial degree
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         logical, intent(in), optional :: extrapolate !! allow endpoint extrapolation
@@ -213,8 +219,9 @@ contains
     end function create_bspline_array
 
     ! Right-continuous knot span; the right boundary belongs to the final span.
-    pure integer function find_span(t, k, x) result(s)
-        real(dp), intent(in) :: t(:) !! nondecreasing knots
+    recursive pure integer function find_span(t, k, x) result(s)
+        !! nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        real(dp), intent(in) :: t(:) !! shape (nt); nondecreasing spline knots
         integer, intent(in) :: k !! spline degree
         real(dp), intent(in) :: x !! finite evaluation coordinate
         integer :: lo, hi, mid, nc
@@ -241,12 +248,14 @@ contains
     end function find_span
 
     ! Nonzero B-spline basis functions on the selected span, N(0:k).
-    pure subroutine basis_values(t, k, span, x, vals)
-        real(dp), intent(in) :: t(:) !! knots
+    recursive pure subroutine basis_values(t, k, span, x, vals)
+        !! nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        !! capacity = size(vals) >= k+1; k+1 <= span <= n.
+        real(dp), intent(in) :: t(:) !! shape (nt); nondecreasing spline knots
         integer, intent(in) :: k !! degree
         integer, intent(in) :: span !! current span, 1-based
         real(dp), intent(in) :: x !! evaluation point
-        real(dp), intent(out) :: vals(0:) !! basis values (0:k)
+        real(dp), intent(out) :: vals(0:) !! shape (capacity), lower bound 0; basis workspace, capacity >= k+1
         real(dp) :: left(k), right(k), den, saved, temp
         integer :: j, r
         vals = 0.0_dp
@@ -266,9 +275,10 @@ contains
         end do
     end subroutine basis_values
 
-    pure function eval_bspline(t, c, k, x, extrapolate, periodic) result(v)
-        real(dp), intent(in) :: t(:) !! knots, length size(c)+k+1
-        real(dp), intent(in) :: c(:) !! spline coefficients
+    recursive pure function eval_bspline(t, c, k, x, extrapolate, periodic) result(v)
+        !! nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        real(dp), intent(in) :: t(:) !! shape (nt); nondecreasing spline knots
+        real(dp), intent(in) :: c(:) !! shape (n); finite spline coefficients
         integer, intent(in) :: k !! degree
         real(dp), intent(in) :: x !! query point
         logical, intent(in) :: extrapolate !! endpoint polynomial extrapolation
@@ -300,7 +310,7 @@ contains
         v = d(k)
     end function eval_bspline
 
-    pure real(dp) function spline_eval_scalar(self,x) result(v)
+    recursive pure real(dp) function spline_eval_scalar(self,x) result(v)
         class(bspline_interpolator_type), intent(in) :: self !! spline
         real(dp), intent(in) :: x !! evaluation point
         v = nan_value()
@@ -308,9 +318,11 @@ contains
         v = eval_bspline(self%t,self%c,self%k,x,self%extrapolate,self%periodic)
     end function spline_eval_scalar
 
-    pure function spline_eval_vector(self,x) result(v)
+    recursive pure function spline_eval_vector(self,x) result(v)
+        !! q = size(x) >= 0; empty query vectors are permitted.
+        !! Scalar owners return (q); channel owners return (q,channels).
         class(bspline_interpolator_type), intent(in) :: self !! spline
-        real(dp), intent(in) :: x(:) !! evaluation points
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates
         real(dp) :: v(size(x))
         integer :: i
         do i=1,size(x)
@@ -318,7 +330,7 @@ contains
         end do
     end function spline_eval_vector
 
-    pure function array_eval_scalar(self,x) result(v)
+    recursive pure function array_eval_scalar(self,x) result(v)
         class(bspline_array_interpolator_type), intent(in) :: self !! multichannel spline
         real(dp), intent(in) :: x !! evaluation point
         real(dp), allocatable :: v(:)
@@ -329,9 +341,11 @@ contains
         end do
     end function array_eval_scalar
 
-    pure function array_eval_vector(self,x) result(v)
+    recursive pure function array_eval_vector(self,x) result(v)
+        !! q = size(x) >= 0; empty query vectors are permitted.
+        !! Scalar owners return (q); channel owners return (q,channels).
         class(bspline_array_interpolator_type), intent(in) :: self !! multichannel spline
-        real(dp), intent(in) :: x(:) !! evaluation points
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates
         real(dp), allocatable :: v(:,:)
         integer :: j
         allocate(v(size(x),self%channels()))
@@ -341,7 +355,7 @@ contains
     end function array_eval_vector
 
     ! Derivative in B-spline form: reduce degree and drop outermost knots.
-    function spline_derivative_spline(self, nu, status) result(s)
+    recursive function spline_derivative_spline(self, nu, status) result(s)
         class(bspline_interpolator_type), intent(in) :: self !! spline to differentiate
         integer, intent(in), optional :: nu !! nonnegative derivative order, default 1
         integer, intent(out), optional :: status !! success / invalid input
@@ -374,7 +388,7 @@ contains
 900     if (present(status)) status = code
     end function spline_derivative_spline
 
-    pure real(dp) function spline_deriv_scalar(self,x,nu) result(v)
+    recursive pure real(dp) function spline_deriv_scalar(self,x,nu) result(v)
         class(bspline_interpolator_type), intent(in) :: self !! spline
         real(dp), intent(in) :: x !! evaluation point
         integer, intent(in), optional :: nu !! derivative order, default 1
@@ -416,9 +430,11 @@ contains
         v = eval_bspline(t,c,deg,x,self%extrapolate,self%periodic)
     end function spline_deriv_scalar
 
-    pure function spline_deriv_vector(self,x,nu) result(v)
+    recursive pure function spline_deriv_vector(self,x,nu) result(v)
+        !! q = size(x) >= 0; empty query vectors are permitted.
+        !! Scalar owners return (q); channel owners return (q,channels).
         class(bspline_interpolator_type), intent(in) :: self !! spline
-        real(dp), intent(in) :: x(:) !! evaluation points
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         real(dp) :: v(size(x))
         integer :: i
@@ -427,7 +443,7 @@ contains
         end do
     end function spline_deriv_vector
 
-    pure function array_deriv_scalar(self,x,nu) result(v)
+    recursive pure function array_deriv_scalar(self,x,nu) result(v)
         class(bspline_array_interpolator_type), intent(in) :: self !! spline
         real(dp), intent(in) :: x !! query point
         integer, intent(in), optional :: nu !! derivative order
@@ -439,9 +455,11 @@ contains
         end do
     end function array_deriv_scalar
 
-    pure function array_deriv_vector(self,x,nu) result(v)
+    recursive pure function array_deriv_vector(self,x,nu) result(v)
+        !! q = size(x) >= 0; empty query vectors are permitted.
+        !! Scalar owners return (q); channel owners return (q,channels).
         class(bspline_array_interpolator_type), intent(in) :: self !! spline
-        real(dp), intent(in) :: x(:) !! evaluation points
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         real(dp), allocatable :: v(:,:)
         integer :: j
@@ -451,7 +469,7 @@ contains
         end do
     end function array_deriv_vector
 
-    function spline_antiderivative(self, nu, status) result(s)
+    recursive function spline_antiderivative(self, nu, status) result(s)
         class(bspline_interpolator_type), intent(in) :: self !! spline to integrate
         integer, intent(in), optional :: nu !! positive integral count (default 1)
         integer, intent(out), optional :: status !! status
@@ -541,7 +559,7 @@ contains
         end if
     end function spline_integrate
 
-    pure function array_integrate(self,a,b) result(v)
+    recursive pure function array_integrate(self,a,b) result(v)
         class(bspline_array_interpolator_type), intent(in) :: self !! spline
         real(dp), intent(in) :: a !! lower integration limit
         real(dp), intent(in) :: b !! upper integration limit
@@ -554,7 +572,7 @@ contains
     end function array_integrate
 
     ! Boehm's shape-preserving one-knot insertion, repeated m times.
-    function spline_insert_knot(self, x, m, status) result(s)
+    recursive function spline_insert_knot(self, x, m, status) result(s)
         class(bspline_interpolator_type), intent(in) :: self !! original spline
         real(dp), intent(in) :: x !! new knot within the base interval
         integer, intent(in), optional :: m !! number of insertions, default 1
@@ -603,7 +621,7 @@ contains
 900     if (present(status)) status = code
     end function spline_insert_knot
 
-    function array_insert_knot(self,x,m,status) result(s)
+    recursive function array_insert_knot(self,x,m,status) result(s)
         class(bspline_array_interpolator_type), intent(in) :: self !! original spline
         real(dp), intent(in) :: x !! insertion knot
         integer, intent(in), optional :: m !! repetitions, default 1
@@ -625,21 +643,24 @@ contains
 
     ! Dense design matrix, unlike SciPy's CSR sparse result. Caller may pass
     ! this to a least-squares or banded linear system solver.
-    function bspline_design_matrix(x, t, k, status, extrapolate) result(mat)
-        real(dp), intent(in) :: x(:) !! evaluation coordinates
-        real(dp), intent(in) :: t(:) !! knot vector
+    recursive function bspline_design_matrix(x, t, k, status, extrapolate) result(mat)
+        !! q = size(x) >= 0; nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        !! Successful output has shape (q,n); empty query vectors are permitted.
+        real(dp), intent(in) :: x(:) !! shape (q); finite evaluation coordinates
+        real(dp), intent(in) :: t(:) !! shape (nt); complete nondecreasing knot vector
         integer, intent(in) :: k !! polynomial degree
         integer, intent(out), optional :: status !! 0 success; 1 invalid
         logical, intent(in), optional :: extrapolate !! evaluate outside the base interval (default false)
         real(dp), allocatable :: mat(:,:)
         type(bspline_interpolator_type) :: s
         real(dp), allocatable :: c(:)
-        real(dp) :: v(0:max(0,k))
+        real(dp), allocatable :: v(:)
         integer :: i, j, span, nc, code
         logical :: allow
         code = bspline_status_invalid_input
         allocate(mat(0,0))
-        if (k < 0 .or. size(t) < 2*k+2) goto 900
+        if (k < 0 .or. size(t) < 2) goto 900
+        if (k > (size(t)-2)/2) goto 900
         nc = size(t)-k-1
         allocate(c(nc))
         c = 0.0_dp
@@ -655,6 +676,7 @@ contains
         deallocate(mat)
         allocate(mat(size(x),nc))
         mat = 0.0_dp
+        allocate(v(0:k))
         do i=1,size(x)
             span = find_span(t,k,x(i))
             call basis_values(t,k,span,x(i),v)
@@ -669,9 +691,10 @@ contains
     ! Dense system with partial pivoting. No system BLAS or LAPACK dependency.
     ! This targets moderate 1D collocation systems; future tensor backends
     ! can use a banded solver for larger sample counts.
-    subroutine solve_collocation(mat, rhs, code)
-        real(dp), intent(inout) :: mat(:,:) !! square collocation matrix; overwritten by upper factor
-        real(dp), intent(inout) :: rhs(:,:) !! right-hand sides; overwritten by solution
+    recursive subroutine solve_collocation(mat, rhs, code)
+        !! n = size(mat,1) >= 1; q = size(rhs,2) >= 0. Both arrays are overwritten.
+        real(dp), intent(inout) :: mat(:,:) !! shape (n,n); square collocation matrix, replaced by upper factor
+        real(dp), intent(inout) :: rhs(:,:) !! shape (n,q); right-hand sides, replaced by solutions on success
         integer, intent(out) :: code !! 0 success; 2 singular
         real(dp), allocatable :: tmp(:)
         real(dp) :: pivot, scale, mult
@@ -713,12 +736,13 @@ contains
 
     ! Derivative weights on the entire coefficient vector, used only at the
     ! left/right edges of collocation systems with boundary conditions.
-    subroutine boundary_weights(t,k,x,order,w)
-        real(dp), intent(in) :: t(:) !! knot vector
+    recursive subroutine boundary_weights(t,k,x,order,w)
+        !! nt = size(t) >= 2*k+2; k >= 0; n = nt-k-1.
+        real(dp), intent(in) :: t(:) !! shape (nt); nondecreasing spline knots
         integer, intent(in) :: k !! polynomial degree
         real(dp), intent(in) :: x !! boundary coordinate
         integer, intent(in) :: order !! derivative order (1 or 2)
-        real(dp), intent(out) :: w(:) !! weights for each coefficient
+        real(dp), intent(out) :: w(:) !! shape (n); boundary derivative weights
         type(bspline_interpolator_type) :: basis
         real(dp), allocatable :: c(:)
         integer :: i, nc
@@ -739,15 +763,19 @@ contains
     ! convention and endpoint constraints are adapted from SciPy 1.17.0's
     ! scipy/interpolate/_bsplines.py (BSD-3-Clause); see CODE_PROVENANCE.md
     ! and THIRD_PARTY_LICENSES.md. No FITPACK/LAPACK runtime dependency.
-    subroutine solve_periodic_collocation(x, y, k, t, coeff, status)
-        real(dp), intent(in) :: x(:) !! strictly increasing sample sites, including both endpoints
-        real(dp), intent(in) :: y(:,:) !! sampled ordinates (sample,channel), same values at endpoints
+    recursive subroutine solve_periodic_collocation(x, y, k, t, coeff, status)
+        !! n = size(x) >= 2; q = size(y,2) >= 1; 1 <= k <= 15.
+        !! Sample sites strictly increase; endpoint ordinates agree within native tolerance.
+        !! On success t has n+2*k entries and coeff has (n+k-1,q) entries.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing sample sites including both endpoints
+        real(dp), intent(in) :: y(:,:) !! shape (n,q); finite sample ordinates, matching endpoints
         integer, intent(in) :: k !! polynomial degree in 1:15
-        real(dp), allocatable, intent(out) :: t(:) !! extended periodic knot sequence
-        real(dp), allocatable, intent(out) :: coeff(:,:) !! fitted B-spline coefficients
+        real(dp), allocatable, intent(out) :: t(:) !! shape (n+2*k) on success; allocated periodic knot sequence
+        real(dp), allocatable, intent(out) :: coeff(:,:) !! shape (n+k-1,q) on success; allocated periodic coefficients
         integer, intent(out) :: status !! 0 successful, 1 invalid, 2 singular collocation
         real(dp), allocatable :: adjusted(:), spacing(:), lhs(:,:), rhs(:,:), left(:), right(:)
-        real(dp) :: basis(0:max(0,k)), scale, row_scale
+        real(dp), allocatable :: basis(:)
+        real(dp) :: scale, row_scale
         integer :: n, nc, i, j, r, span
 
         status = bspline_status_invalid_input
@@ -759,7 +787,7 @@ contains
         scale = max(1.0_dp,maxval(abs(y)))
         if (any(abs(y(1,:)-y(n,:)) > 1.0e-12_dp*scale)) return
 
-        allocate(adjusted(n),spacing(n-1))
+        allocate(basis(0:k),adjusted(n),spacing(n-1))
         adjusted = x
         if (mod(k,2) == 0 .and. n > 2) then
             adjusted(2:n-1) = x(2:n-1)-0.5_dp*(x(2:n-1)-x(1:n-2))
@@ -800,14 +828,18 @@ contains
         if (status == bspline_status_success) coeff = rhs
     end subroutine solve_periodic_collocation
 
-    function make_interp_spline_scalar(x, y, k, bc_type, status, extrapolate, knots) result(s)
-        real(dp), intent(in) :: x(:) !! strictly increasing finite sample positions
-        real(dp), intent(in) :: y(:) !! finite data ordinates, shape same as x
+    recursive function make_interp_spline_scalar(x, y, k, bc_type, status, extrapolate, knots) result(s)
+        !! n = size(x) >= 2; 0 <= k <= 15 (default 3).
+        !! For not-a-knot degree >= 2, n >= k+1. Natural/clamped boundaries require k=3.
+        !! Optional knots has nt entries with nt-k-1 = n for not-a-knot, n+2 for natural/clamped.
+        !! Explicit knots are unsupported for k <= 1 and periodic boundary conditions.
+        real(dp), intent(in) :: x(:) !! shape (n); finite strictly increasing sample positions
+        real(dp), intent(in) :: y(:) !! shape (n); finite sampled ordinates
         integer, intent(in), optional :: k !! spline polynomial degree, default 3
         character(len=*), intent(in), optional :: bc_type !! not-a-knot (default), natural, clamped, periodic
         integer, intent(out), optional :: status !! success, invalid-input, or singular
         logical, intent(in), optional :: extrapolate !! extrapolate or wrap for periodic splines (default true)
-        real(dp), intent(in), optional :: knots(:) !! explicit knot vector, if provided
+        real(dp), intent(in), optional :: knots(:) !! shape (nt); optional complete finite nondecreasing knot sequence
         type(bspline_interpolator_type) :: s
         real(dp), allocatable :: t(:), mat(:,:), rhs(:,:), basis(:,:), row(:)
         integer :: deg, n, nc, code, i, j, span, nl
@@ -907,14 +939,19 @@ contains
 900     if (present(status)) status=code
     end function make_interp_spline_scalar
 
-    function make_interp_spline_array(x, y, k, bc_type, status, extrapolate, knots) result(s)
-        real(dp), intent(in) :: x(:) !! sample abscissas
-        real(dp), intent(in) :: y(:,:) !! ordinates (sample, channel), SciPy axis=0
+    recursive function make_interp_spline_array(x, y, k, bc_type, status, extrapolate, knots) result(s)
+        !! n = size(x) >= 2; 0 <= k <= 15 (default 3).
+        !! For channels, q = size(y,2) >= 1.
+        !! For not-a-knot degree >= 2, n >= k+1. Natural/clamped boundaries require k=3.
+        !! Optional knots has nt entries with nt-k-1 = n for not-a-knot, n+2 for natural/clamped.
+        !! Explicit knots are unsupported for k <= 1 and periodic boundary conditions.
+        real(dp), intent(in) :: x(:) !! shape (n); finite strictly increasing sample positions
+        real(dp), intent(in) :: y(:,:) !! shape (n,q); finite sampled ordinates
         integer, intent(in), optional :: k !! spline polynomial degree, default 3
         character(len=*), intent(in), optional :: bc_type !! not-a-knot, natural, clamped, periodic
         integer, intent(out), optional :: status !! construction status
         logical, intent(in), optional :: extrapolate !! extrapolate or wrap for periodic splines (default true)
-        real(dp), intent(in), optional :: knots(:) !! optional knot vector
+        real(dp), intent(in), optional :: knots(:) !! shape (nt); optional complete finite nondecreasing knot sequence
         type(bspline_array_interpolator_type) :: s
         real(dp), allocatable :: t(:), coeff(:,:)
         integer :: j, code, deg
@@ -956,13 +993,15 @@ contains
     ! factors the weighted basis only once for all ordinate channels.
     ! Unlike LSQUnivariateSpline, this allows nondecreasing sample sites,
     ! zero observation weights, repeated internal knots, and degrees 0:15.
-    subroutine fit_full_knots_lsq(x, y, t, k, w_in, c, status)
-        real(dp), intent(in) :: x(:) !! finite nondecreasing observation positions (m)
-        real(dp), intent(in) :: y(:,:) !! finite observations (m, number of channels)
-        real(dp), intent(in) :: t(:) !! complete nondecreasing knot vector (n+k+1)
+    recursive subroutine fit_full_knots_lsq(x, y, t, k, w_in, c, status)
+        !! 0 <= k <= 15; m = size(x) >= k+1; nt = size(t) >= 2*k+2; n = nt-k-1 <= m.
+        !! q = size(y,2) >= 1; all observation channels share the basis factorization.
+        real(dp), intent(in) :: x(:) !! shape (m); finite nondecreasing observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (m,q); finite observations
+        real(dp), intent(in) :: t(:) !! shape (nt); complete finite nondecreasing knot vector
         integer, intent(in) :: k !! polynomial degree, 0:15
-        real(dp), intent(in), optional :: w_in(:) !! nonnegative residual weights, length m; default 1
-        real(dp), allocatable, intent(out) :: c(:,:) !! fitted coefficients (n, channels), only if successful
+        real(dp), intent(in), optional :: w_in(:) !! shape (m); optional finite nonnegative residual weights
+        real(dp), allocatable, intent(out) :: c(:,:) !! shape (n,q) on success; allocated fitted coefficients
         integer, intent(out) :: status !! 0 success, 1 invalid input, 2 rank deficient
         real(dp), allocatable :: weights(:), upper(:,:), rhs(:,:), z(:), basis(:), row(:)
         real(dp) :: a, b, rho, scale, cosine, sine, old, tmp, tol
@@ -971,7 +1010,8 @@ contains
         status = bspline_status_invalid_input
         m = size(x)
         nch = size(y,2)
-        if (k < 0 .or. k > 15 .or. m < k+1 .or. nch < 1) return
+        if (k < 0 .or. k > 15) return
+        if (m < k+1 .or. nch < 1) return
         if (size(y,1) /= m .or. size(t) < 2*k+2) return
         n = size(t)-k-1
         if (n > m) return
@@ -1045,12 +1085,13 @@ contains
         status = bspline_status_success
     end subroutine fit_full_knots_lsq
 
-    function make_lsq_spline_scalar(x, y, t, k, w, status, extrapolate, method) result(s)
-        real(dp), intent(in) :: x(:) !! nondecreasing observation coordinates (m)
-        real(dp), intent(in) :: y(:) !! scalar observations (m)
-        real(dp), intent(in) :: t(:) !! *complete* B-spline knots, unlike LSQUnivariateSpline
+    recursive function make_lsq_spline_scalar(x, y, t, k, w, status, extrapolate, method) result(s)
+        !! 0 <= k <= 15; m = size(x) >= k+1; nt = size(t) >= 2*k+2; n = nt-k-1 <= m.
+        real(dp), intent(in) :: x(:) !! shape (m); finite nondecreasing observation coordinates
+        real(dp), intent(in) :: y(:) !! shape (m); finite observations
+        real(dp), intent(in) :: t(:) !! shape (nt); complete finite nondecreasing knot vector
         integer, intent(in), optional :: k !! degree 0:15, default 3
-        real(dp), intent(in), optional :: w(:) !! nonnegative residual weights, default one
+        real(dp), intent(in), optional :: w(:) !! shape (m); optional finite nonnegative residual weights
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 singular
         logical, intent(in), optional :: extrapolate !! polynomial extrapolation (default true)
         character(len=*), intent(in), optional :: method !! 'qr' only; other methods rejected
@@ -1072,12 +1113,14 @@ contains
 900     if (present(status)) status = code
     end function make_lsq_spline_scalar
 
-    function make_lsq_spline_channels(x, y, t, k, w, status, extrapolate, method) result(s)
-        real(dp), intent(in) :: x(:) !! nondecreasing sample coordinates (m)
-        real(dp), intent(in) :: y(:,:) !! observations (m, channels)
-        real(dp), intent(in) :: t(:) !! complete knot vector (n+k+1)
+    recursive function make_lsq_spline_channels(x, y, t, k, w, status, extrapolate, method) result(s)
+        !! 0 <= k <= 15; m = size(x) >= k+1; nt = size(t) >= 2*k+2; n = nt-k-1 <= m.
+        !! q = size(y,2) >= 1; all observation channels share the basis factorization.
+        real(dp), intent(in) :: x(:) !! shape (m); finite nondecreasing observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (m,q); finite observations
+        real(dp), intent(in) :: t(:) !! shape (nt); complete finite nondecreasing knot vector
         integer, intent(in), optional :: k !! degree 0:15, default 3
-        real(dp), intent(in), optional :: w(:) !! nonnegative residual weights, default one
+        real(dp), intent(in), optional :: w(:) !! shape (m); optional finite nonnegative residual weights
         integer, intent(out), optional :: status !! 0 success, 1 invalid input, 2 singular
         logical, intent(in), optional :: extrapolate !! polynomial extrapolation (default true)
         character(len=*), intent(in), optional :: method !! 'qr' only
@@ -1103,15 +1146,20 @@ contains
     ! This entry point preserves its historical degree 1:5, strict x,
     ! strictly increasing interior knots and positive-weight constraints;
     ! the shared banded QR solver also supports the more general factory.
-    subroutine fit_lsq_spline(x, y, interior, w_in, k_in, bbox, t, c, status)
-        real(dp), intent(in) :: x(:) !! strictly increasing sample sites, length m
-        real(dp), intent(in) :: y(:,:) !! observations, shape (m, channels)
-        real(dp), intent(in) :: interior(:) !! strictly increasing internal knots
-        real(dp), intent(in), optional :: w_in(:) !! positive residual weights
+    recursive subroutine fit_lsq_spline(x, y, interior, w_in, k_in, bbox, t, c, status)
+        !! degree = k_in when present, otherwise 3; 1 <= degree <= 5.
+        !! m = size(x) >= degree+1.
+        !! r = size(interior) is in 0..m-degree-1; complete coefficient count is n=r+degree+1.
+        !! Optional bbox has two entries enclosing the increasing sample sites; interior knots lie strictly inside.
+        !! q = size(y,2) >= 1.
+        real(dp), intent(in) :: x(:) !! shape (m); finite strictly increasing observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (m,q); finite sampled ordinates
+        real(dp), intent(in) :: interior(:) !! shape (r); strictly increasing finite interior knots, possibly empty
+        real(dp), intent(in), optional :: w_in(:) !! shape (m); optional positive finite residual weights
         integer, intent(in), optional :: k_in !! degree, default 3, supported 1:5
-        real(dp), intent(in), optional :: bbox(:) !! support bounds [left,right]
-        real(dp), allocatable, intent(out) :: t(:) !! complete knot vector
-        real(dp), allocatable, intent(out) :: c(:,:) !! fitted coefficients
+        real(dp), intent(in), optional :: bbox(:) !! shape (2); optional finite support bounds [left,right]
+        real(dp), allocatable, intent(out) :: t(:) !! shape (r+2*degree+2) on successful knot construction; allocated complete knots
+        real(dp), allocatable, intent(out) :: c(:,:) !! shape (n,q) on success; allocated fitted coefficients
         integer, intent(out) :: status !! success, invalid input or singular
         real(dp) :: left, right
         integer :: m, deg
@@ -1120,7 +1168,8 @@ contains
         m = size(x)
         deg = 3
         if (present(k_in)) deg = k_in
-        if (deg < 1 .or. deg > 5 .or. m < deg+1 .or. size(y,1) /= m &
+        if (deg < 1 .or. deg > 5) return
+        if (m < deg+1 .or. size(y,1) /= m &
             .or. size(y,2) < 1 .or. size(interior) > m-deg-1) return
         if (.not. all(ieee_is_finite(x)) .or. .not. all(ieee_is_finite(y)) &
             .or. .not. all(ieee_is_finite(interior))) return
@@ -1147,13 +1196,17 @@ contains
         call fit_full_knots_lsq(x,y,t,deg,w_in,c,status)
     end subroutine fit_lsq_spline
 
-    function lsq_spline_scalar(x, y, t, w, k, bbox, status, extrapolate) result(s)
-        real(dp), intent(in) :: x(:) !! sample coordinates, strictly increasing
-        real(dp), intent(in) :: y(:) !! scalar data values
-        real(dp), intent(in) :: t(:) !! interior knots (not repeated end knots)
-        real(dp), intent(in), optional :: w(:) !! positive residual weights
+    recursive function lsq_spline_scalar(x, y, t, w, k, bbox, status, extrapolate) result(s)
+        !! degree = k when present, otherwise 3; 1 <= degree <= 5.
+        !! m = size(x) >= degree+1.
+        !! r = size(t) is in 0..m-degree-1; complete coefficient count is n=r+degree+1.
+        !! Optional bbox has two entries enclosing the increasing sample sites; interior knots lie strictly inside.
+        real(dp), intent(in) :: x(:) !! shape (m); finite strictly increasing observation coordinates
+        real(dp), intent(in) :: y(:) !! shape (m); finite sampled ordinates
+        real(dp), intent(in) :: t(:) !! shape (r); strictly increasing finite interior knots, possibly empty
+        real(dp), intent(in), optional :: w(:) !! shape (m); optional positive finite residual weights
         integer, intent(in), optional :: k !! degree 1:5, default 3
-        real(dp), intent(in), optional :: bbox(:) !! support interval [left,right]
+        real(dp), intent(in), optional :: bbox(:) !! shape (2); optional finite support bounds [left,right]
         integer, intent(out), optional :: status !! result code 0/1/2
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         type(bspline_interpolator_type) :: s
@@ -1169,13 +1222,18 @@ contains
         if (present(status)) status = code
     end function lsq_spline_scalar
 
-    function lsq_spline_matrix(x, y, t, w, k, bbox, status, extrapolate) result(s)
-        real(dp), intent(in) :: x(:) !! sample coordinates, strictly increasing
-        real(dp), intent(in) :: y(:,:) !! output channels, shape (n,channels)
-        real(dp), intent(in) :: t(:) !! interior knots
-        real(dp), intent(in), optional :: w(:) !! positive residual weights
+    recursive function lsq_spline_matrix(x, y, t, w, k, bbox, status, extrapolate) result(s)
+        !! degree = k when present, otherwise 3; 1 <= degree <= 5.
+        !! m = size(x) >= degree+1.
+        !! r = size(t) is in 0..m-degree-1; complete coefficient count is n=r+degree+1.
+        !! Optional bbox has two entries enclosing the increasing sample sites; interior knots lie strictly inside.
+        !! q = size(y,2) >= 1.
+        real(dp), intent(in) :: x(:) !! shape (m); finite strictly increasing observation coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (m,q); finite sampled ordinates
+        real(dp), intent(in) :: t(:) !! shape (r); strictly increasing finite interior knots, possibly empty
+        real(dp), intent(in), optional :: w(:) !! shape (m); optional positive finite residual weights
         integer, intent(in), optional :: k !! spline degree 1:5, default 3
-        real(dp), intent(in), optional :: bbox(:) !! domain bounds [left,right]
+        real(dp), intent(in), optional :: bbox(:) !! shape (2); optional finite support bounds [left,right]
         integer, intent(out), optional :: status !! result code 0/1/2
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         type(bspline_array_interpolator_type) :: s
@@ -1192,9 +1250,10 @@ contains
 
     ! Exact-data counterpart to LSQUnivariateSpline. For s=0, the FITPACK
     ! interpolating spline has the not-a-knot knot placement used here.
-    function interpolated_spline_scalar(x, y, k, status, extrapolate) result(s)
-        real(dp), intent(in) :: x(:) !! strictly increasing observations
-        real(dp), intent(in) :: y(:) !! scalar ordinates
+    recursive function interpolated_spline_scalar(x, y, k, status, extrapolate) result(s)
+        !! 1 <= k <= 5 (default 3); n = size(x) >= k+1.
+        real(dp), intent(in) :: x(:) !! shape (n); finite strictly increasing observations
+        real(dp), intent(in) :: y(:) !! shape (n); finite sampled ordinates
         integer, intent(in), optional :: k !! polynomial degree, default 3
         integer, intent(out), optional :: status !! construction status
         logical, intent(in), optional :: extrapolate !! endpoint extrapolation
@@ -1208,9 +1267,11 @@ contains
         s = make_interp_spline_scalar(x,y,k,status=status,extrapolate=extrapolate)
     end function interpolated_spline_scalar
 
-    function interpolated_spline_matrix(x, y, k, status, extrapolate) result(s)
-        real(dp), intent(in) :: x(:) !! strictly increasing observations
-        real(dp), intent(in) :: y(:,:) !! observations (sample,channel)
+    recursive function interpolated_spline_matrix(x, y, k, status, extrapolate) result(s)
+        !! 1 <= k <= 5 (default 3); n = size(x) >= k+1.
+        !! q = size(y,2) >= 1.
+        real(dp), intent(in) :: x(:) !! shape (n); finite strictly increasing observations
+        real(dp), intent(in) :: y(:,:) !! shape (n,q); finite sampled ordinates
         integer, intent(in), optional :: k !! degree, default 3
         integer, intent(out), optional :: status !! construction status
         logical, intent(in), optional :: extrapolate !! endpoint extrapolation

@@ -1,0 +1,374 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_bspline_channels_bridge.f90",
+  "module": "scifort_interpolate_bspline_channels_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_bspline_channels",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_BSPLINE_CHANNELS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_bspline_channels_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_valid.",
+      "argument_docs": {
+        "self": "array spline to validate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_bspline_channels_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_knots.",
+      "argument_docs": {
+        "self": "multichannel spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_bspline_channels_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_coefficients.",
+      "argument_docs": {
+        "self": "multichannel spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_bspline_channels_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_channels.",
+      "argument_docs": {
+        "self": "possibly uninitialized spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "integrate": {
+      "symbol": "scifort_interpolate_bspline_channels_integrate",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_integrate.",
+      "argument_docs": {
+        "self": "spline",
+        "a": "lower integration limit",
+        "b": "upper integration limit",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      }
+    },
+    "insert_knot": {
+      "symbol": "scifort_interpolate_bspline_channels_insert_knot",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_insert_knot.",
+      "argument_docs": {
+        "self": "original spline",
+        "x": "insertion knot",
+        "m": "repetitions, default 1",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_m": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "m": "has_m"
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_bspline_channels_evaluate_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_eval_scalar.",
+      "argument_docs": {
+        "self": "multichannel spline",
+        "x": "evaluation point",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      }
+    },
+    "evaluate_vector": {
+      "symbol": "scifort_interpolate_bspline_channels_evaluate_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_eval_vector.",
+      "argument_docs": {
+        "self": "multichannel spline",
+        "x": "query coordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      }
+    },
+    "derivative_values_scalar": {
+      "symbol": "scifort_interpolate_bspline_channels_derivative_values_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_deriv_scalar.",
+      "argument_docs": {
+        "self": "spline",
+        "x": "query point",
+        "nu": "derivative order",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "derivative_values_vector": {
+      "symbol": "scifort_interpolate_bspline_channels_derivative_values_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native array_deriv_vector.",
+      "argument_docs": {
+        "self": "spline",
+        "x": "query coordinates",
+        "nu": "derivative order",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bspline_channels",
+          "release_symbol": "scifort_interpolate_bspline_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_bspline_channels_generated.f90",
+    "header": "include/scifort_generated_interpolate_bspline_channels.h",
+    "coverage": "bindings/cabi_config/interpolate_bspline_channels_coverage.json",
+    "shape_documentation": "docs/interpolate_bspline_channels_shapes.md"
+  }
+}

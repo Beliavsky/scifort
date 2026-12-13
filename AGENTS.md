@@ -244,6 +244,8 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed cubic and real/complex power-/Bernstein-basis polynomial ownership,
   construction, evaluation, calculus, conversion, extension and native-root
   bridge procedures also opt into the prototype.
+  Reviewed B-spline construction, evaluation, calculus, knot insertion, design
+  matrix and PPoly conversion bridge procedures also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.
