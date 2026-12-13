@@ -1235,6 +1235,40 @@ Allocation behavior inside native routines and intrinsic component copying still
 follows the compiler/native implementation; the generator does not promise
 recovery from every possible resource failure.
 
+Reviewed rank-one arrays of native values can use a separate policy:
+
+```json
+"owned_array_arguments": {
+  "items": {"type": "worker", "access": "snapshot"}
+}
+```
+
+The original dummy must be required assumed-shape `type`/`class`, rank one and
+`intent(in)`, with the exact reviewed provider identity. The forwarding bridge
+accepts a rank-one `type(c_ptr)` input; the consuming C policy selects
+`borrowed_handle_arrays` with the corresponding type tag and release symbol.
+Each live box is intrinsically copied into an invocation-local native value
+array before the unchanged native procedure is called. Empty lists and repeated
+handles are permitted; the native routine decides whether an empty value array
+is mathematically valid. Null elements return the configured invalid status.
+The pointer array and native value array never transfer ownership. Private
+allocatable components follow the same reviewed value-copy contract as scalar
+objects; outer allocation failure uses the configured allocation status.
+
+Owned-result destinations must differ from every borrowed array element and
+ordinary owned input. Repetition within input lists is allowed. A scalar input
+may also appear in a list: the list holds an independent snapshot. Python uses
+the existing frozen borrowed-list validation and deterministic handle locking;
+C callers keep all objects alive and synchronize shared access during calls.
+Mutable/optional/higher-rank object arrays, callbacks and runtime rank dispatch
+are deliberately rejected by this forwarding policy. No project-specific
+native types or numerical operations are built into the generator.
+
+`test_forward_object_arrays.py` checks independent nested-value counters,
+optional numerical weights, empty/repeated inputs, scalar/list overlap,
+destination alias rejection, null/wrong/closed elements, native failure rollback,
+capacities and concurrent calls in checked/optimized Fortran, C11/C++11 and Python.
+
 Mutable owned entries reject borrowed callbacks and retained native allocatable
 bridge outputs. For allocated native output arguments, select `output_capacity`
 so validation occurs before state commit rather than later in the C transport:
@@ -1246,7 +1280,7 @@ so validation occurs before state commit rather than later in the C transport:
 }
 ```
 
-Each selected argument must be an allocated numeric native output of reviewed
+Each selected argument must be an allocated numeric or logical native output of reviewed
 rank 1 through 15. Optional outputs become required bridge outputs and are always
 requested. The entry's ordinary `shapes` define caller capacities, while new
 integer `sizes` report each actual native extent. Every field is checked before
@@ -1264,6 +1298,22 @@ The consuming C policy uses explicit output capacities, ordinary output arrays
 and `opaque_handles`; it must not configure these fields as `allocatable_outputs`.
 Native completion codes with usable data can use `native_status_output` before
 capacity validation and state commit. Deciding those codes is project policy.
+
+Numeric/logical function results can combine `result_capacity` with reviewed
+allocated side outputs in `output_capacity`. The generator reports all actual
+extents, validates every selected capacity, then copies the result and side
+outputs together. Native errors leave used extents zero. Logical buffers are
+initialized to false and use the existing C `logical_outputs` integer mapping;
+the C policy also selects its logical staging `output_error_status`. Python
+decodes logical arrays to NumPy booleans. `publish_on_error` retains its existing
+C publication rules. This does not add object-array outputs or ordinary output
+arguments to owned-result function policies.
+
+`test_forward_logical_capacity.py` compiles allocated logical function results
+and real results with independently sized optional logical side outputs. It
+checks empty/padded arrays, nondefault C flag encodings, native errors, joint
+capacity failure without partial array copies, and strict C11/C++11/Python
+clients in checked and optimized builds.
 
 `test_forward_capacity.py` and `test_forward_objects.py` compile independent
 Fortran providers and C11/C++11/Python clients in checked and optimized profiles.

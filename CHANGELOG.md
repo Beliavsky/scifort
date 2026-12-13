@@ -1,3 +1,12 @@
+## 2026-12-13 - Generated native object arrays and logical capacities
+
+- Snapshot reviewed rank-one native value arrays from borrowed handle lists,
+  preserving private layouts and caller ownership, with destination alias checks.
+- Support allocated logical results and joint numeric-result/logical-side-output
+  capacities; validate every capacity before publishing selected array values.
+- Check repeated/empty inputs, optional weights, native errors, rollback, lifetime,
+  concurrency and strict C11/C++11/Python in checked and optimized builds.
+
 ## 2026-12-13 - Generated owned rotation and rigid-transform interfaces
 
 - Generate 55 numerical overloads and six ownership entry points for scalar

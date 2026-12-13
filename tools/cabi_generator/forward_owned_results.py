@@ -155,7 +155,14 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
         '        integer :: fb_result_allocation']
     objects['prepare'] += ['        '+config['status_argument']+'='+str(config['invalid_status']),
         '        if (.not.c_associated('+name+')) return']
+    arrays = dict(objects.get('array_handles', []))
     for other in objects['actuals']:
+        if other in arrays:
+            index = arrays[other]
+            objects['prepare'] += ['        do '+index+'=1,size('+other+')',
+                '            if (c_associated('+name+','+other+'('+index+'))) return',
+                '        end do']
+            continue
         objects['prepare'] += ['        if (c_associated('+name+','+other+')) return']
     objects['prepare'] += ['        call c_f_pointer('+name+','+pointer+')',
         '        if (.not.allocated('+pointer+'%value)) return',

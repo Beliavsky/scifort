@@ -15896,3 +15896,15 @@ rigid transformations also use homogeneous-matrix identities and native tests.
 The original strict C11/C++11 clients exercise generated ownership transport.
 No SciPy implementation is copied. See docs/spatial_transform_c_api.md for
 coverage, buffer contracts, raw index conventions and remaining interface gaps.
+
+## Generated native object-array snapshots and logical capacities
+
+The object-array snapshot policy and joint function-result/side-output capacity
+support are original SciFort MIT generator work. They inspect reviewed native
+declarations and emit invocation-local transport, not numerical algorithms.
+Native type identities, mathematical validity, shapes and C status/flag mappings
+remain consuming-project policy. No external source or dependency is imported.
+Independent synthetic nested-counter and logical-result fixtures check compiled
+Fortran/C11/C++11/Python behavior, empty/repeated inputs, aliases, failure rollback,
+capacity publication and concurrency. Existing scalar ownership and numerical
+capacity tests remain regression coverage.

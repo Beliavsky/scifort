@@ -37,6 +37,7 @@ import forward_scalar_limits
 import forward_logical_inputs
 import forward_independent_ranks
 import forward_values
+import forward_object_arrays
 
 
 def comment(value):
@@ -76,6 +77,9 @@ def fixed_extents(info):
 
 
 def declaration(name,info,rank,kind,doc,shape=None,required=False):
+    if info.get('_owned_array'):
+        return ('        type(c_ptr), intent(in) :: '+name+'(:) !! shape ('
+                +','.join(shape)+'); '+comment(doc))
     if info.get('_value_type'):
         optional=', optional' if info['optional'] and not required else ''
         return '        type('+info['_value_type']+'), intent(inout)'+optional+' :: '+name+' !! '+comment(doc)
@@ -98,7 +102,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -163,14 +167,17 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if 'owned_arguments' in entry and not owned:
         raise ValueError('owned_arguments must review native object inputs')
     objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
+    if 'owned_array_arguments' in entry:
+        if entry.get('callback_adapters') or entry.get('rank_dispatch'):
+            raise ValueError('owned array snapshots do not support callbacks or runtime rank dispatch')
+        forward_object_arrays.bind(entry['owned_array_arguments'],args,node,tree,config,
+                                  owned_types or {},objects)
     objects['value_imports']=(forward_values.prepare(entry['value_arguments'],args,node,tree,config,root)
                               if 'value_arguments' in entry else {})
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
     native_names={a['name'] for a in args}
     capacity=dict(declarations=[],initial=[],finish=[],actuals={})
     if 'output_capacity' in entry:
-        if isinstance(node,F.Function_Subprogram):
-            raise ValueError('output_capacity currently requires a native subroutine')
         if not isinstance(entry['output_capacity'],dict):
             raise ValueError('output_capacity requires a nonempty output policy')
         retained=entry.get('allocatable_outputs',[])
@@ -444,7 +451,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
                 '('+','.join(':' for _ in range(result['rank']))+')']
-        lines+=['        '+result['name']+'=0']
+        lines+=['        '+result['name']+('=.false.' if result['type']=='logical' else '=0')]
     initial=list(capacity['initial'])
     if result_capacity:initial+=result_capacity['initial']
     if character_result:initial+=['        '+result['name']+'=0']
@@ -592,12 +599,19 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines+=forward_character.finish(character_result,temporary,result['name'],status,config['invalid_status'])
     if callbacks['adapters']:
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
-    if result_capacity:lines+=result_capacity['finish']
+    joint_capacity=result_capacity is not None and bool(capacity['actuals'])
+    if joint_capacity:
+        lines+=['        if ('+status+'/=0) return',
+                '        '+status+'='+str(config['invalid_status']),
+                *result_capacity['metadata'],*capacity['metadata'],
+                *result_capacity['checks'],*capacity['checks'],
+                *result_capacity['copies'],*capacity['copies'],'        '+status+'=0']
+    elif result_capacity:lines+=result_capacity['finish']
     if record:lines+=record['finish']
     if owned_result:
         if native_status:lines+=['        if ('+status+'/=0) return']
         lines+=owned_result
-    lines+=capacity['finish']
+    if not joint_capacity:lines+=capacity['finish']
     if objects['commit']:
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
                 '        end if']

@@ -20,7 +20,7 @@ def prepare(policy,args,config,dtype):
                 or 'allocatable' not in attrs or info.get('assumed_rank')
                 or type(info['rank']) is not int or not 1<=info['rank']<=15
                 or info['shape'].replace(' ','')!=','.join(':' for _ in range(info['rank']))
-                or not info['type'].startswith(('real','complex','integer'))):
+                or not info['type'].startswith(('real','complex','integer','logical'))):
             raise ValueError('capacity outputs require allocated native numeric output arrays')
         typ=dtype(info,config['kind_name']);sizes=options['sizes']
         if not isinstance(sizes,list) or len(sizes)!=info['rank']:
@@ -36,7 +36,7 @@ def prepare(policy,args,config,dtype):
         local='fb_capacity_'+name;generate.identifier(local)
         actuals[name]=local
         declarations.append('        '+typ+', allocatable :: '+local+'('+','.join(':' for _ in sizes)+')')
-        initial.append('        '+name+'=0')
+        initial.append('        '+name+('=.false.' if typ=='logical' else '=0'))
         info.update(intent='out',attributes=['intent(out)'],optional=False)
         metadata+=['        if (allocated('+local+')) then',*[
             '            '+size+'=size('+local+','+str(i)+')' for i,size in enumerate(sizes,1)],
@@ -50,4 +50,5 @@ def prepare(policy,args,config,dtype):
     status=config['status_argument']
     finish=['        if ('+status+'/=0) return','        '+status+'='+str(config['invalid_status']),
             *metadata,*checks,*copies,'        '+status+'=0']
-    return dict(declarations=declarations,initial=initial,finish=finish,actuals=actuals)
+    return dict(declarations=declarations,initial=initial,finish=finish,actuals=actuals,
+                metadata=metadata,checks=checks,copies=copies)
