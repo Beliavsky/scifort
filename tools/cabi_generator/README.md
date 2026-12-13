@@ -73,14 +73,57 @@ function directly, with a reviewed interface and purity:
 }
 ```
 
-The source interface must have exactly one default-bound assumed-shape
+For direct real transport, the source interface must have exactly one
+default-bound assumed-shape
 `real(kind), intent(in)` vector and a separately declared ordinary real scalar
 result. Purity must match the explicit boolean policy. Optional functions,
 procedure pointers, other ranks/categories and allocated results are rejected.
 The generated module declares a checked local interface and forwards the
 procedure directly; it adds no numerical adapter or mutable state.
 
-Use C signature `real_vector_to_real_impure` with interface
+For non-pure numeric reductions, explicitly add both `category` and
+`result_category`, each `real` or `complex`, to select paired-array transport:
+
+```json
+"func": {
+  "mode": "vector_reduction",
+  "source": "src/provider.f90",
+  "module": "example_provider",
+  "interface": "reduce_complex_values",
+  "pure": false,
+  "lifetime": "call",
+  "category": "complex",
+  "result_category": "complex"
+}
+```
+
+The reviewed native interface still receives one default-bound assumed-shape
+vector and returns an ordinary scalar. The generated local function calls a
+paired subroutine with an output vector of length one. Configure C signature
+`arrays_to_arrays` with interface
+`fb_reduce_pair_<category>_<result_category>_1`, a rank-one input record and a
+rank-one output record of the respective categories, plus context and positive
+`error_status`. All four category pairs are supported. Complex buffers use the
+existing interleaved component representation; no C complex return convention,
+Fortran descriptor or new runtime protocol is needed. C callbacks must check the
+requested output length, fill that element and return zero on success.
+
+The corresponding low-level Python callback returns a one-element array, for
+example `lambda values: np.array([np.sum(values)])`. The consuming project's
+convenience layer can adapt its scalar-return callback convention. Input copies
+are read-only; exceptions retain their identity, skip subsequent foreign calls
+and preserve caller output buffers. A nonzero C callback status likewise returns
+the configured call error status without publishing outputs. Callback context
+side effects cannot be rolled back. The original direct real transport remains
+unchanged when neither category field is supplied. Paired transport rejects pure
+callbacks, optional procedures, mismatched categories and allocated results.
+
+`test_forward_numeric_reductions.NumericReductionTests` checks all four pairs,
+native ranks 0..15 and empty vectors, C status failures, Python exceptions and
+invalid result shapes, reentry, concurrency and checked/optimized C11/C++11 calls.
+
+For direct real transport, use C signature `real_vector_to_real_impure` with
+interface
 `fb_reduce_real_1_impure`, or `real_vector_to_real` with
 `fb_reduce_real_1_pure` when `pure` is true. Configure the borrowed context through
 the existing C callback policy. C callbacks return a double and have no integer
@@ -94,7 +137,8 @@ callback exceptions, reentry and concurrency with checked/optimized Fortran,
 strict C11/C++11 clients and Python. Run it with the generator test `PYTHONPATH`:
 
 ```bat
-build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_vector_reductions.VectorReductionTests -v
+set PYTHONPATH=tools\cabi_generator;tools\cabi_generator\tests
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_vector_reductions test_forward_numeric_reductions -v
 ```
 
 ## Independently ranked arrays

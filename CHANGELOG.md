@@ -1,3 +1,14 @@
+## 2026-12-12 - Numeric reduction callback generation
+
+- Extend reviewed vector-reduction forwarding with explicit real/complex input
+  and result categories using the existing paired-array C/Python callback
+  protocol; preserve the original direct real callback ABI.
+- Keep native scalar-return callbacks behind generated one-element output
+  adapters, without compiler-dependent complex returns or project-specific code.
+- Check all four category pairs, native ranks 0..15, empty inputs, status and
+  exception propagation, protected outputs, reentry and concurrent calls using
+  checked/optimized Fortran and strict C11/C++11 clients.
+
 ## 2026-12-12 - Generated image-processing interfaces
 
 - Generate all 33 numerical overloads for region measurements, binary morphology,
