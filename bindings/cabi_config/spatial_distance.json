@@ -1,0 +1,461 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_distance_bridge.f90",
+  "module": "scifort_spatial_distance_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_distance",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_DISTANCE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "point_distance": {
+      "symbol": "scifort_spatial_distance_point_distance",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_v1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_variance1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inv_cov1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inv_cov2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1"
+        ],
+        "v": [
+          "n_v1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native point_distance.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "u": "first coordinate vector",
+        "v": "second coordinate vector, same length as u",
+        "metric": "supported metric, default euclidean",
+        "p": "Minkowski exponent > 0, default 2",
+        "w": "nonnegative coordinate weights for supported metrics",
+        "status": "native failure or invalid transport/capacity (9)",
+        "variance": "required for pointwise seuclidean",
+        "inv_cov": "required for pointwise mahalanobis",
+        "base": "Jensen-Shannon logarithm base > 1 (default e)",
+        "values": "native distance result",
+        "has_metric": "zero absent; one present",
+        "has_p": "zero absent; one present",
+        "has_base": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_variance": "zero absent; one present",
+        "has_inv_cov": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "p": "has_p",
+        "base": "has_base"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "variance": "has_variance",
+        "inv_cov": "has_inv_cov"
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "pdist": {
+      "symbol": "scifort_spatial_distance_pdist",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_variance1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inv_cov1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inv_cov2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native pdist.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "points (observations, dimensions)",
+        "metric": "supported metric, default euclidean",
+        "p": "Minkowski exponent > 0, default 2",
+        "w": "nonnegative coordinate weights for supported metrics",
+        "status": "native failure or invalid transport/capacity (9)",
+        "variance": "seuclidean component variance; estimated if absent",
+        "inv_cov": "Mahalanobis inverse covariance; estimated if absent",
+        "base": "Jensen-Shannon logarithm base >1 (default e)",
+        "values": "native distance result",
+        "used_values1": "returned result extent",
+        "has_metric": "zero absent; one present",
+        "has_p": "zero absent; one present",
+        "has_base": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_variance": "zero absent; one present",
+        "has_inv_cov": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "p": "has_p",
+        "base": "has_base"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "variance": "has_variance",
+        "inv_cov": "has_inv_cov"
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "cdist": {
+      "symbol": "scifort_spatial_distance_cdist",
+      "dimensions": [
+        {
+          "name": "n_xa1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xa2",
+          "minimum": 0
+        },
+        {
+          "name": "n_xb1",
+          "minimum": 0
+        },
+        {
+          "name": "n_xb2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        },
+        {
+          "name": "n_variance1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inv_cov1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inv_cov2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "xa": [
+          "n_xa1",
+          "n_xa2"
+        ],
+        "xb": [
+          "n_xb1",
+          "n_xb2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native cdist.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "xa": "first points (observations, dimensions)",
+        "xb": "second points (observations, dimensions)",
+        "metric": "supported metric, default euclidean",
+        "p": "Minkowski exponent > 0, default 2",
+        "w": "nonnegative coordinate weights for supported metrics",
+        "status": "native failure or invalid transport/capacity (9)",
+        "variance": "seuclidean component variance; estimated if absent",
+        "inv_cov": "Mahalanobis inverse covariance; estimated if absent",
+        "base": "Jensen-Shannon logarithm base >1 (default e)",
+        "values": "native distance result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "has_metric": "zero absent; one present",
+        "has_p": "zero absent; one present",
+        "has_base": "zero absent; one present",
+        "has_w": "zero absent; one present",
+        "has_variance": "zero absent; one present",
+        "has_inv_cov": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "p": "has_p",
+        "base": "has_base"
+      },
+      "optional_arrays": {
+        "w": "has_w",
+        "variance": "has_variance",
+        "inv_cov": "has_inv_cov"
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "squareform_to_matrix": {
+      "symbol": "scifort_spatial_distance_squareform_to_matrix",
+      "dimensions": [
+        {
+          "name": "n_v1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "n_v1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native squareform_to_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "v": "condensed upper triangle, length n*(n-1)/2",
+        "status": "native failure or invalid transport/capacity (9)",
+        "values": "native distance result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      }
+    },
+    "squareform_to_vector": {
+      "symbol": "scifort_spatial_distance_squareform_to_vector",
+      "dimensions": [
+        {
+          "name": "n_m1",
+          "minimum": 0
+        },
+        {
+          "name": "n_m2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "n_m1",
+          "n_m2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native squareform_to_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "m": "symmetric square distance matrix",
+        "checks": "verify zero diagonal and symmetry, default true",
+        "status": "native failure or invalid transport/capacity (9)",
+        "values": "native distance result",
+        "used_values1": "returned result extent",
+        "has_checks": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "checks": "has_checks"
+      },
+      "logical_inputs": {
+        "checks": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_u1": "explicit buffer extent",
+    "n_v1": "explicit buffer extent",
+    "n_w1": "explicit buffer extent",
+    "n_variance1": "explicit buffer extent",
+    "n_inv_cov1": "explicit buffer extent",
+    "n_inv_cov2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_xa1": "explicit buffer extent",
+    "n_xa2": "explicit buffer extent",
+    "n_xb1": "explicit buffer extent",
+    "n_xb2": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_m1": "explicit buffer extent",
+    "n_m2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_distance_generated.f90",
+    "header": "include/scifort_generated_spatial_distance.h",
+    "coverage": "bindings/cabi_config/spatial_distance_coverage.json",
+    "shape_documentation": "docs/spatial_distance_shapes.md"
+  }
+}

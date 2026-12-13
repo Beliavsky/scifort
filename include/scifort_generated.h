@@ -601,6 +601,7 @@
 #include "scifort_generated_skellam.h"
 #include "scifort_generated_skewcauchy.h"
 #include "scifort_generated_skewnorm.h"
+#include "scifort_generated_spatial_distance.h"
 #include "scifort_generated_special_ortho_group.h"
 #include "scifort_generated_spectral_dense_complex.h"
 #include "scifort_generated_spectral_dense_real.h"

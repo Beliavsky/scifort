@@ -5936,3 +5936,9 @@ to `api.cluster.vq` and `api.cluster.hierarchy`: whitening, VQ, k-means, linkage
 flat clusters, statistics, leaf ordering, validators and copied tree/dendrogram
 results. Count initialization uses explicit `api.rng(...)` streams. Python tree
 and VQ indices follow SciPy conventions while raw interfaces retain native IDs.
+
+[Spatial distances](../../docs/spatial_distance_c_api.md) expose all 19 native
+metrics through `api.spatial.distance`, including scalar conveniences, `pdist`,
+`cdist` and `squareform`. Optional weights and variance/covariance estimates
+preserve native defaults. Strided/endian input conversion stays in Python;
+all metric calculations stay in Fortran.

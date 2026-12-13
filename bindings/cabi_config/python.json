@@ -36295,6 +36295,48 @@
           "n_r2": 0
         }
       }
+    },
+    "spatial_distance": {
+      "manifests": [
+        "bindings/cabi_config/spatial_distance.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "pdist": {
+          "n_values1": 0
+        },
+        "cdist": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "squareform_to_matrix": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "squareform_to_vector": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {
+        "point_distance": {
+          "n_w1": 0,
+          "n_variance1": 0,
+          "n_inv_cov1": 0,
+          "n_inv_cov2": 0
+        },
+        "pdist": {
+          "n_w1": 0,
+          "n_variance1": 0,
+          "n_inv_cov1": 0,
+          "n_inv_cov2": 0
+        },
+        "cdist": {
+          "n_w1": 0,
+          "n_variance1": 0,
+          "n_inv_cov1": 0,
+          "n_inv_cov2": 0
+        }
+      }
     }
   },
   "reduction_facades": {

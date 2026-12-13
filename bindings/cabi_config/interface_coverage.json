@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4282,
+    "array_adapters": 4287,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5590,
-    "python": 5474,
+    "exports": 5595,
+    "python": 5479,
     "scalar": 1192
   },
   "procedures": [
@@ -35709,6 +35709,36 @@
       "python": "skewnorm.sf",
       "scalar": "scifort_skewnorm_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_spatial_distance_cdist",
+      "module": "scifort_spatial_distance_bridge",
+      "procedure": "cdist",
+      "python": "spatial_distance.cdist"
+    },
+    {
+      "array_adapter": "scifort_spatial_distance_pdist",
+      "module": "scifort_spatial_distance_bridge",
+      "procedure": "pdist",
+      "python": "spatial_distance.pdist"
+    },
+    {
+      "array_adapter": "scifort_spatial_distance_point_distance",
+      "module": "scifort_spatial_distance_bridge",
+      "procedure": "point_distance",
+      "python": "spatial_distance.point_distance"
+    },
+    {
+      "array_adapter": "scifort_spatial_distance_squareform_to_matrix",
+      "module": "scifort_spatial_distance_bridge",
+      "procedure": "squareform_to_matrix",
+      "python": "spatial_distance.squareform_to_matrix"
+    },
+    {
+      "array_adapter": "scifort_spatial_distance_squareform_to_vector",
+      "module": "scifort_spatial_distance_bridge",
+      "procedure": "squareform_to_vector",
+      "python": "spatial_distance.squareform_to_vector"
     },
     {
       "array_adapter": "scifort_special_ortho_group_rvs_f64",

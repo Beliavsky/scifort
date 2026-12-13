@@ -422,17 +422,17 @@ contains
     end function distance_kernel
 
     recursive function point_distance(u, v, metric, p, w, status, variance, inv_cov, base) result(dist)
-        !! p=size(u)>=1; all paired vectors share the coordinate count.
-        real(dp), intent(in) :: u(:) !! shape (p); first coordinate vector
-        real(dp), intent(in) :: v(:) !! shape (p); second coordinate vector, same length as u
+        !! q=size(u)>=1 is the coordinate count; p is the separate Minkowski exponent.
+        real(dp), intent(in) :: u(:) !! shape (q); first coordinate vector
+        real(dp), intent(in) :: v(:) !! shape (q); second coordinate vector, same length as u
         character(len=*), intent(in), optional :: metric !! supported metric, default euclidean
         real(dp), intent(in), optional :: p !! Minkowski exponent > 0, default 2
-        real(dp), intent(in), optional :: w(:) !! shape (p); nonnegative coordinate weights for
+        real(dp), intent(in), optional :: w(:) !! shape (q); nonnegative coordinate weights for
         !! supported metrics
         integer, intent(out), optional :: status !! zero on success; one for invalid arguments
-        real(dp), intent(in), optional :: variance(:) !! shape (p); required for pointwise
+        real(dp), intent(in), optional :: variance(:) !! shape (q); required for pointwise
         !! seuclidean
-        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); required for pointwise
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (q,q); required for pointwise
         !! mahalanobis
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base > 1 (default e)
         real(dp) :: dist
@@ -467,18 +467,19 @@ contains
     end function point_distance
 
     recursive function cdist(xa, xb, metric, p, w, status, variance, inv_cov, base) result(dist)
-        !! p is the common feature count, p>=1; n and m are nonnegative observation counts.
+        !! q is the common feature count, q>=1; n and m are nonnegative row counts.
+        !! The scalar p is the separate Minkowski exponent.
         !! pdist returns n*(n-1)/2 entries; cdist returns shape (n,m) on success.
-        real(dp), intent(in) :: xa(:,:) !! shape (n,p); first points (observations, dimensions)
-        real(dp), intent(in) :: xb(:,:) !! shape (m,p); second points (observations, dimensions)
+        real(dp), intent(in) :: xa(:,:) !! shape (n,q); first points (observations, dimensions)
+        real(dp), intent(in) :: xb(:,:) !! shape (m,q); second points (observations, dimensions)
         character(len=*), intent(in), optional :: metric !! supported metric, default euclidean
         real(dp), intent(in), optional :: p !! Minkowski exponent > 0, default 2
-        real(dp), intent(in), optional :: w(:) !! shape (p); nonnegative coordinate weights for
+        real(dp), intent(in), optional :: w(:) !! shape (q); nonnegative coordinate weights for
         !! supported metrics
         integer, intent(out), optional :: status !! zero on success; one for invalid arguments
-        real(dp), intent(in), optional :: variance(:) !! shape (p); seuclidean component variance;
+        real(dp), intent(in), optional :: variance(:) !! shape (q); seuclidean component variance;
         !! estimated if absent
-        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); Mahalanobis inverse
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (q,q); Mahalanobis inverse
         !! covariance; estimated if absent
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base >1 (default e)
         real(dp), allocatable :: dist(:,:)
@@ -541,17 +542,18 @@ contains
     end function cdist
 
     recursive function pdist(x, metric, p, w, status, variance, inv_cov, base) result(dist)
-        !! p is the common feature count, p>=1; n and m are nonnegative observation counts.
+        !! q is the common feature count, q>=1; n and m are nonnegative row counts.
+        !! The scalar p is the separate Minkowski exponent.
         !! pdist returns n*(n-1)/2 entries; cdist returns shape (n,m) on success.
-        real(dp), intent(in) :: x(:,:) !! shape (n,p); points (observations, dimensions)
+        real(dp), intent(in) :: x(:,:) !! shape (n,q); points (observations, dimensions)
         character(len=*), intent(in), optional :: metric !! supported metric, default euclidean
         real(dp), intent(in), optional :: p !! Minkowski exponent > 0, default 2
-        real(dp), intent(in), optional :: w(:) !! shape (p); nonnegative coordinate weights for
+        real(dp), intent(in), optional :: w(:) !! shape (q); nonnegative coordinate weights for
         !! supported metrics
         integer, intent(out), optional :: status !! zero on success; one for invalid arguments
-        real(dp), intent(in), optional :: variance(:) !! shape (p); seuclidean component variance;
+        real(dp), intent(in), optional :: variance(:) !! shape (q); seuclidean component variance;
         !! estimated if absent
-        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); Mahalanobis inverse
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (q,q); Mahalanobis inverse
         !! covariance; estimated if absent
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base >1 (default e)
         real(dp), allocatable :: dist(:)

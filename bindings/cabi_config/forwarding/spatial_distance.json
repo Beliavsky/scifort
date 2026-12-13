@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_distance.f90",
+  "native_module": "scifort_spatial_distance",
+  "module": "scifort_spatial_distance_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "point_distance",
+      "target": "point_distance",
+      "shapes": {
+        "u": [
+          "n_u1"
+        ],
+        "v": [
+          "n_v1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ]
+      },
+      "description": "Evaluate native point_distance.",
+      "argument_docs": {
+        "u": "first coordinate vector",
+        "v": "second coordinate vector, same length as u",
+        "metric": "supported metric, default euclidean",
+        "p": "Minkowski exponent > 0, default 2",
+        "w": "nonnegative coordinate weights for supported metrics",
+        "status": "native failure or invalid transport/capacity (9)",
+        "variance": "required for pointwise seuclidean",
+        "inv_cov": "required for pointwise mahalanobis",
+        "base": "Jensen-Shannon logarithm base > 1 (default e)",
+        "values": "native distance result"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "pdist",
+      "target": "pdist",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Evaluate native pdist.",
+      "argument_docs": {
+        "x": "points (observations, dimensions)",
+        "metric": "supported metric, default euclidean",
+        "p": "Minkowski exponent > 0, default 2",
+        "w": "nonnegative coordinate weights for supported metrics",
+        "status": "native failure or invalid transport/capacity (9)",
+        "variance": "seuclidean component variance; estimated if absent",
+        "inv_cov": "Mahalanobis inverse covariance; estimated if absent",
+        "base": "Jensen-Shannon logarithm base >1 (default e)",
+        "values": "native distance result",
+        "used_values1": "returned result extent"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "cdist",
+      "target": "cdist",
+      "shapes": {
+        "xa": [
+          "n_xa1",
+          "n_xa2"
+        ],
+        "xb": [
+          "n_xb1",
+          "n_xb2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Evaluate native cdist.",
+      "argument_docs": {
+        "xa": "first points (observations, dimensions)",
+        "xb": "second points (observations, dimensions)",
+        "metric": "supported metric, default euclidean",
+        "p": "Minkowski exponent > 0, default 2",
+        "w": "nonnegative coordinate weights for supported metrics",
+        "status": "native failure or invalid transport/capacity (9)",
+        "variance": "seuclidean component variance; estimated if absent",
+        "inv_cov": "Mahalanobis inverse covariance; estimated if absent",
+        "base": "Jensen-Shannon logarithm base >1 (default e)",
+        "values": "native distance result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "squareform_to_matrix",
+      "target": "squareform",
+      "shapes": {
+        "v": [
+          "n_v1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Evaluate native squareform_to_matrix.",
+      "argument_docs": {
+        "v": "condensed upper triangle, length n*(n-1)/2",
+        "status": "native failure or invalid transport/capacity (9)",
+        "values": "native distance result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      },
+      "result_argument": "values",
+      "specific": "squareform_to_matrix",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "squareform_to_vector",
+      "target": "squareform",
+      "shapes": {
+        "m": [
+          "n_m1",
+          "n_m2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Evaluate native squareform_to_vector.",
+      "argument_docs": {
+        "m": "symmetric square distance matrix",
+        "checks": "verify zero diagonal and symmetry, default true",
+        "status": "native failure or invalid transport/capacity (9)",
+        "values": "native distance result",
+        "used_values1": "returned result extent"
+      },
+      "result_argument": "values",
+      "specific": "squareform_to_vector",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spatial_distance_bridge.f90"
+}

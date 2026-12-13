@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5590 |
+| exports | 5595 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4282 |
+| array_adapters | 4287 |
 | elementwise | 1192 |
-| python | 5474 |
+| python | 5479 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5257,6 +5257,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_skewnorm_probability_bridge | skewnorm_pdf | scifort_skewnorm_pdf_f64 | scifort_skewnorm_pdf_vec_f64 |  | scifort_skewnorm_pdf_elementwise_f64 | skewnorm.pdf |
 | scifort_skewnorm_probability_bridge | skewnorm_ppf | scifort_skewnorm_ppf_f64 | scifort_skewnorm_ppf_vec_f64 |  | scifort_skewnorm_ppf_elementwise_f64 | skewnorm.ppf |
 | scifort_skewnorm_probability_bridge | skewnorm_sf | scifort_skewnorm_sf_f64 | scifort_skewnorm_sf_vec_f64 |  | scifort_skewnorm_sf_elementwise_f64 | skewnorm.sf |
+| scifort_spatial_distance_bridge | cdist |  |  | scifort_spatial_distance_cdist |  | spatial_distance.cdist |
+| scifort_spatial_distance_bridge | pdist |  |  | scifort_spatial_distance_pdist |  | spatial_distance.pdist |
+| scifort_spatial_distance_bridge | point_distance |  |  | scifort_spatial_distance_point_distance |  | spatial_distance.point_distance |
+| scifort_spatial_distance_bridge | squareform_to_matrix |  |  | scifort_spatial_distance_squareform_to_matrix |  | spatial_distance.squareform_to_matrix |
+| scifort_spatial_distance_bridge | squareform_to_vector |  |  | scifort_spatial_distance_squareform_to_vector |  | spatial_distance.squareform_to_vector |
 | scifort_special_ortho_group | special_ortho_group_rvs |  |  | scifort_special_ortho_group_rvs_f64 |  | special_ortho_group.rvs |
 | scifort_special_ortho_group | special_ortho_group_rvs_array |  |  | scifort_special_ortho_group_rvs_array_f64 |  | special_ortho_group.rvs_array |
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |

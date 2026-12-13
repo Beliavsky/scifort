@@ -663,5 +663,6 @@
   "ndimage_order.json",
   "ndimage_vectorized.json",
   "cluster_vq.json",
-  "cluster_hierarchy.json"
+  "cluster_hierarchy.json",
+  "spatial_distance.json"
 ]

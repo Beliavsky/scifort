@@ -1,0 +1,585 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "xa",
+        "xb",
+        "has_metric",
+        "metric",
+        "has_p",
+        "p",
+        "has_w",
+        "w",
+        "status",
+        "has_variance",
+        "variance",
+        "has_inv_cov",
+        "inv_cov",
+        "has_base",
+        "base",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_xa1",
+        "n_xa2",
+        "n_xb1",
+        "n_xb2",
+        "n_w1",
+        "n_variance1",
+        "n_inv_cov1",
+        "n_inv_cov2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_inv_cov1": 0,
+        "n_inv_cov2": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_variance1": 0,
+        "n_w1": 0,
+        "n_xa1": 0,
+        "n_xa2": 0,
+        "n_xb1": 0,
+        "n_xb2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inv_cov": "has_inv_cov",
+        "variance": "has_variance",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "base": "has_base",
+        "metric": "has_metric",
+        "p": "has_p"
+      },
+      "procedure": "cdist",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inv_cov1": {
+            "argument": "inv_cov",
+            "axis": 1
+          },
+          "n_inv_cov2": {
+            "argument": "inv_cov",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_variance1": {
+            "argument": "variance",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_xa1": {
+            "argument": "xa",
+            "axis": 1
+          },
+          "n_xa2": {
+            "argument": "xa",
+            "axis": 2
+          },
+          "n_xb1": {
+            "argument": "xb",
+            "axis": 1
+          },
+          "n_xb2": {
+            "argument": "xb",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_inv_cov1": 0,
+          "n_inv_cov2": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_variance1": 0,
+          "n_w1": 0,
+          "n_xa1": 0,
+          "n_xa2": 0,
+          "n_xb1": 0,
+          "n_xb2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "xa": [
+          "n_xa1",
+          "n_xa2"
+        ],
+        "xb": [
+          "n_xb1",
+          "n_xb2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_distance_cdist"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "has_p",
+        "p",
+        "has_w",
+        "w",
+        "status",
+        "has_variance",
+        "variance",
+        "has_inv_cov",
+        "inv_cov",
+        "has_base",
+        "base",
+        "used_values1",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_w1",
+        "n_variance1",
+        "n_inv_cov1",
+        "n_inv_cov2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_inv_cov1": 0,
+        "n_inv_cov2": 0,
+        "n_values1": 0,
+        "n_variance1": 0,
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inv_cov": "has_inv_cov",
+        "variance": "has_variance",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "base": "has_base",
+        "metric": "has_metric",
+        "p": "has_p"
+      },
+      "procedure": "pdist",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inv_cov1": {
+            "argument": "inv_cov",
+            "axis": 1
+          },
+          "n_inv_cov2": {
+            "argument": "inv_cov",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_variance1": {
+            "argument": "variance",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_inv_cov1": 0,
+          "n_inv_cov2": 0,
+          "n_values1": 0,
+          "n_variance1": 0,
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_distance_pdist"
+      ]
+    },
+    {
+      "arguments": [
+        "u",
+        "v",
+        "has_metric",
+        "metric",
+        "has_p",
+        "p",
+        "has_w",
+        "w",
+        "status",
+        "has_variance",
+        "variance",
+        "has_inv_cov",
+        "inv_cov",
+        "has_base",
+        "base",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_v1",
+        "n_w1",
+        "n_variance1",
+        "n_inv_cov1",
+        "n_inv_cov2"
+      ],
+      "dimensions": {
+        "n_inv_cov1": 0,
+        "n_inv_cov2": 0,
+        "n_u1": 0,
+        "n_v1": 0,
+        "n_variance1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "inv_cov": "has_inv_cov",
+        "variance": "has_variance",
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "base": "has_base",
+        "metric": "has_metric",
+        "p": "has_p"
+      },
+      "procedure": "point_distance",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_inv_cov1": {
+            "argument": "inv_cov",
+            "axis": 1
+          },
+          "n_inv_cov2": {
+            "argument": "inv_cov",
+            "axis": 2
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_v1": {
+            "argument": "v",
+            "axis": 1
+          },
+          "n_variance1": {
+            "argument": "variance",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_inv_cov1": 0,
+          "n_inv_cov2": 0,
+          "n_u1": 0,
+          "n_v1": 0,
+          "n_variance1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inv_cov": [
+          "n_inv_cov1",
+          "n_inv_cov2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "v": [
+          "n_v1"
+        ],
+        "variance": [
+          "n_variance1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_distance_point_distance"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "status",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_v1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_v1": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "squareform_to_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_v1": {
+            "argument": "v",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_v1": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "v": [
+          "n_v1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_distance_squareform_to_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "has_checks",
+        "checks",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_m1",
+        "n_m2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_m1": 0,
+        "n_m2": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "checks": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "checks": "has_checks"
+      },
+      "procedure": "squareform_to_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_m1": {
+            "argument": "m",
+            "axis": 1
+          },
+          "n_m2": {
+            "argument": "m",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_m1": 0,
+          "n_m2": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "m": [
+          "n_m1",
+          "n_m2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_distance_squareform_to_vector"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/generated/spatial_distance_bridge.f90",
+  "source_sha256": "ece94d8eab32cb0fc87c7b9be6c7daa1f5efb26673dbcebb15688e4d10e6ea55"
+}

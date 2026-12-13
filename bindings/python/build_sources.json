@@ -455,6 +455,7 @@
     "signal_windows",
     "signal_zpk_conversion",
     "signal_zpk_design",
+    "spatial_distance",
     "special_ortho_group",
     "spectral_dense_complex",
     "spectral_dense_real",
@@ -4277,6 +4278,14 @@
     ],
     "src/c_api/generated/skewnorm_generated.f90": [
       "src/c_api/skewnorm_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spatial_distance_bridge.f90": [
+      "src/kinds.f90",
+      "src/spatial_distance.f90"
+    ],
+    "src/c_api/generated/spatial_distance_generated.f90": [
+      "src/c_api/generated/spatial_distance_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/special_ortho_group_generated.f90": [
@@ -8857,6 +8866,7 @@
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
+    "scifort_c_api_generated_spatial_distance": "src/c_api/generated/spatial_distance_generated.f90",
     "scifort_c_api_generated_special_ortho_group": "src/c_api/generated/special_ortho_group_generated.f90",
     "scifort_c_api_generated_spectral_dense_complex": "src/c_api/generated/spectral_dense_complex_generated.f90",
     "scifort_c_api_generated_spectral_dense_real": "src/c_api/generated/spectral_dense_real_generated.f90",
@@ -9571,6 +9581,7 @@
     "scifort_skewnorm": "src/stats/skewnorm.f90",
     "scifort_skewnorm_probability_bridge": "src/c_api/skewnorm_probability_bridge.f90",
     "scifort_spatial_distance": "src/spatial_distance.f90",
+    "scifort_spatial_distance_bridge": "src/c_api/generated/spatial_distance_bridge.f90",
     "scifort_special_distribution_helpers": "src/special/distribution_helpers.f90",
     "scifort_special_elementary": "src/special/elementary.f90",
     "scifort_special_noncentral_distribution_helpers": "src/special/noncentral_distribution_helpers.f90",
@@ -10576,6 +10587,8 @@
     "src/c_api/generated/skellam_generated.f90": "3d8c58c80b502ab9ed1baebf52c5b4a0b1db0f5a3396d4d9b661f8b3c4c975b8",
     "src/c_api/generated/skewcauchy_generated.f90": "ee264af5336e54fef4da943391172451ca242ea88206bdd3f582866fd0cfd80a",
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
+    "src/c_api/generated/spatial_distance_bridge.f90": "ece94d8eab32cb0fc87c7b9be6c7daa1f5efb26673dbcebb15688e4d10e6ea55",
+    "src/c_api/generated/spatial_distance_generated.f90": "61a53f3b3296d5fd09d72aa564a57d9bca7e3f2c2da5adafe8425b7a9431838a",
     "src/c_api/generated/special_ortho_group_generated.f90": "9559dcf5f3aa726d01fb8788484722774b543d2709b191fccf8051d7a6890d16",
     "src/c_api/generated/spectral_dense_complex_generated.f90": "352ea7c99cb72dedc0ca4ff8b9f6be3577bbef625e31fe7892c5a450746b312a",
     "src/c_api/generated/spectral_dense_real_generated.f90": "e6e5d18ce7239bfacb003c19d78e8a86dc0e15b0b84e490fc02265a764ce0d77",
@@ -11015,7 +11028,7 @@
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/signal_zpk_conversion.f90": "322d9d8615c5d5fa4f0059896708ffff82eb2fa5f059ce5e916484981c7ff812",
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
-    "src/spatial_distance.f90": "669167aa41102b4233bf29d15b8ed6cd1af9cf0cce734a3896ff625336b1d189",
+    "src/spatial_distance.f90": "cc6a87936f8e88c06ae1d1786064b9e5f0a2d822db1a25e181b3c3974293475d",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
@@ -12720,6 +12733,8 @@
     "src/c_api/generated/skellam_generated.f90",
     "src/c_api/generated/skewcauchy_generated.f90",
     "src/c_api/generated/skewnorm_generated.f90",
+    "src/c_api/generated/spatial_distance_bridge.f90",
+    "src/c_api/generated/spatial_distance_generated.f90",
     "src/stats/special_ortho_group.f90",
     "src/c_api/generated/special_ortho_group_generated.f90",
     "src/linalg_spectral_norm.f90",

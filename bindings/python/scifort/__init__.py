@@ -45,6 +45,7 @@ from .score import Scores
 from .power_transform import PowerTransforms
 from .random import RandomState
 from .cluster import CLUSTER_GROUPS, Clustering, ClusterNode
+from .spatial import Spatial
 from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -79,6 +80,7 @@ class Scifort(API):
         self.exponnorm = Exponnorm(self._library)
         self.ndimage = NDImage({name:getattr(self,name) for name in NDIMAGE_GROUPS})
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
+        self.spatial = Spatial(self.spatial_distance)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)

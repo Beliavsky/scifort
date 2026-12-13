@@ -1,3 +1,13 @@
+## 2026-12-13 - Generated spatial distance interfaces
+
+- Generate all five spatial-distance overloads for C/Python, supporting 19
+  metrics, optional weights/statistics and condensed/square conversions.
+- Add api.spatial.distance NumPy conveniences with scalar metric names,
+  layout conversion, native defaults and documented numerical differences.
+- Disambiguate feature-count shape comments from the Minkowski exponent p.
+- Check every metric across point/condensed/cross calls, capacities, optional
+  presence, undefined results, concurrency and native/C11/C++11 agreement.
+
 ## 2026-12-13 - Generated clustering interfaces
 
 - Add generated C/Python interfaces for all 12 VQ/k-means and 46 hierarchy

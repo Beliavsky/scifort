@@ -15855,3 +15855,17 @@ comparison helper. They copy no SciPy algorithm. A genuinely complex bilinear
 TF is checked through the defining s=2*fs*(z-1)/(z+1) response identity, while
 native/C root values and failure flags are compared directly under floating-
 point traps. See docs/analog_response_c_api.md for shape and compatibility limits.
+
+## Generated spatial distance interfaces
+
+The forwarding recipe, C/Python policies and NumPy spatial-distance facade are
+original SciFort MIT integration work over src/spatial_distance.f90. The reusable
+generator emits the adapters; project metric enums, shape documentation and
+Python conventions remain in consuming configurations and integration modules.
+No numerical implementation, coefficient, third-party source or dependency is
+imported. Native distance provenance and intentional compatibility limitations
+remain authoritative. Feature-count comment names change no numerical statement.
+
+Tests call installed SciPy public APIs as references, use direct native results
+and compile original C11/C++11 clients. No SciPy implementation is copied.
+See docs/spatial_distance_c_api.md for contracts and validation commands.

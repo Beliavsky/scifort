@@ -207,6 +207,8 @@ and [image measurements, morphology and distance transforms](docs/ndimage_c_api.
 neighborhood, Fourier and grayscale filters, including Python callbacks.
 [Clustering interfaces](docs/cluster_c_api.md) cover whitening, VQ, k-means and
 hierarchical clustering, including explicit RNG streams and copied tree results.
+[Spatial distance interfaces](docs/spatial_distance_c_api.md) cover 19 metrics,
+condensed/cross-distance batches and square-matrix conversion.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.
