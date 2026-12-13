@@ -1,3 +1,15 @@
+## 2026-12-12 - Generated multidimensional image-filter interfaces
+
+- Add seven generated C/Python groups covering all 71 numerical filter overloads
+  in scifort_ndimage, with 75 entries including grid/flat multi-result layouts.
+- Add NumPy conveniences for Gaussian, uniform, kernel, order, grayscale and
+  Fourier filters, plus neighborhood, line, derivative and batched callbacks.
+- Document constrained public/private array shapes and preserve native defaults,
+  complex arithmetic, selected-axis conventions and numerical resource limits.
+- Correct single-stage nonseparable grayscale validation for permuted axes:
+  validate only the stages used, after axis mapping, and guard parity shifts
+  against integer overflow. Add native and Python regression cases.
+
 ## 2026-12-12 - Factored independent-rank presence dispatch
 
 - Add an opt-in private helper that separates rank reconstruction from native

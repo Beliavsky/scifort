@@ -1,0 +1,869 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage.f90",
+  "native_module": "scifort_ndimage",
+  "module": "scifort_ndimage_grey_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "black_tophat",
+      "target": "black_tophat_nd",
+      "description": "Forward native black_tophat_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "grey_closing",
+      "target": "grey_closing_nd",
+      "description": "Forward native grey_closing_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "grey_dilation",
+      "target": "grey_dilation_nd",
+      "description": "Forward native grey_dilation_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "grey_erosion",
+      "target": "grey_erosion_nd",
+      "description": "Forward native grey_erosion_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "grey_opening",
+      "target": "grey_opening_nd",
+      "description": "Forward native grey_opening_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "morphological_gradient",
+      "target": "morphological_gradient_nd",
+      "description": "Forward native morphological_gradient_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "morphological_laplace",
+      "target": "morphological_laplace_nd",
+      "description": "Forward native morphological_laplace_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "white_tophat",
+      "target": "white_tophat_nd",
+      "description": "Forward native white_tophat_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint",
+          "structure"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "coupled_arrays": {
+          "structure": "footprint"
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_grey_bridge.f90"
+}

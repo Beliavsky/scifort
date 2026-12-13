@@ -1,0 +1,2049 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_vectorized_bridge.f90",
+  "module": "scifort_ndimage_vectorized_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_vectorized",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_VECTORIZED_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "vectorized_filter_multi_real_grid": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_real_grid",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_real_nd with grid result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real image, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "shape [output shape,channels] or [pixels,channels]",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "compact window widths",
+        "footprint": "compact Boolean stencil",
+        "origin": "selected-axis origins",
+        "mode": "border mode, including valid",
+        "cval": "constant exterior value, may be NaN",
+        "modes": "mixed axis boundary modes",
+        "axes": "selected one-based axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir2nr2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_real_flat": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_real_flat",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_real_nd with flat result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real image, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "shape [output shape,channels] or [pixels,channels]",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "compact window widths",
+        "footprint": "compact Boolean stencil",
+        "origin": "selected-axis origins",
+        "mode": "border mode, including valid",
+        "cval": "constant exterior value, may be NaN",
+        "modes": "mixed axis boundary modes",
+        "axes": "selected one-based axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir2nr2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_complex_grid": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_complex_grid",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_complex_nd with grid result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex source, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "output with trailing channel axis, or flat",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis window widths",
+        "footprint": "compact active footprint",
+        "origin": "shifted window origins",
+        "mode": "border extension mode or valid",
+        "cval": "exterior value",
+        "modes": "per-axis boundaries",
+        "axes": "one-based selected axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic2nc2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_complex_flat": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_complex_flat",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_complex_nd with flat result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex source, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "output with trailing channel axis, or flat",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis window widths",
+        "footprint": "compact active footprint",
+        "origin": "shifted window origins",
+        "mode": "border extension mode or valid",
+        "cval": "exterior value",
+        "modes": "per-axis boundaries",
+        "axes": "one-based selected axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic2nc2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_r2c_grid": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_r2c_grid",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_r2c_nd with grid result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir2nc2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_r2c_flat": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_r2c_flat",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_r2c_nd with flat result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir2nc2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_c2r_grid": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_c2r_grid",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_c2r_nd with grid result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic2nr2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_multi_c2r_flat": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_multi_c2r_flat",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_multi_c2r_nd with flat result storage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic2nr2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_real": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_real_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "source array of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "filtered data; smaller shape in valid mode",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "footprint widths in axes order",
+        "footprint": "active stencil cells",
+        "origin": "origins in axes order",
+        "mode": "boundary extension or valid",
+        "cval": "exterior value, may be NaN",
+        "modes": "per-axis boundaries",
+        "axes": "selected axes, one-based",
+        "batch_size": "upper bound on output pixels per call",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir2nr1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_complex": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_complex_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex source array, ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "complex output, reduced for valid mode",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "rectangular neighborhood widths",
+        "footprint": "active stencil cells",
+        "origin": "per-axis origins",
+        "mode": "boundary extension or valid",
+        "cval": "complex constant exterior",
+        "modes": "per-axis boundaries",
+        "axes": "chosen image dimensions",
+        "batch_size": "maximum output pixels per batch",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic2nc1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_r2c": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_r2c",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_r2c_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "image-shaped output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "selected active neighbors",
+        "origin": "selected-axis offsets",
+        "mode": "boundary mode or valid",
+        "cval": "outside value, same type as input",
+        "modes": "axis-specific modes",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir2nc1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "vectorized_filter_c2r": {
+      "symbol": "scifort_ndimage_vectorized_vectorized_filter_c2r",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vectorized_filter_c2r_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "image-shaped output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "selected active neighbors",
+        "origin": "selected-axis offsets",
+        "mode": "boundary mode or valid",
+        "cval": "outside value, same type as input",
+        "modes": "axis-specific modes",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_batch_size": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7,
+          "valid": 8
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic2nr1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "n_sizes1": "caller buffer extent or native rank-vector length",
+    "n_footprint": "caller buffer extent or native rank-vector length",
+    "n_origin1": "caller buffer extent or native rank-vector length",
+    "n_modes1": "caller buffer extent or native rank-vector length",
+    "n_axes1": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length",
+    "rank_footprint": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_vectorized_generated.f90",
+    "header": "include/scifort_generated_ndimage_vectorized.h",
+    "coverage": "bindings/cabi_config/ndimage_vectorized_coverage.json",
+    "shape_documentation": "docs/ndimage_vectorized_shapes.md"
+  },
+  "omit_internal_implementations": [
+    "vectorized_filter_multi_real_grid",
+    "vectorized_filter_multi_real_flat",
+    "vectorized_filter_multi_complex_grid",
+    "vectorized_filter_multi_complex_flat",
+    "vectorized_filter_multi_r2c_grid",
+    "vectorized_filter_multi_r2c_flat",
+    "vectorized_filter_multi_c2r_grid",
+    "vectorized_filter_multi_c2r_flat",
+    "vectorized_filter_real",
+    "vectorized_filter_complex",
+    "vectorized_filter_r2c",
+    "vectorized_filter_c2r"
+  ]
+}

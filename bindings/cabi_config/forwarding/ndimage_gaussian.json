@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage.f90",
+  "native_module": "scifort_ndimage",
+  "module": "scifort_ndimage_gaussian_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "gaussian1d_real",
+      "target": "gaussian_filter1d_nd",
+      "description": "Forward native gaussian1d_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "original data",
+        "sigma": "Gaussian width on selected axis",
+        "axis": "one-based axis",
+        "y": "filtered image",
+        "order": "derivative order 0..3",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant outside value",
+        "truncate": "Gaussian cutoff",
+        "radius": "selected-axis kernel radius",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian1d_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "gaussian1d_complex",
+      "target": "gaussian_filter1d_nd",
+      "description": "Forward native gaussian1d_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex original data",
+        "sigma": "Gaussian width on selected axis",
+        "axis": "one-based axis",
+        "y": "filtered image",
+        "order": "derivative order 0..3",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant outside value",
+        "truncate": "Gaussian cutoff",
+        "radius": "selected-axis kernel radius",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian1d_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "gaussian_real_vector",
+      "target": "gaussian_filter_nd",
+      "description": "Forward native gaussian_real_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "order": [
+          "n_order1"
+        ],
+        "radius": [
+          "n_radius1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source array",
+        "sigma": "per-axis standard deviations",
+        "y": "filtered array, same shape",
+        "order": "derivative orders; default zero",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant outside value",
+        "truncate": "cutoff in sigmas",
+        "radius": "per-axis kernel radii",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian_real_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "gaussian_real_scalar",
+      "target": "gaussian_filter_nd",
+      "description": "Forward native gaussian_real_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source array",
+        "sigma": "shared Gaussian width",
+        "y": "filtered image",
+        "order": "common derivative order",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant boundary value",
+        "truncate": "cutoff in sigmas",
+        "radius": "common kernel radius",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian_real_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "gaussian_complex_vector",
+      "target": "gaussian_filter_nd",
+      "description": "Forward native gaussian_complex_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "order": [
+          "n_order1"
+        ],
+        "radius": [
+          "n_radius1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "sigma": "widths per axis",
+        "y": "filtered image",
+        "order": "derivative orders",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "outside value",
+        "truncate": "Gaussian cutoff",
+        "radius": "kernel radii per axis",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian_complex_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "gaussian_complex_scalar",
+      "target": "gaussian_filter_nd",
+      "description": "Forward native gaussian_complex_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source complex array",
+        "sigma": "shared Gaussian width",
+        "y": "filtered image",
+        "order": "common derivative order",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant boundary value",
+        "truncate": "cutoff in sigmas",
+        "radius": "common kernel radius",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian_complex_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "gradient_magnitude_vector",
+      "target": "gaussian_gradient_magnitude_nd",
+      "description": "Forward native gradient_magnitude_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "sigma": "per-axis standard deviations",
+        "y": "Gaussian gradient magnitude",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "truncate": "cutoff in sigmas",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gradient_magnitude_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "gradient_magnitude_scalar",
+      "target": "gaussian_gradient_magnitude_nd",
+      "description": "Forward native gradient_magnitude_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "sigma": "common Gaussian width",
+        "y": "gradient magnitude",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "truncate": "cutoff in sigmas",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gradient_magnitude_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "gaussian_laplace_vector",
+      "target": "gaussian_laplace_nd",
+      "description": "Forward native gaussian_laplace_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "sigma": "per-axis Gaussian widths",
+        "y": "Laplacian of Gaussian",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "truncate": "cutoff in sigmas",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian_laplace_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "gaussian_laplace_scalar",
+      "target": "gaussian_laplace_nd",
+      "description": "Forward native gaussian_laplace_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "sigma": "common Gaussian width",
+        "y": "Gaussian Laplacian",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "truncate": "cutoff in sigmas",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "gaussian_laplace_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_gaussian_bridge.f90"
+}

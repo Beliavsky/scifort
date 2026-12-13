@@ -1,0 +1,1347 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_grey_bridge.f90",
+  "module": "scifort_ndimage_grey_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_grey",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_GREY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "black_tophat": {
+      "symbol": "scifort_ndimage_grey_black_tophat",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native black_tophat_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "grey_closing": {
+      "symbol": "scifort_ndimage_grey_grey_closing",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grey_closing_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "grey_dilation": {
+      "symbol": "scifort_ndimage_grey_grey_dilation",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grey_dilation_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "grey_erosion": {
+      "symbol": "scifort_ndimage_grey_grey_erosion",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grey_erosion_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "grey_opening": {
+      "symbol": "scifort_ndimage_grey_grey_opening",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grey_opening_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "morphological_gradient": {
+      "symbol": "scifort_ndimage_grey_morphological_gradient",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native morphological_gradient_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "morphological_laplace": {
+      "symbol": "scifort_ndimage_grey_morphological_laplace",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native morphological_laplace_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    },
+    "white_tophat": {
+      "symbol": "scifort_ndimage_grey_white_tophat",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native white_tophat_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real-valued multidimensional image",
+        "y": "caller-allocated output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "per-axis rectangular sizes",
+        "footprint": "custom active neighborhood",
+        "mode": "boundary mode",
+        "cval": "constant boundary value",
+        "structure": "non-flat structuring element",
+        "origin": "per-axis origin offsets",
+        "axes": "one-based selected axes",
+        "modes": "boundary mode per selected axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "has_modes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "n_sizes1": "caller buffer extent or native rank-vector length",
+    "n_footprint": "caller buffer extent or native rank-vector length",
+    "n_structure": "caller buffer extent or native rank-vector length",
+    "n_origin1": "caller buffer extent or native rank-vector length",
+    "n_axes1": "caller buffer extent or native rank-vector length",
+    "n_modes1": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length",
+    "rank_footprint": "caller buffer extent or native rank-vector length",
+    "rank_structure": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_grey_generated.f90",
+    "header": "include/scifort_generated_ndimage_grey.h",
+    "coverage": "bindings/cabi_config/ndimage_grey_coverage.json",
+    "shape_documentation": "docs/ndimage_grey_shapes.md"
+  },
+  "omit_internal_implementations": [
+    "black_tophat",
+    "grey_closing",
+    "grey_dilation",
+    "grey_erosion",
+    "grey_opening",
+    "morphological_gradient",
+    "morphological_laplace",
+    "white_tophat"
+  ]
+}

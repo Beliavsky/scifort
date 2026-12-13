@@ -1,0 +1,1320 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "axis",
+        "y",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate",
+        "has_radius",
+        "radius"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "order": "has_order",
+        "radius": "has_radius",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian1d_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian1d_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "axis",
+        "y",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate",
+        "has_radius",
+        "radius"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "order": "has_order",
+        "radius": "has_radius",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian1d_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian1d_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate",
+        "has_radius",
+        "radius",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_modes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "order": "has_order",
+        "radius": "has_radius",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian_complex_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_modes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian_complex_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate",
+        "has_radius",
+        "radius",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sigma1",
+        "n_y",
+        "n_order1",
+        "n_radius1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_modes1": 0,
+        "n_order1": 0,
+        "n_radius1": 0,
+        "n_sigma1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "modes": "has_modes",
+        "order": "has_order",
+        "radius": "has_radius"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian_complex_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_order1": {
+            "argument": "order",
+            "axis": 1
+          },
+          "n_radius1": {
+            "argument": "radius",
+            "axis": 1
+          },
+          "n_sigma1": {
+            "argument": "sigma",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_modes1": 0,
+          "n_order1": 0,
+          "n_radius1": 0,
+          "n_sigma1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "order": [
+          "n_order1"
+        ],
+        "radius": [
+          "n_radius1"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian_complex_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian_laplace_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian_laplace_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sigma1",
+        "n_y",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_sigma1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian_laplace_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sigma1": {
+            "argument": "sigma",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sigma1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sigma": [
+          "n_sigma1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian_laplace_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate",
+        "has_radius",
+        "radius",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_modes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "modes": "has_modes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "order": "has_order",
+        "radius": "has_radius",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian_real_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_modes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian_real_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate",
+        "has_radius",
+        "radius",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sigma1",
+        "n_y",
+        "n_order1",
+        "n_radius1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_modes1": 0,
+        "n_order1": 0,
+        "n_radius1": 0,
+        "n_sigma1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "modes": "has_modes",
+        "order": "has_order",
+        "radius": "has_radius"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gaussian_real_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_order1": {
+            "argument": "order",
+            "axis": 1
+          },
+          "n_radius1": {
+            "argument": "radius",
+            "axis": 1
+          },
+          "n_sigma1": {
+            "argument": "sigma",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_modes1": 0,
+          "n_order1": 0,
+          "n_radius1": 0,
+          "n_sigma1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "order": [
+          "n_order1"
+        ],
+        "radius": [
+          "n_radius1"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gaussian_real_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gradient_magnitude_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gradient_magnitude_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "sigma",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_truncate",
+        "truncate"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sigma1",
+        "n_y",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_sigma1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "truncate": "has_truncate"
+      },
+      "procedure": "gradient_magnitude_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_sigma1": {
+            "argument": "sigma",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_sigma1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sigma": [
+          "n_sigma1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_gaussian_gradient_magnitude_vector"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/generated/ndimage_gaussian_bridge.f90",
+  "source_sha256": "27a26f5aea3d216a1eef8e2ddb10b1828b31a87861486c180905333f8f09acdf"
+}

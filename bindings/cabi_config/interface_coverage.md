@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5457 |
+| exports | 5532 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4149 |
+| array_adapters | 4224 |
 | elementwise | 1192 |
-| python | 5341 |
+| python | 5416 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3362,6 +3362,59 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ndimage_chamfer_bridge | distance_transform_weighted_cdt |  |  | scifort_ndimage_chamfer_distance_transform_weighted_cdt |  | ndimage_chamfer.distance_transform_weighted_cdt |
 | scifort_ndimage_distance_bridge | distance_transform_bf |  |  | scifort_ndimage_distance_distance_transform_bf |  | ndimage_distance.distance_transform_bf |
 | scifort_ndimage_distance_bridge | distance_transform_edt |  |  | scifort_ndimage_distance_distance_transform_edt |  | ndimage_distance.distance_transform_edt |
+| scifort_ndimage_filters_bridge | convolve1d_complex |  |  | scifort_ndimage_filters_convolve1d_complex |  | ndimage_filters.convolve1d_complex |
+| scifort_ndimage_filters_bridge | convolve1d_real |  |  | scifort_ndimage_filters_convolve1d_real |  | ndimage_filters.convolve1d_real |
+| scifort_ndimage_filters_bridge | convolve_complex |  |  | scifort_ndimage_filters_convolve_complex |  | ndimage_filters.convolve_complex |
+| scifort_ndimage_filters_bridge | convolve_real |  |  | scifort_ndimage_filters_convolve_real |  | ndimage_filters.convolve_real |
+| scifort_ndimage_filters_bridge | correlate1d_complex |  |  | scifort_ndimage_filters_correlate1d_complex |  | ndimage_filters.correlate1d_complex |
+| scifort_ndimage_filters_bridge | correlate1d_real |  |  | scifort_ndimage_filters_correlate1d_real |  | ndimage_filters.correlate1d_real |
+| scifort_ndimage_filters_bridge | correlate_complex |  |  | scifort_ndimage_filters_correlate_complex |  | ndimage_filters.correlate_complex |
+| scifort_ndimage_filters_bridge | correlate_real |  |  | scifort_ndimage_filters_correlate_real |  | ndimage_filters.correlate_real |
+| scifort_ndimage_filters_bridge | laplace |  |  | scifort_ndimage_filters_laplace |  | ndimage_filters.laplace |
+| scifort_ndimage_filters_bridge | maximum_filter1d |  |  | scifort_ndimage_filters_maximum_filter1d |  | ndimage_filters.maximum_filter1d |
+| scifort_ndimage_filters_bridge | minimum_filter1d |  |  | scifort_ndimage_filters_minimum_filter1d |  | ndimage_filters.minimum_filter1d |
+| scifort_ndimage_filters_bridge | prewitt |  |  | scifort_ndimage_filters_prewitt |  | ndimage_filters.prewitt |
+| scifort_ndimage_filters_bridge | sobel |  |  | scifort_ndimage_filters_sobel |  | ndimage_filters.sobel |
+| scifort_ndimage_filters_bridge | uniform1d_complex |  |  | scifort_ndimage_filters_uniform1d_complex |  | ndimage_filters.uniform1d_complex |
+| scifort_ndimage_filters_bridge | uniform1d_real |  |  | scifort_ndimage_filters_uniform1d_real |  | ndimage_filters.uniform1d_real |
+| scifort_ndimage_filters_bridge | uniform_complex_scalar |  |  | scifort_ndimage_filters_uniform_complex_scalar |  | ndimage_filters.uniform_complex_scalar |
+| scifort_ndimage_filters_bridge | uniform_complex_vector |  |  | scifort_ndimage_filters_uniform_complex_vector |  | ndimage_filters.uniform_complex_vector |
+| scifort_ndimage_filters_bridge | uniform_real_scalar |  |  | scifort_ndimage_filters_uniform_real_scalar |  | ndimage_filters.uniform_real_scalar |
+| scifort_ndimage_filters_bridge | uniform_real_vector |  |  | scifort_ndimage_filters_uniform_real_vector |  | ndimage_filters.uniform_real_vector |
+| scifort_ndimage_fourier_bridge | fourier_ellipsoid_scalar |  |  | scifort_ndimage_fourier_fourier_ellipsoid_scalar |  | ndimage_fourier.fourier_ellipsoid_scalar |
+| scifort_ndimage_fourier_bridge | fourier_ellipsoid_vector |  |  | scifort_ndimage_fourier_fourier_ellipsoid_vector |  | ndimage_fourier.fourier_ellipsoid_vector |
+| scifort_ndimage_fourier_bridge | fourier_gaussian_scalar |  |  | scifort_ndimage_fourier_fourier_gaussian_scalar |  | ndimage_fourier.fourier_gaussian_scalar |
+| scifort_ndimage_fourier_bridge | fourier_gaussian_vector |  |  | scifort_ndimage_fourier_fourier_gaussian_vector |  | ndimage_fourier.fourier_gaussian_vector |
+| scifort_ndimage_fourier_bridge | fourier_shift_scalar |  |  | scifort_ndimage_fourier_fourier_shift_scalar |  | ndimage_fourier.fourier_shift_scalar |
+| scifort_ndimage_fourier_bridge | fourier_shift_vector |  |  | scifort_ndimage_fourier_fourier_shift_vector |  | ndimage_fourier.fourier_shift_vector |
+| scifort_ndimage_fourier_bridge | fourier_uniform_scalar |  |  | scifort_ndimage_fourier_fourier_uniform_scalar |  | ndimage_fourier.fourier_uniform_scalar |
+| scifort_ndimage_fourier_bridge | fourier_uniform_vector |  |  | scifort_ndimage_fourier_fourier_uniform_vector |  | ndimage_fourier.fourier_uniform_vector |
+| scifort_ndimage_gaussian_bridge | gaussian1d_complex |  |  | scifort_ndimage_gaussian_gaussian1d_complex |  | ndimage_gaussian.gaussian1d_complex |
+| scifort_ndimage_gaussian_bridge | gaussian1d_real |  |  | scifort_ndimage_gaussian_gaussian1d_real |  | ndimage_gaussian.gaussian1d_real |
+| scifort_ndimage_gaussian_bridge | gaussian_complex_scalar |  |  | scifort_ndimage_gaussian_gaussian_complex_scalar |  | ndimage_gaussian.gaussian_complex_scalar |
+| scifort_ndimage_gaussian_bridge | gaussian_complex_vector |  |  | scifort_ndimage_gaussian_gaussian_complex_vector |  | ndimage_gaussian.gaussian_complex_vector |
+| scifort_ndimage_gaussian_bridge | gaussian_laplace_scalar |  |  | scifort_ndimage_gaussian_gaussian_laplace_scalar |  | ndimage_gaussian.gaussian_laplace_scalar |
+| scifort_ndimage_gaussian_bridge | gaussian_laplace_vector |  |  | scifort_ndimage_gaussian_gaussian_laplace_vector |  | ndimage_gaussian.gaussian_laplace_vector |
+| scifort_ndimage_gaussian_bridge | gaussian_real_scalar |  |  | scifort_ndimage_gaussian_gaussian_real_scalar |  | ndimage_gaussian.gaussian_real_scalar |
+| scifort_ndimage_gaussian_bridge | gaussian_real_vector |  |  | scifort_ndimage_gaussian_gaussian_real_vector |  | ndimage_gaussian.gaussian_real_vector |
+| scifort_ndimage_gaussian_bridge | gradient_magnitude_scalar |  |  | scifort_ndimage_gaussian_gradient_magnitude_scalar |  | ndimage_gaussian.gradient_magnitude_scalar |
+| scifort_ndimage_gaussian_bridge | gradient_magnitude_vector |  |  | scifort_ndimage_gaussian_gradient_magnitude_vector |  | ndimage_gaussian.gradient_magnitude_vector |
+| scifort_ndimage_generic_bridge | generic_filter1d_complex |  |  | scifort_ndimage_generic_generic_filter1d_complex |  | ndimage_generic.generic_filter1d_complex |
+| scifort_ndimage_generic_bridge | generic_filter1d_real |  |  | scifort_ndimage_generic_generic_filter1d_real |  | ndimage_generic.generic_filter1d_real |
+| scifort_ndimage_generic_bridge | generic_filter_complex |  |  | scifort_ndimage_generic_generic_filter_complex |  | ndimage_generic.generic_filter_complex |
+| scifort_ndimage_generic_bridge | generic_filter_real |  |  | scifort_ndimage_generic_generic_filter_real |  | ndimage_generic.generic_filter_real |
+| scifort_ndimage_generic_bridge | generic_gradient_magnitude_complex |  |  | scifort_ndimage_generic_generic_gradient_magnitude_complex |  | ndimage_generic.generic_gradient_magnitude_complex |
+| scifort_ndimage_generic_bridge | generic_gradient_magnitude_real |  |  | scifort_ndimage_generic_generic_gradient_magnitude_real |  | ndimage_generic.generic_gradient_magnitude_real |
+| scifort_ndimage_generic_bridge | generic_laplace_complex |  |  | scifort_ndimage_generic_generic_laplace_complex |  | ndimage_generic.generic_laplace_complex |
+| scifort_ndimage_generic_bridge | generic_laplace_real |  |  | scifort_ndimage_generic_generic_laplace_real |  | ndimage_generic.generic_laplace_real |
+| scifort_ndimage_grey_bridge | black_tophat |  |  | scifort_ndimage_grey_black_tophat |  | ndimage_grey.black_tophat |
+| scifort_ndimage_grey_bridge | grey_closing |  |  | scifort_ndimage_grey_grey_closing |  | ndimage_grey.grey_closing |
+| scifort_ndimage_grey_bridge | grey_dilation |  |  | scifort_ndimage_grey_grey_dilation |  | ndimage_grey.grey_dilation |
+| scifort_ndimage_grey_bridge | grey_erosion |  |  | scifort_ndimage_grey_grey_erosion |  | ndimage_grey.grey_erosion |
+| scifort_ndimage_grey_bridge | grey_opening |  |  | scifort_ndimage_grey_grey_opening |  | ndimage_grey.grey_opening |
+| scifort_ndimage_grey_bridge | morphological_gradient |  |  | scifort_ndimage_grey_morphological_gradient |  | ndimage_grey.morphological_gradient |
+| scifort_ndimage_grey_bridge | morphological_laplace |  |  | scifort_ndimage_grey_morphological_laplace |  | ndimage_grey.morphological_laplace |
+| scifort_ndimage_grey_bridge | white_tophat |  |  | scifort_ndimage_grey_white_tophat |  | ndimage_grey.white_tophat |
 | scifort_ndimage_measurements_bridge | bounding_boxes |  |  | scifort_ndimage_measurements_bounding_boxes |  | ndimage_measurements.bounding_boxes |
 | scifort_ndimage_measurements_bridge | center_of_mass |  |  | scifort_ndimage_measurements_center_of_mass |  | ndimage_measurements.center_of_mass |
 | scifort_ndimage_measurements_bridge | count_labels |  |  | scifort_ndimage_measurements_count_labels |  | ndimage_measurements.count_labels |
@@ -3390,6 +3443,28 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ndimage_morphology_bridge | label_integer |  |  | scifort_ndimage_morphology_label_integer |  | ndimage_morphology.label_integer |
 | scifort_ndimage_morphology_bridge | label_logical |  |  | scifort_ndimage_morphology_label_logical |  | ndimage_morphology.label_logical |
 | scifort_ndimage_morphology_bridge | label_real |  |  | scifort_ndimage_morphology_label_real |  | ndimage_morphology.label_real |
+| scifort_ndimage_order_bridge | maximum_scalar |  |  | scifort_ndimage_order_maximum_scalar |  | ndimage_order.maximum_scalar |
+| scifort_ndimage_order_bridge | maximum_vector |  |  | scifort_ndimage_order_maximum_vector |  | ndimage_order.maximum_vector |
+| scifort_ndimage_order_bridge | median_filter_scalar |  |  | scifort_ndimage_order_median_filter_scalar |  | ndimage_order.median_filter_scalar |
+| scifort_ndimage_order_bridge | median_filter_vector |  |  | scifort_ndimage_order_median_filter_vector |  | ndimage_order.median_filter_vector |
+| scifort_ndimage_order_bridge | minimum_scalar |  |  | scifort_ndimage_order_minimum_scalar |  | ndimage_order.minimum_scalar |
+| scifort_ndimage_order_bridge | minimum_vector |  |  | scifort_ndimage_order_minimum_vector |  | ndimage_order.minimum_vector |
+| scifort_ndimage_order_bridge | percentile_filter_scalar |  |  | scifort_ndimage_order_percentile_filter_scalar |  | ndimage_order.percentile_filter_scalar |
+| scifort_ndimage_order_bridge | percentile_filter_vector |  |  | scifort_ndimage_order_percentile_filter_vector |  | ndimage_order.percentile_filter_vector |
+| scifort_ndimage_order_bridge | rank_filter_scalar |  |  | scifort_ndimage_order_rank_filter_scalar |  | ndimage_order.rank_filter_scalar |
+| scifort_ndimage_order_bridge | rank_filter_vector |  |  | scifort_ndimage_order_rank_filter_vector |  | ndimage_order.rank_filter_vector |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_c2r |  |  | scifort_ndimage_vectorized_vectorized_filter_c2r |  | ndimage_vectorized.vectorized_filter_c2r |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_complex |  |  | scifort_ndimage_vectorized_vectorized_filter_complex |  | ndimage_vectorized.vectorized_filter_complex |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_c2r_flat |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_c2r_flat |  | ndimage_vectorized.vectorized_filter_multi_c2r_flat |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_c2r_grid |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_c2r_grid |  | ndimage_vectorized.vectorized_filter_multi_c2r_grid |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_complex_flat |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_complex_flat |  | ndimage_vectorized.vectorized_filter_multi_complex_flat |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_complex_grid |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_complex_grid |  | ndimage_vectorized.vectorized_filter_multi_complex_grid |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_r2c_flat |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_r2c_flat |  | ndimage_vectorized.vectorized_filter_multi_r2c_flat |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_r2c_grid |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_r2c_grid |  | ndimage_vectorized.vectorized_filter_multi_r2c_grid |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_real_flat |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_real_flat |  | ndimage_vectorized.vectorized_filter_multi_real_flat |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_multi_real_grid |  |  | scifort_ndimage_vectorized_vectorized_filter_multi_real_grid |  | ndimage_vectorized.vectorized_filter_multi_real_grid |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_r2c |  |  | scifort_ndimage_vectorized_vectorized_filter_r2c |  | ndimage_vectorized.vectorized_filter_r2c |
+| scifort_ndimage_vectorized_bridge | vectorized_filter_real |  |  | scifort_ndimage_vectorized_vectorized_filter_real |  | ndimage_vectorized.vectorized_filter_real |
 | scifort_ndimage_watershed_bridge | watershed_ift |  |  | scifort_ndimage_watershed_watershed_ift |  | ndimage_watershed.watershed_ift |
 | scifort_negative_binomial_probability_bridge | negative_binomial_cdf | scifort_negative_binomial_cdf_f64 | scifort_negative_binomial_cdf_vec_f64 |  | scifort_negative_binomial_cdf_elementwise_f64 | negative_binomial.cdf |
 | scifort_negative_binomial_probability_bridge | negative_binomial_isf | scifort_negative_binomial_isf_f64 | scifort_negative_binomial_isf_vec_f64 |  | scifort_negative_binomial_isf_elementwise_f64 | negative_binomial.isf |

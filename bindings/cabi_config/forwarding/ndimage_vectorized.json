@@ -1,0 +1,1465 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage.f90",
+  "native_module": "scifort_ndimage",
+  "module": "scifort_ndimage_vectorized_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "vectorized_filter_multi_real_grid",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_real_nd with grid result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "real image, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "shape [output shape,channels] or [pixels,channels]",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "compact window widths",
+        "footprint": "compact Boolean stencil",
+        "origin": "selected-axis origins",
+        "mode": "border mode, including valid",
+        "cval": "constant exterior value, may be NaN",
+        "modes": "mixed axis boundary modes",
+        "axes": "selected one-based axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "rank_offsets": {
+          "y": 1
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_real_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_real_flat",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_real_nd with flat result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "real image, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "shape [output shape,channels] or [pixels,channels]",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "compact window widths",
+        "footprint": "compact Boolean stencil",
+        "origin": "selected-axis origins",
+        "mode": "border mode, including valid",
+        "cval": "constant exterior value, may be NaN",
+        "modes": "mixed axis boundary modes",
+        "axes": "selected one-based axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "fixed_ranks": {
+          "y": 2
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_real_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_complex_grid",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_complex_nd with grid result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex source, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "output with trailing channel axis, or flat",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis window widths",
+        "footprint": "compact active footprint",
+        "origin": "shifted window origins",
+        "mode": "border extension mode or valid",
+        "cval": "exterior value",
+        "modes": "per-axis boundaries",
+        "axes": "one-based selected axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "rank_offsets": {
+          "y": 1
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_complex_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_complex_flat",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_complex_nd with flat result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex source, rank 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "output with trailing channel axis, or flat",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis window widths",
+        "footprint": "compact active footprint",
+        "origin": "shifted window origins",
+        "mode": "border extension mode or valid",
+        "cval": "exterior value",
+        "modes": "per-axis boundaries",
+        "axes": "one-based selected axes",
+        "batch_size": "maximum windows per callback",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "fixed_ranks": {
+          "y": 2
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_complex_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_r2c_grid",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_r2c_nd with grid result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_r2c_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "rank_offsets": {
+          "y": 1
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_real_to_complex_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_r2c_flat",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_r2c_nd with flat result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_r2c_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "fixed_ranks": {
+          "y": 2
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_real_to_complex_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_c2r_grid",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_c2r_nd with grid result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_c2r_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "rank_offsets": {
+          "y": 1
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_complex_to_real_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_multi_c2r_flat",
+      "target": "vectorized_filter_multi_nd",
+      "description": "Forward native vectorized_filter_multi_c2r_nd with flat result storage.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "last-axis channels or rank-15 flat form",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "active compact stencil",
+        "origin": "selected-axis origins",
+        "mode": "boundary mode or valid",
+        "cval": "outside input value",
+        "modes": "selected axis boundaries",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_multi_c2r_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true,
+        "fixed_ranks": {
+          "y": 2
+        }
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_complex_to_real_multi_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_real",
+      "target": "vectorized_filter_nd",
+      "description": "Forward native vectorized_filter_real_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "source array of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "filtered data; smaller shape in valid mode",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "footprint widths in axes order",
+        "footprint": "active stencil cells",
+        "origin": "origins in axes order",
+        "mode": "boundary extension or valid",
+        "cval": "exterior value, may be NaN",
+        "modes": "per-axis boundaries",
+        "axes": "selected axes, one-based",
+        "batch_size": "upper bound on output pixels per call",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_real_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_complex",
+      "target": "vectorized_filter_nd",
+      "description": "Forward native vectorized_filter_complex_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex source array, ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "complex output, reduced for valid mode",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "rectangular neighborhood widths",
+        "footprint": "active stencil cells",
+        "origin": "per-axis origins",
+        "mode": "boundary extension or valid",
+        "cval": "complex constant exterior",
+        "modes": "per-axis boundaries",
+        "axes": "chosen image dimensions",
+        "batch_size": "maximum output pixels per batch",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_complex_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_r2c",
+      "target": "vectorized_filter_nd",
+      "description": "Forward native vectorized_filter_r2c_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "image-shaped output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "selected active neighbors",
+        "origin": "selected-axis offsets",
+        "mode": "boundary mode or valid",
+        "cval": "outside value, same type as input",
+        "modes": "axis-specific modes",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_r2c_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_real_to_complex_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "vectorized_filter_c2r",
+      "target": "vectorized_filter_nd",
+      "description": "Forward native vectorized_filter_c2r_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "input image of ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "image-shaped output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "selected-axis widths",
+        "footprint": "selected active neighbors",
+        "origin": "selected-axis offsets",
+        "mode": "boundary mode or valid",
+        "cval": "outside value, same type as input",
+        "modes": "axis-specific modes",
+        "axes": "selected axes",
+        "batch_size": "maximum batch width",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "vectorized_filter_c2r_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7,
+            "valid": 8
+          },
+          "allocation_status": 8
+        }
+      },
+      "callback_adapters": {
+        "func": {
+          "source": "src/ndimage.f90",
+          "module": "scifort_ndimage",
+          "interface": "ndimage_batch_complex_to_real_func",
+          "lifetime": "call",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_vectorized_bridge.f90"
+}

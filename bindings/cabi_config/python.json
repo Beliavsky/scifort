@@ -35478,6 +35478,590 @@
           "n_structure": 0
         }
       }
+    },
+    "ndimage_filters": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_filters.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "convolve1d_real": {
+          "n_y": 0
+        },
+        "convolve1d_complex": {
+          "n_y": 0
+        },
+        "convolve_real": {
+          "n_y": 0
+        },
+        "convolve_complex": {
+          "n_y": 0
+        },
+        "correlate1d_real": {
+          "n_y": 0
+        },
+        "correlate1d_complex": {
+          "n_y": 0
+        },
+        "correlate_real": {
+          "n_y": 0
+        },
+        "correlate_complex": {
+          "n_y": 0
+        },
+        "laplace": {
+          "n_y": 0
+        },
+        "maximum_filter1d": {
+          "n_y": 0
+        },
+        "minimum_filter1d": {
+          "n_y": 0
+        },
+        "prewitt": {
+          "n_y": 0
+        },
+        "sobel": {
+          "n_y": 0
+        },
+        "uniform1d_real": {
+          "n_y": 0
+        },
+        "uniform1d_complex": {
+          "n_y": 0
+        },
+        "uniform_real_vector": {
+          "n_y": 0
+        },
+        "uniform_real_scalar": {
+          "n_y": 0
+        },
+        "uniform_complex_vector": {
+          "n_y": 0
+        },
+        "uniform_complex_scalar": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "convolve_real": {
+          "n_modes1": 0
+        },
+        "convolve_complex": {
+          "n_modes1": 0
+        },
+        "correlate_real": {
+          "n_modes1": 0
+        },
+        "correlate_complex": {
+          "n_modes1": 0
+        },
+        "uniform_real_vector": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "uniform_real_scalar": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "uniform_complex_vector": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "uniform_complex_scalar": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        }
+      }
+    },
+    "ndimage_fourier": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_fourier.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "fourier_ellipsoid_vector": {
+          "n_y": 0
+        },
+        "fourier_ellipsoid_scalar": {
+          "n_y": 0
+        },
+        "fourier_gaussian_vector": {
+          "n_y": 0
+        },
+        "fourier_gaussian_scalar": {
+          "n_y": 0
+        },
+        "fourier_shift_vector": {
+          "n_y": 0
+        },
+        "fourier_shift_scalar": {
+          "n_y": 0
+        },
+        "fourier_uniform_vector": {
+          "n_y": 0
+        },
+        "fourier_uniform_scalar": {
+          "n_y": 0
+        }
+      }
+    },
+    "ndimage_gaussian": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_gaussian.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "gaussian1d_real": {
+          "n_y": 0
+        },
+        "gaussian1d_complex": {
+          "n_y": 0
+        },
+        "gaussian_real_vector": {
+          "n_y": 0
+        },
+        "gaussian_real_scalar": {
+          "n_y": 0
+        },
+        "gaussian_complex_vector": {
+          "n_y": 0
+        },
+        "gaussian_complex_scalar": {
+          "n_y": 0
+        },
+        "gradient_magnitude_vector": {
+          "n_y": 0
+        },
+        "gradient_magnitude_scalar": {
+          "n_y": 0
+        },
+        "gaussian_laplace_vector": {
+          "n_y": 0
+        },
+        "gaussian_laplace_scalar": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "gaussian_real_vector": {
+          "n_order1": 0,
+          "n_radius1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "gaussian_real_scalar": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "gaussian_complex_vector": {
+          "n_order1": 0,
+          "n_radius1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "gaussian_complex_scalar": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        }
+      }
+    },
+    "ndimage_generic": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_generic.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "generic_filter1d_real": {
+          "n_y": 0
+        },
+        "generic_filter1d_complex": {
+          "n_y": 0
+        },
+        "generic_filter_real": {
+          "n_y": 0
+        },
+        "generic_filter_complex": {
+          "n_y": 0
+        },
+        "generic_gradient_magnitude_real": {
+          "n_y": 0
+        },
+        "generic_gradient_magnitude_complex": {
+          "n_y": 0
+        },
+        "generic_laplace_real": {
+          "n_y": 0
+        },
+        "generic_laplace_complex": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "generic_filter_real": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "generic_filter_complex": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "generic_gradient_magnitude_real": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "generic_gradient_magnitude_complex": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "generic_laplace_real": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "generic_laplace_complex": {
+          "n_modes1": 0,
+          "n_axes1": 0
+        }
+      }
+    },
+    "ndimage_grey": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_grey.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "black_tophat": {
+          "n_y": 0
+        },
+        "grey_closing": {
+          "n_y": 0
+        },
+        "grey_dilation": {
+          "n_y": 0
+        },
+        "grey_erosion": {
+          "n_y": 0
+        },
+        "grey_opening": {
+          "n_y": 0
+        },
+        "morphological_gradient": {
+          "n_y": 0
+        },
+        "morphological_laplace": {
+          "n_y": 0
+        },
+        "white_tophat": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "black_tophat": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "grey_closing": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "grey_dilation": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "grey_erosion": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "grey_opening": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "morphological_gradient": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "morphological_laplace": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        },
+        "white_tophat": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_axes1": 0,
+          "n_modes1": 0
+        }
+      }
+    },
+    "ndimage_order": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_order.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "maximum_vector": {
+          "n_y": 0
+        },
+        "maximum_scalar": {
+          "n_y": 0
+        },
+        "median_filter_scalar": {
+          "n_y": 0
+        },
+        "median_filter_vector": {
+          "n_y": 0
+        },
+        "minimum_vector": {
+          "n_y": 0
+        },
+        "minimum_scalar": {
+          "n_y": 0
+        },
+        "percentile_filter_scalar": {
+          "n_y": 0
+        },
+        "percentile_filter_vector": {
+          "n_y": 0
+        },
+        "rank_filter_scalar": {
+          "n_y": 0
+        },
+        "rank_filter_vector": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "maximum_vector": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "maximum_scalar": {
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "median_filter_scalar": {
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "median_filter_vector": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "minimum_vector": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "minimum_scalar": {
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "percentile_filter_scalar": {
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "percentile_filter_vector": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "rank_filter_scalar": {
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "rank_filter_vector": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        }
+      }
+    },
+    "ndimage_vectorized": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_vectorized.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "vectorized_filter_multi_real_grid": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_real_flat": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_complex_grid": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_complex_flat": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_r2c_grid": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_r2c_flat": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_c2r_grid": {
+          "n_y": 0
+        },
+        "vectorized_filter_multi_c2r_flat": {
+          "n_y": 0
+        },
+        "vectorized_filter_real": {
+          "n_y": 0
+        },
+        "vectorized_filter_complex": {
+          "n_y": 0
+        },
+        "vectorized_filter_r2c": {
+          "n_y": 0
+        },
+        "vectorized_filter_c2r": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "vectorized_filter_multi_real_grid": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_real_flat": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_complex_grid": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_complex_flat": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_r2c_grid": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_r2c_flat": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_c2r_grid": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_multi_c2r_flat": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_real": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_complex": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_r2c": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        },
+        "vectorized_filter_c2r": {
+          "n_sizes1": 0,
+          "n_footprint": 0,
+          "n_origin1": 0,
+          "n_modes1": 0,
+          "n_axes1": 0
+        }
+      }
     }
   },
   "reduction_facades": {

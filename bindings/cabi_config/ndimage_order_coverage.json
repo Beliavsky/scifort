@@ -1,0 +1,1793 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "maximum_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_maximum_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "has_sizes",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sizes1",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_sizes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin",
+        "sizes": "has_sizes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "maximum_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_sizes1": {
+            "argument": "sizes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_sizes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_maximum_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "median_filter_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_median_filter_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "has_sizes",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sizes1",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_sizes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin",
+        "sizes": "has_sizes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "median_filter_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_sizes1": {
+            "argument": "sizes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_sizes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_median_filter_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "minimum_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_minimum_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "has_sizes",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sizes1",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_sizes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin",
+        "sizes": "has_sizes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "minimum_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_sizes1": {
+            "argument": "sizes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_sizes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_minimum_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "percentile",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "percentile_filter_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_percentile_filter_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "percentile",
+        "has_sizes",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sizes1",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_sizes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin",
+        "sizes": "has_sizes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "percentile_filter_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_sizes1": {
+            "argument": "sizes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_sizes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_percentile_filter_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "rank_value",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "rank_filter_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_rank_filter_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "footprint_shape",
+        "x",
+        "rank_value",
+        "has_sizes",
+        "sizes",
+        "y",
+        "status",
+        "has_mode",
+        "mode",
+        "has_cval",
+        "cval",
+        "has_footprint",
+        "footprint",
+        "has_origin",
+        "origin",
+        "has_modes",
+        "modes",
+        "has_axes",
+        "axes"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 6,
+          "grid-constant": 7,
+          "grid-mirror": 1,
+          "grid-wrap": 5,
+          "mirror": 2,
+          "nearest": 3,
+          "reflect": 0,
+          "wrap": 4
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_sizes1",
+        "n_y",
+        "n_footprint",
+        "n_origin1",
+        "n_modes1",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_footprint"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_footprint": 0,
+        "n_modes1": 0,
+        "n_origin1": 0,
+        "n_sizes1": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_footprint": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "footprint": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "footprint": "has_footprint",
+        "modes": "has_modes",
+        "origin": "has_origin",
+        "sizes": "has_sizes"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode"
+      },
+      "procedure": "rank_filter_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_footprint": {
+            "argument": "footprint",
+            "axis": 1
+          },
+          "n_modes1": {
+            "argument": "modes",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_sizes1": {
+            "argument": "sizes",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_footprint": {
+            "argument": "footprint_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_footprint": 0,
+          "n_modes1": 0,
+          "n_origin1": 0,
+          "n_sizes1": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_footprint": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_order_rank_filter_vector"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/generated/ndimage_order_bridge.f90",
+  "source_sha256": "714d411145178fb15062d96cd88452c089366dab3a71bcae01c43f53912f0379"
+}

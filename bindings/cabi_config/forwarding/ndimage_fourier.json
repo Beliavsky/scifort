@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage.f90",
+  "native_module": "scifort_ndimage",
+  "module": "scifort_ndimage_fourier_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "fourier_ellipsoid_vector",
+      "target": "fourier_ellipsoid_nd",
+      "description": "Forward native fourier_ellipsoid_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "Fourier coefficients, ranks 1 to 15",
+        "sizes": "diameter of ellipsoid along each axis",
+        "y": "ellipsoid-filtered spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "packed real-FFT original extent or -1",
+        "axis": "packed real-FFT axis (one-based)",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_ellipsoid_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_ellipsoid_scalar",
+      "target": "fourier_ellipsoid_nd",
+      "description": "Forward native fourier_ellipsoid_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "Fourier coefficients",
+        "sizes": "common diameter for each axis",
+        "y": "filtered spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "packed real-FFT original extent",
+        "axis": "packed axis (one-based)",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_ellipsoid_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_gaussian_vector",
+      "target": "fourier_gaussian_nd",
+      "description": "Forward native fourier_gaussian_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sigma": [
+          "n_sigma1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "frequency-domain image",
+        "sigma": "Gaussian sigmas per axis",
+        "y": "filtered spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "real FFT length, or -1",
+        "axis": "real FFT axis, one-based",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_gaussian_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_gaussian_scalar",
+      "target": "fourier_gaussian_nd",
+      "description": "Forward native fourier_gaussian_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "frequency-domain image",
+        "sigma": "shared Gaussian sigma",
+        "y": "filtered spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "real FFT length, or -1",
+        "axis": "real FFT axis, one-based",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_gaussian_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_shift_vector",
+      "target": "fourier_shift_nd",
+      "description": "Forward native fourier_shift_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "shift": [
+          "n_shift1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "frequency-domain image",
+        "shift": "translations per axis, in pixels",
+        "y": "shifted spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "real FFT length, or -1",
+        "axis": "real FFT axis, one-based",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_shift_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_shift_scalar",
+      "target": "fourier_shift_nd",
+      "description": "Forward native fourier_shift_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "frequency-domain image",
+        "shift": "translation on each axis",
+        "y": "shifted spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "real FFT length, or -1",
+        "axis": "real FFT axis, one-based",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_shift_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_uniform_vector",
+      "target": "fourier_uniform_nd",
+      "description": "Forward native fourier_uniform_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "frequency-domain image",
+        "sizes": "continuous uniform widths per axis",
+        "y": "filtered spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "real FFT length, or -1",
+        "axis": "real FFT axis, one-based",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_uniform_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "fourier_uniform_scalar",
+      "target": "fourier_uniform_nd",
+      "description": "Forward native fourier_uniform_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "frequency-domain image",
+        "sizes": "uniform width for each axis",
+        "y": "filtered spectrum",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "n": "real FFT length, or -1",
+        "axis": "real FFT axis, one-based",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "fourier_uniform_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_fourier_bridge.f90"
+}

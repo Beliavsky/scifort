@@ -1,0 +1,1161 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_generic_bridge.f90",
+  "module": "scifort_ndimage_generic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_generic",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_GENERIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "generic_filter1d_real": {
+      "symbol": "scifort_ndimage_generic_generic_filter1d_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_filter1d_real_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real image with ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "filter_size": "positive filter width",
+        "axis": "one-based line axis",
+        "y": "image of same shape as x",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "axis boundary extension",
+        "cval": "constant exterior value",
+        "origin": "center shift",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "origin": "has_origin"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multir1nr1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_filter1d_complex": {
+      "symbol": "scifort_ndimage_generic_generic_filter1d_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_filter1d_complex_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real image with ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "filter_size": "positive filter width",
+        "axis": "one-based line axis",
+        "y": "image of same shape as x",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "axis boundary extension",
+        "cval": "constant exterior value",
+        "origin": "center shift",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval",
+        "origin": "has_origin"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_arrays_multic1nc1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_filter_real": {
+      "symbol": "scifort_ndimage_generic_generic_filter_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_filter_real_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real input image, ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "filtered output with shape(x)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "rectangular footprint sizes",
+        "footprint": "custom active neighborhood",
+        "origin": "offset of each axis window center",
+        "mode": "border extension mode",
+        "cval": "constant extension value",
+        "modes": "optional per-axis modes",
+        "axes": "one-based selected dimensions",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_reduce_pair_real_real_1",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_filter_complex": {
+      "symbol": "scifort_ndimage_generic_generic_filter_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_footprint",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_footprint",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_filter_complex_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex input image, ranks 1 through 15",
+        "func": "synchronous reviewed native array callback",
+        "y": "complex output with shape(x)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sizes": "rectangular footprint sizes",
+        "footprint": "custom active neighborhood",
+        "origin": "offset of each axis window center",
+        "mode": "border extension mode",
+        "cval": "constant extension value",
+        "modes": "optional per-axis modes",
+        "axes": "one-based selected dimensions",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_sizes": "zero absent; one present",
+        "has_footprint": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "func_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "footprint": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "sizes": "has_sizes",
+        "footprint": "has_footprint",
+        "origin": "has_origin",
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_reduce_pair_complex_complex_1",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "func_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_gradient_magnitude_real": {
+      "symbol": "scifort_ndimage_generic_generic_gradient_magnitude_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_gradient_magnitude_real_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "source image",
+        "derivative": "synchronous reviewed native array callback",
+        "y": "Euclidean norm of first derivatives",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "common boundary extension",
+        "cval": "constant outside value",
+        "modes": "per-axis boundary extensions",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "derivative_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "derivative": {
+          "interface": "fb_packed_f255c89840739fedccf1c2ea",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            }
+          ],
+          "native_status_argument": "status",
+          "context": "derivative_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_gradient_magnitude_complex": {
+      "symbol": "scifort_ndimage_generic_generic_gradient_magnitude_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_gradient_magnitude_complex_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex image",
+        "derivative": "synchronous reviewed native array callback",
+        "y": "SciPy-style complex square-root of squared derivatives",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "common mode",
+        "cval": "constant outside value",
+        "modes": "per-axis modes",
+        "axes": "one-based axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "derivative_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "derivative": {
+          "interface": "fb_packed_3a6741aeba884244b90a9267",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            }
+          ],
+          "native_status_argument": "status",
+          "context": "derivative_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_laplace_real": {
+      "symbol": "scifort_ndimage_generic_generic_laplace_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_laplace_real_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "source image",
+        "derivative2": "synchronous reviewed native array callback",
+        "y": "sum of second derivatives",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "common boundary extension",
+        "cval": "constant outside value",
+        "modes": "per-axis boundary extensions",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "derivative2_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "derivative2": {
+          "interface": "fb_packed_f255c89840739fedccf1c2ea",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            }
+          ],
+          "native_status_argument": "status",
+          "context": "derivative2_context",
+          "error_status": 8
+        }
+      }
+    },
+    "generic_laplace_complex": {
+      "symbol": "scifort_ndimage_generic_generic_laplace_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_modes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generic_laplace_complex_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "complex image",
+        "derivative2": "synchronous reviewed native array callback",
+        "y": "sum of second derivatives",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "common mode",
+        "cval": "constant outside value",
+        "modes": "per-axis modes",
+        "axes": "one-based axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_mode": "zero absent; one present",
+        "has_cval": "zero absent; one present",
+        "has_modes": "zero absent; one present",
+        "has_axes": "zero absent; one present",
+        "derivative2_context": "borrowed caller-owned callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "mode": "has_mode",
+        "cval": "has_cval"
+      },
+      "optional_arrays": {
+        "modes": "has_modes",
+        "axes": "has_axes"
+      },
+      "character_inputs": {
+        "mode": {
+          "reflect": 0,
+          "grid-mirror": 1,
+          "mirror": 2,
+          "nearest": 3,
+          "wrap": 4,
+          "grid-wrap": 5,
+          "constant": 6,
+          "grid-constant": 7
+        }
+      },
+      "callbacks": {
+        "derivative2": {
+          "interface": "fb_packed_3a6741aeba884244b90a9267",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            }
+          ],
+          "native_status_argument": "status",
+          "context": "derivative2_context",
+          "error_status": 8
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length",
+    "n_sizes1": "caller buffer extent or native rank-vector length",
+    "n_footprint": "caller buffer extent or native rank-vector length",
+    "n_origin1": "caller buffer extent or native rank-vector length",
+    "n_modes1": "caller buffer extent or native rank-vector length",
+    "n_axes1": "caller buffer extent or native rank-vector length",
+    "rank_footprint": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_generic_generated.f90",
+    "header": "include/scifort_generated_ndimage_generic.h",
+    "coverage": "bindings/cabi_config/ndimage_generic_coverage.json",
+    "shape_documentation": "docs/ndimage_generic_shapes.md"
+  },
+  "omit_internal_implementations": [
+    "generic_filter_real",
+    "generic_filter_complex",
+    "generic_gradient_magnitude_real",
+    "generic_gradient_magnitude_complex",
+    "generic_laplace_real",
+    "generic_laplace_complex"
+  ]
+}

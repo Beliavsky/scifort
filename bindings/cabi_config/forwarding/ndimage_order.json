@@ -1,0 +1,947 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage.f90",
+  "native_module": "scifort_ndimage",
+  "module": "scifort_ndimage_order_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "maximum_vector",
+      "target": "maximum_filter_nd",
+      "description": "Forward native maximum_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "source data",
+        "sizes": "per-axis widths, default 3",
+        "y": "local maximum image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant fill value",
+        "footprint": "active filter window",
+        "origin": "per-axis stencil origin",
+        "modes": "per-axis boundary modes",
+        "axes": "selected rectangular axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "maximum_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "maximum_scalar",
+      "target": "maximum_filter_nd",
+      "description": "Forward native maximum_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "source data",
+        "sizes": "common neighborhood width",
+        "y": "local maximum image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "footprint": "active filter window",
+        "origin": "per-axis stencil origin",
+        "modes": "per-axis boundary modes",
+        "axes": "selected rectangular axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "maximum_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "median_filter_scalar",
+      "target": "median_filter_nd",
+      "description": "Forward native median_filter_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "image",
+        "sizes": "common window width",
+        "y": "filtered image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "fill value",
+        "footprint": "selected neighborhood entries",
+        "origin": "per-axis shifted center",
+        "modes": "per-axis extension modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "median_filter_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "median_filter_vector",
+      "target": "median_filter_nd",
+      "description": "Forward native median_filter_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "image",
+        "sizes": "per-axis widths; may omit when footprint is provided",
+        "y": "filtered image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "fill value",
+        "footprint": "selected neighborhood entries",
+        "origin": "per-axis shifted center",
+        "modes": "per-axis extension modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "median_filter_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "minimum_vector",
+      "target": "minimum_filter_nd",
+      "description": "Forward native minimum_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "source data",
+        "sizes": "per-axis widths, default 3",
+        "y": "local minimum image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant fill value",
+        "footprint": "active filter window",
+        "origin": "per-axis stencil origin",
+        "modes": "per-axis boundary modes",
+        "axes": "selected rectangular axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "minimum_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "minimum_scalar",
+      "target": "minimum_filter_nd",
+      "description": "Forward native minimum_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "source data",
+        "sizes": "common neighborhood width",
+        "y": "local minimum image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "footprint": "active filter window",
+        "origin": "per-axis stencil origin",
+        "modes": "per-axis boundary modes",
+        "axes": "selected rectangular axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "minimum_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "percentile_filter_scalar",
+      "target": "percentile_filter_nd",
+      "description": "Forward native percentile_filter_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "image",
+        "percentile": "percentile in [0,100]",
+        "sizes": "common window width",
+        "y": "filtered image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "fill value",
+        "footprint": "selected neighborhood entries",
+        "origin": "per-axis shifted center",
+        "modes": "per-axis extension modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "percentile_filter_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "percentile_filter_vector",
+      "target": "percentile_filter_nd",
+      "description": "Forward native percentile_filter_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "image",
+        "percentile": "percentile in [0,100]",
+        "sizes": "per-axis widths; may omit when footprint is provided",
+        "y": "filtered image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "fill value",
+        "footprint": "selected neighborhood entries",
+        "origin": "per-axis shifted center",
+        "modes": "per-axis extension modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "percentile_filter_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "rank_filter_scalar",
+      "target": "rank_filter_nd",
+      "description": "Forward native rank_filter_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "image",
+        "rank_value": "zero-based rank, negative from largest",
+        "sizes": "common window width",
+        "y": "filtered image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "fill value",
+        "footprint": "selected neighborhood entries",
+        "origin": "per-axis shifted center",
+        "modes": "per-axis extension modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "rank_filter_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "rank_filter_vector",
+      "target": "rank_filter_nd",
+      "description": "Forward native rank_filter_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "footprint": [
+          "n_footprint"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "footprint_shape": [
+          "rank_footprint"
+        ]
+      },
+      "argument_docs": {
+        "x": "image",
+        "rank_value": "zero-based rank, negative from largest",
+        "sizes": "per-axis widths; may omit when footprint is provided",
+        "y": "filtered image",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "fill value",
+        "footprint": "selected neighborhood entries",
+        "origin": "per-axis shifted center",
+        "modes": "per-axis extension modes",
+        "axes": "one-based selected axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "footprint_shape": "native extents in Fortran axis order"
+      },
+      "specific": "rank_filter_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "footprint": "footprint_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "footprint"
+        ],
+        "optional_array_limit": 6,
+        "independent_arrays": {
+          "footprint": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        },
+        "factor_presence": true
+      },
+      "logical_array_inputs": {
+        "footprint": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_order_bridge.f90"
+}

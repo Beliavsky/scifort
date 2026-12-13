@@ -654,5 +654,12 @@
   "ndimage_distance.json",
   "ndimage_measurements.json",
   "ndimage_morphology.json",
-  "ndimage_watershed.json"
+  "ndimage_watershed.json",
+  "ndimage_filters.json",
+  "ndimage_fourier.json",
+  "ndimage_gaussian.json",
+  "ndimage_generic.json",
+  "ndimage_grey.json",
+  "ndimage_order.json",
+  "ndimage_vectorized.json"
 ]

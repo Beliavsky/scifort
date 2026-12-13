@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage.f90",
+  "native_module": "scifort_ndimage",
+  "module": "scifort_ndimage_filters_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "convolve1d_real",
+      "target": "convolve1d_nd",
+      "description": "Forward native convolve1d_real_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "real input",
+        "weights": "convolution coefficients",
+        "axis": "one-based axis",
+        "y": "output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "border mode",
+        "cval": "constant value",
+        "origin": "shifted center",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "convolve1d_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "convolve1d_complex",
+      "target": "convolve1d_nd",
+      "description": "Forward native convolve1d_complex_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex input",
+        "weights": "convolution coefficients",
+        "axis": "one-based axis",
+        "y": "output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "border mode",
+        "cval": "complex constant value",
+        "origin": "shifted center",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "convolve1d_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "convolve_real",
+      "target": "convolve_nd",
+      "description": "Forward native convolve_real_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "weights": "convolution kernel",
+        "y": "result",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "modes": "per-axis modes",
+        "x_shape": "native extents in Fortran axis order",
+        "weights_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "convolve_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "weights": "weights_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "convolve_complex",
+      "target": "convolve_nd",
+      "description": "Forward native convolve_complex_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "weights": "complex convolution kernel",
+        "y": "result",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "complex outside value",
+        "modes": "per-axis modes",
+        "x_shape": "native extents in Fortran axis order",
+        "weights_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "convolve_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "weights": "weights_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "correlate1d_real",
+      "target": "correlate1d_nd",
+      "description": "Forward native correlate1d_real_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "real input",
+        "weights": "correlation coefficients",
+        "axis": "one-based axis",
+        "y": "output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "border mode",
+        "cval": "constant value",
+        "origin": "shifted center",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "correlate1d_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "correlate1d_complex",
+      "target": "correlate1d_nd",
+      "description": "Forward native correlate1d_complex_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex input",
+        "weights": "correlation coefficients",
+        "axis": "one-based axis",
+        "y": "output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "border mode",
+        "cval": "complex constant value",
+        "origin": "shifted center",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "correlate1d_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "correlate_real",
+      "target": "correlate_nd",
+      "description": "Forward native correlate_real_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "weights": "correlation kernel",
+        "y": "result",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "constant outside value",
+        "modes": "per-axis modes",
+        "x_shape": "native extents in Fortran axis order",
+        "weights_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "correlate_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "weights": "weights_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "correlate_complex",
+      "target": "correlate_nd",
+      "description": "Forward native correlate_complex_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source image",
+        "weights": "complex correlation kernel",
+        "y": "result",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "complex outside value",
+        "modes": "per-axis modes",
+        "x_shape": "native extents in Fortran axis order",
+        "weights_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "correlate_complex_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "weights": "weights_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "laplace",
+      "target": "laplace_nd",
+      "description": "Forward native laplace_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "sampled real image",
+        "y": "sum of axis second differences",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "default reflect",
+        "cval": "constant outside value",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "maximum_filter1d",
+      "target": "maximum_filter1d_nd",
+      "description": "Forward native maximum_filter1d_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source real array",
+        "filter_size": "width of neighborhood",
+        "axis": "one-based axis",
+        "y": "maxima of each window",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant outside value",
+        "origin": "shifted window center",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "minimum_filter1d",
+      "target": "minimum_filter1d_nd",
+      "description": "Forward native minimum_filter1d_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source real array",
+        "filter_size": "width of neighborhood",
+        "axis": "one-based axis",
+        "y": "minima of each window",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant outside value",
+        "origin": "shifted window center",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "prewitt",
+      "target": "prewitt_nd",
+      "description": "Forward native prewitt_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "sampled real image",
+        "axis": "one-based derivative axis",
+        "y": "Prewitt edge response",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "outside-image value",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "sobel",
+      "target": "sobel_nd",
+      "description": "Forward native sobel_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "sampled real image",
+        "axis": "one-based derivative axis",
+        "y": "Sobel edge response",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary mode",
+        "cval": "outside-image value",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "uniform1d_real",
+      "target": "uniform_filter1d_nd",
+      "description": "Forward native uniform1d_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source real array",
+        "filter_size": "window width, positive",
+        "axis": "one-based selected axis",
+        "y": "filtered result",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "constant outside value",
+        "origin": "window-center displacement",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "uniform1d_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "uniform1d_complex",
+      "target": "uniform_filter1d_nd",
+      "description": "Forward native uniform1d_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source complex array",
+        "filter_size": "positive window size",
+        "axis": "one-based selected axis",
+        "y": "filtered result",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "extension mode",
+        "cval": "constant outside value",
+        "origin": "window-center displacement",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "uniform1d_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "uniform_real_vector",
+      "target": "uniform_filter_nd",
+      "description": "Forward native uniform_real_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source array",
+        "sizes": "per-axis filter sizes",
+        "y": "filtered array",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "default reflect",
+        "cval": "constant outside value",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based axes to filter",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "uniform_real_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "uniform_real_scalar",
+      "target": "uniform_filter_nd",
+      "description": "Forward native uniform_real_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "real input",
+        "sizes": "width shared by all axes",
+        "y": "real output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant fill value",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based axes to filter",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "uniform_real_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "uniform_complex_vector",
+      "target": "uniform_filter_nd",
+      "description": "Forward native uniform_complex_vector.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "sizes": [
+          "n_sizes1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex input",
+        "sizes": "widths along each axis",
+        "y": "complex output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant outside value",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based axes to filter",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "uniform_complex_vector",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "uniform_complex_scalar",
+      "target": "uniform_filter_nd",
+      "description": "Forward native uniform_complex_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "modes": [
+          "n_modes1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "complex input",
+        "sizes": "common rectangular window width",
+        "y": "complex output",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "mode": "boundary extension",
+        "cval": "constant fill value",
+        "modes": "per-axis boundary modes",
+        "axes": "one-based axes to filter",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "uniform_complex_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "character_array_inputs": {
+        "modes": {
+          "choices": {
+            "reflect": 0,
+            "grid-mirror": 1,
+            "mirror": 2,
+            "nearest": 3,
+            "wrap": 4,
+            "grid-wrap": 5,
+            "constant": 6,
+            "grid-constant": 7
+          },
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_filters_bridge.f90"
+}

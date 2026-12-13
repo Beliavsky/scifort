@@ -8,6 +8,9 @@ different rank. Arrays support ranks 1 through 15. All axis parameters are **one
 normal Fortran column-major array order. Implementation uses finite separable
 kernels rather than copying SciPy source.
 
+The [C/Python filter guide](ndimage_filters_c_api.md) documents generated
+interfaces, zero-based Python axes, synchronous callbacks and batched results.
+
 ## Public procedures
 
 | Procedure | Purpose | Input type |

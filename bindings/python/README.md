@@ -5920,6 +5920,11 @@ zooms and rotations. Owned reusable plans support tensor grids, displacement
 fields and analytic coordinate/affine-parameter derivatives. All 65 native
 numerical overloads use generated C/Python interfaces.
 
+[Image-filter interfaces](../../docs/ndimage_filters_c_api.md) add 75 generated
+entries for 71 native overloads: Gaussian, uniform, correlation/convolution,
+order, grayscale and Fourier filters, plus synchronous neighborhood, derivative
+and batched callbacks. NumPy conveniences live on `api.ndimage`.
+
 [Image-region, morphology and distance interfaces](../../docs/ndimage_c_api.md)
 add 33 generated overloads to `api.ndimage`: labeled measurements and callbacks,
 object/value locations, binary morphology, labeling, distance/site transforms

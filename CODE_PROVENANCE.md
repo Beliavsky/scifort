@@ -15776,6 +15776,29 @@ copied. Polynomial closed forms independently verify coordinate derivatives and
 the affine chain rule. See docs/nd_spline_c_api.md for ownership, resource limits
 and the intentional transactional-preparation difference from the native API.
 
+## Multidimensional image-filter interfaces
+
+The seven ndimage filter forwarding recipes, C/Python policies and NumPy facade
+are original SciFort MIT transport/integration work over src/ndimage.f90.
+Existing finite-kernel mathematics and provenance remain authoritative. No
+third-party implementation, numerical coefficient or dependency is imported.
+The reusable generator handles rank reconstruction, optional presence, string
+enums and synchronous callbacks; numerical policies remain in SciFort recipes.
+
+Native changes document constrained array shapes, make reviewed call chains
+recursive, and give abstract interfaces explicit typing. A bounded correctness
+fix in gray_operation validates only the erosion/dilation stages actually used,
+after the existing canonical axis mapping, and guards the parity adjustment
+against integer overflow. It preserves the stencil arithmetic. The independent
+regression uses SciPy 1.15.3 public API reference outputs; no implementation
+source was copied. The mathematical contracts are the public
+[grey erosion specification](https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.ndimage.grey_erosion.html)
+and
+[grey dilation specification](https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.ndimage.grey_dilation.html).
+
+See docs/ndimage_filters_c_api.md for callback protocols, explicit-shape buffer
+contracts, mixed-result layouts and compatibility limitations.
+
 ## Analog response, bilinear and elliptic prototype interfaces
 
 The three new forwarding recipes and C/Python configurations are original

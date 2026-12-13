@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4149,
+    "array_adapters": 4224,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5457,
-    "python": 5341,
+    "exports": 5532,
+    "python": 5416,
     "scalar": 1192
   },
   "procedures": [
@@ -23658,6 +23658,324 @@
       "python": "ndimage_distance.distance_transform_edt"
     },
     {
+      "array_adapter": "scifort_ndimage_filters_convolve1d_complex",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "convolve1d_complex",
+      "python": "ndimage_filters.convolve1d_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_convolve1d_real",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "convolve1d_real",
+      "python": "ndimage_filters.convolve1d_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_convolve_complex",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "convolve_complex",
+      "python": "ndimage_filters.convolve_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_convolve_real",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "convolve_real",
+      "python": "ndimage_filters.convolve_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_correlate1d_complex",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "correlate1d_complex",
+      "python": "ndimage_filters.correlate1d_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_correlate1d_real",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "correlate1d_real",
+      "python": "ndimage_filters.correlate1d_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_correlate_complex",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "correlate_complex",
+      "python": "ndimage_filters.correlate_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_correlate_real",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "correlate_real",
+      "python": "ndimage_filters.correlate_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_laplace",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "laplace",
+      "python": "ndimage_filters.laplace"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_maximum_filter1d",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "maximum_filter1d",
+      "python": "ndimage_filters.maximum_filter1d"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_minimum_filter1d",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "minimum_filter1d",
+      "python": "ndimage_filters.minimum_filter1d"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_prewitt",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "prewitt",
+      "python": "ndimage_filters.prewitt"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_sobel",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "sobel",
+      "python": "ndimage_filters.sobel"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_uniform1d_complex",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "uniform1d_complex",
+      "python": "ndimage_filters.uniform1d_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_uniform1d_real",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "uniform1d_real",
+      "python": "ndimage_filters.uniform1d_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_uniform_complex_scalar",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "uniform_complex_scalar",
+      "python": "ndimage_filters.uniform_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_uniform_complex_vector",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "uniform_complex_vector",
+      "python": "ndimage_filters.uniform_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_uniform_real_scalar",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "uniform_real_scalar",
+      "python": "ndimage_filters.uniform_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_filters_uniform_real_vector",
+      "module": "scifort_ndimage_filters_bridge",
+      "procedure": "uniform_real_vector",
+      "python": "ndimage_filters.uniform_real_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_ellipsoid_scalar",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_ellipsoid_scalar",
+      "python": "ndimage_fourier.fourier_ellipsoid_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_ellipsoid_vector",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_ellipsoid_vector",
+      "python": "ndimage_fourier.fourier_ellipsoid_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_gaussian_scalar",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_gaussian_scalar",
+      "python": "ndimage_fourier.fourier_gaussian_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_gaussian_vector",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_gaussian_vector",
+      "python": "ndimage_fourier.fourier_gaussian_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_shift_scalar",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_shift_scalar",
+      "python": "ndimage_fourier.fourier_shift_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_shift_vector",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_shift_vector",
+      "python": "ndimage_fourier.fourier_shift_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_uniform_scalar",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_uniform_scalar",
+      "python": "ndimage_fourier.fourier_uniform_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_fourier_fourier_uniform_vector",
+      "module": "scifort_ndimage_fourier_bridge",
+      "procedure": "fourier_uniform_vector",
+      "python": "ndimage_fourier.fourier_uniform_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian1d_complex",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian1d_complex",
+      "python": "ndimage_gaussian.gaussian1d_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian1d_real",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian1d_real",
+      "python": "ndimage_gaussian.gaussian1d_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian_complex_scalar",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian_complex_scalar",
+      "python": "ndimage_gaussian.gaussian_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian_complex_vector",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian_complex_vector",
+      "python": "ndimage_gaussian.gaussian_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian_laplace_scalar",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian_laplace_scalar",
+      "python": "ndimage_gaussian.gaussian_laplace_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian_laplace_vector",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian_laplace_vector",
+      "python": "ndimage_gaussian.gaussian_laplace_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian_real_scalar",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian_real_scalar",
+      "python": "ndimage_gaussian.gaussian_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gaussian_real_vector",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gaussian_real_vector",
+      "python": "ndimage_gaussian.gaussian_real_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gradient_magnitude_scalar",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gradient_magnitude_scalar",
+      "python": "ndimage_gaussian.gradient_magnitude_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_gaussian_gradient_magnitude_vector",
+      "module": "scifort_ndimage_gaussian_bridge",
+      "procedure": "gradient_magnitude_vector",
+      "python": "ndimage_gaussian.gradient_magnitude_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_filter1d_complex",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_filter1d_complex",
+      "python": "ndimage_generic.generic_filter1d_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_filter1d_real",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_filter1d_real",
+      "python": "ndimage_generic.generic_filter1d_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_filter_complex",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_filter_complex",
+      "python": "ndimage_generic.generic_filter_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_filter_real",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_filter_real",
+      "python": "ndimage_generic.generic_filter_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_gradient_magnitude_complex",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_gradient_magnitude_complex",
+      "python": "ndimage_generic.generic_gradient_magnitude_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_gradient_magnitude_real",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_gradient_magnitude_real",
+      "python": "ndimage_generic.generic_gradient_magnitude_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_laplace_complex",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_laplace_complex",
+      "python": "ndimage_generic.generic_laplace_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_generic_generic_laplace_real",
+      "module": "scifort_ndimage_generic_bridge",
+      "procedure": "generic_laplace_real",
+      "python": "ndimage_generic.generic_laplace_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_black_tophat",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "black_tophat",
+      "python": "ndimage_grey.black_tophat"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_grey_closing",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "grey_closing",
+      "python": "ndimage_grey.grey_closing"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_grey_dilation",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "grey_dilation",
+      "python": "ndimage_grey.grey_dilation"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_grey_erosion",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "grey_erosion",
+      "python": "ndimage_grey.grey_erosion"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_grey_opening",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "grey_opening",
+      "python": "ndimage_grey.grey_opening"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_morphological_gradient",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "morphological_gradient",
+      "python": "ndimage_grey.morphological_gradient"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_morphological_laplace",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "morphological_laplace",
+      "python": "ndimage_grey.morphological_laplace"
+    },
+    {
+      "array_adapter": "scifort_ndimage_grey_white_tophat",
+      "module": "scifort_ndimage_grey_bridge",
+      "procedure": "white_tophat",
+      "python": "ndimage_grey.white_tophat"
+    },
+    {
       "array_adapter": "scifort_ndimage_measurements_bounding_boxes",
       "module": "scifort_ndimage_measurements_bridge",
       "procedure": "bounding_boxes",
@@ -23824,6 +24142,138 @@
       "module": "scifort_ndimage_morphology_bridge",
       "procedure": "label_real",
       "python": "ndimage_morphology.label_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_maximum_scalar",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "maximum_scalar",
+      "python": "ndimage_order.maximum_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_maximum_vector",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "maximum_vector",
+      "python": "ndimage_order.maximum_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_median_filter_scalar",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "median_filter_scalar",
+      "python": "ndimage_order.median_filter_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_median_filter_vector",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "median_filter_vector",
+      "python": "ndimage_order.median_filter_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_minimum_scalar",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "minimum_scalar",
+      "python": "ndimage_order.minimum_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_minimum_vector",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "minimum_vector",
+      "python": "ndimage_order.minimum_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_percentile_filter_scalar",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "percentile_filter_scalar",
+      "python": "ndimage_order.percentile_filter_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_percentile_filter_vector",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "percentile_filter_vector",
+      "python": "ndimage_order.percentile_filter_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_rank_filter_scalar",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "rank_filter_scalar",
+      "python": "ndimage_order.rank_filter_scalar"
+    },
+    {
+      "array_adapter": "scifort_ndimage_order_rank_filter_vector",
+      "module": "scifort_ndimage_order_bridge",
+      "procedure": "rank_filter_vector",
+      "python": "ndimage_order.rank_filter_vector"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_c2r",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_c2r",
+      "python": "ndimage_vectorized.vectorized_filter_c2r"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_complex",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_complex",
+      "python": "ndimage_vectorized.vectorized_filter_complex"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_c2r_flat",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_c2r_flat",
+      "python": "ndimage_vectorized.vectorized_filter_multi_c2r_flat"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_c2r_grid",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_c2r_grid",
+      "python": "ndimage_vectorized.vectorized_filter_multi_c2r_grid"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_complex_flat",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_complex_flat",
+      "python": "ndimage_vectorized.vectorized_filter_multi_complex_flat"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_complex_grid",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_complex_grid",
+      "python": "ndimage_vectorized.vectorized_filter_multi_complex_grid"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_r2c_flat",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_r2c_flat",
+      "python": "ndimage_vectorized.vectorized_filter_multi_r2c_flat"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_r2c_grid",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_r2c_grid",
+      "python": "ndimage_vectorized.vectorized_filter_multi_r2c_grid"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_real_flat",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_real_flat",
+      "python": "ndimage_vectorized.vectorized_filter_multi_real_flat"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_multi_real_grid",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_multi_real_grid",
+      "python": "ndimage_vectorized.vectorized_filter_multi_real_grid"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_r2c",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_r2c",
+      "python": "ndimage_vectorized.vectorized_filter_r2c"
+    },
+    {
+      "array_adapter": "scifort_ndimage_vectorized_vectorized_filter_real",
+      "module": "scifort_ndimage_vectorized_bridge",
+      "procedure": "vectorized_filter_real",
+      "python": "ndimage_vectorized.vectorized_filter_real"
     },
     {
       "array_adapter": "scifort_ndimage_watershed_watershed_ift",

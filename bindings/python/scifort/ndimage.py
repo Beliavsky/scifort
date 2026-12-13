@@ -5,8 +5,9 @@ import numpy as np
 from ._filter_design import _count, _flag
 from ._signal_arrays import numeric, axis as resolve_axis
 from ._ndimage_regions import REGION_GROUPS, RegionOperations
+from ._ndimage_filters import FILTER_GROUPS, FilterOperations
 
-NDIMAGE_GROUPS=('spline_nd_ownership','spline_nd','spline_nd_plan','spline_nd_tensor')+REGION_GROUPS
+NDIMAGE_GROUPS=('spline_nd_ownership','spline_nd','spline_nd_plan','spline_nd_tensor')+REGION_GROUPS+FILTER_GROUPS
 
 
 class SplineGradientResult(NamedTuple):
@@ -91,7 +92,7 @@ def _mapping(function,d,batch=False):
     return invoke
 
 
-class NDImage(RegionOperations):
+class NDImage(RegionOperations,FilterOperations):
     """Spline operations with zero-based coordinates/axes and NumPy array shapes."""
     def __init__(self,groups):self._groups=groups
 

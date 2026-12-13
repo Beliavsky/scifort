@@ -106,82 +106,146 @@ module scifort_ndimage
 
     abstract interface
         subroutine ndimage_derivative_func(x,axis,y,mode,cval,status)
+            !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+            !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
             import dp
-            real(dp), intent(in) :: x(..) !! caller's image, ranks 1 through 15
+            implicit none
+            real(dp), intent(in) :: x(..) !! shape (s1,...,sd); caller's image, ranks 1 through 15
             integer, intent(in) :: axis !! one-based differentiation axis
-            real(dp), intent(out) :: y(..) !! derivative output, same shape as x
+            real(dp), intent(out) :: y(..) !! shape (s1,...,sd); derivative output, same shape as x
             character(len=*), intent(in) :: mode !! extension for selected axis
             real(dp), intent(in) :: cval !! constant extension value
             integer, intent(out) :: status !! 0 for success
         end subroutine ndimage_derivative_func
         subroutine ndimage_complex_derivative_func(x,axis,y,mode,cval,status)
+            !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+            !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
             import dp
-            complex(dp), intent(in) :: x(..) !! complex input, ranks 1 through 15
+            implicit none
+            complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input, ranks 1 through 15
             integer, intent(in) :: axis !! one-based differentiation axis
-            complex(dp), intent(out) :: y(..) !! complex axis derivative, same shape
+            complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); complex axis derivative, same
+            !! shape
             character(len=*), intent(in) :: mode !! extension for selected axis
             complex(dp), intent(in) :: cval !! complex constant extension value
             integer, intent(out) :: status !! 0 for success
         end subroutine ndimage_complex_derivative_func
         function ndimage_neighborhood_func(values) result(value)
+            !! n=size(values)>=0; the caller supplies active neighbors in C-order.
             import dp
-            real(dp), intent(in) :: values(:) !! active neighbors in C-order (SciPy convention)
+            implicit none
+            real(dp), intent(in) :: values(:) !! shape (n); active neighbors in C-order (SciPy
+            !! convention)
             real(dp) :: value !! caller-provided scalar reduction
         end function ndimage_neighborhood_func
         subroutine ndimage_line_func(input_line,output_line)
+            !! n=size(output_line)>=1; w is the filter width >=1; input_line is padded to n+w-1
+            !! elements.
             import dp
-            real(dp), intent(in) :: input_line(:) !! padded source line
-            real(dp), intent(out) :: output_line(:) !! output along requested axis
+            implicit none
+            real(dp), intent(in) :: input_line(:) !! shape (n+w-1); padded source line
+            real(dp), intent(out) :: output_line(:) !! shape (n); output along requested axis
         end subroutine ndimage_line_func
         subroutine ndimage_complex_line_func(input_line,output_line)
+            !! n=size(output_line)>=1; w is the filter width >=1; input_line is padded to n+w-1
+            !! elements.
             import dp
-            complex(dp), intent(in) :: input_line(:) !! padded complex source line
-            complex(dp), intent(out) :: output_line(:) !! output along requested axis
+            implicit none
+            complex(dp), intent(in) :: input_line(:) !! shape (n+w-1); padded complex source line
+            complex(dp), intent(out) :: output_line(:) !! shape (n); output along requested axis
         end subroutine ndimage_complex_line_func
         function ndimage_complex_neighborhood_func(values) result(value)
+            !! n=size(values)>=0; the caller supplies active neighbors in C-order.
             import dp
-            complex(dp), intent(in) :: values(:) !! active complex neighbors in C-order
+            implicit none
+            complex(dp), intent(in) :: values(:) !! shape (n); active complex neighbors in C-order
             complex(dp) :: value !! complex-valued neighborhood reduction
         end function ndimage_complex_neighborhood_func
         subroutine ndimage_batch_real_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
             import dp
-            real(dp), intent(in) :: windows(:,:) !! C-order neighbors by Fortran-order output batch
-            real(dp), intent(out) :: results(:) !! one scalar result per batch column
+            implicit none
+            real(dp), intent(in) :: windows(:,:) !! shape (k,b); C-order neighbors by Fortran-order
+            !! output batch
+            real(dp), intent(out) :: results(:) !! shape (b); one scalar result per batch column
         end subroutine ndimage_batch_real_func
         subroutine ndimage_batch_complex_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
             import dp
-            complex(dp), intent(in) :: windows(:,:) !! complex neighbors by output batch
-            complex(dp), intent(out) :: results(:) !! one scalar result per batch column
+            implicit none
+            complex(dp), intent(in) :: windows(:,:) !! shape (k,b); complex neighbors by output
+            !! batch
+            complex(dp), intent(out) :: results(:) !! shape (b); one scalar result per batch column
         end subroutine ndimage_batch_complex_func
         subroutine ndimage_batch_real_multi_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
+            !! c=size(results,1)>=1 is the requested channel count.
             import dp
-            real(dp), intent(in) :: windows(:,:) !! active neighbors x batch
-            real(dp), intent(out) :: results(:,:) !! channels x batch
+            implicit none
+            real(dp), intent(in) :: windows(:,:) !! shape (k,b); active neighbors x batch
+            real(dp), intent(out) :: results(:,:) !! shape (c,b); channels x batch
         end subroutine ndimage_batch_real_multi_func
         subroutine ndimage_batch_complex_multi_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
+            !! c=size(results,1)>=1 is the requested channel count.
             import dp
-            complex(dp), intent(in) :: windows(:,:) !! complex neighbors x batch
-            complex(dp), intent(out) :: results(:,:) !! channels x batch
+            implicit none
+            complex(dp), intent(in) :: windows(:,:) !! shape (k,b); complex neighbors x batch
+            complex(dp), intent(out) :: results(:,:) !! shape (c,b); channels x batch
         end subroutine ndimage_batch_complex_multi_func
         subroutine ndimage_batch_real_to_complex_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
             import dp
-            real(dp), intent(in) :: windows(:,:) !! real neighbors by batch
-            complex(dp), intent(out) :: results(:) !! complex result per neighborhood
+            implicit none
+            real(dp), intent(in) :: windows(:,:) !! shape (k,b); real neighbors by batch
+            complex(dp), intent(out) :: results(:) !! shape (b); complex result per neighborhood
         end subroutine ndimage_batch_real_to_complex_func
         subroutine ndimage_batch_complex_to_real_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
             import dp
-            complex(dp), intent(in) :: windows(:,:) !! complex neighbors by batch
-            real(dp), intent(out) :: results(:) !! real result per neighborhood
+            implicit none
+            complex(dp), intent(in) :: windows(:,:) !! shape (k,b); complex neighbors by batch
+            real(dp), intent(out) :: results(:) !! shape (b); real result per neighborhood
         end subroutine ndimage_batch_complex_to_real_func
         subroutine ndimage_batch_real_to_complex_multi_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
+            !! c=size(results,1)>=1 is the requested channel count.
             import dp
-            real(dp), intent(in) :: windows(:,:) !! real neighbors by batch
-            complex(dp), intent(out) :: results(:,:) !! complex channels by batch
+            implicit none
+            real(dp), intent(in) :: windows(:,:) !! shape (k,b); real neighbors by batch
+            complex(dp), intent(out) :: results(:,:) !! shape (c,b); complex channels by batch
         end subroutine ndimage_batch_real_to_complex_multi_func
         subroutine ndimage_batch_complex_to_real_multi_func(windows,results)
+            !! k=size(windows,1)>=1; b=size(windows,2)>=1; columns follow Fortran output-pixel
+            !! order.
+            !! Results has b columns for a multi-result callback, or b entries for a scalar
+            !! callback.
+            !! c=size(results,1)>=1 is the requested channel count.
             import dp
-            complex(dp), intent(in) :: windows(:,:) !! complex neighbors by batch
-            real(dp), intent(out) :: results(:,:) !! real channels by batch
+            implicit none
+            complex(dp), intent(in) :: windows(:,:) !! shape (k,b); complex neighbors by batch
+            real(dp), intent(out) :: results(:,:) !! shape (c,b); real channels by batch
         end subroutine ndimage_batch_complex_to_real_multi_func
     end interface
 
@@ -269,7 +333,7 @@ module scifort_ndimage
     end interface
 
 contains
-    pure logical function mode_valid(mode) result(ok)
+    recursive pure logical function mode_valid(mode) result(ok)
         character(len=*), intent(in) :: mode !! boundary extension string
         select case(mode)
         case('reflect','grid-mirror','mirror','nearest','wrap','grid-wrap', &
@@ -280,7 +344,7 @@ contains
         end select
     end function mode_valid
 
-    pure integer function extension_index(i,n,mode) result(idx)
+    recursive pure integer function extension_index(i,n,mode) result(idx)
         integer, intent(in) :: i !! zero-based unbounded position
         integer, intent(in) :: n !! axis extent, positive
         character(len=*), intent(in) :: mode !! extension type
@@ -308,11 +372,12 @@ contains
         end select
     end function extension_index
 
-    subroutine resolve_axis_modes(nd,mode,modes,boundaries,ok)
+    recursive subroutine resolve_axis_modes(nd,mode,modes,boundaries,ok)
+        !! 1<=nd<=15; a present per-axis mode vector and the output each have nd entries.
         integer, intent(in) :: nd !! number of image dimensions
         character(len=*), optional, intent(in) :: mode !! common extension mode
-        character(len=*), optional, intent(in) :: modes(:) !! optional per-axis modes
-        character(len=32), allocatable, intent(out) :: boundaries(:) !! resolved modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (nd); optional per-axis modes
+        character(len=32), allocatable, intent(out) :: boundaries(:) !! shape (nd); resolved modes
         logical, intent(out) :: ok !! all modes recognized
         integer :: d
 
@@ -339,9 +404,11 @@ contains
 
     ! Axis-selective filters accept compact parameters in the same order as
     ! axes(:).  Outside the selected axes the size is one or sigma zero.
-    subroutine selected_axes_mask(nd,axes,selected,ok)
+    recursive subroutine selected_axes_mask(nd,axes,selected,ok)
+        !! 1<=nd<=15; q=size(axes) when present, otherwise q=nd; 0<=q<=nd; axes are distinct in
+        !! 1..nd.
         integer, intent(in) :: nd !! rank of source array
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         logical, intent(out) :: selected(nd) !! selected dimensions
         logical, intent(out) :: ok !! uniqueness and range validation
         integer :: k,d
@@ -367,12 +434,15 @@ contains
         end do
     end subroutine selected_axes_mask
 
-    subroutine expand_selected_int(values,nd,axes,identity,expanded,ok)
-        integer, intent(in) :: values(:) !! compact parameters in axes order
+    recursive subroutine expand_selected_int(values,nd,axes,identity,expanded,ok)
+        !! 1<=nd<=15; q=size(axes) when present, otherwise q=nd; 0<=q<=nd.
+        !! The input vector has q entries; successful expansion allocates nd entries; axes are
+        !! distinct in 1..nd.
+        integer, intent(in) :: values(:) !! shape (q); compact parameters in axes order
         integer, intent(in) :: nd !! array rank
-        integer, optional, intent(in) :: axes(:) !! selected axes
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes
         integer, intent(in) :: identity !! value on unselected axes
-        integer, allocatable, intent(out) :: expanded(:) !! full-rank parameters
+        integer, allocatable, intent(out) :: expanded(:) !! shape (nd); full-rank parameters
         logical, intent(out) :: ok !! valid axis selection and parameter count
         logical :: selected(nd)
         integer :: k
@@ -396,12 +466,15 @@ contains
         end if
     end subroutine expand_selected_int
 
-    subroutine expand_selected_real(values,nd,axes,identity,expanded,ok)
-        real(dp), intent(in) :: values(:) !! compact parameters in axes order
+    recursive subroutine expand_selected_real(values,nd,axes,identity,expanded,ok)
+        !! 1<=nd<=15; q=size(axes) when present, otherwise q=nd; 0<=q<=nd.
+        !! The input vector has q entries; successful expansion allocates nd entries; axes are
+        !! distinct in 1..nd.
+        real(dp), intent(in) :: values(:) !! shape (q); compact parameters in axes order
         integer, intent(in) :: nd !! array rank
-        integer, optional, intent(in) :: axes(:) !! selected axes
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes
         real(dp), intent(in) :: identity !! value on unselected axes
-        real(dp), allocatable, intent(out) :: expanded(:) !! full-rank parameters
+        real(dp), allocatable, intent(out) :: expanded(:) !! shape (nd); full-rank parameters
         logical, intent(out) :: ok !! valid selection
         logical :: selected(nd)
         integer :: k
@@ -425,12 +498,14 @@ contains
         end if
     end subroutine expand_selected_real
 
-    subroutine selected_filter_modes(nd,axes,mode,modes,boundaries,ok)
+    recursive subroutine selected_filter_modes(nd,axes,mode,modes,boundaries,ok)
+        !! 1<=nd<=15; q=size(axes) when present, otherwise q=nd; 0<=q<=nd.
+        !! A present mode vector has q entries; successful output has nd entries.
         integer, intent(in) :: nd !! rank of image
-        integer, optional, intent(in) :: axes(:) !! one-based axes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes
         character(len=*), optional, intent(in) :: mode !! common boundary
-        character(len=*), optional, intent(in) :: modes(:) !! modes for selected axes
-        character(len=32), allocatable, intent(out) :: boundaries(:) !! full-rank modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); modes for selected axes
+        character(len=32), allocatable, intent(out) :: boundaries(:) !! shape (nd); full-rank modes
         logical, intent(out) :: ok !! validation result
         logical :: selected(nd)
         integer :: d,k
@@ -465,9 +540,13 @@ contains
     ! line.  Each sample is inserted and removed at most once, so the work is
     ! O(n + width) rather than O(n * width).  Boundary samples are generated
     ! on demand; the window is not materialized as a padded image.
-    subroutine extrema_axis_fast(values,dims,axis,width,mode,fill,maximum,origin)
-        real(dp), intent(inout) :: values(:) !! packed values, modified along one axis
-        integer, intent(in) :: dims(:) !! array extents
+    recursive subroutine extrema_axis_fast(values,dims,axis,width,mode,fill,maximum,origin)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values); 1<=axis<=d when
+        !! supplied.
+        !! Full-rank parameter vectors have d entries; offsets and weights share w>=0 entries
+        !! when supplied.
+        real(dp), intent(inout) :: values(:) !! shape (n); packed values, modified along one axis
+        integer, intent(in) :: dims(:) !! shape (d); array extents
         integer, intent(in) :: axis !! one-based axis
         integer, intent(in) :: width !! positive window width
         character(len=*), intent(in) :: mode !! valid extension mode
@@ -531,9 +610,13 @@ contains
     ! its leftmost value and adds its next rightmost value.  Like the deque
     ! extrema implementation, extension samples are generated on demand.
     ! The optional origin is used by uniform_filter1d_nd only.
-    subroutine uniform_axis_running(values,dims,axis,width,mode,fill,origin)
-        complex(dp), intent(inout) :: values(:) !! packed array, modified along one axis
-        integer, intent(in) :: dims(:) !! full image dimensions
+    recursive subroutine uniform_axis_running(values,dims,axis,width,mode,fill,origin)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values); 1<=axis<=d when
+        !! supplied.
+        !! Full-rank parameter vectors have d entries; offsets and weights share w>=0 entries
+        !! when supplied.
+        complex(dp), intent(inout) :: values(:) !! shape (n); packed array, modified along one axis
+        integer, intent(in) :: dims(:) !! shape (d); full image dimensions
         integer, intent(in) :: axis !! one-based axis to filter
         integer, intent(in) :: width !! positive averaging window length
         character(len=*), intent(in) :: mode !! extension mode
@@ -588,12 +671,16 @@ contains
         end do
     end subroutine uniform_axis_running
 
-    subroutine axis_convolution(values,dims,axis,offsets,weights,mode,fill)
-        complex(dp), intent(inout) :: values(:) !! packed input and output
-        integer, intent(in) :: dims(:) !! packed array extents
+    recursive subroutine axis_convolution(values,dims,axis,offsets,weights,mode,fill)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values); 1<=axis<=d when
+        !! supplied.
+        !! Full-rank parameter vectors have d entries; offsets and weights share w>=0 entries
+        !! when supplied.
+        complex(dp), intent(inout) :: values(:) !! shape (n); packed input and output
+        integer, intent(in) :: dims(:) !! shape (d); packed array extents
         integer, intent(in) :: axis !! one-based filtering axis
-        integer, intent(in) :: offsets(:) !! offsets relative to output point
-        real(dp), intent(in) :: weights(:) !! correlation weights
+        integer, intent(in) :: offsets(:) !! shape (w); offsets relative to output point
+        real(dp), intent(in) :: weights(:) !! shape (w); correlation weights
         character(len=*), intent(in) :: mode !! boundary mode
         complex(dp), intent(in) :: fill !! constant extension value
         complex(dp), allocatable :: result(:)
@@ -629,12 +716,13 @@ contains
         end do
     end subroutine axis_convolution
 
-    subroutine gaussian_kernel(sigma,order,radius,offsets,weights)
+    recursive subroutine gaussian_kernel(sigma,order,radius,offsets,weights)
+        !! radius>=0; w=2*radius+1; each allocated output has w entries.
         real(dp), intent(in) :: sigma !! Gaussian standard deviation, positive
         integer, intent(in) :: order !! derivative order 0 through 3
         integer, intent(in) :: radius !! nonnegative kernel radius
-        integer, allocatable, intent(out) :: offsets(:) !! symmetric lags
-        real(dp), allocatable, intent(out) :: weights(:) !! correlation kernel
+        integer, allocatable, intent(out) :: offsets(:) !! shape (w); symmetric lags
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (w); correlation kernel
         real(dp) :: x,t,scale,scale2
         integer :: k
 
@@ -663,17 +751,23 @@ contains
         end do
     end subroutine gaussian_kernel
 
-    subroutine gaussian_process(values,dims,sigma,orders,mode,fill,truncate,radii,status,modes,axes)
-        complex(dp), intent(inout) :: values(:) !! packed image, updated in place
-        integer, intent(in) :: dims(:) !! image extents
-        real(dp), intent(in) :: sigma(:) !! per-axis standard deviations
-        integer, intent(in) :: orders(:) !! derivative orders 0..3 per axis
+    recursive subroutine gaussian_process(values,dims,sigma,orders,mode,fill,truncate,radii, &
+        & status,modes,axes)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values); 1<=axis<=d when
+        !! supplied.
+        !! Full-rank parameter vectors have d entries; offsets and weights share w>=0 entries
+        !! when supplied.
+        !! For selected axes, q=size(axes)<=d; resolved mode vectors have d entries.
+        complex(dp), intent(inout) :: values(:) !! shape (n); packed image, updated in place
+        integer, intent(in) :: dims(:) !! shape (d); image extents
+        real(dp), intent(in) :: sigma(:) !! shape (d); per-axis standard deviations
+        integer, intent(in) :: orders(:) !! shape (d); derivative orders 0..3 per axis
         character(len=*), intent(in) :: mode !! common boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
-        integer, optional, intent(in) :: axes(:) !! original filtering order, one-based
+        character(len=*), optional, intent(in) :: modes(:) !! shape (d); per-axis boundary modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); original filtering order, one-based
         complex(dp), intent(in) :: fill !! constant extension value
         real(dp), intent(in) :: truncate !! kernel cutoff in sigmas
-        integer, intent(in) :: radii(:) !! negative: calculate from truncate
+        integer, intent(in) :: radii(:) !! shape (d); negative: calculate from truncate
         integer, intent(out) :: status !! zero on success
         integer, allocatable :: offsets(:)
         real(dp), allocatable :: weights(:)
@@ -726,13 +820,18 @@ contains
         status=ndimage_status_success
     end subroutine gaussian_process
 
-    subroutine uniform_process(values,dims,widths,mode,fill,status,modes,axes)
-        complex(dp), intent(inout) :: values(:) !! packed image, updated in place
-        integer, intent(in) :: dims(:) !! extents
-        integer, intent(in) :: widths(:) !! rectangular window widths
+    recursive subroutine uniform_process(values,dims,widths,mode,fill,status,modes,axes)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values); 1<=axis<=d when
+        !! supplied.
+        !! Full-rank parameter vectors have d entries; offsets and weights share w>=0 entries
+        !! when supplied.
+        !! For selected axes, q=size(axes)<=d; resolved mode vectors have d entries.
+        complex(dp), intent(inout) :: values(:) !! shape (n); packed image, updated in place
+        integer, intent(in) :: dims(:) !! shape (d); extents
+        integer, intent(in) :: widths(:) !! shape (d); rectangular window widths
         character(len=*), intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
-        integer, optional, intent(in) :: axes(:) !! original filtering order, one-based
+        character(len=*), optional, intent(in) :: modes(:) !! shape (d); per-axis boundary modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); original filtering order, one-based
         complex(dp), intent(in) :: fill !! constant boundary value
         integer, intent(out) :: status !! zero on success
         integer :: d,n,step
@@ -763,16 +862,21 @@ contains
         status=ndimage_status_success
     end subroutine uniform_process
 
-    subroutine extrema_process(values,dims,widths,mode,fill,maximum,status,modes,axes)
-        real(dp), intent(inout) :: values(:) !! packed image, modified in place
-        integer, intent(in) :: dims(:) !! original image extents
-        integer, intent(in) :: widths(:) !! width along each axis
+    recursive subroutine extrema_process(values,dims,widths,mode,fill,maximum,status,modes,axes)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values); 1<=axis<=d when
+        !! supplied.
+        !! Full-rank parameter vectors have d entries; offsets and weights share w>=0 entries
+        !! when supplied.
+        !! For selected axes, q=size(axes)<=d; resolved mode vectors have d entries.
+        real(dp), intent(inout) :: values(:) !! shape (n); packed image, modified in place
+        integer, intent(in) :: dims(:) !! shape (d); original image extents
+        integer, intent(in) :: widths(:) !! shape (d); width along each axis
         character(len=*), intent(in) :: mode !! common boundary mode
         real(dp), intent(in) :: fill !! constant boundary value
         logical, intent(in) :: maximum !! calculate maximum instead of minimum
         integer, intent(out) :: status !! zero on success
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
-        integer, optional, intent(in) :: axes(:) !! original filtering order, one-based
+        character(len=*), optional, intent(in) :: modes(:) !! shape (d); per-axis modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); original filtering order, one-based
         integer :: d,step
         character(len=:), allocatable :: boundary
 
@@ -811,9 +915,12 @@ contains
         status=ndimage_status_success
     end subroutine extrema_process
 
-    subroutine pack_real(x,buf)
-        real(dp), intent(in) :: x(..) !! input array rank one through fifteen
-        real(dp), allocatable, intent(out) :: buf(:) !! column-major linearized data
+    recursive subroutine pack_real(x,buf)
+        !! Supported d=rank(x) is in 1..15; s_j=size(x,j)>=0; n=size(x).
+        !! On supported ranks the allocated buffer has n entries; unsupported ranks return an
+        !! empty buffer.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input array rank one through fifteen
+        real(dp), allocatable, intent(out) :: buf(:) !! shape (n); column-major linearized data
         select rank(x)
         rank(1)
             buf=reshape(x,[size(x)])
@@ -850,9 +957,10 @@ contains
         end select
     end subroutine pack_real
 
-    subroutine scatter_real(buf,y)
-        real(dp), intent(in) :: buf(:) !! column-major linearized data
-        real(dp), intent(out) :: y(..) !! destination, same shape as original
+    recursive subroutine scatter_real(buf,y)
+        !! d=rank(y) is supported in 1..15; s_j=size(y,j)>=0; size(buf)=n=size(y).
+        real(dp), intent(in) :: buf(:) !! shape (n); column-major linearized data
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination, same shape as original
         select rank(y)
         rank(1)
             if (size(buf)==size(y)) y=reshape(buf,shape(y))
@@ -888,9 +996,12 @@ contains
         end select
     end subroutine scatter_real
 
-    subroutine pack_complex(x,buf)
-        complex(dp), intent(in) :: x(..) !! input array rank one through fifteen
-        complex(dp), allocatable, intent(out) :: buf(:) !! column-major linearized data
+    recursive subroutine pack_complex(x,buf)
+        !! Supported d=rank(x) is in 1..15; s_j=size(x,j)>=0; n=size(x).
+        !! On supported ranks the allocated buffer has n entries; unsupported ranks return an
+        !! empty buffer.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); input array rank one through fifteen
+        complex(dp), allocatable, intent(out) :: buf(:) !! shape (n); column-major linearized data
         select rank(x)
         rank(1)
             buf=reshape(x,[size(x)])
@@ -927,9 +1038,10 @@ contains
         end select
     end subroutine pack_complex
 
-    subroutine scatter_complex(buf,y)
-        complex(dp), intent(in) :: buf(:) !! column-major linearized data
-        complex(dp), intent(out) :: y(..) !! destination, same shape as original
+    recursive subroutine scatter_complex(buf,y)
+        !! d=rank(y) is supported in 1..15; s_j=size(y,j)>=0; size(buf)=n=size(y).
+        complex(dp), intent(in) :: buf(:) !! shape (n); column-major linearized data
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination, same shape as original
         select rank(y)
         rank(1)
             if (size(buf)==size(y)) y=reshape(buf,shape(y))
@@ -965,18 +1077,25 @@ contains
         end select
     end subroutine scatter_complex
 
-    subroutine gaussian_real_work(x,sigma,y,orders,status,mode,cval,truncate,radius,modes,axes)
-        real(dp), intent(in) :: x(..) !! source image, rank 1..15
-        real(dp), intent(in) :: sigma(:) !! per-axis Gaussian widths
-        real(dp), intent(out) :: y(..) !! caller-allocated filtered image
-        integer, intent(in) :: orders(:) !! per-axis derivative orders
+    recursive subroutine gaussian_real_work(x,sigma,y,orders,status,mode,cval,truncate,radius, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image, rank 1..15
+        real(dp), intent(in) :: sigma(:) !! shape (q); per-axis Gaussian widths
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated filtered image
+        integer, intent(in) :: orders(:) !! shape (q); per-axis derivative orders
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default reflect
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! default zero
         real(dp), optional, intent(in) :: truncate !! default four sigmas
-        integer, optional, intent(in) :: radius(:) !! explicit radii per axis
-        integer, optional, intent(in) :: axes(:) !! selected filtering axes
+        integer, optional, intent(in) :: radius(:) !! shape (q); explicit radii per axis
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected filtering axes
         real(dp), allocatable :: sigmas(:),data(:)
         complex(dp), allocatable :: work(:)
         integer, allocatable :: rad(:),derivatives(:)
@@ -1018,18 +1137,25 @@ contains
         if (present(status)) status=code
     end subroutine gaussian_real_work
 
-    subroutine gaussian_complex_work(x,sigma,y,orders,status,mode,cval,truncate,radius,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex input, rank 1..15
-        real(dp), intent(in) :: sigma(:) !! widths in each dimension
-        complex(dp), intent(out) :: y(..) !! filtered complex image
-        integer, intent(in) :: orders(:) !! derivative orders 0..3
+    recursive subroutine gaussian_complex_work(x,sigma,y,orders,status,mode,cval,truncate,radius, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input, rank 1..15
+        real(dp), intent(in) :: sigma(:) !! shape (q); widths in each dimension
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered complex image
+        integer, intent(in) :: orders(:) !! shape (q); derivative orders 0..3
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default reflect
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         complex(dp), optional, intent(in) :: cval !! default zero
         real(dp), optional, intent(in) :: truncate !! default four sigmas
-        integer, optional, intent(in) :: radius(:) !! per-axis radius override
-        integer, optional, intent(in) :: axes(:) !! selected filtering axes
+        integer, optional, intent(in) :: radius(:) !! shape (q); per-axis radius override
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected filtering axes
         real(dp), allocatable :: sigmas(:)
         complex(dp), allocatable :: work(:)
         integer, allocatable :: rad(:),derivatives(:)
@@ -1068,18 +1194,25 @@ contains
         if (present(status)) status=code
     end subroutine gaussian_complex_work
 
-    subroutine gaussian_real_vector(x,sigma,y,order,status,mode,cval,truncate,radius,modes,axes)
-        real(dp), intent(in) :: x(..) !! source array
-        real(dp), intent(in) :: sigma(:) !! per-axis standard deviations
-        real(dp), intent(out) :: y(..) !! filtered array, same shape
-        integer, optional, intent(in) :: order(:) !! derivative orders; default zero
+    recursive subroutine gaussian_real_vector(x,sigma,y,order,status,mode,cval,truncate,radius, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source array
+        real(dp), intent(in) :: sigma(:) !! shape (q); per-axis standard deviations
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered array, same shape
+        integer, optional, intent(in) :: order(:) !! shape (q); derivative orders; default zero
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant outside value
         real(dp), optional, intent(in) :: truncate !! cutoff in sigmas
-        integer, optional, intent(in) :: radius(:) !! per-axis kernel radii
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        integer, optional, intent(in) :: radius(:) !! shape (q); per-axis kernel radii
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: orders(:)
         if (present(axes)) then
             orders=spread(0,1,size(axes))
@@ -1090,18 +1223,25 @@ contains
         call gaussian_real_work(x,sigma,y,orders,status,mode,cval,truncate,radius,modes,axes)
     end subroutine gaussian_real_vector
 
-    subroutine gaussian_complex_vector(x,sigma,y,order,status,mode,cval,truncate,radius,modes,axes)
-        complex(dp), intent(in) :: x(..) !! source image
-        real(dp), intent(in) :: sigma(:) !! widths per axis
-        complex(dp), intent(out) :: y(..) !! filtered image
-        integer, optional, intent(in) :: order(:) !! derivative orders
+    recursive subroutine gaussian_complex_vector(x,sigma,y,order,status,mode,cval,truncate,radius, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        real(dp), intent(in) :: sigma(:) !! shape (q); widths per axis
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
+        integer, optional, intent(in) :: order(:) !! shape (q); derivative orders
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         complex(dp), optional, intent(in) :: cval !! outside value
         real(dp), optional, intent(in) :: truncate !! Gaussian cutoff
-        integer, optional, intent(in) :: radius(:) !! kernel radii per axis
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        integer, optional, intent(in) :: radius(:) !! shape (q); kernel radii per axis
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: orders(:)
         if (present(axes)) then
             orders=spread(0,1,size(axes))
@@ -1112,18 +1252,25 @@ contains
         call gaussian_complex_work(x,sigma,y,orders,status,mode,cval,truncate,radius,modes,axes)
     end subroutine gaussian_complex_vector
 
-    subroutine gaussian_real_scalar(x,sigma,y,order,status,mode,cval,truncate,radius,modes,axes)
-        real(dp), intent(in) :: x(..) !! source array
+    recursive subroutine gaussian_real_scalar(x,sigma,y,order,status,mode,cval,truncate,radius, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source array
         real(dp), intent(in) :: sigma !! shared Gaussian width
-        real(dp), intent(out) :: y(..) !! filtered image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(in) :: order !! common derivative order
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant boundary value
         real(dp), optional, intent(in) :: truncate !! cutoff in sigmas
         integer, optional, intent(in) :: radius !! common kernel radius
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer :: derivative,r
         integer, allocatable :: rad(:)
         derivative=0
@@ -1141,18 +1288,25 @@ contains
         end if
     end subroutine gaussian_real_scalar
 
-    subroutine gaussian_complex_scalar(x,sigma,y,order,status,mode,cval,truncate,radius,modes,axes)
-        complex(dp), intent(in) :: x(..) !! source complex array
+    recursive subroutine gaussian_complex_scalar(x,sigma,y,order,status,mode,cval,truncate,radius, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source complex array
         real(dp), intent(in) :: sigma !! shared Gaussian width
-        complex(dp), intent(out) :: y(..) !! filtered image
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(in) :: order !! common derivative order
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         complex(dp), optional, intent(in) :: cval !! constant boundary value
         real(dp), optional, intent(in) :: truncate !! cutoff in sigmas
         integer, optional, intent(in) :: radius !! common kernel radius
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer :: derivative,r
         integer, allocatable :: rad(:)
         derivative=0
@@ -1170,11 +1324,13 @@ contains
         end if
     end subroutine gaussian_complex_scalar
 
-    subroutine gaussian1d_real(x,sigma,axis,y,order,status,mode,cval,truncate,radius)
-        real(dp), intent(in) :: x(..) !! original data
+    recursive subroutine gaussian1d_real(x,sigma,axis,y,order,status,mode,cval,truncate,radius)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); original data
         real(dp), intent(in) :: sigma !! Gaussian width on selected axis
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! filtered image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(in) :: order !! derivative order 0..3
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -1197,11 +1353,13 @@ contains
         call gaussian_real_work(x,sigmas,y,orders,status,mode,cval,truncate,rad)
     end subroutine gaussian1d_real
 
-    subroutine gaussian1d_complex(x,sigma,axis,y,order,status,mode,cval,truncate,radius)
-        complex(dp), intent(in) :: x(..) !! complex original data
+    recursive subroutine gaussian1d_complex(x,sigma,axis,y,order,status,mode,cval,truncate,radius)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex original data
         real(dp), intent(in) :: sigma !! Gaussian width on selected axis
         integer, intent(in) :: axis !! one-based axis
-        complex(dp), intent(out) :: y(..) !! filtered image
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(in) :: order !! derivative order 0..3
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -1224,15 +1382,21 @@ contains
         call gaussian_complex_work(x,sigmas,y,orders,status,mode,cval,truncate,rad)
     end subroutine gaussian1d_complex
 
-    subroutine uniform_real_work(x,widths,y,status,mode,cval,modes,axes)
-        real(dp), intent(in) :: x(..) !! real source array
-        integer, intent(in) :: widths(:) !! rectangular neighborhood dimensions
-        real(dp), intent(out) :: y(..) !! filtered image
+    recursive subroutine uniform_real_work(x,widths,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real source array
+        integer, intent(in) :: widths(:) !! shape (q); rectangular neighborhood dimensions
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant fill value
-        integer, optional, intent(in) :: axes(:) !! axes to filter
+        integer, optional, intent(in) :: axes(:) !! shape (q); axes to filter
         real(dp), allocatable :: data(:)
         complex(dp), allocatable :: work(:)
         complex(dp) :: fill
@@ -1262,15 +1426,21 @@ contains
         if (present(status)) status=code
     end subroutine uniform_real_work
 
-    subroutine uniform_complex_work(x,widths,y,status,mode,cval,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex source image
-        integer, intent(in) :: widths(:) !! dimensions of rectangular filter
-        complex(dp), intent(out) :: y(..) !! filtered image
+    recursive subroutine uniform_complex_work(x,widths,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex source image
+        integer, intent(in) :: widths(:) !! shape (q); dimensions of rectangular filter
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         complex(dp), optional, intent(in) :: cval !! constant fill value
-        integer, optional, intent(in) :: axes(:) !! axes to filter
+        integer, optional, intent(in) :: axes(:) !! shape (q); axes to filter
         complex(dp), allocatable :: data(:)
         complex(dp) :: fill
         character(len=:), allocatable :: boundary
@@ -1296,27 +1466,39 @@ contains
         if (present(status)) status=code
     end subroutine uniform_complex_work
 
-    subroutine uniform_real_vector(x,sizes,y,status,mode,cval,modes,axes)
-        real(dp), intent(in) :: x(..) !! source array
-        integer, intent(in) :: sizes(:) !! per-axis filter sizes
-        real(dp), intent(out) :: y(..) !! filtered array
+    recursive subroutine uniform_real_vector(x,sizes,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source array
+        integer, intent(in) :: sizes(:) !! shape (q); per-axis filter sizes
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered array
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default reflect
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant outside value
-        integer, optional, intent(in) :: axes(:) !! one-based axes to filter
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes to filter
         call uniform_real_work(x,sizes,y,status,mode,cval,modes,axes)
     end subroutine uniform_real_vector
 
-    subroutine uniform_real_scalar(x,sizes,y,status,mode,cval,modes,axes)
-        real(dp), intent(in) :: x(..) !! real input
+    recursive subroutine uniform_real_scalar(x,sizes,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real input
         integer, intent(in) :: sizes !! width shared by all axes
-        real(dp), intent(out) :: y(..) !! real output
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); real output
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant fill value
-        integer, optional, intent(in) :: axes(:) !! one-based axes to filter
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes to filter
         if (present(axes)) then
             call uniform_real_work(x,spread(sizes,1,size(axes)),y,status,mode,cval,modes,axes)
         else
@@ -1324,27 +1506,39 @@ contains
         end if
     end subroutine uniform_real_scalar
 
-    subroutine uniform_complex_vector(x,sizes,y,status,mode,cval,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex input
-        integer, intent(in) :: sizes(:) !! widths along each axis
-        complex(dp), intent(out) :: y(..) !! complex output
+    recursive subroutine uniform_complex_vector(x,sizes,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input
+        integer, intent(in) :: sizes(:) !! shape (q); widths along each axis
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); complex output
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         complex(dp), optional, intent(in) :: cval !! constant outside value
-        integer, optional, intent(in) :: axes(:) !! one-based axes to filter
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes to filter
         call uniform_complex_work(x,sizes,y,status,mode,cval,modes,axes)
     end subroutine uniform_complex_vector
 
-    subroutine uniform_complex_scalar(x,sizes,y,status,mode,cval,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex input
+    recursive subroutine uniform_complex_scalar(x,sizes,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input
         integer, intent(in) :: sizes !! common rectangular window width
-        complex(dp), intent(out) :: y(..) !! complex output
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); complex output
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         complex(dp), optional, intent(in) :: cval !! constant fill value
-        integer, optional, intent(in) :: axes(:) !! one-based axes to filter
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes to filter
         if (present(axes)) then
             call uniform_complex_work(x,spread(sizes,1,size(axes)),y,status,mode,cval,modes,axes)
         else
@@ -1352,15 +1546,19 @@ contains
         end if
     end subroutine uniform_complex_scalar
 
-    subroutine extrema_footprint_process(values,dims,offsets,mode,fill,maximum,result,modes)
-        real(dp), intent(in) :: values(:) !! packed source image
-        integer, intent(in) :: dims(:) !! image dimensions
-        integer, intent(in) :: offsets(:,:) !! selected offsets (rank,active samples)
+    recursive subroutine extrema_footprint_process(values,dims,offsets,mode,fill,maximum,result, &
+        & modes)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values)=size(result).
+        !! k=size(offsets,2)>=1; offsets has d rows; a present per-axis mode vector has d
+        !! entries.
+        real(dp), intent(in) :: values(:) !! shape (n); packed source image
+        integer, intent(in) :: dims(:) !! shape (d); image dimensions
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); selected offsets (rank,active samples)
         character(len=*), intent(in) :: mode !! boundary mode
         real(dp), intent(in) :: fill !! constant-extension value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (d); per-axis boundary modes
         logical, intent(in) :: maximum !! true to compute maximum
-        real(dp), intent(out) :: result(:) !! packed neighborhood extrema
+        real(dp), intent(out) :: result(:) !! shape (n); packed neighborhood extrema
         integer(int64) :: strides(size(dims)),pos,rem,q
         integer :: loc(size(dims)),d,k,t
         real(dp) :: best,value
@@ -1407,18 +1605,30 @@ contains
         end do
     end subroutine extrema_footprint_process
 
-    subroutine extremum_real_work(x,sizes,y,maximum,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! real source data
-        integer, intent(in) :: sizes(:) !! neighborhood widths along axes
-        real(dp), intent(out) :: y(..) !! local maxima or minima
+    recursive subroutine extremum_real_work(x,sizes,y,maximum,status,mode,cval,footprint,origin, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! When axes is present, footprint and origin must be absent.
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real source data
+        integer, intent(in) :: sizes(:) !! shape (q); neighborhood widths along axes
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); local maxima or minima
         logical, intent(in) :: maximum !! select maximum or minimum
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant outside value
-        logical, optional, intent(in) :: footprint(..) !! active locations, overrides sizes
-        integer, optional, intent(in) :: origin(:) !! per-axis offsets, SciPy convention
-        integer, optional, intent(in) :: axes(:) !! selected rectangular axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active locations,
+        !! overrides sizes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis offsets, SciPy convention
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected rectangular axes
         real(dp), allocatable :: data(:),result(:),heights(:)
         integer, allocatable :: widths(:),offsets(:,:)
         real(dp) :: fill
@@ -1458,17 +1668,27 @@ contains
         if (present(status)) status=code
     end subroutine extremum_real_work
 
-    subroutine minimum_vector(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! source data
-        integer, optional, intent(in) :: sizes(:) !! per-axis widths, default 3
-        real(dp), intent(out) :: y(..) !! local minimum image
+    recursive subroutine minimum_vector(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! When axes is present, footprint and origin must be absent.
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source data
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis widths, default 3
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); local minimum image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant fill value
-        logical, optional, intent(in) :: footprint(..) !! active filter window
-        integer, optional, intent(in) :: origin(:) !! per-axis stencil origin
-        integer, optional, intent(in) :: axes(:) !! selected rectangular axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active filter window
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis stencil origin
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected rectangular axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(3,1,size(axes))
@@ -1479,17 +1699,27 @@ contains
         call extremum_real_work(x,widths,y,.false.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine minimum_vector
 
-    subroutine minimum_scalar(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! source data
+    recursive subroutine minimum_scalar(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! When axes is present, footprint and origin must be absent.
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source data
         integer, intent(in) :: sizes !! common neighborhood width
-        real(dp), intent(out) :: y(..) !! local minimum image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); local minimum image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant outside value
-        logical, optional, intent(in) :: footprint(..) !! active filter window
-        integer, optional, intent(in) :: origin(:) !! per-axis stencil origin
-        integer, optional, intent(in) :: axes(:) !! selected rectangular axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active filter window
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis stencil origin
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected rectangular axes
         if (present(axes)) then
             call extremum_real_work(x,spread(sizes,1,size(axes)),y,.false., &
                 status,mode,cval,footprint,origin,modes,axes)
@@ -1499,17 +1729,27 @@ contains
         end if
     end subroutine minimum_scalar
 
-    subroutine maximum_vector(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! source data
-        integer, optional, intent(in) :: sizes(:) !! per-axis widths, default 3
-        real(dp), intent(out) :: y(..) !! local maximum image
+    recursive subroutine maximum_vector(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! When axes is present, footprint and origin must be absent.
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source data
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis widths, default 3
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); local maximum image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant fill value
-        logical, optional, intent(in) :: footprint(..) !! active filter window
-        integer, optional, intent(in) :: origin(:) !! per-axis stencil origin
-        integer, optional, intent(in) :: axes(:) !! selected rectangular axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active filter window
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis stencil origin
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected rectangular axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(3,1,size(axes))
@@ -1520,17 +1760,27 @@ contains
         call extremum_real_work(x,widths,y,.true.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine maximum_vector
 
-    subroutine maximum_scalar(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! source data
+    recursive subroutine maximum_scalar(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! When axes is present, footprint and origin must be absent.
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source data
         integer, intent(in) :: sizes !! common neighborhood width
-        real(dp), intent(out) :: y(..) !! local maximum image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); local maximum image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundary modes
         real(dp), optional, intent(in) :: cval !! constant outside value
-        logical, optional, intent(in) :: footprint(..) !! active filter window
-        integer, optional, intent(in) :: origin(:) !! per-axis stencil origin
-        integer, optional, intent(in) :: axes(:) !! selected rectangular axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active filter window
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis stencil origin
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected rectangular axes
         if (present(axes)) then
             call extremum_real_work(x,spread(sizes,1,size(axes)),y,.true., &
                 status,mode,cval,footprint,origin,modes,axes)
@@ -1540,10 +1790,13 @@ contains
         end if
     end subroutine maximum_scalar
 
-    subroutine derivative_image(x,sigma,y,laplacian,status,mode,cval,truncate)
-        real(dp), intent(in) :: x(..) !! source real image
-        real(dp), intent(in) :: sigma(:) !! Gaussian widths for all axes
-        real(dp), intent(out) :: y(..) !! gradient magnitude or Laplacian
+    recursive subroutine derivative_image(x,sigma,y,laplacian,status,mode,cval,truncate)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=d for parameter vectors.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source real image
+        real(dp), intent(in) :: sigma(:) !! shape (q); Gaussian widths for all axes
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); gradient magnitude or Laplacian
         logical, intent(in) :: laplacian !! true: sum 2nd derivatives
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -1600,10 +1853,13 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine derivative_image
 
-    subroutine gradient_magnitude_vector(x,sigma,y,status,mode,cval,truncate)
-        real(dp), intent(in) :: x(..) !! source image
-        real(dp), intent(in) :: sigma(:) !! per-axis standard deviations
-        real(dp), intent(out) :: y(..) !! Gaussian gradient magnitude
+    recursive subroutine gradient_magnitude_vector(x,sigma,y,status,mode,cval,truncate)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=d for parameter vectors.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        real(dp), intent(in) :: sigma(:) !! shape (q); per-axis standard deviations
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); Gaussian gradient magnitude
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -1611,10 +1867,12 @@ contains
         call derivative_image(x,sigma,y,.false.,status,mode,cval,truncate)
     end subroutine gradient_magnitude_vector
 
-    subroutine gradient_magnitude_scalar(x,sigma,y,status,mode,cval,truncate)
-        real(dp), intent(in) :: x(..) !! source image
+    recursive subroutine gradient_magnitude_scalar(x,sigma,y,status,mode,cval,truncate)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
         real(dp), intent(in) :: sigma !! common Gaussian width
-        real(dp), intent(out) :: y(..) !! gradient magnitude
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); gradient magnitude
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -1623,10 +1881,13 @@ contains
                               status,mode,cval,truncate)
     end subroutine gradient_magnitude_scalar
 
-    subroutine gaussian_laplace_vector(x,sigma,y,status,mode,cval,truncate)
-        real(dp), intent(in) :: x(..) !! source image
-        real(dp), intent(in) :: sigma(:) !! per-axis Gaussian widths
-        real(dp), intent(out) :: y(..) !! Laplacian of Gaussian
+    recursive subroutine gaussian_laplace_vector(x,sigma,y,status,mode,cval,truncate)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=d for parameter vectors.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        real(dp), intent(in) :: sigma(:) !! shape (q); per-axis Gaussian widths
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); Laplacian of Gaussian
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -1634,10 +1895,12 @@ contains
         call derivative_image(x,sigma,y,.true.,status,mode,cval,truncate)
     end subroutine gaussian_laplace_vector
 
-    subroutine gaussian_laplace_scalar(x,sigma,y,status,mode,cval,truncate)
-        real(dp), intent(in) :: x(..) !! source image
+    recursive subroutine gaussian_laplace_scalar(x,sigma,y,status,mode,cval,truncate)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
         real(dp), intent(in) :: sigma !! common Gaussian width
-        real(dp), intent(out) :: y(..) !! Gaussian Laplacian
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); Gaussian Laplacian
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -1649,16 +1912,24 @@ contains
     ! The caller supplies an arbitrary axis derivative.  The user callback
     ! writes into y as scratch for each axis; the combined result is written
     ! to y only after all callbacks finish. This avoids rank-specific buffers.
-    subroutine generic_derivatives(x,derivative,y,status,mode,cval,modes,laplacian,axes)
-        real(dp), intent(in) :: x(..) !! sampled real image
+    recursive subroutine generic_derivatives(x,derivative,y,status,mode,cval,modes,laplacian,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! Modes have m=q entries in axes order when q<d, or m=d entries in global
+        !! axis order; when q=d the global ordering takes precedence.
+        !! A selected derivative-axis vector is nonempty: 1<=q<=d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); sampled real image
         procedure(ndimage_derivative_func) :: derivative !! axis derivative callback
-        real(dp), intent(out) :: y(..) !! gradient magnitude or Laplacian
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); gradient magnitude or Laplacian
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! shared boundary extension
         real(dp), optional, intent(in) :: cval !! fill value
-        character(len=*), optional, intent(in) :: modes(:) !! optional per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (m); optional per-axis modes
         logical, intent(in) :: laplacian !! sum terms versus square and square-root
-        integer, optional, intent(in) :: axes(:) !! one-based axes to differentiate, without duplicates
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes to differentiate,
+        !! without duplicates
         character(len=32), allocatable :: boundaries(:)
         real(dp), allocatable :: accum(:),term(:),input_flat(:)
         integer, allocatable :: selected(:)
@@ -1725,43 +1996,71 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine generic_derivatives
 
-    subroutine generic_gradient_magnitude_real_nd(x,derivative,y,status,mode,cval,modes,axes)
-        real(dp), intent(in) :: x(..) !! source image
+    recursive subroutine generic_gradient_magnitude_real_nd(x,derivative,y,status,mode,cval,modes, &
+        & axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! Modes have m=q entries in axes order when q<d, or m=d entries in global
+        !! axis order; when q=d the global ordering takes precedence.
+        !! A selected derivative-axis vector is nonempty: 1<=q<=d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
         procedure(ndimage_derivative_func) :: derivative !! first derivative along one axis
-        real(dp), intent(out) :: y(..) !! Euclidean norm of first derivatives
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); Euclidean norm of first derivatives
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! common boundary extension
         real(dp), optional, intent(in) :: cval !! constant outside value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary extensions
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (m); per-axis boundary
+        !! extensions
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         call generic_derivatives(x,derivative,y,status,mode,cval,modes,.false.,axes)
     end subroutine generic_gradient_magnitude_real_nd
 
-    subroutine generic_laplace_real_nd(x,derivative2,y,status,mode,cval,modes,axes)
-        real(dp), intent(in) :: x(..) !! source image
+    recursive subroutine generic_laplace_real_nd(x,derivative2,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! Modes have m=q entries in axes order when q<d, or m=d entries in global
+        !! axis order; when q=d the global ordering takes precedence.
+        !! A selected derivative-axis vector is nonempty: 1<=q<=d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
         procedure(ndimage_derivative_func) :: derivative2 !! second axis derivative callback
-        real(dp), intent(out) :: y(..) !! sum of second derivatives
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); sum of second derivatives
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! common boundary extension
         real(dp), optional, intent(in) :: cval !! constant outside value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundary extensions
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (m); per-axis boundary
+        !! extensions
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         call generic_derivatives(x,derivative2,y,status,mode,cval,modes,.true.,axes)
     end subroutine generic_laplace_real_nd
 
     ! Complex counterpart to generic_derivatives.  Following scipy.ndimage,
     ! gradient magnitude is sqrt(sum(derivative**2)), without conjugation.
     ! Consequently the output is complex rather than a Hermitian norm.
-    subroutine generic_complex_derivatives(x,derivative,y,status,mode,cval,modes,laplacian,axes)
-        complex(dp), intent(in) :: x(..) !! complex image, ranks 1 through 15
+    recursive subroutine generic_complex_derivatives(x,derivative,y,status,mode,cval,modes, &
+        & laplacian,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! Modes have m=q entries in axes order when q<d, or m=d entries in global
+        !! axis order; when q=d the global ordering takes precedence.
+        !! A selected derivative-axis vector is nonempty: 1<=q<=d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex image, ranks 1 through 15
         procedure(ndimage_complex_derivative_func) :: derivative !! complex callback
-        complex(dp), intent(out) :: y(..) !! complex gradient magnitude or Laplacian
-        integer, optional, intent(out) :: status !! 0 success, 1 invalid, callback error passed through
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); complex gradient magnitude or
+        !! Laplacian
+        integer, optional, intent(out) :: status !! 0 success, 1 invalid, callback error passed
+        !! through
         character(len=*), optional, intent(in) :: mode !! common boundary extension
         complex(dp), optional, intent(in) :: cval !! complex outside value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (m); per-axis modes
         logical, intent(in) :: laplacian !! sum derivatives instead of their squares
-        integer, optional, intent(in) :: axes(:) !! selected one-based axes, no duplicates
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based axes, no
+        !! duplicates
         character(len=32), allocatable :: boundaries(:)
         complex(dp), allocatable :: accum(:),term(:),input_flat(:)
         integer, allocatable :: selected(:)
@@ -1828,34 +2127,52 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine generic_complex_derivatives
 
-    subroutine generic_gradient_magnitude_complex_nd(x,derivative,y,status,mode,cval,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex image
+    recursive subroutine generic_gradient_magnitude_complex_nd(x,derivative,y,status,mode,cval, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! Modes have m=q entries in axes order when q<d, or m=d entries in global
+        !! axis order; when q=d the global ordering takes precedence.
+        !! A selected derivative-axis vector is nonempty: 1<=q<=d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex image
         procedure(ndimage_complex_derivative_func) :: derivative !! first derivative callback
-        complex(dp), intent(out) :: y(..) !! SciPy-style complex square-root of squared derivatives
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); SciPy-style complex square-root of
+        !! squared derivatives
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! common mode
         complex(dp), optional, intent(in) :: cval !! constant outside value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
-        integer, optional, intent(in) :: axes(:) !! one-based axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (m); per-axis modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes
         call generic_complex_derivatives(x,derivative,y,status,mode,cval,modes,.false.,axes)
     end subroutine generic_gradient_magnitude_complex_nd
 
-    subroutine generic_laplace_complex_nd(x,derivative2,y,status,mode,cval,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex image
+    recursive subroutine generic_laplace_complex_nd(x,derivative2,y,status,mode,cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! Modes have m=q entries in axes order when q<d, or m=d entries in global
+        !! axis order; when q=d the global ordering takes precedence.
+        !! A selected derivative-axis vector is nonempty: 1<=q<=d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex image
         procedure(ndimage_complex_derivative_func) :: derivative2 !! second derivative callback
-        complex(dp), intent(out) :: y(..) !! sum of second derivatives
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); sum of second derivatives
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! common mode
         complex(dp), optional, intent(in) :: cval !! constant outside value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
-        integer, optional, intent(in) :: axes(:) !! one-based axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (m); per-axis modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes
         call generic_complex_derivatives(x,derivative2,y,status,mode,cval,modes,.true.,axes)
     end subroutine generic_laplace_complex_nd
 
-    subroutine edge_filter_work(x,axis,y,sobel,status,mode,cval)
-        real(dp), intent(in) :: x(..) !! sampled real image
+    recursive subroutine edge_filter_work(x,axis,y,sobel,status,mode,cval)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); sampled real image
         integer, intent(in) :: axis !! one-based derivative axis
-        real(dp), intent(out) :: y(..) !! weighted first difference
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); weighted first difference
         logical, intent(in) :: sobel !! select Sobel versus Prewitt smoothing
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default reflect
@@ -1897,29 +2214,35 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine edge_filter_work
 
-    subroutine sobel_nd(x,axis,y,status,mode,cval)
-        real(dp), intent(in) :: x(..) !! sampled real image
+    recursive subroutine sobel_nd(x,axis,y,status,mode,cval)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); sampled real image
         integer, intent(in) :: axis !! one-based derivative axis
-        real(dp), intent(out) :: y(..) !! Sobel edge response
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); Sobel edge response
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! outside-image value
         call edge_filter_work(x,axis,y,.true.,status,mode,cval)
     end subroutine sobel_nd
 
-    subroutine prewitt_nd(x,axis,y,status,mode,cval)
-        real(dp), intent(in) :: x(..) !! sampled real image
+    recursive subroutine prewitt_nd(x,axis,y,status,mode,cval)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); sampled real image
         integer, intent(in) :: axis !! one-based derivative axis
-        real(dp), intent(out) :: y(..) !! Prewitt edge response
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); Prewitt edge response
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! outside-image value
         call edge_filter_work(x,axis,y,.false.,status,mode,cval)
     end subroutine prewitt_nd
 
-    subroutine laplace_nd(x,y,status,mode,cval)
-        real(dp), intent(in) :: x(..) !! sampled real image
-        real(dp), intent(out) :: y(..) !! sum of axis second differences
+    recursive subroutine laplace_nd(x,y,status,mode,cval)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); sampled real image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); sum of axis second differences
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default reflect
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -1956,16 +2279,20 @@ contains
 
     ! A full-dimensional correlation/convolution; the kernel is not required
     ! to be separable, symmetric, or of odd length along any axis.
-    subroutine correlate_process(values,dims,weights,wdims,mode,fill,convolution,result,modes)
-        complex(dp), intent(in) :: values(:) !! flattened source image
-        integer, intent(in) :: dims(:) !! source extents
-        complex(dp), intent(in) :: weights(:) !! flattened kernel
-        integer, intent(in) :: wdims(:) !! kernel extents
+    recursive subroutine correlate_process(values,dims,weights,wdims,mode,fill,convolution,result, &
+        & modes)
+        !! d=size(dims)=size(wdims) is in 1..15; source/kernel extents are positive.
+        !! n=product(dims)=size(values)=size(result); k=product(wdims)=size(weights)>=1; modes
+        !! has d entries when present.
+        complex(dp), intent(in) :: values(:) !! shape (n); flattened source image
+        integer, intent(in) :: dims(:) !! shape (d); source extents
+        complex(dp), intent(in) :: weights(:) !! shape (k); flattened kernel
+        integer, intent(in) :: wdims(:) !! shape (d); kernel extents
         character(len=*), intent(in) :: mode !! boundary mode
         complex(dp), intent(in) :: fill !! value outside image
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (d); per-axis modes
         logical, intent(in) :: convolution !! use convolution instead of correlation
-        complex(dp), intent(out) :: result(:) !! flattened filtered output
+        complex(dp), intent(out) :: result(:) !! shape (n); flattened filtered output
         integer(int64) :: stride(size(dims)),pos,q,rem,kw
         integer :: coords(size(dims)),d,t,k,offset
         complex(dp) :: acc,w
@@ -2016,14 +2343,18 @@ contains
         end do
     end subroutine correlate_process
 
-    subroutine correlate_real_work(x,weights,y,convolution,status,mode,cval,modes)
-        real(dp), intent(in) :: x(..) !! real source of ranks 1 through 15
-        real(dp), intent(in) :: weights(..) !! real full-rank kernel
-        real(dp), intent(out) :: y(..) !! same-shape real result
+    recursive subroutine correlate_real_work(x,weights,y,convolution,status,mode,cval,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! A present mode vector has m=d entries.
+        !! The kernel has rank d and positive extents t_j; product(t_j)<=50000.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real source of ranks 1 through 15
+        real(dp), intent(in) :: weights(..) !! shape (t1,...,td); real full-rank kernel
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); same-shape real result
         logical, intent(in) :: convolution !! reverse kernel sense
         integer, optional, intent(out) :: status !! validation status
         character(len=*), optional, intent(in) :: mode !! common boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis modes
         real(dp), optional, intent(in) :: cval !! outside-image value
         real(dp), allocatable :: flat(:),coeff(:)
         complex(dp), allocatable :: res(:)
@@ -2055,14 +2386,18 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine correlate_real_work
 
-    subroutine correlate_complex_work(x,weights,y,convolution,status,mode,cval,modes)
-        complex(dp), intent(in) :: x(..) !! complex source of ranks 1 through 15
-        complex(dp), intent(in) :: weights(..) !! complex full-rank kernel
-        complex(dp), intent(out) :: y(..) !! same-shape complex result
+    recursive subroutine correlate_complex_work(x,weights,y,convolution,status,mode,cval,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! A present mode vector has m=d entries.
+        !! The kernel has rank d and positive extents t_j; product(t_j)<=50000.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex source of ranks 1 through 15
+        complex(dp), intent(in) :: weights(..) !! shape (t1,...,td); complex full-rank kernel
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); same-shape complex result
         logical, intent(in) :: convolution !! reverse kernel sense
         integer, optional, intent(out) :: status !! validation status
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis modes
         complex(dp), optional, intent(in) :: cval !! outside-image value
         complex(dp), allocatable :: flat(:),coeff(:),res(:)
         complex(dp) :: fill
@@ -2096,62 +2431,80 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine correlate_complex_work
 
-    subroutine correlate_real_nd(x,weights,y,status,mode,cval,modes)
-        real(dp), intent(in) :: x(..) !! source image
-        real(dp), intent(in) :: weights(..) !! correlation kernel
-        real(dp), intent(out) :: y(..) !! result
+    recursive subroutine correlate_real_nd(x,weights,y,status,mode,cval,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! A present mode vector has m=d entries.
+        !! The kernel has rank d and positive extents t_j; product(t_j)<=50000.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        real(dp), intent(in) :: weights(..) !! shape (t1,...,td); correlation kernel
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); result
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis modes
         real(dp), optional, intent(in) :: cval !! constant outside value
         call correlate_real_work(x,weights,y,.false.,status,mode,cval,modes)
     end subroutine correlate_real_nd
 
-    subroutine convolve_real_nd(x,weights,y,status,mode,cval,modes)
-        real(dp), intent(in) :: x(..) !! source image
-        real(dp), intent(in) :: weights(..) !! convolution kernel
-        real(dp), intent(out) :: y(..) !! result
+    recursive subroutine convolve_real_nd(x,weights,y,status,mode,cval,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! A present mode vector has m=d entries.
+        !! The kernel has rank d and positive extents t_j; product(t_j)<=50000.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        real(dp), intent(in) :: weights(..) !! shape (t1,...,td); convolution kernel
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); result
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis modes
         real(dp), optional, intent(in) :: cval !! constant outside value
         call correlate_real_work(x,weights,y,.true.,status,mode,cval,modes)
     end subroutine convolve_real_nd
 
-    subroutine correlate_complex_nd(x,weights,y,status,mode,cval,modes)
-        complex(dp), intent(in) :: x(..) !! source image
-        complex(dp), intent(in) :: weights(..) !! complex correlation kernel
-        complex(dp), intent(out) :: y(..) !! result
+    recursive subroutine correlate_complex_nd(x,weights,y,status,mode,cval,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! A present mode vector has m=d entries.
+        !! The kernel has rank d and positive extents t_j; product(t_j)<=50000.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        complex(dp), intent(in) :: weights(..) !! shape (t1,...,td); complex correlation kernel
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); result
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis modes
         complex(dp), optional, intent(in) :: cval !! complex outside value
         call correlate_complex_work(x,weights,y,.false.,status,mode,cval,modes)
     end subroutine correlate_complex_nd
 
-    subroutine convolve_complex_nd(x,weights,y,status,mode,cval,modes)
-        complex(dp), intent(in) :: x(..) !! source image
-        complex(dp), intent(in) :: weights(..) !! complex convolution kernel
-        complex(dp), intent(out) :: y(..) !! result
+    recursive subroutine convolve_complex_nd(x,weights,y,status,mode,cval,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! A present mode vector has m=d entries.
+        !! The kernel has rank d and positive extents t_j; product(t_j)<=50000.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image
+        complex(dp), intent(in) :: weights(..) !! shape (t1,...,td); complex convolution kernel
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); result
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! boundary mode
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis modes
         complex(dp), optional, intent(in) :: cval !! complex outside value
         call correlate_complex_work(x,weights,y,.true.,status,mode,cval,modes)
     end subroutine convolve_complex_nd
 
     ! One-axis arbitrary real or complex correlation/convolution. SciPy has
     ! different even-kernel centering conventions for the two operations.
-    subroutine filter1d_process(x,dims,weights,axis,origin,mode,fill,convolution,y)
-        complex(dp), intent(in) :: x(:) !! flattened complex image
-        integer, intent(in) :: dims(:) !! image dimensions
-        complex(dp), intent(in) :: weights(:) !! complex coefficients
+    recursive subroutine filter1d_process(x,dims,weights,axis,origin,mode,fill,convolution,y)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(x)=size(y); 1<=axis<=d.
+        !! w=size(weights)>=1; -w/2<=origin<=(w-1)/2 using integer division.
+        complex(dp), intent(in) :: x(:) !! shape (n); flattened complex image
+        integer, intent(in) :: dims(:) !! shape (d); image dimensions
+        complex(dp), intent(in) :: weights(:) !! shape (w); complex coefficients
         integer, intent(in) :: axis !! one-based processing axis
         integer, intent(in) :: origin !! kernel-center offset
         character(len=*), intent(in) :: mode !! border extension
         complex(dp), intent(in) :: fill !! outside value
         logical, intent(in) :: convolution !! apply convolution rather than correlation
-        complex(dp), intent(out) :: y(:) !! flattened result
+        complex(dp), intent(out) :: y(:) !! shape (n); flattened result
         integer(int64) :: stride,block,outer,o,j,pos,q
         integer :: i,k,offset,t,n,width
         complex(dp) :: acc,coeff
@@ -2188,11 +2541,14 @@ contains
         end do
     end subroutine filter1d_process
 
-    subroutine filter1d_complex_work(x,weights,axis,y,convolution,status,mode,cval,origin)
-        complex(dp), intent(in) :: x(..) !! complex input image
-        complex(dp), intent(in) :: weights(:) !! filter coefficients
+    recursive subroutine filter1d_complex_work(x,weights,axis,y,convolution,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! w=size(weights) is in 1..50000; 1<=axis<=d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input image
+        complex(dp), intent(in) :: weights(:) !! shape (w); filter coefficients
         integer, intent(in) :: axis !! one-based axis (1..rank)
-        complex(dp), intent(out) :: y(..) !! same-shaped output
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); same-shaped output
         logical, intent(in) :: convolution !! reverse input/kernel offset
         integer, optional, intent(out) :: status !! 0 successful, 1 invalid, 2 resource limit
         character(len=*), optional, intent(in) :: mode !! extension type
@@ -2231,11 +2587,14 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine filter1d_complex_work
 
-    subroutine filter1d_real_work(x,weights,axis,y,convolution,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! real input image
-        real(dp), intent(in) :: weights(:) !! real filter coefficients
+    recursive subroutine filter1d_real_work(x,weights,axis,y,convolution,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! w=size(weights) is in 1..50000; 1<=axis<=d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real input image
+        real(dp), intent(in) :: weights(:) !! shape (w); real filter coefficients
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! same-shaped result
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); same-shaped result
         logical, intent(in) :: convolution !! use convolution conventions
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 oversized kernel
         character(len=*), optional, intent(in) :: mode !! extension
@@ -2273,11 +2632,14 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine filter1d_real_work
 
-    subroutine correlate1d_real_nd(x,weights,axis,y,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! real input
-        real(dp), intent(in) :: weights(:) !! correlation coefficients
+    recursive subroutine correlate1d_real_nd(x,weights,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! w=size(weights) is in 1..50000; 1<=axis<=d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real input
+        real(dp), intent(in) :: weights(:) !! shape (w); correlation coefficients
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! output
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); output
         integer, optional, intent(out) :: status !! validation status
         character(len=*), optional, intent(in) :: mode !! border mode
         real(dp), optional, intent(in) :: cval !! constant value
@@ -2285,11 +2647,14 @@ contains
         call filter1d_real_work(x,weights,axis,y,.false.,status,mode,cval,origin)
     end subroutine correlate1d_real_nd
 
-    subroutine convolve1d_real_nd(x,weights,axis,y,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! real input
-        real(dp), intent(in) :: weights(:) !! convolution coefficients
+    recursive subroutine convolve1d_real_nd(x,weights,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! w=size(weights) is in 1..50000; 1<=axis<=d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real input
+        real(dp), intent(in) :: weights(:) !! shape (w); convolution coefficients
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! output
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); output
         integer, optional, intent(out) :: status !! validation status
         character(len=*), optional, intent(in) :: mode !! border mode
         real(dp), optional, intent(in) :: cval !! constant value
@@ -2297,11 +2662,14 @@ contains
         call filter1d_real_work(x,weights,axis,y,.true.,status,mode,cval,origin)
     end subroutine convolve1d_real_nd
 
-    subroutine correlate1d_complex_nd(x,weights,axis,y,status,mode,cval,origin)
-        complex(dp), intent(in) :: x(..) !! complex input
-        complex(dp), intent(in) :: weights(:) !! correlation coefficients
+    recursive subroutine correlate1d_complex_nd(x,weights,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! w=size(weights) is in 1..50000; 1<=axis<=d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input
+        complex(dp), intent(in) :: weights(:) !! shape (w); correlation coefficients
         integer, intent(in) :: axis !! one-based axis
-        complex(dp), intent(out) :: y(..) !! output
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); output
         integer, optional, intent(out) :: status !! validation status
         character(len=*), optional, intent(in) :: mode !! border mode
         complex(dp), optional, intent(in) :: cval !! complex constant value
@@ -2309,11 +2677,14 @@ contains
         call filter1d_complex_work(x,weights,axis,y,.false.,status,mode,cval,origin)
     end subroutine correlate1d_complex_nd
 
-    subroutine convolve1d_complex_nd(x,weights,axis,y,status,mode,cval,origin)
-        complex(dp), intent(in) :: x(..) !! complex input
-        complex(dp), intent(in) :: weights(:) !! convolution coefficients
+    recursive subroutine convolve1d_complex_nd(x,weights,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! w=size(weights) is in 1..50000; 1<=axis<=d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input
+        complex(dp), intent(in) :: weights(:) !! shape (w); convolution coefficients
         integer, intent(in) :: axis !! one-based axis
-        complex(dp), intent(out) :: y(..) !! output
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); output
         integer, optional, intent(out) :: status !! validation status
         character(len=*), optional, intent(in) :: mode !! border mode
         complex(dp), optional, intent(in) :: cval !! complex constant value
@@ -2323,11 +2694,13 @@ contains
 
     ! One-axis uniform averaging uses the same correlation kernel and origin
     ! convention as scipy.ndimage.uniform_filter1d.
-    subroutine uniform1d_real(x,filter_size,axis,y,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! source real array
+    recursive subroutine uniform1d_real(x,filter_size,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source real array
         integer, intent(in) :: filter_size !! window width, positive
         integer, intent(in) :: axis !! one-based selected axis
-        real(dp), intent(out) :: y(..) !! filtered result
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered result
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -2364,11 +2737,13 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine uniform1d_real
 
-    subroutine uniform1d_complex(x,filter_size,axis,y,status,mode,cval,origin)
-        complex(dp), intent(in) :: x(..) !! source complex array
+    recursive subroutine uniform1d_complex(x,filter_size,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source complex array
         integer, intent(in) :: filter_size !! positive window size
         integer, intent(in) :: axis !! one-based selected axis
-        complex(dp), intent(out) :: y(..) !! filtered result
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered result
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! extension mode
         complex(dp), optional, intent(in) :: cval !! constant outside value
@@ -2403,11 +2778,13 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine uniform1d_complex
 
-    subroutine extrema1d_work(x,filter_size,axis,y,maximum,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! source array
+    recursive subroutine extrema1d_work(x,filter_size,axis,y,maximum,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source array
         integer, intent(in) :: filter_size !! neighborhood width
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! filtered output
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered output
         logical, intent(in) :: maximum !! max instead of min
         integer, optional, intent(out) :: status !! status code
         character(len=*), optional, intent(in) :: mode !! boundary mode
@@ -2445,11 +2822,13 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine extrema1d_work
 
-    subroutine minimum_filter1d_nd(x,filter_size,axis,y,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! source real array
+    recursive subroutine minimum_filter1d_nd(x,filter_size,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source real array
         integer, intent(in) :: filter_size !! width of neighborhood
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! minima of each window
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); minima of each window
         integer, optional, intent(out) :: status !! success/invalid/resource guard
         character(len=*), optional, intent(in) :: mode !! boundary extension
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -2457,11 +2836,13 @@ contains
         call extrema1d_work(x,filter_size,axis,y,.false.,status,mode,cval,origin)
     end subroutine minimum_filter1d_nd
 
-    subroutine maximum_filter1d_nd(x,filter_size,axis,y,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! source real array
+    recursive subroutine maximum_filter1d_nd(x,filter_size,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source real array
         integer, intent(in) :: filter_size !! width of neighborhood
         integer, intent(in) :: axis !! one-based axis
-        real(dp), intent(out) :: y(..) !! maxima of each window
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); maxima of each window
         integer, optional, intent(out) :: status !! success/invalid/resource guard
         character(len=*), optional, intent(in) :: mode !! boundary extension
         real(dp), optional, intent(in) :: cval !! constant outside value
@@ -2471,8 +2852,9 @@ contains
 
     ! Iterative quickselect: a rank filter needs only one sorted order statistic,
     ! not an entire sorted neighborhood.
-    real(dp) function select_order(values,chosen) result(value)
-        real(dp), intent(inout) :: values(:) !! scratch neighborhood, rearranged
+    recursive real(dp) function select_order(values,chosen) result(value)
+        !! n=size(values)>=1; 1<=chosen<=n; scratch elements are rearranged in place.
+        real(dp), intent(inout) :: values(:) !! shape (n); scratch neighborhood, rearranged
         integer, intent(in) :: chosen !! one-based order statistic
         integer :: low,high,i,j
         real(dp) :: pivot,tmp
@@ -2509,14 +2891,16 @@ contains
         value=values(chosen)
     end function select_order
 
-    subroutine order_stat_process(values,dims,offsets,chosen,boundaries,fill,result)
-        real(dp), intent(in) :: values(:) !! flattened real image
-        integer, intent(in) :: dims(:) !! image extents
-        integer, intent(in) :: offsets(:,:) !! active window offsets, (rank, count)
+    recursive subroutine order_stat_process(values,dims,offsets,chosen,boundaries,fill,result)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(values)=size(result).
+        !! k=size(offsets,2)>=1; offsets has d rows and boundaries has d entries.
+        real(dp), intent(in) :: values(:) !! shape (n); flattened real image
+        integer, intent(in) :: dims(:) !! shape (d); image extents
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); active window offsets, (rank, count)
         integer, intent(in) :: chosen !! zero-based sorted rank
-        character(len=*), intent(in) :: boundaries(:) !! per-axis boundary extensions
+        character(len=*), intent(in) :: boundaries(:) !! shape (d); per-axis boundary extensions
         real(dp), intent(in) :: fill !! constant exterior value
-        real(dp), intent(out) :: result(:) !! packed output
+        real(dp), intent(out) :: result(:) !! shape (n); packed output
         integer(int64) :: stride(size(dims)),pos,q,rem
         real(dp), allocatable :: samples(:)
         integer :: coords(size(dims)),d,t,k
@@ -2554,21 +2938,34 @@ contains
         end do
     end subroutine order_stat_process
 
-    subroutine order_stat_work(x,widths,y,rank_value,percentile,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! source image, 1 to 15 dimensions
-        integer, intent(in) :: widths(:) !! per-axis window widths
+    recursive subroutine order_stat_work(x,widths,y,rank_value,percentile,status,mode,cval, &
+        & footprint,origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source image, 1 to 15 dimensions
+        integer, intent(in) :: widths(:) !! shape (q); per-axis window widths
         real(dp), intent(in) :: rank_value !! zero-based order rank, or percentile
         logical, intent(in) :: percentile !! interpret rank_value as percentage
-        real(dp), intent(out) :: y(..) !! same-shape image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); same-shape image
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! Boolean custom window, overrides sizes
-        integer, optional, intent(in) :: origin(:) !! per-axis window displacement
-        integer, optional, intent(in) :: axes(:) !! selected axes, in one-based parameter order
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); Boolean custom window,
+        !! overrides sizes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis window displacement
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes, in one-based
+        !! parameter order
         real(dp), allocatable :: flat(:),result(:)
         character(len=32), allocatable :: boundaries(:)
-        character(len=*), optional, intent(in) :: modes(:) !! optional per-axis boundary modes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); optional per-axis boundary
+        !! modes
         logical :: valid_modes
         integer(int64) :: n
         integer, allocatable :: offsets(:,:),compact_offsets(:,:),canonical_axes(:),compact_origin(:)
@@ -2676,19 +3073,33 @@ contains
     ! matrix contains at most two million values, independent of image size.
     ! SciPy's 'valid' mode keeps only complete windows, reducing selected
     ! output extents; it is incompatible with nonzero origins/mixed modes.
-    subroutine vectorized_layout(dims,output_dims,sizes,footprint,origin,mode,modes,axes, &
-        offsets,boundaries,centers,valid,code)
-        integer, intent(in) :: dims(:) !! input image dimensions
-        integer, intent(in) :: output_dims(:) !! caller's output array dimensions
-        integer, optional, intent(in) :: sizes(:) !! compact neighborhood dimensions
-        logical, optional, intent(in) :: footprint(..) !! compact mask
-        integer, optional, intent(in) :: origin(:) !! compact origin offsets
+    recursive subroutine vectorized_layout(dims,output_dims,sizes,footprint,origin,mode,modes, &
+        & axes, offsets,boundaries,centers,valid,code)
+        !! d=size(dims) is in 1..15; dims(j)>=1; q=size(axes) when present, otherwise q=d;
+        !! 0<=q<=d.
+        !! Axes are distinct in 1..d; origins and mode vectors have q entries.
+        !! A custom footprint has rank q>=1 and positive extents w_j; product(w_j)<=50000; q=0
+        !! requires it absent.
+        !! k=size(offsets,2)>=1 when returned; offsets has d rows; returned pixel-shape and
+        !! boundary vectors have d entries.
+        !! Ordinary pixel extents equal dims; valid-mode selected extents are
+        !! dims(axis)-width+1>=1.
+        !! All allocated-output shapes describe successful results; error returns need not
+        !! allocate them.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        integer, intent(in) :: dims(:) !! shape (d); input image dimensions
+        integer, intent(in) :: output_dims(:) !! shape (d); caller's output array dimensions
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); compact neighborhood
+        !! dimensions
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); compact mask
+        integer, optional, intent(in) :: origin(:) !! shape (q); compact origin offsets
         character(len=*), optional, intent(in) :: mode !! common boundary or valid
-        character(len=*), optional, intent(in) :: modes(:) !! mixed non-valid boundaries
-        integer, optional, intent(in) :: axes(:) !! chosen dimensions in stencil order
-        integer, allocatable, intent(out) :: offsets(:,:) !! active full-rank offsets
-        character(len=32), allocatable, intent(out) :: boundaries(:) !! per-axis boundary
-        integer, allocatable, intent(out) :: centers(:) !! shifts for valid output
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); mixed non-valid boundaries
+        integer, optional, intent(in) :: axes(:) !! shape (q); chosen dimensions in stencil order
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (d,k); active full-rank offsets
+        character(len=32), allocatable, intent(out) :: boundaries(:) !! shape (d); per-axis boundary
+        integer, allocatable, intent(out) :: centers(:) !! shape (d); shifts for valid output
         logical, intent(out) :: valid !! use reduced output dimensions
         integer, intent(out) :: code !! success, invalid, too expensive
         integer, allocatable :: widths(:),axis_order(:),expected(:)
@@ -2754,14 +3165,29 @@ contains
     ! Determine the ordinary output extents for a multi-result batch. For
     ! rank-15 input, the flat (pixels,channels) representation avoids a
     ! prohibited rank-16 output. Both forms preserve Fortran pixel order.
-    subroutine vectorized_multi_shape(dims,ydims,sizes,footprint,mode,axes,odims,channels,code)
-        integer, intent(in) :: dims(:) !! shape of source array
-        integer, intent(in) :: ydims(:) !! shape of channel-last or flat output
-        integer, optional, intent(in) :: sizes(:) !! selected-axis widths
-        logical, optional, intent(in) :: footprint(..) !! selected-axis Boolean stencil
+    recursive subroutine vectorized_multi_shape(dims,ydims,sizes,footprint,mode,axes,odims, &
+        & channels,code)
+        !! d=size(dims) is in 1..15; dims(j)>=1; q=size(axes) when present, otherwise q=d;
+        !! 0<=q<=d.
+        !! Axes are distinct in 1..d.
+        !! A custom footprint has rank q>=1 and positive extents w_j; product(w_j)<=50000; q=0
+        !! requires it absent.
+        !! Ordinary pixel extents equal dims; valid-mode selected extents are
+        !! dims(axis)-width+1>=1.
+        !! All allocated-output shapes describe successful results; error returns need not
+        !! allocate them.
+        !! 2<=r_y=size(ydims)<=15; ydims is (pixel extents,channels), or (product(pixel
+        !! extents),channels); channels>=1.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        integer, intent(in) :: dims(:) !! shape (d); shape of source array
+        integer, intent(in) :: ydims(:) !! shape (r_y); shape of channel-last or flat output
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); selected-axis widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); selected-axis Boolean
+        !! stencil
         character(len=*), optional, intent(in) :: mode !! extension including valid
-        integer, optional, intent(in) :: axes(:) !! one-based axes
-        integer, allocatable, intent(out) :: odims(:) !! output pixel extents
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based axes
+        integer, allocatable, intent(out) :: odims(:) !! shape (d); output pixel extents
         integer, intent(out) :: channels !! results per neighborhood
         integer, intent(out) :: code !! validation status
         integer, allocatable :: axis_order(:),widths(:)
@@ -2822,17 +3248,23 @@ contains
     ! offsets can be converted to linear displacements once per batch.
     ! Otherwise use the ordinary per-axis extension. This helper is shared
     ! by scalar and multi-result batch filters.
-    subroutine gather_vectorized_real(flat,dims,odims,offsets,boundaries,centers,valid,fill,first,windows)
-        real(dp), intent(in) :: flat(:) !! packed source in Fortran order
-        integer, intent(in) :: dims(:) !! input shape
-        integer, intent(in) :: odims(:) !! filtered pixel shape
-        integer, intent(in) :: offsets(:,:) !! full-rank active neighbors
-        character(len=*), intent(in) :: boundaries(:) !! resolved border modes
-        integer, intent(in) :: centers(:) !! valid-mode centering offsets
+    recursive subroutine gather_vectorized_real(flat,dims,odims,offsets,boundaries,centers,valid, &
+        & fill,first,windows)
+        !! d=size(dims)=size(odims) is in 1..15; all extents are positive;
+        !! n=product(dims)=size(flat).
+        !! k=size(offsets,2)>=1; offsets has d rows; boundary and center vectors have d
+        !! entries.
+        !! b=size(windows,2)>=0; windows has k rows; 1<=first and first+b-1<=product(odims).
+        real(dp), intent(in) :: flat(:) !! shape (n); packed source in Fortran order
+        integer, intent(in) :: dims(:) !! shape (d); input shape
+        integer, intent(in) :: odims(:) !! shape (d); filtered pixel shape
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); full-rank active neighbors
+        character(len=*), intent(in) :: boundaries(:) !! shape (d); resolved border modes
+        integer, intent(in) :: centers(:) !! shape (d); valid-mode centering offsets
         logical, intent(in) :: valid !! no extended neighbors in valid mode
         real(dp), intent(in) :: fill !! constant extension value
         integer(int64), intent(in) :: first !! first pixel, one-based flattened index
-        real(dp), intent(out) :: windows(:,:) !! extracted windows, one per column
+        real(dp), intent(out) :: windows(:,:) !! shape (k,b); extracted windows, one per column
         integer(int64) :: strides(size(dims)),delta(size(offsets,2)),rem,base,q
         integer :: coords(size(dims)),lo(size(dims)),hi(size(dims))
         integer :: d,j,k,t
@@ -2884,17 +3316,23 @@ contains
         end do
     end subroutine gather_vectorized_real
 
-    subroutine gather_vectorized_complex(flat,dims,odims,offsets,boundaries,centers,valid,fill,first,windows)
-        complex(dp), intent(in) :: flat(:) !! packed complex source
-        integer, intent(in) :: dims(:) !! source shape
-        integer, intent(in) :: odims(:) !! output pixel shape
-        integer, intent(in) :: offsets(:,:) !! active full-rank neighbors
-        character(len=*), intent(in) :: boundaries(:) !! axis boundary modes
-        integer, intent(in) :: centers(:) !! valid-mode center offsets
+    recursive subroutine gather_vectorized_complex(flat,dims,odims,offsets,boundaries,centers, &
+        & valid,fill,first,windows)
+        !! d=size(dims)=size(odims) is in 1..15; all extents are positive;
+        !! n=product(dims)=size(flat).
+        !! k=size(offsets,2)>=1; offsets has d rows; boundary and center vectors have d
+        !! entries.
+        !! b=size(windows,2)>=0; windows has k rows; 1<=first and first+b-1<=product(odims).
+        complex(dp), intent(in) :: flat(:) !! shape (n); packed complex source
+        integer, intent(in) :: dims(:) !! shape (d); source shape
+        integer, intent(in) :: odims(:) !! shape (d); output pixel shape
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); active full-rank neighbors
+        character(len=*), intent(in) :: boundaries(:) !! shape (d); axis boundary modes
+        integer, intent(in) :: centers(:) !! shape (d); valid-mode center offsets
         logical, intent(in) :: valid !! unextended valid region
         complex(dp), intent(in) :: fill !! exterior value
         integer(int64), intent(in) :: first !! first output pixel
-        complex(dp), intent(out) :: windows(:,:) !! gathered windows
+        complex(dp), intent(out) :: windows(:,:) !! shape (k,b); gathered windows
         integer(int64) :: strides(size(dims)),delta(size(offsets,2)),rem,base,q
         integer :: coords(size(dims)),lo(size(dims)),hi(size(dims))
         integer :: d,j,k,t
@@ -2946,18 +3384,35 @@ contains
         end do
     end subroutine gather_vectorized_complex
 
-    subroutine vectorized_filter_real_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        real(dp), intent(in) :: x(..) !! source array of ranks 1 through 15
+    recursive subroutine vectorized_filter_real_nd(x,func,y,status,sizes,footprint,origin,mode, &
+        & cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Input and output ranks agree for a single-result filter.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source array of ranks 1 through 15
         procedure(ndimage_batch_real_func) :: func !! batched neighborhood callback
-        real(dp), intent(out) :: y(..) !! filtered data; smaller shape in valid mode
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); filtered data; smaller shape in valid
+        !! mode
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 too large
-        integer, optional, intent(in) :: sizes(:) !! footprint widths in axes order
-        logical, optional, intent(in) :: footprint(..) !! active stencil cells
-        integer, optional, intent(in) :: origin(:) !! origins in axes order
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); footprint widths in axes
+        !! order
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); active stencil cells
+        integer, optional, intent(in) :: origin(:) !! shape (q); origins in axes order
         character(len=*), optional, intent(in) :: mode !! boundary extension or valid
         real(dp), optional, intent(in) :: cval !! exterior value, may be NaN
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundaries
-        integer, optional, intent(in) :: axes(:) !! selected axes, one-based
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundaries
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes, one-based
         integer, optional, intent(in) :: batch_size !! upper bound on output pixels per call
         integer, allocatable :: offsets(:,:),centers(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3005,18 +3460,36 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine vectorized_filter_real_nd
 
-    subroutine vectorized_filter_complex_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        complex(dp), intent(in) :: x(..) !! complex source array, ranks 1 through 15
+    recursive subroutine vectorized_filter_complex_nd(x,func,y,status,sizes,footprint,origin,mode, &
+        & cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Input and output ranks agree for a single-result filter.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex source array, ranks 1
+        !! through 15
         procedure(ndimage_batch_complex_func) :: func !! batched complex reduction
-        complex(dp), intent(out) :: y(..) !! complex output, reduced for valid mode
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); complex output, reduced for valid
+        !! mode
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 too large
-        integer, optional, intent(in) :: sizes(:) !! rectangular neighborhood widths
-        logical, optional, intent(in) :: footprint(..) !! active stencil cells
-        integer, optional, intent(in) :: origin(:) !! per-axis origins
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); rectangular neighborhood
+        !! widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); active stencil cells
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origins
         character(len=*), optional, intent(in) :: mode !! boundary extension or valid
         complex(dp), optional, intent(in) :: cval !! complex constant exterior
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundaries
-        integer, optional, intent(in) :: axes(:) !! chosen image dimensions
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundaries
+        integer, optional, intent(in) :: axes(:) !! shape (q); chosen image dimensions
         integer, optional, intent(in) :: batch_size !! maximum output pixels per batch
         integer, allocatable :: offsets(:,:),centers(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3067,18 +3540,37 @@ contains
     ! Multi-valued batched filtering. The callback emits results(channel,pixel)
     ! and the result array stores channels as its final axis. At rank 15,
     ! y(pixels,channels) is an alternative that avoids rank-16 arrays.
-    subroutine vectorized_filter_multi_real_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        real(dp), intent(in) :: x(..) !! real image, rank 1 through 15
+    recursive subroutine vectorized_filter_multi_real_nd(x,func,y,status,sizes,footprint,origin, &
+        & mode,cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Multi-result output is channel-last (t1,...,td,c), or flat (p,c), where
+        !! p=product(t_j) and c>=1.
+        !! Native output rank is in 2..15; rank-15 inputs use the flat form.
+        !! On each callback, windows has (k,b) entries and results has (c,b) entries.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real image, rank 1 through 15
         procedure(ndimage_batch_real_multi_func) :: func !! multi-result neighborhood callback
-        real(dp), intent(out) :: y(..) !! shape [output shape,channels] or [pixels,channels]
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td,c or p,c); shape [output shape,channels]
+        !! or [pixels,channels]
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 resource limit
-        integer, optional, intent(in) :: sizes(:) !! compact window widths
-        logical, optional, intent(in) :: footprint(..) !! compact Boolean stencil
-        integer, optional, intent(in) :: origin(:) !! selected-axis origins
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); compact window widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); compact Boolean stencil
+        integer, optional, intent(in) :: origin(:) !! shape (q); selected-axis origins
         character(len=*), optional, intent(in) :: mode !! border mode, including valid
         real(dp), optional, intent(in) :: cval !! constant exterior value, may be NaN
-        character(len=*), optional, intent(in) :: modes(:) !! mixed axis boundary modes
-        integer, optional, intent(in) :: axes(:) !! selected one-based axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); mixed axis boundary modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based axes
         integer, optional, intent(in) :: batch_size !! maximum windows per callback
         integer, allocatable :: offsets(:,:),centers(:),odims(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3136,18 +3628,39 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine vectorized_filter_multi_real_nd
 
-    subroutine vectorized_filter_multi_complex_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        complex(dp), intent(in) :: x(..) !! complex source, rank 1 through 15
+    recursive subroutine vectorized_filter_multi_complex_nd(x,func,y,status,sizes,footprint, &
+        & origin,mode,cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Multi-result output is channel-last (t1,...,td,c), or flat (p,c), where
+        !! p=product(t_j) and c>=1.
+        !! Native output rank is in 2..15; rank-15 inputs use the flat form.
+        !! On each callback, windows has (k,b) entries and results has (c,b) entries.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex source, rank 1 through 15
         procedure(ndimage_batch_complex_multi_func) :: func !! multi-result complex callback
-        complex(dp), intent(out) :: y(..) !! output with trailing channel axis, or flat
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td,c or p,c); output with trailing
+        !! channel axis, or flat
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 resource limit
-        integer, optional, intent(in) :: sizes(:) !! selected-axis window widths
-        logical, optional, intent(in) :: footprint(..) !! compact active footprint
-        integer, optional, intent(in) :: origin(:) !! shifted window origins
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); selected-axis window
+        !! widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); compact active
+        !! footprint
+        integer, optional, intent(in) :: origin(:) !! shape (q); shifted window origins
         character(len=*), optional, intent(in) :: mode !! border extension mode or valid
         complex(dp), optional, intent(in) :: cval !! exterior value
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis boundaries
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis boundaries
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, optional, intent(in) :: batch_size !! maximum windows per callback
         integer, allocatable :: offsets(:,:),centers(:),odims(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3207,18 +3720,34 @@ contains
 
     ! Mixed-type vectorized filtering uses the same footprint extraction
     ! and batch limits as the homogeneous real/complex overloads.
-    subroutine vectorized_filter_r2c_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        real(dp), intent(in) :: x(..) !! input image of ranks 1 through 15
+    recursive subroutine vectorized_filter_r2c_nd(x,func,y,status,sizes,footprint,origin,mode, &
+        & cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Input and output ranks agree for a single-result filter.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input image of ranks 1 through 15
         procedure(ndimage_batch_real_to_complex_func) :: func !! user-supplied mixed-type callback
-        complex(dp), intent(out) :: y(..) !! image-shaped output
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); image-shaped output
         integer, optional, intent(out) :: status !! zero for success
-        integer, optional, intent(in) :: sizes(:) !! selected-axis widths
-        logical, optional, intent(in) :: footprint(..) !! selected active neighbors
-        integer, optional, intent(in) :: origin(:) !! selected-axis offsets
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); selected-axis widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); selected active
+        !! neighbors
+        integer, optional, intent(in) :: origin(:) !! shape (q); selected-axis offsets
         character(len=*), optional, intent(in) :: mode !! boundary mode or valid
         real(dp), optional, intent(in) :: cval !! outside value, same type as input
-        character(len=*), optional, intent(in) :: modes(:) !! axis-specific modes
-        integer, optional, intent(in) :: axes(:) !! selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); axis-specific modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes
         integer, optional, intent(in) :: batch_size !! maximum batch width
         integer, allocatable :: offsets(:,:),centers(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3267,18 +3796,38 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine vectorized_filter_r2c_nd
 
-    subroutine vectorized_filter_multi_r2c_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        real(dp), intent(in) :: x(..) !! input image of ranks 1 through 15
-        procedure(ndimage_batch_real_to_complex_multi_func) :: func !! user-supplied mixed-type multi-result callback
-        complex(dp), intent(out) :: y(..) !! last-axis channels or rank-15 flat form
+    recursive subroutine vectorized_filter_multi_r2c_nd(x,func,y,status,sizes,footprint,origin, &
+        & mode,cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Multi-result output is channel-last (t1,...,td,c), or flat (p,c), where
+        !! p=product(t_j) and c>=1.
+        !! Native output rank is in 2..15; rank-15 inputs use the flat form.
+        !! On each callback, windows has (k,b) entries and results has (c,b) entries.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input image of ranks 1 through 15
+        procedure(ndimage_batch_real_to_complex_multi_func) :: func !! user-supplied mixed-type
+        !! multi-result callback
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td,c or p,c); last-axis channels or
+        !! rank-15 flat form
         integer, optional, intent(out) :: status !! zero for success
-        integer, optional, intent(in) :: sizes(:) !! selected-axis widths
-        logical, optional, intent(in) :: footprint(..) !! active compact stencil
-        integer, optional, intent(in) :: origin(:) !! selected-axis origins
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); selected-axis widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); active compact stencil
+        integer, optional, intent(in) :: origin(:) !! shape (q); selected-axis origins
         character(len=*), optional, intent(in) :: mode !! boundary mode or valid
         real(dp), optional, intent(in) :: cval !! outside input value
-        character(len=*), optional, intent(in) :: modes(:) !! selected axis boundaries
-        integer, optional, intent(in) :: axes(:) !! selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); selected axis boundaries
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes
         integer, optional, intent(in) :: batch_size !! maximum batch width
         integer, allocatable :: offsets(:,:),centers(:),odims(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3340,18 +3889,34 @@ contains
 
     ! Mixed-type vectorized filtering uses the same footprint extraction
     ! and batch limits as the homogeneous real/complex overloads.
-    subroutine vectorized_filter_c2r_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        complex(dp), intent(in) :: x(..) !! input image of ranks 1 through 15
+    recursive subroutine vectorized_filter_c2r_nd(x,func,y,status,sizes,footprint,origin,mode, &
+        & cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Input and output ranks agree for a single-result filter.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); input image of ranks 1 through 15
         procedure(ndimage_batch_complex_to_real_func) :: func !! user-supplied mixed-type callback
-        real(dp), intent(out) :: y(..) !! image-shaped output
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); image-shaped output
         integer, optional, intent(out) :: status !! zero for success
-        integer, optional, intent(in) :: sizes(:) !! selected-axis widths
-        logical, optional, intent(in) :: footprint(..) !! selected active neighbors
-        integer, optional, intent(in) :: origin(:) !! selected-axis offsets
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); selected-axis widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); selected active
+        !! neighbors
+        integer, optional, intent(in) :: origin(:) !! shape (q); selected-axis offsets
         character(len=*), optional, intent(in) :: mode !! boundary mode or valid
         complex(dp), optional, intent(in) :: cval !! outside value, same type as input
-        character(len=*), optional, intent(in) :: modes(:) !! axis-specific modes
-        integer, optional, intent(in) :: axes(:) !! selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); axis-specific modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes
         integer, optional, intent(in) :: batch_size !! maximum batch width
         integer, allocatable :: offsets(:,:),centers(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3400,18 +3965,38 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine vectorized_filter_c2r_nd
 
-    subroutine vectorized_filter_multi_c2r_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes,batch_size)
-        complex(dp), intent(in) :: x(..) !! input image of ranks 1 through 15
-        procedure(ndimage_batch_complex_to_real_multi_func) :: func !! user-supplied mixed-type multi-result callback
-        real(dp), intent(out) :: y(..) !! last-axis channels or rank-15 flat form
+    recursive subroutine vectorized_filter_multi_c2r_nd(x,func,y,status,sizes,footprint,origin, &
+        & mode,cval,modes,axes,batch_size)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Origin vectors have q entries; size-vector lengths are specified below.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents w_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -w_j/2..(w_j-1)/2 for its window.
+        !! For ordinary modes, t_j=s_j. In valid mode, a selected width w_j gives t_j=s_j-
+        !! w_j+1>=1.
+        !! Multi-result output is channel-last (t1,...,td,c), or flat (p,c), where
+        !! p=product(t_j) and c>=1.
+        !! Native output rank is in 2..15; rank-15 inputs use the flat form.
+        !! On each callback, windows has (k,b) entries and results has (c,b) entries.
+        !! n_sizes=size(sizes); n_sizes=q without a footprint; otherwise sizes is ignored and
+        !! unrestricted.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); input image of ranks 1 through 15
+        procedure(ndimage_batch_complex_to_real_multi_func) :: func !! user-supplied mixed-type
+        !! multi-result callback
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td,c or p,c); last-axis channels or rank-15
+        !! flat form
         integer, optional, intent(out) :: status !! zero for success
-        integer, optional, intent(in) :: sizes(:) !! selected-axis widths
-        logical, optional, intent(in) :: footprint(..) !! active compact stencil
-        integer, optional, intent(in) :: origin(:) !! selected-axis origins
+        integer, optional, intent(in) :: sizes(:) !! shape (n_sizes); selected-axis widths
+        logical, optional, intent(in) :: footprint(..) !! shape (w1,...,wq); active compact stencil
+        integer, optional, intent(in) :: origin(:) !! shape (q); selected-axis origins
         character(len=*), optional, intent(in) :: mode !! boundary mode or valid
         complex(dp), optional, intent(in) :: cval !! outside input value
-        character(len=*), optional, intent(in) :: modes(:) !! selected axis boundaries
-        integer, optional, intent(in) :: axes(:) !! selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); selected axis boundaries
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes
         integer, optional, intent(in) :: batch_size !! maximum batch width
         integer, allocatable :: offsets(:,:),centers(:),odims(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3473,18 +4058,29 @@ contains
 
     ! Apply a user-supplied real reduction to each active neighborhood.
     ! The callback receives active footprint elements in SciPy's C-order.
-    subroutine generic_filter_real_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes)
-        real(dp), intent(in) :: x(..) !! real input image, ranks 1 through 15
+    recursive subroutine generic_filter_real_nd(x,func,y,status,sizes,footprint,origin,mode,cval, &
+        & modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real input image, ranks 1 through 15
         procedure(ndimage_neighborhood_func) :: func !! neighborhood reduction callback
-        real(dp), intent(out) :: y(..) !! filtered output with shape(x)
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered output with shape(x)
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 oversized stencil
-        integer, optional, intent(in) :: sizes(:) !! rectangular footprint sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
-        integer, optional, intent(in) :: origin(:) !! offset of each axis window center
+        integer, optional, intent(in) :: sizes(:) !! shape (q); rectangular footprint sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
+        integer, optional, intent(in) :: origin(:) !! shape (q); offset of each axis window center
         character(len=*), optional, intent(in) :: mode !! border extension mode
         real(dp), optional, intent(in) :: cval !! constant extension value
-        character(len=*), optional, intent(in) :: modes(:) !! optional per-axis modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected dimensions
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); optional per-axis modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected dimensions
         integer, allocatable :: offsets(:,:)
         real(dp), allocatable :: heights(:),flat(:),result(:),samples(:)
         character(len=32), allocatable :: boundaries(:)
@@ -3542,18 +4138,30 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine generic_filter_real_nd
 
-    subroutine generic_filter_complex_nd(x,func,y,status,sizes,footprint,origin,mode,cval,modes,axes)
-        complex(dp), intent(in) :: x(..) !! complex input image, ranks 1 through 15
+    recursive subroutine generic_filter_complex_nd(x,func,y,status,sizes,footprint,origin,mode, &
+        & cval,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complex input image, ranks 1 through
+        !! 15
         procedure(ndimage_complex_neighborhood_func) :: func !! complex neighborhood callback
-        complex(dp), intent(out) :: y(..) !! complex output with shape(x)
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); complex output with shape(x)
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 oversized stencil
-        integer, optional, intent(in) :: sizes(:) !! rectangular footprint sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
-        integer, optional, intent(in) :: origin(:) !! offset of each axis window center
+        integer, optional, intent(in) :: sizes(:) !! shape (q); rectangular footprint sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
+        integer, optional, intent(in) :: origin(:) !! shape (q); offset of each axis window center
         character(len=*), optional, intent(in) :: mode !! border extension mode
         complex(dp), optional, intent(in) :: cval !! constant extension value
-        character(len=*), optional, intent(in) :: modes(:) !! optional per-axis modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected dimensions
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); optional per-axis modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected dimensions
         integer, allocatable :: offsets(:,:)
         real(dp), allocatable :: heights(:)
         complex(dp), allocatable :: flat(:),result(:),samples(:)
@@ -3618,12 +4226,14 @@ contains
     ! Origin shifts the window center: input_line(j:j+filter_size-1) spans
     ! input(j-filter_size/2-origin : j+filter_size/2-origin) in zero-based
     ! image coordinates, allowing the callback to reuse several offsets.
-    subroutine generic_filter1d_real_nd(x,func,filter_size,axis,y,status,mode,cval,origin)
-        real(dp), intent(in) :: x(..) !! real image with ranks 1 through 15
+    recursive subroutine generic_filter1d_real_nd(x,func,filter_size,axis,y,status,mode,cval,origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real image with ranks 1 through 15
         procedure(ndimage_line_func) :: func !! one call for each padded axis line
         integer, intent(in) :: filter_size !! positive filter width
         integer, intent(in) :: axis !! one-based line axis
-        real(dp), intent(out) :: y(..) !! image of same shape as x
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); image of same shape as x
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 resource guard
         character(len=*), optional, intent(in) :: mode !! axis boundary extension
         real(dp), optional, intent(in) :: cval !! constant exterior value
@@ -3694,12 +4304,15 @@ contains
     ! SciPy's generic_filter1d currently accepts only real inputs; this
     ! additional overload extends the same padded-line contract to complex
     ! arrays without changing the existing real callback interface.
-    subroutine generic_filter1d_complex_nd(x,func,filter_size,axis,y,status,mode,cval,origin)
-        complex(dp), intent(in) :: x(..) !! real image with ranks 1 through 15
+    recursive subroutine generic_filter1d_complex_nd(x,func,filter_size,axis,y,status,mode,cval, &
+        & origin)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); real image with ranks 1 through 15
         procedure(ndimage_complex_line_func) :: func !! one call for each padded axis line
         integer, intent(in) :: filter_size !! positive filter width
         integer, intent(in) :: axis !! one-based line axis
-        complex(dp), intent(out) :: y(..) !! image of same shape as x
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); image of same shape as x
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 resource guard
         character(len=*), optional, intent(in) :: mode !! axis boundary extension
         complex(dp), optional, intent(in) :: cval !! constant exterior value
@@ -3769,17 +4382,28 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine generic_filter1d_complex_nd
 
-    subroutine median_filter_scalar(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! image
+    recursive subroutine median_filter_scalar(x,sizes,y,status,mode,cval,footprint,origin,modes, &
+        & axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image
         integer, intent(in) :: sizes !! common window width
-        real(dp), intent(out) :: y(..) !! filtered image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! selected neighborhood entries
-        integer, optional, intent(in) :: origin(:) !! per-axis shifted center
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis extension modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); selected neighborhood
+        !! entries
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis shifted center
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis extension modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(sizes,1,size(axes))
@@ -3789,17 +4413,29 @@ contains
         call order_stat_work(x,widths,y,50.0_dp,.true.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine median_filter_scalar
 
-    subroutine median_filter_vector(x,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! image
-        integer, optional, intent(in) :: sizes(:) !! per-axis widths; may omit when footprint is provided
-        real(dp), intent(out) :: y(..) !! filtered image
+    recursive subroutine median_filter_vector(x,sizes,y,status,mode,cval,footprint,origin,modes, &
+        & axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis widths; may omit when
+        !! footprint is provided
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! selected neighborhood entries
-        integer, optional, intent(in) :: origin(:) !! per-axis shifted center
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis extension modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); selected neighborhood
+        !! entries
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis shifted center
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis extension modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(1,1,size(axes))
@@ -3815,18 +4451,29 @@ contains
         call order_stat_work(x,widths,y,50.0_dp,.true.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine median_filter_vector
 
-    subroutine rank_filter_scalar(x,rank_value,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! image
+    recursive subroutine rank_filter_scalar(x,rank_value,sizes,y,status,mode,cval,footprint, &
+        & origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image
         integer, intent(in) :: rank_value !! zero-based rank, negative from largest
         integer, intent(in) :: sizes !! common window width
-        real(dp), intent(out) :: y(..) !! filtered image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! selected neighborhood entries
-        integer, optional, intent(in) :: origin(:) !! per-axis shifted center
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis extension modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); selected neighborhood
+        !! entries
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis shifted center
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis extension modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(sizes,1,size(axes))
@@ -3836,18 +4483,30 @@ contains
         call order_stat_work(x,widths,y,real(rank_value,dp),.false.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine rank_filter_scalar
 
-    subroutine rank_filter_vector(x,rank_value,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! image
+    recursive subroutine rank_filter_vector(x,rank_value,sizes,y,status,mode,cval,footprint, &
+        & origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image
         integer, intent(in) :: rank_value !! zero-based rank, negative from largest
-        integer, optional, intent(in) :: sizes(:) !! per-axis widths; may omit when footprint is provided
-        real(dp), intent(out) :: y(..) !! filtered image
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis widths; may omit when
+        !! footprint is provided
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! selected neighborhood entries
-        integer, optional, intent(in) :: origin(:) !! per-axis shifted center
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis extension modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); selected neighborhood
+        !! entries
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis shifted center
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis extension modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(1,1,size(axes))
@@ -3863,18 +4522,29 @@ contains
         call order_stat_work(x,widths,y,real(rank_value,dp),.false.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine rank_filter_vector
 
-    subroutine percentile_filter_scalar(x,percentile,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! image
+    recursive subroutine percentile_filter_scalar(x,percentile,sizes,y,status,mode,cval,footprint, &
+        & origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image
         real(dp), intent(in) :: percentile !! percentile in [0,100]
         integer, intent(in) :: sizes !! common window width
-        real(dp), intent(out) :: y(..) !! filtered image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! selected neighborhood entries
-        integer, optional, intent(in) :: origin(:) !! per-axis shifted center
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis extension modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); selected neighborhood
+        !! entries
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis shifted center
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis extension modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(sizes,1,size(axes))
@@ -3884,18 +4554,30 @@ contains
         call order_stat_work(x,widths,y,percentile,.true.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine percentile_filter_scalar
 
-    subroutine percentile_filter_vector(x,percentile,sizes,y,status,mode,cval,footprint,origin,modes,axes)
-        real(dp), intent(in) :: x(..) !! image
+    recursive subroutine percentile_filter_vector(x,percentile,sizes,y,status,mode,cval,footprint, &
+        & origin,modes,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! A present origin vector has q entries, bounded by -t_j/2..(t_j-1)/2 for its window.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image
         real(dp), intent(in) :: percentile !! percentile in [0,100]
-        integer, optional, intent(in) :: sizes(:) !! per-axis widths; may omit when footprint is provided
-        real(dp), intent(out) :: y(..) !! filtered image
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis widths; may omit when
+        !! footprint is provided
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered image
         integer, optional, intent(out) :: status !! code
         character(len=*), optional, intent(in) :: mode !! extension mode
         real(dp), optional, intent(in) :: cval !! fill value
-        logical, optional, intent(in) :: footprint(..) !! selected neighborhood entries
-        integer, optional, intent(in) :: origin(:) !! per-axis shifted center
-        character(len=*), optional, intent(in) :: modes(:) !! per-axis extension modes
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); selected neighborhood
+        !! entries
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis shifted center
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); per-axis extension modes
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
         integer, allocatable :: widths(:)
         if (present(axes)) then
             widths=spread(1,1,size(axes))
@@ -3911,9 +4593,12 @@ contains
         call order_stat_work(x,widths,y,percentile,.true.,status,mode,cval,footprint,origin,modes,axes)
     end subroutine percentile_filter_vector
 
-    subroutine pack_footprint(x,buf)
-        logical, intent(in) :: x(..) !! arbitrary-rank Boolean footprint
-        logical, allocatable, intent(out) :: buf(:) !! Fortran-order flattened mask
+    recursive subroutine pack_footprint(x,buf)
+        !! Supported d=rank(x) is in 1..15; s_j=size(x,j)>=0; n=size(x).
+        !! On supported ranks the allocated buffer has n entries; unsupported ranks return an
+        !! empty buffer.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); arbitrary-rank Boolean footprint
+        logical, allocatable, intent(out) :: buf(:) !! shape (n); Fortran-order flattened mask
         select rank(x)
         rank(1)
             buf=reshape(x,[size(x)])
@@ -3950,14 +4635,24 @@ contains
         end select
     end subroutine pack_footprint
 
-    subroutine gray_stencil(nd,sizes,footprint,structure,origin,offsets,heights,status,c_order)
+    recursive subroutine gray_stencil(nd,sizes,footprint,structure,origin,offsets,heights,status, &
+        & c_order)
+        !! 1<=nd<=15; q=nd; each present per-axis parameter vector has nd entries.
+        !! Selected axes are distinct in 1..nd; present sizes and origins have q entries.
+        !! Custom stencils have rank q>=1 and positive extents t_j; product(t_j)<=50000; paired
+        !! stencils have matching extents.
+        !! Origins lie in -t_j/2..(t_j-1)/2; q=0 requires custom stencils absent.
+        !! Successful offsets has nd rows and k>=1 columns; heights has k entries.
         integer, intent(in) :: nd !! input rank
-        integer, optional, intent(in) :: sizes(:) !! rectangular window widths
-        logical, optional, intent(in) :: footprint(..) !! active entries, same rank as input
-        real(dp), optional, intent(in) :: structure(..) !! additive non-flat offsets
-        integer, optional, intent(in) :: origin(:) !! per-axis SciPy origin offsets
-        integer, allocatable, intent(out) :: offsets(:,:) !! active window offsets
-        real(dp), allocatable, intent(out) :: heights(:) !! additive offsets for each active entry
+        integer, optional, intent(in) :: sizes(:) !! shape (q); rectangular window widths
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active entries, same
+        !! rank as input
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); additive non-flat
+        !! offsets
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis SciPy origin offsets
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (nd,k); active window offsets
+        real(dp), allocatable, intent(out) :: heights(:) !! shape (k); additive offsets for each
+        !! active entry
         integer, intent(out) :: status !! zero on success
         logical, optional, intent(in) :: c_order !! visit footprint pixels in C order
         integer :: dims(nd),loc(nd),origins(nd),n,j,k,d,flat_index
@@ -4046,16 +4741,25 @@ contains
     ! a rank-15 singleton-extended array.  Some SciPy order-statistic and
     ! generic callbacks canonicalize footprint axes, whereas grayscale
     ! morphology associates its compact widths with the axes as supplied.
-    subroutine selected_gray_stencil(nd,sizes,footprint,structure,origin,axes, &
-        offsets,heights,status,c_order,canonical)
+    recursive subroutine selected_gray_stencil(nd,sizes,footprint,structure,origin,axes, offsets, &
+        & heights,status,c_order,canonical)
+        !! 1<=nd<=15; q=nd unless axes is present, in which case q=size(axes)<=nd.
+        !! Selected axes are distinct in 1..nd; present sizes and origins have q entries.
+        !! Custom stencils have rank q>=1 and positive extents t_j; product(t_j)<=50000; paired
+        !! stencils have matching extents.
+        !! Origins lie in -t_j/2..(t_j-1)/2; q=0 requires custom stencils absent.
+        !! Successful offsets has nd rows and k>=1 columns; heights has k entries.
+        !! When canonical is true, compact stencil axes use ascending selected-axis order.
         integer, intent(in) :: nd !! source image rank
-        integer, optional, intent(in) :: sizes(:) !! compact window extents
-        logical, optional, intent(in) :: footprint(..) !! compact Boolean footprint
-        real(dp), optional, intent(in) :: structure(..) !! compact non-flat stencil
-        integer, optional, intent(in) :: origin(:) !! origins in supplied axes order
-        integer, optional, intent(in) :: axes(:) !! selected one-based dimensions
-        integer, allocatable, intent(out) :: offsets(:,:) !! full-rank active offsets
-        real(dp), allocatable, intent(out) :: heights(:) !! corresponding stencil heights
+        integer, optional, intent(in) :: sizes(:) !! shape (q); compact window extents
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); compact Boolean
+        !! footprint
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact non-flat
+        !! stencil
+        integer, optional, intent(in) :: origin(:) !! shape (q); origins in supplied axes order
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based dimensions
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (nd,k); full-rank active offsets
+        real(dp), allocatable, intent(out) :: heights(:) !! shape (k); corresponding stencil heights
         integer, intent(out) :: status !! success or invalid/resource error
         logical, optional, intent(in) :: c_order !! sample order for callbacks
         logical, optional, intent(in) :: canonical !! sort selected axes for compact footprint
@@ -4116,15 +4820,18 @@ contains
         end do
     end subroutine selected_gray_stencil
 
-    subroutine gray_kernel(input,dims,offsets,heights,boundaries,cval,dilate,output)
-        real(dp), intent(in) :: input(:) !! Fortran packed scalar input
-        integer, intent(in) :: dims(:) !! extents
-        integer, intent(in) :: offsets(:,:) !! active window offsets
-        real(dp), intent(in) :: heights(:) !! non-flat values matching offsets
-        character(len=*), intent(in) :: boundaries(:) !! boundary mode per axis
+    recursive subroutine gray_kernel(input,dims,offsets,heights,boundaries,cval,dilate,output)
+        !! d=size(dims) is in 1..15; dims(j)>=1; n=product(dims)=size(input)=size(output).
+        !! k=size(offsets,2)>=0; offsets has d rows; heights has k entries; boundaries has d
+        !! entries.
+        real(dp), intent(in) :: input(:) !! shape (n); Fortran packed scalar input
+        integer, intent(in) :: dims(:) !! shape (d); extents
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); active window offsets
+        real(dp), intent(in) :: heights(:) !! shape (k); non-flat values matching offsets
+        character(len=*), intent(in) :: boundaries(:) !! shape (d); boundary mode per axis
         real(dp), intent(in) :: cval !! constant exterior value
         logical, intent(in) :: dilate !! true for max, false for min
-        real(dp), intent(out) :: output(:) !! filtered image
+        real(dp), intent(out) :: output(:) !! shape (n); filtered image
         integer(int64) :: strides(size(dims)),pos,rem,q
         integer :: loc(size(dims)),d,k,ix,side
         real(dp) :: value,best
@@ -4177,26 +4884,41 @@ contains
         end do
     end subroutine gray_kernel
 
-    subroutine gray_operation(x,y,operation,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! image, ranks 1 through 15
-        real(dp), intent(out) :: y(..) !! processed image of the same shape
+    recursive subroutine gray_operation(x,y,operation,status,sizes,footprint,mode,cval,structure, &
+        & origin,axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image, ranks 1 through 15
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); processed image of the same shape
         integer, intent(in) :: operation !! 1 dilation, 2 erosion, 3 opening, 4 closing,
                                        !! 5 gradient, 6 laplace, 7 white top-hat, 8 black top-hat
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! footprint size per axis
-        logical, optional, intent(in) :: footprint(..) !! active neighbors
+        integer, optional, intent(in) :: sizes(:) !! shape (q); footprint size per axis
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); active neighbors
         character(len=*), optional, intent(in) :: mode !! boundary extension
         real(dp), optional, intent(in) :: cval !! value outside for constant modes
-        real(dp), optional, intent(in) :: structure(..) !! non-flat additive stencil
-        integer, optional, intent(in) :: origin(:) !! per-axis origin displacement
-        integer, optional, intent(in) :: axes(:) !! selected axes, supplied order
-        character(len=*), optional, intent(in) :: modes(:) !! modes on selected axes
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat additive
+        !! stencil
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin displacement
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected axes, supplied order
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); modes on selected axes
         integer, allocatable :: offsets(:,:),dilation_offsets(:,:),compact_dims(:), &
             axis_order(:),adjusted_origin(:),requested_origin(:)
         real(dp), allocatable :: heights(:),dilation_heights(:),flat(:),r(:),t(:)
         logical, allocatable :: mask(:)
         logical :: nonseparable
         integer :: d,j,k,tmp,neven,meven
+        integer(int64) :: shifted_origin
         character(len=32), allocatable :: boundaries(:)
         logical :: valid_modes
         integer :: code
@@ -4234,8 +4956,6 @@ contains
                 if (size(origin)/=size(axes)) return
                 requested_origin=origin
             end if
-            if (any(requested_origin < -(compact_dims/2)) .or. &
-                any(requested_origin > (compact_dims-1)/2)) return
             axis_order=axes
             do d=1,size(axis_order)
                 do j=d+1,size(axis_order)
@@ -4245,18 +4965,24 @@ contains
                     axis_order(d)=tmp
                 end do
             end do
-            adjusted_origin=requested_origin
-            do j=1,size(axes)
-                do k=1,size(axis_order)
-                    if (axes(j)/=axis_order(k)) cycle
-                    neven=modulo(compact_dims(j)+1,2)
-                    meven=modulo(compact_dims(k)+1,2)
-                    adjusted_origin(j)=requested_origin(j)+neven-meven
+            ! Validate only the stages used, after mapping origins to canonical axes.
+            code=ndimage_status_success
+            if (operation/=1) then
+                call selected_gray_stencil(rank(x),sizes,footprint,structure,requested_origin, &
+                    axes,offsets,heights,code,canonical=.true.)
+            end if
+            if (code==ndimage_status_success .and. operation/=2) then
+                adjusted_origin=requested_origin
+                do j=1,size(axes)
+                    do k=1,size(axis_order)
+                        if (axes(j)/=axis_order(k)) cycle
+                        neven=1-modulo(compact_dims(j),2)
+                        meven=1-modulo(compact_dims(k),2)
+                        shifted_origin=int(requested_origin(j),int64)+int(neven-meven,int64)
+                        if (abs(shifted_origin)>int(huge(0),int64)) return
+                        adjusted_origin(j)=int(shifted_origin)
+                    end do
                 end do
-            end do
-            call selected_gray_stencil(rank(x),sizes,footprint,structure,requested_origin,axes, &
-                offsets,heights,code,canonical=.true.)
-            if (code==ndimage_status_success) then
                 call selected_gray_stencil(rank(x),sizes,footprint,structure,adjusted_origin,axes, &
                     dilation_offsets,dilation_heights,code,canonical=.true.)
             end if
@@ -4301,133 +5027,265 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine gray_operation
 
-    subroutine grey_dilation_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine grey_dilation_nd(x,y,status,sizes,footprint,mode,cval,structure,origin, &
+        & axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,1,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine grey_dilation_nd
 
-    subroutine grey_erosion_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine grey_erosion_nd(x,y,status,sizes,footprint,mode,cval,structure,origin, &
+        & axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,2,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine grey_erosion_nd
 
-    subroutine grey_opening_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine grey_opening_nd(x,y,status,sizes,footprint,mode,cval,structure,origin, &
+        & axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,3,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine grey_opening_nd
 
-    subroutine grey_closing_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine grey_closing_nd(x,y,status,sizes,footprint,mode,cval,structure,origin, &
+        & axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,4,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine grey_closing_nd
 
-    subroutine morphological_gradient_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine morphological_gradient_nd(x,y,status,sizes,footprint,mode,cval,structure, &
+        & origin,axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,5,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine morphological_gradient_nd
 
-    subroutine morphological_laplace_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine morphological_laplace_nd(x,y,status,sizes,footprint,mode,cval,structure, &
+        & origin,axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,6,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine morphological_laplace_nd
 
-    subroutine white_tophat_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine white_tophat_nd(x,y,status,sizes,footprint,mode,cval,structure,origin, &
+        & axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,7,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine white_tophat_nd
 
-    subroutine black_tophat_nd(x,y,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
-        real(dp), intent(in) :: x(..) !! real-valued multidimensional image
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+    recursive subroutine black_tophat_nd(x,y,status,sizes,footprint,mode,cval,structure,origin, &
+        & axes,modes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! q=size(axes) when present, otherwise q=d; axes are distinct one-based dimensions.
+        !! Each compact parameter vector has q entries in its documented axis order.
+        !! A present mode vector has q entries in selected-axis order.
+        !! 0<=q<=d; a zero-axis selection requires no custom footprint or structure.
+        !! Present compact stencils have rank q>=1 and positive extents t_j; their product is
+        !! at most 50000.
+        !! If both footprint and structure are present, their ranks and extents match.
+        !! Origins have q entries in axes order. For nonseparable stencils with axes,
+        !! bounds apply after ascending-axis mapping and the dilation parity shift.
+        !! Each stage used must have mapped origin in -t_j/2..(t_j-1)/2.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real-valued multidimensional image
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); caller-allocated output
         integer, optional, intent(out) :: status !! zero on success
-        integer, optional, intent(in) :: sizes(:) !! per-axis rectangular sizes
-        logical, optional, intent(in) :: footprint(..) !! custom active neighborhood
+        integer, optional, intent(in) :: sizes(:) !! shape (q); per-axis rectangular sizes
+        logical, optional, intent(in) :: footprint(..) !! shape (t1,...,tq); custom active
+        !! neighborhood
         character(len=*), optional, intent(in) :: mode !! boundary mode
         real(dp), optional, intent(in) :: cval !! constant boundary value
-        real(dp), optional, intent(in) :: structure(..) !! non-flat structuring element
-        integer, optional, intent(in) :: origin(:) !! per-axis origin offsets
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        character(len=*), optional, intent(in) :: modes(:) !! boundary mode per selected axis
+        real(dp), optional, intent(in) :: structure(..) !! shape (t1,...,tq); non-flat structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis origin offsets
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        character(len=*), optional, intent(in) :: modes(:) !! shape (q); boundary mode per selected
+        !! axis
         call gray_operation(x,y,8,status,sizes,footprint,mode,cval,structure,origin,axes,modes)
     end subroutine black_tophat_nd
 
     ! Frequency-domain operations multiply the supplied FFT spectrum, without
     ! computing a forward or inverse transform. For n>0, axis identifies the
     ! one-based real FFT axis, whose stored size must be n/2+1.
-    subroutine fourier_process(x,params,y,operation,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! complete FFT or RFFT spectrum
-        real(dp), intent(in) :: params(:) !! per-axis sigma, width or translation
-        complex(dp), intent(out) :: y(..) !! filtered frequency-domain array
+    recursive subroutine fourier_process(x,params,y,operation,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); complete FFT or RFFT spectrum
+        real(dp), intent(in) :: params(:) !! shape (d); per-axis sigma, width or translation
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered frequency-domain array
         integer, intent(in) :: operation !! 1 Gaussian, 2 uniform, 3 shift
         integer, optional, intent(out) :: status !! zero success, one invalid
         integer, optional, intent(in) :: n !! -1 complex FFT, >0 real FFT length
@@ -4506,60 +5364,84 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine fourier_process
 
-    subroutine fourier_gaussian_vector(x,sigma,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! frequency-domain image
-        real(dp), intent(in) :: sigma(:) !! Gaussian sigmas per axis
-        complex(dp), intent(out) :: y(..) !! filtered spectrum
+    recursive subroutine fourier_gaussian_vector(x,sigma,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); frequency-domain image
+        real(dp), intent(in) :: sigma(:) !! shape (d); Gaussian sigmas per axis
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered spectrum
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: n !! real FFT length, or -1
         integer, optional, intent(in) :: axis !! real FFT axis, one-based
         call fourier_process(x,sigma,y,1,status,n,axis)
     end subroutine fourier_gaussian_vector
 
-    subroutine fourier_gaussian_scalar(x,sigma,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! frequency-domain image
+    recursive subroutine fourier_gaussian_scalar(x,sigma,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); frequency-domain image
         real(dp), intent(in) :: sigma !! shared Gaussian sigma
-        complex(dp), intent(out) :: y(..) !! filtered spectrum
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered spectrum
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: n !! real FFT length, or -1
         integer, optional, intent(in) :: axis !! real FFT axis, one-based
         call fourier_process(x,spread(sigma,1,rank(x)),y,1,status,n,axis)
     end subroutine fourier_gaussian_scalar
 
-    subroutine fourier_uniform_vector(x,sizes,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! frequency-domain image
-        real(dp), intent(in) :: sizes(:) !! continuous uniform widths per axis
-        complex(dp), intent(out) :: y(..) !! filtered spectrum
+    recursive subroutine fourier_uniform_vector(x,sizes,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); frequency-domain image
+        real(dp), intent(in) :: sizes(:) !! shape (d); continuous uniform widths per axis
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered spectrum
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: n !! real FFT length, or -1
         integer, optional, intent(in) :: axis !! real FFT axis, one-based
         call fourier_process(x,sizes,y,2,status,n,axis)
     end subroutine fourier_uniform_vector
 
-    subroutine fourier_uniform_scalar(x,sizes,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! frequency-domain image
+    recursive subroutine fourier_uniform_scalar(x,sizes,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); frequency-domain image
         real(dp), intent(in) :: sizes !! uniform width for each axis
-        complex(dp), intent(out) :: y(..) !! filtered spectrum
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered spectrum
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: n !! real FFT length, or -1
         integer, optional, intent(in) :: axis !! real FFT axis, one-based
         call fourier_process(x,spread(sizes,1,rank(x)),y,2,status,n,axis)
     end subroutine fourier_uniform_scalar
 
-    subroutine fourier_shift_vector(x,shift,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! frequency-domain image
-        real(dp), intent(in) :: shift(:) !! translations per axis, in pixels
-        complex(dp), intent(out) :: y(..) !! shifted spectrum
+    recursive subroutine fourier_shift_vector(x,shift,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); frequency-domain image
+        real(dp), intent(in) :: shift(:) !! shape (d); translations per axis, in pixels
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); shifted spectrum
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: n !! real FFT length, or -1
         integer, optional, intent(in) :: axis !! real FFT axis, one-based
         call fourier_process(x,shift,y,3,status,n,axis)
     end subroutine fourier_shift_vector
 
-    subroutine fourier_shift_scalar(x,shift,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! frequency-domain image
+    recursive subroutine fourier_shift_scalar(x,shift,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); frequency-domain image
         real(dp), intent(in) :: shift !! translation on each axis
-        complex(dp), intent(out) :: y(..) !! shifted spectrum
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); shifted spectrum
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: n !! real FFT length, or -1
         integer, optional, intent(in) :: axis !! real FFT axis, one-based
@@ -4573,7 +5455,7 @@ contains
     !     F_D(q) = Gamma(D/2+1) * (2/q)**(D/2) * J_(D/2)(q).
     ! A power series avoids cancellation around q=0. For larger q,
     ! integer- and half-integer-order Bessel functions are evaluated directly.
-    pure real(dp) function ellipsoid_response(q,nd) result(value)
+    recursive pure real(dp) function ellipsoid_response(q,nd) result(value)
         real(dp), intent(in) :: q !! dimensionless Fourier radius
         integer, intent(in) :: nd !! array rank, 1 through 15
         real(dp) :: term,total,jnm1,jn,jnnext,scale
@@ -4618,10 +5500,14 @@ contains
         end if
     end function ellipsoid_response
 
-    subroutine fourier_ellipsoid_vector(x,sizes,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! Fourier coefficients, ranks 1 to 15
-        real(dp), intent(in) :: sizes(:) !! diameter of ellipsoid along each axis
-        complex(dp), intent(out) :: y(..) !! ellipsoid-filtered spectrum
+    recursive subroutine fourier_ellipsoid_vector(x,sizes,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); Fourier coefficients, ranks 1 to 15
+        real(dp), intent(in) :: sizes(:) !! shape (d); diameter of ellipsoid along each axis
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); ellipsoid-filtered spectrum
         integer, optional, intent(out) :: status !! success or invalid input
         integer, optional, intent(in) :: n !! packed real-FFT original extent or -1
         integer, optional, intent(in) :: axis !! packed real-FFT axis (one-based)
@@ -4677,10 +5563,14 @@ contains
         if (present(status)) status=ndimage_status_success
     end subroutine fourier_ellipsoid_vector
 
-    subroutine fourier_ellipsoid_scalar(x,sizes,y,status,n,axis)
-        complex(dp), intent(in) :: x(..) !! Fourier coefficients
+    recursive subroutine fourier_ellipsoid_scalar(x,sizes,y,status,n,axis)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1; n=size(x) fits a default integer.
+        !! Unless stated otherwise, rank(y)=d and shape(y)=shape(x).
+        !! Each Fourier parameter vector has d entries; a packed real-FFT axis has extent
+        !! n_fft/2+1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); Fourier coefficients
         real(dp), intent(in) :: sizes !! common diameter for each axis
-        complex(dp), intent(out) :: y(..) !! filtered spectrum
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); filtered spectrum
         integer, optional, intent(out) :: status !! success or invalid input
         integer, optional, intent(in) :: n !! packed real-FFT original extent
         integer, optional, intent(in) :: axis !! packed axis (one-based)
