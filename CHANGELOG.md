@@ -1,3 +1,11 @@
+## 2026-12-12 - Bounded native import aliases
+
+- Support native procedure names up to the full 63-character Fortran limit
+  using deterministic compact private aliases when the existing prefix does
+  not fit; reject alias collisions and preserve all existing short aliases.
+- Validate shared-prefix long names and the length boundary with checked and
+  optimized Fortran, C11/C++11 and Python clients.
+
 ## 2026-12-12 - Integer-coordinate callback foundation for ND splines
 
 - Extend multiple-array callbacks with read-only default-integer inputs using

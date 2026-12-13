@@ -1,5 +1,15 @@
 # C ABI generator prototype
 
+## Long native procedure names
+
+Native names up to Fortran's 63-character limit are supported. Existing private
+`fb_native_` aliases are retained when they fit. Longer imports use a bounded
+alias containing the native-name prefix and a deterministic SHA-256 suffix;
+alias collisions within a generated module are rejected. Public native names,
+C symbols and Python method names are unchanged. `test_forward_long_names.py`
+checks the boundary, shared prefixes and forced collision rejection, plus
+checked/optimized C11/C++11/Python calls at the full native-name limit.
+
 ## Integer-coordinate callback forwarding
 
 `arrays_to_arrays` now permits required default-integer **input** arrays, alongside

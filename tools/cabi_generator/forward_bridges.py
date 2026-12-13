@@ -8,6 +8,7 @@ must compile the original provider together with the generated bridge.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -41,6 +42,12 @@ def comment(value):
             or any(c in value for c in '\r\n')):
         raise ValueError('documentation must be nonempty single-line ASCII')
     return value
+
+
+def native_alias(target):
+    legacy='fb_native_'+target
+    if len(legacy)<=63:return legacy
+    return 'fb_long_'+target[:30]+'_'+hashlib.sha256(target.encode('ascii')).hexdigest()[:24]
 
 
 def dtype(info,kind):
@@ -492,8 +499,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if receiver:
         call+=objects['actuals'][receiver]+'%'+target+'('
     else:
-        call+='fb_native_'+target+'('
-        if len('fb_native_'+target)>63:raise ValueError('native import alias exceeds the Fortran identifier limit')
+        call+=native_alias(target)+'('
     native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'],**logical_inputs['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
     actuals=[original_names.get(n,n)+'='+native_actuals.get(n,n) for n in names]
@@ -643,7 +649,9 @@ def artifacts(config,root):
             policy=spec['policy']
             lines+=['    use '+policy['module']+', only: '+spec['alias']+' => '+policy['type']]
     elif runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
-    for target in sorted(targets):lines+=['    use '+config['native_module']+', only: fb_native_'+target+' => '+target]
+    aliases={target:native_alias(target) for target in targets}
+    if len(set(aliases.values()))!=len(aliases):raise ValueError('native import aliases collide')
+    for target in sorted(targets):lines+=['    use '+config['native_module']+', only: '+aliases[target]+' => '+target]
     for alias,(module,typename) in sorted(records.items()):
         lines+=['    use '+module+', only: '+alias+' => '+typename]
     lines+=['    implicit none','    private']

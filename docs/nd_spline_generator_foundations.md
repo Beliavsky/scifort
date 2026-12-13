@@ -81,7 +81,7 @@ native/C/Python numerical comparisons and its own focused dependency tests.
 Review and document constrained arrays in public and private native procedures;
 configure shared plan ownership, all 65 wrappers and Python conventions; and
 validate the numerical interfaces. The tensor-grid record-array input requires
-reviewed serialization. Four derivative overloads also expose a long-name
-generator limitation: their native generic names exceed 63 characters when the
-current import prefix is added. A compact, collision-checked alias is still
-required. Existing public C symbols and Python signatures must be preserved.
+reviewed serialization. The long-name limitation affecting four derivative
+overloads is resolved by deterministic compact aliases, tested through the full
+63-character native-name limit. Existing public C symbols and Python signatures
+must be preserved.
