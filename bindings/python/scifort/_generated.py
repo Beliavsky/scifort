@@ -298062,6 +298062,41 @@ class Spatial_rotation(ArrayGroup):
                'shapes': {},
                'status': 'status',
                'symbol': 'scifort_spatial_rotation_slerp'},
+     'slerp_path': {'arguments': ['times',
+                                  'rotations',
+                                  'query_times',
+                                  'values',
+                                  'status',
+                                  'used_values'],
+                    'borrowed_handle_arrays': {'rotations': {'release_symbol': 'scifort_spatial_rotation_destroy',
+                                                             'type': 'spatial_rotation'},
+                                               'values': {'release_symbol': 'scifort_spatial_rotation_destroy',
+                                                          'type': 'spatial_rotation'}},
+                    'definitions': {'n_query_times1': {'argument': 'query_times', 'axis': 1},
+                                    'n_rotations1': {'argument': 'rotations', 'axis': 1},
+                                    'n_times1': {'argument': 'times', 'axis': 1},
+                                    'n_values1': {'argument': 'values', 'axis': 1}},
+                    'dimensions': ['n_times1', 'n_rotations1', 'n_query_times1', 'n_values1'],
+                    'inputs': ['times', 'rotations', 'query_times', 'values'],
+                    'logical_inputs': {},
+                    'metadata': {'query_times': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'rotations': {'category': 'handle_array',
+                                               'intent': 'in',
+                                               'rank': 1},
+                                 'times': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'used_values': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                 'values': {'category': 'handle_array', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n_query_times1': 0,
+                                 'n_rotations1': 0,
+                                 'n_times1': 0,
+                                 'n_values1': 0},
+                    'outputs': ['used_values'],
+                    'shapes': {'query_times': ['n_query_times1'],
+                               'rotations': ['n_rotations1'],
+                               'times': ['n_times1'],
+                               'values': ['n_values1']},
+                    'status': 'status',
+                    'symbol': 'scifort_spatial_rotation_slerp_path'},
      'valid': {'arguments': ['self', 'values', 'status'],
                'definitions': {},
                'dimensions': [],
@@ -298162,9 +298197,121 @@ class Spatial_rotation(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('slerp', {'start': start, 'finish': finish, 'fraction': fraction, 'destination': destination}, out)
 
+    def slerp_path(self, times, rotations, query_times, values, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('slerp_path', {'times': times, 'rotations': rotations, 'query_times': query_times, 'values': values}, out)
+
     def valid(self, rotation, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('valid', {'self': rotation}, out)
+
+class Spatial_rotation_rng(ArrayGroup):
+    _specs = {'from_seed': {'arguments': ['seed', 'destination', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['seed', 'destination'],
+                   'logical_inputs': {},
+                   'metadata': {'destination': {'category': 'handle', 'intent': 'in', 'rank': 0},
+                                'seed': {'category': 'integer',
+                                         'integer_bits': 64,
+                                         'intent': 'in',
+                                         'rank': 0}},
+                   'minimums': {},
+                   'opaque_handles': {'destination': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                                      'type': 'spatial_rotation_rng'}},
+                   'outputs': [],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_spatial_rotation_rng_seed'},
+     'random_rotation': {'arguments': ['rng', 'status', 'destination'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['rng', 'destination'],
+                         'logical_inputs': {},
+                         'metadata': {'destination': {'category': 'handle',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                      'rng': {'category': 'handle', 'intent': 'in', 'rank': 0}},
+                         'minimums': {},
+                         'opaque_handles': {'destination': {'release_symbol': 'scifort_spatial_rotation_destroy',
+                                                            'type': 'spatial_rotation'},
+                                            'rng': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                                    'type': 'spatial_rotation_rng'}},
+                         'outputs': [],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_spatial_rotation_rng_random_rotation'},
+     'random_stack': {'arguments': ['n', 'rng', 'status', 'destination'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['n', 'rng', 'destination'],
+                      'logical_inputs': {},
+                      'metadata': {'destination': {'category': 'handle', 'intent': 'in', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'rng': {'category': 'handle', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'opaque_handles': {'destination': {'release_symbol': 'scifort_spatial_rotation_stack_destroy',
+                                                         'type': 'spatial_rotation_stack'},
+                                         'rng': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                                 'type': 'spatial_rotation_rng'}},
+                      'outputs': [],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_spatial_rotation_rng_random_stack'},
+     'uniform': {'arguments': ['self', 'values', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'input_names': {'self': 'state'},
+                 'inputs': ['self'],
+                 'logical_inputs': {},
+                 'metadata': {'self': {'category': 'handle', 'intent': 'in', 'rank': 0},
+                              'values': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                 'minimums': {},
+                 'opaque_handles': {'self': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                             'type': 'spatial_rotation_rng'}},
+                 'outputs': ['values'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_spatial_rotation_rng_uniform'},
+     'valid': {'arguments': ['self', 'values', 'status'],
+               'definitions': {},
+               'dimensions': [],
+               'input_names': {'self': 'state'},
+               'inputs': ['self'],
+               'logical_inputs': {},
+               'logical_outputs': {'values': {'false': 0, 'true': 1}},
+               'metadata': {'self': {'category': 'handle', 'intent': 'in', 'rank': 0},
+                            'values': {'category': 'integer',
+                                       'intent': 'out',
+                                       'optional': False,
+                                       'rank': 0}},
+               'minimums': {},
+               'opaque_handles': {'self': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                           'type': 'spatial_rotation_rng'}},
+               'outputs': ['values'],
+               'shapes': {},
+               'status': 'status',
+               'symbol': 'scifort_spatial_rotation_rng_valid'}}
+
+    def from_seed(self, seed, destination, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('from_seed', {'seed': seed, 'destination': destination}, out)
+
+    def random_rotation(self, rng, destination, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('random_rotation', {'rng': rng, 'destination': destination}, out)
+
+    def random_stack(self, n, rng, destination, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('random_stack', {'n': n, 'rng': rng, 'destination': destination}, out)
+
+    def uniform(self, state, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('uniform', {'self': state}, out)
+
+    def valid(self, state, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('valid', {'self': state}, out)
 
 class Spatial_rotation_stack(ArrayGroup):
     _specs = {'apply_vector': {'arguments': ['self',
@@ -299226,6 +299373,36 @@ class Spatial_transform_ownership(ArrayGroup):
                           'shapes': {},
                           'status': 'status',
                           'symbol': 'scifort_spatial_rotation_destroy'},
+     'rotation_rng_create': {'arguments': ['handle', 'status'],
+                             'definitions': {},
+                             'dimensions': [],
+                             'inputs': [],
+                             'logical_inputs': {},
+                             'metadata': {'handle': {'category': 'handle',
+                                                     'intent': 'out',
+                                                     'rank': 0}},
+                             'minimums': {},
+                             'opaque_handles': {'handle': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                                           'type': 'spatial_rotation_rng'}},
+                             'outputs': ['handle'],
+                             'shapes': {},
+                             'status': 'status',
+                             'symbol': 'scifort_spatial_rotation_rng_create'},
+     'rotation_rng_destroy': {'arguments': ['handle', 'status'],
+                              'definitions': {},
+                              'dimensions': [],
+                              'inputs': ['handle'],
+                              'logical_inputs': {},
+                              'metadata': {'handle': {'category': 'handle',
+                                                      'intent': 'inout',
+                                                      'rank': 0}},
+                              'minimums': {},
+                              'opaque_handles': {'handle': {'release_symbol': 'scifort_spatial_rotation_rng_destroy',
+                                                            'type': 'spatial_rotation_rng'}},
+                              'outputs': [],
+                              'shapes': {},
+                              'status': 'status',
+                              'symbol': 'scifort_spatial_rotation_rng_destroy'},
      'rotation_stack_create': {'arguments': ['handle', 'status'],
                                'definitions': {},
                                'dimensions': [],
@@ -299280,6 +299457,14 @@ class Spatial_transform_ownership(ArrayGroup):
     def rotation_destroy(self, handle, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rotation_destroy', {'handle': handle}, out)
+
+    def rotation_rng_create(self, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rotation_rng_create', {}, out)
+
+    def rotation_rng_destroy(self, handle, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rotation_rng_destroy', {'handle': handle}, out)
 
     def rotation_stack_create(self, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
@@ -309545,6 +309730,7 @@ class API(Library):
         self.spatial_rigid = Spatial_rigid(self._library)
         self.spatial_rigid_stack = Spatial_rigid_stack(self._library)
         self.spatial_rotation = Spatial_rotation(self._library)
+        self.spatial_rotation_rng = Spatial_rotation_rng(self._library)
         self.spatial_rotation_stack = Spatial_rotation_stack(self._library)
         self.spatial_transform_ownership = Spatial_transform_ownership(self._library)
         self.special_ortho_group = Special_ortho_group(self._library)

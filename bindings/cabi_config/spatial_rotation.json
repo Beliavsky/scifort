@@ -939,6 +939,64 @@
       "optional_arrays": {
         "weights": "has_weights"
       }
+    },
+    "slerp_path": {
+      "symbol": "scifort_spatial_rotation_slerp_path",
+      "dimensions": [
+        {
+          "name": "n_times1",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_query_times1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "times": [
+          "n_times1"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ],
+        "query_times": [
+          "n_query_times1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rotation_slerp_path with explicit ownership.",
+      "argument_docs": {
+        "times": "strictly increasing keyframe times",
+        "rotations": "one rotation per keyframe",
+        "query_times": "query times within the keyframe range",
+        "values": "distinct live destination slots; unchanged on failure; unused capacity unchanged",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9",
+        "used_values": "actual returned rotation count; zero on native failure"
+      },
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "values": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
     }
   },
   "argument_docs": {
@@ -955,7 +1013,9 @@
     "n_values2": "explicit buffer extent",
     "n_vector1": "explicit buffer extent",
     "n_rotations1": "explicit buffer extent",
-    "n_weights1": "explicit buffer extent"
+    "n_weights1": "explicit buffer extent",
+    "n_times1": "explicit buffer extent",
+    "n_query_times1": "explicit buffer extent"
   },
   "outputs": {
     "fortran": "src/c_api/generated/spatial_rotation_generated.f90",

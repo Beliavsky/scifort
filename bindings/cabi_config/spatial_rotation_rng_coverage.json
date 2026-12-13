@@ -1,0 +1,186 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "seed",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "seed": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_rng_destroy",
+          "type": "spatial_rotation_rng"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_seed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_rng_seed"
+      ]
+    },
+    {
+      "arguments": [
+        "rng",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        },
+        "rng": {
+          "release_symbol": "scifort_spatial_rotation_rng_destroy",
+          "type": "spatial_rotation_rng"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "random_rotation",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_rng_random_rotation"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "rng",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_stack_destroy",
+          "type": "spatial_rotation_stack"
+        },
+        "rng": {
+          "release_symbol": "scifort_spatial_rotation_rng_destroy",
+          "type": "spatial_rotation_rng"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "random_stack",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_rng_random_stack"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_rng_destroy",
+          "type": "spatial_rotation_rng"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "uniform",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_rng_uniform"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_rng_destroy",
+          "type": "spatial_rotation_rng"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_rng_valid"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/generated/spatial_rotation_rng_bridge.f90",
+  "source_sha256": "59aab4e2b953104ce1d67a73c46ede824fbf2c970b01a0e25ebfe339e2e2bc6b"
+}

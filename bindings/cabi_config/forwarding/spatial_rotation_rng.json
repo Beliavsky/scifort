@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rotation_stack.f90",
+  "native_module": "scifort_spatial_rotation_stack",
+  "module": "scifort_spatial_rotation_rng_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_seed",
+      "target": "rotation_rng",
+      "description": "Forward native rotation_rng with explicit ownership.",
+      "shapes": {},
+      "argument_docs": {
+        "seed": "arbitrary 64-bit reproducibility seed",
+        "destination": "distinct live output handle; replaced only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_rng",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native rng_valid with explicit ownership.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "random stream to inspect",
+        "values": "stream validity",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_rng",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "uniform",
+      "target": "uniform",
+      "description": "Forward native rng_uniform with explicit ownership.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "stream advanced twice per sample",
+        "values": "native uniform variate",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_rng",
+          "access": "transactional"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "random_rotation",
+      "target": "rotation_random",
+      "description": "Forward native rotation_random with explicit ownership.",
+      "shapes": {},
+      "argument_docs": {
+        "rng": "required explicit caller-owned rotation RNG; committed only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live output handle; replaced only on success"
+      },
+      "owned_arguments": {
+        "rng": {
+          "type": "rotation_rng",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "rng": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    },
+    {
+      "name": "random_stack",
+      "target": "rotation_stack_random",
+      "description": "Forward native rotation_stack_random with explicit ownership.",
+      "shapes": {},
+      "argument_docs": {
+        "n": "number of independent Haar-uniform rotations; >= 0",
+        "rng": "required explicit caller-owned rotation RNG; committed only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live output handle; replaced only on success"
+      },
+      "owned_arguments": {
+        "rng": {
+          "type": "rotation_rng",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "rng": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rotation_rng_bridge.f90"
+}

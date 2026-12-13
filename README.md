@@ -210,7 +210,9 @@ hierarchical clustering, including explicit RNG streams and copied tree results.
 [Spatial distance interfaces](docs/spatial_distance_c_api.md) cover 19 metrics,
 condensed/cross-distance batches and square-matrix conversion.
 [Owned transform interfaces](docs/spatial_transform_c_api.md) cover scalar rotations,
-deterministic rotation stacks and rigid transforms, including borrowed object lists.
+rotation stacks, explicit rotation RNGs and rigid transforms, including borrowed
+object lists and Slerp output slots. `api.spatial.transform` provides owned Python
+rotation objects over the generated interfaces.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

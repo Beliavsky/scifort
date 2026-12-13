@@ -285,6 +285,17 @@ void scifort_spatial_rotation_mean(int arg_n_rotations1, int arg_n_weights1, voi
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_spatial_rotation_slerp(void * arg_start, void * arg_finish, double arg_fraction, int *arg_status, void * arg_destination);
 
+/* Forward native rotation_slerp_path with explicit ownership.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Pointer arrays borrow live handles of the reviewed type for the duration of the call.
+ * Repeated input handles are permitted; no ownership is transferred.
+ * Keep every referenced object alive and exclude concurrent destruction or mutation.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rotation_slerp_path(int arg_n_times1, int arg_n_rotations1, int arg_n_query_times1, int arg_n_values1, const double * arg_times, void *const * arg_rotations, const double * arg_query_times, void *const * arg_values, int *arg_status, int * arg_used_values);
+
 /* Forward native rotation_valid.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.

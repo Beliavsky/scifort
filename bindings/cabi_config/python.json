@@ -36672,6 +36672,20 @@
           "self": "rotation_stack"
         }
       }
+    },
+    "spatial_rotation_rng": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rotation_rng.json"
+      ],
+      "defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "state"
+        },
+        "uniform": {
+          "self": "state"
+        }
+      }
     }
   },
   "reduction_facades": {

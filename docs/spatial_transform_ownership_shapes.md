@@ -73,6 +73,28 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
 
+## rotation_rng_create
+
+Manage an explicit native rotation random stream.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rotation_rng` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_rng_destroy`; copied aliases become invalid.
+
+## rotation_rng_destroy
+
+Manage an explicit native rotation random stream.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rotation_rng` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_rng_destroy`; copied aliases become invalid.
+
 ## rotation_stack_create
 
 Manage caller-owned native rotation_stack values.

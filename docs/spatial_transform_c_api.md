@@ -1,21 +1,23 @@
 # Owned rotation and rigid-transform interfaces
 
-The generator exposes scalar rotations, deterministic rotation stacks, scalar
+The generator exposes scalar rotations, rotation stacks, explicit RNG streams, scalar
 rigid transforms and rigid-transform stack methods as raw C/Python interfaces. Numerical
 calculations stay in the original native providers. Private quaternion fields,
 allocation descriptors and derived-type layouts remain inside Fortran.
 
 | Raw Python group | Operations |
 | --- | --- |
-| `api.spatial_transform_ownership` | Create/destroy rotation, rotation-stack, rigid and rigid-stack handles |
+| `api.spatial_transform_ownership` | Create/destroy rotation, rotation-stack, rotation-RNG, rigid and rigid-stack handles |
 | `api.spatial_rotation` | Scalar constructors, conversions, apply, inverse, composition, magnitude, Slerp and means of borrowed rotation lists |
 | `api.spatial_rotation_stack` | All 28 deterministic native stack overloads, including construction/concatenation from borrowed value lists |
+| `api.spatial_rotation_rng` | Full-width seed construction, validity, uniform draws and scalar/stack random rotations |
 | `api.spatial_rigid` | Scalar constructors, conversions, apply, inverse, composition and powers |
 | `api.spatial_rigid_stack` | Constructors including borrowed rotations, conversions, indexing, broadcasting, inverse, composition, powers and mean |
 
 These groups use the generated `ArrayResult` convention: inspect `status` before
-reading `outputs`. They complement `api.spatial.distance`; a SciPy-style owned
-object facade is still to be added. Existing native APIs are unchanged.
+reading `outputs`. Together they expose 91 numerical overloads and ten ownership
+entry points. They complement `api.spatial.distance` and the owned rotation
+object layer at `api.spatial.transform`. Existing native APIs are unchanged.
 
 ```python
 from scifort import Scifort
@@ -60,6 +62,66 @@ input can also appear in a borrowed list. The destination must differ from every
 input element, so `mean([rotation], destination=rotation)` is an alias error.
 Python freezes and locks borrowed inputs for the call; C callers keep them
 alive and synchronize access. Native private components are never exposed.
+
+## Owned Python rotation objects
+
+`api.spatial.transform.rotation` constructs scalar rotations or one-dimensional
+stacks according to the input rank. It supports quaternion, matrix, rotation-vector,
+MRP, Euler and Davenport representations, application, composition, inverse,
+powers, approximate equality, means, concatenation and indexing. Numerical work
+uses the generated interfaces above. Python indexing is zero-based; negative
+indices, slices and masks select independently owned values.
+
+```python
+transform = api.spatial.transform
+with transform.rotation.from_rotvec([0., 0., .3]) as rotation:
+    print(rotation.apply([1., 0., 0.]))
+    with rotation * rotation as doubled:
+        print(doubled.as_rotvec())
+
+with transform.rng(123) as state:
+    with transform.rotation.random(4, state=state) as rotations:
+        print(rotations.as_quat())
+
+with transform.rotation.from_euler("z", [0., 90.], degrees=True) as keys:
+    with transform.slerp([0., 1.], keys) as interpolate:
+        with interpolate([0., .5, 1.]) as values:
+            print(values.as_matrix())
+```
+
+Use `close()` or context managers for deterministic release. Representation
+arrays remain valid after their owner is closed. Explicit `rotation.copy()`
+creates an independent native value; generic Python copy/deepcopy/pickling is
+rejected. Slerp retains independent copies of its keyframes and returns new
+owners. Rigid transforms currently use the raw groups; an owned rigid facade
+remains to be added.
+
+Euler/Davenport decompositions warn when any returned orientation has gimbal
+lock. The `return_gimbal_lock=True` option is a **SciFort extension**: it returns
+`(angles, flags)` without the warning. `Rotation`, `RotationRNG` and `RotationSlerp`
+are exported value classes; construct them through this library-bound namespace.
+
+## Explicit streams and Slerp output slots
+
+`transform.rng(seed)` and raw `api.spatial_rotation_rng.from_seed(seed, destination=...)`
+accept exact signed 64-bit integers, including both endpoints. The corresponding
+C symbol is `scifort_spatial_rotation_rng_seed` and takes `int64_t`. Floating-point,
+boolean and out-of-range seeds are rejected by Python. `reseed` restarts the same
+native stream. This stream is distinct from NumPy's RNG and SciFort distribution
+streams; equal seeds do not imply equal streams across those APIs.
+
+Random rotation calls require explicit valid state. The native optional RNG is
+always supplied through these interfaces. They evaluate on a private trial state
+and commit state and destination together after successful completion. A failed
+call leaves both intact; a zero-length random stack consumes no draws.
+
+Raw `slerp_path(times, rotations, query_times, values)` receives borrowed keyframe
+handles and a list of live caller-owned rotation destination slots. It returns
+`used_values`; C has an explicit slot capacity. Slots must be distinct from each
+other and every input. Native failure returns count zero; insufficient capacity
+returns status 9 and the required count. All slots remain unchanged on failure;
+successful unused slots are also unchanged. Empty queries and empty output-slot
+lists are supported. Output slots remain owned by their caller throughout.
 
 ## Conventions and memory
 
@@ -115,7 +177,8 @@ The generated shape guides give exact signatures and enums:
 [ownership](spatial_transform_ownership_shapes.md),
 [rotation](spatial_rotation_shapes.md), [rigid](spatial_rigid_shapes.md), and
 [rigid stack](spatial_rigid_stack_shapes.md), plus
-[rotation stack](spatial_rotation_stack_shapes.md). The corresponding headers are under
+[rotation stack](spatial_rotation_stack_shapes.md) and
+[rotation RNG](spatial_rotation_rng_shapes.md). The corresponding headers are under
 [include](../include/). Native mathematical contracts remain documented in
 [rotation utilities](spatial_transform.md) and the source procedures.
 
@@ -123,15 +186,16 @@ The generated shape guides give exact signatures and enums:
 
 Borrowed native object-array inputs are implemented for rotation means, rotation
 stack construction/concatenation and rigid-stack construction. Interfaces still
-to add include explicit rotation RNG streams/random samplers, rotation/rigid
-grids, rotation splines and N-dimensional transforms. `rotation_slerp_path` needs
-object-array output transport; `rotation_align_vectors` needs reviewed side
+to add include rotation/rigid grids, rotation splines and N-dimensional transforms.
+`rotation_align_vectors` needs reviewed side
 outputs with an owned result. These remain part of the interface objective.
 
 ## Focused checks
 
 [Scalar/rigid tests](../bindings/python/tests/test_spatial_transform_c_api.py) and
-[rotation-stack tests](../bindings/python/tests/test_rotation_stack_c_api.py) check
+[rotation-stack tests](../bindings/python/tests/test_rotation_stack_c_api.py),
+[stream/Slerp tests](../bindings/python/tests/test_rotation_stream_c_api.py) and
+[Python object tests](../bindings/python/tests/test_rotation_facade.py) check
 every selected overload, constructor failure rollback, lifetime/type/alias
 checks, capacities, Euler conventions, gimbal flags, direct native value/layout
 agreement, independent concurrency and strict C11/C++11 clients.
@@ -141,11 +205,17 @@ grids, groups, splines and N-dimensional transforms. From CMD:
 ```bat
 set PYTHONPATH=bindings\python;bindings\python\tests
 set SCIFORT_QUADRATURE_CHECKED=1
-python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api -v
+python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api test_rotation_stream_c_api test_rotation_facade -v
 set SCIFORT_QUADRATURE_CHECKED=0
-python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api -v
+python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api test_rotation_stream_c_api test_rotation_facade -v
 ```
 
 Checked builds use `-O0 -g -fcheck=all -fbacktrace -ftrapv`; optimized builds use
 `-O3`. Both add `-std=f2018 -fimplicit-none -Werror=implicit-interface`.
 Strict C11/C++11 clients use `-pedantic-errors -Wall -Wextra -Werror`.
+
+Generator regeneration is checked separately:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check --timing
+```

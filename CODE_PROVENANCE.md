@@ -15954,3 +15954,16 @@ Independent synthetic nested-counter fixtures compile checked/optimized Fortran,
 strict C11/C++11 and Python clients to check full-width values, rollback, combined
 state/result commits, aliases, empty/unused destination slots and concurrency.
 Existing ownership, object-list and integer-width tests remain regressions.
+
+## Generated rotation stream and Slerp interfaces (2026-12-13)
+
+The rotation-RNG configuration, Slerp object-slot configuration, generated
+adapters, Python rotation ownership/conversion layer and tests are original MIT
+integration code. Numerical calculations call the existing native providers in
+`src/spatial_transform.f90` and `src/spatial_rotation_stack.f90`; their recorded
+numerical provenance is retained. No third-party implementation is imported.
+The separate signed-seed normalization record documents the native bug fix.
+
+Tests use direct native calls for full-width seed sequences and installed SciPy
+rotation/Slerp operations as external references. The Python facade manages
+ownership, shapes, indexing and warnings; it adds no rotation algorithm or RNG.

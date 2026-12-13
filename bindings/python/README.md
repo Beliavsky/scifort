@@ -5943,18 +5943,20 @@ metrics through `api.spatial.distance`, including scalar conveniences, `pdist`,
 preserve native defaults. Strided/endian input conversion stays in Python;
 all metric calculations stay in Fortran.
 
-[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) expose 85
-native numerical overloads and eight create/destroy entry points. Raw generated
+[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) expose 91
+native numerical overloads and ten create/destroy entry points. Raw generated
 groups own private native values behind typed handles, preserve destinations on
 failed replacement, and expose conversions, composition, application, powers,
 Slerp and rigid-stack statistics. Stack `get_size` calls native `%size()`; raw
-`at` remains one-based. Grid/spline and N-dimensional interfaces, plus a
-SciPy-style owned-object facade, remain subsequent work.
+`at` remains one-based. Grid/spline and N-dimensional interfaces remain subsequent work.
 
 The [rotation-stack extension](../../docs/spatial_transform_c_api.md) adds all 28
 deterministic rotation-stack overloads, scalar rotation means and rigid-stack
 construction from borrowed rotation lists. Lists retain ownership, may repeat
 handles and are copied to local native value arrays. Stack Euler/Davenport calls
 return NumPy boolean gimbal flags with independent caller capacities. Raw stack
-indices remain one-based. Explicit RNG, grid/spline, object-array output and
-owned-object facade work remains.
+indices remain one-based. Explicit rotation RNGs and Slerp caller-owned output
+slots are also generated. `api.spatial.transform` provides owned Python rotation
+objects, stack broadcasting, zero-based slicing, explicit streams and Slerp.
+See the linked guide for context-managed examples and raw slot/error contracts.
+Grid/spline and N-dimensional interfaces remain to be added.

@@ -24,7 +24,8 @@ module scifort_c_api_generated_spatial_rotation
     use scifort_spatial_rotation_bridge, only : cg_native_17 => magnitude
     use scifort_spatial_rotation_bridge, only : cg_native_18 => mean
     use scifort_spatial_rotation_bridge, only : cg_native_19 => slerp
-    use scifort_spatial_rotation_bridge, only : cg_native_20 => valid
+    use scifort_spatial_rotation_bridge, only : cg_native_20 => slerp_path
+    use scifort_spatial_rotation_bridge, only : cg_native_21 => valid
     implicit none
     private
     public :: scifort_spatial_rotation_apply
@@ -47,6 +48,7 @@ module scifort_c_api_generated_spatial_rotation
     public :: scifort_spatial_rotation_magnitude
     public :: scifort_spatial_rotation_mean
     public :: scifort_spatial_rotation_slerp
+    public :: scifort_spatial_rotation_slerp_path
     public :: scifort_spatial_rotation_valid
 contains
 
@@ -1136,6 +1138,52 @@ contains
             destination=destination)
     end subroutine scifort_spatial_rotation_slerp
 
+    recursive subroutine scifort_spatial_rotation_slerp_path( &
+        n_times1, n_rotations1, n_query_times1, n_values1, times, rotations, query_times, values, status, used_values) &
+        bind(c, name="scifort_spatial_rotation_slerp_path")
+        !! Forward native rotation_slerp_path with explicit ownership.
+        integer(c_int), value, intent(in) :: n_times1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_rotations1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_query_times1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_values1 !! explicit buffer extent
+        real(c_double), intent(in) :: times(n_times1) !! strictly increasing keyframe times
+        type(c_ptr), intent(in) :: rotations(n_rotations1) !! one rotation per keyframe
+        real(c_double), intent(in) :: query_times(n_query_times1) !! query times within the keyframe range
+        type(c_ptr), intent(in) :: &
+            values(n_values1) !! distinct live destination slots; unchanged on failure; unused capacity unchanged
+        integer(c_int), intent(out) :: status !! zero success; native/validity failure 1; allocation 8; transport/capacity 9
+        integer(c_int), intent(inout) :: used_values !! actual returned rotation count; zero on native failure
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_times1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_rotations1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_query_times1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_values1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_20( &
+            times=times, &
+            rotations=rotations, &
+            query_times=query_times, &
+            values=values, &
+            status=status, &
+            used_values=used_values)
+    end subroutine scifort_spatial_rotation_slerp_path
+
     recursive subroutine scifort_spatial_rotation_valid( &
         self, values, status) &
         bind(c, name="scifort_spatial_rotation_valid")
@@ -1150,7 +1198,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_20( &
+        call cg_native_21( &
             self=self, &
             values=cg_logical_out_0, &
             status=status)

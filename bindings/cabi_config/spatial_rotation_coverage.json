@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 21,
+  "generated_symbol_count": 22,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -1220,6 +1220,89 @@
     },
     {
       "arguments": [
+        "times",
+        "rotations",
+        "query_times",
+        "values",
+        "status",
+        "used_values"
+      ],
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        },
+        "values": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "dimension_order": [
+        "n_times1",
+        "n_rotations1",
+        "n_query_times1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_query_times1": 0,
+        "n_rotations1": 0,
+        "n_times1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "slerp_path",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_query_times1": {
+            "argument": "query_times",
+            "axis": 1
+          },
+          "n_rotations1": {
+            "argument": "rotations",
+            "axis": 1
+          },
+          "n_times1": {
+            "argument": "times",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_query_times1": 0,
+          "n_rotations1": 0,
+          "n_times1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "query_times": [
+          "n_query_times1"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ],
+        "times": [
+          "n_times1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_slerp_path"
+      ]
+    },
+    {
+      "arguments": [
         "self",
         "values",
         "status"
@@ -1256,7 +1339,7 @@
       ]
     }
   ],
-  "public_api_count": 21,
+  "public_api_count": 22,
   "source": "src/c_api/generated/spatial_rotation_bridge.f90",
-  "source_sha256": "e46ee31cd1e8973587daa4a77da6a9beced01eb6fb6cf060a7e67d5427af94b3"
+  "source_sha256": "34e213fb11a2377ec77c61104e4eab2b70698d064ed8ce3c44ab04a177757c7a"
 }

@@ -65,6 +65,16 @@
           "type": "rotation_type"
         }
       ]
+    },
+    "rotation_rng": {
+      "source": "src/spatial_rotation_stack.f90",
+      "module": "scifort_spatial_rotation_stack",
+      "type": "rotation_rng_type",
+      "create": "rotation_rng_create",
+      "destroy": "rotation_rng_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
     }
   },
   "output": "src/c_api/generated/spatial_transform_ownership.f90"

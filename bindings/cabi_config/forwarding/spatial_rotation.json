@@ -642,6 +642,44 @@
           "failure_status": 1
         }
       }
+    },
+    {
+      "name": "slerp_path",
+      "target": "rotation_slerp_path",
+      "description": "Forward native rotation_slerp_path with explicit ownership.",
+      "shapes": {
+        "times": [
+          "n_times1"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ],
+        "query_times": [
+          "n_query_times1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "times": "strictly increasing keyframe times",
+        "rotations": "one rotation per keyframe",
+        "query_times": "query times within the keyframe range",
+        "values": "distinct live destination slots; unchanged on failure; unused capacity unchanged",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9",
+        "used_values": "actual returned rotation count; zero on native failure"
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot"
+        }
+      },
+      "owned_array_output": {
+        "argument": "values",
+        "type": "rotation",
+        "size": "used_values"
+      }
     }
   ],
   "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",

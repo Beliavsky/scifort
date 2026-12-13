@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_rotation_rng_bridge.f90",
+  "module": "scifort_spatial_rotation_rng_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_rotation_rng",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_ROTATION_RNG_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_seed": {
+      "symbol": "scifort_spatial_rotation_rng_seed",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rotation_rng with explicit ownership.",
+      "argument_docs": {
+        "seed": "arbitrary 64-bit reproducibility seed",
+        "destination": "distinct live output handle; replaced only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_rng",
+          "release_symbol": "scifort_spatial_rotation_rng_destroy"
+        }
+      },
+      "integer_kinds": {
+        "seed": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_rotation_rng_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rng_valid with explicit ownership.",
+      "argument_docs": {
+        "self": "random stream to inspect",
+        "values": "stream validity",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_rng",
+          "release_symbol": "scifort_spatial_rotation_rng_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "uniform": {
+      "symbol": "scifort_spatial_rotation_rng_uniform",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rng_uniform with explicit ownership.",
+      "argument_docs": {
+        "self": "stream advanced twice per sample",
+        "values": "native uniform variate",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_rng",
+          "release_symbol": "scifort_spatial_rotation_rng_destroy"
+        }
+      }
+    },
+    "random_rotation": {
+      "symbol": "scifort_spatial_rotation_rng_random_rotation",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rotation_random with explicit ownership.",
+      "argument_docs": {
+        "rng": "required explicit caller-owned rotation RNG; committed only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live output handle; replaced only on success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "rng": {
+          "type": "spatial_rotation_rng",
+          "release_symbol": "scifort_spatial_rotation_rng_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "random_stack": {
+      "symbol": "scifort_spatial_rotation_rng_random_stack",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rotation_stack_random with explicit ownership.",
+      "argument_docs": {
+        "n": "number of independent Haar-uniform rotations; >= 0",
+        "rng": "required explicit caller-owned rotation RNG; committed only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live output handle; replaced only on success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "rng": {
+          "type": "spatial_rotation_rng",
+          "release_symbol": "scifort_spatial_rotation_rng_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {},
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_transform_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_rotation_rng_generated.f90",
+    "header": "include/scifort_generated_spatial_rotation_rng.h",
+    "coverage": "bindings/cabi_config/spatial_rotation_rng_coverage.json",
+    "shape_documentation": "docs/spatial_rotation_rng_shapes.md"
+  }
+}

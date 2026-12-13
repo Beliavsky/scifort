@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated rotation streams, Slerp slots and Python objects
+
+- Add five explicit rotation-RNG calls and two ownership entry points, using
+  exact int64 seeds and atomic stream/result commits.
+- Generate Slerp paths into caller-owned rotation slots with joint capacity,
+  alias and allocation checks, preserving all slots on failure.
+- Add library-bound Python rotation objects, scalar/stack conversions,
+  composition, slicing, explicit random streams and independently owned Slerp.
+- Check native/SciPy agreement, endpoint seeds, rollback, empty results,
+  lifetimes, broadcasting, concurrency and strict C11/C++11 callers.
+
 ## 2026-12-13 - Generated owned streams and native object-array outputs
 
 - Forward exact-width scalar seeds and explicitly required optional native

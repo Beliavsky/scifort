@@ -509,6 +509,32 @@ Release ownership using `scifort_spatial_rotation_destroy`; copied aliases becom
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
 
+## slerp_path
+
+Forward native rotation_slerp_path with explicit ownership.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_times1` | `size(times,1)` | 0 |
+| `n_rotations1` | `size(rotations,1)` | 0 |
+| `n_query_times1` | `size(query_times,1)` | 0 |
+| `n_values1` | `size(values,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `times` | `(:)` | `(n_times1)` | strictly increasing keyframe times |
+| `rotations` | `(:)` | `(n_rotations1)` | one rotation per keyframe |
+| `query_times` | `(:)` | `(n_query_times1)` | query times within the keyframe range |
+| `values` | `(:)` | `(n_values1)` | distinct live destination slots; unchanged on failure; unused capacity unchanged |
+
+`rotations` borrows a rank-one array of `spatial_rotation` handles as `void *const *`.
+Repeated entries are permitted. Keep all objects alive; no ownership is transferred.
+Python freezes the list and locks all distinct owners through native execution.
+
+`values` borrows a rank-one array of `spatial_rotation` handles as `void *const *`.
+Repeated entries are permitted. Keep all objects alive; no ownership is transferred.
+Python freezes the list and locks all distinct owners through native execution.
+
 ## valid
 
 Forward native rotation_valid.

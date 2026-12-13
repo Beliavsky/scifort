@@ -669,5 +669,6 @@
   "spatial_rotation.json",
   "spatial_rigid.json",
   "spatial_rigid_stack.json",
-  "spatial_rotation_stack.json"
+  "spatial_rotation_stack.json",
+  "spatial_rotation_rng.json"
 ]

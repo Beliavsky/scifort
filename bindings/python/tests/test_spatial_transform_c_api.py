@@ -95,6 +95,11 @@ class TransformTests(unittest.TestCase):
             Rotation.from_quat([expected.as_quat(),second.as_quat()]).mean(weights=[1.,2.]).as_matrix(),
             rtol=3e-13,atol=5e-14)
         called.add('mean')
+        result=self.result(self.rotation,'slerp_path',[0.,1.],[r,other],[.4],[out])
+        self.assertEqual(result['used_values'],1)
+        wanted=Slerp([0.,1.],Rotation.from_quat([expected.as_quat(),second.as_quat()]))(.4)
+        np.testing.assert_allclose(self.result(self.rotation,'as_matrix',out)['values'],wanted.as_matrix(),rtol=3e-13,atol=5e-14)
+        called.add('slerp_path')
         self.assertEqual(called, set(self.rotation._specs))
 
     def test_rotation_enums_gimbal_flags_and_conventions(self):

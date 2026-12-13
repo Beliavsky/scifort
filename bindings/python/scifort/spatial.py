@@ -103,5 +103,8 @@ class Distances:
 
 class Spatial:
     """Spatial interfaces; numerical work is performed by native procedures."""
-    def __init__(self, distance):
+    def __init__(self, distance, transforms=None):
         self.distance = Distances(distance)
+        if transforms is not None:
+            from ._spatial_transforms import SpatialTransforms
+            self.transform = SpatialTransforms(transforms)

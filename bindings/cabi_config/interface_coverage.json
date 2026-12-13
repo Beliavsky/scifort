@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4380,
+    "array_adapters": 4388,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5696,
-    "python": 5572,
+    "exports": 5706,
+    "python": 5580,
     "scalar": 1192
   },
   "procedures": [
@@ -36077,10 +36077,46 @@
       "python": "spatial_rotation.slerp"
     },
     {
+      "array_adapter": "scifort_spatial_rotation_slerp_path",
+      "module": "scifort_spatial_rotation_bridge",
+      "procedure": "slerp_path",
+      "python": "spatial_rotation.slerp_path"
+    },
+    {
       "array_adapter": "scifort_spatial_rotation_valid",
       "module": "scifort_spatial_rotation_bridge",
       "procedure": "valid",
       "python": "spatial_rotation.valid"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_seed",
+      "module": "scifort_spatial_rotation_rng_bridge",
+      "procedure": "from_seed",
+      "python": "spatial_rotation_rng.from_seed"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_random_rotation",
+      "module": "scifort_spatial_rotation_rng_bridge",
+      "procedure": "random_rotation",
+      "python": "spatial_rotation_rng.random_rotation"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_random_stack",
+      "module": "scifort_spatial_rotation_rng_bridge",
+      "procedure": "random_stack",
+      "python": "spatial_rotation_rng.random_stack"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_uniform",
+      "module": "scifort_spatial_rotation_rng_bridge",
+      "procedure": "uniform",
+      "python": "spatial_rotation_rng.uniform"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_valid",
+      "module": "scifort_spatial_rotation_rng_bridge",
+      "procedure": "valid",
+      "python": "spatial_rotation_rng.valid"
     },
     {
       "array_adapter": "scifort_spatial_rotation_stack_apply_vector",
@@ -36275,6 +36311,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
       "module": "scifort_spatial_transform_ownership",
+      "procedure": "fb_owned_box_rotation_rng",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_transform_ownership",
       "procedure": "fb_owned_box_rotation_stack",
       "scalar_generated": false
     },
@@ -36297,6 +36340,13 @@
       "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
       "module": "scifort_spatial_transform_ownership",
       "procedure": "fb_owned_type_rotation",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "fb_owned_type_rotation_rng",
       "scalar_generated": false
     },
     {
@@ -36341,6 +36391,18 @@
       "module": "scifort_spatial_transform_ownership",
       "procedure": "rotation_destroy",
       "python": "spatial_transform_ownership.rotation_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_create",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "rotation_rng_create",
+      "python": "spatial_transform_ownership.rotation_rng_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_rng_destroy",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "rotation_rng_destroy",
+      "python": "spatial_transform_ownership.rotation_rng_destroy"
     },
     {
       "array_adapter": "scifort_spatial_rotation_stack_create",

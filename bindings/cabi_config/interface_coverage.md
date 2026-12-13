@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5696 |
+| exports | 5706 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4380 |
+| array_adapters | 4388 |
 | elementwise | 1192 |
-| python | 5572 |
+| python | 5580 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5318,7 +5318,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_rotation_bridge | magnitude |  |  | scifort_spatial_rotation_magnitude |  | spatial_rotation.magnitude |
 | scifort_spatial_rotation_bridge | mean |  |  | scifort_spatial_rotation_mean |  | spatial_rotation.mean |
 | scifort_spatial_rotation_bridge | slerp |  |  | scifort_spatial_rotation_slerp |  | spatial_rotation.slerp |
+| scifort_spatial_rotation_bridge | slerp_path |  |  | scifort_spatial_rotation_slerp_path |  | spatial_rotation.slerp_path |
 | scifort_spatial_rotation_bridge | valid |  |  | scifort_spatial_rotation_valid |  | spatial_rotation.valid |
+| scifort_spatial_rotation_rng_bridge | from_seed |  |  | scifort_spatial_rotation_rng_seed |  | spatial_rotation_rng.from_seed |
+| scifort_spatial_rotation_rng_bridge | random_rotation |  |  | scifort_spatial_rotation_rng_random_rotation |  | spatial_rotation_rng.random_rotation |
+| scifort_spatial_rotation_rng_bridge | random_stack |  |  | scifort_spatial_rotation_rng_random_stack |  | spatial_rotation_rng.random_stack |
+| scifort_spatial_rotation_rng_bridge | uniform |  |  | scifort_spatial_rotation_rng_uniform |  | spatial_rotation_rng.uniform |
+| scifort_spatial_rotation_rng_bridge | valid |  |  | scifort_spatial_rotation_rng_valid |  | spatial_rotation_rng.valid |
 | scifort_spatial_rotation_stack_bridge | apply_vector |  |  | scifort_spatial_rotation_stack_apply_vector |  | spatial_rotation_stack.apply_vector |
 | scifort_spatial_rotation_stack_bridge | apply_vectors |  |  | scifort_spatial_rotation_stack_apply_vectors |  | spatial_rotation_stack.apply_vectors |
 | scifort_spatial_rotation_stack_bridge | approx_equal |  |  | scifort_spatial_rotation_stack_approx_equal |  | spatial_rotation_stack.approx_equal |
@@ -5350,10 +5356,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_transform_ownership | fb_owned_box_rigid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rigid_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rotation |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_box_rotation_rng |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rotation_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rigid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rigid_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rotation |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_type_rotation_rng |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rotation_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | rigid_create |  |  | scifort_spatial_rigid_create |  | spatial_transform_ownership.rigid_create |
 | scifort_spatial_transform_ownership | rigid_destroy |  |  | scifort_spatial_rigid_destroy |  | spatial_transform_ownership.rigid_destroy |
@@ -5361,6 +5369,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_transform_ownership | rigid_stack_destroy |  |  | scifort_spatial_rigid_stack_destroy |  | spatial_transform_ownership.rigid_stack_destroy |
 | scifort_spatial_transform_ownership | rotation_create |  |  | scifort_spatial_rotation_create |  | spatial_transform_ownership.rotation_create |
 | scifort_spatial_transform_ownership | rotation_destroy |  |  | scifort_spatial_rotation_destroy |  | spatial_transform_ownership.rotation_destroy |
+| scifort_spatial_transform_ownership | rotation_rng_create |  |  | scifort_spatial_rotation_rng_create |  | spatial_transform_ownership.rotation_rng_create |
+| scifort_spatial_transform_ownership | rotation_rng_destroy |  |  | scifort_spatial_rotation_rng_destroy |  | spatial_transform_ownership.rotation_rng_destroy |
 | scifort_spatial_transform_ownership | rotation_stack_create |  |  | scifort_spatial_rotation_stack_create |  | spatial_transform_ownership.rotation_stack_create |
 | scifort_spatial_transform_ownership | rotation_stack_destroy |  |  | scifort_spatial_rotation_stack_destroy |  | spatial_transform_ownership.rotation_stack_destroy |
 | scifort_special_ortho_group | special_ortho_group_rvs |  |  | scifort_special_ortho_group_rvs_f64 |  | special_ortho_group.rvs |
