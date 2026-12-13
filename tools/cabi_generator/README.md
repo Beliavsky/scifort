@@ -656,17 +656,28 @@ The usual C manifest configures dimensions and integer buffers, and the Python
 raw method accepts encoded integer arrays. Language conveniences may convert
 boolean masks in their consuming project's layer.
 
-Fixed-rank inputs require read-only, required assumed-shape arrays of rank 1
-through 15. The same policy also supports reviewed `rank_dispatch` members at
+Fixed-rank inputs require read-only assumed-shape arrays of rank 1 through 15;
+they may be required or optional. A present optional array is validated and
+decoded locally; an absent array remains absent in the native call. Configure
+the C manifest's ordinary `optional_arrays` presence flag for its integer
+transport. Python accepts `None` for absence. Empty present arrays retain
+presence. Optional-array copying remains restricted to numeric arrays and
+cannot be used to bypass logical decoding. Existing presence-branch limits
+still apply to calls with several independent optional arrays.
+
+The same policy also supports reviewed `rank_dispatch` members at
 ranks 0 through 15, including optional runtime-rank inputs listed in
 `rank_dispatch.optional_arrays`. Their flat integer transports are decoded into
 local logical targets and remapped to native ranks without `c_f_pointer`.
 Absent optional inputs remain absent and their shape vectors are ignored.
-Fixed-rank optional logical inputs, polymorphic inputs and argument aliases
-remain unsupported. Scalar logical mappings retain their existing contracts.
+Polymorphic inputs and argument aliases remain unsupported for logical-array
+conversion. Scalar logical mappings retain their existing contracts.
 `test_forward_logical_inputs.py` checks policy rejection, ranks 1/3/15 compilation,
 checked/optimized C11/C++11/Python clients, empty arrays, invalid encodings,
 protected complex outputs, layouts and concurrent calls.
+`test_forward_optional_logical_inputs.py` additionally checks absent/null and
+empty-present buffers, invalid presence flags, ranks 1/3/15, native shape
+failures and checked/optimized function/subroutine C11/C++11/Python clients.
 
 `test_forward_logical_rank_inputs.py` covers related-rank required/optional
 logical inputs at all ranks 0..15, empty extents, invalid encodings, protected

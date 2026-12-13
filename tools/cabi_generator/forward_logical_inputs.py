@@ -24,8 +24,9 @@ def prepare(entry,args,config):
                 and 'intent(in)' in arg['attributes']
                 and not set(arg['attributes'])-{'intent(in)','optional','contiguous','target'})
         else:
-            valid=(not arg['optional'] and not arg.get('assumed_rank')
-                and 1<=arg['rank']<=15 and set(arg['attributes'])=={'intent(in)'}
+            valid=(not arg.get('assumed_rank')
+                and 1<=arg['rank']<=15
+                and set(arg['attributes']) in ({'intent(in)'},{'intent(in)','optional'})
                 and arg['shape'].replace(' ','')==','.join(':' for _ in range(arg['rank'])))
         if arg['type']!='logical' or not valid:
             raise ValueError('logical conversion requires reviewed default logical input arrays')
