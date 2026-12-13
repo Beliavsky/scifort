@@ -1,3 +1,13 @@
+## 2026-12-12 - Generated coupled input-rank groups
+
+- Let reviewed logical/numeric input arrays share a rank independently of the
+  leading image, selecting it from any present member and preserving absence.
+- Validate present ranks before native calls; keep descriptors inside generated
+  Fortran helpers and retain existing independent-array behavior and artifacts.
+- Check all 256 image/group rank pairs, required/optional/empty inputs, protected
+  error outputs, string-vector integration and all 64 combinations of six
+  optional arrays in checked/optimized C11/C++11/Python clients.
+
 ## 2026-12-12 - Generated string-vector enum inputs
 
 - Decode reviewed integer enum vectors into native fixed/assumed-length string

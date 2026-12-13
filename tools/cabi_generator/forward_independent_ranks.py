@@ -5,12 +5,24 @@ import forward_dispatch
 
 def prepare(policy,args):
     rules=policy.get('independent_arrays',{})
-    if 'independent_arrays' not in policy:return {}
+    if 'independent_arrays' not in policy:
+        if 'coupled_arrays' in policy:raise ValueError('coupled_arrays requires one independent anchor')
+        return {}
     if (not isinstance(rules,dict) or len(rules)!=1
             or set(rules)-set(policy['arrays'])
             or next(iter(policy['arrays'])) in rules
             or set(rules)&(set(policy.get('rank_offsets',{}))|set(policy.get('fixed_ranks',{})))):
         raise ValueError('independent_arrays needs one nonleading array without fixed rank or offset')
+    coupled=policy.get('coupled_arrays',{})
+    if coupled and 'fb_group_rank' in policy['arrays'].values():
+        raise ValueError('fb_group_rank is reserved for the coupled dispatch implementation')
+    if ('coupled_arrays' in policy and (not isinstance(coupled,dict) or not 1<=len(coupled)<=3
+            or set(coupled)-set(policy['arrays']) or set(coupled)&set(rules)
+            or next(iter(policy['arrays'])) in coupled
+            or set(coupled)&(set(policy.get('rank_offsets',{}))|set(policy.get('fixed_ranks',{})))
+            or any(anchor!=next(iter(rules)) for anchor in coupled.values()))):
+        raise ValueError('coupled_arrays must select nonleading members of the single independent rank group')
+    rules=dict(rules,**{name:next(iter(rules.values())) for name in coupled})
     for name,rule in rules.items():
         arg=next(a for a in args if a['name']==name)
         if (not isinstance(rule,dict) or set(rule)!={'minimum_rank','maximum_rank'}
@@ -22,6 +34,8 @@ def prepare(policy,args):
                 or not arg['type'].startswith(('real','complex','integer','logical'))
                 or arg['type']=='logical' and 'intent(in)' not in arg['attributes']):
             raise ValueError('independent ranks require numeric arrays or logical inputs; optional members must be inputs')
+        if coupled and 'intent(in)' not in arg['attributes']:
+            raise ValueError('coupled rank groups currently require read-only inputs')
     return rules
 
 
@@ -36,6 +50,8 @@ def emit(policy,rules,base_rank,args,names,actuals,call):
 
 
 def helper(policy,rules,args,names,actuals,call,dtype,kind):
+    if policy.get('coupled_arrays'):
+        return coupled_helper(policy,rules,args,names,actuals,call,dtype,kind)
     name,rule=next(iter(rules.items()))
     shape=policy['arrays'][name]
     members=[n for n in policy['arrays'] if n not in rules]
@@ -66,4 +82,52 @@ def helper(policy,rules,args,names,actuals,call,dtype,kind):
                     (','+shape if rank else '')+')']
         selected=dict(actuals,**{n:n for n in members},**{name:'fb_'+name+'_'+str(rank)})
         lines+=forward_dispatch.branches(options,names,selected,call,indent='                ')
+    return lines+['            end select','        end subroutine fb_independent']
+
+
+def group_checks(policy,rules,args):
+    if not policy.get('coupled_arrays'):return []
+    native={a['name']:a for a in args}
+    lines=['        fb_group_rank=-1']
+    for name in rules:
+        block=['        if (fb_group_rank==-1) fb_group_rank='+variable(name),
+               '        if (fb_group_rank/='+variable(name)+') return']
+        if native[name]['optional']:
+            block=['        if (present('+name+')) then',*['    '+s for s in block],'        end if']
+        lines+=block
+    return lines
+
+
+def coupled_helper(policy,rules,args,names,actuals,call,dtype,kind):
+    """Factor the image rank from a shared rank selected by any present member."""
+    members=[n for n in policy['arrays'] if n not in rules]
+    native={a['name']:a for a in args}
+    lines=['        recursive subroutine fb_independent('+','.join(members)+')']
+    for n in members:
+        lines+=['            !! r_'+n+'=rank('+n+')=size('+policy['arrays'][n]+'); validated extents.']
+        arg=native[n]
+        lines+=['            '+dtype(arg,kind)+', contiguous, target, intent('+arg['intent']+')'+
+            (', optional' if arg['optional'] else '')+' :: '+n+'(..) !! shape ('+
+            policy['arrays'][n]+'(1),...,'+policy['arrays'][n]+'(r_'+n+')); native-rank view']
+    selected=dict(actuals,**{n:n for n in members})
+    options=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
+    lines+=['            select case (fb_group_rank)']
+    if all(native[n]['optional'] for n in rules):
+        lines+=['            case (-1)']
+        lines+=forward_dispatch.branches([n for n in options if n not in rules],
+            [n for n in names if n not in rules],selected,call,indent='                ')
+    rule=next(iter(rules.values()))
+    for rank in range(rule['minimum_rank'],rule['maximum_rank']+1):
+        lines+=['            case ('+str(rank)+')']
+        actual=dict(selected)
+        for n in rules:
+            shape=policy['arrays'][n];pointer='fb_'+n+'_'+str(rank)
+            if dtype(native[n],kind)=='logical':
+                bounds=','.join('1:'+shape+'('+str(i+1)+')' for i in range(rank))
+                storage=actuals.get(n,n)
+                line=pointer+('('+bounds+')' if rank else '')+' => '+storage+('' if rank else '(1)')
+            else:line='call c_f_pointer(fb_address_'+n+','+pointer+(','+shape if rank else '')+')'
+            lines+=['                '+('if (present('+n+')) ' if native[n]['optional'] else '')+line]
+            actual[n]=pointer
+        lines+=forward_dispatch.branches(options,names,actual,call,indent='                ')
     return lines+['            end select','        end subroutine fb_independent']

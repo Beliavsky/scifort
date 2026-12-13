@@ -247,6 +247,65 @@ bounded generated call counts and strict public-interface parsing/line spans.
 for optional independent logical and real inputs alongside a required logical
 input, plus absent inputs with deliberately invalid ignored shape vectors.
 
+### Coupled independently ranked inputs
+
+`coupled_arrays` can attach up to three additional input arrays to the single
+independent anchor. This is useful when a logical footprint and numeric stencil
+share one rank, while the image has another rank:
+
+```json
+"rank_dispatch": {
+  "arrays": {
+    "image": "image_shape",
+    "footprint": "footprint_shape",
+    "structure": "structure_shape"
+  },
+  "minimum_rank": 1,
+  "maximum_rank": 15,
+  "optional_arrays": ["footprint", "structure"],
+  "independent_arrays": {"footprint": {"minimum_rank": 1, "maximum_rank": 15}},
+  "coupled_arrays": {"structure": "footprint"}
+}
+```
+
+Every coupled mapping must point directly to the one anchor. All group members,
+including the anchor, must be read-only numeric inputs or reviewed logical
+inputs. Required and optional members are permitted. The first dispatch array,
+fixed-rank members, offset-ranked members, writable arrays, unknown names and
+cycles are rejected. Existing single-independent-array output support remains
+unchanged when `coupled_arrays` is absent.
+
+The anchor's interval applies to every member. Any present member can establish
+the group rank, including when the named anchor is absent. All other present
+members must have that rank. An entirely absent optional group is omitted from
+the native call. Absent shape vectors are ignored; present shapes, element
+counts and intervals are validated before view association or native calls.
+Empty extents and rank-zero scalars work when the reviewed interval permits
+them. Coupling enforces rank equality, not extent equality; native shape and
+mathematical restrictions still apply and must be documented separately.
+
+The generated helper selects the shared rank separately from the image rank.
+Native calls grow with the shared interval and bounded presence combinations,
+rather than the Cartesian product of both rank intervals. Descriptors stay
+inside Fortran. The existing `omit_internal_implementations` opt-in is required
+for every public wrapper containing this helper. Coupled dispatch allows up to
+six optional array arguments in total; the previous limit of four remains for
+other optional rank policies. Additional fixed-rank optional arrays, including
+decoded `character_array_inputs`, retain their individual presence semantics.
+
+`test_coupled_rank_dispatch` compiles checked/optimized C11/C++11/Python clients.
+It checks all 256 image/group rank pairs in 0..15, optional logical and real
+members, absent/empty inputs, required complex-input groups, invalid ranks and protected
+outputs, string transport integration, concurrency and all 64 presence
+combinations for six optional arrays. Generated native call counts are checked
+to remain factored. Source providers and numerical policies remain the consuming
+project's responsibility; this feature does not itself wrap a numerical API.
+
+```bat
+set PYTHONPATH=tools\cabi_generator;tools\cabi_generator\tests
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_coupled_rank_dispatch -v
+```
+
 ## Logical array inputs
 
 A forwarding entry can review a fixed-rank default-logical input with

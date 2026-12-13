@@ -214,7 +214,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     dispatch_independent={}
     assumed={a['name'] for a in args if a.get('assumed_rank')}
     if dispatch is not None:
-        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks','independent_arrays'}!={'arrays','minimum_rank','maximum_rank'}
+        if (not isinstance(dispatch,dict) or set(dispatch)-{'rank_offsets','optional_arrays','fixed_ranks','independent_arrays','coupled_arrays'}!={'arrays','minimum_rank','maximum_rank'}
                 or not isinstance(dispatch['arrays'],dict) or set(dispatch['arrays'])!=assumed or not assumed
                 or type(dispatch['minimum_rank']) is not int or type(dispatch['maximum_rank']) is not int
                 or not 0<=dispatch['minimum_rank']<=dispatch['maximum_rank']<=15 or 'ranks' in entry):
@@ -449,6 +449,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if dispatch:
         lines+=['        integer :: fb_rank']
         lines+=['        integer :: '+forward_independent_ranks.variable(n) for n in dispatch_independent]
+        if dispatch.get('coupled_arrays'):lines+=['        integer :: fb_group_rank']
         for a in args:
             if not a.get('runtime_array'):continue
             n=a['name'];typ=view_dtype(a,config['kind_name'])
@@ -478,6 +479,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 lines+=['        '+variable+'=-1','        if (present('+n+')) then',
                         *['    '+s for s in checks],'        end if']
             else:lines+=checks
+        lines+=forward_independent_ranks.group_checks(dispatch,dispatch_independent,args)
         for n,shape in dispatch['arrays'].items():
             shifted=('+'+str(offsets[n]) if offsets.get(n,0)>0 else str(offsets[n]) if offsets.get(n,0)<0 else '')
             expected=(forward_independent_ranks.variable(n) if n in dispatch_independent else
