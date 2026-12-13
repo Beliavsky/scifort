@@ -15776,6 +15776,18 @@ copied. Polynomial closed forms independently verify coordinate derivatives and
 the affine chain rule. See docs/nd_spline_c_api.md for ownership, resource limits
 and the intentional transactional-preparation difference from the native API.
 
+## Clustering and pairwise-distance optional forwarding
+
+The optional-forwarding guards in src/spatial_distance.f90 and
+src/cluster_hierarchy.f90 are original SciFort MIT control-flow changes.
+They omit absent weights or inconsistency/monotone arrays before constructing
+array-valued function calls. This retains the native Fortran absence/default
+contract and avoids null-descriptor reads reproduced locally with gfortran 17
+and runtime/integer checks. No distance formula, clustering update, stopping
+rule, imported implementation or third-party license is changed.
+The regressions check independent closed-form distances, weighted distances,
+and consistency of default and explicitly supplied clustering statistics.
+
 ## Multidimensional image-filter interfaces
 
 The seven ndimage filter forwarding recipes, C/Python policies and NumPy facade

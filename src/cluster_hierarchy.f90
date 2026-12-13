@@ -690,7 +690,11 @@ contains
         if (present(criterion)) rule = trim(criterion)
         select case(rule)
         case ('inconsistent')
-            labels = fcluster_inconsistent(z,threshold,code,depth,r)
+            if (present(r)) then
+                labels = fcluster_inconsistent(z,threshold,code,depth,r)
+            else
+                labels = fcluster_inconsistent(z,threshold,code,depth)
+            end if
         case ('distance')
             labels = fcluster_distance(z,threshold,code)
         case ('maxclust','maxclust_monocrit')
@@ -739,7 +743,11 @@ contains
         if (size(x,1) < 2 .or. size(x,2) < 1) return
         z = linkage(x,method=method,metric=metric,status=code)
         if (code /= cluster_success) return
-        labels = fcluster(z,threshold,criterion=criterion,depth=depth,r=r,status=code)
+        if (present(r)) then
+            labels = fcluster(z,threshold,criterion=criterion,depth=depth,r=r,status=code)
+        else
+            labels = fcluster(z,threshold,criterion=criterion,depth=depth,status=code)
+        end if
         if (present(status)) status = code
     end function fclusterdata_real
 
@@ -755,7 +763,22 @@ contains
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
 
-        labels = fcluster_real(z,real(threshold,dp),criterion,depth,r,monocrit,status)
+        ! Omit absent arrays before constructing an array-valued function call.
+        if (present(r)) then
+            if (present(monocrit)) then
+                labels = fcluster_real(z,real(threshold,dp),criterion,depth, &
+                    r=r,monocrit=monocrit,status=status)
+            else
+                labels = fcluster_real(z,real(threshold,dp),criterion,depth,r=r,status=status)
+            end if
+        else
+            if (present(monocrit)) then
+                labels = fcluster_real(z,real(threshold,dp),criterion,depth, &
+                    monocrit=monocrit,status=status)
+            else
+                labels = fcluster_real(z,real(threshold,dp),criterion,depth,status=status)
+            end if
+        end if
     end function fcluster_integer
 
     function fclusterdata_integer(x, threshold, criterion, metric, depth, method, r, status) result(labels)
@@ -771,7 +794,13 @@ contains
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
 
-        labels = fclusterdata_real(x,real(threshold,dp),criterion,metric,depth,method,r,status)
+        if (present(r)) then
+            labels = fclusterdata_real(x,real(threshold,dp),criterion,metric,depth,method, &
+                r=r,status=status)
+        else
+            labels = fclusterdata_real(x,real(threshold,dp),criterion,metric,depth,method, &
+                status=status)
+        end if
     end function fclusterdata_integer
 
     pure integer function find_root(parent, i) result(root)

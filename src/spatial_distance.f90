@@ -438,7 +438,12 @@ contains
         end if
         order = 2.0_dp
         if (present(p)) order = p
-        weights = prepare_weights(size(u),w)
+        ! Omit absent array actuals before constructing the array-function call.
+        if (present(w)) then
+            weights = prepare_weights(size(u),w)
+        else
+            weights = prepare_weights(size(u))
+        end if
         logarithm_base = 1.0_dp
         if (present(base)) logarithm_base = log(base)
         dist = distance_kernel(u,v,name,order,weights,variance,inv_cov,logarithm_base)
@@ -494,7 +499,11 @@ contains
                 if (.not. ok) goto 900
             end if
         end if
-        weights = prepare_weights(ndim,w)
+        if (present(w)) then
+            weights = prepare_weights(ndim,w)
+        else
+            weights = prepare_weights(ndim)
+        end if
         order = 2.0_dp
         if (present(p)) order = p
         logarithm_base = 1.0_dp
@@ -556,7 +565,11 @@ contains
                 if (.not. ok) goto 900
             end if
         end if
-        weights = prepare_weights(ndim,w)
+        if (present(w)) then
+            weights = prepare_weights(ndim,w)
+        else
+            weights = prepare_weights(ndim)
+        end if
         order = 2.0_dp
         if (present(p)) order = p
         logarithm_base = 1.0_dp

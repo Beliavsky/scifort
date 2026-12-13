@@ -1,3 +1,12 @@
+## 2026-12-13 - Preserve absence in array-valued convenience calls
+
+- Omit absent coordinate weights before point/pairwise/cross-distance calls to
+  the array-valued weight helper. Preserve metric defaults and supplied weights.
+- Omit absent inconsistency/monotone arrays through flat-clustering convenience
+  functions, preserving native defaults and numerical results.
+- Add regressions for both paths after reproducing null-descriptor reads with
+  gfortran 17 and integer/runtime checks. No metric or clustering formula changes.
+
 ## 2026-12-13 - Generated record arrays and external completion
 
 - Support scalar record results whose completion comes from a native status
