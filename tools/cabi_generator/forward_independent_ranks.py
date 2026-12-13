@@ -5,6 +5,11 @@ import forward_dispatch
 
 def prepare(policy,args):
     rules=policy.get('independent_arrays',{})
+    factor=policy.get('factor_presence',False)
+    if type(factor) is not bool:raise ValueError('factor_presence must be a boolean')
+    if factor and ('independent_arrays' not in policy or
+            any(n.startswith('fb_') for n in policy['arrays'].values())):
+        raise ValueError('factored presence requires an independent array and nonreserved shape names')
     if 'independent_arrays' not in policy:
         if 'coupled_arrays' in policy:raise ValueError('coupled_arrays requires one independent anchor')
         return {}
@@ -50,6 +55,8 @@ def emit(policy,rules,base_rank,args,names,actuals,call):
 
 
 def helper(policy,rules,args,names,actuals,call,dtype,kind):
+    if policy.get('factor_presence'):
+        return factored_helper(policy,rules,args,names,actuals,call,dtype,kind)
     if policy.get('coupled_arrays'):
         return coupled_helper(policy,rules,args,names,actuals,call,dtype,kind)
     name,rule=next(iter(rules.items()))
@@ -83,6 +90,55 @@ def helper(policy,rules,args,names,actuals,call,dtype,kind):
         selected=dict(actuals,**{n:n for n in members},**{name:'fb_'+name+'_'+str(rank)})
         lines+=forward_dispatch.branches(options,names,selected,call,indent='                ')
     return lines+['            end select','        end subroutine fb_independent']
+
+
+def runtime_declarations(policy,members,native,dtype,kind):
+    lines=[]
+    for n in members:
+        lines+=['            !! r_'+n+'=rank('+n+')=size('+policy['arrays'][n]+'); validated extents.']
+        arg=native[n]
+        lines+=['            '+dtype(arg,kind)+', contiguous, target, intent('+arg['intent']+')'+
+            (', optional' if arg['optional'] else '')+' :: '+n+'(..) !! shape ('+
+            policy['arrays'][n]+'(1),...,'+policy['arrays'][n]+'(r_'+n+')); native-rank view']
+    return lines
+
+
+def factored_helper(policy,rules,args,names,actuals,call,dtype,kind):
+    """Separate rank reconstruction from the native call's presence branches."""
+    native={a['name']:a for a in args}
+    members=[n for n in policy['arrays'] if n not in rules]
+    runtime=list(policy['arrays'])
+    options=[n for n in runtime if native[n]['optional']]
+    rank_variable='fb_group_rank' if policy.get('coupled_arrays') else variable(next(iter(rules)))
+    rule=next(iter(rules.values()))
+    lines=['        recursive subroutine fb_independent('+','.join(members)+')',
+        *runtime_declarations(policy,members,native,dtype,kind),
+        '            select case ('+rank_variable+')']
+    selected={n:n for n in members}
+    if all(native[n]['optional'] for n in rules):
+        lines+=['            case (-1)']
+        lines+=forward_dispatch.branches([n for n in options if n not in rules],members,selected,
+            'call fb_invoke_native(',indent='                ')
+    for rank in range(rule['minimum_rank'],rule['maximum_rank']+1):
+        lines+=['            case ('+str(rank)+')']
+        actual=dict(selected)
+        for n in rules:
+            shape=policy['arrays'][n];pointer='fb_'+n+'_'+str(rank)
+            if dtype(native[n],kind)=='logical':
+                bounds=','.join('1:'+shape+'('+str(i+1)+')' for i in range(rank))
+                storage=actuals.get(n,n)
+                code=pointer+('('+bounds+')' if rank else '')+' => '+storage+('' if rank else '(1)')
+            else:code='call c_f_pointer(fb_address_'+n+','+pointer+(','+shape if rank else '')+')'
+            lines+=['                '+('if (present('+n+')) ' if native[n]['optional'] else '')+code]
+            actual[n]=pointer
+        lines+=forward_dispatch.branches(options,runtime,actual,'call fb_invoke_native(',indent='                ')
+    lines+=['            end select','        end subroutine fb_independent',
+        '        recursive subroutine fb_invoke_native('+','.join(runtime)+')',
+        *runtime_declarations(policy,runtime,native,dtype,kind)]
+    selected=dict(actuals,**{n:n for n in runtime})
+    options=[a['name'] for a in args if a['name'] in names and a['optional'] and a['rank']]
+    lines+=forward_dispatch.branches(options,names,selected,call,indent='            ')
+    return lines+['        end subroutine fb_invoke_native']
 
 
 def group_checks(policy,rules,args):

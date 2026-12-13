@@ -398,6 +398,20 @@ vectors. This only controls policy acceptance; it does not change generated
 calls for an already accepted configuration. Additional optional arrays, including
 decoded `character_array_inputs`, retain their individual presence semantics.
 
+An independent-rank policy can additionally set `"factor_presence": true`.
+This separates rank reconstruction from native-call presence branches using a
+second private assumed-rank helper. It retains every configured rank and optional
+argument combination while avoiding a copy of the native presence branches for
+each independent rank. Public C declarations and buffer contracts are unchanged;
+all descriptors remain private to Fortran. The flag must be a Boolean and requires
+`independent_arrays`. Shape-vector names beginning with `fb_` are reserved in this
+mode. Leaving the flag absent or false preserves the previous generated source.
+
+`test_factored_presence` checks independent and coupled ranks, all 64 wide optional
+combinations, decoded logical inputs, protected outputs, and callbacks whose
+adapters are reached through the private helper. Compiled checks use checked and
+optimized Fortran with C11, C++11 and Python clients.
+
 `test_coupled_rank_dispatch` compiles checked/optimized C11/C++11/Python clients.
 It checks all 256 image/group rank pairs in 0..15, optional logical and real
 members, absent/empty inputs, required complex-input groups, invalid ranks and protected

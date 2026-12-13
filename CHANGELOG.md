@@ -1,3 +1,11 @@
+## 2026-12-12 - Factored independent-rank presence dispatch
+
+- Add an opt-in private helper that separates rank reconstruction from native
+  presence branches, retaining all configured ranks and argument combinations.
+- Preserve public C declarations and existing output when the option is absent.
+- Check independent/coupled ranks, wide optional combinations, logical decoding
+  and callback composition in checked and optimized compiled clients.
+
 ## 2026-12-12 - Reviewed optional-array ceilings
 
 - Allow an explicit `rank_dispatch.optional_array_limit` in 1..6 for wide
