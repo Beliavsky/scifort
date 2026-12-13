@@ -5930,3 +5930,9 @@ add 33 generated overloads to `api.ndimage`: labeled measurements and callbacks,
 object/value locations, binary morphology, labeling, distance/site transforms
 and watershed. Python converts coordinates and result containers while keeping
 the numerical operations in native providers.
+
+[Clustering interfaces](../../docs/cluster_c_api.md) add all 58 native overloads
+to `api.cluster.vq` and `api.cluster.hierarchy`: whitening, VQ, k-means, linkage,
+flat clusters, statistics, leaf ordering, validators and copied tree/dendrogram
+results. Count initialization uses explicit `api.rng(...)` streams. Python tree
+and VQ indices follow SciPy conventions while raw interfaces retain native IDs.

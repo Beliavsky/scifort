@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4224,
+    "array_adapters": 4282,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5532,
-    "python": 5416,
+    "exports": 5590,
+    "python": 5474,
     "scalar": 1192
   },
   "procedures": [
@@ -4754,6 +4754,354 @@
       "python": "chi.sf",
       "scalar": "scifort_chi_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_average_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "average_condensed",
+      "python": "cluster_hierarchy.average_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_average_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "average_observations",
+      "python": "cluster_hierarchy.average_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_centroid_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "centroid_condensed",
+      "python": "cluster_hierarchy.centroid_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_centroid_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "centroid_observations",
+      "python": "cluster_hierarchy.centroid_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_complete_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "complete_condensed",
+      "python": "cluster_hierarchy.complete_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_complete_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "complete_observations",
+      "python": "cluster_hierarchy.complete_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_cophenetic_correlation",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "cophenetic_correlation",
+      "python": "cluster_hierarchy.cophenetic_correlation"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_cophenetic_distances",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "cophenetic_distances",
+      "python": "cluster_hierarchy.cophenetic_distances"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_correspond",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "correspond",
+      "python": "cluster_hierarchy.correspond"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_cut_tree",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "cut_tree",
+      "python": "cluster_hierarchy.cut_tree"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_dendrogram",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "dendrogram",
+      "python": "cluster_hierarchy.dendrogram"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_distance",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_distance",
+      "python": "cluster_hierarchy.fcluster_distance"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_inconsistent",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_inconsistent",
+      "python": "cluster_hierarchy.fcluster_inconsistent"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_integer",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_integer",
+      "python": "cluster_hierarchy.fcluster_integer"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_maxclust",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_maxclust",
+      "python": "cluster_hierarchy.fcluster_maxclust"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_maxclust_monocrit",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_maxclust_monocrit",
+      "python": "cluster_hierarchy.fcluster_maxclust_monocrit"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_monocrit",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_monocrit",
+      "python": "cluster_hierarchy.fcluster_monocrit"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fcluster_real",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fcluster_real",
+      "python": "cluster_hierarchy.fcluster_real"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fclusterdata_integer",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fclusterdata_integer",
+      "python": "cluster_hierarchy.fclusterdata_integer"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_fclusterdata_real",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "fclusterdata_real",
+      "python": "cluster_hierarchy.fclusterdata_real"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_from_mlab_linkage",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "from_mlab_linkage",
+      "python": "cluster_hierarchy.from_mlab_linkage"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_inconsistent",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "inconsistent",
+      "python": "cluster_hierarchy.inconsistent"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_is_isomorphic",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "is_isomorphic",
+      "python": "cluster_hierarchy.is_isomorphic"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_is_monotonic",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "is_monotonic",
+      "python": "cluster_hierarchy.is_monotonic"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_is_valid_im",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "is_valid_im",
+      "python": "cluster_hierarchy.is_valid_im"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_is_valid_linkage",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "is_valid_linkage",
+      "python": "cluster_hierarchy.is_valid_linkage"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_leaders",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "leaders",
+      "python": "cluster_hierarchy.leaders"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_leaves_list",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "leaves_list",
+      "python": "cluster_hierarchy.leaves_list"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_linkage_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "linkage_condensed",
+      "python": "cluster_hierarchy.linkage_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_linkage_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "linkage_observations",
+      "python": "cluster_hierarchy.linkage_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_maxdists",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "maxdists",
+      "python": "cluster_hierarchy.maxdists"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_maxinconsts",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "maxinconsts",
+      "python": "cluster_hierarchy.maxinconsts"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_maxrstat",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "maxrstat",
+      "python": "cluster_hierarchy.maxrstat"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_median_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "median_condensed",
+      "python": "cluster_hierarchy.median_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_median_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "median_observations",
+      "python": "cluster_hierarchy.median_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_num_obs_linkage",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "num_obs_linkage",
+      "python": "cluster_hierarchy.num_obs_linkage"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_optimal_leaf_ordering_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "optimal_leaf_ordering_condensed",
+      "python": "cluster_hierarchy.optimal_leaf_ordering_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_optimal_leaf_ordering_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "optimal_leaf_ordering_observations",
+      "python": "cluster_hierarchy.optimal_leaf_ordering_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_single_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "single_condensed",
+      "python": "cluster_hierarchy.single_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_single_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "single_observations",
+      "python": "cluster_hierarchy.single_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_to_mlab_linkage",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "to_mlab_linkage",
+      "python": "cluster_hierarchy.to_mlab_linkage"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_to_tree",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "to_tree",
+      "python": "cluster_hierarchy.to_tree"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_ward_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "ward_condensed",
+      "python": "cluster_hierarchy.ward_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_ward_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "ward_observations",
+      "python": "cluster_hierarchy.ward_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_weighted_condensed",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "weighted_condensed",
+      "python": "cluster_hierarchy.weighted_condensed"
+    },
+    {
+      "array_adapter": "scifort_cluster_hierarchy_weighted_observations",
+      "module": "scifort_cluster_hierarchy_bridge",
+      "procedure": "weighted_observations",
+      "python": "cluster_hierarchy.weighted_observations"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans2_count",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans2_count",
+      "python": "cluster_vq.kmeans2_count"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans2_matrix",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans2_matrix",
+      "python": "cluster_vq.kmeans2_matrix"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans2_vector_count",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans2_vector_count",
+      "python": "cluster_vq.kmeans2_vector_count"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans2_vector_initial",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans2_vector_initial",
+      "python": "cluster_vq.kmeans2_vector_initial"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans_count",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans_count",
+      "python": "cluster_vq.kmeans_count"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans_matrix",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans_matrix",
+      "python": "cluster_vq.kmeans_matrix"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans_vector_count",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans_vector_count",
+      "python": "cluster_vq.kmeans_vector_count"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_kmeans_vector_initial",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "kmeans_vector_initial",
+      "python": "cluster_vq.kmeans_vector_initial"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_vq_matrix",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "vq_matrix",
+      "python": "cluster_vq.vq_matrix"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_vq_vector",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "vq_vector",
+      "python": "cluster_vq.vq_vector"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_whiten_matrix",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "whiten_matrix",
+      "python": "cluster_vq.whiten_matrix"
+    },
+    {
+      "array_adapter": "scifort_cluster_vq_whiten_vector",
+      "module": "scifort_cluster_vq_bridge",
+      "procedure": "whiten_vector",
+      "python": "cluster_vq.whiten_vector"
     },
     {
       "array_adapter": "scifort_complex_assoc_legendre_p_f64",

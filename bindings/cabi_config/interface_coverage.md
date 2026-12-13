@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5532 |
+| exports | 5590 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4224 |
+| array_adapters | 4282 |
 | elementwise | 1192 |
-| python | 5416 |
+| python | 5474 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -712,6 +712,64 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_chi_probability_bridge | chi_pdf | scifort_chi_pdf_f64 | scifort_chi_pdf_vec_f64 |  | scifort_chi_pdf_elementwise_f64 | chi.pdf |
 | scifort_chi_probability_bridge | chi_ppf | scifort_chi_ppf_f64 | scifort_chi_ppf_vec_f64 |  | scifort_chi_ppf_elementwise_f64 | chi.ppf |
 | scifort_chi_probability_bridge | chi_sf | scifort_chi_sf_f64 | scifort_chi_sf_vec_f64 |  | scifort_chi_sf_elementwise_f64 | chi.sf |
+| scifort_cluster_hierarchy_bridge | average_condensed |  |  | scifort_cluster_hierarchy_average_condensed |  | cluster_hierarchy.average_condensed |
+| scifort_cluster_hierarchy_bridge | average_observations |  |  | scifort_cluster_hierarchy_average_observations |  | cluster_hierarchy.average_observations |
+| scifort_cluster_hierarchy_bridge | centroid_condensed |  |  | scifort_cluster_hierarchy_centroid_condensed |  | cluster_hierarchy.centroid_condensed |
+| scifort_cluster_hierarchy_bridge | centroid_observations |  |  | scifort_cluster_hierarchy_centroid_observations |  | cluster_hierarchy.centroid_observations |
+| scifort_cluster_hierarchy_bridge | complete_condensed |  |  | scifort_cluster_hierarchy_complete_condensed |  | cluster_hierarchy.complete_condensed |
+| scifort_cluster_hierarchy_bridge | complete_observations |  |  | scifort_cluster_hierarchy_complete_observations |  | cluster_hierarchy.complete_observations |
+| scifort_cluster_hierarchy_bridge | cophenetic_correlation |  |  | scifort_cluster_hierarchy_cophenetic_correlation |  | cluster_hierarchy.cophenetic_correlation |
+| scifort_cluster_hierarchy_bridge | cophenetic_distances |  |  | scifort_cluster_hierarchy_cophenetic_distances |  | cluster_hierarchy.cophenetic_distances |
+| scifort_cluster_hierarchy_bridge | correspond |  |  | scifort_cluster_hierarchy_correspond |  | cluster_hierarchy.correspond |
+| scifort_cluster_hierarchy_bridge | cut_tree |  |  | scifort_cluster_hierarchy_cut_tree |  | cluster_hierarchy.cut_tree |
+| scifort_cluster_hierarchy_bridge | dendrogram |  |  | scifort_cluster_hierarchy_dendrogram |  | cluster_hierarchy.dendrogram |
+| scifort_cluster_hierarchy_bridge | fcluster_distance |  |  | scifort_cluster_hierarchy_fcluster_distance |  | cluster_hierarchy.fcluster_distance |
+| scifort_cluster_hierarchy_bridge | fcluster_inconsistent |  |  | scifort_cluster_hierarchy_fcluster_inconsistent |  | cluster_hierarchy.fcluster_inconsistent |
+| scifort_cluster_hierarchy_bridge | fcluster_integer |  |  | scifort_cluster_hierarchy_fcluster_integer |  | cluster_hierarchy.fcluster_integer |
+| scifort_cluster_hierarchy_bridge | fcluster_maxclust |  |  | scifort_cluster_hierarchy_fcluster_maxclust |  | cluster_hierarchy.fcluster_maxclust |
+| scifort_cluster_hierarchy_bridge | fcluster_maxclust_monocrit |  |  | scifort_cluster_hierarchy_fcluster_maxclust_monocrit |  | cluster_hierarchy.fcluster_maxclust_monocrit |
+| scifort_cluster_hierarchy_bridge | fcluster_monocrit |  |  | scifort_cluster_hierarchy_fcluster_monocrit |  | cluster_hierarchy.fcluster_monocrit |
+| scifort_cluster_hierarchy_bridge | fcluster_real |  |  | scifort_cluster_hierarchy_fcluster_real |  | cluster_hierarchy.fcluster_real |
+| scifort_cluster_hierarchy_bridge | fclusterdata_integer |  |  | scifort_cluster_hierarchy_fclusterdata_integer |  | cluster_hierarchy.fclusterdata_integer |
+| scifort_cluster_hierarchy_bridge | fclusterdata_real |  |  | scifort_cluster_hierarchy_fclusterdata_real |  | cluster_hierarchy.fclusterdata_real |
+| scifort_cluster_hierarchy_bridge | from_mlab_linkage |  |  | scifort_cluster_hierarchy_from_mlab_linkage |  | cluster_hierarchy.from_mlab_linkage |
+| scifort_cluster_hierarchy_bridge | inconsistent |  |  | scifort_cluster_hierarchy_inconsistent |  | cluster_hierarchy.inconsistent |
+| scifort_cluster_hierarchy_bridge | is_isomorphic |  |  | scifort_cluster_hierarchy_is_isomorphic |  | cluster_hierarchy.is_isomorphic |
+| scifort_cluster_hierarchy_bridge | is_monotonic |  |  | scifort_cluster_hierarchy_is_monotonic |  | cluster_hierarchy.is_monotonic |
+| scifort_cluster_hierarchy_bridge | is_valid_im |  |  | scifort_cluster_hierarchy_is_valid_im |  | cluster_hierarchy.is_valid_im |
+| scifort_cluster_hierarchy_bridge | is_valid_linkage |  |  | scifort_cluster_hierarchy_is_valid_linkage |  | cluster_hierarchy.is_valid_linkage |
+| scifort_cluster_hierarchy_bridge | leaders |  |  | scifort_cluster_hierarchy_leaders |  | cluster_hierarchy.leaders |
+| scifort_cluster_hierarchy_bridge | leaves_list |  |  | scifort_cluster_hierarchy_leaves_list |  | cluster_hierarchy.leaves_list |
+| scifort_cluster_hierarchy_bridge | linkage_condensed |  |  | scifort_cluster_hierarchy_linkage_condensed |  | cluster_hierarchy.linkage_condensed |
+| scifort_cluster_hierarchy_bridge | linkage_observations |  |  | scifort_cluster_hierarchy_linkage_observations |  | cluster_hierarchy.linkage_observations |
+| scifort_cluster_hierarchy_bridge | maxdists |  |  | scifort_cluster_hierarchy_maxdists |  | cluster_hierarchy.maxdists |
+| scifort_cluster_hierarchy_bridge | maxinconsts |  |  | scifort_cluster_hierarchy_maxinconsts |  | cluster_hierarchy.maxinconsts |
+| scifort_cluster_hierarchy_bridge | maxrstat |  |  | scifort_cluster_hierarchy_maxrstat |  | cluster_hierarchy.maxrstat |
+| scifort_cluster_hierarchy_bridge | median_condensed |  |  | scifort_cluster_hierarchy_median_condensed |  | cluster_hierarchy.median_condensed |
+| scifort_cluster_hierarchy_bridge | median_observations |  |  | scifort_cluster_hierarchy_median_observations |  | cluster_hierarchy.median_observations |
+| scifort_cluster_hierarchy_bridge | num_obs_linkage |  |  | scifort_cluster_hierarchy_num_obs_linkage |  | cluster_hierarchy.num_obs_linkage |
+| scifort_cluster_hierarchy_bridge | optimal_leaf_ordering_condensed |  |  | scifort_cluster_hierarchy_optimal_leaf_ordering_condensed |  | cluster_hierarchy.optimal_leaf_ordering_condensed |
+| scifort_cluster_hierarchy_bridge | optimal_leaf_ordering_observations |  |  | scifort_cluster_hierarchy_optimal_leaf_ordering_observations |  | cluster_hierarchy.optimal_leaf_ordering_observations |
+| scifort_cluster_hierarchy_bridge | single_condensed |  |  | scifort_cluster_hierarchy_single_condensed |  | cluster_hierarchy.single_condensed |
+| scifort_cluster_hierarchy_bridge | single_observations |  |  | scifort_cluster_hierarchy_single_observations |  | cluster_hierarchy.single_observations |
+| scifort_cluster_hierarchy_bridge | to_mlab_linkage |  |  | scifort_cluster_hierarchy_to_mlab_linkage |  | cluster_hierarchy.to_mlab_linkage |
+| scifort_cluster_hierarchy_bridge | to_tree |  |  | scifort_cluster_hierarchy_to_tree |  | cluster_hierarchy.to_tree |
+| scifort_cluster_hierarchy_bridge | ward_condensed |  |  | scifort_cluster_hierarchy_ward_condensed |  | cluster_hierarchy.ward_condensed |
+| scifort_cluster_hierarchy_bridge | ward_observations |  |  | scifort_cluster_hierarchy_ward_observations |  | cluster_hierarchy.ward_observations |
+| scifort_cluster_hierarchy_bridge | weighted_condensed |  |  | scifort_cluster_hierarchy_weighted_condensed |  | cluster_hierarchy.weighted_condensed |
+| scifort_cluster_hierarchy_bridge | weighted_observations |  |  | scifort_cluster_hierarchy_weighted_observations |  | cluster_hierarchy.weighted_observations |
+| scifort_cluster_vq_bridge | kmeans2_count |  |  | scifort_cluster_vq_kmeans2_count |  | cluster_vq.kmeans2_count |
+| scifort_cluster_vq_bridge | kmeans2_matrix |  |  | scifort_cluster_vq_kmeans2_matrix |  | cluster_vq.kmeans2_matrix |
+| scifort_cluster_vq_bridge | kmeans2_vector_count |  |  | scifort_cluster_vq_kmeans2_vector_count |  | cluster_vq.kmeans2_vector_count |
+| scifort_cluster_vq_bridge | kmeans2_vector_initial |  |  | scifort_cluster_vq_kmeans2_vector_initial |  | cluster_vq.kmeans2_vector_initial |
+| scifort_cluster_vq_bridge | kmeans_count |  |  | scifort_cluster_vq_kmeans_count |  | cluster_vq.kmeans_count |
+| scifort_cluster_vq_bridge | kmeans_matrix |  |  | scifort_cluster_vq_kmeans_matrix |  | cluster_vq.kmeans_matrix |
+| scifort_cluster_vq_bridge | kmeans_vector_count |  |  | scifort_cluster_vq_kmeans_vector_count |  | cluster_vq.kmeans_vector_count |
+| scifort_cluster_vq_bridge | kmeans_vector_initial |  |  | scifort_cluster_vq_kmeans_vector_initial |  | cluster_vq.kmeans_vector_initial |
+| scifort_cluster_vq_bridge | vq_matrix |  |  | scifort_cluster_vq_vq_matrix |  | cluster_vq.vq_matrix |
+| scifort_cluster_vq_bridge | vq_vector |  |  | scifort_cluster_vq_vq_vector |  | cluster_vq.vq_vector |
+| scifort_cluster_vq_bridge | whiten_matrix |  |  | scifort_cluster_vq_whiten_matrix |  | cluster_vq.whiten_matrix |
+| scifort_cluster_vq_bridge | whiten_vector |  |  | scifort_cluster_vq_whiten_vector |  | cluster_vq.whiten_vector |
 | scifort_complex_associated_legendre_values_bridge | values_assoc_legendre_p |  |  | scifort_complex_assoc_legendre_p_f64 |  | complex_associated_legendre_values.assoc_legendre_p |
 | scifort_complex_associated_legendre_values_bridge | values_assoc_legendre_p_all |  |  | scifort_complex_assoc_legendre_p_all_f64 |  | complex_associated_legendre_values.assoc_legendre_p_all |
 | scifort_complex_associated_legendre_values_bridge | values_assoc_legendre_p_derivatives |  |  | scifort_complex_assoc_legendre_p_derivatives_f64 |  | complex_associated_legendre_values.assoc_legendre_p_derivatives |

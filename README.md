@@ -205,6 +205,8 @@ integration, signal processing and other numerical modules, including
 and [image measurements, morphology and distance transforms](docs/ndimage_c_api.md).
 [Image-filter interfaces](docs/ndimage_filters_c_api.md) cover Gaussian,
 neighborhood, Fourier and grayscale filters, including Python callbacks.
+[Clustering interfaces](docs/cluster_c_api.md) cover whitening, VQ, k-means and
+hierarchical clustering, including explicit RNG streams and copied tree results.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

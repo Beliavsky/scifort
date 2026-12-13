@@ -36062,6 +36062,239 @@
           "n_axes1": 0
         }
       }
+    },
+    "cluster_vq": {
+      "manifests": [
+        "bindings/cabi_config/cluster_vq.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "kmeans2_count": {
+          "n_centroids1": 0,
+          "n_centroids2": 0,
+          "n_labels1": 0
+        },
+        "kmeans2_matrix": {
+          "n_centroids1": 0,
+          "n_centroids2": 0,
+          "n_labels1": 0
+        },
+        "kmeans2_vector_count": {
+          "n_centroids1": 0,
+          "n_labels1": 0
+        },
+        "kmeans2_vector_initial": {
+          "n_centroids1": 0,
+          "n_labels1": 0
+        },
+        "kmeans_count": {
+          "n_centroids1": 0,
+          "n_centroids2": 0
+        },
+        "kmeans_matrix": {
+          "n_centroids1": 0,
+          "n_centroids2": 0
+        },
+        "kmeans_vector_count": {
+          "n_centroids1": 0
+        },
+        "kmeans_vector_initial": {
+          "n_centroids1": 0
+        },
+        "vq_matrix": {
+          "n_labels1": 0,
+          "n_distances1": 0
+        },
+        "vq_vector": {
+          "n_labels1": 0,
+          "n_distances1": 0
+        }
+      }
+    },
+    "cluster_hierarchy": {
+      "manifests": [
+        "bindings/cabi_config/cluster_hierarchy.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "average_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "average_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "centroid_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "centroid_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "complete_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "complete_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "cophenetic_distances": {
+          "n_values1": 0
+        },
+        "cut_tree": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "dendrogram": {
+          "n_leaves1": 0,
+          "n_icoord1": 0,
+          "n_icoord2": 0,
+          "n_dcoord1": 0,
+          "n_dcoord2": 0
+        },
+        "fcluster_distance": {
+          "n_values1": 0
+        },
+        "fcluster_inconsistent": {
+          "n_values1": 0
+        },
+        "fcluster_integer": {
+          "n_values1": 0
+        },
+        "fcluster_maxclust": {
+          "n_values1": 0
+        },
+        "fcluster_maxclust_monocrit": {
+          "n_values1": 0
+        },
+        "fcluster_monocrit": {
+          "n_values1": 0
+        },
+        "fcluster_real": {
+          "n_values1": 0
+        },
+        "fclusterdata_integer": {
+          "n_values1": 0
+        },
+        "fclusterdata_real": {
+          "n_values1": 0
+        },
+        "from_mlab_linkage": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "inconsistent": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "leaders": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "leaves_list": {
+          "n_values1": 0
+        },
+        "linkage_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "linkage_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "maxdists": {
+          "n_values1": 0
+        },
+        "maxinconsts": {
+          "n_values1": 0
+        },
+        "maxrstat": {
+          "n_values1": 0
+        },
+        "median_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "median_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "optimal_leaf_ordering_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "optimal_leaf_ordering_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "single_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "single_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "to_mlab_linkage": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "to_tree": {
+          "n_id1": 0,
+          "n_left1": 0,
+          "n_right1": 0,
+          "n_parent1": 0,
+          "n_count1": 0,
+          "n_distance1": 0
+        },
+        "ward_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "ward_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "weighted_condensed": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "weighted_observations": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "cut_tree": {
+          "n_n_clusters1": 0,
+          "n_height1": 0
+        },
+        "fcluster_inconsistent": {
+          "n_r1": 0,
+          "n_r2": 0
+        },
+        "fcluster_integer": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_monocrit1": 0
+        },
+        "fcluster_real": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_monocrit1": 0
+        },
+        "fclusterdata_integer": {
+          "n_r1": 0,
+          "n_r2": 0
+        },
+        "fclusterdata_real": {
+          "n_r1": 0,
+          "n_r2": 0
+        }
+      }
     }
   },
   "reduction_facades": {

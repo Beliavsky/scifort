@@ -1,0 +1,2771 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/cluster_hierarchy_bridge.f90",
+  "module": "scifort_cluster_hierarchy_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_cluster_hierarchy",
+  "header_guard": "SCIFORT_GENERATED_CLUSTER_HIERARCHY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "average_condensed": {
+      "symbol": "scifort_cluster_hierarchy_average_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native average_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "average_observations": {
+      "symbol": "scifort_cluster_hierarchy_average_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native average_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "centroid_condensed": {
+      "symbol": "scifort_cluster_hierarchy_centroid_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native centroid_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "centroid_observations": {
+      "symbol": "scifort_cluster_hierarchy_centroid_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native centroid_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "complete_condensed": {
+      "symbol": "scifort_cluster_hierarchy_complete_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native complete_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "complete_observations": {
+      "symbol": "scifort_cluster_hierarchy_complete_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native complete_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "cophenetic_correlation": {
+      "symbol": "scifort_cluster_hierarchy_cophenetic_correlation",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cophenetic_correlation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "y": "Original condensed pairwise distances, length n*(n-1)/2.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "cophenetic_distances": {
+      "symbol": "scifort_cluster_hierarchy_cophenetic_distances",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cophenetic_distances.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "correspond": {
+      "symbol": "scifort_cluster_hierarchy_correspond",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native correspond.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage matrix.",
+        "y": "Condensed pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cut_tree": {
+      "symbol": "scifort_cluster_hierarchy_cut_tree",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_n_clusters1",
+          "minimum": 0
+        },
+        {
+          "name": "n_height1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "n_clusters": [
+          "n_n_clusters1"
+        ],
+        "height": [
+          "n_height1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native cut_tree.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "n_clusters": "Requested counts from 1 through n.",
+        "height": "Merge heights, only for monotone linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_n_clusters": "zero absent; one present",
+        "has_height": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "n_clusters": "has_n_clusters",
+        "height": "has_height"
+      }
+    },
+    "dendrogram": {
+      "symbol": "scifort_cluster_hierarchy_dendrogram",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_leaves1",
+          "minimum": 0
+        },
+        {
+          "name": "n_icoord1",
+          "minimum": 0
+        },
+        {
+          "name": "n_icoord2",
+          "minimum": 0
+        },
+        {
+          "name": "n_dcoord1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dcoord2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "leaves": [
+          "n_leaves1"
+        ],
+        "icoord": [
+          "n_icoord1",
+          "n_icoord2"
+        ],
+        "dcoord": [
+          "n_dcoord1",
+          "n_dcoord2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native dendrogram.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "count_sort": "'none', 'ascending', or 'descending'.",
+        "distance_sort": "'none', 'ascending', or 'descending'.",
+        "leaves": "native leaves component",
+        "used_leaves1": "returned component extent",
+        "icoord": "native icoord component",
+        "used_icoord1": "returned component extent",
+        "used_icoord2": "returned component extent",
+        "dcoord": "native dcoord component",
+        "used_dcoord1": "returned component extent",
+        "used_dcoord2": "returned component extent",
+        "has_count_sort": "zero absent; one present",
+        "has_distance_sort": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "count_sort": "has_count_sort",
+        "distance_sort": "has_distance_sort"
+      },
+      "character_inputs": {
+        "count_sort": {
+          "none": 0,
+          "ascending": 1,
+          "descending": 2
+        },
+        "distance_sort": {
+          "none": 0,
+          "ascending": 1,
+          "descending": 2
+        }
+      }
+    },
+    "fcluster_distance": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_distance",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_distance.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "threshold": "Maximum monotone linkage height.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "fcluster_inconsistent": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_inconsistent",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_inconsistent.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "threshold": "Maximum inconsistency coefficient.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "depth": "Inconsistency depth; default 2.",
+        "r": "Optional precomputed inconsistency matrix.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_depth": "zero absent; one present",
+        "has_r": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "depth": "has_depth"
+      },
+      "optional_arrays": {
+        "r": "has_r"
+      }
+    },
+    "fcluster_integer": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_integer",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_monocrit1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "monocrit": [
+          "n_monocrit1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_integer.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "threshold": "Cutoff or requested maximum number of clusters.",
+        "criterion": "Cut rule, default inconsistent.",
+        "depth": "Inconsistency depth, default 2.",
+        "r": "Optional precomputed inconsistency matrix.",
+        "monocrit": "Monotone per-node criterion.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_criterion": "zero absent; one present",
+        "has_depth": "zero absent; one present",
+        "has_r": "zero absent; one present",
+        "has_monocrit": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "depth": "has_depth"
+      },
+      "optional_arrays": {
+        "r": "has_r",
+        "monocrit": "has_monocrit"
+      },
+      "character_inputs": {
+        "criterion": {
+          "inconsistent": 0,
+          "distance": 1,
+          "maxclust": 2,
+          "monocrit": 3,
+          "maxclust_monocrit": 4
+        }
+      }
+    },
+    "fcluster_maxclust": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_maxclust",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_maxclust.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "max_clusters": "Target maximum number of flat clusters >=1.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "fcluster_maxclust_monocrit": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_maxclust_monocrit",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_criterion1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "criterion": [
+          "n_criterion1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_maxclust_monocrit.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "criterion": "Monotone per-merge criterion, length n-1.",
+        "max_clusters": "Maximum number of clusters, >= 1.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "fcluster_monocrit": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_monocrit",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_criterion1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "criterion": [
+          "n_criterion1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_monocrit.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "criterion": "Monotone per-merge criterion, length n-1.",
+        "threshold": "Cut criterion; merge if <= threshold.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "fcluster_real": {
+      "symbol": "scifort_cluster_hierarchy_fcluster_real",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_monocrit1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "monocrit": [
+          "n_monocrit1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fcluster_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "threshold": "Distance/statistic cutoff or maximum cluster count.",
+        "criterion": "Cut rule, default 'inconsistent'.",
+        "depth": "Inconsistency depth, default 2.",
+        "r": "Optional inconsistency statistics.",
+        "monocrit": "Monotone node criterion for monocrit rules.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_criterion": "zero absent; one present",
+        "has_depth": "zero absent; one present",
+        "has_r": "zero absent; one present",
+        "has_monocrit": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "depth": "has_depth"
+      },
+      "optional_arrays": {
+        "r": "has_r",
+        "monocrit": "has_monocrit"
+      },
+      "character_inputs": {
+        "criterion": {
+          "inconsistent": 0,
+          "distance": 1,
+          "maxclust": 2,
+          "monocrit": 3,
+          "maxclust_monocrit": 4
+        }
+      }
+    },
+    "fclusterdata_integer": {
+      "symbol": "scifort_cluster_hierarchy_fclusterdata_integer",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fclusterdata_integer.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observation matrix.",
+        "threshold": "Cutoff or maximum number of clusters.",
+        "criterion": "Cut rule, default inconsistent.",
+        "metric": "Pairwise metric, default euclidean.",
+        "depth": "Inconsistency depth, default 2.",
+        "method": "Linkage rule, default single.",
+        "r": "Optional precomputed inconsistency matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_criterion": "zero absent; one present",
+        "has_metric": "zero absent; one present",
+        "has_depth": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_r": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "metric": "has_metric",
+        "depth": "has_depth",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "r": "has_r"
+      },
+      "character_inputs": {
+        "criterion": {
+          "inconsistent": 0,
+          "distance": 1,
+          "maxclust": 2,
+          "monocrit": 3,
+          "maxclust_monocrit": 4
+        },
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        },
+        "method": {
+          "single": 0,
+          "complete": 1,
+          "average": 2,
+          "weighted": 3,
+          "centroid": 4,
+          "median": 5,
+          "ward": 6
+        }
+      }
+    },
+    "fclusterdata_real": {
+      "symbol": "scifort_cluster_hierarchy_fclusterdata_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native fclusterdata_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observation rows, n>=2.",
+        "threshold": "Cut threshold or requested max cluster count.",
+        "criterion": "Cut rule, default inconsistent.",
+        "metric": "Pairwise metric, default euclidean.",
+        "depth": "Inconsistency depth, default 2.",
+        "method": "Linkage rule, default single.",
+        "r": "Precomputed inconsistency matrix for this linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_criterion": "zero absent; one present",
+        "has_metric": "zero absent; one present",
+        "has_depth": "zero absent; one present",
+        "has_method": "zero absent; one present",
+        "has_r": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "metric": "has_metric",
+        "depth": "has_depth",
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "r": "has_r"
+      },
+      "character_inputs": {
+        "criterion": {
+          "inconsistent": 0,
+          "distance": 1,
+          "maxclust": 2,
+          "monocrit": 3,
+          "maxclust_monocrit": 4
+        },
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        },
+        "method": {
+          "single": 0,
+          "complete": 1,
+          "average": 2,
+          "weighted": 3,
+          "centroid": 4,
+          "median": 5,
+          "ward": 6
+        }
+      }
+    },
+    "from_mlab_linkage": {
+      "symbol": "scifort_cluster_hierarchy_from_mlab_linkage",
+      "dimensions": [
+        {
+          "name": "n_mlab1",
+          "minimum": 0
+        },
+        {
+          "name": "n_mlab2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mlab": [
+          "n_mlab1",
+          "n_mlab2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native from_mlab_linkage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "mlab": "MATLAB linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "inconsistent": {
+      "symbol": "scifort_cluster_hierarchy_inconsistent",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native inconsistent.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage.",
+        "depth": "Levels including current merge; default 2, >= 0.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_depth": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "depth": "has_depth"
+      }
+    },
+    "is_isomorphic": {
+      "symbol": "scifort_cluster_hierarchy_is_isomorphic",
+      "dimensions": [
+        {
+          "name": "n_labels11",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels21",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "labels1": [
+          "n_labels11"
+        ],
+        "labels2": [
+          "n_labels21"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native is_isomorphic.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "labels1": "First flat-cluster assignment.",
+        "labels2": "Second flat-cluster assignment.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "is_monotonic": {
+      "symbol": "scifort_cluster_hierarchy_is_monotonic",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native is_monotonic.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "is_valid_im": {
+      "symbol": "scifort_cluster_hierarchy_is_valid_im",
+      "dimensions": [
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native is_valid_im.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "r": "Inconsistency statistics.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "is_valid_linkage": {
+      "symbol": "scifort_cluster_hierarchy_is_valid_linkage",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native is_valid_linkage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result"
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "leaders": {
+      "symbol": "scifort_cluster_hierarchy_leaders",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native leaders.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "labels": "One integer cluster label per leaf.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "leaves_list": {
+      "symbol": "scifort_cluster_hierarchy_leaves_list",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native leaves_list.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "linkage_condensed": {
+      "symbol": "scifort_cluster_hierarchy_linkage_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native linkage_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "SciPy condensed pairwise distances, n*(n-1)/2.",
+        "method": "Linkage rule; default single.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Minimize adjacent-leaf distances; default false.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_method": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "single": 0,
+          "complete": 1,
+          "average": 2,
+          "weighted": 3,
+          "centroid": 4,
+          "median": 5,
+          "ward": 6
+        }
+      }
+    },
+    "linkage_observations": {
+      "symbol": "scifort_cluster_hierarchy_linkage_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native linkage_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations by rows.",
+        "method": "Linkage rule; default single.",
+        "metric": "Pairwise metric; default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Minimize adjacent-leaf distances; default false.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_method": "zero absent; one present",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "single": 0,
+          "complete": 1,
+          "average": 2,
+          "weighted": 3,
+          "centroid": 4,
+          "median": 5,
+          "ward": 6
+        },
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "maxdists": {
+      "symbol": "scifort_cluster_hierarchy_maxdists",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native maxdists.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "maxinconsts": {
+      "symbol": "scifort_cluster_hierarchy_maxinconsts",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native maxinconsts.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "r": "Inconsistency statistics from inconsistent().",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "maxrstat": {
+      "symbol": "scifort_cluster_hierarchy_maxrstat",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native maxrstat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "r": "Per-node statistics.",
+        "column": "One-based column of r, from 1 through 4.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "median_condensed": {
+      "symbol": "scifort_cluster_hierarchy_median_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native median_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "median_observations": {
+      "symbol": "scifort_cluster_hierarchy_median_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native median_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "num_obs_linkage": {
+      "symbol": "scifort_cluster_hierarchy_num_obs_linkage",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native num_obs_linkage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "optimal_leaf_ordering_condensed": {
+      "symbol": "scifort_cluster_hierarchy_optimal_leaf_ordering_condensed",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native optimal_leaf_ordering_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage.",
+        "y": "Original condensed pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "optimal_leaf_ordering_observations": {
+      "symbol": "scifort_cluster_hierarchy_optimal_leaf_ordering_observations",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native optimal_leaf_ordering_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "One-based linkage.",
+        "x": "Observation rows.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "metric": "Distance name; default euclidean.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric"
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "single_condensed": {
+      "symbol": "scifort_cluster_hierarchy_single_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native single_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "single_observations": {
+      "symbol": "scifort_cluster_hierarchy_single_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native single_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "to_mlab_linkage": {
+      "symbol": "scifort_cluster_hierarchy_to_mlab_linkage",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native to_mlab_linkage.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Native linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "to_tree": {
+      "symbol": "scifort_cluster_hierarchy_to_tree",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        },
+        {
+          "name": "n_id1",
+          "minimum": 0
+        },
+        {
+          "name": "n_left1",
+          "minimum": 0
+        },
+        {
+          "name": "n_right1",
+          "minimum": 0
+        },
+        {
+          "name": "n_parent1",
+          "minimum": 0
+        },
+        {
+          "name": "n_count1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distance1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "id": [
+          "n_id1"
+        ],
+        "left": [
+          "n_left1"
+        ],
+        "right": [
+          "n_right1"
+        ],
+        "parent": [
+          "n_parent1"
+        ],
+        "count": [
+          "n_count1"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native to_tree.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "id": "native id component",
+        "left": "native left component",
+        "right": "native right component",
+        "parent": "native parent component",
+        "count": "native count component",
+        "distance": "native distance component",
+        "nodes_used": "returned tree node count"
+      }
+    },
+    "ward_condensed": {
+      "symbol": "scifort_cluster_hierarchy_ward_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ward_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "ward_observations": {
+      "symbol": "scifort_cluster_hierarchy_ward_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native ward_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    },
+    "weighted_condensed": {
+      "symbol": "scifort_cluster_hierarchy_weighted_condensed",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native weighted_condensed.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "weighted_observations": {
+      "symbol": "scifort_cluster_hierarchy_weighted_observations",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native weighted_observations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_metric": "zero absent; one present",
+        "has_optimal_ordering": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "sqeuclidean": 1,
+          "cityblock": 2,
+          "chebyshev": 3,
+          "minkowski": 4,
+          "cosine": 5,
+          "correlation": 6,
+          "hamming": 7,
+          "jaccard": 8,
+          "canberra": 9,
+          "braycurtis": 10,
+          "dice": 11,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "sokalsneath": 14,
+          "yule": 15,
+          "jensenshannon": 16,
+          "seuclidean": 17,
+          "mahalanobis": 18
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_y1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_z1": "explicit buffer extent",
+    "n_z2": "explicit buffer extent",
+    "n_n_clusters1": "explicit buffer extent",
+    "n_height1": "explicit buffer extent",
+    "n_leaves1": "explicit buffer extent",
+    "n_icoord1": "explicit buffer extent",
+    "n_icoord2": "explicit buffer extent",
+    "n_dcoord1": "explicit buffer extent",
+    "n_dcoord2": "explicit buffer extent",
+    "n_r1": "explicit buffer extent",
+    "n_r2": "explicit buffer extent",
+    "n_monocrit1": "explicit buffer extent",
+    "n_criterion1": "explicit buffer extent",
+    "n_mlab1": "explicit buffer extent",
+    "n_mlab2": "explicit buffer extent",
+    "n_labels11": "explicit buffer extent",
+    "n_labels21": "explicit buffer extent",
+    "n_labels1": "explicit buffer extent",
+    "n_id1": "explicit buffer extent",
+    "n_left1": "explicit buffer extent",
+    "n_right1": "explicit buffer extent",
+    "n_parent1": "explicit buffer extent",
+    "n_count1": "explicit buffer extent",
+    "n_distance1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/cluster_hierarchy_generated.f90",
+    "header": "include/scifort_generated_cluster_hierarchy.h",
+    "coverage": "bindings/cabi_config/cluster_hierarchy_coverage.json",
+    "shape_documentation": "docs/cluster_hierarchy_shapes.md"
+  }
+}

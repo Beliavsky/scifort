@@ -24,12 +24,12 @@ module scifort_spatial_distance
 
 contains
 
-    pure function invalid_value() result(v)
+    recursive pure function invalid_value() result(v)
         real(dp) :: v
         v = ieee_value(0.0_dp, ieee_quiet_nan)
     end function invalid_value
 
-    pure logical function valid_metric(metric) result(ok)
+    recursive pure logical function valid_metric(metric) result(ok)
         character(len=*), intent(in) :: metric !! SciPy metric name
         select case (metric)
         case ('euclidean', 'sqeuclidean', 'cityblock', 'chebyshev', 'minkowski', &
@@ -42,13 +42,15 @@ contains
         end select
     end function valid_metric
 
-    pure logical function valid_options(n, metric, p, w, variance, inv_cov, base) result(ok)
+    recursive pure logical function valid_options(n, metric, p, w, variance, inv_cov, base) result(ok)
+        !! n is the coordinate count; valid metric calls require n>=1.
         integer, intent(in) :: n !! positive number of components
         character(len=*), intent(in) :: metric !! supported metric
         real(dp), intent(in), optional :: p !! Minkowski order, >0
-        real(dp), intent(in), optional :: w(:) !! optional coordinate weights
-        real(dp), intent(in), optional :: variance(:) !! strictly positive component variances
-        real(dp), intent(in), optional :: inv_cov(:,:) !! inverse covariance matrix
+        real(dp), intent(in), optional :: w(:) !! shape (n); optional coordinate weights
+        real(dp), intent(in), optional :: variance(:) !! shape (n); strictly positive component
+        !! variances
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (n,n); inverse covariance matrix
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base >1
         ok = .false.
         if (n <= 0 .or. .not. valid_metric(metric)) return
@@ -84,11 +86,13 @@ contains
 
     ! Sample variance uses ddof=1, matching SciPy's defaults for pdist/cdist.
     ! y (if present) supplies a second batch of observations for cdist.
-    pure subroutine estimate_variance(x, variances, ok, y)
-        real(dp), intent(in) :: x(:,:) !! first observations (rows, features)
-        real(dp), intent(out) :: variances(:) !! estimated component variances
+    recursive pure subroutine estimate_variance(x, variances, ok, y)
+        !! n=size(x,1)>=0; p=size(x,2)>=0; m=size(y,1)>=0 when supplied.
+        !! Feature counts agree. Estimation requires n+m>=2 (m=0 without y).
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); first observations (rows, features)
+        real(dp), intent(out) :: variances(:) !! shape (p); estimated component variances
         logical, intent(out) :: ok !! true if every variance is positive and finite
-        real(dp), intent(in), optional :: y(:,:) !! second batch of observations
+        real(dp), intent(in), optional :: y(:,:) !! shape (m,p); second batch of observations
         real(dp) :: averages(size(x,2)), total
         integer :: n, j
         ok = .false.
@@ -109,11 +113,14 @@ contains
 
     ! Estimate the sample covariance and invert its Cholesky factor without
     ! LAPACK. Rank deficient data yield invalid_input instead of NaNs/infs.
-    pure subroutine estimate_inverse_covariance(x, inverse, ok, y)
-        real(dp), intent(in) :: x(:,:) !! first observations (rows, features)
-        real(dp), intent(out) :: inverse(:,:) !! inverse sample covariance
+    recursive pure subroutine estimate_inverse_covariance(x, inverse, ok, y)
+        !! n=size(x,1)>=0; p=size(x,2)>=0; m=size(y,1)>=0 when supplied.
+        !! Feature counts agree; m=0 without y. Empty feature extents are permitted.
+        !! Covariance inversion additionally requires n+m>p and nonsingular finite covariance.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); first observations (rows, features)
+        real(dp), intent(out) :: inverse(:,:) !! shape (p,p); inverse sample covariance
         logical, intent(out) :: ok !! false for singular covariance/insufficient data
-        real(dp), intent(in), optional :: y(:,:) !! additional observations
+        real(dp), intent(in), optional :: y(:,:) !! shape (m,p); additional observations
         real(dp) :: averages(size(x,2)), centered(size(x,2))
         real(dp) :: cov(size(x,2),size(x,2)), lower(size(x,2),size(x,2))
         real(dp) :: lower_inv(size(x,2),size(x,2)), stddev(size(x,2)), s
@@ -195,8 +202,9 @@ contains
         ok = all(ieee_is_finite(inverse))
     end subroutine estimate_inverse_covariance
 
-    pure logical function valid_probabilities(u) result(ok)
-        real(dp), intent(in) :: u(:) !! probability weights, not necessarily normalized
+    recursive pure logical function valid_probabilities(u) result(ok)
+        !! p=size(u)>=0; zero total mass, including an empty vector, is invalid.
+        real(dp), intent(in) :: u(:) !! shape (p); probability weights, not necessarily normalized
         ok = .false.
         if (any(u<0.0_dp)) return
         if (.not. any(u>0.0_dp)) return
@@ -204,9 +212,10 @@ contains
     end function valid_probabilities
 
     ! The weights are prepared once per matrix, not once per pair.
-    pure function prepare_weights(n,w) result(weights)
+    recursive pure function prepare_weights(n,w) result(weights)
+        !! n is the coordinate count; valid metric calls require n>=1.
         integer, intent(in) :: n !! coordinate count
-        real(dp), intent(in), optional :: w(:) !! validated optional weights
+        real(dp), intent(in), optional :: w(:) !! shape (n); validated optional weights
         real(dp) :: weights(n)
         weights = 1.0_dp
         if (present(w)) weights = w
@@ -214,14 +223,16 @@ contains
 
     ! The pointwise kernel accepts already validated equal-length inputs.
     ! Normalize norms before summation to avoid unnecessary overflow/underflow.
-    pure function distance_kernel(u, v, metric, order, w, variance, inv_cov, log_base) result(dist)
-        real(dp), intent(in) :: u(:) !! first observation
-        real(dp), intent(in) :: v(:) !! second observation
+    recursive pure function distance_kernel(u, v, metric, order, w, variance, inv_cov, log_base) result(dist)
+        !! p=size(u)>=1; all paired vectors share the coordinate count.
+        real(dp), intent(in) :: u(:) !! shape (p); first observation
+        real(dp), intent(in) :: v(:) !! shape (p); second observation
         character(len=*), intent(in) :: metric !! validated metric name
         real(dp), intent(in) :: order !! validated Minkowski order (default 2)
-        real(dp), intent(in) :: w(:) !! validated nonnegative weights
-        real(dp), intent(in), optional :: variance(:) !! validated component variance
-        real(dp), intent(in), optional :: inv_cov(:,:) !! validated inverse covariance
+        real(dp), intent(in) :: w(:) !! shape (p); validated nonnegative weights
+        real(dp), intent(in), optional :: variance(:) !! shape (p); validated component variance
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); validated inverse
+        !! covariance
         real(dp), intent(in) :: log_base !! log(JS base), 1.0 for natural logarithms
         real(dp) :: dist
         real(dp) :: delta(size(u)), a(size(u)), b(size(u)), denom(size(u))
@@ -410,15 +421,19 @@ contains
         end select
     end function distance_kernel
 
-    function point_distance(u, v, metric, p, w, status, variance, inv_cov, base) result(dist)
-        real(dp), intent(in) :: u(:) !! first coordinate vector
-        real(dp), intent(in) :: v(:) !! second coordinate vector, same length as u
+    recursive function point_distance(u, v, metric, p, w, status, variance, inv_cov, base) result(dist)
+        !! p=size(u)>=1; all paired vectors share the coordinate count.
+        real(dp), intent(in) :: u(:) !! shape (p); first coordinate vector
+        real(dp), intent(in) :: v(:) !! shape (p); second coordinate vector, same length as u
         character(len=*), intent(in), optional :: metric !! supported metric, default euclidean
         real(dp), intent(in), optional :: p !! Minkowski exponent > 0, default 2
-        real(dp), intent(in), optional :: w(:) !! nonnegative coordinate weights for supported metrics
+        real(dp), intent(in), optional :: w(:) !! shape (p); nonnegative coordinate weights for
+        !! supported metrics
         integer, intent(out), optional :: status !! zero on success; one for invalid arguments
-        real(dp), intent(in), optional :: variance(:) !! required for pointwise seuclidean
-        real(dp), intent(in), optional :: inv_cov(:,:) !! required for pointwise mahalanobis
+        real(dp), intent(in), optional :: variance(:) !! shape (p); required for pointwise
+        !! seuclidean
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); required for pointwise
+        !! mahalanobis
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base > 1 (default e)
         real(dp) :: dist
         real(dp) :: weights(size(u)), order, logarithm_base
@@ -451,15 +466,20 @@ contains
 900     if (present(status)) status = code
     end function point_distance
 
-    function cdist(xa, xb, metric, p, w, status, variance, inv_cov, base) result(dist)
-        real(dp), intent(in) :: xa(:,:) !! first points (observations, dimensions)
-        real(dp), intent(in) :: xb(:,:) !! second points (observations, dimensions)
+    recursive function cdist(xa, xb, metric, p, w, status, variance, inv_cov, base) result(dist)
+        !! p is the common feature count, p>=1; n and m are nonnegative observation counts.
+        !! pdist returns n*(n-1)/2 entries; cdist returns shape (n,m) on success.
+        real(dp), intent(in) :: xa(:,:) !! shape (n,p); first points (observations, dimensions)
+        real(dp), intent(in) :: xb(:,:) !! shape (m,p); second points (observations, dimensions)
         character(len=*), intent(in), optional :: metric !! supported metric, default euclidean
         real(dp), intent(in), optional :: p !! Minkowski exponent > 0, default 2
-        real(dp), intent(in), optional :: w(:) !! nonnegative coordinate weights for supported metrics
+        real(dp), intent(in), optional :: w(:) !! shape (p); nonnegative coordinate weights for
+        !! supported metrics
         integer, intent(out), optional :: status !! zero on success; one for invalid arguments
-        real(dp), intent(in), optional :: variance(:) !! seuclidean component variance; estimated if absent
-        real(dp), intent(in), optional :: inv_cov(:,:) !! Mahalanobis inverse covariance; estimated if absent
+        real(dp), intent(in), optional :: variance(:) !! shape (p); seuclidean component variance;
+        !! estimated if absent
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); Mahalanobis inverse
+        !! covariance; estimated if absent
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base >1 (default e)
         real(dp), allocatable :: dist(:,:)
         real(dp), allocatable :: variances(:), inverse(:,:)
@@ -520,14 +540,19 @@ contains
         if (present(status)) status = code
     end function cdist
 
-    function pdist(x, metric, p, w, status, variance, inv_cov, base) result(dist)
-        real(dp), intent(in) :: x(:,:) !! points (observations, dimensions)
+    recursive function pdist(x, metric, p, w, status, variance, inv_cov, base) result(dist)
+        !! p is the common feature count, p>=1; n and m are nonnegative observation counts.
+        !! pdist returns n*(n-1)/2 entries; cdist returns shape (n,m) on success.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); points (observations, dimensions)
         character(len=*), intent(in), optional :: metric !! supported metric, default euclidean
         real(dp), intent(in), optional :: p !! Minkowski exponent > 0, default 2
-        real(dp), intent(in), optional :: w(:) !! nonnegative coordinate weights for supported metrics
+        real(dp), intent(in), optional :: w(:) !! shape (p); nonnegative coordinate weights for
+        !! supported metrics
         integer, intent(out), optional :: status !! zero on success; one for invalid arguments
-        real(dp), intent(in), optional :: variance(:) !! seuclidean component variance; estimated if absent
-        real(dp), intent(in), optional :: inv_cov(:,:) !! Mahalanobis inverse covariance; estimated if absent
+        real(dp), intent(in), optional :: variance(:) !! shape (p); seuclidean component variance;
+        !! estimated if absent
+        real(dp), intent(in), optional :: inv_cov(:,:) !! shape (p,p); Mahalanobis inverse
+        !! covariance; estimated if absent
         real(dp), intent(in), optional :: base !! Jensen-Shannon logarithm base >1 (default e)
         real(dp), allocatable :: dist(:)
         real(dp), allocatable :: variances(:), inverse(:,:)
@@ -590,8 +615,9 @@ contains
 
     ! SciPy's condensed layout visits pairs in lexicographic (i,j) order:
     ! (1,2),(1,3),...,(1,n),(2,3),...,(n-1,n).
-    function squareform_to_matrix(v,status) result(dist)
-        real(dp), intent(in) :: v(:) !! condensed upper triangle, length n*(n-1)/2
+    recursive function squareform_to_matrix(v,status) result(dist)
+        !! m=n*(n-1)/2 for n>=1; an empty vector denotes the one-point matrix.
+        real(dp), intent(in) :: v(:) !! shape (m); condensed upper triangle, length n*(n-1)/2
         integer, intent(out), optional :: status !! zero if length is triangular
         real(dp), allocatable :: dist(:,:)
         integer(int64) :: n, nvalue
@@ -624,8 +650,9 @@ contains
         if (present(status)) status = code
     end function squareform_to_matrix
 
-    function squareform_to_vector(m,checks,status) result(dist)
-        real(dp), intent(in) :: m(:,:) !! symmetric square distance matrix
+    recursive function squareform_to_vector(m,checks,status) result(dist)
+        !! n=size(m,1)>=0; empty square matrices are permitted.
+        real(dp), intent(in) :: m(:,:) !! shape (n,n); symmetric square distance matrix
         logical, intent(in), optional :: checks !! verify zero diagonal and symmetry, default true
         integer, intent(out), optional :: status !! zero if matrix accepted
         real(dp), allocatable :: dist(:)

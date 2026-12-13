@@ -1,0 +1,755 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/cluster_vq_bridge.f90",
+  "module": "scifort_cluster_vq_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_cluster_vq",
+  "header_guard": "SCIFORT_GENERATED_CLUSTER_VQ_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "kmeans2_count": {
+      "symbol": "scifort_cluster_vq_kmeans2_count",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_obs2",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids2",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ],
+        "labels": [
+          "n_labels1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans2_count.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite observation matrix.",
+        "k": "Number of clusters, 1 <= k <= n.",
+        "centroids": "Final k centers.",
+        "used_centroids1": "returned extent of centroids",
+        "used_centroids2": "returned extent of centroids",
+        "labels": "One-based final nearest-center labels.",
+        "used_labels1": "returned extent of labels",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "state": "Explicit RNG, required for initialization.",
+        "iterations": "Lloyd iterations, default 10, >= 1.",
+        "init": "'points' (default), '++', or 'random'.",
+        "missing": "'warn' (default) or 'raise'.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_iterations": "zero absent; one present",
+        "has_init": "zero absent; one present",
+        "has_missing": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "iterations": "has_iterations",
+        "init": "has_init",
+        "missing": "has_missing"
+      },
+      "character_inputs": {
+        "init": {
+          "points": 0,
+          "++": 1,
+          "random": 2
+        },
+        "missing": {
+          "warn": 0,
+          "raise": 1
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3,
+          "promote_optional": true
+        }
+      }
+    },
+    "kmeans2_matrix": {
+      "symbol": "scifort_cluster_vq_kmeans2_matrix",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_obs2",
+          "minimum": 0
+        },
+        {
+          "name": "n_initial1",
+          "minimum": 0
+        },
+        {
+          "name": "n_initial2",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids2",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "initial": [
+          "n_initial1",
+          "n_initial2"
+        ],
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ],
+        "labels": [
+          "n_labels1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans2_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite observation matrix.",
+        "initial": "Initial centroids, k >= 1.",
+        "centroids": "Final k centers.",
+        "used_centroids1": "returned extent of centroids",
+        "used_centroids2": "returned extent of centroids",
+        "labels": "One-based final nearest-center labels.",
+        "used_labels1": "returned extent of labels",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "iterations": "Lloyd iterations, default 10, >= 1.",
+        "missing": "'warn' (default) or 'raise'.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_iterations": "zero absent; one present",
+        "has_missing": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "iterations": "has_iterations",
+        "missing": "has_missing"
+      },
+      "character_inputs": {
+        "missing": {
+          "warn": 0,
+          "raise": 1
+        }
+      }
+    },
+    "kmeans2_vector_count": {
+      "symbol": "scifort_cluster_vq_kmeans2_vector_count",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "centroids": [
+          "n_centroids1"
+        ],
+        "labels": [
+          "n_labels1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans2_vector_count.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite one-dimensional observations.",
+        "k": "Requested number of centers, 1 <= k <= n.",
+        "centroids": "Final one-dimensional centers.",
+        "used_centroids1": "returned extent of centroids",
+        "labels": "One-based final assignments.",
+        "used_labels1": "returned extent of labels",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "state": "Explicit RNG; required for count init.",
+        "iterations": "Lloyd iteration count, default 10.",
+        "init": "'points', '++', or 'random' (Gaussian).",
+        "missing": "'warn' or 'raise'.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_iterations": "zero absent; one present",
+        "has_init": "zero absent; one present",
+        "has_missing": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "iterations": "has_iterations",
+        "init": "has_init",
+        "missing": "has_missing"
+      },
+      "character_inputs": {
+        "init": {
+          "points": 0,
+          "++": 1,
+          "random": 2
+        },
+        "missing": {
+          "warn": 0,
+          "raise": 1
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3,
+          "promote_optional": true
+        }
+      }
+    },
+    "kmeans2_vector_initial": {
+      "symbol": "scifort_cluster_vq_kmeans2_vector_initial",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_initial1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "initial": [
+          "n_initial1"
+        ],
+        "centroids": [
+          "n_centroids1"
+        ],
+        "labels": [
+          "n_labels1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans2_vector_initial.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite one-dimensional observations.",
+        "initial": "Initial one-dimensional centers.",
+        "centroids": "Final one-dimensional centers.",
+        "used_centroids1": "returned extent of centroids",
+        "labels": "One-based final assignments.",
+        "used_labels1": "returned extent of labels",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "iterations": "Lloyd iteration count, default 10.",
+        "missing": "'warn' or 'raise'.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_iterations": "zero absent; one present",
+        "has_missing": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "iterations": "has_iterations",
+        "missing": "has_missing"
+      },
+      "character_inputs": {
+        "missing": {
+          "warn": 0,
+          "raise": 1
+        }
+      }
+    },
+    "kmeans_count": {
+      "symbol": "scifort_cluster_vq_kmeans_count",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_obs2",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans_count.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite observations.",
+        "k": "Requested number of centers, 1 <= k <= n.",
+        "centroids": "Best nonempty codebook.",
+        "used_centroids1": "returned extent of centroids",
+        "used_centroids2": "returned extent of centroids",
+        "distortion": "Mean unsquared Euclidean distance, or huge on error.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "state": "Explicit generator for 'points' restarts.",
+        "restarts": "Number of initializations, default 20.",
+        "threshold": "Convergence tolerance, default 1e-5.",
+        "max_iterations": "Max updates per restart, default 300.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_restarts": "zero absent; one present",
+        "has_threshold": "zero absent; one present",
+        "has_max_iterations": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "restarts": "has_restarts",
+        "threshold": "has_threshold",
+        "max_iterations": "has_max_iterations"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "kmeans_matrix": {
+      "symbol": "scifort_cluster_vq_kmeans_matrix",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_obs2",
+          "minimum": 0
+        },
+        {
+          "name": "n_initial1",
+          "minimum": 0
+        },
+        {
+          "name": "n_initial2",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "initial": [
+          "n_initial1",
+          "n_initial2"
+        ],
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite observations.",
+        "initial": "Initial codebook.",
+        "centroids": "Nonempty final centers.",
+        "used_centroids1": "returned extent of centroids",
+        "used_centroids2": "returned extent of centroids",
+        "distortion": "Mean unsquared Euclidean distance, or huge on error.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "threshold": "Convergence tolerance, default 1e-5.",
+        "max_iterations": "Max updates, default 300.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_threshold": "zero absent; one present",
+        "has_max_iterations": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "threshold": "has_threshold",
+        "max_iterations": "has_max_iterations"
+      }
+    },
+    "kmeans_vector_count": {
+      "symbol": "scifort_cluster_vq_kmeans_vector_count",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "centroids": [
+          "n_centroids1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans_vector_count.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite one-dimensional observations.",
+        "k": "Requested number of centers, 1 <= k <= n.",
+        "centroids": "Best nonempty one-dimensional centers.",
+        "used_centroids1": "returned extent of centroids",
+        "distortion": "Mean nonsquared distance, or huge on error.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "state": "Explicit generator for restarts.",
+        "restarts": "Number of starts, default 20.",
+        "threshold": "Convergence threshold, default 1e-5.",
+        "max_iterations": "Max updates per start, default 300.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_restarts": "zero absent; one present",
+        "has_threshold": "zero absent; one present",
+        "has_max_iterations": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "restarts": "has_restarts",
+        "threshold": "has_threshold",
+        "max_iterations": "has_max_iterations"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "kmeans_vector_initial": {
+      "symbol": "scifort_cluster_vq_kmeans_vector_initial",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_initial1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centroids1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "initial": [
+          "n_initial1"
+        ],
+        "centroids": [
+          "n_centroids1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native kmeans_vector_initial.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite one-dimensional observations.",
+        "initial": "Initial one-dimensional centers.",
+        "centroids": "Nonempty one-dimensional centers.",
+        "used_centroids1": "returned extent of centroids",
+        "distortion": "Mean nonsquared distance, or huge on error.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "threshold": "Convergence threshold, default 1e-5.",
+        "max_iterations": "Max iterations, default 300.",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable",
+        "has_threshold": "zero absent; one present",
+        "has_max_iterations": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "threshold": "has_threshold",
+        "max_iterations": "has_max_iterations"
+      }
+    },
+    "vq_matrix": {
+      "symbol": "scifort_cluster_vq_vq_matrix",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_obs2",
+          "minimum": 0
+        },
+        {
+          "name": "n_codebook1",
+          "minimum": 0
+        },
+        {
+          "name": "n_codebook2",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distances1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "codebook": [
+          "n_codebook1",
+          "n_codebook2"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "distances": [
+          "n_distances1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vq_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite observations.",
+        "codebook": "Finite centroids, k >= 1.",
+        "labels": "One-based nearest-centroid indices.",
+        "used_labels1": "returned extent of labels",
+        "distances": "Euclidean distance to the nearest centroid.",
+        "used_distances1": "returned extent of distances",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "vq_vector": {
+      "symbol": "scifort_cluster_vq_vq_vector",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_codebook1",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels1",
+          "minimum": 0
+        },
+        {
+          "name": "n_distances1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "codebook": [
+          "n_codebook1"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "distances": [
+          "n_distances1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native vq_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Finite one-dimensional observations.",
+        "codebook": "Nonempty vector of candidate centroids.",
+        "labels": "One-based nearest-centroid indices.",
+        "used_labels1": "returned extent of labels",
+        "distances": "Absolute distance to assigned centroid.",
+        "used_distances1": "returned extent of distances",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      }
+    },
+    "whiten_matrix": {
+      "symbol": "scifort_cluster_vq_whiten_matrix",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_obs2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "values": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native whiten_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "Observations by rows; finite, nonempty.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native whitened observations"
+      }
+    },
+    "whiten_vector": {
+      "symbol": "scifort_cluster_vq_whiten_vector",
+      "dimensions": [
+        {
+          "name": "n_obs1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "values": [
+          "n_obs1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native whiten_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "obs": "One-dimensional observations, at least one finite value.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native whitened observations"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_obs2": "explicit buffer extent",
+    "n_centroids2": "explicit buffer extent",
+    "n_obs1": "explicit buffer extent",
+    "n_centroids1": "explicit buffer extent",
+    "n_labels1": "explicit buffer extent",
+    "n_initial2": "explicit buffer extent",
+    "n_initial1": "explicit buffer extent",
+    "n_codebook1": "explicit buffer extent",
+    "n_codebook2": "explicit buffer extent",
+    "n_distances1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/cluster_vq_generated.f90",
+    "header": "include/scifort_generated_cluster_vq.h",
+    "coverage": "bindings/cabi_config/cluster_vq_coverage.json",
+    "shape_documentation": "docs/cluster_vq_shapes.md"
+  }
+}

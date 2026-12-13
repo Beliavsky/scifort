@@ -46,6 +46,8 @@
 #include "scifort_generated_censored_nd.h"
 #include "scifort_generated_chi.h"
 #include "scifort_generated_chi2.h"
+#include "scifort_generated_cluster_hierarchy.h"
+#include "scifort_generated_cluster_vq.h"
 #include "scifort_generated_complex_associated_legendre_values.h"
 #include "scifort_generated_complex_bessel_derivatives.h"
 #include "scifort_generated_complex_bessel_values.h"

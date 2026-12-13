@@ -114,8 +114,9 @@ module scifort_cluster_hierarchy
 
 contains
 
-    function single_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function single_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -123,8 +124,9 @@ contains
         z = linkage_condensed(y, method='single', status=status, optimal_ordering=optimal_ordering)
     end function single_condensed
 
-    function single_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function single_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -134,8 +136,9 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function single_observations
 
-    function complete_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function complete_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -143,8 +146,9 @@ contains
         z = linkage_condensed(y, method='complete', status=status, optimal_ordering=optimal_ordering)
     end function complete_condensed
 
-    function complete_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function complete_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -154,8 +158,9 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function complete_observations
 
-    function average_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function average_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -163,8 +168,9 @@ contains
         z = linkage_condensed(y, method='average', status=status, optimal_ordering=optimal_ordering)
     end function average_condensed
 
-    function average_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function average_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -174,8 +180,9 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function average_observations
 
-    function weighted_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function weighted_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -183,8 +190,9 @@ contains
         z = linkage_condensed(y, method='weighted', status=status, optimal_ordering=optimal_ordering)
     end function weighted_condensed
 
-    function weighted_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function weighted_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -194,8 +202,9 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function weighted_observations
 
-    function centroid_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function centroid_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -203,8 +212,9 @@ contains
         z = linkage_condensed(y, method='centroid', status=status, optimal_ordering=optimal_ordering)
     end function centroid_condensed
 
-    function centroid_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function centroid_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -214,8 +224,9 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function centroid_observations
 
-    function median_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function median_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -223,8 +234,9 @@ contains
         z = linkage_condensed(y, method='median', status=status, optimal_ordering=optimal_ordering)
     end function median_condensed
 
-    function median_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function median_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -234,8 +246,9 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function median_observations
 
-    function ward_condensed(y, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! Condensed upper triangle pairwise distances.
+    recursive function ward_condensed(y, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed upper triangle pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
         real(dp), allocatable :: z(:,:)
@@ -243,8 +256,9 @@ contains
         z = linkage_condensed(y, method='ward', status=status, optimal_ordering=optimal_ordering)
     end function ward_condensed
 
-    function ward_observations(x, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Observations as (samples, features).
+    recursive function ward_observations(x, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations as (samples, features).
         character(len=*), intent(in), optional :: metric !! Distance metric, default euclidean.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: optimal_ordering !! Request optimal leaf ordering.
@@ -254,7 +268,7 @@ contains
             status=status, optimal_ordering=optimal_ordering)
     end function ward_observations
 
-    pure logical function valid_method(method) result(ok)
+    recursive pure logical function valid_method(method) result(ok)
         character(len=*), intent(in) :: method !! Linkage rule name.
         select case (trim(method))
         case ('single', 'complete', 'average', 'weighted', &
@@ -265,15 +279,16 @@ contains
         end select
     end function valid_method
 
-    pure integer function condensed_index(i, j, n) result(k)
+    recursive pure integer function condensed_index(i, j, n) result(k)
         integer, intent(in) :: i !! Smaller one-based sample index.
         integer, intent(in) :: j !! Larger one-based sample index.
         integer, intent(in) :: n !! Total number of samples.
         k = (i-1)*n - (i-1)*i/2 + j-i
     end function condensed_index
 
-    function linkage_observations(x, method, metric, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: x(:,:) !! Row-major observations (n, features).
+    recursive function linkage_observations(x, method, metric, status, optimal_ordering) result(z)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observations by rows.
         character(len=*), intent(in), optional :: method !! Linkage rule; default single.
         character(len=*), intent(in), optional :: metric !! Pairwise metric; default euclidean.
         integer, intent(out), optional :: status !! Zero on success, otherwise invalid input.
@@ -299,8 +314,9 @@ contains
         z = linkage_condensed(y, method, status, optimal_ordering)
     end function linkage_observations
 
-    function linkage_condensed(y, method, status, optimal_ordering) result(z)
-        real(dp), intent(in) :: y(:) !! SciPy condensed pairwise distances, n*(n-1)/2.
+    recursive function linkage_condensed(y, method, status, optimal_ordering) result(z)
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
+        real(dp), intent(in) :: y(:) !! shape (m); SciPy condensed pairwise distances, n*(n-1)/2.
         character(len=*), intent(in), optional :: method !! Linkage rule; default single.
         integer, intent(out), optional :: status !! Zero on success, otherwise invalid input.
         logical, intent(in), optional :: optimal_ordering !! Minimize adjacent-leaf distances; default false.
@@ -403,7 +419,7 @@ contains
         if (present(status)) status = cluster_success
     end function linkage_condensed
 
-    pure function updated_distance(rule, da, db, dab, na, nb, nc) result(d)
+    recursive pure function updated_distance(rule, da, db, dab, na, nb, nc) result(d)
         character(len=*), intent(in) :: rule !! Selected linkage rule.
         real(dp), intent(in) :: da !! Existing first-cluster distance.
         real(dp), intent(in) :: db !! Existing second-cluster distance.
@@ -448,8 +464,9 @@ contains
         end select
     end function updated_distance
 
-    pure logical function valid_linkage(z) result(ok)
-        real(dp), intent(in) :: z(:,:) !! One-based hierarchy table, shape (n-1,4).
+    recursive pure logical function valid_linkage(z) result(ok)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based hierarchy table.
         integer, allocatable :: count(:), used(:)
         integer :: n, k, a, b
         ok = .false.
@@ -478,8 +495,9 @@ contains
         ok=.true.
     end function valid_linkage
 
-    function cophenetic_distances(z, status) result(y)
-        real(dp), intent(in) :: z(:,:) !! One-based linkage table, (n-1,4).
+    recursive function cophenetic_distances(z, status) result(y)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage table.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: y(:)
         logical, allocatable :: members(:,:)
@@ -512,13 +530,16 @@ contains
         if (present(status)) status=cluster_success
     end function cophenetic_distances
 
-    function cophenetic_correlation(z, y, status) result(correlation)
+    recursive function cophenetic_correlation(z, y, status) result(correlation)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
         ! Pearson correlation between original condensed dissimilarities
         ! and the ultrametric/cophenetic values of a valid linkage tree.
         ! Scale each vector independently to avoid overflow in the sum of
         ! products; a zero-variance input has an undefined correlation.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix, shape (n-1,4).
-        real(dp), intent(in) :: y(:) !! Original condensed pairwise distances, length n*(n-1)/2.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        real(dp), intent(in) :: y(:) !! shape (m); Original condensed pairwise distances, length
+        !! n*(n-1)/2.
         integer, intent(out), optional :: status !! Zero on valid inputs, one otherwise.
         real(dp) :: correlation
         real(dp), allocatable :: c(:), yc(:), cc(:)
@@ -555,8 +576,9 @@ contains
         if (present(status)) status = cluster_success
     end function cophenetic_correlation
 
-    function leaves_list(z, status) result(leaves)
-        real(dp), intent(in) :: z(:,:) !! One-based linkage table, (n-1,4).
+    recursive function leaves_list(z, status) result(leaves)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage table.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: leaves(:), stack(:)
         integer :: n, top, node, pos
@@ -585,8 +607,9 @@ contains
         if (present(status)) status=cluster_success
     end function leaves_list
 
-    function fcluster_distance(z, threshold, status) result(labels)
-        real(dp), intent(in) :: z(:,:) !! One-based linkage table, (n-1,4).
+    recursive function fcluster_distance(z, threshold, status) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage table.
         real(dp), intent(in) :: threshold !! Maximum monotone linkage height.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
@@ -626,8 +649,9 @@ contains
         if (present(status)) status=cluster_success
     end function fcluster_distance
 
-    function fcluster_maxclust(z, max_clusters, status) result(labels)
-        real(dp), intent(in) :: z(:,:) !! One-based linkage table, (n-1,4).
+    recursive function fcluster_maxclust(z, max_clusters, status) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage table.
         integer, intent(in) :: max_clusters !! Target maximum number of flat clusters >=1.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
@@ -667,16 +691,22 @@ contains
         if (present(status)) status=dummy
     end function fcluster_maxclust
 
-    function fcluster_real(z, threshold, criterion, depth, r, monocrit, status) result(labels)
+    recursive function fcluster_real(z, threshold, criterion, depth, r, monocrit, status) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! The stated r shape applies when the inconsistent criterion uses it; otherwise r is
+        !! ignored.
+        !! The monocrit shape applies to monocrit/maxclust_monocrit rules; otherwise it is ignored.
         ! SciPy-style dispatcher for five flat-clustering criteria. The
         ! underlying routines remain independently callable for typed
         ! maximum-cluster counts and explicit monotone criterion vectors.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         real(dp), intent(in) :: threshold !! Distance/statistic cutoff or maximum cluster count.
         character(len=*), intent(in), optional :: criterion !! Cut rule, default 'inconsistent'.
         integer, intent(in), optional :: depth !! Inconsistency depth, default 2.
-        real(dp), intent(in), optional :: r(:,:) !! Optional (n-1,4) inconsistency statistics.
-        real(dp), intent(in), optional :: monocrit(:) !! Monotone node criterion for monocrit rules.
+        real(dp), intent(in), optional :: r(:,:) !! shape (n-1,4); Optional inconsistency
+        !! statistics.
+        real(dp), intent(in), optional :: monocrit(:) !! shape (n-1); Monotone node criterion for
+        !! monocrit rules.
         integer, intent(out), optional :: status !! Zero on success, one on invalid input.
         integer, allocatable :: labels(:)
         character(len=:), allocatable :: rule
@@ -723,16 +753,20 @@ contains
         if (present(status)) status = code
     end function fcluster_real
 
-    function fclusterdata_real(x, threshold, criterion, metric, depth, method, r, status) result(labels)
+    recursive function fclusterdata_real(x, threshold, criterion, metric, depth, method, r, status) result(labels)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        !! The stated r shape applies when the inconsistent criterion uses it; otherwise r is
+        !! ignored.
         ! Observation-to-labels convenience API: pdist -> linkage -> fcluster.
         ! Like scipy.cluster.hierarchy.fclusterdata, x is a rank-two matrix.
-        real(dp), intent(in) :: x(:,:) !! Observation rows, shape (n,features), n>=2.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observation rows, n>=2.
         real(dp), intent(in) :: threshold !! Cut threshold or requested max cluster count.
         character(len=*), intent(in), optional :: criterion !! Cut rule, default inconsistent.
         character(len=*), intent(in), optional :: metric !! Pairwise metric, default euclidean.
         integer, intent(in), optional :: depth !! Inconsistency depth, default 2.
         character(len=*), intent(in), optional :: method !! Linkage rule, default single.
-        real(dp), intent(in), optional :: r(:,:) !! Precomputed inconsistency matrix for this linkage.
+        real(dp), intent(in), optional :: r(:,:) !! shape (n-1,4); Precomputed inconsistency
+        !! matrix for this linkage.
         integer, intent(out), optional :: status !! Zero on success, one on invalid input.
         integer, allocatable :: labels(:)
         real(dp), allocatable :: z(:,:)
@@ -751,15 +785,20 @@ contains
         if (present(status)) status = code
     end function fclusterdata_real
 
-    function fcluster_integer(z, threshold, criterion, depth, r, monocrit, status) result(labels)
+    recursive function fcluster_integer(z, threshold, criterion, depth, r, monocrit, status) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! The stated r shape applies when the inconsistent criterion uses it; otherwise r is
+        !! ignored.
+        !! The monocrit shape applies to monocrit/maxclust_monocrit rules; otherwise it is ignored.
         ! Integer overload for natural Fortran maxclust counts and exact
         ! integer thresholds. All validation occurs in the real overload.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         integer, intent(in) :: threshold !! Cutoff or requested maximum number of clusters.
         character(len=*), intent(in), optional :: criterion !! Cut rule, default inconsistent.
         integer, intent(in), optional :: depth !! Inconsistency depth, default 2.
-        real(dp), intent(in), optional :: r(:,:) !! Optional precomputed inconsistency matrix.
-        real(dp), intent(in), optional :: monocrit(:) !! Monotone per-node criterion.
+        real(dp), intent(in), optional :: r(:,:) !! shape (n-1,4); Optional precomputed
+        !! inconsistency matrix.
+        real(dp), intent(in), optional :: monocrit(:) !! shape (n-1); Monotone per-node criterion.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
 
@@ -781,16 +820,20 @@ contains
         end if
     end function fcluster_integer
 
-    function fclusterdata_integer(x, threshold, criterion, metric, depth, method, r, status) result(labels)
+    recursive function fclusterdata_integer(x, threshold, criterion, metric, depth, method, r, status) result(labels)
+        !! x has n observation rows and p>=1 finite features; n>=2.
+        !! The stated r shape applies when the inconsistent criterion uses it; otherwise r is
+        !! ignored.
         ! Accept ordinary integer cluster-count thresholds without requiring
         ! explicit REAL(...,dp) conversion at call sites.
-        real(dp), intent(in) :: x(:,:) !! Observation matrix, shape (n,features).
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observation matrix.
         integer, intent(in) :: threshold !! Cutoff or maximum number of clusters.
         character(len=*), intent(in), optional :: criterion !! Cut rule, default inconsistent.
         character(len=*), intent(in), optional :: metric !! Pairwise metric, default euclidean.
         integer, intent(in), optional :: depth !! Inconsistency depth, default 2.
         character(len=*), intent(in), optional :: method !! Linkage rule, default single.
-        real(dp), intent(in), optional :: r(:,:) !! Optional precomputed inconsistency matrix.
+        real(dp), intent(in), optional :: r(:,:) !! shape (n-1,4); Optional precomputed
+        !! inconsistency matrix.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
 
@@ -803,8 +846,10 @@ contains
         end if
     end function fclusterdata_integer
 
-    pure integer function find_root(parent, i) result(root)
-        integer, intent(in) :: parent(:) !! Union-find parent links.
+    recursive pure integer function find_root(parent, i) result(root)
+        !! n_nodes=size(parent)>=1; every traversed link and supplied node is in 1..n_nodes.
+        !! Parent links describe a terminating forest with each root linked to itself.
+        integer, intent(in) :: parent(:) !! shape (n_nodes); Union-find parent links.
         integer, intent(in) :: i !! A leaf identifier.
         root=i
         do while(parent(root)/=root)
@@ -812,8 +857,11 @@ contains
         end do
     end function find_root
 
-    pure subroutine join_roots(parent, a, b)
-        integer, intent(inout) :: parent(:) !! Union-find parents, updated in place.
+    recursive pure subroutine join_roots(parent, a, b)
+        !! n_nodes=size(parent)>=1; every traversed link and supplied node is in 1..n_nodes.
+        !! Parent links describe a terminating forest with each root linked to itself.
+        integer, intent(inout) :: parent(:) !! shape (n_nodes); Union-find parents, updated in
+        !! place.
         integer, intent(in) :: a !! First leaf representative.
         integer, intent(in) :: b !! Second leaf representative.
         integer :: ra, rb
@@ -822,11 +870,12 @@ contains
         if (ra/=rb) parent(rb)=ra
     end subroutine join_roots
 
-    function inconsistent(z, depth, status) result(r)
+    recursive function inconsistent(z, depth, status) result(r)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
         ! Inconsistency statistics for each non-singleton node.  The current
         ! merge and at most depth-1 generations of descendant merges are used.
         ! Sample standard deviations (n-1 denominator) match SciPy.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage, (n-1,4).
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage.
         integer, intent(in), optional :: depth !! Levels including current merge; default 2, >= 0.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: r(:,:)
@@ -891,8 +940,9 @@ contains
         if (present(status)) status = cluster_success
     end function inconsistent
 
-    function maxdists(z, status) result(maximum)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+    recursive function maxdists(z, status) result(maximum)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: maximum(:)
         real(dp), allocatable :: descendant(:)
@@ -915,9 +965,10 @@ contains
         if (present(status)) status = cluster_success
     end function maxdists
 
-    function maxrstat(z, r, column, status) result(maximum)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
-        real(dp), intent(in) :: r(:,:) !! Per-node statistics, shape (n-1,4).
+    recursive function maxrstat(z, r, column, status) result(maximum)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        real(dp), intent(in) :: r(:,:) !! shape (n-1,4); Per-node statistics.
         integer, intent(in) :: column !! One-based column of r, from 1 through 4.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: maximum(:)
@@ -944,18 +995,21 @@ contains
         if (present(status)) status = cluster_success
     end function maxrstat
 
-    function maxinconsts(z, r, status) result(maximum)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
-        real(dp), intent(in) :: r(:,:) !! Inconsistency statistics from inconsistent().
+    recursive function maxinconsts(z, r, status) result(maximum)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        real(dp), intent(in) :: r(:,:) !! shape (n-1,4); Inconsistency statistics from
+        !! inconsistent().
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: maximum(:)
 
         maximum = maxrstat(z,r,4,status)
     end function maxinconsts
 
-    pure logical function valid_monocrit(z, criterion) result(ok)
-        real(dp), intent(in) :: z(:,:) !! Already-validated linkage matrix.
-        real(dp), intent(in) :: criterion(:) !! Candidate monotone node criterion.
+    recursive pure logical function valid_monocrit(z, criterion) result(ok)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Already-validated linkage matrix.
+        real(dp), intent(in) :: criterion(:) !! shape (n-1); Candidate monotone node criterion.
         integer :: n, k, j, child
 
         n = size(z,1)+1
@@ -972,9 +1026,11 @@ contains
         ok = .true.
     end function valid_monocrit
 
-    function fcluster_monocrit(z, criterion, threshold, status) result(labels)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
-        real(dp), intent(in) :: criterion(:) !! Monotone per-merge criterion, length n-1.
+    recursive function fcluster_monocrit(z, criterion, threshold, status) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        real(dp), intent(in) :: criterion(:) !! shape (n-1); Monotone per-merge criterion, length
+        !! n-1.
         real(dp), intent(in) :: threshold !! Cut criterion; merge if <= threshold.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:), parent(:), rep(:), groups(:)
@@ -1011,9 +1067,11 @@ contains
         if (present(status)) status = cluster_success
     end function fcluster_monocrit
 
-    function fcluster_maxclust_monocrit(z, criterion, max_clusters, status) result(labels)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
-        real(dp), intent(in) :: criterion(:) !! Monotone per-merge criterion, length n-1.
+    recursive function fcluster_maxclust_monocrit(z, criterion, max_clusters, status) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        real(dp), intent(in) :: criterion(:) !! shape (n-1); Monotone per-merge criterion, length
+        !! n-1.
         integer, intent(in) :: max_clusters !! Maximum number of clusters, >= 1.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: labels(:)
@@ -1047,12 +1105,14 @@ contains
         labels = fcluster_monocrit(z,criterion,sorted(n-max_clusters),status)
     end function fcluster_maxclust_monocrit
 
-    function fcluster_inconsistent(z, threshold, status, depth, r) result(labels)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+    recursive function fcluster_inconsistent(z, threshold, status, depth, r) result(labels)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         real(dp), intent(in) :: threshold !! Maximum inconsistency coefficient.
         integer, intent(out), optional :: status !! Zero on success.
         integer, intent(in), optional :: depth !! Inconsistency depth; default 2.
-        real(dp), intent(in), optional :: r(:,:) !! Optional precomputed inconsistency matrix.
+        real(dp), intent(in), optional :: r(:,:) !! shape (n-1,4); Optional precomputed
+        !! inconsistency matrix.
         integer, allocatable :: labels(:)
         real(dp), allocatable :: stats(:,:), crit(:)
         integer :: code
@@ -1072,8 +1132,9 @@ contains
         if (present(status)) status = code
     end function fcluster_inconsistent
 
-    logical function is_monotonic(z, status) result(ok)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+    recursive logical function is_monotonic(z, status) result(ok)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         integer, intent(out), optional :: status !! Zero on success.
 
         ok = .false.
@@ -1083,8 +1144,9 @@ contains
         if (present(status)) status = cluster_success
     end function is_monotonic
 
-    integer function num_obs_linkage(z, status) result(n)
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+    recursive integer function num_obs_linkage(z, status) result(n)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         integer, intent(out), optional :: status !! Zero on success.
 
         n = 0
@@ -1094,13 +1156,18 @@ contains
         if (present(status)) status = cluster_success
     end function num_obs_linkage
 
-    function cut_tree(z, n_clusters, height, status) result(cuts)
+    recursive function cut_tree(z, n_clusters, height, status) result(cuts)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! c=size(n_clusters)>=0 and h=size(height)>=0 when supplied; these options are exclusive.
+        !! The result has n rows and c, h, or n columns according to the supplied option.
         ! Full cut tree or selected exact cluster counts / height thresholds.
         ! For heights, SciPy uses a *strict* height comparison; equality does
         ! not merge that node.  One-based cluster labels are used throughout.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
-        integer, intent(in), optional :: n_clusters(:) !! Requested counts from 1 through n.
-        real(dp), intent(in), optional :: height(:) !! Merge heights, only for monotone linkage.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        integer, intent(in), optional :: n_clusters(:) !! shape (c); Requested counts from 1
+        !! through n.
+        real(dp), intent(in), optional :: height(:) !! shape (h); Merge heights, only for monotone
+        !! linkage.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: cuts(:,:)
         integer, allocatable :: parent(:), rep(:), groups(:)
@@ -1153,10 +1220,12 @@ contains
     end function cut_tree
 
 
-    function optimal_leaf_ordering_observations(z, x, status, metric) result(ordered)
+    recursive function optimal_leaf_ordering_observations(z, x, status, metric) result(ordered)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! x has n observation rows and p>=1 finite features; n>=2.
         ! Minimize adjacent-leaf dissimilarities subject to a fixed tree.
-        real(dp), intent(in) :: z(:,:) !! One-based linkage, shape (n-1,4).
-        real(dp), intent(in) :: x(:,:) !! Observation rows, shape (n,features).
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage.
+        real(dp), intent(in) :: x(:,:) !! shape (n,p); Observation rows.
         integer, intent(out), optional :: status !! Zero on success.
         character(len=*), intent(in), optional :: metric !! Distance name; default euclidean.
         real(dp), allocatable :: ordered(:,:)
@@ -1178,14 +1247,16 @@ contains
         if (present(status)) status = code
     end function optimal_leaf_ordering_observations
 
-    function optimal_leaf_ordering_condensed(z, y, status) result(ordered)
+    recursive function optimal_leaf_ordering_condensed(z, y, status) result(ordered)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
         ! For each subtree, compute the minimum adjacent-distance sum for
         ! each possible ordered pair of extreme leaves. Reversing either
         ! child is permitted, but no other rearrangement is performed.
         ! Separator choices use O(n^2) memory in total: each unordered
         ! leaf pair is separated by its least common ancestor exactly once.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage, shape (n-1,4).
-        real(dp), intent(in) :: y(:) !! Original condensed pairwise distances.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage.
+        real(dp), intent(in) :: y(:) !! shape (m); Original condensed pairwise distances.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: ordered(:,:)
         real(dp), allocatable :: dist(:,:)
@@ -1281,10 +1352,14 @@ contains
     end function optimal_leaf_ordering_condensed
 
     recursive subroutine orient_ordered_tree(z, state, node, first, last, n)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! n_state=size(state)>=node; state contains the subtree separators for z.
+        !! 1<=node<=2*n-1; first and last are leaves in that subtree.
         ! Trace back a minimum-cost endpoint pair, modifying only column
         ! 1 and column 2 (the two child links) of the parent linkage row.
-        real(dp), intent(inout) :: z(:,:) !! Reoriented tree, updated in place.
-        type(ordering_state), intent(in) :: state(:) !! Stored subtree separators.
+        real(dp), intent(inout) :: z(:,:) !! shape (n-1,4); Reoriented tree, updated in place.
+        type(ordering_state), intent(in) :: state(:) !! shape (n_state); Stored subtree
+        !! separators.
         integer, intent(in) :: node !! Current one-based node ID.
         integer, intent(in) :: first !! Desired first leaf of this subtree.
         integer, intent(in) :: last !! Desired last leaf of this subtree.
@@ -1314,9 +1389,10 @@ contains
         end if
     end subroutine orient_ordered_tree
 
-    function to_tree(z, status) result(nodes)
+    recursive function to_tree(z, status) result(nodes)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
         ! Materialize an indexable tree with stable one-based node IDs.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         integer, intent(out), optional :: status !! Zero on success.
         type(cluster_tree_node), allocatable :: nodes(:)
         integer :: n, i, k, a, b, parent
@@ -1345,11 +1421,12 @@ contains
         if (present(status)) status = cluster_success
     end function to_tree
 
-    function leaders(z, labels, status) result(pairs)
+    recursive function leaders(z, labels, status) result(pairs)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
         ! Return one [leader_node_id, flat_cluster_label] row per cluster.
         ! The labels must describe complete, disjoint linkage subtrees.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
-        integer, intent(in) :: labels(:) !! One integer cluster label per leaf.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
+        integer, intent(in) :: labels(:) !! shape (n); One integer cluster label per leaf.
         integer, intent(out), optional :: status !! Zero on success.
         integer, allocatable :: pairs(:,:)
         integer, allocatable :: same(:), parent(:), candidates(:,:)
@@ -1398,11 +1475,13 @@ contains
         if (present(status)) status = cluster_success
     end function leaders
 
-    logical function correspond(z, y, status) result(ok)
+    recursive logical function correspond(z, y, status) result(ok)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! m=n*(n-1)/2 is the condensed pair count for n>=2 observations.
         ! Like SciPy's correspond, only check the number of observations;
         ! equality of the actual linkage distances is *not* asserted.
-        real(dp), intent(in) :: z(:,:) !! One-based linkage matrix.
-        real(dp), intent(in) :: y(:) !! Condensed pairwise distances.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage matrix.
+        real(dp), intent(in) :: y(:) !! shape (m); Condensed pairwise distances.
         integer, intent(out), optional :: status !! Zero on valid inputs.
         integer :: n
 
@@ -1417,17 +1496,19 @@ contains
     end function correspond
 
 
-    pure logical function is_valid_linkage(z) result(ok)
+    recursive pure logical function is_valid_linkage(z) result(ok)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
         ! Check topology, node numbers, distances, and exact leaf counts.
-        real(dp), intent(in) :: z(:,:) !! One-based linkage matrix, shape (n-1,4).
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); One-based linkage matrix.
         ok = valid_linkage(z)
     end function is_valid_linkage
 
-    pure logical function is_valid_im(r) result(ok)
+    recursive pure logical function is_valid_im(r) result(ok)
+        !! Valid statistics have n-1 rows and four columns, n>=2.
         ! Numeric inconsistency-matrix validator. Accepts nonnegative
         ! link-height means, standard deviations, and link counts.
         ! Unlike SciPy's permissive 1.17 validator, reject nonfinite values.
-        real(dp), intent(in) :: r(:,:) !! Inconsistency statistics, shape (n-1,4).
+        real(dp), intent(in) :: r(:,:) !! shape (n-1,4); Inconsistency statistics.
         ok = .false.
         if (size(r,1) < 1 .or. size(r,2) /= 4) return
         if (.not. all(ieee_is_finite(r))) return
@@ -1437,12 +1518,13 @@ contains
         ok = .true.
     end function is_valid_im
 
-    logical function is_isomorphic(labels1, labels2, status) result(equal)
+    recursive logical function is_isomorphic(labels1, labels2, status) result(equal)
+        !! n=size(labels1)=size(labels2)>=0; empty partitions are permitted.
         ! Equivalence of flat partitions independent of numeric label IDs.
         ! Sort indices by each label array in turn to establish a bijection.
         ! Time O(n log n), memory O(n); labels may be any Fortran integers.
-        integer, intent(in) :: labels1(:) !! First flat-cluster assignment.
-        integer, intent(in) :: labels2(:) !! Second flat-cluster assignment.
+        integer, intent(in) :: labels1(:) !! shape (n); First flat-cluster assignment.
+        integer, intent(in) :: labels2(:) !! shape (n); Second flat-cluster assignment.
         integer, intent(out), optional :: status !! Zero if lengths agree.
         integer, allocatable :: order(:), work(:)
         integer :: n, i
@@ -1468,11 +1550,13 @@ contains
         equal = .true.
     end function is_isomorphic
 
-    pure subroutine sort_label_indices(keys, order, work)
+    recursive pure subroutine sort_label_indices(keys, order, work)
+        !! n=size(order)>=0; size(work)=n; n_keys=size(keys)>=0.
+        !! Every order entry indexes 1..n_keys; empty order/work arrays are permitted.
         ! Stable bottom-up mergesort; always terminates for 32-bit n.
-        integer, intent(in) :: keys(:) !! Keys used for sorting.
-        integer, intent(inout) :: order(:) !! Index permutation to sort.
-        integer, intent(out) :: work(:) !! Workspace, same size as order.
+        integer, intent(in) :: keys(:) !! shape (n_keys); Keys used for sorting.
+        integer, intent(inout) :: order(:) !! shape (n); Index permutation to sort.
+        integer, intent(out) :: work(:) !! shape (n); Workspace, same size as order.
         integer :: n, width, base, mid, last, i, j, k
 
         n = size(order)
@@ -1509,10 +1593,11 @@ contains
         end do
     end subroutine sort_label_indices
 
-    function to_mlab_linkage(z, status) result(mlab)
+    recursive function to_mlab_linkage(z, status) result(mlab)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
         ! The native SciFort linkage already uses MATLAB's one-based IDs;
         ! converting to MATLAB therefore just discards the leaf counts.
-        real(dp), intent(in) :: z(:,:) !! Native linkage, shape (n-1,4).
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Native linkage.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: mlab(:,:)
 
@@ -1523,10 +1608,11 @@ contains
         if (present(status)) status = cluster_success
     end function to_mlab_linkage
 
-    function from_mlab_linkage(mlab, status) result(z)
+    recursive function from_mlab_linkage(mlab, status) result(z)
+        !! n=size(mlab,1)+1>=2; child IDs are one-based.
         ! Reconstruct fourth-column cluster cardinalities from MATLAB's
         ! three-column, one-based linkage representation.
-        real(dp), intent(in) :: mlab(:,:) !! MATLAB linkage, shape (n-1,3).
+        real(dp), intent(in) :: mlab(:,:) !! shape (n-1,3); MATLAB linkage.
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: z(:,:)
         integer, allocatable :: counts(:)
@@ -1573,12 +1659,13 @@ contains
         if (present(status)) status = cluster_success
     end function from_mlab_linkage
 
-    function dendrogram(z, status, count_sort, distance_sort) result(layout)
+    recursive function dendrogram(z, status, count_sort, distance_sort) result(layout)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
         ! Compute SciPy's *untruncated*, vertical dendrogram(no_plot=True)
         ! geometry without invoking a plotting package. Columns in each
         ! row describe the four vertices of one U-shaped link segment.
         ! Child sorting affects rendering but never changes the input tree.
-        real(dp), intent(in) :: z(:,:) !! Valid one-based linkage matrix.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid one-based linkage matrix.
         integer, intent(out), optional :: status !! Zero on success.
         character(len=*), intent(in), optional :: count_sort !! 'none', 'ascending', or 'descending'.
         character(len=*), intent(in), optional :: distance_sort !! 'none', 'ascending', or 'descending'.
@@ -1677,7 +1764,7 @@ contains
         if (present(status)) status = cluster_success
     end function dendrogram
 
-    pure logical function valid_sort_rule(rule) result(ok)
+    recursive pure logical function valid_sort_rule(rule) result(ok)
         character(len=*), intent(in) :: rule !! Sorting convention.
         select case (rule)
         case ('none', 'ascending', 'descending')
@@ -1687,9 +1774,11 @@ contains
         end select
     end function valid_sort_rule
 
-    pure integer function subtree_count(node,z,n) result(count)
+    recursive pure integer function subtree_count(node,z,n) result(count)
+        !! Valid z has n-1 merge rows and four columns, n>=2; IDs are one-based.
+        !! 1<=node<=2*n-1; n is the supplied original leaf count.
         integer, intent(in) :: node !! One-based cluster node ID.
-        real(dp), intent(in) :: z(:,:) !! Valid linkage matrix.
+        real(dp), intent(in) :: z(:,:) !! shape (n-1,4); Valid linkage matrix.
         integer, intent(in) :: n !! Number of original observations.
         count = 1
         if (node > n) count = int(z(node-n,4))

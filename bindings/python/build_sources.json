@@ -26,6 +26,8 @@
     "carlson_elliptic_values",
     "censored_bridge",
     "censored_nd",
+    "cluster_hierarchy",
+    "cluster_vq",
     "complex_associated_legendre_values",
     "complex_bessel_derivatives",
     "complex_bessel_values",
@@ -1607,6 +1609,25 @@
     "src/c_api/generated/chi_generated.f90": [
       "src/c_api/chi_probability_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/generated/cluster_hierarchy_bridge.f90": [
+      "src/cluster_hierarchy.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/cluster_hierarchy_generated.f90": [
+      "src/c_api/generated/cluster_hierarchy_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/cluster_vq_bridge.f90": [
+      "src/cluster_vq.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
+    "src/c_api/generated/cluster_vq_generated.f90": [
+      "src/c_api/generated/cluster_vq_bridge.f90",
+      "src/c_api/rng_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
     ],
     "src/c_api/generated/complex_associated_legendre_values_generated.f90": [
       "src/c_api/complex_associated_legendre_values_bridge.f90",
@@ -5247,6 +5268,14 @@
       "src/stats/vonmises.f90",
       "src/stats/weibull.f90"
     ],
+    "src/cluster_hierarchy.f90": [
+      "src/kinds.f90",
+      "src/spatial_distance.f90"
+    ],
+    "src/cluster_vq.f90": [
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
     "src/confidence_interval.f90": [
       "src/kinds.f90"
     ],
@@ -6594,6 +6623,9 @@
       "src/signal_analog_sos.f90",
       "src/signal_bilinear.f90",
       "src/signal_frequency_transforms.f90"
+    ],
+    "src/spatial_distance.f90": [
+      "src/kinds.f90"
     ],
     "src/special/airy.f90": [
       "src/constants.f90",
@@ -8270,6 +8302,8 @@
     "scifort_c_api_generated_censored_nd": "src/c_api/generated/censored_nd_generated.f90",
     "scifort_c_api_generated_chi": "src/c_api/generated/chi_generated.f90",
     "scifort_c_api_generated_chi2": "src/c_api/generated/chi2_generated.f90",
+    "scifort_c_api_generated_cluster_hierarchy": "src/c_api/generated/cluster_hierarchy_generated.f90",
+    "scifort_c_api_generated_cluster_vq": "src/c_api/generated/cluster_vq_generated.f90",
     "scifort_c_api_generated_complex_associated_legendre_values": "src/c_api/generated/complex_associated_legendre_values_generated.f90",
     "scifort_c_api_generated_complex_bessel_derivatives": "src/c_api/generated/complex_bessel_derivatives_generated.f90",
     "scifort_c_api_generated_complex_bessel_values": "src/c_api/generated/complex_bessel_values_generated.f90",
@@ -8899,6 +8933,10 @@
     "scifort_chi": "src/stats/chi.f90",
     "scifort_chi2": "src/stats/chi2.f90",
     "scifort_chi_probability_bridge": "src/c_api/chi_probability_bridge.f90",
+    "scifort_cluster_hierarchy": "src/cluster_hierarchy.f90",
+    "scifort_cluster_hierarchy_bridge": "src/c_api/generated/cluster_hierarchy_bridge.f90",
+    "scifort_cluster_vq": "src/cluster_vq.f90",
+    "scifort_cluster_vq_bridge": "src/c_api/generated/cluster_vq_bridge.f90",
     "scifort_complex_associated_legendre_values_bridge": "src/c_api/complex_associated_legendre_values_bridge.f90",
     "scifort_complex_bessel_derivatives_bridge": "src/c_api/complex_bessel_derivatives_bridge.f90",
     "scifort_complex_bessel_values_bridge": "src/c_api/complex_bessel_values_bridge.f90",
@@ -9532,6 +9570,7 @@
     "scifort_skewcauchy_probability_bridge": "src/c_api/skewcauchy_probability_bridge.f90",
     "scifort_skewnorm": "src/stats/skewnorm.f90",
     "scifort_skewnorm_probability_bridge": "src/c_api/skewnorm_probability_bridge.f90",
+    "scifort_spatial_distance": "src/spatial_distance.f90",
     "scifort_special_distribution_helpers": "src/special/distribution_helpers.f90",
     "scifort_special_elementary": "src/special/elementary.f90",
     "scifort_special_noncentral_distribution_helpers": "src/special/noncentral_distribution_helpers.f90",
@@ -9889,6 +9928,10 @@
     "src/c_api/generated/censored_nd_generated.f90": "cb18b4736b61e66a0c303431a233cad6ccc3bcc750d4139d883ebc25bdcc1ea3",
     "src/c_api/generated/chi2_generated.f90": "eb77a10fcddecf5889c3580d3e03c8cd9ab4accfcb1188ba9d9ac019a55ed458",
     "src/c_api/generated/chi_generated.f90": "f8780b2b72ca75a90b22d84d8f59f29e3dab318364e1ef4dea1804f13f079605",
+    "src/c_api/generated/cluster_hierarchy_bridge.f90": "c6c80f25cf82346487aa60a55f7d4d125432f147060aad2f13574ebc370fdf39",
+    "src/c_api/generated/cluster_hierarchy_generated.f90": "b581f14342d3e999307499a483ca1465ffe1e59959d7d221e3d28ad8c1d47090",
+    "src/c_api/generated/cluster_vq_bridge.f90": "b4acf2b31e3a4789577af227309f8450674fcd3ea641379761b808f625fc7fd7",
+    "src/c_api/generated/cluster_vq_generated.f90": "5b04b32dad29877b688c37500dd670091a0f6b6cb89e568e006431ee58be58df",
     "src/c_api/generated/complex_associated_legendre_values_generated.f90": "b5b8a3b927e5389962edf0e827545dd253e28f7cc3954dacf09b6c0fcbec1725",
     "src/c_api/generated/complex_bessel_derivatives_generated.f90": "113963c9fb08db1d06a544c0db95978be87d2c13f9e031fdbe627e823b17aeb3",
     "src/c_api/generated/complex_bessel_values_generated.f90": "edce52dc75388d97be72cbfbfde390af1697be6d289ebcd87301271557ca4246",
@@ -10749,6 +10792,8 @@
     "src/c_api/zipf_probability_bridge.f90": "037f6a635ccbcfedcac2d2be22c733c1200fb3e1eadc4a8ad1d484bc6d95fdc3",
     "src/c_api/zipfian_probability_bridge.f90": "0a1f1cf63d878143191c5502ec7a477ce83c597001b19fd46d2cfe1ab0831d0e",
     "src/censored.f90": "73f07f50af0ec16815b9eb71951b993cefa90c271eb743d2ca8dff9c3527ee15",
+    "src/cluster_hierarchy.f90": "f924cf6eaaa4a567bc003c352e5294a2ef6e5df6e53bbd5f0ff4ac27ff0fb0f2",
+    "src/cluster_vq.f90": "7c18a0bda68715aa26f0d9c591f530c80c98a465a25af149d46e016112a8beac",
     "src/confidence_interval.f90": "35da7dfcdb59005317593108def91081c23e875ed35cd3e8f6a145bc8d2fa0f2",
     "src/constants.f90": "c49598c1f413384af26a4468b2ff442a68d5f015a983c404bd3150e6cdde874e",
     "src/contingency_meta.f90": "4c9ec0ee0bb384d3707d9e6caddbffad09831c9dc3675406bac8cfba8430c23f",
@@ -10970,6 +11015,7 @@
     "src/signal_windows_extra.f90": "3b069337e2ea36c475c1e26efe24e09000a5235dc2c7dacacdd48a9ba126ffa6",
     "src/signal_zpk_conversion.f90": "322d9d8615c5d5fa4f0059896708ffff82eb2fa5f059ce5e916484981c7ff812",
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
+    "src/spatial_distance.f90": "669167aa41102b4233bf29d15b8ed6cd1af9cf0cce734a3896ff625336b1d189",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
@@ -11732,6 +11778,13 @@
     "src/c_api/generated/censored_nd_generated.f90",
     "src/c_api/generated/chi2_generated.f90",
     "src/c_api/generated/chi_generated.f90",
+    "src/spatial_distance.f90",
+    "src/cluster_hierarchy.f90",
+    "src/c_api/generated/cluster_hierarchy_bridge.f90",
+    "src/c_api/generated/cluster_hierarchy_generated.f90",
+    "src/cluster_vq.f90",
+    "src/c_api/generated/cluster_vq_bridge.f90",
+    "src/c_api/generated/cluster_vq_generated.f90",
     "src/c_api/complex_associated_legendre_values_bridge.f90",
     "src/c_api/generated/complex_associated_legendre_values_generated.f90",
     "src/c_api/complex_bessel_derivatives_bridge.f90",

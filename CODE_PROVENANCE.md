@@ -15776,6 +15776,27 @@ copied. Polynomial closed forms independently verify coordinate derivatives and
 the affine chain rule. See docs/nd_spline_c_api.md for ownership, resource limits
 and the intentional transactional-preparation difference from the native API.
 
+## Clustering C/Python interfaces
+
+The two clustering recipes, C/Python policies and NumPy conveniences are original
+SciFort MIT integration work over src/cluster_vq.f90 and
+src/cluster_hierarchy.f90. Existing clustering, distance and RNG algorithm
+provenance remains authoritative. No upstream implementation, numerical formula,
+coefficient, stopping rule or new dependency is imported by this interface batch.
+The reusable tool supplies value-state forwarding, capacity/optional transport,
+external record completion and numeric record-array serialization; SciFort's
+type names, RNG codec and numerical conventions remain in its consuming policies.
+
+Native edits add readable constrained-array documentation and recursion
+attributes to reviewed call chains, including the required distance helpers.
+Python converts array layouts and indices, trims capacity buffers, reconstructs
+copied tree references and supplies iterative leaf traversal. Numerical updates,
+distances, hierarchy cuts/statistics and optimal ordering stay native. Installed
+SciPy public APIs provide test references; direct native calls independently
+check randomized results and resulting RNG components. No SciPy implementation
+source is copied. See docs/cluster_c_api.md for status, buffer, stream, indexing
+and compatibility contracts.
+
 ## Clustering and pairwise-distance optional forwarding
 
 The optional-forwarding guards in src/spatial_distance.f90 and

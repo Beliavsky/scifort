@@ -1,0 +1,3871 @@
+{
+  "generated_symbol_count": 46,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "average_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_average_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "average_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_average_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "centroid_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_centroid_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "centroid_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_centroid_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "complete_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_complete_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "complete_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_complete_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "y",
+        "status",
+        "native_code",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_y1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "cophenetic_correlation",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_y1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_cophenetic_correlation"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "cophenetic_distances",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_cophenetic_distances"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "y",
+        "status",
+        "native_code",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_y1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "correspond",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_y1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_correspond"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "has_n_clusters",
+        "n_clusters",
+        "has_height",
+        "height",
+        "status",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_n_clusters1",
+        "n_height1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_height1": 0,
+        "n_n_clusters1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "height": "has_height",
+        "n_clusters": "has_n_clusters"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "cut_tree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_height1": {
+            "argument": "height",
+            "axis": 1
+          },
+          "n_n_clusters1": {
+            "argument": "n_clusters",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_height1": 0,
+          "n_n_clusters1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "height": [
+          "n_height1"
+        ],
+        "n_clusters": [
+          "n_n_clusters1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_cut_tree"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "has_count_sort",
+        "count_sort",
+        "has_distance_sort",
+        "distance_sort",
+        "leaves",
+        "used_leaves1",
+        "icoord",
+        "used_icoord1",
+        "used_icoord2",
+        "dcoord",
+        "used_dcoord1",
+        "used_dcoord2"
+      ],
+      "character_inputs": {
+        "count_sort": {
+          "ascending": 1,
+          "descending": 2,
+          "none": 0
+        },
+        "distance_sort": {
+          "ascending": 1,
+          "descending": 2,
+          "none": 0
+        }
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_leaves1",
+        "n_icoord1",
+        "n_icoord2",
+        "n_dcoord1",
+        "n_dcoord2"
+      ],
+      "dimensions": {
+        "n_dcoord1": 0,
+        "n_dcoord2": 0,
+        "n_icoord1": 0,
+        "n_icoord2": 0,
+        "n_leaves1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "count_sort": "has_count_sort",
+        "distance_sort": "has_distance_sort"
+      },
+      "procedure": "dendrogram",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dcoord1": {
+            "argument": "dcoord",
+            "axis": 1
+          },
+          "n_dcoord2": {
+            "argument": "dcoord",
+            "axis": 2
+          },
+          "n_icoord1": {
+            "argument": "icoord",
+            "axis": 1
+          },
+          "n_icoord2": {
+            "argument": "icoord",
+            "axis": 2
+          },
+          "n_leaves1": {
+            "argument": "leaves",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_dcoord1": 0,
+          "n_dcoord2": 0,
+          "n_icoord1": 0,
+          "n_icoord2": 0,
+          "n_leaves1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dcoord": [
+          "n_dcoord1",
+          "n_dcoord2"
+        ],
+        "icoord": [
+          "n_icoord1",
+          "n_icoord2"
+        ],
+        "leaves": [
+          "n_leaves1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_dendrogram"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "threshold",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fcluster_distance",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_distance"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "threshold",
+        "status",
+        "has_depth",
+        "depth",
+        "has_r",
+        "r",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_r1",
+        "n_r2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "r": "has_r"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "depth": "has_depth"
+      },
+      "procedure": "fcluster_inconsistent",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_inconsistent"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "threshold",
+        "has_criterion",
+        "criterion",
+        "has_depth",
+        "depth",
+        "has_r",
+        "r",
+        "has_monocrit",
+        "monocrit",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "character_inputs": {
+        "criterion": {
+          "distance": 1,
+          "inconsistent": 0,
+          "maxclust": 2,
+          "maxclust_monocrit": 4,
+          "monocrit": 3
+        }
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_r1",
+        "n_r2",
+        "n_monocrit1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_monocrit1": 0,
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "monocrit": "has_monocrit",
+        "r": "has_r"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "depth": "has_depth"
+      },
+      "procedure": "fcluster_integer",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_monocrit1": {
+            "argument": "monocrit",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_monocrit1": 0,
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "monocrit": [
+          "n_monocrit1"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_integer"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "max_clusters",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fcluster_maxclust",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_maxclust"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "criterion",
+        "max_clusters",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_criterion1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_criterion1": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fcluster_maxclust_monocrit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_criterion1": {
+            "argument": "criterion",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_criterion1": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "criterion": [
+          "n_criterion1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_maxclust_monocrit"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "criterion",
+        "threshold",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_criterion1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_criterion1": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fcluster_monocrit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_criterion1": {
+            "argument": "criterion",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_criterion1": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "criterion": [
+          "n_criterion1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_monocrit"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "threshold",
+        "has_criterion",
+        "criterion",
+        "has_depth",
+        "depth",
+        "has_r",
+        "r",
+        "has_monocrit",
+        "monocrit",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "character_inputs": {
+        "criterion": {
+          "distance": 1,
+          "inconsistent": 0,
+          "maxclust": 2,
+          "maxclust_monocrit": 4,
+          "monocrit": 3
+        }
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_r1",
+        "n_r2",
+        "n_monocrit1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_monocrit1": 0,
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "monocrit": "has_monocrit",
+        "r": "has_r"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "depth": "has_depth"
+      },
+      "procedure": "fcluster_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_monocrit1": {
+            "argument": "monocrit",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_monocrit1": 0,
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "monocrit": [
+          "n_monocrit1"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fcluster_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "threshold",
+        "has_criterion",
+        "criterion",
+        "has_metric",
+        "metric",
+        "has_depth",
+        "depth",
+        "has_method",
+        "method",
+        "has_r",
+        "r",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "character_inputs": {
+        "criterion": {
+          "distance": 1,
+          "inconsistent": 0,
+          "maxclust": 2,
+          "maxclust_monocrit": 4,
+          "monocrit": 3
+        },
+        "method": {
+          "average": 2,
+          "centroid": 4,
+          "complete": 1,
+          "median": 5,
+          "single": 0,
+          "ward": 6,
+          "weighted": 3
+        },
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_r1",
+        "n_r2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "r": "has_r"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "depth": "has_depth",
+        "method": "has_method",
+        "metric": "has_metric"
+      },
+      "procedure": "fclusterdata_integer",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fclusterdata_integer"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "threshold",
+        "has_criterion",
+        "criterion",
+        "has_metric",
+        "metric",
+        "has_depth",
+        "depth",
+        "has_method",
+        "method",
+        "has_r",
+        "r",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "character_inputs": {
+        "criterion": {
+          "distance": 1,
+          "inconsistent": 0,
+          "maxclust": 2,
+          "maxclust_monocrit": 4,
+          "monocrit": 3
+        },
+        "method": {
+          "average": 2,
+          "centroid": 4,
+          "complete": 1,
+          "median": 5,
+          "single": 0,
+          "ward": 6,
+          "weighted": 3
+        },
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_r1",
+        "n_r2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "r": "has_r"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "criterion": "has_criterion",
+        "depth": "has_depth",
+        "method": "has_method",
+        "metric": "has_metric"
+      },
+      "procedure": "fclusterdata_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_fclusterdata_real"
+      ]
+    },
+    {
+      "arguments": [
+        "mlab",
+        "status",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_mlab1",
+        "n_mlab2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_mlab1": 0,
+        "n_mlab2": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "from_mlab_linkage",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_mlab1": {
+            "argument": "mlab",
+            "axis": 1
+          },
+          "n_mlab2": {
+            "argument": "mlab",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_mlab1": 0,
+          "n_mlab2": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "mlab": [
+          "n_mlab1",
+          "n_mlab2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_from_mlab_linkage"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "has_depth",
+        "depth",
+        "status",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "depth": "has_depth"
+      },
+      "procedure": "inconsistent",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_inconsistent"
+      ]
+    },
+    {
+      "arguments": [
+        "labels1",
+        "labels2",
+        "status",
+        "native_code",
+        "values"
+      ],
+      "dimension_order": [
+        "n_labels11",
+        "n_labels21"
+      ],
+      "dimensions": {
+        "n_labels11": 0,
+        "n_labels21": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "is_isomorphic",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_labels11": {
+            "argument": "labels1",
+            "axis": 1
+          },
+          "n_labels21": {
+            "argument": "labels2",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_labels11": 0,
+          "n_labels21": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "labels1": [
+          "n_labels11"
+        ],
+        "labels2": [
+          "n_labels21"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_is_isomorphic"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "native_code",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2"
+      ],
+      "dimensions": {
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "is_monotonic",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_is_monotonic"
+      ]
+    },
+    {
+      "arguments": [
+        "r",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_r1",
+        "n_r2"
+      ],
+      "dimensions": {
+        "n_r1": 0,
+        "n_r2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "is_valid_im",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_r1": 0,
+          "n_r2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_is_valid_im"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2"
+      ],
+      "dimensions": {
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "is_valid_linkage",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_is_valid_linkage"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "labels",
+        "status",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_labels1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_labels1": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "leaders",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_labels1": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "labels": [
+          "n_labels1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_leaders"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "leaves_list",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_leaves_list"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "has_method",
+        "method",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "average": 2,
+          "centroid": 4,
+          "complete": 1,
+          "median": 5,
+          "single": 0,
+          "ward": 6,
+          "weighted": 3
+        }
+      },
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "linkage_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_linkage_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_method",
+        "method",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "average": 2,
+          "centroid": 4,
+          "complete": 1,
+          "median": 5,
+          "single": 0,
+          "ward": 6,
+          "weighted": 3
+        },
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method",
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "linkage_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_linkage_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "maxdists",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_maxdists"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "r",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_r1",
+        "n_r2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "maxinconsts",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_maxinconsts"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "r",
+        "column",
+        "status",
+        "native_code",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_r1",
+        "n_r2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_values1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "maxrstat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_values1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_maxrstat"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "median_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_median_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "median_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_median_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "native_code",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2"
+      ],
+      "dimensions": {
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "num_obs_linkage",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_num_obs_linkage"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "y",
+        "status",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "optimal_leaf_ordering_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_optimal_leaf_ordering_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "x",
+        "status",
+        "has_metric",
+        "metric",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric"
+      },
+      "procedure": "optimal_leaf_ordering_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_optimal_leaf_ordering_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "single_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_single_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "single_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_single_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "to_mlab_linkage",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_to_mlab_linkage"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "status",
+        "nodes_used",
+        "id",
+        "left",
+        "right",
+        "parent",
+        "count",
+        "distance"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_z2",
+        "n_id1",
+        "n_left1",
+        "n_right1",
+        "n_parent1",
+        "n_count1",
+        "n_distance1"
+      ],
+      "dimensions": {
+        "n_count1": 0,
+        "n_distance1": 0,
+        "n_id1": 0,
+        "n_left1": 0,
+        "n_parent1": 0,
+        "n_right1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "to_tree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_count1": {
+            "argument": "count",
+            "axis": 1
+          },
+          "n_distance1": {
+            "argument": "distance",
+            "axis": 1
+          },
+          "n_id1": {
+            "argument": "id",
+            "axis": 1
+          },
+          "n_left1": {
+            "argument": "left",
+            "axis": 1
+          },
+          "n_parent1": {
+            "argument": "parent",
+            "axis": 1
+          },
+          "n_right1": {
+            "argument": "right",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_count1": 0,
+          "n_distance1": 0,
+          "n_id1": 0,
+          "n_left1": 0,
+          "n_parent1": 0,
+          "n_right1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "count": [
+          "n_count1"
+        ],
+        "distance": [
+          "n_distance1"
+        ],
+        "id": [
+          "n_id1"
+        ],
+        "left": [
+          "n_left1"
+        ],
+        "parent": [
+          "n_parent1"
+        ],
+        "right": [
+          "n_right1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_to_tree"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "ward_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_ward_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "ward_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_ward_observations"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "weighted_condensed",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_weighted_condensed"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "has_metric",
+        "metric",
+        "status",
+        "has_optimal_ordering",
+        "optimal_ordering",
+        "native_code",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "character_inputs": {
+        "metric": {
+          "braycurtis": 10,
+          "canberra": 9,
+          "chebyshev": 3,
+          "cityblock": 2,
+          "correlation": 6,
+          "cosine": 5,
+          "dice": 11,
+          "euclidean": 0,
+          "hamming": 7,
+          "jaccard": 8,
+          "jensenshannon": 16,
+          "mahalanobis": 18,
+          "minkowski": 4,
+          "rogerstanimoto": 12,
+          "russellrao": 13,
+          "seuclidean": 17,
+          "sokalsneath": 14,
+          "sqeuclidean": 1,
+          "yule": 15
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "optimal_ordering": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric",
+        "optimal_ordering": "has_optimal_ordering"
+      },
+      "procedure": "weighted_observations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_hierarchy_weighted_observations"
+      ]
+    }
+  ],
+  "public_api_count": 46,
+  "source": "src/c_api/generated/cluster_hierarchy_bridge.f90",
+  "source_sha256": "c6c80f25cf82346487aa60a55f7d4d125432f147060aad2f13574ebc370fdf39"
+}

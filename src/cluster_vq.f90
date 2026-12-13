@@ -43,8 +43,12 @@ module scifort_cluster_vq
 
 contains
 
-    function whiten_matrix(obs, status) result(result_matrix)
-        real(dp), intent(in) :: obs(:,:) !! Observations by rows; finite, nonempty.
+    recursive function whiten_matrix(obs, status) result(result_matrix)
+        !! Rescale features by their population standard deviations; constant features are
+        !! unchanged.
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Observations by rows; finite, nonempty.
         integer, intent(out), optional :: status !! Zero on success, one for invalid observations.
         real(dp), allocatable :: result_matrix(:,:)
         real(dp) :: scale, center, variance
@@ -75,8 +79,13 @@ contains
         if (present(status)) status = cluster_vq_success
     end function whiten_matrix
 
-    function whiten_vector(obs, status) result(result_vector)
-        real(dp), intent(in) :: obs(:) !! One-dimensional observations, at least one finite value.
+    recursive function whiten_vector(obs, status) result(result_vector)
+        !! Rescale features by their population standard deviations; constant features are
+        !! unchanged.
+        !! n=size(obs) is the observation count; p=1 for vector input.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        real(dp), intent(in) :: obs(:) !! shape (n); One-dimensional observations, at least one
+        !! finite value.
         integer, intent(out), optional :: status !! Zero on success, one for invalid observations.
         real(dp), allocatable :: result_vector(:)
         real(dp), allocatable :: values(:,:)
@@ -88,9 +97,10 @@ contains
         if (present(status)) status = code
     end function whiten_vector
 
-    pure function euclidean_distance(x, y) result(distance)
-        real(dp), intent(in) :: x(:) !! First feature vector.
-        real(dp), intent(in) :: y(:) !! Second feature vector of the same length.
+    recursive pure function euclidean_distance(x, y) result(distance)
+        !! p=size(x)=size(y)>=0; empty vectors are permitted.
+        real(dp), intent(in) :: x(:) !! shape (p); First feature vector.
+        real(dp), intent(in) :: y(:) !! shape (p); Second feature vector of the same length.
         real(dp) :: distance, scale
 
         ! Scaling before subtraction/squaring prevents intermediate overflow.
@@ -102,11 +112,18 @@ contains
         end if
     end function euclidean_distance
 
-    subroutine vq_matrix(obs, codebook, labels, distances, status)
-        real(dp), intent(in) :: obs(:,:) !! Finite observations, shape (n, features).
-        real(dp), intent(in) :: codebook(:,:) !! Finite centroids, shape (k, features), k >= 1.
-        integer, allocatable, intent(out) :: labels(:) !! One-based nearest-centroid indices.
-        real(dp), allocatable, intent(out) :: distances(:) !! Euclidean distance to the nearest centroid.
+    recursive subroutine vq_matrix(obs, codebook, labels, distances, status)
+        !! Output arrays have the stated shapes on success and are empty on invalid input.
+        !! Assign observations to their nearest Euclidean codebook entries and return distances.
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(codebook,1) is the center count, k>=1; feature counts match obs.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite observations.
+        real(dp), intent(in) :: codebook(:,:) !! shape (k,p); Finite centroids, k >= 1.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); One-based nearest-centroid
+        !! indices.
+        real(dp), allocatable, intent(out) :: distances(:) !! shape (n); Euclidean distance to the
+        !! nearest centroid.
         integer, intent(out), optional :: status !! Zero on success, one for invalid input.
         real(dp) :: d, best
         integer :: i, j, nearest
@@ -134,11 +151,18 @@ contains
         if (present(status)) status = cluster_vq_success
     end subroutine vq_matrix
 
-    subroutine vq_vector(obs, codebook, labels, distances, status)
-        real(dp), intent(in) :: obs(:) !! Finite one-dimensional observations.
-        real(dp), intent(in) :: codebook(:) !! Nonempty vector of candidate centroids.
-        integer, allocatable, intent(out) :: labels(:) !! One-based nearest-centroid indices.
-        real(dp), allocatable, intent(out) :: distances(:) !! Absolute distance to assigned centroid.
+    recursive subroutine vq_vector(obs, codebook, labels, distances, status)
+        !! Output arrays have the stated shapes on success and are empty on invalid input.
+        !! Assign observations to their nearest Euclidean codebook entries and return distances.
+        !! n=size(obs) is the observation count; p=1 for vector input.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(codebook) is the center count, k>=1; feature counts match obs.
+        real(dp), intent(in) :: obs(:) !! shape (n); Finite one-dimensional observations.
+        real(dp), intent(in) :: codebook(:) !! shape (k); Nonempty vector of candidate centroids.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); One-based nearest-centroid
+        !! indices.
+        real(dp), allocatable, intent(out) :: distances(:) !! shape (n); Absolute distance to
+        !! assigned centroid.
         integer, intent(out), optional :: status !! Zero on success, one for invalid input.
         integer :: code
 
@@ -147,11 +171,17 @@ contains
         if (present(status)) status = code
     end subroutine vq_vector
 
-    subroutine kmeans2_vector_count(obs,k,centroids,labels,status,state,iterations,init,missing)
-        real(dp), intent(in) :: obs(:) !! Finite one-dimensional observations.
+    recursive subroutine kmeans2_vector_count(obs,k,centroids,labels,status,state,iterations,init,missing)
+        !! Perform fixed-iteration Lloyd clustering from supplied or explicitly randomized centers.
+        !! n=size(obs) is the observation count; p=1 for vector input.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! For count initialization, 1<=k<=n.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:) !! shape (n); Finite one-dimensional observations.
         integer, intent(in) :: k !! Requested number of centers, 1 <= k <= n.
-        real(dp), allocatable, intent(out) :: centroids(:) !! Final one-dimensional centers.
-        integer, allocatable, intent(out) :: labels(:) !! One-based final assignments.
+        real(dp), allocatable, intent(out) :: centroids(:) !! shape (k); Final one-dimensional
+        !! centers.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); One-based final assignments.
         integer, intent(out) :: status !! Zero on success or diagnostic status.
         type(rng_state), intent(inout), optional :: state !! Explicit RNG; required for count init.
         integer, intent(in), optional :: iterations !! Lloyd iteration count, default 10.
@@ -165,11 +195,17 @@ contains
         if (size(centroids)>0) centroids=matrix(:,1)
     end subroutine kmeans2_vector_count
 
-    subroutine kmeans2_vector_initial(obs,initial,centroids,labels,status,iterations,missing)
-        real(dp), intent(in) :: obs(:) !! Finite one-dimensional observations.
-        real(dp), intent(in) :: initial(:) !! Initial one-dimensional centers.
-        real(dp), allocatable, intent(out) :: centroids(:) !! Final one-dimensional centers.
-        integer, allocatable, intent(out) :: labels(:) !! One-based final assignments.
+    recursive subroutine kmeans2_vector_initial(obs,initial,centroids,labels,status,iterations,missing)
+        !! Perform fixed-iteration Lloyd clustering from supplied or explicitly randomized centers.
+        !! n=size(obs) is the observation count; p=1 for vector input.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(initial) is the center count, k>=1; feature counts match obs.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:) !! shape (n); Finite one-dimensional observations.
+        real(dp), intent(in) :: initial(:) !! shape (k); Initial one-dimensional centers.
+        real(dp), allocatable, intent(out) :: centroids(:) !! shape (k); Final one-dimensional
+        !! centers.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); One-based final assignments.
         integer, intent(out) :: status !! Zero on success or diagnostic status.
         integer, intent(in), optional :: iterations !! Lloyd iteration count, default 10.
         character(len=*), intent(in), optional :: missing !! 'warn' or 'raise'.
@@ -181,11 +217,17 @@ contains
         if (size(centroids)>0) centroids=matrix(:,1)
     end subroutine kmeans2_vector_initial
 
-    subroutine kmeans2_count(obs, k, centroids, labels, status, state, iterations, init, missing)
-        real(dp), intent(in) :: obs(:,:) !! Finite observation matrix, (n, features).
+    recursive subroutine kmeans2_count(obs, k, centroids, labels, status, state, iterations, init, missing)
+        !! Perform fixed-iteration Lloyd clustering from supplied or explicitly randomized centers.
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! For count initialization, 1<=k<=n.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite observation matrix.
         integer, intent(in) :: k !! Number of clusters, 1 <= k <= n.
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Final k centers.
-        integer, allocatable, intent(out) :: labels(:) !! One-based final nearest-center labels.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (k,p); Final k centers.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); One-based final
+        !! nearest-center labels.
         integer, intent(out) :: status !! Zero on success; invalid input or empty cluster otherwise.
         type(rng_state), intent(inout), optional :: state !! Explicit RNG, required for initialization.
         integer, intent(in), optional :: iterations !! Lloyd iterations, default 10, >= 1.
@@ -209,11 +251,17 @@ contains
         call run_kmeans2(obs,initial,centroids,labels,status,iterations,missing)
     end subroutine kmeans2_count
 
-    subroutine kmeans2_matrix(obs, initial, centroids, labels, status, iterations, missing)
-        real(dp), intent(in) :: obs(:,:) !! Finite observation matrix, (n, features).
-        real(dp), intent(in) :: initial(:,:) !! Initial centroids, shape (k, features), k >= 1.
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Final k centers.
-        integer, allocatable, intent(out) :: labels(:) !! One-based final nearest-center labels.
+    recursive subroutine kmeans2_matrix(obs, initial, centroids, labels, status, iterations, missing)
+        !! Perform fixed-iteration Lloyd clustering from supplied or explicitly randomized centers.
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(initial,1) is the center count, k>=1; feature counts match obs.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite observation matrix.
+        real(dp), intent(in) :: initial(:,:) !! shape (k,p); Initial centroids, k >= 1.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (k,p); Final k centers.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); One-based final
+        !! nearest-center labels.
         integer, intent(out) :: status !! Zero on success; invalid input or empty cluster otherwise.
         integer, intent(in), optional :: iterations !! Lloyd iterations, default 10, >= 1.
         character(len=*), intent(in), optional :: missing !! 'warn' (default) or 'raise'.
@@ -226,21 +274,28 @@ contains
         call run_kmeans2(obs,initial,centroids,labels,status,iterations,missing)
     end subroutine kmeans2_matrix
 
-    pure logical function valid_observations(obs) result(valid)
-        real(dp), intent(in) :: obs(:,:) !! Observation matrix to validate.
+    recursive pure logical function valid_observations(obs) result(valid)
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! Empty or nonfinite observations return false.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Observation matrix to validate.
         valid = size(obs,1)>0 .and. size(obs,2)>0
         if (valid) valid = all(ieee_is_finite(obs))
     end function valid_observations
 
-    pure logical function valid_centers(obs,initial) result(valid)
-        real(dp), intent(in) :: obs(:,:) !! Observation matrix to validate.
-        real(dp), intent(in) :: initial(:,:) !! Proposed initial centers.
+    recursive pure logical function valid_centers(obs,initial) result(valid)
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! Empty or nonfinite observations return false.
+        !! k=size(initial,1) is the center count, k>=1; feature counts match obs.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Observation matrix to validate.
+        real(dp), intent(in) :: initial(:,:) !! shape (k,p); Proposed initial centers.
         valid = valid_observations(obs) .and. size(initial,1)>0
         valid = valid .and. size(initial,2)==size(obs,2)
         if (valid) valid = all(ieee_is_finite(initial))
     end function valid_centers
 
-    pure logical function valid_options(iterations, missing) result(valid)
+    recursive pure logical function valid_options(iterations, missing) result(valid)
         integer, intent(in), optional :: iterations !! Requested iteration count.
         character(len=*), intent(in), optional :: missing !! Empty-cluster policy name.
         valid = .true.
@@ -250,11 +305,16 @@ contains
         end if
     end function valid_options
 
-    subroutine run_kmeans2(obs, initial, centroids, labels, status, iterations, missing)
-        real(dp), intent(in) :: obs(:,:) !! Nonempty finite observation matrix.
-        real(dp), intent(in) :: initial(:,:) !! Nonempty finite codebook of starting centers.
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Updated codebook.
-        integer, allocatable, intent(out) :: labels(:) !! Final one-based assignments.
+    recursive subroutine run_kmeans2(obs, initial, centroids, labels, status, iterations, missing)
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(initial,1) is the center count, k>=1; feature counts match obs.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Nonempty finite observation matrix.
+        real(dp), intent(in) :: initial(:,:) !! shape (k,p); Nonempty finite codebook of starting
+        !! centers.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (k,p); Updated codebook.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n); Final one-based assignments.
         integer, intent(out) :: status !! Success or empty cluster; valid output for 'warn'.
         integer, intent(in), optional :: iterations !! Number of updates, default 10.
         character(len=*), intent(in), optional :: missing !! 'warn' (default) or 'raise'.
@@ -301,12 +361,18 @@ contains
         if (had_empty) status = cluster_vq_empty_cluster
     end subroutine run_kmeans2
 
-    subroutine initialize_centers(obs,k,state,method,centroids,status)
-        real(dp), intent(in) :: obs(:,:) !! Finite observation matrix, (n, features).
+    recursive subroutine initialize_centers(obs,k,state,method,centroids,status)
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! For count initialization, 1<=k<=n.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        !! Gaussian initialization additionally requires n>=2.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite observation matrix.
         integer, intent(in) :: k !! Requested number of centers, 1 <= k <= n.
         type(rng_state), intent(inout) :: state !! Generator advanced by initialization draws.
         character(len=*), intent(in) :: method !! 'points', '++', or 'random'.
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Selected observation rows.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (k,p); Selected observation
+        !! rows.
         integer, intent(out) :: status !! Zero on success.
         integer, allocatable :: order(:), selected(:)
         real(dp), allocatable :: d2(:)
@@ -379,15 +445,17 @@ contains
         end do
     end subroutine initialize_centers
 
-    subroutine initialize_gaussian(obs, state, centroids, status)
+    recursive subroutine initialize_gaussian(obs, state, centroids, status)
+        !! n=size(obs,1)>=2; p=size(obs,2)>=1; k=size(centroids,1)>=0.
+        !! obs and centroids have the same feature count; a zero center count is permitted.
         ! Draw N(mu,C) samples, where C is the unbiased sample covariance.
         ! The projection g^T (X - mu)/sqrt(n-1), g_i ~ N(0,1), has exactly
         ! this covariance. Unlike a Cholesky factorization it handles rank-
         ! deficient data (including n < features) without LAPACK or SVD.
         ! Scale each feature before accumulating to minimize overflow risk.
-        real(dp), intent(in) :: obs(:,:) !! Finite rows of input observations.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite rows of input observations.
         type(rng_state), intent(inout) :: state !! Generator advanced by Gaussian draws.
-        real(dp), intent(out) :: centroids(:,:) !! Gaussian-initialized centers (k,features).
+        real(dp), intent(out) :: centroids(:,:) !! shape (k,p); Gaussian-initialized centers.
         integer, intent(out) :: status !! Success or invalid input (n < 2/overflow).
         real(dp), allocatable :: normalized(:,:), means(:), scales(:), g(:)
         real(dp) :: inverse_sd
@@ -419,7 +487,7 @@ contains
         status = cluster_vq_success
     end subroutine initialize_gaussian
 
-    function gaussian_standard(state) result(z)
+    recursive function gaussian_standard(state) result(z)
         ! Polar Box-Muller, using the library's open-interval uniform RNG.
         type(rng_state), intent(inout) :: state !! Explicit RNG state.
         real(dp) :: z, u1, u2
@@ -432,11 +500,18 @@ contains
         z = sqrt(-2.0_dp*log(u1))*cos(TWO_PI*u2)
     end function gaussian_standard
 
-    subroutine kmeans_vector_count(obs,k,centroids,distortion,status,state, &
+    recursive subroutine kmeans_vector_count(obs,k,centroids,distortion,status,state, &
         restarts,threshold,max_iterations)
-        real(dp), intent(in) :: obs(:) !! Finite one-dimensional observations.
+        !! Perform distance-converged Lloyd clustering, retaining nonempty centers.
+        !! n=size(obs) is the observation count; p=1 for vector input.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! For count initialization, 1<=k<=n.
+        !! On success c is the retained nonempty center count, 1<=c<=k.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:) !! shape (n); Finite one-dimensional observations.
         integer, intent(in) :: k !! Requested number of centers, 1 <= k <= n.
-        real(dp), allocatable, intent(out) :: centroids(:) !! Best nonempty one-dimensional centers.
+        real(dp), allocatable, intent(out) :: centroids(:) !! shape (c); Best nonempty
+        !! one-dimensional centers.
         real(dp), intent(out) :: distortion !! Mean nonsquared distance, or huge on error.
         integer, intent(out) :: status !! Zero on success or invalid-input status.
         type(rng_state), intent(inout) :: state !! Explicit generator for restarts.
@@ -451,11 +526,18 @@ contains
         if (size(centroids)>0) centroids=matrix(:,1)
     end subroutine kmeans_vector_count
 
-    subroutine kmeans_vector_initial(obs,initial,centroids,distortion,status, &
+    recursive subroutine kmeans_vector_initial(obs,initial,centroids,distortion,status, &
         threshold,max_iterations)
-        real(dp), intent(in) :: obs(:) !! Finite one-dimensional observations.
-        real(dp), intent(in) :: initial(:) !! Initial one-dimensional centers.
-        real(dp), allocatable, intent(out) :: centroids(:) !! Nonempty one-dimensional centers.
+        !! Perform distance-converged Lloyd clustering, retaining nonempty centers.
+        !! n=size(obs) is the observation count; p=1 for vector input.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(initial) is the center count, k>=1; feature counts match obs.
+        !! On success c is the retained nonempty center count, 1<=c<=k.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:) !! shape (n); Finite one-dimensional observations.
+        real(dp), intent(in) :: initial(:) !! shape (k); Initial one-dimensional centers.
+        real(dp), allocatable, intent(out) :: centroids(:) !! shape (c); Nonempty one-dimensional
+        !! centers.
         real(dp), intent(out) :: distortion !! Mean nonsquared distance, or huge on error.
         integer, intent(out) :: status !! Zero on success or invalid-input status.
         real(dp), intent(in), optional :: threshold !! Convergence threshold, default 1e-5.
@@ -469,11 +551,18 @@ contains
         if (size(centroids)>0) centroids=matrix(:,1)
     end subroutine kmeans_vector_initial
 
-    subroutine kmeans_count(obs, k, centroids, distortion, status, state, restarts, &
+    recursive subroutine kmeans_count(obs, k, centroids, distortion, status, state, restarts, &
         threshold, max_iterations)
-        real(dp), intent(in) :: obs(:,:) !! Finite observations, (n, features).
+        !! Perform distance-converged Lloyd clustering, retaining nonempty centers.
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! For count initialization, 1<=k<=n.
+        !! On success c is the retained nonempty center count, 1<=c<=k.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite observations.
         integer, intent(in) :: k !! Requested number of centers, 1 <= k <= n.
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Best nonempty codebook.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (c,p); Best nonempty
+        !! codebook.
         real(dp), intent(out) :: distortion !! Mean unsquared Euclidean distance, or huge on error.
         integer, intent(out) :: status !! Zero on success; one for invalid input.
         type(rng_state), intent(inout) :: state !! Explicit generator for 'points' restarts.
@@ -504,11 +593,18 @@ contains
         end do
     end subroutine kmeans_count
 
-    subroutine kmeans_matrix(obs, initial, centroids, distortion, status, &
+    recursive subroutine kmeans_matrix(obs, initial, centroids, distortion, status, &
         threshold, max_iterations)
-        real(dp), intent(in) :: obs(:,:) !! Finite observations, (n, features).
-        real(dp), intent(in) :: initial(:,:) !! Initial codebook, (k, features).
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Nonempty final centers.
+        !! Perform distance-converged Lloyd clustering, retaining nonempty centers.
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(initial,1) is the center count, k>=1; feature counts match obs.
+        !! On success c is the retained nonempty center count, 1<=c<=k.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Finite observations.
+        real(dp), intent(in) :: initial(:,:) !! shape (k,p); Initial codebook.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (c,p); Nonempty final
+        !! centers.
         real(dp), intent(out) :: distortion !! Mean unsquared Euclidean distance, or huge on error.
         integer, intent(out) :: status !! Zero on success, one for invalid input.
         real(dp), intent(in), optional :: threshold !! Convergence tolerance, default 1e-5.
@@ -523,7 +619,7 @@ contains
         call run_kmeans(obs,initial,centroids,distortion,status,threshold,max_iterations)
     end subroutine kmeans_matrix
 
-    pure logical function valid_kmeans_options(restarts,threshold,max_iterations) result(valid)
+    recursive pure logical function valid_kmeans_options(restarts,threshold,max_iterations) result(valid)
         integer, intent(in), optional :: restarts !! Optional positive restart count.
         real(dp), intent(in), optional :: threshold !! Optional finite nonnegative threshold.
         integer, intent(in), optional :: max_iterations !! Optional positive iteration cap.
@@ -536,10 +632,16 @@ contains
         if (present(max_iterations)) valid = valid .and. max_iterations>=1
     end function valid_kmeans_options
 
-    subroutine run_kmeans(obs, initial, centroids, distortion, status, threshold, max_iterations)
-        real(dp), intent(in) :: obs(:,:) !! Nonempty finite observation matrix.
-        real(dp), intent(in) :: initial(:,:) !! Nonempty finite initial codebook.
-        real(dp), allocatable, intent(out) :: centroids(:,:) !! Final nonempty centers.
+    recursive subroutine run_kmeans(obs, initial, centroids, distortion, status, threshold, max_iterations)
+        !! n=size(obs,1) and p=size(obs,2) are the observation and feature counts.
+        !! Valid observations are finite and nonempty: n>=1 and p>=1.
+        !! k=size(initial,1) is the center count, k>=1; feature counts match obs.
+        !! On success c is the retained nonempty center count, 1<=c<=k.
+        !! Output shapes describe successful or warning results; invalid/raised errors may be empty.
+        real(dp), intent(in) :: obs(:,:) !! shape (n,p); Nonempty finite observation matrix.
+        real(dp), intent(in) :: initial(:,:) !! shape (k,p); Nonempty finite initial codebook.
+        real(dp), allocatable, intent(out) :: centroids(:,:) !! shape (c,p); Final nonempty
+        !! centers.
         real(dp), intent(out) :: distortion !! Mean non-squared Euclidean distance.
         integer, intent(out) :: status !! Zero on success, one for numerical failure.
         real(dp), intent(in), optional :: threshold !! Mean distance convergence threshold.
@@ -587,9 +689,12 @@ contains
         end do
     end subroutine run_kmeans
 
-    pure function pack_centers(centers,counts,nkeep) result(compacted)
-        real(dp), intent(in) :: centers(:,:) !! Center estimates, some possibly unused.
-        integer, intent(in) :: counts(:) !! Population of each estimated center.
+    recursive pure function pack_centers(centers,counts,nkeep) result(compacted)
+        !! m=size(counts)>=0; q=size(centers,1)>=m; p=size(centers,2)>=0.
+        !! counts are nonnegative; nkeep=count(counts/=0); the result has shape (nkeep,p).
+        real(dp), intent(in) :: centers(:,:) !! shape (q,p); Center estimates, some possibly
+        !! unused.
+        integer, intent(in) :: counts(:) !! shape (m); Population of each estimated center.
         integer, intent(in) :: nkeep !! Number of nonempty centers.
         real(dp), allocatable :: compacted(:,:)
         integer :: i, j

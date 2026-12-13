@@ -1,0 +1,1830 @@
+{
+  "schema_version": 1,
+  "source": "src/cluster_hierarchy.f90",
+  "native_module": "scifort_cluster_hierarchy",
+  "module": "scifort_cluster_hierarchy_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "average_condensed",
+      "target": "average",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native average_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "average_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "average_observations",
+      "target": "average",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native average_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "average_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "centroid_condensed",
+      "target": "centroid",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native centroid_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "centroid_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "centroid_observations",
+      "target": "centroid",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native centroid_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "centroid_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "complete_condensed",
+      "target": "complete",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native complete_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "complete_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "complete_observations",
+      "target": "complete",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native complete_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "complete_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "cophenetic_correlation",
+      "target": "cophenetic_correlation",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "description": "Forward native cophenetic_correlation.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "y": "Original condensed pairwise distances, length n*(n-1)/2.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "cophenetic_distances",
+      "target": "cophenetic_distances",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native cophenetic_distances.",
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "correspond",
+      "target": "correspond",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "description": "Forward native correspond.",
+      "argument_docs": {
+        "z": "One-based linkage matrix.",
+        "y": "Condensed pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "cut_tree",
+      "target": "cut_tree",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "n_clusters": [
+          "n_n_clusters1"
+        ],
+        "height": [
+          "n_height1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native cut_tree.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "n_clusters": "Requested counts from 1 through n.",
+        "height": "Merge heights, only for monotone linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "dendrogram",
+      "target": "dendrogram",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "leaves": [
+          "n_leaves1"
+        ],
+        "icoord": [
+          "n_icoord1",
+          "n_icoord2"
+        ],
+        "dcoord": [
+          "n_dcoord1",
+          "n_dcoord2"
+        ]
+      },
+      "description": "Forward native dendrogram.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "count_sort": "'none', 'ascending', or 'descending'.",
+        "distance_sort": "'none', 'ascending', or 'descending'.",
+        "leaves": "native leaves component",
+        "used_leaves1": "returned component extent",
+        "icoord": "native icoord component",
+        "used_icoord1": "returned component extent",
+        "used_icoord2": "returned component extent",
+        "dcoord": "native dcoord component",
+        "used_dcoord1": "returned component extent",
+        "used_dcoord2": "returned component extent"
+      },
+      "result_record": {
+        "source": "src/cluster_hierarchy.f90",
+        "module": "scifort_cluster_hierarchy",
+        "type": "cluster_dendrogram",
+        "status": null,
+        "fields": {
+          "leaves": {
+            "argument": "leaves",
+            "sizes": [
+              "used_leaves1"
+            ],
+            "allow_unallocated": false
+          },
+          "icoord": {
+            "argument": "icoord",
+            "sizes": [
+              "used_icoord1",
+              "used_icoord2"
+            ],
+            "allow_unallocated": false
+          },
+          "dcoord": {
+            "argument": "dcoord",
+            "sizes": [
+              "used_dcoord1",
+              "used_dcoord2"
+            ],
+            "allow_unallocated": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fcluster_distance",
+      "target": "fcluster_distance",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_distance.",
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "threshold": "Maximum monotone linkage height.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fcluster_inconsistent",
+      "target": "fcluster_inconsistent",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_inconsistent.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "threshold": "Maximum inconsistency coefficient.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "depth": "Inconsistency depth; default 2.",
+        "r": "Optional precomputed inconsistency matrix.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fcluster_integer",
+      "target": "fcluster",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "monocrit": [
+          "n_monocrit1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_integer.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "threshold": "Cutoff or requested maximum number of clusters.",
+        "criterion": "Cut rule, default inconsistent.",
+        "depth": "Inconsistency depth, default 2.",
+        "r": "Optional precomputed inconsistency matrix.",
+        "monocrit": "Monotone per-node criterion.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "fcluster_integer",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fcluster_maxclust",
+      "target": "fcluster_maxclust",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_maxclust.",
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "max_clusters": "Target maximum number of flat clusters >=1.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fcluster_maxclust_monocrit",
+      "target": "fcluster_maxclust_monocrit",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "criterion": [
+          "n_criterion1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_maxclust_monocrit.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "criterion": "Monotone per-merge criterion, length n-1.",
+        "max_clusters": "Maximum number of clusters, >= 1.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fcluster_monocrit",
+      "target": "fcluster_monocrit",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "criterion": [
+          "n_criterion1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_monocrit.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "criterion": "Monotone per-merge criterion, length n-1.",
+        "threshold": "Cut criterion; merge if <= threshold.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fcluster_real",
+      "target": "fcluster",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "monocrit": [
+          "n_monocrit1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fcluster_real.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "threshold": "Distance/statistic cutoff or maximum cluster count.",
+        "criterion": "Cut rule, default 'inconsistent'.",
+        "depth": "Inconsistency depth, default 2.",
+        "r": "Optional inconsistency statistics.",
+        "monocrit": "Monotone node criterion for monocrit rules.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "fcluster_real",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fclusterdata_integer",
+      "target": "fclusterdata",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fclusterdata_integer.",
+      "argument_docs": {
+        "x": "Observation matrix.",
+        "threshold": "Cutoff or maximum number of clusters.",
+        "criterion": "Cut rule, default inconsistent.",
+        "metric": "Pairwise metric, default euclidean.",
+        "depth": "Inconsistency depth, default 2.",
+        "method": "Linkage rule, default single.",
+        "r": "Optional precomputed inconsistency matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "fclusterdata_integer",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "fclusterdata_real",
+      "target": "fclusterdata",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native fclusterdata_real.",
+      "argument_docs": {
+        "x": "Observation rows, n>=2.",
+        "threshold": "Cut threshold or requested max cluster count.",
+        "criterion": "Cut rule, default inconsistent.",
+        "metric": "Pairwise metric, default euclidean.",
+        "depth": "Inconsistency depth, default 2.",
+        "method": "Linkage rule, default single.",
+        "r": "Precomputed inconsistency matrix for this linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "fclusterdata_real",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "from_mlab_linkage",
+      "target": "from_mlab_linkage",
+      "shapes": {
+        "mlab": [
+          "n_mlab1",
+          "n_mlab2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native from_mlab_linkage.",
+      "argument_docs": {
+        "mlab": "MATLAB linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "inconsistent",
+      "target": "inconsistent",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native inconsistent.",
+      "argument_docs": {
+        "z": "Valid one-based linkage.",
+        "depth": "Levels including current merge; default 2, >= 0.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "is_isomorphic",
+      "target": "is_isomorphic",
+      "shapes": {
+        "labels1": [
+          "n_labels11"
+        ],
+        "labels2": [
+          "n_labels21"
+        ]
+      },
+      "description": "Forward native is_isomorphic.",
+      "argument_docs": {
+        "labels1": "First flat-cluster assignment.",
+        "labels2": "Second flat-cluster assignment.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "is_monotonic",
+      "target": "is_monotonic",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "description": "Forward native is_monotonic.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "is_valid_im",
+      "target": "is_valid_im",
+      "shapes": {
+        "r": [
+          "n_r1",
+          "n_r2"
+        ]
+      },
+      "description": "Forward native is_valid_im.",
+      "argument_docs": {
+        "r": "Inconsistency statistics.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "is_valid_linkage",
+      "target": "is_valid_linkage",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "description": "Forward native is_valid_linkage.",
+      "argument_docs": {
+        "z": "One-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result"
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "leaders",
+      "target": "leaders",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native leaders.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "labels": "One integer cluster label per leaf.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "leaves_list",
+      "target": "leaves_list",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native leaves_list.",
+      "argument_docs": {
+        "z": "One-based linkage table.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "linkage_condensed",
+      "target": "linkage",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native linkage_condensed.",
+      "argument_docs": {
+        "y": "SciPy condensed pairwise distances, n*(n-1)/2.",
+        "method": "Linkage rule; default single.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Minimize adjacent-leaf distances; default false.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "linkage_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "linkage_observations",
+      "target": "linkage",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native linkage_observations.",
+      "argument_docs": {
+        "x": "Observations by rows.",
+        "method": "Linkage rule; default single.",
+        "metric": "Pairwise metric; default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Minimize adjacent-leaf distances; default false.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "linkage_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "maxdists",
+      "target": "maxdists",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native maxdists.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "maxinconsts",
+      "target": "maxinconsts",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native maxinconsts.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "r": "Inconsistency statistics from inconsistent().",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "maxrstat",
+      "target": "maxrstat",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "description": "Forward native maxrstat.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "r": "Per-node statistics.",
+        "column": "One-based column of r, from 1 through 4.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "median_condensed",
+      "target": "median",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native median_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "median_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "median_observations",
+      "target": "median",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native median_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "median_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "num_obs_linkage",
+      "target": "num_obs_linkage",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "description": "Forward native num_obs_linkage.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "optimal_leaf_ordering_condensed",
+      "target": "optimal_leaf_ordering",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native optimal_leaf_ordering_condensed.",
+      "argument_docs": {
+        "z": "Valid one-based linkage.",
+        "y": "Original condensed pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "optimal_leaf_ordering_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "optimal_leaf_ordering_observations",
+      "target": "optimal_leaf_ordering",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native optimal_leaf_ordering_observations.",
+      "argument_docs": {
+        "z": "One-based linkage.",
+        "x": "Observation rows.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "metric": "Distance name; default euclidean.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "optimal_leaf_ordering_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "single_condensed",
+      "target": "single",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native single_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "single_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "single_observations",
+      "target": "single",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native single_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "single_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "to_mlab_linkage",
+      "target": "to_mlab_linkage",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native to_mlab_linkage.",
+      "argument_docs": {
+        "z": "Native linkage.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "to_tree",
+      "target": "to_tree",
+      "shapes": {
+        "z": [
+          "n_z1",
+          "n_z2"
+        ],
+        "id": [
+          "n_id1"
+        ],
+        "left": [
+          "n_left1"
+        ],
+        "right": [
+          "n_right1"
+        ],
+        "parent": [
+          "n_parent1"
+        ],
+        "count": [
+          "n_count1"
+        ],
+        "distance": [
+          "n_distance1"
+        ]
+      },
+      "description": "Forward native to_tree.",
+      "argument_docs": {
+        "z": "Valid one-based linkage matrix.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "id": "native id component",
+        "left": "native left component",
+        "right": "native right component",
+        "parent": "native parent component",
+        "count": "native count component",
+        "distance": "native distance component",
+        "nodes_used": "returned tree node count"
+      },
+      "result_record": {
+        "source": "src/cluster_hierarchy.f90",
+        "module": "scifort_cluster_hierarchy",
+        "type": "cluster_tree_node",
+        "status": null,
+        "fields": {
+          "id": {
+            "argument": "id",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "left": {
+            "argument": "left",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "right": {
+            "argument": "right",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "parent": {
+            "argument": "parent",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "count": {
+            "argument": "count",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "distance": {
+            "argument": "distance",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "array_size": "nodes_used"
+      }
+    },
+    {
+      "name": "ward_condensed",
+      "target": "ward",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native ward_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "ward_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "ward_observations",
+      "target": "ward",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native ward_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "ward_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "weighted_condensed",
+      "target": "weighted",
+      "shapes": {
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native weighted_condensed.",
+      "argument_docs": {
+        "y": "Condensed upper triangle pairwise distances.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "weighted_condensed",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "weighted_observations",
+      "target": "weighted",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "description": "Forward native weighted_observations.",
+      "argument_docs": {
+        "x": "Observations as (samples, features).",
+        "metric": "Distance metric, default euclidean.",
+        "status": "zero success; native/transport failure otherwise; see method guide",
+        "optimal_ordering": "Request optimal leaf ordering.",
+        "values": "native result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "native_code": "native completion: 0 success, 1 invalid, 2 empty cluster where applicable"
+      },
+      "specific": "weighted_observations",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "output": "src/c_api/generated/cluster_hierarchy_bridge.f90"
+}

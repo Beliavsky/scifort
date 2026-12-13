@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated clustering interfaces
+
+- Add generated C/Python interfaces for all 12 VQ/k-means and 46 hierarchy
+  overloads, including serialized state and copied tree/dendrogram results.
+- Add NumPy conveniences under api.cluster.vq and api.cluster.hierarchy with
+  explicit RNG streams, index conversion, warning handling and structural nodes.
+- Document 160 constrained array declarations across 84 public/private procedures
+  in clustering and its distance provider; make reviewed call chains recursive.
+- Check every overload, native stream/state agreement, SciPy/structural references,
+  views/endian conversion, optional inputs, concurrency and C11/C++11 clients.
+
 ## 2026-12-13 - Preserve absence in array-valued convenience calls
 
 - Omit absent coordinate weights before point/pairwise/cross-distance calls to

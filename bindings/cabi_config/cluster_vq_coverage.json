@@ -1,0 +1,1034 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "obs",
+        "k",
+        "centroids",
+        "labels",
+        "status",
+        "state",
+        "has_iterations",
+        "iterations",
+        "has_init",
+        "init",
+        "has_missing",
+        "missing",
+        "used_centroids1",
+        "used_centroids2",
+        "used_labels1",
+        "native_code"
+      ],
+      "character_inputs": {
+        "init": {
+          "++": 1,
+          "points": 0,
+          "random": 2
+        },
+        "missing": {
+          "raise": 1,
+          "warn": 0
+        }
+      },
+      "dimension_order": [
+        "n_obs1",
+        "n_obs2",
+        "n_centroids1",
+        "n_centroids2",
+        "n_labels1"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_centroids2": 0,
+        "n_labels1": 0,
+        "n_obs1": 0,
+        "n_obs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "state"
+      ],
+      "optional_scalars": {
+        "init": "has_init",
+        "iterations": "has_iterations",
+        "missing": "has_missing"
+      },
+      "procedure": "kmeans2_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_centroids2": {
+            "argument": "centroids",
+            "axis": 2
+          },
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          },
+          "n_obs2": {
+            "argument": "obs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_centroids2": 0,
+          "n_labels1": 0,
+          "n_obs1": 0,
+          "n_obs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 3,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "promote_optional": true,
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans2_count"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "initial",
+        "centroids",
+        "labels",
+        "status",
+        "has_iterations",
+        "iterations",
+        "has_missing",
+        "missing",
+        "used_centroids1",
+        "used_centroids2",
+        "used_labels1",
+        "native_code"
+      ],
+      "character_inputs": {
+        "missing": {
+          "raise": 1,
+          "warn": 0
+        }
+      },
+      "dimension_order": [
+        "n_obs1",
+        "n_obs2",
+        "n_initial1",
+        "n_initial2",
+        "n_centroids1",
+        "n_centroids2",
+        "n_labels1"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_centroids2": 0,
+        "n_initial1": 0,
+        "n_initial2": 0,
+        "n_labels1": 0,
+        "n_obs1": 0,
+        "n_obs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "iterations": "has_iterations",
+        "missing": "has_missing"
+      },
+      "procedure": "kmeans2_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_centroids2": {
+            "argument": "centroids",
+            "axis": 2
+          },
+          "n_initial1": {
+            "argument": "initial",
+            "axis": 1
+          },
+          "n_initial2": {
+            "argument": "initial",
+            "axis": 2
+          },
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          },
+          "n_obs2": {
+            "argument": "obs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_centroids2": 0,
+          "n_initial1": 0,
+          "n_initial2": 0,
+          "n_labels1": 0,
+          "n_obs1": 0,
+          "n_obs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ],
+        "initial": [
+          "n_initial1",
+          "n_initial2"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans2_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "k",
+        "centroids",
+        "labels",
+        "status",
+        "state",
+        "has_iterations",
+        "iterations",
+        "has_init",
+        "init",
+        "has_missing",
+        "missing",
+        "used_centroids1",
+        "used_labels1",
+        "native_code"
+      ],
+      "character_inputs": {
+        "init": {
+          "++": 1,
+          "points": 0,
+          "random": 2
+        },
+        "missing": {
+          "raise": 1,
+          "warn": 0
+        }
+      },
+      "dimension_order": [
+        "n_obs1",
+        "n_centroids1",
+        "n_labels1"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_labels1": 0,
+        "n_obs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "state"
+      ],
+      "optional_scalars": {
+        "init": "has_init",
+        "iterations": "has_iterations",
+        "missing": "has_missing"
+      },
+      "procedure": "kmeans2_vector_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_labels1": 0,
+          "n_obs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "obs": [
+          "n_obs1"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 3,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "promote_optional": true,
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans2_vector_count"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "initial",
+        "centroids",
+        "labels",
+        "status",
+        "has_iterations",
+        "iterations",
+        "has_missing",
+        "missing",
+        "used_centroids1",
+        "used_labels1",
+        "native_code"
+      ],
+      "character_inputs": {
+        "missing": {
+          "raise": 1,
+          "warn": 0
+        }
+      },
+      "dimension_order": [
+        "n_obs1",
+        "n_initial1",
+        "n_centroids1",
+        "n_labels1"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_initial1": 0,
+        "n_labels1": 0,
+        "n_obs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "iterations": "has_iterations",
+        "missing": "has_missing"
+      },
+      "procedure": "kmeans2_vector_initial",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_initial1": {
+            "argument": "initial",
+            "axis": 1
+          },
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_initial1": 0,
+          "n_labels1": 0,
+          "n_obs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1"
+        ],
+        "initial": [
+          "n_initial1"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "obs": [
+          "n_obs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans2_vector_initial"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "k",
+        "centroids",
+        "distortion",
+        "status",
+        "state",
+        "has_restarts",
+        "restarts",
+        "has_threshold",
+        "threshold",
+        "has_max_iterations",
+        "max_iterations",
+        "used_centroids1",
+        "used_centroids2",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_obs2",
+        "n_centroids1",
+        "n_centroids2"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_centroids2": 0,
+        "n_obs1": 0,
+        "n_obs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "restarts": "has_restarts",
+        "threshold": "has_threshold"
+      },
+      "procedure": "kmeans_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_centroids2": {
+            "argument": "centroids",
+            "axis": 2
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          },
+          "n_obs2": {
+            "argument": "obs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_centroids2": 0,
+          "n_obs1": 0,
+          "n_obs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ],
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 3,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans_count"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "initial",
+        "centroids",
+        "distortion",
+        "status",
+        "has_threshold",
+        "threshold",
+        "has_max_iterations",
+        "max_iterations",
+        "used_centroids1",
+        "used_centroids2",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_obs2",
+        "n_initial1",
+        "n_initial2",
+        "n_centroids1",
+        "n_centroids2"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_centroids2": 0,
+        "n_initial1": 0,
+        "n_initial2": 0,
+        "n_obs1": 0,
+        "n_obs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "threshold": "has_threshold"
+      },
+      "procedure": "kmeans_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_centroids2": {
+            "argument": "centroids",
+            "axis": 2
+          },
+          "n_initial1": {
+            "argument": "initial",
+            "axis": 1
+          },
+          "n_initial2": {
+            "argument": "initial",
+            "axis": 2
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          },
+          "n_obs2": {
+            "argument": "obs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_centroids2": 0,
+          "n_initial1": 0,
+          "n_initial2": 0,
+          "n_obs1": 0,
+          "n_obs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1",
+          "n_centroids2"
+        ],
+        "initial": [
+          "n_initial1",
+          "n_initial2"
+        ],
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "k",
+        "centroids",
+        "distortion",
+        "status",
+        "state",
+        "has_restarts",
+        "restarts",
+        "has_threshold",
+        "threshold",
+        "has_max_iterations",
+        "max_iterations",
+        "used_centroids1",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_centroids1"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_obs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "restarts": "has_restarts",
+        "threshold": "has_threshold"
+      },
+      "procedure": "kmeans_vector_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_obs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1"
+        ],
+        "obs": [
+          "n_obs1"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 3,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans_vector_count"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "initial",
+        "centroids",
+        "distortion",
+        "status",
+        "has_threshold",
+        "threshold",
+        "has_max_iterations",
+        "max_iterations",
+        "used_centroids1",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_initial1",
+        "n_centroids1"
+      ],
+      "dimensions": {
+        "n_centroids1": 0,
+        "n_initial1": 0,
+        "n_obs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_iterations": "has_max_iterations",
+        "threshold": "has_threshold"
+      },
+      "procedure": "kmeans_vector_initial",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_centroids1": {
+            "argument": "centroids",
+            "axis": 1
+          },
+          "n_initial1": {
+            "argument": "initial",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_centroids1": 0,
+          "n_initial1": 0,
+          "n_obs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "centroids": [
+          "n_centroids1"
+        ],
+        "initial": [
+          "n_initial1"
+        ],
+        "obs": [
+          "n_obs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_kmeans_vector_initial"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "codebook",
+        "labels",
+        "distances",
+        "status",
+        "used_labels1",
+        "used_distances1",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_obs2",
+        "n_codebook1",
+        "n_codebook2",
+        "n_labels1",
+        "n_distances1"
+      ],
+      "dimensions": {
+        "n_codebook1": 0,
+        "n_codebook2": 0,
+        "n_distances1": 0,
+        "n_labels1": 0,
+        "n_obs1": 0,
+        "n_obs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "vq_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_codebook1": {
+            "argument": "codebook",
+            "axis": 1
+          },
+          "n_codebook2": {
+            "argument": "codebook",
+            "axis": 2
+          },
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          },
+          "n_obs2": {
+            "argument": "obs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_codebook1": 0,
+          "n_codebook2": 0,
+          "n_distances1": 0,
+          "n_labels1": 0,
+          "n_obs1": 0,
+          "n_obs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "codebook": [
+          "n_codebook1",
+          "n_codebook2"
+        ],
+        "distances": [
+          "n_distances1"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_vq_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "codebook",
+        "labels",
+        "distances",
+        "status",
+        "used_labels1",
+        "used_distances1",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_codebook1",
+        "n_labels1",
+        "n_distances1"
+      ],
+      "dimensions": {
+        "n_codebook1": 0,
+        "n_distances1": 0,
+        "n_labels1": 0,
+        "n_obs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "vq_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_codebook1": {
+            "argument": "codebook",
+            "axis": 1
+          },
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          },
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_codebook1": 0,
+          "n_distances1": 0,
+          "n_labels1": 0,
+          "n_obs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "codebook": [
+          "n_codebook1"
+        ],
+        "distances": [
+          "n_distances1"
+        ],
+        "labels": [
+          "n_labels1"
+        ],
+        "obs": [
+          "n_obs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_vq_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_obs1",
+        "n_obs2"
+      ],
+      "dimensions": {
+        "n_obs1": 0,
+        "n_obs2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "whiten_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          },
+          "n_obs2": {
+            "argument": "obs",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs1": 0,
+          "n_obs2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "obs": [
+          "n_obs1",
+          "n_obs2"
+        ],
+        "values": [
+          "n_obs1",
+          "n_obs2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_whiten_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "obs",
+        "status",
+        "values"
+      ],
+      "dimension_order": [
+        "n_obs1"
+      ],
+      "dimensions": {
+        "n_obs1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "whiten_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs1": {
+            "argument": "obs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_obs1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "obs": [
+          "n_obs1"
+        ],
+        "values": [
+          "n_obs1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cluster_vq_whiten_vector"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/cluster_vq_bridge.f90",
+  "source_sha256": "b4acf2b31e3a4789577af227309f8450674fcd3ea641379761b808f625fc7fd7"
+}
