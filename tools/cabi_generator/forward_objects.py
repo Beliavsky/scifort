@@ -98,7 +98,7 @@ def bind(mapping,args,node,tree,config,types):
     imports=dict(discover.imports(module),**discover.imports(node));handles=[]
     status=config['status_argument']
     for name,rule in mapping.items():
-        if (not isinstance(rule,dict) or set(rule)!={'type','access'}
+        if (not isinstance(rule,dict) or set(rule)-{'promote_optional'}!={'type','access'}
                 or not isinstance(rule['type'],str) or rule['type'] not in types):
             raise ValueError('owned argument requires a known type and access policy')
         access=rule['access']
@@ -106,9 +106,13 @@ def bind(mapping,args,node,tree,config,types):
             raise ValueError('owned access must be read, snapshot or transactional')
         info=native[name];attrs=set(info['attributes'])
         expected='intent(in)' if access in ('read','snapshot') else 'intent(inout)'
+        promoted=rule.get('promote_optional',False)
+        if ('promote_optional' in rule and (promoted is not True or not info['optional'])):
+            raise ValueError('promote_optional must explicitly require an optional native object')
         match=re.fullmatch(r'(?:type|class)\(([a-z][a-z0-9_]*)\)',(info['type'] or '').replace(' ',''))
         entry=types[rule['type']];policy=entry['policy']
-        if not match or info['rank']!=0 or info['optional'] or attrs!={expected}:
+        if (not match or info['rank']!=0 or info['optional']!=promoted
+                or attrs!={expected}|({'optional'} if promoted else set())):
             raise ValueError('owned arguments require a required scalar of the reviewed native intent')
         if imports.get(match[1],(config['native_module'],match[1]))!=(policy['module'],policy['type']):
             raise ValueError('owned argument identity disagrees with its native provider')
@@ -130,7 +134,7 @@ def bind(mapping,args,node,tree,config,types):
             actual=work
             if access=='transactional':model['commit']+=['        call move_alloc('+work+','+pointer+'%value)']
         model['actuals'][name]=actual
-        info.update(type='type(c_ptr)',intent='in',attributes=['intent(in)'],_owned=True)
+        info.update(type='type(c_ptr)',intent='in',attributes=['intent(in)'],optional=False,_owned=True)
     if len(handles)>1:
         checks=['        '+status+'='+str(config['invalid_status'])]
         for i,a in enumerate(handles):

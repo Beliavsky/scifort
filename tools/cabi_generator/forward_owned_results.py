@@ -130,7 +130,7 @@ def preconditions(entry, tree, config, root, types, objects):
 
 def prepare(policy, result, args, node, tree, config, root, types, objects):
     """Add one stable destination box; commit only after native completion."""
-    if (not isinstance(policy, dict) or set(policy) != {'argument','type','completion'}
+    if (not isinstance(policy, dict) or set(policy)-{'commit_inputs'} != {'argument','type','completion'}
             or not isinstance(policy['type'], str) or policy['type'] not in types):
         raise ValueError('owned_result requires argument/type/completion and a reviewed owned type')
     name = generate.identifier(policy['argument']); label = policy['type']
@@ -145,7 +145,10 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
     imports = dict(discover.imports(module), **discover.imports(node))
     if imports.get(match[1], (config['native_module'],match[1])) != (owner['module'],owner['type']):
         raise ValueError('owned result identity disagrees with its reviewed type provider')
-    if objects['mutable'] or any(a['intent'] != 'in' and a['name'] != config['status_argument']
+    commit_inputs=policy.get('commit_inputs',False)
+    if ('commit_inputs' in policy and (commit_inputs is not True or not objects['mutable'])):
+        raise ValueError('commit_inputs must explicitly select transactional native inputs')
+    if (objects['mutable'] and not commit_inputs) or any(a['intent'] != 'in' and a['name'] != config['status_argument']
                                  for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
     finish = completion_lines(policy['completion'],label,tree,config,root,types)

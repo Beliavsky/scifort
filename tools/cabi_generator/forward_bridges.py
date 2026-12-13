@@ -38,6 +38,8 @@ import forward_logical_inputs
 import forward_independent_ranks
 import forward_values
 import forward_object_arrays
+import forward_integer_kinds
+import forward_owned_array_output
 
 
 def comment(value):
@@ -54,6 +56,7 @@ def native_alias(target):
 
 
 def dtype(info,kind):
+    if info.get('_integer_kind'):return 'integer('+info['_integer_kind']+')'
     value=info['type'].replace(' ','')
     if value in ('integer','logical','character(*)','character(len=*)'):
         return value
@@ -102,7 +105,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -167,6 +170,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if 'owned_arguments' in entry and not owned:
         raise ValueError('owned_arguments must review native object inputs')
     objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
+    objects['integer_imports']=(forward_integer_kinds.prepare(entry['integer_kinds'],args,node,tree,config)
+                                if 'integer_kinds' in entry else {})
     if 'owned_array_arguments' in entry:
         if entry.get('callback_adapters') or entry.get('rank_dispatch'):
             raise ValueError('owned array snapshots do not support callbacks or runtime rank dispatch')
@@ -176,6 +181,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                               if 'value_arguments' in entry else {})
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
     native_names={a['name'] for a in args}
+    owned_array_output=None
+    if 'owned_array_output' in entry:
+        if any(k in entry for k in ('callback_adapters','rank_dispatch','result_record','result_argument',
+                'result_capacity','owned_result','output_record','output_capacity','allocatable_outputs',
+                'native_status_output','object_status')):
+            raise ValueError('owned_array_output cannot combine other result/callback/dispatch protocols')
+        owned_array_output=forward_owned_array_output.prepare(entry['owned_array_output'],args,node,
+            tree,config,owned_types or {},objects)
     capacity=dict(declarations=[],initial=[],finish=[],actuals={})
     if 'output_capacity' in entry:
         if not isinstance(entry['output_capacity'],dict):
@@ -453,6 +466,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 '('+','.join(':' for _ in range(result['rank']))+')']
         lines+=['        '+result['name']+('=.false.' if result['type']=='logical' else '=0')]
     initial=list(capacity['initial'])
+    if owned_array_output:initial+=owned_array_output['initial']
     if result_capacity:initial+=result_capacity['initial']
     if character_result:initial+=['        '+result['name']+'=0']
     if completion:initial+=['        '+completion['argument']+'=-1']
@@ -612,6 +626,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if native_status:lines+=['        if ('+status+'/=0) return']
         lines+=owned_result
     if not joint_capacity:lines+=capacity['finish']
+    if owned_array_output:lines+=owned_array_output['finish']
     if objects['commit']:
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
                 '        end if']
@@ -655,10 +670,14 @@ def artifacts(config,root):
         raise ValueError('properties must be a nonempty list when present')
     if not isinstance(config['entries'],list) or not (config['entries'] or properties):
         raise ValueError('entries must be nonempty unless properties are configured')
-    bodies=[];targets=set();names=set();records={};interfaces={};used_types=set();value_imports={}
+    bodies=[];targets=set();names=set();records={};interfaces={};used_types=set();value_imports={};integer_imports={}
     for entry in config['entries']:
         body,target,record,callbacks,objects=procedure(config,entry,tree,source,root,owned_types)
         used_types.update(objects['used'])
+        for local,module in objects.get('integer_imports',{}).items():
+            if local in integer_imports and integer_imports[local]!=module:
+                raise ValueError('forward integer kind imports collide')
+            integer_imports[local]=module
         for local,identity in objects['value_imports'].items():
             if local in value_imports and value_imports[local]!=identity:
                 raise ValueError('value type imports collide')
@@ -682,6 +701,8 @@ def artifacts(config,root):
            'module '+config['module'],'    use '+config['kind_module']+', only: '+config['kind_name']]
     if any(isinstance(e.get('result_record'),dict) and 'array_size' in e['result_record'] for e in config['entries']):
         lines+=['    use iso_fortran_env, only: fb_record_size_kind => int64']
+    if any('owned_array_output' in e for e in config['entries']):
+        lines+=['    use iso_fortran_env, only: fb_owned_array_size_kind => int64']
     if any('scalar_limits' in e for e in config['entries']):
         lines+=['    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite']
     runtime=any('rank_dispatch' in e for e in config['entries'])
@@ -696,6 +717,11 @@ def artifacts(config,root):
             lines+=['    use '+policy['module']+', only: '+spec['alias']+' => '+policy['type']]
     elif runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
     aliases={target:native_alias(target) for target in targets}
+    if set(integer_imports)&(names|set(aliases.values())|set(records)|set(value_imports)|{config['kind_name'],config['module']}):
+        raise ValueError('integer kind import collides with a generated name')
+    for local,(module,bits) in sorted(integer_imports.items()):lines+=['    use '+module+', only: '+local]
+    for bits in sorted({rule[1] for rule in integer_imports.values()}):
+        lines+=['    use iso_c_binding, only: fb_integer_c'+str(bits)+'_kind => c_int'+str(bits)+'_t']
     if set(value_imports)&(names|set(aliases.values())|set(records)|{config['kind_name'],config['module']}):
         raise ValueError('value type import collides with a generated name')
     for local,(module,typename) in sorted(value_imports.items()):
@@ -705,6 +731,9 @@ def artifacts(config,root):
     for alias,(module,typename) in sorted(records.items()):
         lines+=['    use '+module+', only: '+alias+' => '+typename]
     lines+=['    implicit none','    private']
+    for i,(local,(module,bits)) in enumerate(sorted(integer_imports.items())):
+        lines+=['    integer, parameter :: fb_integer_width_'+str(i)+' = &',
+                '        1/merge(1,0,'+local+'==fb_integer_c'+str(bits)+'_kind)']
     if registry:
         if not used_types:raise ValueError('ownership registry must be used by this consumer')
         owned_definitions,factory_bodies,factory_names=[],[],[]

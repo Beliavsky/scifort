@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated owned streams and native object-array outputs
+
+- Forward exact-width scalar seeds and explicitly required optional native
+  objects, with compile-time width checks and unchanged integer transport rules.
+- Commit transactional native inputs and owned function results together only
+  after native status and result validation succeed.
+- Publish allocated native value arrays into distinct caller-owned slots after
+  joint capacity/allocation checks, preserving all destinations on failure.
+- Check full int64 endpoints, rollback, aliases, empty/unused slots, lifetime,
+  concurrency and checked/optimized C11/C++11/Python clients.
+
 ## 2026-12-13 - Overflow-safe rotation RNG seed normalization
 
 - Normalize signed int64 seeds with a truncated remainder and bounded sign

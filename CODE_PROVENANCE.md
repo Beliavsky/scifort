@@ -15941,3 +15941,16 @@ a floor-quotient multiplication at INT64_MIN. The new native regression uses
 exact residue values cross-checked with Python arbitrary-precision integers and
 compares subsequent stream values against the corresponding small canonical
 seeds. All 13 native rotation/rigid and dependent programs pass checked/optimized.
+
+## Generated owned streams and native object-array publication
+
+The exact-width scalar forwarding, required optional-object promotion,
+transactional owned-result input commits and native value-array publication
+policies are original SciFort MIT generator work. Native declarations and exact
+reviewed type providers determine the transport; project seed semantics, state
+algorithms, validity predicates and native numerical routines are not embedded
+in the tool. No external implementation or new dependency is imported.
+Independent synthetic nested-counter fixtures compile checked/optimized Fortran,
+strict C11/C++11 and Python clients to check full-width values, rollback, combined
+state/result commits, aliases, empty/unused destination slots and concurrency.
+Existing ownership, object-list and integer-width tests remain regressions.

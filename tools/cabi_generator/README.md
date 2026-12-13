@@ -766,12 +766,76 @@ type or method names to the generator.
 An owned-result function may also have the configured native integer `intent(out)`
 status argument. It is always requested, and any nonzero native status returns
 before result validation or destination replacement. A zero native status is
-followed by the reviewed result completion check. Other native output arguments,
-mutable inputs and competing completion protocols remain unsupported here.
+followed by the reviewed result completion check. Other native output arguments
+and competing completion protocols remain unsupported here.
+
+A result policy may explicitly set `"commit_inputs": true` when the function
+also takes reviewed transactional owned inputs. Native work uses independent
+trial values. Native status and result completion are checked before all input
+trials and the result are committed with `move_alloc`. Failure preserves both
+the original inputs and destination. The option requires at least one
+transactional input; read-only result policies retain their existing behavior.
+Ordinary native output arguments still require a separate reviewed protocol.
+
+An optional native owned scalar can be made required at the bridge boundary by
+setting `"promote_optional": true` on its `owned_arguments` rule. It is always
+passed to the native routine; absence/fallback behavior is not exposed through
+that entry. Only an actually optional native argument accepts this explicit
+promotion. This is useful when an API requires caller-owned state.
+
+Forwarding entries can also select required ordinary integer scalar inputs or
+outputs through `integer_kinds`, using the same `{module, kind, bits}` records as
+the consuming C policy. The native declaration/import identity must match.
+The forwarding module imports each kind once and checks its equality with the
+chosen C int32/int64 kind at compile time. The C policy must separately select
+the matching width, retaining its exact Python range/type checks. Optional,
+inout, array and integer-valued function-result forwarding remain unsupported
+by this particular forwarding selection.
+
+`test_forward_owned_streams.py` checks full int64 limits, exact values above
+2**53, required optional-state promotion, native/result failures preserving both
+state and destination, alias rejection, wrong-width compilation failure and
+concurrent independent calls in checked/optimized Fortran, C11/C++11 and Python.
+
+## Allocated native object-array outputs
+
+A reviewed subroutine can publish one allocated value-array output into live
+caller-owned destination boxes:
+
+```json
+"owned_array_output": {
+  "argument": "values", "type": "worker", "size": "used_values"
+}
+```
+
+The native dummy must be a required allocated rank-one `type` output of the exact
+reviewed provider identity. On success it must be allocated, including empty
+results. The bridge replaces it with a rank-one `type(c_ptr), intent(in)` list of
+live result slots and adds a required integer used-count output. The C policy
+uses `borrowed_handle_arrays`: the pointer list itself is borrowed/read-only,
+while successful publication replaces the values inside its boxes. Python uses
+the existing list validation and deterministic handle locking.
+
+Every destination slot must be live, distinct from every other destination and
+from all scalar or array object inputs. Slots are checked before native work.
+Native failure leaves used count zero; insufficient capacity reports the actual
+count and invalid status. Unrepresentable counts and missing successful native
+allocations are rejected. Every returned value is copied into a local trial box
+before any destination is replaced. All replacements and transactional input
+commits happen only after validation/allocation succeeds. Unused capacity slots
+retain their prior values. Empty result and destination lists are supported.
+Nested intrinsic allocation/copy retains the native compiler's resource behavior.
+
+This policy rejects functions, callbacks, runtime dispatch, ordinary side outputs
+and competing result/record/capacity protocols. It does not expose descriptors,
+native allocators or layouts. `test_forward_owned_array_output.py` checks private
+nested values, optional empty results, native/capacity failure rollback, combined
+transactional state, input/output aliases, duplicate/null/wrong/closed slots,
+unchanged unused capacity and concurrent C11/C++11/Python calls in both profiles.
 
 Native function results must be ordinary scalar values of the exact reviewed
-type. Inputs must be read-only. This protocol rejects allocated/pointer results,
-mutable input objects, callbacks, runtime rank dispatch and competing result or
+type. Inputs are read-only unless explicitly selected for transactional commit.
+This protocol rejects allocated/pointer results, callbacks, runtime rank dispatch and competing result or
 completion channels. Existing optional input presence branches apply. Allocation
 failure in the bridge returns the configured allocation status; resource failures
 inside native algorithms or intrinsic copying retain the native implementation's
