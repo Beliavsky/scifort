@@ -48,7 +48,8 @@ from .cluster import CLUSTER_GROUPS, Clustering, ClusterNode
 from .spatial import Spatial
 from .interpolate import (INTERPOLATE_GROUPS, Interpolation, RBFInterpolator,
                           NearestNDInterpolator, LinearNDInterpolator, CloughTocher2DInterpolator,
-                          PPoly, BPoly, CubicInterpolator, BSpline)
+                          PPoly, BPoly, CubicInterpolator, BSpline, BarycentricInterpolator,
+                          KroghInterpolator, FloaterHormannInterpolator)
 from ._spatial_transforms import (
     SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
 from ._spatial_extended import EXTENDED_TRANSFORM_GROUPS, RotationSpline, TransformArray
@@ -191,4 +192,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'RotationSpline', 'TransformArray', 'ConvexHull', 'HalfspaceIntersection',
            'SphericalVoronoi', 'KDTree', 'RBFInterpolator', 'NearestNDInterpolator',
            'LinearNDInterpolator', 'CloughTocher2DInterpolator', 'PPoly', 'BPoly', 'CubicInterpolator',
-           'BSpline']
+           'BSpline', 'BarycentricInterpolator', 'KroghInterpolator', 'FloaterHormannInterpolator']

@@ -1,0 +1,334 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_barycentric_real_bridge.f90",
+  "module": "scifort_interpolate_barycentric_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_barycentric_real",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_BARYCENTRIC_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_barycentric_real_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_valid.",
+      "argument_docs": {
+        "self": "interpolator to validate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "nodes": {
+      "symbol": "scifort_interpolate_barycentric_real_nodes",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_nodes.",
+      "argument_docs": {
+        "self": "source interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_barycentric_real_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_channels.",
+      "argument_docs": {
+        "self": "source interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "value": {
+      "symbol": "scifort_interpolate_barycentric_real_value",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_value.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "query coordinate",
+        "channel": "selected channel, 1-based",
+        "nu": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_channel": "zero absent; one present",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "channel": "has_channel",
+        "nu": "has_nu"
+      }
+    },
+    "evaluate": {
+      "symbol": "scifort_interpolate_barycentric_real_evaluate",
+      "dimensions": [
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_values.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "query coordinates",
+        "nu": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "weights": {
+      "symbol": "scifort_interpolate_barycentric_real_weights",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_weights.",
+      "argument_docs": {
+        "self": "source interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      }
+    },
+    "derivative": {
+      "symbol": "scifort_interpolate_barycentric_real_derivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_derivative.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "evaluation coordinate",
+        "nu": "derivative order, default first",
+        "channel": "output channel, 1-based",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_nu": "zero absent; one present",
+        "has_channel": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu",
+        "channel": "has_channel"
+      }
+    },
+    "set_values": {
+      "symbol": "scifort_interpolate_barycentric_real_set_values",
+      "dimensions": [
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_set_values.",
+      "argument_docs": {
+        "self": "interpolator to update",
+        "y": "new finite ordinates at the existing nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      }
+    },
+    "add_nodes": {
+      "symbol": "scifort_interpolate_barycentric_real_add_nodes",
+      "dimensions": [
+        {
+          "name": "n_xnew1",
+          "minimum": 0
+        },
+        {
+          "name": "n_ynew1",
+          "minimum": 0
+        },
+        {
+          "name": "n_ynew2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "xnew": [
+          "n_xnew1"
+        ],
+        "ynew": [
+          "n_ynew1",
+          "n_ynew2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_add_nodes.",
+      "argument_docs": {
+        "self": "interpolator to update",
+        "xnew": "additional distinct finite nodes",
+        "ynew": "finite ordinates for the additional nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_q1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_xnew1": "explicit buffer extent",
+    "n_ynew1": "explicit buffer extent",
+    "n_ynew2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_global_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_barycentric_real_generated.f90",
+    "header": "include/scifort_generated_interpolate_barycentric_real.h",
+    "coverage": "bindings/cabi_config/interpolate_barycentric_real_coverage.json",
+    "shape_documentation": "docs/interpolate_barycentric_real_shapes.md"
+  }
+}

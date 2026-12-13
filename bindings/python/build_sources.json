@@ -111,6 +111,9 @@
     "indefinite_real_vector",
     "integer_sequences",
     "integrals",
+    "interpolate_barycentric",
+    "interpolate_barycentric_complex",
+    "interpolate_barycentric_real",
     "interpolate_bpoly_complex",
     "interpolate_bpoly_real",
     "interpolate_bspline",
@@ -123,8 +126,14 @@
     "interpolate_cubic_channels",
     "interpolate_cubic_scalar",
     "interpolate_delaunay",
+    "interpolate_floater_complex",
+    "interpolate_floater_real",
+    "interpolate_global",
+    "interpolate_global_ownership",
     "interpolate_griddata",
     "interpolate_griddata_cubic",
+    "interpolate_krogh_complex",
+    "interpolate_krogh_real",
     "interpolate_linear_complex",
     "interpolate_linear_real",
     "interpolate_nearest_complex",
@@ -2273,6 +2282,31 @@
       "src/c_api/integrals_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/interpolate_barycentric_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/interpolate_barycentric.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_barycentric_complex_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_barycentric_complex_generated.f90": [
+      "src/c_api/generated/interpolate_barycentric_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_barycentric_generated.f90": [
+      "src/c_api/generated/interpolate_barycentric_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_barycentric_real_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_barycentric_real_generated.f90": [
+      "src/c_api/generated/interpolate_barycentric_real_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/interpolate_bpoly_complex_bridge.f90": [
       "src/c_api/generated/interpolate_polynomial_ownership.f90",
       "src/interpolate_piecewise.f90",
@@ -2376,6 +2410,39 @@
       "src/c_api/generated/interpolate_delaunay_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/interpolate_floater_complex_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_floater_complex_generated.f90": [
+      "src/c_api/generated/interpolate_floater_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_floater_real_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_floater_real_generated.f90": [
+      "src/c_api/generated/interpolate_floater_real_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_global_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/interpolate_global.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_global_generated.f90": [
+      "src/c_api/generated/interpolate_global_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_global_ownership.f90": [
+      "src/interpolate_barycentric.f90",
+      "src/interpolate_global.f90"
+    ],
+    "src/c_api/generated/interpolate_global_ownership_generated.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/interpolate_griddata_bridge.f90": [
       "src/interpolate_scattered.f90",
       "src/kinds.f90"
@@ -2390,6 +2457,22 @@
     ],
     "src/c_api/generated/interpolate_griddata_generated.f90": [
       "src/c_api/generated/interpolate_griddata_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_krogh_complex_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_krogh_complex_generated.f90": [
+      "src/c_api/generated/interpolate_krogh_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_krogh_real_bridge.f90": [
+      "src/c_api/generated/interpolate_global_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_krogh_real_generated.f90": [
+      "src/c_api/generated/interpolate_krogh_real_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/interpolate_linear_complex_bridge.f90": [
@@ -9069,6 +9152,9 @@
     "scifort_c_api_generated_indefinite_real_vector": "src/c_api/generated/indefinite_real_vector_generated.f90",
     "scifort_c_api_generated_integer_sequences": "src/c_api/generated/integer_sequences_generated.f90",
     "scifort_c_api_generated_integrals": "src/c_api/generated/integrals_generated.f90",
+    "scifort_c_api_generated_interpolate_barycentric": "src/c_api/generated/interpolate_barycentric_generated.f90",
+    "scifort_c_api_generated_interpolate_barycentric_complex": "src/c_api/generated/interpolate_barycentric_complex_generated.f90",
+    "scifort_c_api_generated_interpolate_barycentric_real": "src/c_api/generated/interpolate_barycentric_real_generated.f90",
     "scifort_c_api_generated_interpolate_bpoly_complex": "src/c_api/generated/interpolate_bpoly_complex_generated.f90",
     "scifort_c_api_generated_interpolate_bpoly_real": "src/c_api/generated/interpolate_bpoly_real_generated.f90",
     "scifort_c_api_generated_interpolate_bspline": "src/c_api/generated/interpolate_bspline_generated.f90",
@@ -9081,8 +9167,14 @@
     "scifort_c_api_generated_interpolate_cubic_channels": "src/c_api/generated/interpolate_cubic_channels_generated.f90",
     "scifort_c_api_generated_interpolate_cubic_scalar": "src/c_api/generated/interpolate_cubic_scalar_generated.f90",
     "scifort_c_api_generated_interpolate_delaunay": "src/c_api/generated/interpolate_delaunay_generated.f90",
+    "scifort_c_api_generated_interpolate_floater_complex": "src/c_api/generated/interpolate_floater_complex_generated.f90",
+    "scifort_c_api_generated_interpolate_floater_real": "src/c_api/generated/interpolate_floater_real_generated.f90",
+    "scifort_c_api_generated_interpolate_global": "src/c_api/generated/interpolate_global_generated.f90",
+    "scifort_c_api_generated_interpolate_global_ownership": "src/c_api/generated/interpolate_global_ownership_generated.f90",
     "scifort_c_api_generated_interpolate_griddata": "src/c_api/generated/interpolate_griddata_generated.f90",
     "scifort_c_api_generated_interpolate_griddata_cubic": "src/c_api/generated/interpolate_griddata_cubic_generated.f90",
+    "scifort_c_api_generated_interpolate_krogh_complex": "src/c_api/generated/interpolate_krogh_complex_generated.f90",
+    "scifort_c_api_generated_interpolate_krogh_real": "src/c_api/generated/interpolate_krogh_real_generated.f90",
     "scifort_c_api_generated_interpolate_linear_complex": "src/c_api/generated/interpolate_linear_complex_generated.f90",
     "scifort_c_api_generated_interpolate_linear_real": "src/c_api/generated/interpolate_linear_real_generated.f90",
     "scifort_c_api_generated_interpolate_nearest_complex": "src/c_api/generated/interpolate_nearest_complex_generated.f90",
@@ -9826,6 +9918,9 @@
     "scifort_interpolate_aaa": "src/interpolate_aaa.f90",
     "scifort_interpolate_aaa_spectrum": "src/interpolate_aaa_spectrum.f90",
     "scifort_interpolate_barycentric": "src/interpolate_barycentric.f90",
+    "scifort_interpolate_barycentric_bridge": "src/c_api/generated/interpolate_barycentric_bridge.f90",
+    "scifort_interpolate_barycentric_complex_bridge": "src/c_api/generated/interpolate_barycentric_complex_bridge.f90",
+    "scifort_interpolate_barycentric_real_bridge": "src/c_api/generated/interpolate_barycentric_real_bridge.f90",
     "scifort_interpolate_bpoly_complex_bridge": "src/c_api/generated/interpolate_bpoly_complex_bridge.f90",
     "scifort_interpolate_bpoly_real_bridge": "src/c_api/generated/interpolate_bpoly_real_bridge.f90",
     "scifort_interpolate_bspline": "src/interpolate_bspline.f90",
@@ -9844,11 +9939,17 @@
     "scifort_interpolate_fitpack_bivariate": "src/interpolate_fitpack_bivariate.f90",
     "scifort_interpolate_fitpack_compat": "src/interpolate_fitpack_compat.f90",
     "scifort_interpolate_fixed_smoothing": "src/interpolate_fixed_smoothing.f90",
+    "scifort_interpolate_floater_complex_bridge": "src/c_api/generated/interpolate_floater_complex_bridge.f90",
+    "scifort_interpolate_floater_real_bridge": "src/c_api/generated/interpolate_floater_real_bridge.f90",
     "scifort_interpolate_generate_knots": "src/interpolate_generate_knots.f90",
     "scifort_interpolate_global": "src/interpolate_global.f90",
+    "scifort_interpolate_global_bridge": "src/c_api/generated/interpolate_global_bridge.f90",
+    "scifort_interpolate_global_ownership": "src/c_api/generated/interpolate_global_ownership.f90",
     "scifort_interpolate_griddata_bridge": "src/c_api/generated/interpolate_griddata_bridge.f90",
     "scifort_interpolate_griddata_cubic_bridge": "src/c_api/generated/interpolate_griddata_cubic_bridge.f90",
     "scifort_interpolate_kdtree": "src/interpolate_kdtree.f90",
+    "scifort_interpolate_krogh_complex_bridge": "src/c_api/generated/interpolate_krogh_complex_bridge.f90",
+    "scifort_interpolate_krogh_real_bridge": "src/c_api/generated/interpolate_krogh_real_bridge.f90",
     "scifort_interpolate_legacy": "src/interpolate_legacy.f90",
     "scifort_interpolate_linear_complex_bridge": "src/c_api/generated/interpolate_linear_complex_bridge.f90",
     "scifort_interpolate_linear_real_bridge": "src/c_api/generated/interpolate_linear_real_bridge.f90",
@@ -10828,6 +10929,12 @@
     "src/c_api/generated/indefinite_real_vector_generated.f90": "10c34420919782ab1e2c99ddff4b867727e7966cdc96b7216ba808a13f2156eb",
     "src/c_api/generated/integer_sequences_generated.f90": "218bb9e745fa87ce32d1ee04667ac2e1a6803440ef064ec8cb3e55849264d401",
     "src/c_api/generated/integrals_generated.f90": "76542f76833633d8d73438296061c5d9b6c187c736fac77f644aa6595a75c8d4",
+    "src/c_api/generated/interpolate_barycentric_bridge.f90": "d81ef8cfb795c2fa6c82038254e2db92f8afd93d80b83d621a6496740f5247e2",
+    "src/c_api/generated/interpolate_barycentric_complex_bridge.f90": "f746340bbb999bb08f14c2216fe3cc414a0051e45baa9f124a85d5689530b1d3",
+    "src/c_api/generated/interpolate_barycentric_complex_generated.f90": "4c6cebd93996ebe200db988ff5c93dc7e5aaeba743f52ddbec8d952b05365f06",
+    "src/c_api/generated/interpolate_barycentric_generated.f90": "bc5940a6cc7abaf7f9513178f51025ecbda4aafda3bf0bdbb1b1f1c86f949860",
+    "src/c_api/generated/interpolate_barycentric_real_bridge.f90": "8dbbd4bce81b4ad47e5398ae0f1289c06b227b6e520fdb5760ddf7da4e4d15d7",
+    "src/c_api/generated/interpolate_barycentric_real_generated.f90": "09e02776a0805eded5cbdbdf72f7832f8a2764c6fb94addbe932308ada238fda",
     "src/c_api/generated/interpolate_bpoly_complex_bridge.f90": "dfe925947d1cff7d79a4cbe540f767b66f5c6aa577df3ceaf91506922460aa88",
     "src/c_api/generated/interpolate_bpoly_complex_generated.f90": "5669448820e9cd2bd07bc44443c3f6a53d0f9531067ed921ec136a32ac481443",
     "src/c_api/generated/interpolate_bpoly_real_bridge.f90": "bee402800733520c16305dfd7996c9daf116ed7f6835d9706d02abc374a8af60",
@@ -10852,10 +10959,22 @@
     "src/c_api/generated/interpolate_cubic_scalar_generated.f90": "300052f02ccd16eca8ea12325366e7736fb528a216a7b64add975b7a72cb9e12",
     "src/c_api/generated/interpolate_delaunay_bridge.f90": "e42c7f410ce463359c31bfc9fcee3b2502a789b16a31910a6e539499da82eb83",
     "src/c_api/generated/interpolate_delaunay_generated.f90": "72c4c03f2a31875bd274a7455ab5fc5d9384a318d2d93211a02d3db016fa1b10",
+    "src/c_api/generated/interpolate_floater_complex_bridge.f90": "b8e66f4f756b9ae13c5d9db18423f1f632f867da14468e782e55f7e651514379",
+    "src/c_api/generated/interpolate_floater_complex_generated.f90": "cec708e9744300fced0303e989821f2c4d00ee2a23ef6f3f6f94d219c22297fd",
+    "src/c_api/generated/interpolate_floater_real_bridge.f90": "894f524e21994ccf6f8863eae3209cd41109c4b7d5b4ba8a835323b975df6da2",
+    "src/c_api/generated/interpolate_floater_real_generated.f90": "d031cbdb4f909b05bf1fd87c085ff54c36abf1fbead0e2550cf16a7035230de5",
+    "src/c_api/generated/interpolate_global_bridge.f90": "6292b0a35fba6129a325637e56cf23d97adad353d1c4b8df3f076d77c5e94563",
+    "src/c_api/generated/interpolate_global_generated.f90": "23ab500207aafa0c22ad761e5dc2c6856e3487e2b8e73a0d58c37178f8bffd5f",
+    "src/c_api/generated/interpolate_global_ownership.f90": "0609679982bdaf37d34a9466796ddbb2542125da49aabad2bbb503cb42b219d2",
+    "src/c_api/generated/interpolate_global_ownership_generated.f90": "f5a6c7897a423ff94a610a055a8f0639a2435e446b3f90c59d8ef318e4a5e286",
     "src/c_api/generated/interpolate_griddata_bridge.f90": "9733d9c90273543e42c29da46623f6969b705dffc4b7874e0969c284ef47d549",
     "src/c_api/generated/interpolate_griddata_cubic_bridge.f90": "723c4163e1668667b59fd86892d3c979d1c04d82b9cd74038abc7cd7d6caab6d",
     "src/c_api/generated/interpolate_griddata_cubic_generated.f90": "c973d6f24b96120ae2643eae22f0c0f7f3f95f9b9397a5e871d61842c309a7bc",
     "src/c_api/generated/interpolate_griddata_generated.f90": "d590c90e5fb8872beace46581bd013b518ac1f8704f8d9db2405898dda70cd86",
+    "src/c_api/generated/interpolate_krogh_complex_bridge.f90": "c6c785fc60fb4ef20ca930d7086196794f79633d6af6f1cabf11546fec09c5c3",
+    "src/c_api/generated/interpolate_krogh_complex_generated.f90": "3637243c9d3ba0031b32ce2046257e69ac662cbd85a14091ab27d9eeafff41a7",
+    "src/c_api/generated/interpolate_krogh_real_bridge.f90": "c8444857c6aa80172d4bf4ea54f110dfaa1078f403199f5b534421cd0638adf3",
+    "src/c_api/generated/interpolate_krogh_real_generated.f90": "3adeee471fe53c11993b045dd24b724629cbe2c72875025f0431e64478c5fc1e",
     "src/c_api/generated/interpolate_linear_complex_bridge.f90": "f5c65ece8ef9c9d930610a8c8b08bfe0910019183700058db28c720c60c131b2",
     "src/c_api/generated/interpolate_linear_complex_generated.f90": "0cb53933116db127ccf838bab842b71f26d54dcfbf8539908bf2f25bf62e2c54",
     "src/c_api/generated/interpolate_linear_real_bridge.f90": "a2343405cb6b1c8dd23d902f2870a75c07c28db3b7f70513c14fa6885a3d2aa4",
@@ -11707,7 +11826,7 @@
     "src/interpolate.f90": "8d94ef87df5a0f8d2524307237910e93a3602dd3e36964ea67a5ec97d42ba115",
     "src/interpolate_aaa.f90": "45a91d04069493f5cabe2277f2090ea7885b6ab4335c52c7cc159f924502c1eb",
     "src/interpolate_aaa_spectrum.f90": "841c651cfb03677f3a72e317b3ec2d2c927aa9dc2d8381ab833b3df4034f7794",
-    "src/interpolate_barycentric.f90": "a40cf752b04bbe44cc4a27673547e1feb952d76fc6a35896b6fcbe1235a14c49",
+    "src/interpolate_barycentric.f90": "d42bf2d9b62b958cabfb3e343d45feee749ea736513eb9794c9dc311709843a3",
     "src/interpolate_bspline.f90": "69f1046529ade2a32f5dac7bb54e5af04b12ae5d4eae6bfbfba0e7abe07f296f",
     "src/interpolate_clough_tocher.f90": "5a808329f9c5dff48f56a796c87b88ee1cf2c5b40289e0c3efd75c57409a15ab",
     "src/interpolate_curfit_core.f90": "cae8b7ec3282fe90cd87313011e3c9441be15f30bc552b8076776adc6487ed08",
@@ -11715,7 +11834,7 @@
     "src/interpolate_fitpack_compat.f90": "69f3dc4b6f06bd22e593feaf5d787499c72721f6339b9d7be23e603a73a2d62f",
     "src/interpolate_fixed_smoothing.f90": "035591ef8b69e970002b614c248893f6b14a1275a1b928632b4922b75c892b8f",
     "src/interpolate_generate_knots.f90": "a9eb3eb7ab989ae88f4370db9171291f8e25f107228a7120bee1ee48ec3a4c4a",
-    "src/interpolate_global.f90": "4faea73dd02b6317b46e646f907cc93dce5adb318e7004205476e7c42a1cb6f1",
+    "src/interpolate_global.f90": "033b73c487855ba6258c826680cf74e3829b63ac0135a81ff296893d9c8471e5",
     "src/interpolate_kdtree.f90": "6b86dd5d008c035785c9f013d64a1136b62bfd5608f5f164d714386114a3e457",
     "src/interpolate_legacy.f90": "c461cd3e96cc2abe9394e3cda1af611d514bb200b59ac02a7481d519b1e84dd2",
     "src/interpolate_periodic_lsq.f90": "e157f94e22b6c9b73aeaee16fbd7d5f4373da1e3cce57c3f355151d38f335084",
@@ -12928,9 +13047,17 @@
     "src/c_api/generated/integer_sequences_generated.f90",
     "src/c_api/integrals_bridge.f90",
     "src/c_api/generated/integrals_generated.f90",
+    "src/interpolate_barycentric.f90",
+    "src/interpolate_global.f90",
+    "src/c_api/generated/interpolate_global_ownership.f90",
+    "src/c_api/generated/interpolate_barycentric_complex_bridge.f90",
+    "src/c_api/generated/interpolate_barycentric_complex_generated.f90",
+    "src/c_api/generated/interpolate_barycentric_bridge.f90",
+    "src/c_api/generated/interpolate_barycentric_generated.f90",
+    "src/c_api/generated/interpolate_barycentric_real_bridge.f90",
+    "src/c_api/generated/interpolate_barycentric_real_generated.f90",
     "src/interpolate_aaa_spectrum.f90",
     "src/interpolate_aaa.f90",
-    "src/interpolate_barycentric.f90",
     "src/interpolate_bspline.f90",
     "src/interpolate_kdtree.f90",
     "src/interpolate_scattered.f90",
@@ -12941,7 +13068,6 @@
     "src/interpolate_generate_knots.f90",
     "src/interpolate_periodic_lsq.f90",
     "src/interpolate_fitpack_compat.f90",
-    "src/interpolate_global.f90",
     "src/interpolate_legacy.f90",
     "src/interpolate_piecewise.f90",
     "src/interpolate_rbf.f90",
@@ -12977,10 +13103,21 @@
     "src/c_api/generated/interpolate_cubic_scalar_generated.f90",
     "src/c_api/generated/interpolate_delaunay_bridge.f90",
     "src/c_api/generated/interpolate_delaunay_generated.f90",
+    "src/c_api/generated/interpolate_floater_complex_bridge.f90",
+    "src/c_api/generated/interpolate_floater_complex_generated.f90",
+    "src/c_api/generated/interpolate_floater_real_bridge.f90",
+    "src/c_api/generated/interpolate_floater_real_generated.f90",
+    "src/c_api/generated/interpolate_global_bridge.f90",
+    "src/c_api/generated/interpolate_global_generated.f90",
+    "src/c_api/generated/interpolate_global_ownership_generated.f90",
     "src/c_api/generated/interpolate_griddata_cubic_bridge.f90",
     "src/c_api/generated/interpolate_griddata_cubic_generated.f90",
     "src/c_api/generated/interpolate_griddata_bridge.f90",
     "src/c_api/generated/interpolate_griddata_generated.f90",
+    "src/c_api/generated/interpolate_krogh_complex_bridge.f90",
+    "src/c_api/generated/interpolate_krogh_complex_generated.f90",
+    "src/c_api/generated/interpolate_krogh_real_bridge.f90",
+    "src/c_api/generated/interpolate_krogh_real_generated.f90",
     "src/c_api/generated/interpolate_linear_complex_bridge.f90",
     "src/c_api/generated/interpolate_linear_complex_generated.f90",
     "src/c_api/generated/interpolate_linear_real_bridge.f90",

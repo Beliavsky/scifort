@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_barycentric.f90",
+  "native_module": "scifort_interpolate_barycentric",
+  "module": "scifort_interpolate_barycentric_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native complex_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "interpolator to validate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "nodes",
+      "target": "nodes",
+      "description": "Forward native complex_nodes.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "channels",
+      "target": "channels",
+      "description": "Forward native complex_channels.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "source interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "value",
+      "target": "value",
+      "description": "Forward native complex_value.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "query coordinate",
+        "channel": "selected channel, 1-based",
+        "nu": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate",
+      "target": "values",
+      "description": "Forward native complex_values.",
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "query coordinates",
+        "nu": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "weights",
+      "target": "weights",
+      "description": "Forward native complex_weights.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "derivative",
+      "target": "derivative",
+      "description": "Forward native complex_derivative.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "evaluation coordinate",
+        "nu": "derivative order, default first",
+        "channel": "output channel, 1-based",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "set_values",
+      "target": "set_values",
+      "description": "Forward native complex_set_values.",
+      "shapes": {
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "self": "interpolator to update",
+        "y": "new finite ordinates at the existing nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "transactional"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "add_nodes",
+      "target": "add_nodes",
+      "description": "Forward native complex_add_nodes.",
+      "shapes": {
+        "xnew": [
+          "n_xnew1"
+        ],
+        "ynew": [
+          "n_ynew1",
+          "n_ynew2"
+        ]
+      },
+      "argument_docs": {
+        "self": "interpolator to update",
+        "xnew": "additional distinct finite nodes",
+        "ynew": "finite ordinates for the additional nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "barycentric_complex",
+          "access": "transactional"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_barycentric_complex_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_global_ownership.json"
+}

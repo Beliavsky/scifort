@@ -708,5 +708,14 @@
   "interpolate_bspline.json",
   "interpolate_bspline_scalar.json",
   "interpolate_bspline_channels.json",
-  "interpolate_bspline_conversion.json"
+  "interpolate_bspline_conversion.json",
+  "interpolate_global_ownership.json",
+  "interpolate_barycentric.json",
+  "interpolate_global.json",
+  "interpolate_barycentric_real.json",
+  "interpolate_barycentric_complex.json",
+  "interpolate_krogh_real.json",
+  "interpolate_krogh_complex.json",
+  "interpolate_floater_real.json",
+  "interpolate_floater_complex.json"
 ]

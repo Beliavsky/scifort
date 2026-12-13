@@ -1,3 +1,21 @@
+## Global interpolation foreign interfaces (2026-12-13)
+
+The reviewed ownership/forwarding/C/Python policies, generated transports,
+facades, shape documentation and interface tests are original MIT code. Existing
+barycentric, Krogh and Floater-Hormann numerical implementations retain their
+recorded provenance and notices. Installed SciPy is a black-box reference; no
+upstream implementation is copied. Native edits add shape comments and recursive
+attributes and make existing typed function results explicit, preserving names
+and numerical expressions. Tests additionally cover Hermite polynomial identities,
+Floater's polynomial limit, native/foreign agreement and transactional mutation.
+
+The shared registry for these six types is separate from polynomial/spline
+ownership. Nested private Krogh/Floater records contain only reviewed native
+values and allocatable arrays, so intrinsic copying and deallocation implement
+the owning transport. Python contains shape/layout/lifetime conventions and
+calls native numerical procedures; the reusable generator contains no
+project-specific interpolation logic. Other-project integrations remain deferred.
+
 ## B-spline foreign interfaces and validation safety (2026-12-13)
 
 The forwarding/C/Python policies, generated transports, facades and regression

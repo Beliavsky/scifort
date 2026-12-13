@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6187 |
+| exports | 6273 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4819 |
+| array_adapters | 4893 |
 | elementwise | 1192 |
-| python | 6011 |
+| python | 6085 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2782,6 +2782,30 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |
 | scifort_integrals_bridge | integrals_sici_array |  |  | scifort_sici_array_f64 |  | integrals.sici_array |
+| scifort_interpolate_barycentric_bridge | barycentric_complex_matrix |  |  | scifort_interpolate_barycentric_barycentric_complex_matrix |  | interpolate_barycentric.barycentric_complex_matrix |
+| scifort_interpolate_barycentric_bridge | barycentric_complex_vector |  |  | scifort_interpolate_barycentric_barycentric_complex_vector |  | interpolate_barycentric.barycentric_complex_vector |
+| scifort_interpolate_barycentric_bridge | barycentric_interpolate_complex |  |  | scifort_interpolate_barycentric_barycentric_interpolate_complex |  | interpolate_barycentric.barycentric_interpolate_complex |
+| scifort_interpolate_barycentric_bridge | barycentric_interpolate_real |  |  | scifort_interpolate_barycentric_barycentric_interpolate_real |  | interpolate_barycentric.barycentric_interpolate_real |
+| scifort_interpolate_barycentric_bridge | barycentric_real_matrix |  |  | scifort_interpolate_barycentric_barycentric_real_matrix |  | interpolate_barycentric.barycentric_real_matrix |
+| scifort_interpolate_barycentric_bridge | barycentric_real_vector |  |  | scifort_interpolate_barycentric_barycentric_real_vector |  | interpolate_barycentric.barycentric_real_vector |
+| scifort_interpolate_barycentric_complex_bridge | add_nodes |  |  | scifort_interpolate_barycentric_complex_add_nodes |  | interpolate_barycentric_complex.add_nodes |
+| scifort_interpolate_barycentric_complex_bridge | channels |  |  | scifort_interpolate_barycentric_complex_channels |  | interpolate_barycentric_complex.channels |
+| scifort_interpolate_barycentric_complex_bridge | derivative |  |  | scifort_interpolate_barycentric_complex_derivative |  | interpolate_barycentric_complex.derivative |
+| scifort_interpolate_barycentric_complex_bridge | evaluate |  |  | scifort_interpolate_barycentric_complex_evaluate |  | interpolate_barycentric_complex.evaluate |
+| scifort_interpolate_barycentric_complex_bridge | nodes |  |  | scifort_interpolate_barycentric_complex_nodes |  | interpolate_barycentric_complex.nodes |
+| scifort_interpolate_barycentric_complex_bridge | set_values |  |  | scifort_interpolate_barycentric_complex_set_values |  | interpolate_barycentric_complex.set_values |
+| scifort_interpolate_barycentric_complex_bridge | valid |  |  | scifort_interpolate_barycentric_complex_valid |  | interpolate_barycentric_complex.valid |
+| scifort_interpolate_barycentric_complex_bridge | value |  |  | scifort_interpolate_barycentric_complex_value |  | interpolate_barycentric_complex.value |
+| scifort_interpolate_barycentric_complex_bridge | weights |  |  | scifort_interpolate_barycentric_complex_weights |  | interpolate_barycentric_complex.weights |
+| scifort_interpolate_barycentric_real_bridge | add_nodes |  |  | scifort_interpolate_barycentric_real_add_nodes |  | interpolate_barycentric_real.add_nodes |
+| scifort_interpolate_barycentric_real_bridge | channels |  |  | scifort_interpolate_barycentric_real_channels |  | interpolate_barycentric_real.channels |
+| scifort_interpolate_barycentric_real_bridge | derivative |  |  | scifort_interpolate_barycentric_real_derivative |  | interpolate_barycentric_real.derivative |
+| scifort_interpolate_barycentric_real_bridge | evaluate |  |  | scifort_interpolate_barycentric_real_evaluate |  | interpolate_barycentric_real.evaluate |
+| scifort_interpolate_barycentric_real_bridge | nodes |  |  | scifort_interpolate_barycentric_real_nodes |  | interpolate_barycentric_real.nodes |
+| scifort_interpolate_barycentric_real_bridge | set_values |  |  | scifort_interpolate_barycentric_real_set_values |  | interpolate_barycentric_real.set_values |
+| scifort_interpolate_barycentric_real_bridge | valid |  |  | scifort_interpolate_barycentric_real_valid |  | interpolate_barycentric_real.valid |
+| scifort_interpolate_barycentric_real_bridge | value |  |  | scifort_interpolate_barycentric_real_value |  | interpolate_barycentric_real.value |
+| scifort_interpolate_barycentric_real_bridge | weights |  |  | scifort_interpolate_barycentric_real_weights |  | interpolate_barycentric_real.weights |
 | scifort_interpolate_bpoly_complex_bridge | antiderivative |  |  | scifort_interpolate_bpoly_complex_antiderivative |  | interpolate_bpoly_complex.antiderivative |
 | scifort_interpolate_bpoly_complex_bridge | channels |  |  | scifort_interpolate_bpoly_complex_channels |  | interpolate_bpoly_complex.channels |
 | scifort_interpolate_bpoly_complex_bridge | coefficients |  |  | scifort_interpolate_bpoly_complex_coefficients |  | interpolate_bpoly_complex.coefficients |
@@ -2898,6 +2922,54 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_delaunay_bridge | delaunay_2d |  |  | scifort_interpolate_delaunay_delaunay_2d |  | interpolate_delaunay.delaunay_2d |
 | scifort_interpolate_delaunay_bridge | delaunay_3d |  |  | scifort_interpolate_delaunay_delaunay_3d |  | interpolate_delaunay.delaunay_3d |
 | scifort_interpolate_delaunay_bridge | delaunay_nd |  |  | scifort_interpolate_delaunay_delaunay_nd |  | interpolate_delaunay.delaunay_nd |
+| scifort_interpolate_floater_complex_bridge | channels |  |  | scifort_interpolate_floater_complex_channels |  | interpolate_floater_complex.channels |
+| scifort_interpolate_floater_complex_bridge | degree |  |  | scifort_interpolate_floater_complex_degree |  | interpolate_floater_complex.degree |
+| scifort_interpolate_floater_complex_bridge | evaluate |  |  | scifort_interpolate_floater_complex_evaluate |  | interpolate_floater_complex.evaluate |
+| scifort_interpolate_floater_complex_bridge | nodes |  |  | scifort_interpolate_floater_complex_nodes |  | interpolate_floater_complex.nodes |
+| scifort_interpolate_floater_complex_bridge | valid |  |  | scifort_interpolate_floater_complex_valid |  | interpolate_floater_complex.valid |
+| scifort_interpolate_floater_complex_bridge | value |  |  | scifort_interpolate_floater_complex_value |  | interpolate_floater_complex.value |
+| scifort_interpolate_floater_complex_bridge | weights |  |  | scifort_interpolate_floater_complex_weights |  | interpolate_floater_complex.weights |
+| scifort_interpolate_floater_real_bridge | channels |  |  | scifort_interpolate_floater_real_channels |  | interpolate_floater_real.channels |
+| scifort_interpolate_floater_real_bridge | degree |  |  | scifort_interpolate_floater_real_degree |  | interpolate_floater_real.degree |
+| scifort_interpolate_floater_real_bridge | evaluate |  |  | scifort_interpolate_floater_real_evaluate |  | interpolate_floater_real.evaluate |
+| scifort_interpolate_floater_real_bridge | nodes |  |  | scifort_interpolate_floater_real_nodes |  | interpolate_floater_real.nodes |
+| scifort_interpolate_floater_real_bridge | valid |  |  | scifort_interpolate_floater_real_valid |  | interpolate_floater_real.valid |
+| scifort_interpolate_floater_real_bridge | value |  |  | scifort_interpolate_floater_real_value |  | interpolate_floater_real.value |
+| scifort_interpolate_floater_real_bridge | weights |  |  | scifort_interpolate_floater_real_weights |  | interpolate_floater_real.weights |
+| scifort_interpolate_global_bridge | floater_complex_matrix |  |  | scifort_interpolate_global_floater_complex_matrix |  | interpolate_global.floater_complex_matrix |
+| scifort_interpolate_global_bridge | floater_complex_vector |  |  | scifort_interpolate_global_floater_complex_vector |  | interpolate_global.floater_complex_vector |
+| scifort_interpolate_global_bridge | floater_real_matrix |  |  | scifort_interpolate_global_floater_real_matrix |  | interpolate_global.floater_real_matrix |
+| scifort_interpolate_global_bridge | floater_real_vector |  |  | scifort_interpolate_global_floater_real_vector |  | interpolate_global.floater_real_vector |
+| scifort_interpolate_global_bridge | krogh_complex_matrix |  |  | scifort_interpolate_global_krogh_complex_matrix |  | interpolate_global.krogh_complex_matrix |
+| scifort_interpolate_global_bridge | krogh_complex_vector |  |  | scifort_interpolate_global_krogh_complex_vector |  | interpolate_global.krogh_complex_vector |
+| scifort_interpolate_global_bridge | krogh_interpolate_complex |  |  | scifort_interpolate_global_krogh_interpolate_complex |  | interpolate_global.krogh_interpolate_complex |
+| scifort_interpolate_global_bridge | krogh_interpolate_real |  |  | scifort_interpolate_global_krogh_interpolate_real |  | interpolate_global.krogh_interpolate_real |
+| scifort_interpolate_global_bridge | krogh_real_matrix |  |  | scifort_interpolate_global_krogh_real_matrix |  | interpolate_global.krogh_real_matrix |
+| scifort_interpolate_global_bridge | krogh_real_vector |  |  | scifort_interpolate_global_krogh_real_vector |  | interpolate_global.krogh_real_vector |
+| scifort_interpolate_global_ownership | barycentric_complex_create |  |  | scifort_interpolate_barycentric_complex_create |  | interpolate_global_ownership.barycentric_complex_create |
+| scifort_interpolate_global_ownership | barycentric_complex_destroy |  |  | scifort_interpolate_barycentric_complex_destroy |  | interpolate_global_ownership.barycentric_complex_destroy |
+| scifort_interpolate_global_ownership | barycentric_real_create |  |  | scifort_interpolate_barycentric_real_create |  | interpolate_global_ownership.barycentric_real_create |
+| scifort_interpolate_global_ownership | barycentric_real_destroy |  |  | scifort_interpolate_barycentric_real_destroy |  | interpolate_global_ownership.barycentric_real_destroy |
+| scifort_interpolate_global_ownership | fb_owned_box_barycentric_complex |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_box_barycentric_real |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_box_floater_complex |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_box_floater_real |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_box_krogh_complex |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_box_krogh_real |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_type_barycentric_complex |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_type_barycentric_real |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_type_floater_complex |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_type_floater_real |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_type_krogh_complex |  |  |  |  |  |
+| scifort_interpolate_global_ownership | fb_owned_type_krogh_real |  |  |  |  |  |
+| scifort_interpolate_global_ownership | floater_complex_create |  |  | scifort_interpolate_floater_complex_create |  | interpolate_global_ownership.floater_complex_create |
+| scifort_interpolate_global_ownership | floater_complex_destroy |  |  | scifort_interpolate_floater_complex_destroy |  | interpolate_global_ownership.floater_complex_destroy |
+| scifort_interpolate_global_ownership | floater_real_create |  |  | scifort_interpolate_floater_real_create |  | interpolate_global_ownership.floater_real_create |
+| scifort_interpolate_global_ownership | floater_real_destroy |  |  | scifort_interpolate_floater_real_destroy |  | interpolate_global_ownership.floater_real_destroy |
+| scifort_interpolate_global_ownership | krogh_complex_create |  |  | scifort_interpolate_krogh_complex_create |  | interpolate_global_ownership.krogh_complex_create |
+| scifort_interpolate_global_ownership | krogh_complex_destroy |  |  | scifort_interpolate_krogh_complex_destroy |  | interpolate_global_ownership.krogh_complex_destroy |
+| scifort_interpolate_global_ownership | krogh_real_create |  |  | scifort_interpolate_krogh_real_create |  | interpolate_global_ownership.krogh_real_create |
+| scifort_interpolate_global_ownership | krogh_real_destroy |  |  | scifort_interpolate_krogh_real_destroy |  | interpolate_global_ownership.krogh_real_destroy |
 | scifort_interpolate_griddata_bridge | complex_matrix |  |  | scifort_interpolate_griddata_complex_matrix |  | interpolate_griddata.complex_matrix |
 | scifort_interpolate_griddata_bridge | complex_vector |  |  | scifort_interpolate_griddata_complex_vector |  | interpolate_griddata.complex_vector |
 | scifort_interpolate_griddata_bridge | real_matrix |  |  | scifort_interpolate_griddata_real_matrix |  | interpolate_griddata.real_matrix |
@@ -2906,6 +2978,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_griddata_cubic_bridge | complex_vector |  |  | scifort_interpolate_griddata_cubic_complex_vector |  | interpolate_griddata_cubic.complex_vector |
 | scifort_interpolate_griddata_cubic_bridge | real_matrix |  |  | scifort_interpolate_griddata_cubic_real_matrix |  | interpolate_griddata_cubic.real_matrix |
 | scifort_interpolate_griddata_cubic_bridge | real_vector |  |  | scifort_interpolate_griddata_cubic_real_vector |  | interpolate_griddata_cubic.real_vector |
+| scifort_interpolate_krogh_complex_bridge | channels |  |  | scifort_interpolate_krogh_complex_channels |  | interpolate_krogh_complex.channels |
+| scifort_interpolate_krogh_complex_bridge | derivative |  |  | scifort_interpolate_krogh_complex_derivative |  | interpolate_krogh_complex.derivative |
+| scifort_interpolate_krogh_complex_bridge | derivatives |  |  | scifort_interpolate_krogh_complex_derivatives |  | interpolate_krogh_complex.derivatives |
+| scifort_interpolate_krogh_complex_bridge | evaluate |  |  | scifort_interpolate_krogh_complex_evaluate |  | interpolate_krogh_complex.evaluate |
+| scifort_interpolate_krogh_complex_bridge | nodes |  |  | scifort_interpolate_krogh_complex_nodes |  | interpolate_krogh_complex.nodes |
+| scifort_interpolate_krogh_complex_bridge | valid |  |  | scifort_interpolate_krogh_complex_valid |  | interpolate_krogh_complex.valid |
+| scifort_interpolate_krogh_complex_bridge | value |  |  | scifort_interpolate_krogh_complex_value |  | interpolate_krogh_complex.value |
+| scifort_interpolate_krogh_real_bridge | channels |  |  | scifort_interpolate_krogh_real_channels |  | interpolate_krogh_real.channels |
+| scifort_interpolate_krogh_real_bridge | derivative |  |  | scifort_interpolate_krogh_real_derivative |  | interpolate_krogh_real.derivative |
+| scifort_interpolate_krogh_real_bridge | derivatives |  |  | scifort_interpolate_krogh_real_derivatives |  | interpolate_krogh_real.derivatives |
+| scifort_interpolate_krogh_real_bridge | evaluate |  |  | scifort_interpolate_krogh_real_evaluate |  | interpolate_krogh_real.evaluate |
+| scifort_interpolate_krogh_real_bridge | nodes |  |  | scifort_interpolate_krogh_real_nodes |  | interpolate_krogh_real.nodes |
+| scifort_interpolate_krogh_real_bridge | valid |  |  | scifort_interpolate_krogh_real_valid |  | interpolate_krogh_real.valid |
+| scifort_interpolate_krogh_real_bridge | value |  |  | scifort_interpolate_krogh_real_value |  | interpolate_krogh_real.value |
 | scifort_interpolate_linear_complex_bridge | evaluate_many |  |  | scifort_interpolate_linear_complex_evaluate_many |  | interpolate_linear_complex.evaluate_many |
 | scifort_interpolate_linear_complex_bridge | evaluate_one |  |  | scifort_interpolate_linear_complex_evaluate_one |  | interpolate_linear_complex.evaluate_one |
 | scifort_interpolate_linear_complex_bridge | from_matrix |  |  | scifort_interpolate_linear_complex_from_matrix |  | interpolate_linear_complex.from_matrix |

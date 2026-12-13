@@ -1,0 +1,297 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_barycentric_bridge.f90",
+  "module": "scifort_interpolate_barycentric_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_barycentric",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_BARYCENTRIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "barycentric_real_vector": {
+      "symbol": "scifort_interpolate_barycentric_barycentric_real_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_real_vector.",
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      }
+    },
+    "barycentric_real_matrix": {
+      "symbol": "scifort_interpolate_barycentric_barycentric_real_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_real_matrix.",
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_barycentric_real",
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy"
+        }
+      }
+    },
+    "barycentric_interpolate_real": {
+      "symbol": "scifort_interpolate_barycentric_barycentric_interpolate_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native interpolate_real_vector.",
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite sampled ordinates",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "barycentric_complex_vector": {
+      "symbol": "scifort_interpolate_barycentric_barycentric_complex_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_complex_vector.",
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_barycentric_complex",
+          "release_symbol": "scifort_interpolate_barycentric_complex_destroy"
+        }
+      }
+    },
+    "barycentric_complex_matrix": {
+      "symbol": "scifort_interpolate_barycentric_barycentric_complex_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_complex_matrix.",
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_barycentric_complex",
+          "release_symbol": "scifort_interpolate_barycentric_complex_destroy"
+        }
+      }
+    },
+    "barycentric_interpolate_complex": {
+      "symbol": "scifort_interpolate_barycentric_barycentric_interpolate_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native interpolate_complex_vector.",
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite sampled ordinates",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_q1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_global_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_barycentric_generated.f90",
+    "header": "include/scifort_generated_interpolate_barycentric.h",
+    "coverage": "bindings/cabi_config/interpolate_barycentric_coverage.json",
+    "shape_documentation": "docs/interpolate_barycentric_shapes.md"
+  }
+}

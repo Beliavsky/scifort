@@ -95,17 +95,19 @@ module scifort_interpolate_global
     end interface
 contains
 
-    pure logical function finite_complex(y)
-        complex(dp), intent(in) :: y(:,:) !! ordinates to validate
-        finite_complex = all(ieee_is_finite(real(y,dp))) .and. all(ieee_is_finite(aimag(y)))
+    recursive pure logical function finite_complex(y) result(result_value)
+        complex(dp), intent(in) :: y(:,:) !! values to validate; empty extents are permitted
+        result_value = all(ieee_is_finite(real(y,dp))) .and. all(ieee_is_finite(aimag(y)))
     end function finite_complex
 
     ! The repeated abscissae for a Hermite condition must appear in one
     ! contiguous group, with y entries holding successive derivatives.
     ! Different groups may occur in arbitrary order.
-    subroutine build_krogh(x,y,p,status)
-        real(dp), intent(in) :: x(:) !! real nodes, repeated consecutively for derivatives
-        complex(dp), intent(in) :: y(:,:) !! successive derivative values at repeated nodes
+    recursive subroutine build_krogh(x,y,p,status)
+        !! n = size(x) >= 1; m = size(y,2) >= 1.
+        !! Repeated nodes form contiguous derivative blocks.
+        real(dp), intent(in) :: x(:) !! shape (n); finite interpolation nodes
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite ordinates or Krogh derivative data
         type(krogh_core), intent(out) :: p !! fitted confluent Newton representation
         integer, intent(out) :: status !! zero if the input is valid
         complex(dp), allocatable :: tab(:,:,:)
@@ -155,7 +157,7 @@ contains
 
     ! Evaluate the Newton representation and an arbitrary derivative by a
     ! differentiated Horner recurrence, never expanding monomial coefficients.
-    function krogh_at(p,q,nu) result(ans)
+    recursive function krogh_at(p,q,nu) result(ans)
         type(krogh_core), intent(in) :: p !! fitted Newton coefficients
         real(dp), intent(in) :: q !! evaluation coordinate
         integer, intent(in) :: nu !! nonnegative derivative order
@@ -178,10 +180,10 @@ contains
 
     ! Produce derivative orders 0 .. count-1 in one Horner traversal.
     ! The entries for orders at least the polynomial degree+1 are zero.
-    function krogh_all_at(p,q,count) result(v)
+    recursive function krogh_all_at(p,q,count) result(v)
         type(krogh_core), intent(in) :: p !! fitted Newton coefficients
         real(dp), intent(in) :: q !! evaluation coordinate
-        integer, intent(in) :: count !! number of orders, including order zero
+        integer, intent(in) :: count !! number of orders including order zero, >= 1
         complex(dp) :: v(0:count-1,size(p%coefficients,2))
         integer :: i,j,n,limit
         v=(0.0_dp,0.0_dp)
@@ -201,9 +203,11 @@ contains
     ! inverse distance products. Form the terms in log space, then globally
     ! normalize. The alternating sign follows the node index. Multiplying
     ! all weights by a common constant does not change the interpolant.
-    subroutine build_floater(x,y,d,p,status)
-        real(dp), intent(in) :: x(:) !! strictly monotonic distinct real nodes
-        complex(dp), intent(in) :: y(:,:) !! finite node values (nodes,channels)
+    recursive subroutine build_floater(x,y,d,p,status)
+        !! n = size(x) >= 1; m = size(y,2) >= 1.
+        !! Nodes strictly increase or decrease; 0 <= d < n.
+        real(dp), intent(in) :: x(:) !! shape (n); finite interpolation nodes
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite ordinates or Krogh derivative data
         integer, intent(in) :: d !! local polynomial degree, 0 <= d < nodes
         type(floater_core), intent(out) :: p !! fitted rational interpolator
         integer, intent(out) :: status !! zero on successful construction
@@ -250,7 +254,7 @@ contains
         status=global_interp_success
     end subroutine build_floater
 
-    function floater_at(p,q) result(ans)
+    recursive function floater_at(p,q) result(ans)
         type(floater_core), intent(in) :: p !! fitted Floater--Hormann object
         real(dp), intent(in) :: q !! finite query coordinate
         complex(dp) :: ans(size(p%ordinates,2))
@@ -275,9 +279,10 @@ contains
         end do
         ans=ans/denominator
     end function floater_at
-    function real_krogh_vector_constructor(x,y,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        real(dp), intent(in) :: y(:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function real_krogh_vector_constructor(x,y,status) result(p)
+        !! n = size(x) >= 1; equal nodes form contiguous derivative blocks.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        real(dp), intent(in) :: y(:) !! shape (n); finite nodal values and successive derivatives at repeated nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(krogh_interpolator_type) :: p
         integer :: code
@@ -288,9 +293,11 @@ contains
         if (present(status)) status=code
     end function real_krogh_vector_constructor
 
-    function real_krogh_matrix_constructor(x,y,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        real(dp), intent(in) :: y(:,:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function real_krogh_matrix_constructor(x,y,status) result(p)
+        !! n = size(x) >= 1; equal nodes form contiguous derivative blocks.
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite nodal values and successive derivatives at repeated nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(krogh_interpolator_type) :: p
         integer :: code
@@ -301,18 +308,18 @@ contains
         if (present(status)) status=code
     end function real_krogh_matrix_constructor
 
-    pure logical function real_krogh_valid(self)
+    recursive pure logical function real_krogh_valid(self) result(result_value)
         class(krogh_interpolator_type), intent(in) :: self !! object to validate
-        real_krogh_valid=allocated(self%core%nodes) .and. allocated(self%core%coefficients)
+        result_value =allocated(self%core%nodes) .and. allocated(self%core%coefficients)
     end function real_krogh_valid
 
-    pure integer function real_krogh_channels(self)
+    recursive pure integer function real_krogh_channels(self) result(result_value)
         class(krogh_interpolator_type), intent(in) :: self !! interpolator to inspect
-        real_krogh_channels=0
-        if (self%valid()) real_krogh_channels=size(self%core%coefficients,2)
+        result_value =0
+        if (self%valid()) result_value =size(self%core%coefficients,2)
     end function real_krogh_channels
 
-    function real_krogh_nodes(self) result(v)
+    recursive function real_krogh_nodes(self) result(v)
         class(krogh_interpolator_type), intent(in) :: self !! fitted interpolation object
         real(dp), allocatable :: v(:)
         if (self%valid()) then
@@ -322,7 +329,7 @@ contains
         end if
     end function real_krogh_nodes
 
-    function real_krogh_value(self,q,channel,nu) result(v)
+    recursive function real_krogh_value(self,q,channel,nu) result(v)
         class(krogh_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: channel !! channel index, default one
@@ -343,9 +350,11 @@ contains
         end block
     end function real_krogh_value
 
-    function real_krogh_values(self,q,nu) result(v)
+    recursive function real_krogh_values(self,q,nu) result(v)
+        !! q_count = size(q) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (q_count,m) entries.
         class(krogh_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         integer, intent(in), optional :: nu !! nonnegative derivative order (default zero)
         real(dp), allocatable :: v(:,:)
         integer :: i, order
@@ -365,7 +374,7 @@ contains
         end do
     end function real_krogh_values
 
-    function real_krogh_derivative(self,q,nu,channel) result(v)
+    recursive function real_krogh_derivative(self,q,nu,channel) result(v)
         class(krogh_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: nu !! derivative order (default 1)
@@ -377,9 +386,10 @@ contains
         v=self%value(q,channel=channel,nu=order)
     end function real_krogh_derivative
 
-    function complex_krogh_vector_constructor(x,y,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        complex(dp), intent(in) :: y(:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function complex_krogh_vector_constructor(x,y,status) result(p)
+        !! n = size(x) >= 1; equal nodes form contiguous derivative blocks.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        complex(dp), intent(in) :: y(:) !! shape (n); finite nodal values and successive derivatives at repeated nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(complex_krogh_interpolator_type) :: p
         integer :: code
@@ -390,9 +400,11 @@ contains
         if (present(status)) status=code
     end function complex_krogh_vector_constructor
 
-    function complex_krogh_matrix_constructor(x,y,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        complex(dp), intent(in) :: y(:,:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function complex_krogh_matrix_constructor(x,y,status) result(p)
+        !! n = size(x) >= 1; equal nodes form contiguous derivative blocks.
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite nodal values and successive derivatives at repeated nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(complex_krogh_interpolator_type) :: p
         integer :: code
@@ -403,18 +415,18 @@ contains
         if (present(status)) status=code
     end function complex_krogh_matrix_constructor
 
-    pure logical function complex_krogh_valid(self)
+    recursive pure logical function complex_krogh_valid(self) result(result_value)
         class(complex_krogh_interpolator_type), intent(in) :: self !! object to validate
-        complex_krogh_valid=allocated(self%core%nodes) .and. allocated(self%core%coefficients)
+        result_value =allocated(self%core%nodes) .and. allocated(self%core%coefficients)
     end function complex_krogh_valid
 
-    pure integer function complex_krogh_channels(self)
+    recursive pure integer function complex_krogh_channels(self) result(result_value)
         class(complex_krogh_interpolator_type), intent(in) :: self !! interpolator to inspect
-        complex_krogh_channels=0
-        if (self%valid()) complex_krogh_channels=size(self%core%coefficients,2)
+        result_value =0
+        if (self%valid()) result_value =size(self%core%coefficients,2)
     end function complex_krogh_channels
 
-    function complex_krogh_nodes(self) result(v)
+    recursive function complex_krogh_nodes(self) result(v)
         class(complex_krogh_interpolator_type), intent(in) :: self !! fitted interpolation object
         real(dp), allocatable :: v(:)
         if (self%valid()) then
@@ -424,7 +436,7 @@ contains
         end if
     end function complex_krogh_nodes
 
-    function complex_krogh_value(self,q,channel,nu) result(v)
+    recursive function complex_krogh_value(self,q,channel,nu) result(v)
         class(complex_krogh_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: channel !! channel index, default one
@@ -445,9 +457,11 @@ contains
         end block
     end function complex_krogh_value
 
-    function complex_krogh_values(self,q,nu) result(v)
+    recursive function complex_krogh_values(self,q,nu) result(v)
+        !! q_count = size(q) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (q_count,m) entries.
         class(complex_krogh_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         integer, intent(in), optional :: nu !! nonnegative derivative order (default zero)
         complex(dp), allocatable :: v(:,:)
         integer :: i, order
@@ -467,7 +481,7 @@ contains
         end do
     end function complex_krogh_values
 
-    function complex_krogh_derivative(self,q,nu,channel) result(v)
+    recursive function complex_krogh_derivative(self,q,nu,channel) result(v)
         class(complex_krogh_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: nu !! derivative order (default 1)
@@ -479,9 +493,10 @@ contains
         v=self%value(q,channel=channel,nu=order)
     end function complex_krogh_derivative
 
-    function real_floater_vector_constructor(x,y,d,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        real(dp), intent(in) :: y(:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function real_floater_vector_constructor(x,y,d,status) result(p)
+        !! n = size(x) >= 1; nodes strictly increase or decrease; 0 <= d < n (default 3).
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        real(dp), intent(in) :: y(:) !! shape (n); finite nodal values
         integer, intent(in), optional :: d !! polynomial order (default 3), 0 <= d < number of nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(floater_hormann_interpolator_type) :: p
@@ -496,9 +511,11 @@ contains
         if (present(status)) status=code
     end function real_floater_vector_constructor
 
-    function real_floater_matrix_constructor(x,y,d,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        real(dp), intent(in) :: y(:,:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function real_floater_matrix_constructor(x,y,d,status) result(p)
+        !! n = size(x) >= 1; nodes strictly increase or decrease; 0 <= d < n (default 3).
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite nodal values
         integer, intent(in), optional :: d !! polynomial order (default 3), 0 <= d < number of nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(floater_hormann_interpolator_type) :: p
@@ -513,18 +530,18 @@ contains
         if (present(status)) status=code
     end function real_floater_matrix_constructor
 
-    pure logical function real_floater_valid(self)
+    recursive pure logical function real_floater_valid(self) result(result_value)
         class(floater_hormann_interpolator_type), intent(in) :: self !! object to validate
-        real_floater_valid=allocated(self%core%nodes) .and. allocated(self%core%ordinates)
+        result_value =allocated(self%core%nodes) .and. allocated(self%core%ordinates)
     end function real_floater_valid
 
-    pure integer function real_floater_channels(self)
+    recursive pure integer function real_floater_channels(self) result(result_value)
         class(floater_hormann_interpolator_type), intent(in) :: self !! interpolator to inspect
-        real_floater_channels=0
-        if (self%valid()) real_floater_channels=size(self%core%ordinates,2)
+        result_value =0
+        if (self%valid()) result_value =size(self%core%ordinates,2)
     end function real_floater_channels
 
-    function real_floater_nodes(self) result(v)
+    recursive function real_floater_nodes(self) result(v)
         class(floater_hormann_interpolator_type), intent(in) :: self !! fitted interpolation object
         real(dp), allocatable :: v(:)
         if (self%valid()) then
@@ -534,7 +551,7 @@ contains
         end if
     end function real_floater_nodes
 
-    function real_floater_weights(self) result(v)
+    recursive function real_floater_weights(self) result(v)
         class(floater_hormann_interpolator_type), intent(in) :: self !! rational interpolation object
         real(dp), allocatable :: v(:)
         if (self%valid()) then
@@ -544,12 +561,12 @@ contains
         end if
     end function real_floater_weights
 
-    pure integer function real_floater_degree(self)
+    recursive pure integer function real_floater_degree(self) result(result_value)
         class(floater_hormann_interpolator_type), intent(in) :: self !! rational interpolation object
-        real_floater_degree=self%core%degree
+        result_value =self%core%degree
     end function real_floater_degree
 
-    function real_floater_value(self,q,channel) result(v)
+    recursive function real_floater_value(self,q,channel) result(v)
         class(floater_hormann_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: channel !! channel index, default one
@@ -567,9 +584,11 @@ contains
         end block
     end function real_floater_value
 
-    function real_floater_values(self,q) result(v)
+    recursive function real_floater_values(self,q) result(v)
+        !! q_count = size(q) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (q_count,m) entries.
         class(floater_hormann_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         real(dp), allocatable :: v(:,:)
         integer :: i
         if (.not.self%valid()) then
@@ -586,9 +605,10 @@ contains
         end do
     end function real_floater_values
 
-    function complex_floater_vector_constructor(x,y,d,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        complex(dp), intent(in) :: y(:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function complex_floater_vector_constructor(x,y,d,status) result(p)
+        !! n = size(x) >= 1; nodes strictly increase or decrease; 0 <= d < n (default 3).
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        complex(dp), intent(in) :: y(:) !! shape (n); finite nodal values
         integer, intent(in), optional :: d !! polynomial order (default 3), 0 <= d < number of nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(complex_floater_hormann_interpolator_type) :: p
@@ -603,9 +623,11 @@ contains
         if (present(status)) status=code
     end function complex_floater_vector_constructor
 
-    function complex_floater_matrix_constructor(x,y,d,status) result(p)
-        real(dp), intent(in) :: x(:) !! real interpolation nodes
-        complex(dp), intent(in) :: y(:,:) !! finite nodal values, derivatives for repeated Krogh nodes
+    recursive function complex_floater_matrix_constructor(x,y,d,status) result(p)
+        !! n = size(x) >= 1; nodes strictly increase or decrease; 0 <= d < n (default 3).
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); finite real interpolation nodes
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite nodal values
         integer, intent(in), optional :: d !! polynomial order (default 3), 0 <= d < number of nodes
         integer, intent(out), optional :: status !! zero for a valid interpolator
         type(complex_floater_hormann_interpolator_type) :: p
@@ -620,18 +642,18 @@ contains
         if (present(status)) status=code
     end function complex_floater_matrix_constructor
 
-    pure logical function complex_floater_valid(self)
+    recursive pure logical function complex_floater_valid(self) result(result_value)
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! object to validate
-        complex_floater_valid=allocated(self%core%nodes) .and. allocated(self%core%ordinates)
+        result_value =allocated(self%core%nodes) .and. allocated(self%core%ordinates)
     end function complex_floater_valid
 
-    pure integer function complex_floater_channels(self)
+    recursive pure integer function complex_floater_channels(self) result(result_value)
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! interpolator to inspect
-        complex_floater_channels=0
-        if (self%valid()) complex_floater_channels=size(self%core%ordinates,2)
+        result_value =0
+        if (self%valid()) result_value =size(self%core%ordinates,2)
     end function complex_floater_channels
 
-    function complex_floater_nodes(self) result(v)
+    recursive function complex_floater_nodes(self) result(v)
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! fitted interpolation object
         real(dp), allocatable :: v(:)
         if (self%valid()) then
@@ -641,7 +663,7 @@ contains
         end if
     end function complex_floater_nodes
 
-    function complex_floater_weights(self) result(v)
+    recursive function complex_floater_weights(self) result(v)
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! rational interpolation object
         real(dp), allocatable :: v(:)
         if (self%valid()) then
@@ -651,12 +673,12 @@ contains
         end if
     end function complex_floater_weights
 
-    pure integer function complex_floater_degree(self)
+    recursive pure integer function complex_floater_degree(self) result(result_value)
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! rational interpolation object
-        complex_floater_degree=self%core%degree
+        result_value =self%core%degree
     end function complex_floater_degree
 
-    function complex_floater_value(self,q,channel) result(v)
+    recursive function complex_floater_value(self,q,channel) result(v)
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: channel !! channel index, default one
@@ -674,9 +696,11 @@ contains
         end block
     end function complex_floater_value
 
-    function complex_floater_values(self,q) result(v)
+    recursive function complex_floater_values(self,q) result(v)
+        !! q_count = size(q) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (q_count,m) entries.
         class(complex_floater_hormann_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         complex(dp), allocatable :: v(:,:)
         integer :: i
         if (.not.self%valid()) then
@@ -693,9 +717,12 @@ contains
         end do
     end function complex_floater_values
 
-    function real_krogh_derivatives(self,q,der) result(v)
+    recursive function real_krogh_derivatives(self,q,der) result(v)
+        !! q_count = size(q) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (count,q_count,m) entries; count = der when present, otherwise node count.
+        !! Negative der returns an empty (0,0,0) result; der=0 returns (0,q_count,m).
         class(krogh_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         integer, intent(in), optional :: der !! number of derivative orders, default node count
         real(dp), allocatable :: v(:,:,:)
         complex(dp), allocatable :: tmp(:,:)
@@ -718,9 +745,12 @@ contains
         end do
     end function real_krogh_derivatives
 
-    function complex_krogh_derivatives(self,q,der) result(v)
+    recursive function complex_krogh_derivatives(self,q,der) result(v)
+        !! q_count = size(q) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (count,q_count,m) entries; count = der when present, otherwise node count.
+        !! Negative der returns an empty (0,0,0) result; der=0 returns (0,q_count,m).
         class(complex_krogh_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         integer, intent(in), optional :: der !! number of derivative orders, default node count
         complex(dp), allocatable :: v(:,:,:)
         complex(dp), allocatable :: tmp(:,:)
@@ -743,10 +773,11 @@ contains
         end do
     end function complex_krogh_derivatives
 
-    function real_krogh_convenience(x,y,q,nu,status) result(v)
-        real(dp), intent(in) :: x(:) !! knots, repeated for derivative constraints
-        real(dp), intent(in) :: y(:) !! function and consecutive derivative values
-        real(dp), intent(in) :: q(:) !! evaluation coordinates
+    recursive function real_krogh_convenience(x,y,q,nu,status) result(v)
+        !! n = size(x) >= 1; equal nodes form contiguous derivative blocks. q_count = size(q) >= 0.
+        real(dp), intent(in) :: x(:) !! shape (n); finite nodes with contiguous repeated-node blocks
+        real(dp), intent(in) :: y(:) !! shape (n); finite values and successive derivatives
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates, possibly empty
         integer, intent(in), optional :: nu !! derivative order (default zero)
         integer, intent(out), optional :: status !! zero for valid input
         real(dp), allocatable :: v(:)
@@ -763,10 +794,11 @@ contains
         if (present(status)) status=code
     end function real_krogh_convenience
 
-    function complex_krogh_convenience(x,y,q,nu,status) result(v)
-        real(dp), intent(in) :: x(:) !! knots, repeated for derivative constraints
-        complex(dp), intent(in) :: y(:) !! function and consecutive derivative values
-        real(dp), intent(in) :: q(:) !! evaluation coordinates
+    recursive function complex_krogh_convenience(x,y,q,nu,status) result(v)
+        !! n = size(x) >= 1; equal nodes form contiguous derivative blocks. q_count = size(q) >= 0.
+        real(dp), intent(in) :: x(:) !! shape (n); finite nodes with contiguous repeated-node blocks
+        complex(dp), intent(in) :: y(:) !! shape (n); finite values and successive derivatives
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates, possibly empty
         integer, intent(in), optional :: nu !! derivative order (default zero)
         integer, intent(out), optional :: status !! zero for valid input
         complex(dp), allocatable :: v(:)

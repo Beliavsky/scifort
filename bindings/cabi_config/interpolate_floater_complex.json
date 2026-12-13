@@ -1,0 +1,234 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_floater_complex_bridge.f90",
+  "module": "scifort_interpolate_floater_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_floater_complex",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_FLOATER_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_floater_complex_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_valid.",
+      "argument_docs": {
+        "self": "object to validate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "nodes": {
+      "symbol": "scifort_interpolate_floater_complex_nodes",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_nodes.",
+      "argument_docs": {
+        "self": "fitted interpolation object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_floater_complex_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_channels.",
+      "argument_docs": {
+        "self": "interpolator to inspect",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "value": {
+      "symbol": "scifort_interpolate_floater_complex_value",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_value.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "query coordinate",
+        "channel": "channel index, default one",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_channel": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "channel": "has_channel"
+      }
+    },
+    "evaluate": {
+      "symbol": "scifort_interpolate_floater_complex_evaluate",
+      "dimensions": [
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_values.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "q": "query coordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      }
+    },
+    "weights": {
+      "symbol": "scifort_interpolate_floater_complex_weights",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_weights.",
+      "argument_docs": {
+        "self": "rational interpolation object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      }
+    },
+    "degree": {
+      "symbol": "scifort_interpolate_floater_complex_degree",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_degree.",
+      "argument_docs": {
+        "self": "rational interpolation object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_q1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_global_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_floater_complex_generated.f90",
+    "header": "include/scifort_generated_interpolate_floater_complex.h",
+    "coverage": "bindings/cabi_config/interpolate_floater_complex_coverage.json",
+    "shape_documentation": "docs/interpolate_floater_complex_shapes.md"
+  }
+}

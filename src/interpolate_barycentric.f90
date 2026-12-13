@@ -57,9 +57,10 @@ module scifort_interpolate_barycentric
     end interface
 contains
 
-    subroutine calculate_weights(x, w, status)
-        real(dp), intent(in) :: x(:) !! interpolation nodes in arbitrary order
-        real(dp), allocatable, intent(out) :: w(:) !! normalized nonzero barycentric weights
+    recursive subroutine calculate_weights(x, w, status)
+        !! n = size(x) >= 1; nodes are finite and distinct, in arbitrary order.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        real(dp), allocatable, intent(out) :: w(:) !! shape (n) on success; allocated normalized nonzero weights
         integer, intent(out) :: status !! zero on success, nonzero on invalid input
         real(dp), allocatable :: logs(:)
         real(dp) :: d, xmax, scale, sign_w
@@ -95,9 +96,10 @@ contains
         status = barycentric_success
     end subroutine calculate_weights
 
-    function create_real_vector(x, y, status) result(p)
-        real(dp), intent(in) :: x(:) !! distinct interpolation nodes
-        real(dp), intent(in) :: y(:) !! ordinates at each node
+    recursive function create_real_vector(x, y, status) result(p)
+        !! n = size(x) >= 1; nodes are finite and distinct, in arbitrary order.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        real(dp), intent(in) :: y(:) !! shape (n); finite ordinates
         integer, intent(out), optional :: status !! zero on valid interpolator
         type(barycentric_interpolator_type) :: p
         integer :: code
@@ -112,9 +114,11 @@ contains
         if (present(status)) status = code
     end function create_real_vector
 
-    function create_real_matrix(x, y, status) result(p)
-        real(dp), intent(in) :: x(:) !! interpolation nodes
-        real(dp), intent(in) :: y(:,:) !! ordinates (nodes,channels)
+    recursive function create_real_matrix(x, y, status) result(p)
+        !! n = size(x) >= 1; nodes are finite and distinct, in arbitrary order.
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite ordinates
         integer, intent(out), optional :: status !! zero on valid interpolator
         type(barycentric_interpolator_type) :: p
         integer :: code
@@ -129,9 +133,10 @@ contains
         if (present(status)) status = code
     end function create_real_matrix
 
-    function create_complex_vector(x, y, status) result(p)
-        real(dp), intent(in) :: x(:) !! distinct real interpolation nodes
-        complex(dp), intent(in) :: y(:) !! complex ordinates
+    recursive function create_complex_vector(x, y, status) result(p)
+        !! n = size(x) >= 1; nodes are finite and distinct, in arbitrary order.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        complex(dp), intent(in) :: y(:) !! shape (n); finite ordinates
         integer, intent(out), optional :: status !! zero on success
         type(complex_barycentric_interpolator_type) :: p
         integer :: code
@@ -146,9 +151,11 @@ contains
         if (present(status)) status = code
     end function create_complex_vector
 
-    function create_complex_matrix(x, y, status) result(p)
-        real(dp), intent(in) :: x(:) !! distinct real interpolation nodes
-        complex(dp), intent(in) :: y(:,:) !! complex ordinates (nodes,channels)
+    recursive function create_complex_matrix(x, y, status) result(p)
+        !! n = size(x) >= 1; nodes are finite and distinct, in arbitrary order.
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite ordinates
         integer, intent(out), optional :: status !! zero on success
         type(complex_barycentric_interpolator_type) :: p
         integer :: code
@@ -163,63 +170,64 @@ contains
         if (present(status)) status = code
     end function create_complex_matrix
 
-    pure logical function finite_complex(y)
-        complex(dp), intent(in) :: y(:) !! values to validate
-        finite_complex = all(ieee_is_finite(real(y,dp))) .and. all(ieee_is_finite(aimag(y)))
+    recursive pure logical function finite_complex(y) result(result_value)
+        complex(dp), intent(in) :: y(:) !! values to validate; empty extents are permitted
+        result_value = all(ieee_is_finite(real(y,dp))) .and. all(ieee_is_finite(aimag(y)))
     end function finite_complex
 
-    pure logical function real_valid(self)
+    recursive pure logical function real_valid(self) result(result_value)
         class(barycentric_interpolator_type), intent(in) :: self !! interpolator to validate
-        real_valid = allocated(self%x) .and. allocated(self%w) .and. allocated(self%y)
+        result_value = allocated(self%x) .and. allocated(self%w) .and. allocated(self%y)
     end function real_valid
 
-    pure logical function complex_valid(self)
+    recursive pure logical function complex_valid(self) result(result_value)
         class(complex_barycentric_interpolator_type), intent(in) :: self !! interpolator to validate
-        complex_valid = allocated(self%x) .and. allocated(self%w) .and. allocated(self%y)
+        result_value = allocated(self%x) .and. allocated(self%w) .and. allocated(self%y)
     end function complex_valid
 
-    function real_nodes(self) result(x)
+    recursive function real_nodes(self) result(x)
         class(barycentric_interpolator_type), intent(in) :: self !! source interpolator
         real(dp), allocatable :: x(:)
         if (self%valid()) x = self%x
     end function real_nodes
 
-    function complex_nodes(self) result(x)
+    recursive function complex_nodes(self) result(x)
         class(complex_barycentric_interpolator_type), intent(in) :: self !! source interpolator
         real(dp), allocatable :: x(:)
         if (self%valid()) x = self%x
     end function complex_nodes
 
-    function real_weights(self) result(w)
+    recursive function real_weights(self) result(w)
         class(barycentric_interpolator_type), intent(in) :: self !! source interpolator
         real(dp), allocatable :: w(:)
         if (self%valid()) w = self%w
     end function real_weights
 
-    function complex_weights(self) result(w)
+    recursive function complex_weights(self) result(w)
         class(complex_barycentric_interpolator_type), intent(in) :: self !! source interpolator
         real(dp), allocatable :: w(:)
         if (self%valid()) w = self%w
     end function complex_weights
 
-    pure integer function real_channels(self)
+    recursive pure integer function real_channels(self) result(result_value)
         class(barycentric_interpolator_type), intent(in) :: self !! source interpolator
-        real_channels = 0
-        if (self%valid()) real_channels = size(self%y,2)
+        result_value = 0
+        if (self%valid()) result_value = size(self%y,2)
     end function real_channels
 
-    pure integer function complex_channels(self)
+    recursive pure integer function complex_channels(self) result(result_value)
         class(complex_barycentric_interpolator_type), intent(in) :: self !! source interpolator
-        complex_channels = 0
-        if (self%valid()) complex_channels = size(self%y,2)
+        result_value = 0
+        if (self%valid()) result_value = size(self%y,2)
     end function complex_channels
 
     ! When a query matches a node, the exact stored ordinate is returned.
     ! Otherwise normalize ratios to avoid large intermediate 1/(q-xi).
-    function interpolate_real_at(x,w,y,q) result(v)
-        real(dp), intent(in) :: x(:) !! interpolation nodes
-        real(dp), intent(in) :: w(:) !! normalized barycentric weights
-        real(dp), intent(in) :: y(:,:) !! ordinates (nodes,channels)
+    recursive function interpolate_real_at(x,w,y,q) result(v)
+        !! n = size(x) >= 1; m = size(y,2) >= 1. Nodes are distinct and weights nonzero.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct interpolation nodes
+        real(dp), intent(in) :: w(:) !! shape (n); normalized nonzero barycentric weights
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); sampled ordinates
         real(dp), intent(in) :: q !! evaluation coordinate
         real(dp) :: v(size(y,2))
         real(dp) :: terms(size(x)), scale, den
@@ -244,10 +252,11 @@ contains
         v = v/den
     end function interpolate_real_at
 
-    function interpolate_complex_at(x,w,y,q) result(v)
-        real(dp), intent(in) :: x(:) !! interpolation nodes
-        real(dp), intent(in) :: w(:) !! normalized barycentric weights
-        complex(dp), intent(in) :: y(:,:) !! complex ordinates (nodes,channels)
+    recursive function interpolate_complex_at(x,w,y,q) result(v)
+        !! n = size(x) >= 1; m = size(y,2) >= 1. Nodes are distinct and weights nonzero.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct interpolation nodes
+        real(dp), intent(in) :: w(:) !! shape (n); normalized nonzero barycentric weights
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); sampled ordinates
         real(dp), intent(in) :: q !! evaluation coordinate
         complex(dp) :: v(size(y,2))
         real(dp) :: terms(size(x)), scale, den
@@ -275,10 +284,11 @@ contains
     ! Differentiate the interpolation polynomial at the interpolation nodes
     ! using the barycentric spectral differentiation matrix. Successive
     ! multiplication yields derivatives of any order below the node count.
-    function real_node_derivatives(x,w,y,nu) result(d)
-        real(dp), intent(in) :: x(:) !! distinct nodes
-        real(dp), intent(in) :: w(:) !! nonzero scaled weights
-        real(dp), intent(in) :: y(:,:) !! ordinates
+    recursive function real_node_derivatives(x,w,y,nu) result(d)
+        !! n = size(x) >= 1; m = size(y,2) >= 1. Nodes are distinct and weights nonzero.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct interpolation nodes
+        real(dp), intent(in) :: w(:) !! shape (n); normalized nonzero barycentric weights
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); sampled ordinates
         integer, intent(in) :: nu !! nonnegative derivative order
         real(dp) :: d(size(y,1),size(y,2))
         real(dp), allocatable :: mat(:,:), next(:,:)
@@ -305,10 +315,11 @@ contains
         end do
     end function real_node_derivatives
 
-    function complex_node_derivatives(x,w,y,nu) result(d)
-        real(dp), intent(in) :: x(:) !! distinct nodes
-        real(dp), intent(in) :: w(:) !! nonzero scaled weights
-        complex(dp), intent(in) :: y(:,:) !! complex ordinates
+    recursive function complex_node_derivatives(x,w,y,nu) result(d)
+        !! n = size(x) >= 1; m = size(y,2) >= 1. Nodes are distinct and weights nonzero.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct interpolation nodes
+        real(dp), intent(in) :: w(:) !! shape (n); normalized nonzero barycentric weights
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); sampled ordinates
         integer, intent(in) :: nu !! nonnegative derivative order
         complex(dp) :: d(size(y,1),size(y,2))
         real(dp), allocatable :: mat(:,:)
@@ -336,9 +347,11 @@ contains
         end do
     end function complex_node_derivatives
 
-    function real_values(self,q,nu) result(v)
+    recursive function real_values(self,q,nu) result(v)
+        !! q_count = size(q) >= 0; empty queries are permitted.
+        !! The returned matrix has (q_count,m) entries, m = self%channels().
         class(barycentric_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         integer, intent(in), optional :: nu !! derivative order, default zero
         real(dp), allocatable :: v(:,:)
         real(dp), allocatable :: d(:,:)
@@ -364,9 +377,11 @@ contains
         end if
     end function real_values
 
-    function complex_values(self,q,nu) result(v)
+    recursive function complex_values(self,q,nu) result(v)
+        !! q_count = size(q) >= 0; empty queries are permitted.
+        !! The returned matrix has (q_count,m) entries, m = self%channels().
         class(complex_barycentric_interpolator_type), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: q(:) !! query coordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates
         integer, intent(in), optional :: nu !! derivative order, default zero
         complex(dp), allocatable :: v(:,:)
         complex(dp), allocatable :: d(:,:)
@@ -392,7 +407,7 @@ contains
         end if
     end function complex_values
 
-    real(dp) function real_value(self,q,channel,nu) result(v)
+    recursive real(dp) function real_value(self,q,channel,nu) result(v)
         class(barycentric_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: channel !! selected channel, 1-based
@@ -408,7 +423,7 @@ contains
         v=a(1,ch)
     end function real_value
 
-    complex(dp) function complex_value(self,q,channel,nu) result(v)
+    recursive complex(dp) function complex_value(self,q,channel,nu) result(v)
         class(complex_barycentric_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(in), optional :: channel !! selected channel, 1-based
@@ -424,7 +439,7 @@ contains
         v=a(1,ch)
     end function complex_value
 
-    real(dp) function real_derivative(self,q,nu,channel) result(v)
+    recursive real(dp) function real_derivative(self,q,nu,channel) result(v)
         class(barycentric_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! evaluation coordinate
         integer, intent(in), optional :: nu !! derivative order, default first
@@ -435,7 +450,7 @@ contains
         v=self%value(q,channel,order)
     end function real_derivative
 
-    complex(dp) function complex_derivative(self,q,nu,channel) result(v)
+    recursive complex(dp) function complex_derivative(self,q,nu,channel) result(v)
         class(complex_barycentric_interpolator_type), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: q !! evaluation coordinate
         integer, intent(in), optional :: nu !! derivative order, default first
@@ -446,9 +461,10 @@ contains
         v=self%value(q,channel,order)
     end function complex_derivative
 
-    subroutine real_set_values(self,y,status)
+    recursive subroutine real_set_values(self,y,status)
+        !! n is the existing node count; m = size(y,2) >= 1 may replace the channel count.
         class(barycentric_interpolator_type), intent(inout) :: self !! interpolator to update
-        real(dp), intent(in) :: y(:,:) !! new values (nodes,channels)
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); new finite ordinates at the existing nodes
         integer, intent(out), optional :: status !! zero if updated
         integer :: code
         code=barycentric_invalid_input
@@ -461,9 +477,10 @@ contains
         if (present(status)) status=code
     end subroutine real_set_values
 
-    subroutine complex_set_values(self,y,status)
+    recursive subroutine complex_set_values(self,y,status)
+        !! n is the existing node count; m = size(y,2) >= 1 may replace the channel count.
         class(complex_barycentric_interpolator_type), intent(inout) :: self !! interpolator to update
-        complex(dp), intent(in) :: y(:,:) !! new complex values (nodes,channels)
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); new finite ordinates at the existing nodes
         integer, intent(out), optional :: status !! zero if updated
         integer :: code
         code=barycentric_invalid_input
@@ -476,10 +493,12 @@ contains
         if (present(status)) status=code
     end subroutine complex_set_values
 
-    subroutine real_add_nodes(self,xnew,ynew,status)
+    recursive subroutine real_add_nodes(self,xnew,ynew,status)
+        !! r = size(xnew) >= 1; m = self%channels().
+        !! New nodes are finite and distinct from each other and existing nodes.
         class(barycentric_interpolator_type), intent(inout) :: self !! interpolator to update
-        real(dp), intent(in) :: xnew(:) !! distinct additional nodes
-        real(dp), intent(in) :: ynew(:,:) !! values (additional nodes,channels)
+        real(dp), intent(in) :: xnew(:) !! shape (r); additional distinct finite nodes
+        real(dp), intent(in) :: ynew(:,:) !! shape (r,m); finite ordinates for the additional nodes
         integer, intent(out), optional :: status !! zero on successful transactional insertion
         real(dp), allocatable :: combined(:), weights(:), new_y(:,:) 
         integer :: code
@@ -503,10 +522,12 @@ contains
         if (present(status)) status=code
     end subroutine real_add_nodes
 
-    subroutine complex_add_nodes(self,xnew,ynew,status)
+    recursive subroutine complex_add_nodes(self,xnew,ynew,status)
+        !! r = size(xnew) >= 1; m = self%channels().
+        !! New nodes are finite and distinct from each other and existing nodes.
         class(complex_barycentric_interpolator_type), intent(inout) :: self !! interpolator to update
-        real(dp), intent(in) :: xnew(:) !! distinct additional nodes
-        complex(dp), intent(in) :: ynew(:,:) !! new complex values (additional nodes,channels)
+        real(dp), intent(in) :: xnew(:) !! shape (r); additional distinct finite nodes
+        complex(dp), intent(in) :: ynew(:,:) !! shape (r,m); finite ordinates for the additional nodes
         integer, intent(out), optional :: status !! zero on successful transactional insertion
         real(dp), allocatable :: combined(:), weights(:)
         complex(dp), allocatable :: new_y(:,:)
@@ -531,10 +552,11 @@ contains
         if (present(status)) status=code
     end subroutine complex_add_nodes
 
-    function interpolate_real_vector(x,y,q,nu,status) result(v)
-        real(dp), intent(in) :: x(:) !! distinct interpolation nodes
-        real(dp), intent(in) :: y(:) !! nodal ordinates
-        real(dp), intent(in) :: q(:) !! evaluation points
+    recursive function interpolate_real_vector(x,y,q,nu,status) result(v)
+        !! n = size(x) >= 1; nodes are finite and distinct. q_count = size(q) >= 0.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        real(dp), intent(in) :: y(:) !! shape (n); finite sampled ordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates, possibly empty
         integer, intent(in), optional :: nu !! derivative order (default zero)
         integer, intent(out), optional :: status !! zero if construction succeeds
         real(dp), allocatable :: v(:)
@@ -551,10 +573,11 @@ contains
         if (present(status)) status=code
     end function interpolate_real_vector
 
-    function interpolate_complex_vector(x,y,q,nu,status) result(v)
-        real(dp), intent(in) :: x(:) !! distinct interpolation nodes
-        complex(dp), intent(in) :: y(:) !! complex nodal ordinates
-        real(dp), intent(in) :: q(:) !! evaluation points
+    recursive function interpolate_complex_vector(x,y,q,nu,status) result(v)
+        !! n = size(x) >= 1; nodes are finite and distinct. q_count = size(q) >= 0.
+        real(dp), intent(in) :: x(:) !! shape (n); distinct finite interpolation nodes
+        complex(dp), intent(in) :: y(:) !! shape (n); finite sampled ordinates
+        real(dp), intent(in) :: q(:) !! shape (q_count); query coordinates, possibly empty
         integer, intent(in), optional :: nu !! derivative order (default zero)
         integer, intent(out), optional :: status !! zero if construction succeeds
         complex(dp), allocatable :: v(:)

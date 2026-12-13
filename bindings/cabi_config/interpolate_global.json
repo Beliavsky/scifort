@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_global_bridge.f90",
+  "module": "scifort_interpolate_global_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_global",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_GLOBAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "krogh_real_vector": {
+      "symbol": "scifort_interpolate_global_krogh_real_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_krogh_vector_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_krogh_real",
+          "release_symbol": "scifort_interpolate_krogh_real_destroy"
+        }
+      }
+    },
+    "krogh_real_matrix": {
+      "symbol": "scifort_interpolate_global_krogh_real_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_krogh_matrix_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_krogh_real",
+          "release_symbol": "scifort_interpolate_krogh_real_destroy"
+        }
+      }
+    },
+    "krogh_interpolate_real": {
+      "symbol": "scifort_interpolate_global_krogh_interpolate_real",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_krogh_convenience.",
+      "argument_docs": {
+        "x": "finite nodes with contiguous repeated-node blocks",
+        "y": "finite values and successive derivatives",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "krogh_complex_vector": {
+      "symbol": "scifort_interpolate_global_krogh_complex_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_krogh_vector_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_krogh_complex",
+          "release_symbol": "scifort_interpolate_krogh_complex_destroy"
+        }
+      }
+    },
+    "krogh_complex_matrix": {
+      "symbol": "scifort_interpolate_global_krogh_complex_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_krogh_matrix_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_krogh_complex",
+          "release_symbol": "scifort_interpolate_krogh_complex_destroy"
+        }
+      }
+    },
+    "krogh_interpolate_complex": {
+      "symbol": "scifort_interpolate_global_krogh_interpolate_complex",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_krogh_convenience.",
+      "argument_docs": {
+        "x": "finite nodes with contiguous repeated-node blocks",
+        "y": "finite values and successive derivatives",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "floater_real_vector": {
+      "symbol": "scifort_interpolate_global_floater_real_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_floater_vector_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_d": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_floater_real",
+          "release_symbol": "scifort_interpolate_floater_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "d": "has_d"
+      }
+    },
+    "floater_real_matrix": {
+      "symbol": "scifort_interpolate_global_floater_real_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native real_floater_matrix_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_d": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_floater_real",
+          "release_symbol": "scifort_interpolate_floater_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "d": "has_d"
+      }
+    },
+    "floater_complex_vector": {
+      "symbol": "scifort_interpolate_global_floater_complex_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_vector_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_d": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "d": "has_d"
+      }
+    },
+    "floater_complex_matrix": {
+      "symbol": "scifort_interpolate_global_floater_complex_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_floater_matrix_constructor.",
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_d": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_floater_complex",
+          "release_symbol": "scifort_interpolate_floater_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "d": "has_d"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_q1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_global_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_global_generated.f90",
+    "header": "include/scifort_generated_interpolate_global.h",
+    "coverage": "bindings/cabi_config/interpolate_global_coverage.json",
+    "shape_documentation": "docs/interpolate_global_shapes.md"
+  }
+}

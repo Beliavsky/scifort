@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_barycentric.f90",
+  "native_module": "scifort_interpolate_barycentric",
+  "module": "scifort_interpolate_barycentric_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "barycentric_real_vector",
+      "target": "barycentric_interpolator",
+      "description": "Forward native create_real_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_real_vector",
+      "owned_result": {
+        "argument": "destination",
+        "type": "barycentric_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "barycentric_real_matrix",
+      "target": "barycentric_interpolator",
+      "description": "Forward native create_real_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_real_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "barycentric_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "barycentric_interpolate_real",
+      "target": "barycentric_interpolate",
+      "description": "Forward native interpolate_real_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite sampled ordinates",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "specific": "interpolate_real_vector",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "barycentric_complex_vector",
+      "target": "barycentric_interpolator",
+      "description": "Forward native create_complex_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_complex_vector",
+      "owned_result": {
+        "argument": "destination",
+        "type": "barycentric_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "barycentric_complex_matrix",
+      "target": "barycentric_interpolator",
+      "description": "Forward native create_complex_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_complex_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "barycentric_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "barycentric_interpolate_complex",
+      "target": "barycentric_interpolate",
+      "description": "Forward native interpolate_complex_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "distinct finite interpolation nodes",
+        "y": "finite sampled ordinates",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "specific": "interpolate_complex_vector",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_barycentric_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_global_ownership.json"
+}

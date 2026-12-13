@@ -157,6 +157,21 @@ class Interpolation:
     def __init__(self, groups):
         self._groups = groups
 
+    def barycentric_interpolator(self, x, y):
+        return BarycentricInterpolator(self._groups, x, y)
+
+    def krogh_interpolator(self, x, y):
+        return KroghInterpolator(self._groups, x, y)
+
+    def floater_hormann_interpolator(self, x, y, *, d=None):
+        return FloaterHormannInterpolator(self._groups, x, y, d=d)
+
+    def barycentric_interpolate(self, x, y, q, *, nu=None):
+        return global_interpolate(self._groups, 'barycentric', x, y, q, nu)
+
+    def krogh_interpolate(self, x, y, q, *, nu=None):
+        return global_interpolate(self._groups, 'krogh', x, y, q, nu)
+
     def bspline(self, t, c, k, **options):
         return BSpline(self._groups, t, c, k, **options)
 
@@ -245,3 +260,7 @@ from ._piecewise import POLYNOMIAL_GROUPS, PPoly, BPoly, CubicInterpolator, from
 INTERPOLATE_GROUPS += POLYNOMIAL_GROUPS
 from ._bspline import BSPLINE_GROUPS, BSpline
 INTERPOLATE_GROUPS += BSPLINE_GROUPS
+from ._global_interpolation import (
+    GLOBAL_INTERPOLATION_GROUPS, BarycentricInterpolator, KroghInterpolator,
+    FloaterHormannInterpolator, interpolate as global_interpolate)
+INTERPOLATE_GROUPS += GLOBAL_INTERPOLATION_GROUPS

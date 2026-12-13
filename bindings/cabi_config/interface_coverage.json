@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4819,
+    "array_adapters": 4893,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6187,
-    "python": 6011,
+    "exports": 6273,
+    "python": 6085,
     "scalar": 1192
   },
   "procedures": [
@@ -19020,6 +19020,150 @@
       "python": "integrals.sici_array"
     },
     {
+      "array_adapter": "scifort_interpolate_barycentric_barycentric_complex_matrix",
+      "module": "scifort_interpolate_barycentric_bridge",
+      "procedure": "barycentric_complex_matrix",
+      "python": "interpolate_barycentric.barycentric_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_barycentric_complex_vector",
+      "module": "scifort_interpolate_barycentric_bridge",
+      "procedure": "barycentric_complex_vector",
+      "python": "interpolate_barycentric.barycentric_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_barycentric_interpolate_complex",
+      "module": "scifort_interpolate_barycentric_bridge",
+      "procedure": "barycentric_interpolate_complex",
+      "python": "interpolate_barycentric.barycentric_interpolate_complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_barycentric_interpolate_real",
+      "module": "scifort_interpolate_barycentric_bridge",
+      "procedure": "barycentric_interpolate_real",
+      "python": "interpolate_barycentric.barycentric_interpolate_real"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_barycentric_real_matrix",
+      "module": "scifort_interpolate_barycentric_bridge",
+      "procedure": "barycentric_real_matrix",
+      "python": "interpolate_barycentric.barycentric_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_barycentric_real_vector",
+      "module": "scifort_interpolate_barycentric_bridge",
+      "procedure": "barycentric_real_vector",
+      "python": "interpolate_barycentric.barycentric_real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_add_nodes",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "add_nodes",
+      "python": "interpolate_barycentric_complex.add_nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_channels",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "channels",
+      "python": "interpolate_barycentric_complex.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_derivative",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "derivative",
+      "python": "interpolate_barycentric_complex.derivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_evaluate",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "evaluate",
+      "python": "interpolate_barycentric_complex.evaluate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_nodes",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "nodes",
+      "python": "interpolate_barycentric_complex.nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_set_values",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "set_values",
+      "python": "interpolate_barycentric_complex.set_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_valid",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_barycentric_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_value",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_barycentric_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_weights",
+      "module": "scifort_interpolate_barycentric_complex_bridge",
+      "procedure": "weights",
+      "python": "interpolate_barycentric_complex.weights"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_add_nodes",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "add_nodes",
+      "python": "interpolate_barycentric_real.add_nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_channels",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "channels",
+      "python": "interpolate_barycentric_real.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_derivative",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "derivative",
+      "python": "interpolate_barycentric_real.derivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_evaluate",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "evaluate",
+      "python": "interpolate_barycentric_real.evaluate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_nodes",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "nodes",
+      "python": "interpolate_barycentric_real.nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_set_values",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "set_values",
+      "python": "interpolate_barycentric_real.set_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_valid",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_barycentric_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_value",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_barycentric_real.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_weights",
+      "module": "scifort_interpolate_barycentric_real_bridge",
+      "procedure": "weights",
+      "python": "interpolate_barycentric_real.weights"
+    },
+    {
       "array_adapter": "scifort_interpolate_bpoly_complex_antiderivative",
       "module": "scifort_interpolate_bpoly_complex_bridge",
       "procedure": "antiderivative",
@@ -19716,6 +19860,306 @@
       "python": "interpolate_delaunay.delaunay_nd"
     },
     {
+      "array_adapter": "scifort_interpolate_floater_complex_channels",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "channels",
+      "python": "interpolate_floater_complex.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_degree",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "degree",
+      "python": "interpolate_floater_complex.degree"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_evaluate",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "evaluate",
+      "python": "interpolate_floater_complex.evaluate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_nodes",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "nodes",
+      "python": "interpolate_floater_complex.nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_valid",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_floater_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_value",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_floater_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_weights",
+      "module": "scifort_interpolate_floater_complex_bridge",
+      "procedure": "weights",
+      "python": "interpolate_floater_complex.weights"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_channels",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "channels",
+      "python": "interpolate_floater_real.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_degree",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "degree",
+      "python": "interpolate_floater_real.degree"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_evaluate",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "evaluate",
+      "python": "interpolate_floater_real.evaluate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_nodes",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "nodes",
+      "python": "interpolate_floater_real.nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_valid",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_floater_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_value",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_floater_real.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_weights",
+      "module": "scifort_interpolate_floater_real_bridge",
+      "procedure": "weights",
+      "python": "interpolate_floater_real.weights"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_floater_complex_matrix",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "floater_complex_matrix",
+      "python": "interpolate_global.floater_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_floater_complex_vector",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "floater_complex_vector",
+      "python": "interpolate_global.floater_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_floater_real_matrix",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "floater_real_matrix",
+      "python": "interpolate_global.floater_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_floater_real_vector",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "floater_real_vector",
+      "python": "interpolate_global.floater_real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_krogh_complex_matrix",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "krogh_complex_matrix",
+      "python": "interpolate_global.krogh_complex_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_krogh_complex_vector",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "krogh_complex_vector",
+      "python": "interpolate_global.krogh_complex_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_krogh_interpolate_complex",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "krogh_interpolate_complex",
+      "python": "interpolate_global.krogh_interpolate_complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_krogh_interpolate_real",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "krogh_interpolate_real",
+      "python": "interpolate_global.krogh_interpolate_real"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_krogh_real_matrix",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "krogh_real_matrix",
+      "python": "interpolate_global.krogh_real_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_global_krogh_real_vector",
+      "module": "scifort_interpolate_global_bridge",
+      "procedure": "krogh_real_vector",
+      "python": "interpolate_global.krogh_real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_create",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "barycentric_complex_create",
+      "python": "interpolate_global_ownership.barycentric_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_complex_destroy",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "barycentric_complex_destroy",
+      "python": "interpolate_global_ownership.barycentric_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_create",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "barycentric_real_create",
+      "python": "interpolate_global_ownership.barycentric_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_barycentric_real_destroy",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "barycentric_real_destroy",
+      "python": "interpolate_global_ownership.barycentric_real_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_box_barycentric_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_box_barycentric_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_box_floater_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_box_floater_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_box_krogh_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_box_krogh_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_type_barycentric_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_type_barycentric_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_type_floater_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_type_floater_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_type_krogh_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "fb_owned_type_krogh_real",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_create",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "floater_complex_create",
+      "python": "interpolate_global_ownership.floater_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_complex_destroy",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "floater_complex_destroy",
+      "python": "interpolate_global_ownership.floater_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_create",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "floater_real_create",
+      "python": "interpolate_global_ownership.floater_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_floater_real_destroy",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "floater_real_destroy",
+      "python": "interpolate_global_ownership.floater_real_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_create",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "krogh_complex_create",
+      "python": "interpolate_global_ownership.krogh_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_destroy",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "krogh_complex_destroy",
+      "python": "interpolate_global_ownership.krogh_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_create",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "krogh_real_create",
+      "python": "interpolate_global_ownership.krogh_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_destroy",
+      "module": "scifort_interpolate_global_ownership",
+      "procedure": "krogh_real_destroy",
+      "python": "interpolate_global_ownership.krogh_real_destroy"
+    },
+    {
       "array_adapter": "scifort_interpolate_griddata_complex_matrix",
       "module": "scifort_interpolate_griddata_bridge",
       "procedure": "complex_matrix",
@@ -19762,6 +20206,90 @@
       "module": "scifort_interpolate_griddata_cubic_bridge",
       "procedure": "real_vector",
       "python": "interpolate_griddata_cubic.real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_channels",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "channels",
+      "python": "interpolate_krogh_complex.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_derivative",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "derivative",
+      "python": "interpolate_krogh_complex.derivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_derivatives",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "derivatives",
+      "python": "interpolate_krogh_complex.derivatives"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_evaluate",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "evaluate",
+      "python": "interpolate_krogh_complex.evaluate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_nodes",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "nodes",
+      "python": "interpolate_krogh_complex.nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_valid",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_krogh_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_complex_value",
+      "module": "scifort_interpolate_krogh_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_krogh_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_channels",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "channels",
+      "python": "interpolate_krogh_real.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_derivative",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "derivative",
+      "python": "interpolate_krogh_real.derivative"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_derivatives",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "derivatives",
+      "python": "interpolate_krogh_real.derivatives"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_evaluate",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "evaluate",
+      "python": "interpolate_krogh_real.evaluate"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_nodes",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "nodes",
+      "python": "interpolate_krogh_real.nodes"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_valid",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_krogh_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_krogh_real_value",
+      "module": "scifort_interpolate_krogh_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_krogh_real.value"
     },
     {
       "array_adapter": "scifort_interpolate_linear_complex_evaluate_many",

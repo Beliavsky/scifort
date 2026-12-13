@@ -1,0 +1,419 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status",
+        "destination"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_barycentric_complex_destroy",
+          "type": "interpolate_barycentric_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "barycentric_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_barycentric_barycentric_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status",
+        "destination"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_barycentric_complex_destroy",
+          "type": "interpolate_barycentric_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "barycentric_complex_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_barycentric_barycentric_complex_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "q",
+        "has_nu",
+        "nu",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_q1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_q1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "barycentric_interpolate_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_q1": {
+            "argument": "q",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_q1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_barycentric_barycentric_interpolate_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "q",
+        "has_nu",
+        "nu",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_q1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_q1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "barycentric_interpolate_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_q1": {
+            "argument": "q",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_q1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_barycentric_barycentric_interpolate_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy",
+          "type": "interpolate_barycentric_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "barycentric_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_barycentric_barycentric_real_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_barycentric_real_destroy",
+          "type": "interpolate_barycentric_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "barycentric_real_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_barycentric_barycentric_real_vector"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/interpolate_barycentric_bridge.f90",
+  "source_sha256": "d81ef8cfb795c2fa6c82038254e2db92f8afd93d80b83d621a6496740f5247e2"
+}

@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+Owned [global interpolation interfaces](../../docs/interpolate_global_c_api.md)
+cover real/complex barycentric, Krogh and Floater-Hormann fits, scalar/tensor
+queries, derivatives, conveniences and transactional barycentric data updates.
+
 Owned [B-spline interfaces](../../docs/interpolate_bspline_c_api.md) cover explicit
 coefficients, interpolation, complete/interior-knot least squares, all scalar and
 channel methods, dense design matrices and PPoly conversion. `BSpline` objects

@@ -1,3 +1,15 @@
+## 2026-12-13 - Generated real/complex global interpolation interfaces
+
+- Add all 74 native barycentric, Krogh and Floater-Hormann C/Python entry
+  points through reviewed ownership and forwarding policies, including private
+  nested core records, both data layouts, derivatives and conveniences.
+- Preserve Python query/channel shapes and atomically publish barycentric
+  mutations with their updated shape metadata. Retain native failure rollback,
+  capacity protocols, sentinels and degree restrictions explicitly.
+- Document constrained assumed-shape arguments in public/private native
+  procedures, mark call paths recursive and make typed result names explicit.
+  Numerical formulas and public native names remain unchanged.
+
 ## 2026-12-13 - Generated owned B-spline interfaces
 
 - Add 39 generated C/Python entry points covering all native scalar/channel

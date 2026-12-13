@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_global.f90",
+  "native_module": "scifort_interpolate_global",
+  "module": "scifort_interpolate_global_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "krogh_real_vector",
+      "target": "krogh_interpolator",
+      "description": "Forward native real_krogh_vector_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "real_krogh_vector_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "krogh_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "krogh_real_matrix",
+      "target": "krogh_interpolator",
+      "description": "Forward native real_krogh_matrix_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "real_krogh_matrix_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "krogh_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "krogh_interpolate_real",
+      "target": "krogh_interpolate",
+      "description": "Forward native real_krogh_convenience.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite nodes with contiguous repeated-node blocks",
+        "y": "finite values and successive derivatives",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "specific": "real_krogh_convenience",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "krogh_complex_vector",
+      "target": "krogh_interpolator",
+      "description": "Forward native complex_krogh_vector_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "complex_krogh_vector_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "krogh_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "krogh_complex_matrix",
+      "target": "krogh_interpolator",
+      "description": "Forward native complex_krogh_matrix_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values and successive derivatives at repeated nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "complex_krogh_matrix_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "krogh_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "krogh_interpolate_complex",
+      "target": "krogh_interpolate",
+      "description": "Forward native complex_krogh_convenience.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite nodes with contiguous repeated-node blocks",
+        "y": "finite values and successive derivatives",
+        "q": "query coordinates, possibly empty",
+        "nu": "derivative order (default zero)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "specific": "complex_krogh_convenience",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "floater_real_vector",
+      "target": "floater_hormann_interpolator",
+      "description": "Forward native real_floater_vector_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "real_floater_vector_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "floater_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "floater_real_matrix",
+      "target": "floater_hormann_interpolator",
+      "description": "Forward native real_floater_matrix_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "real_floater_matrix_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "floater_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "floater_complex_vector",
+      "target": "floater_hormann_interpolator",
+      "description": "Forward native complex_floater_vector_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "complex_floater_vector_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "floater_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "floater_complex_matrix",
+      "target": "floater_hormann_interpolator",
+      "description": "Forward native complex_floater_matrix_constructor.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real interpolation nodes",
+        "y": "finite nodal values",
+        "d": "polynomial order (default 3), 0 <= d < number of nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "complex_floater_matrix_constructor",
+      "owned_result": {
+        "argument": "destination",
+        "type": "floater_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_global_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_global_ownership.json"
+}

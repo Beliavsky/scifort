@@ -38510,6 +38510,312 @@
       "output_dimensions": {},
       "dimension_defaults": {},
       "input_names": {}
+    },
+    "interpolate_global_ownership": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_global_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "interpolate_barycentric": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_barycentric.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "barycentric_interpolate_real": {
+          "n_values1": 0
+        },
+        "barycentric_interpolate_complex": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_global": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_global.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "krogh_interpolate_real": {
+          "n_values1": 0
+        },
+        "krogh_interpolate_complex": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_barycentric_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_barycentric_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "nodes": {
+          "n_values1": 0
+        },
+        "evaluate": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "weights": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "nodes": {
+          "self": "interpolator"
+        },
+        "channels": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate": {
+          "self": "interpolator"
+        },
+        "weights": {
+          "self": "interpolator"
+        },
+        "derivative": {
+          "self": "interpolator"
+        },
+        "set_values": {
+          "self": "interpolator"
+        },
+        "add_nodes": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_barycentric_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_barycentric_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "nodes": {
+          "n_values1": 0
+        },
+        "evaluate": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "weights": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "nodes": {
+          "self": "interpolator"
+        },
+        "channels": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate": {
+          "self": "interpolator"
+        },
+        "weights": {
+          "self": "interpolator"
+        },
+        "derivative": {
+          "self": "interpolator"
+        },
+        "set_values": {
+          "self": "interpolator"
+        },
+        "add_nodes": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_krogh_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_krogh_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "nodes": {
+          "n_values1": 0
+        },
+        "evaluate": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "derivatives": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "nodes": {
+          "self": "interpolator"
+        },
+        "channels": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate": {
+          "self": "interpolator"
+        },
+        "derivative": {
+          "self": "interpolator"
+        },
+        "derivatives": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_krogh_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_krogh_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "nodes": {
+          "n_values1": 0
+        },
+        "evaluate": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "derivatives": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "nodes": {
+          "self": "interpolator"
+        },
+        "channels": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate": {
+          "self": "interpolator"
+        },
+        "derivative": {
+          "self": "interpolator"
+        },
+        "derivatives": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_floater_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_floater_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "nodes": {
+          "n_values1": 0
+        },
+        "evaluate": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "weights": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "nodes": {
+          "self": "interpolator"
+        },
+        "channels": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate": {
+          "self": "interpolator"
+        },
+        "weights": {
+          "self": "interpolator"
+        },
+        "degree": {
+          "self": "interpolator"
+        }
+      }
+    },
+    "interpolate_floater_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_floater_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "nodes": {
+          "n_values1": 0
+        },
+        "evaluate": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "weights": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "interpolator"
+        },
+        "nodes": {
+          "self": "interpolator"
+        },
+        "channels": {
+          "self": "interpolator"
+        },
+        "value": {
+          "self": "interpolator"
+        },
+        "evaluate": {
+          "self": "interpolator"
+        },
+        "weights": {
+          "self": "interpolator"
+        },
+        "degree": {
+          "self": "interpolator"
+        }
+      }
     }
   },
   "reduction_facades": {

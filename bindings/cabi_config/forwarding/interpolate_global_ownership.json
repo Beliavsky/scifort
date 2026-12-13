@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "module": "scifort_interpolate_global_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "barycentric_real": {
+      "source": "src/interpolate_barycentric.f90",
+      "module": "scifort_interpolate_barycentric",
+      "type": "barycentric_interpolator_type",
+      "create": "barycentric_real_create",
+      "destroy": "barycentric_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "barycentric_complex": {
+      "source": "src/interpolate_barycentric.f90",
+      "module": "scifort_interpolate_barycentric",
+      "type": "complex_barycentric_interpolator_type",
+      "create": "barycentric_complex_create",
+      "destroy": "barycentric_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "krogh_real": {
+      "source": "src/interpolate_global.f90",
+      "module": "scifort_interpolate_global",
+      "type": "krogh_interpolator_type",
+      "create": "krogh_real_create",
+      "destroy": "krogh_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_global.f90",
+          "module": "scifort_interpolate_global",
+          "type": "krogh_core"
+        }
+      ]
+    },
+    "krogh_complex": {
+      "source": "src/interpolate_global.f90",
+      "module": "scifort_interpolate_global",
+      "type": "complex_krogh_interpolator_type",
+      "create": "krogh_complex_create",
+      "destroy": "krogh_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_global.f90",
+          "module": "scifort_interpolate_global",
+          "type": "krogh_core"
+        }
+      ]
+    },
+    "floater_real": {
+      "source": "src/interpolate_global.f90",
+      "module": "scifort_interpolate_global",
+      "type": "floater_hormann_interpolator_type",
+      "create": "floater_real_create",
+      "destroy": "floater_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_global.f90",
+          "module": "scifort_interpolate_global",
+          "type": "floater_core"
+        }
+      ]
+    },
+    "floater_complex": {
+      "source": "src/interpolate_global.f90",
+      "module": "scifort_interpolate_global",
+      "type": "complex_floater_hormann_interpolator_type",
+      "create": "floater_complex_create",
+      "destroy": "floater_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_global.f90",
+          "module": "scifort_interpolate_global",
+          "type": "floater_core"
+        }
+      ]
+    }
+  },
+  "output": "src/c_api/generated/interpolate_global_ownership.f90"
+}
