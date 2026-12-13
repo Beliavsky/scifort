@@ -147,7 +147,8 @@ def _artifacts(config_path, root):
         compat['outputs'] = {key: str(output.parent / 'native' / f'{group}_compat.{ext}')
                              for key, ext in [('fortran', 'f90'), ('header', 'h'), ('coverage', 'json')]}
         result.update(generate.generate(compat, root))
-    array_lines, array_groups, array_protected, metadata = generate_arrays.prepare(policy, root, py_name)
+    array_lines, array_groups, array_protected, metadata = generate_arrays.prepare(
+        policy, root, py_name, _cache_groups=True)
     facade = generate_facades.prepare(policy.get('reduction_facades', {}), metadata, py_name)
     if facade:
         result[output / '_facades.py'] = facade

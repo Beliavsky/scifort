@@ -30,9 +30,18 @@ checkouts agree.
 
 C artifacts are cached per manifest/native-source combination. The Python
 bundle is cached against its policy and all referenced manifests/native
-sources; a change to any of those inputs rebuilds that bundle. Dependency
-summaries are cached per source content. The provider index and dependency
-graph are reconstructed from a fresh source-file listing each time, so adding,
+sources; a change to any of those inputs rebuilds that bundle. Within that
+rebuild, Python array groups reuse their own rendered methods and metadata.
+Only groups whose settings, manifests, native source content or referenced
+release declarations changed are rendered again. Scalar group names are also
+dependencies, so adding a conflicting name still fails validation. Changing
+the package output directory alone can reuse unchanged array groups. Scalar
+providers and the enclosing package assembly still run when their bundle key
+changes; this is not a promise of zero parsing for every incremental edit.
+Custom formatters passed directly to the array helper remain uncached.
+
+Dependency summaries are cached per source content. The provider index and
+dependency graph are reconstructed from a fresh source-file listing each time, so adding,
 removing or duplicating a provider is not hidden by a warm cache. Cross-manifest
 symbol/output checks and original-source protection still run.
 
@@ -81,6 +90,12 @@ added/removed/duplicate providers, symbol collisions, parser/tool invalidation,
 corrupt cache files, line endings, output protection, existing INCLUDE files,
 non-writing checks and conservative audit classifications.
 
+`test_python_array_cache` additionally checks per-group invalidation, external
+release dependencies, metadata container/key preservation, custom formatter
+execution, and strict C11/C++11/Python clients of cached adapters in checked and
+optimized builds. Cached metadata contains ordinary JSON data with explicit
+container tags; it cannot deserialize Python executable objects.
+
 ```bat
 python -m unittest discover -s tools/cabi_generator/tests -v
 ```
@@ -90,6 +105,39 @@ Cold/warm/cache-disabled reproducibility tests also exercise the cache. This bou
 Ordinary FPM builds use the checked-in Fortran and do not invoke the generator;
 the [QMC contract](qmc_c_api.md) records the focused native/C/Python checks
 for the new interfaces and integer-arithmetic fixes.
+
+### Python array-group cache validation (2026-12-13)
+
+Fifty focused tests passed with GNU Fortran 16.2.0 (MinGW-UCRT r3).
+The nine new group-cache tests also passed with GNU Fortran 17.0.0
+20261129 (experimental). The compiled fixtures use checked flags
+`-O0 -g -fcheck=all -fbacktrace -ftrapv` and optimized `-O3`, together with
+`-std=f2018 -Werror=implicit-interface`. Strict C11/C++11 and generated Python
+clients exercise both profiles. Tests used Python 3.13.3 and fparser 0.2.5;
+Python clients used NumPy 2.2.6.
+
+With `tools/cabi_generator` and its `tests` directory on `PYTHONPATH`, the focused
+commands were:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_python_array_cache test_generation_cache -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_python_generator test_python_arrays test_pipeline test_optional_arrays test_complex_arrays test_array_results -v
+```
+
+The first command was repeated with gfortran 17 for `test_python_array_cache`.
+On Windows, the runs selected each compiler's directory on `PATH`; subprocess
+Python clients used the existing local DLL-directory bootstrap through
+`PYTHONPATH` and `CALLBACK_COMPILER_BIN`.
+
+The complete pipeline regenerated 3,187 artifacts in 930.989 seconds with the
+new tool fingerprint and no prior matching cache entries. Tracked generated
+interfaces remained byte-identical. A read-only project-policy probe reused all
+563 array groups with zero misses/parses. Renaming one input in a copied policy
+rendered only that group; all other classes and metadata were unchanged, and
+the changed group matched the uncached renderer. No native numerical source or generated
+Fortran adapter changed, so the numerical FPM suite was not rerun for this
+isolated generator optimization. Local Markdown targets, Python syntax, ASCII
+source and Git whitespace checks also passed.
 
 ### Current follow-up
 

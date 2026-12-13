@@ -2150,6 +2150,13 @@ retain their existing uncached behavior. See the
 [incremental-generation guide](../../docs/cabi_generator_incremental.md) for
 invalidation rules, reproducibility checks and measured local results.
 
+On a Python bundle miss, unchanged array groups can reuse their rendered methods
+and metadata independently. Group settings, native sources, manifests, referenced
+release declarations and scalar-group collision names determine reuse. Enclosing
+package assembly and changed groups still run. Direct array-helper callers with
+custom formatters retain uncached validation/execution. This optimization does
+not alter generated public interfaces or introduce project-specific behavior.
+
 This refreshes/checks C wrappers, Python artifacts, dependency build inputs,
 aggregate header and combined coverage together. The individual commands below
 remain useful for debugging but do not update the complete build plan.

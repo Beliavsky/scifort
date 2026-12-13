@@ -1,3 +1,11 @@
+## Python array-group generation cache (2026-12-13)
+
+The per-group cache, tagged ordinary-data metadata encoding and regression
+fixtures are original MIT code. They reuse SciFort's existing generator cache
+and do not import third-party implementation code, add dependencies, or change
+numerical algorithms. The implementation is project-independent; consumer
+policies retain all names, shape contracts and numerical behavior.
+
 ## FITPACK foreign interfaces and tuple validation (2026-12-13)
 
 The ownership/forwarding/C/Python policies, generated constructors and component

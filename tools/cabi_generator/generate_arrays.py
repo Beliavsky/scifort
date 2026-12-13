@@ -6,9 +6,24 @@ from pprint import pformat
 
 import generate
 import generate_reductions
+import python_array_cache
 
 
-def prepare(policy, root, py_name):
+def prepare(policy, root, py_name, *, _cache_groups=False):
+    # General helper callers may supply custom formatters. Preserve their
+    # validation/execution behavior; caching is an internal canonical opt-in.
+    if not _cache_groups or not isinstance(policy.get('array_groups', {}), dict):
+        return _prepare(policy, root, py_name)
+    lines, groups, protected, metadata = [], [], set(), {}
+    for group, settings in sorted(policy.get('array_groups', {}).items()):
+        subset = dict(groups=policy['groups'], array_groups={group: settings})
+        part = python_array_cache.prepare(group, settings, policy['groups'], root,
+                                         lambda: _prepare(subset, root, py_name))
+        lines.extend(part[0]); groups.extend(part[1]); protected.update(part[2]); metadata.update(part[3])
+    return lines, groups, protected, metadata
+
+
+def _prepare(policy, root, py_name):
     options = policy.get('array_groups', {})
     if not isinstance(options, dict):
         raise ValueError('array_groups must be an object')

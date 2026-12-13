@@ -1,3 +1,10 @@
+## 2026-12-13 - Incremental Python array-group generation
+
+- Reuse unchanged array groups when a Python package policy or another group
+  changes, while retaining source-content and external-release invalidation.
+- Preserve metadata container/key types, custom formatter execution, collision
+  checks and read-only cache behavior; add compiled C/C++/Python regressions.
+
 ## 2026-12-13 - Generated FITPACK tuple and fitting interfaces
 
 - Add 35 C/Python entry points for scalar/parametric TCK values, copied fields,
