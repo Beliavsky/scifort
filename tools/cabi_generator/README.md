@@ -1,5 +1,35 @@
 # C ABI generator prototype
 
+## Exact-width integer function results and arrays
+
+Forwarding `integer_kinds` policies support required 32/64-bit scalar arguments
+and required assumed-shape integer arrays of ranks 1..15. Allocated output arrays
+require the ordinary reviewed capacity/allocated-output protocol. Optional arrays,
+pointer ownership and assumed-rank integer transport are not enabled by this rule.
+The exact kind import is checked against the original provider.
+
+Ordinary integer functions can additionally declare:
+
+```json
+"result_integer_kind": {"module": "iso_fortran_env", "kind": "int64", "bits": 64}
+```
+
+This reviews a typed-prefix or declared scalar result, or an allocated
+assumed-shape array result. It combines with `result_argument` and
+`result_capacity`; configure the matching `integer_kinds` rule for the resulting
+output dummy in the C adapter policy. The forwarding module imports the kind once
+and asserts its width against the corresponding ISO C integer kind. The C adapter
+and Python runtime retain their existing `int32_t`/`int64_t` and NumPy integer
+contracts. No floating-point intermediate or default-integer narrowing is used.
+Owned, record and character-result protocols cannot use this numeric-result rule.
+
+`test_forward_integer_results.py` compiles checked/optimized C11/C++11/Python
+clients for both widths, typed-prefix and declared scalar results, allocated
+results of ranks 1, 2 and 15, and allocated matrix side outputs. It checks signed
+endpoints, values beyond binary64's exact-integer range, endian/strided inputs,
+empty/short capacities, native failures and transport-policy rejection. Existing
+integer kind, capacity and owned-stream tests cover the shared paths.
+
 ## Long native procedure names
 
 Native names up to Fortran's 63-character limit are supported. Existing private

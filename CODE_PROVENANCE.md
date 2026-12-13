@@ -1,3 +1,11 @@
+## Exact-width integer result forwarding (2026-12-13)
+
+The generic integer argument/result transport and its regression fixtures are
+original MIT code. No numerical algorithm or third-party implementation is
+imported. Native integer kind imports are reviewed explicitly; C widths and NumPy
+integer storage preserve signed values directly. Tests use simple assignment
+fixtures and language integer limits rather than an external numerical library.
+
 ## Symmetry and point geometry interfaces (2026-12-13)
 
 The generator configuration, generated C/Python interfaces, Python conveniences

@@ -109,7 +109,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -344,6 +344,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 or any(k in entry for k in ('result_record','result_argument','character_result',
                     'object_status','native_status_output','output_record'))):
             raise ValueError('owned_result needs a function without another result/completion protocol')
+    if 'result_integer_kind' in entry and (not function or any(k in entry for k in
+            ('owned_result','result_record','character_result'))):
+        raise ValueError('result_integer_kind requires an ordinary integer function result')
     if 'character_result' in entry and (not function or 'result_record' in entry):
         raise ValueError('character_result requires a scalar function without result_record')
     if function:
@@ -363,7 +366,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                             for stmt in walk(spec)):
                 raise ValueError('typed-prefix results cannot have separate ownership or shape attributes')
             result=dict(type=str(types[0]).lower(),rank=0,shape='',attributes=[])
-            if 'character_result' not in entry:dtype(result,config['kind_name'])
+            if not any(k in entry for k in ('character_result','result_integer_kind')):
+                dtype(result,config['kind_name'])
+        if 'result_integer_kind' in entry:
+            result=dict(result)
+            forward_integer_kinds.prepare_result(entry['result_integer_kind'],result,node,tree,config,
+                                                 objects['integer_imports'])
         if 'owned_result' in entry:
             owned_result=forward_owned_results.prepare(entry['owned_result'],result,args,node,
                 tree,config,root,owned_types or {},objects)

@@ -1,3 +1,12 @@
+## 2026-12-13 - Exact-width integer forwarding results and arrays
+
+- Forward reviewed 32/64-bit scalar and allocated integer function results,
+  including typed-prefix declarations, without narrowing or floating conversion.
+- Permit reviewed required integer array arguments and allocated side outputs;
+  retain native kind identity, C width assertions and caller capacity checks.
+- Check signed endpoints, ranks through fifteen, empty/short capacities, native
+  failures and C11/C++11/Python transport in checked and optimized builds.
+
 ## 2026-12-13 - Generated symmetry and point geometry interfaces
 
 - Generate 17 finite-group/reduction entries and six Hausdorff, Procrustes and

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Reviewed exact-width integer scalar forwarding; C policies enforce ABI width."""
+"""Reviewed exact-width integer forwarding; C policies enforce ABI width."""
 import re
 from fparser.two import Fortran2003 as F
 from fparser.two.utils import walk
@@ -9,10 +9,10 @@ import generate
 
 def prepare(policies,args,node,tree,config):
     if not isinstance(policies,dict) or not policies:
-        raise ValueError('integer_kinds requires a nonempty scalar kind policy')
+        raise ValueError('integer_kinds requires a nonempty kind policy')
     native={a['name']:a for a in args}
     if set(policies)-set(native):
-        raise ValueError('integer kinds must name native scalar arguments')
+        raise ValueError('integer kinds must name native arguments')
     module=next(m for m in walk(tree,F.Module)
                 if str(m.content[0].items[1]).lower()==config['native_module'])
     imports=dict(discover.imports(module),**discover.imports(node));used={}
@@ -23,10 +23,14 @@ def prepare(policies,args,node,tree,config):
         for field in ('module','kind'):generate.identifier(rule[field])
         info=native[name]
         match=re.fullmatch(r'integer\((?:kind=)?([a-z][a-z0-9_]*)\)',info['type'].replace(' ',''))
-        if (not match or match[1]!=rule['kind'] or info['rank'] or info['optional']
-                or set(info['attributes']) not in ({'intent(in)'},{'intent(out)'})
+        rank=info['rank'];attrs=set(info['attributes'])
+        scalar=rank==0 and attrs in ({'intent(in)'},{'intent(out)'})
+        array=(type(rank) is int and 1<=rank<=15 and not info.get('assumed_rank')
+               and info['shape'].replace(' ','')==','.join(':' for _ in range(rank))
+               and attrs in ({'intent(in)'},{'intent(out)'},{'intent(out)','allocatable'}))
+        if (not match or match[1]!=rule['kind'] or not (scalar or array) or info['optional']
                 or name==config['status_argument']):
-            raise ValueError('forward integer kinds require required ordinary integer scalars')
+            raise ValueError('forward integer kinds require required ordinary scalars or numeric arrays')
         identity=imports.get(rule['kind'],(config['native_module'],rule['kind']))
         if identity!=(rule['module'],rule['kind']):
             raise ValueError('forward integer kind disagrees with the native import')
@@ -34,3 +38,15 @@ def prepare(policies,args,node,tree,config):
             raise ValueError('forward integer kind imports collide')
         used[rule['kind']]=(rule['module'],rule['bits']);info['_integer_kind']=rule['kind']
     return used
+
+
+def prepare_result(rule,result,node,tree,config,imports):
+    """Review the original result declaration before exposing a new output dummy."""
+    info=dict(result,name='fb_integer_result',optional=False,
+              attributes=['intent(out)',*result['attributes']])
+    used=prepare({'fb_integer_result':rule},[info],node,tree,config)
+    for name,identity in used.items():
+        if name in imports and imports[name]!=identity:
+            raise ValueError('function result integer kind conflicts with argument imports')
+        imports[name]=identity
+    result['_integer_kind']=info['_integer_kind']
