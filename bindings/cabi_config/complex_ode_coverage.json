@@ -1026,5 +1026,5 @@
   ],
   "public_api_count": 12,
   "source": "src/c_api/complex_ode_bridge.f90",
-  "source_sha256": "89e3009489d903f96efa62c1fc1bf0791711744752da2d4910ad137712562e02"
+  "source_sha256": "121fd97c2ebc4f9620825166f091193099dcf813047d9800333e18f6eb95736b"
 }

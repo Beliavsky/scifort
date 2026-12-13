@@ -1,3 +1,13 @@
+## 2026-12-13 - Portable handwritten ODE callback adapters
+
+- Preserve explicit callback interfaces through local procedure pointers in the
+  real and complex ODE bridges, including scalar events, sparse Jacobians and
+  legacy odeint argument-order adapters. This fixes gfortran 16 compilation of
+  complex ODE events and sparse callbacks without relaxing interface checks.
+- Add a regression for scalar and grouped real/complex event callbacks that
+  re-enter the complex solver. Numerical solvers, C symbols and buffer contracts
+  are unchanged.
+
 ## 2026-12-13 - Portable optional callbacks across forwarding adapters
 
 - Extend typed, call-local callback capture to in-place callbacks, array-returning

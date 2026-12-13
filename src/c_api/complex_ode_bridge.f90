@@ -295,6 +295,12 @@ contains
         procedure(jac_fun), pointer :: jac_ptr
         procedure(columns_fun), pointer :: vector_ptr
         procedure(scalar_event_interface), pointer :: scalar_ptr
+        procedure(events_interface), pointer :: events_callback
+        procedure(sparse_fun_interface), pointer :: sparse_callback
+        ! Preserve callback interfaces in internal procedures on gfortran 16.
+        events_callback=>events_fun
+        nullify(sparse_callback)
+        if (present(sparse_fun)) sparse_callback=>sparse_fun
         handle=c_null_ptr
         status=1
         if (size(t_span)/=2) return
@@ -360,7 +366,7 @@ contains
                 integer :: release_status
                 matrix=ivp_csc_matrix(0,0,[integer ::],[integer ::],[complex(dp) ::])
                 owner=c_null_ptr
-                if (present(sparse_fun)) call sparse_fun(t,y,owner)
+                if (associated(sparse_callback)) call sparse_callback(t,y,owner)
                 if (c_associated(owner)) then
                     call c_f_pointer(owner,payload)
                     matrix=payload%matrix
@@ -371,7 +377,7 @@ contains
                 real(dp), intent(in) :: t !! independent variable
                 complex(dp), intent(in) :: y(:) !! shape (n); state, n=size(y0)
                 real(dp) :: value, values(1)
-                call events_fun(t,y,values)
+                call events_callback(t,y,values)
                 value=values(1)
             end function
             recursive function scalar_terminal() result(value)

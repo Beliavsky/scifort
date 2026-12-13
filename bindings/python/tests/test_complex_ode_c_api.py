@@ -74,6 +74,29 @@ class ComplexODETests(unittest.TestCase):
                 np.testing.assert_array_equal(result.event_times_for(i),result.t_events[i])
                 np.testing.assert_array_equal(result.event_states_for(i),result.y_events[i])
 
+    def test_event_callback_reentry_preserves_real_and_complex_contexts(self):
+        for initial in (1.,1.+.25j):
+            for grouped in (False,True):
+                calls=[]
+                def crossing(t,y):
+                    if not calls:
+                        calls.append(True)
+                        with self.api.solve_ivp(lambda t,z:-2*z,(0,.1),[2j],
+                                rtol=1e-9,atol=1e-12) as inner:
+                            self.assertTrue(inner.success,inner.message)
+                            np.testing.assert_allclose(inner.y[0,-1],2j*np.exp(-.2),rtol=1e-8)
+                    return y[0].real-.5
+                crossing.terminal=True
+                crossing.direction=-1
+                events=[crossing] if grouped else crossing
+                with self.api.solve_ivp(lambda t,y:-y,(0,2),[initial],events=events,
+                        rtol=1e-9,atol=1e-12,max_step=.1) as result:
+                    self.assertTrue(calls)
+                    self.assertTrue(result.success,result.message)
+                    self.assertEqual(result.status,1)
+                    np.testing.assert_allclose(result.t_events[0],[np.log(2)],atol=2e-8)
+                    np.testing.assert_allclose(result.y_events[0],[[initial/2]],atol=2e-8)
+
     def test_complex_bdf_jacobians_csc_pattern_and_vectorized_rhs(self):
         matrix=np.array([[-1+2j,.2j],[.1,-3-.5j]])
         initial=np.array([1+2j,3-1j])
