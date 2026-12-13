@@ -99,7 +99,11 @@ contains
     recursive pure function rotation_rng(seed) result(rng)
         integer(int64), intent(in) :: seed !! arbitrary 64-bit reproducibility seed
         type(rotation_rng_type) :: rng
-        rng%state = modulo(seed, rng_modulus - 1_int64) + 1_int64
+        ! Form the truncated remainder first: floor-quotient multiplication
+        ! in MODULO can overflow for negative int64 endpoints under -ftrapv.
+        rng%state = mod(seed, rng_modulus - 1_int64)
+        if (rng%state < 0_int64) rng%state = rng%state + (rng_modulus - 1_int64)
+        rng%state = rng%state + 1_int64
     end function rotation_rng
 
     recursive pure logical function rng_valid(self) result(ok)

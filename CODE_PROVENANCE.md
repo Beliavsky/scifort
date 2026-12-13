@@ -15922,3 +15922,22 @@ SciPy Rotation methods, defining transformation identities and direct native
 values; no SciPy implementation is copied. Original C11/C++11 clients validate
 borrowed-list transport and destination protection. See
 docs/spatial_transform_c_api.md for coverage and remaining interfaces.
+
+## Rotation RNG signed-seed normalization
+
+The seed normalization adjustment in src/spatial_rotation_stack.f90 is original
+SciFort MIT code using the defining remainder/modulo identities. It imports no
+implementation. For a positive divisor, compute the truncated signed remainder,
+add the divisor only when the remainder is negative, then apply the existing
+one-based state offset. The remainder has magnitude below the divisor, so the
+adjustment is bounded even for the most negative int64 seed. The modulus,
+Park-Miller recurrence, sample transform and mathematical seed mapping are
+unchanged. See the GNU Fortran intrinsic specifications for
+[MOD](https://gcc.gnu.org/onlinedocs/gfortran/MOD.html) and
+[MODULO](https://gcc.gnu.org/onlinedocs/gfortran/MODULO.html).
+
+A standalone native reproducer and gdb located the checked-arithmetic abort in
+a floor-quotient multiplication at INT64_MIN. The new native regression uses
+exact residue values cross-checked with Python arbitrary-precision integers and
+compares subsequent stream values against the corresponding small canonical
+seeds. All 13 native rotation/rigid and dependent programs pass checked/optimized.

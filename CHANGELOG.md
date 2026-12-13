@@ -1,3 +1,12 @@
+## 2026-12-13 - Overflow-safe rotation RNG seed normalization
+
+- Normalize signed int64 seeds with a truncated remainder and bounded sign
+  adjustment, preserving the mathematical modulo mapping and native streams.
+- Avoid an overflowing floor-quotient product under checked gfortran arithmetic
+  for negative int64 endpoints, reproduced independently of C/Python.
+- Add exact residue/stream regressions at signed endpoints, above 2**53 and
+  ordinary negative/zero/positive seeds; check all spatial native dependents.
+
 ## 2026-12-13 - Generated deterministic rotation stacks and object-list methods
 
 - Add all 28 deterministic rotation-stack overloads and two ownership entry

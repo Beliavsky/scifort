@@ -11114,7 +11114,7 @@
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
     "src/spatial_distance.f90": "cc6a87936f8e88c06ae1d1786064b9e5f0a2d822db1a25e181b3c3974293475d",
     "src/spatial_rigid_transform.f90": "179db03898cac8624e44fc50ed93361ecfb39e70ada10eeef592e156f242c7f6",
-    "src/spatial_rotation_stack.f90": "094ec75602d3282186624ed3edfb46a9771b25d8762ab672f71bcde99aa727f5",
+    "src/spatial_rotation_stack.f90": "0c69b076136ebf2b74d4eb38094bfaf7464ba7106a4b33598549c957db7382fc",
     "src/spatial_transform.f90": "3716d622f369f0188aee2926551a87c1b1dd65d37035635ed4ebd750e949b3d3",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
