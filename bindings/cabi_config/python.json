@@ -37914,6 +37914,440 @@
       },
       "dimension_defaults": {},
       "input_names": {}
+    },
+    "interpolate_polynomial_ownership": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_polynomial_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "interpolate_cubic": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_cubic.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {
+        "spline_channels": {
+          "n_left_values1": 0,
+          "n_right_values1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "interpolate_cubic_scalar": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_cubic_scalar.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "knots": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_array": {
+          "self": "polynomial"
+        },
+        "derivative_scalar": {
+          "self": "polynomial"
+        },
+        "derivative_array": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_cubic_channels": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_cubic_channels.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "integrate": {
+          "n_values1": 0
+        },
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "derivative_scalar": {
+          "n_values1": 0
+        },
+        "derivative_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_array": {
+          "self": "polynomial"
+        },
+        "derivative_scalar": {
+          "self": "polynomial"
+        },
+        "derivative_array": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_ppoly_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_ppoly_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "values_single_channel": {
+          "n_values1": 0
+        },
+        "integrate": {
+          "n_values1": 0
+        },
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "solve_native": {
+          "n_values1": 0
+        },
+        "roots_native": {
+          "n_values1": 0
+        },
+        "native_real_roots": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "value": {
+          "self": "polynomial"
+        },
+        "values_single_channel": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "integral": {
+          "self": "polynomial"
+        },
+        "derivative": {
+          "self": "polynomial"
+        },
+        "antiderivative": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_array": {
+          "self": "polynomial"
+        },
+        "extend_scalar": {
+          "self": "polynomial"
+        },
+        "extend_channels": {
+          "self": "polynomial"
+        },
+        "solve_native": {
+          "self": "polynomial"
+        },
+        "roots_native": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_ppoly_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_ppoly_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "values_single_channel": {
+          "n_values1": 0
+        },
+        "integrate": {
+          "n_values1": 0
+        },
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "value": {
+          "self": "polynomial"
+        },
+        "values_single_channel": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "integral": {
+          "self": "polynomial"
+        },
+        "derivative": {
+          "self": "polynomial"
+        },
+        "antiderivative": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_array": {
+          "self": "polynomial"
+        },
+        "extend_scalar": {
+          "self": "polynomial"
+        },
+        "extend_channels": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_bpoly_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_bpoly_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "values_single_channel": {
+          "n_values1": 0
+        },
+        "integrate": {
+          "n_values1": 0
+        },
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "from_derivatives_scalar": {
+          "n_orders1": 0
+        },
+        "from_derivatives_channels": {
+          "n_orders1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "value": {
+          "self": "polynomial"
+        },
+        "values_single_channel": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "integral": {
+          "self": "polynomial"
+        },
+        "derivative": {
+          "self": "polynomial"
+        },
+        "antiderivative": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_array": {
+          "self": "polynomial"
+        },
+        "extend_scalar": {
+          "self": "polynomial"
+        },
+        "extend_channels": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_bpoly_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_bpoly_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "knots": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "values_single_channel": {
+          "n_values1": 0
+        },
+        "integrate": {
+          "n_values1": 0
+        },
+        "evaluate_scalar": {
+          "n_values1": 0
+        },
+        "evaluate_array": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "knots": {
+          "self": "polynomial"
+        },
+        "coefficients": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "value": {
+          "self": "polynomial"
+        },
+        "values_single_channel": {
+          "self": "polynomial"
+        },
+        "integrate": {
+          "self": "polynomial"
+        },
+        "integral": {
+          "self": "polynomial"
+        },
+        "derivative": {
+          "self": "polynomial"
+        },
+        "antiderivative": {
+          "self": "polynomial"
+        },
+        "evaluate_scalar": {
+          "self": "polynomial"
+        },
+        "evaluate_array": {
+          "self": "polynomial"
+        },
+        "extend_scalar": {
+          "self": "polynomial"
+        },
+        "extend_channels": {
+          "self": "polynomial"
+        }
+      }
     }
   },
   "reduction_facades": {

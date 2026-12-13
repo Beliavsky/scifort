@@ -1,3 +1,20 @@
+## Cubic and piecewise-polynomial foreign interfaces (2026-12-13)
+
+The reviewed configurations, generated C/Fortran transports, Python facades,
+shape documentation and interface tests are original MIT code. Existing native
+interpolation implementations retain their recorded provenance and notices.
+Installed SciPy is a black-box numerical reference; no implementation is copied.
+Native edits add shape comments and recursive attributes, make four validity
+function results explicit for parsing, and guard invalid real-root inputs and
+unrepresentable derivative/antiderivative orders before integer arithmetic.
+They do not replace interpolation formulas or root algorithms.
+
+The reusable generator's opt-in automatic array-result policy is independent
+of SciFort: it validates a rank-one numeric result with extent exactly equal to
+the size of a required reviewed input vector. Polynomial names, native options,
+completion statuses and Python conveniences remain in SciFort's integration
+layer. Custom native root callbacks and B-spline conversions remain deferred.
+
 ## Regular-grid optional derivative forwarding (2026-12-13)
 
 The optional-presence branches and regression tests are original MIT code.

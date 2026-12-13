@@ -1,0 +1,552 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_cubic_bridge.f90",
+  "module": "scifort_interpolate_cubic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_cubic",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_CUBIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "spline_scalar": {
+      "symbol": "scifort_interpolate_cubic_spline_scalar",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cubic_spline_1d.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "bc_type": "both endpoints: not-a-knot (default), natural, clamped, periodic",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "override extrapolation policy; periodic is default for periodic splines",
+        "bc_left": "override left boundary: not-a-knot, natural, clamped, first, second",
+        "bc_right": "override right boundary condition",
+        "left_value": "left derivative value for first, second, or clamped (default 0)",
+        "right_value": "right derivative value for first, second, or clamped (default 0)",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_bc_type": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_bc_left": "zero absent; one present",
+        "has_bc_right": "zero absent; one present",
+        "has_left_value": "zero absent; one present",
+        "has_right_value": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "bc_type": "has_bc_type",
+        "extrapolate": "has_extrapolate",
+        "bc_left": "has_bc_left",
+        "bc_right": "has_bc_right",
+        "left_value": "has_left_value",
+        "right_value": "has_right_value"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "bc_left": {
+          "not-a-knot": 0,
+          "natural": 1,
+          "clamped": 2,
+          "periodic": 3,
+          "first": 4,
+          "second": 5
+        },
+        "bc_right": {
+          "not-a-knot": 0,
+          "natural": 1,
+          "clamped": 2,
+          "periodic": 3,
+          "first": 4,
+          "second": 5
+        },
+        "bc_type": {
+          "not-a-knot": 0,
+          "natural": 1,
+          "clamped": 2,
+          "periodic": 3,
+          "first": 4,
+          "second": 5
+        }
+      }
+    },
+    "spline_channels": {
+      "symbol": "scifort_interpolate_cubic_spline_channels",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_left_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_right_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "left_values": [
+          "n_left_values1"
+        ],
+        "right_values": [
+          "n_right_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cubic_spline_matrix.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite observations by channel",
+        "bc_type": "shared endpoint condition name, default not-a-knot",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "shared extrapolation setting, periodic default when periodic",
+        "bc_left": "override shared left boundary condition",
+        "bc_right": "override shared right boundary condition",
+        "left_values": "optional left endpoint derivative values",
+        "right_values": "optional right endpoint derivative values",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_bc_type": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_bc_left": "zero absent; one present",
+        "has_bc_right": "zero absent; one present",
+        "has_left_values": "zero absent; one present",
+        "has_right_values": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "bc_type": "has_bc_type",
+        "extrapolate": "has_extrapolate",
+        "bc_left": "has_bc_left",
+        "bc_right": "has_bc_right"
+      },
+      "optional_arrays": {
+        "left_values": "has_left_values",
+        "right_values": "has_right_values"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "bc_left": {
+          "not-a-knot": 0,
+          "natural": 1,
+          "clamped": 2,
+          "periodic": 3,
+          "first": 4,
+          "second": 5
+        },
+        "bc_right": {
+          "not-a-knot": 0,
+          "natural": 1,
+          "clamped": 2,
+          "periodic": 3,
+          "first": 4,
+          "second": 5
+        },
+        "bc_type": {
+          "not-a-knot": 0,
+          "natural": 1,
+          "clamped": 2,
+          "periodic": 3,
+          "first": 4,
+          "second": 5
+        }
+      }
+    },
+    "pchip": {
+      "symbol": "scifort_interpolate_cubic_pchip",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pchip_interpolator.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate outside knots, default true",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "akima": {
+      "symbol": "scifort_interpolate_cubic_akima",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native akima1d_interpolator.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "method": "'akima' (default) or 'makima'",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate outside knots, default false",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_method": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "akima": 0,
+          "makima": 1
+        }
+      }
+    },
+    "hermite": {
+      "symbol": "scifort_interpolate_cubic_hermite",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dydx1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "dydx": [
+          "n_dydx1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cubic_hermite_spline.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "dydx": "finite first derivatives at the knots",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate beyond knot range, default true",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "pchip_interpolate_scalar": {
+      "symbol": "scifort_interpolate_cubic_pchip_interpolate_scalar",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pchip_interpolate_scalar.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "z": "query coordinate",
+        "order": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "default true",
+        "values": "native result copied into caller-owned storage",
+        "has_order": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "pchip_interpolate_array": {
+      "symbol": "scifort_interpolate_cubic_pchip_interpolate_array",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_z1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pchip_interpolate_array.",
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "z": "query coordinates",
+        "order": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "default true",
+        "values": "native result copied into caller-owned storage",
+        "has_order": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "ppoly_from_cubic_scalar": {
+      "symbol": "scifort_interpolate_cubic_ppoly_from_cubic_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native ppoly_from_cubic_scalar.",
+      "argument_docs": {
+        "spline": "original cubic interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "spline": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        },
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "ppoly_from_cubic_channels": {
+      "symbol": "scifort_interpolate_cubic_ppoly_from_cubic_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native ppoly_from_cubic_matrix.",
+      "argument_docs": {
+        "spline": "multiple cubic data channels",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "spline": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        },
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent",
+    "n_left_values1": "explicit buffer extent",
+    "n_right_values1": "explicit buffer extent",
+    "n_dydx1": "explicit buffer extent",
+    "n_z1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_cubic_generated.f90",
+    "header": "include/scifort_generated_interpolate_cubic.h",
+    "coverage": "bindings/cabi_config/interpolate_cubic_coverage.json",
+    "shape_documentation": "docs/interpolate_cubic_shapes.md"
+  }
+}

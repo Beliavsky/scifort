@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated cubic and piecewise-polynomial interfaces
+
+- Add 109 generated C/Python entry points for six owned real cubic and
+  real/complex PPoly/BPoly types, construction, evaluation, calculus, conversion,
+  transactional extension and native real roots. Preserve Python channel/query
+  shapes, native option defaults, ownership and capacity contracts.
+- Document constrained assumed-shape arrays in the native providers and mark
+  call paths recursive. Reject empty/nonfinite native root inputs and derivative
+  orders whose negation or coefficient extent would overflow a default integer.
+- Keep custom root callbacks and B-spline conversions explicit remaining work.
+
 ## 2026-12-13 - Portable regular-grid derivative-vector absence
 
 - Branch explicitly on optional derivative-vector presence in real/complex

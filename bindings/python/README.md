@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+Owned [cubic and piecewise-polynomial interfaces](../../docs/interpolate_polynomial_c_api.md)
+provide PCHIP, Akima/MAKIMA, Hermite, CubicSpline and real/complex PPoly/BPoly
+objects, including calculus, conversion, extension and native real-root solving.
+
 Owned [scattered interpolation and triangulation](../../docs/interpolate_scattered_c_api.md)
 interfaces cover real/complex nearest, linear and Clough-Tocher fits, supplied
 simplices, native Delaunay triangulation and nearest/linear/cubic griddata.

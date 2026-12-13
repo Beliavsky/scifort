@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "module": "scifort_interpolate_polynomial_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "cubic_scalar": {
+      "source": "src/interpolate.f90",
+      "module": "scifort_interpolate",
+      "type": "piecewise_cubic_interpolator",
+      "create": "cubic_scalar_create",
+      "destroy": "cubic_scalar_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "cubic_channels": {
+      "source": "src/interpolate.f90",
+      "module": "scifort_interpolate",
+      "type": "piecewise_cubic_array_interpolator",
+      "create": "cubic_channels_create",
+      "destroy": "cubic_channels_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate.f90",
+          "module": "scifort_interpolate",
+          "type": "piecewise_cubic_interpolator"
+        }
+      ]
+    },
+    "ppoly_real": {
+      "source": "src/interpolate_piecewise.f90",
+      "module": "scifort_interpolate_piecewise",
+      "type": "ppoly_type",
+      "create": "ppoly_real_create",
+      "destroy": "ppoly_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "bpoly_real": {
+      "source": "src/interpolate_piecewise.f90",
+      "module": "scifort_interpolate_piecewise",
+      "type": "bpoly_type",
+      "create": "bpoly_real_create",
+      "destroy": "bpoly_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "ppoly_complex": {
+      "source": "src/interpolate_piecewise.f90",
+      "module": "scifort_interpolate_piecewise",
+      "type": "complex_ppoly_type",
+      "create": "ppoly_complex_create",
+      "destroy": "ppoly_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "bpoly_complex": {
+      "source": "src/interpolate_piecewise.f90",
+      "module": "scifort_interpolate_piecewise",
+      "type": "complex_bpoly_type",
+      "create": "bpoly_complex_create",
+      "destroy": "bpoly_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/interpolate_polynomial_ownership.f90"
+}

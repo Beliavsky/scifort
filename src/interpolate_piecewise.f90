@@ -19,7 +19,9 @@ module scifort_interpolate_piecewise
     abstract interface
         function piecewise_root_solver(coeff,lower,upper) result(roots)
             import :: dp
-            real(dp), intent(in) :: coeff(:) !! descending segment coefficients
+            implicit none
+            !! k = size(coeff) >= 1; real roots are sought within lower..upper.
+            real(dp), intent(in) :: coeff(:) !! shape (k); descending segment coefficients
             real(dp), intent(in) :: lower !! inclusive lower local coordinate
             real(dp), intent(in) :: upper !! inclusive upper local coordinate
             real(dp), allocatable :: roots(:) !! finite real roots in interval
@@ -139,9 +141,12 @@ module scifort_interpolate_piecewise
     end interface
 contains
 
-    function ppoly_scalar_coeffs(c, x, extrapolate, periodic, status) result(p)
-        real(dp), intent(in) :: c(:,:) !! descending power coefficients (degree+1, intervals)
-        real(dp), intent(in) :: x(:) !! nondecreasing or nonincreasing breakpoints
+    recursive function ppoly_scalar_coeffs(c, x, extrapolate, periodic, status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel.
+        real(dp), intent(in) :: c(:,:) !! shape (k,m); finite segment coefficients
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! allow out-of-range evaluation (default true)
         logical, intent(in), optional :: periodic !! periodically extend outside the interval (default false)
         integer, intent(out), optional :: status !! zero for success, nonzero for invalid dimensions/values
@@ -152,9 +157,12 @@ contains
         p = ppoly_channel_coeffs(cm, x, extrapolate, periodic, status)
     end function ppoly_scalar_coeffs
 
-    function ppoly_channel_coeffs(c, x, extrapolate, periodic, status) result(p)
-        real(dp), intent(in) :: c(:,:,:) !! descending coefficients (degree+1, intervals, channels)
-        real(dp), intent(in) :: x(:) !! breakpoints, either monotone direction
+    recursive function ppoly_channel_coeffs(c, x, extrapolate, periodic, status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel; channel cubes have q = size(c,3) >= 1.
+        real(dp), intent(in) :: c(:,:,:) !! shape (k,m,q); finite segment coefficients by channel
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! extrapolate outside original knot span
         logical, intent(in), optional :: periodic !! map out-of-range queries into the original period
         integer, intent(out), optional :: status !! result status (nonzero for invalid input)
@@ -175,9 +183,12 @@ contains
         if (present(status)) status = code
     end function ppoly_channel_coeffs
 
-    function bpoly_scalar_coeffs(c, x, extrapolate, periodic, status) result(p)
-        real(dp), intent(in) :: c(:,:) !! Bernstein coefficients (degree+1, intervals)
-        real(dp), intent(in) :: x(:) !! monotone breakpoints
+    recursive function bpoly_scalar_coeffs(c, x, extrapolate, periodic, status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel.
+        real(dp), intent(in) :: c(:,:) !! shape (k,m); finite segment coefficients
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! extrapolation policy
         logical, intent(in), optional :: periodic !! periodic extrapolation policy
         integer, intent(out), optional :: status !! status code
@@ -188,9 +199,12 @@ contains
         p = bpoly_channel_coeffs(cm,x,extrapolate,periodic,status)
     end function bpoly_scalar_coeffs
 
-    function bpoly_channel_coeffs(c, x, extrapolate, periodic, status) result(p)
-        real(dp), intent(in) :: c(:,:,:) !! Bernstein coefficients (degree+1, intervals, channels)
-        real(dp), intent(in) :: x(:) !! monotone breakpoints
+    recursive function bpoly_channel_coeffs(c, x, extrapolate, periodic, status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel; channel cubes have q = size(c,3) >= 1.
+        real(dp), intent(in) :: c(:,:,:) !! shape (k,m,q); finite segment coefficients by channel
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! extrapolation policy
         logical, intent(in), optional :: periodic !! periodic extrapolation policy
         integer, intent(out), optional :: status !! status code
@@ -211,9 +225,11 @@ contains
         if (present(status)) status = code
     end function bpoly_channel_coeffs
 
-    pure logical function piecewise_valid_input(c,x) result(valid)
-        real(dp), intent(in) :: c(:,:,:) !! coefficient cube to validate
-        real(dp), intent(in) :: x(:) !! candidate breakpoints
+    recursive pure logical function piecewise_valid_input(c,x) result(valid)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; q = size(c,3) >= 1.
+        !! Valid coefficient cubes have n-1 intervals and monotone finite breakpoints.
+        real(dp), intent(in) :: c(:,:,:) !! shape (k,n-1,q); candidate coefficient cube
+        real(dp), intent(in) :: x(:) !! shape (n); candidate breakpoints
         integer :: n
         valid = .false.
         n = size(x)
@@ -224,60 +240,62 @@ contains
         valid = .true.
     end function piecewise_valid_input
 
-    pure logical function pp_valid(self)
+    recursive pure logical function pp_valid(self) result(ok)
         class(ppoly_type), intent(in) :: self !! power-basis polynomial
-        pp_valid = allocated(self%x) .and. allocated(self%c)
+        ok = allocated(self%x) .and. allocated(self%c)
     end function pp_valid
 
-    pure logical function bp_valid(self)
+    recursive pure logical function bp_valid(self) result(ok)
         class(bpoly_type), intent(in) :: self !! Bernstein-basis polynomial
-        bp_valid = allocated(self%x) .and. allocated(self%c)
+        ok = allocated(self%x) .and. allocated(self%c)
     end function bp_valid
 
-    function pp_knots(self) result(x)
+    recursive function pp_knots(self) result(x)
         class(ppoly_type), intent(in) :: self !! power-basis polynomial
         real(dp), allocatable :: x(:)
         if (self%valid()) x = self%x
     end function pp_knots
 
-    function bp_knots(self) result(x)
+    recursive function bp_knots(self) result(x)
         class(bpoly_type), intent(in) :: self !! Bernstein-basis polynomial
         real(dp), allocatable :: x(:)
         if (self%valid()) x = self%x
     end function bp_knots
 
-    function pp_coefficients(self) result(c)
+    recursive function pp_coefficients(self) result(c)
         class(ppoly_type), intent(in) :: self !! source polynomial
         real(dp), allocatable :: c(:,:,:)
         if (self%valid()) c = self%c
     end function pp_coefficients
 
-    function bp_coefficients(self) result(c)
+    recursive function bp_coefficients(self) result(c)
         class(bpoly_type), intent(in) :: self !! source polynomial
         real(dp), allocatable :: c(:,:,:)
         if (self%valid()) c = self%c
     end function bp_coefficients
 
-    pure integer function pp_channels(self) result(n)
+    recursive pure integer function pp_channels(self) result(n)
         class(ppoly_type), intent(in) :: self !! polynomial object
         n = 0
         if (self%valid()) n = size(self%c,3)
     end function pp_channels
 
-    pure integer function bp_channels(self) result(n)
+    recursive pure integer function bp_channels(self) result(n)
         class(bpoly_type), intent(in) :: self !! polynomial object
         n = 0
         if (self%valid()) n = size(self%c,3)
     end function bp_channels
 
-    pure real(dp) function nan_value() result(v)
+    recursive pure real(dp) function nan_value() result(v)
         v = ieee_value(0.0_dp, ieee_quiet_nan)
     end function nan_value
 
     ! Select the interval on the RIGHT at an internal knot, in either
     ! breakpoint direction, as SciPy's PPoly/BPoly evaluator does.
-    pure integer function find_interval(x, query) result(j)
-        real(dp), intent(in) :: x(:) !! monotone knot vector
+    recursive pure integer function find_interval(x, query) result(j)
+        !! n = size(x) >= 2; monotone breakpoints have unequal endpoints.
+        !! For primitive integration these are the source polynomial breakpoints.
+        real(dp), intent(in) :: x(:) !! shape (n); monotone source breakpoints
         real(dp), intent(in) :: query !! evaluation coordinate
         integer :: lo, hi, mid
         logical :: ascending
@@ -295,8 +313,10 @@ contains
         j = min(lo,size(x)-1)
     end function find_interval
 
-    pure subroutine adjust_query(x, q, extrapolate, periodic, mapped, allowed)
-        real(dp), intent(in) :: x(:) !! breakpoints
+    recursive pure subroutine adjust_query(x, q, extrapolate, periodic, mapped, allowed)
+        !! n = size(x) >= 2; monotone breakpoints have unequal endpoints.
+        !! For primitive integration these are the source polynomial breakpoints.
+        real(dp), intent(in) :: x(:) !! shape (n); monotone source breakpoints
         real(dp), intent(in) :: q !! original query
         logical, intent(in) :: extrapolate !! allow unconstrained continuation
         logical, intent(in) :: periodic !! use periodic wrapping
@@ -317,8 +337,9 @@ contains
         allowed = .true.
     end subroutine adjust_query
 
-    pure real(dp) function evaluate_power(c, h, nu) result(v)
-        real(dp), intent(in) :: c(:) !! high-to-low power coefficients
+    recursive pure real(dp) function evaluate_power(c, h, nu) result(v)
+        !! k = size(c) >= 1; the segment degree is k-1.
+        real(dp), intent(in) :: c(:) !! shape (k); segment coefficients in the selected basis
         real(dp), intent(in) :: h !! displacement from interval's first endpoint
         integer, intent(in) :: nu !! derivative order, nonnegative
         integer :: k, i, d
@@ -338,8 +359,9 @@ contains
         end do
     end function evaluate_power
 
-    pure real(dp) function evaluate_bernstein(c, h, width, nu) result(v)
-        real(dp), intent(in) :: c(:) !! Bernstein coefficients of a single segment
+    recursive pure real(dp) function evaluate_bernstein(c, h, width, nu) result(v)
+        !! k = size(c) >= 1; the segment degree is k-1.
+        real(dp), intent(in) :: c(:) !! shape (k); segment coefficients in the selected basis
         real(dp), intent(in) :: h !! offset from interval start
         real(dp), intent(in) :: width !! interval width (signed)
         integer, intent(in) :: nu !! derivative order
@@ -380,7 +402,7 @@ contains
         v = scratch(1)
     end function evaluate_bernstein
 
-    function pp_evaluate_scalar(self, t, nu, extrapolate) result(y)
+    recursive function pp_evaluate_scalar(self, t, nu, extrapolate) result(y)
         class(ppoly_type), intent(in) :: self !! power-basis polynomial
         real(dp), intent(in) :: t !! evaluation location
         integer, intent(in), optional :: nu !! derivative order (default zero)
@@ -413,7 +435,7 @@ contains
         end do
     end function pp_evaluate_scalar
 
-    function bp_evaluate_scalar(self, t, nu, extrapolate) result(y)
+    recursive function bp_evaluate_scalar(self, t, nu, extrapolate) result(y)
         class(bpoly_type), intent(in) :: self !! Bernstein-basis polynomial
         real(dp), intent(in) :: t !! evaluation location
         integer, intent(in), optional :: nu !! derivative order (default zero)
@@ -446,9 +468,11 @@ contains
         end do
     end function bp_evaluate_scalar
 
-    function pp_evaluate_array(self,t,nu,extrapolate) result(y)
+    recursive function pp_evaluate_array(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(ppoly_type), intent(in) :: self !! power-basis polynomial
-        real(dp), intent(in) :: t(:) !! query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         logical, intent(in), optional :: extrapolate !! extrapolation override
         real(dp), allocatable :: y(:,:)
@@ -459,9 +483,11 @@ contains
         end do
     end function pp_evaluate_array
 
-    function bp_evaluate_array(self,t,nu,extrapolate) result(y)
+    recursive function bp_evaluate_array(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(bpoly_type), intent(in) :: self !! Bernstein-basis polynomial
-        real(dp), intent(in) :: t(:) !! query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         logical, intent(in), optional :: extrapolate !! extrapolation override
         real(dp), allocatable :: y(:,:)
@@ -472,7 +498,7 @@ contains
         end do
     end function bp_evaluate_array
 
-    function pp_value(self,t,nu,extrapolate) result(y)
+    recursive function pp_value(self,t,nu,extrapolate) result(y)
         class(ppoly_type), intent(in) :: self !! one-channel polynomial
         real(dp), intent(in) :: t !! query coordinate
         integer, intent(in), optional :: nu !! derivative order
@@ -484,7 +510,7 @@ contains
         if (size(a)==1) y=a(1)
     end function pp_value
 
-    function bp_value(self,t,nu,extrapolate) result(y)
+    recursive function bp_value(self,t,nu,extrapolate) result(y)
         class(bpoly_type), intent(in) :: self !! one-channel polynomial
         real(dp), intent(in) :: t !! query coordinate
         integer, intent(in), optional :: nu !! derivative order
@@ -496,9 +522,11 @@ contains
         if (size(a)==1) y=a(1)
     end function bp_value
 
-    function pp_values(self,t,nu,extrapolate) result(y)
+    recursive function pp_values(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(ppoly_type), intent(in) :: self !! one-channel polynomial
-        real(dp), intent(in) :: t(:) !! query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         logical, intent(in), optional :: extrapolate !! extrapolation override
         real(dp), allocatable :: y(:)
@@ -509,9 +537,11 @@ contains
         if (size(a,2)==1) y=a(:,1)
     end function pp_values
 
-    function bp_values(self,t,nu,extrapolate) result(y)
+    recursive function bp_values(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(bpoly_type), intent(in) :: self !! one-channel polynomial
-        real(dp), intent(in) :: t(:) !! query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         logical, intent(in), optional :: extrapolate !! extrapolation override
         real(dp), allocatable :: y(:)
@@ -532,6 +562,7 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
         if (order<0) then
             out=self%antiderivative(-order)
             return
@@ -565,6 +596,8 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
+        if (order > huge(order)-size(self%c,1)) return
         if (order<0) then
             out=self%derivative(-order)
             return
@@ -612,6 +645,7 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
         if (order<0) then
             out=self%antiderivative(-order)
             return
@@ -658,6 +692,8 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
+        if (order > huge(order)-size(self%c,1)) return
         if (order<0) then
             out=self%derivative(-order)
             return
@@ -686,7 +722,7 @@ contains
         out=bpoly(cnew,self%x,extrapolate=self%allow_extrapolation,periodic=.false.)
     end function bp_antiderivative
 
-    function pp_integrate(self,a,b,extrapolate) result(y)
+    recursive function pp_integrate(self,a,b,extrapolate) result(y)
         class(ppoly_type), intent(in) :: self !! source polynomial
         real(dp), intent(in) :: a !! lower integration limit
         real(dp), intent(in) :: b !! upper integration limit
@@ -702,7 +738,7 @@ contains
             self%periodic_extension,extrapolate)
     end function pp_integrate
 
-    function bp_integrate(self,a,b,extrapolate) result(y)
+    recursive function bp_integrate(self,a,b,extrapolate) result(y)
         class(bpoly_type), intent(in) :: self !! source Bernstein polynomial
         real(dp), intent(in) :: a !! lower integration limit
         real(dp), intent(in) :: b !! upper integration limit
@@ -738,9 +774,11 @@ contains
         end if
     end function bp_integrate
 
-    function integrate_via_primitive(primitive,x,a,b,allow_extrapolation,periodic_extension,override) result(y)
+    recursive function integrate_via_primitive(primitive,x,a,b,allow_extrapolation,periodic_extension,override) result(y)
+        !! n = size(x) >= 2; monotone breakpoints have unequal endpoints.
+        !! For primitive integration these are the source polynomial breakpoints.
         type(ppoly_type), intent(in) :: primitive !! nonperiodic integral polynomial
-        real(dp), intent(in) :: x(:) !! source breakpoints
+        real(dp), intent(in) :: x(:) !! shape (n); monotone source breakpoints
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
         logical, intent(in) :: allow_extrapolation !! source extrapolation rule
@@ -771,7 +809,7 @@ contains
         end if
     end function integrate_via_primitive
 
-    function pp_integral(self,a,b,extrapolate) result(y)
+    recursive function pp_integral(self,a,b,extrapolate) result(y)
         class(ppoly_type), intent(in) :: self !! single-channel source polynomial
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
@@ -783,7 +821,7 @@ contains
         if (size(vals)==1) y=vals(1)
     end function pp_integral
 
-    function bp_integral(self,a,b,extrapolate) result(y)
+    recursive function bp_integral(self,a,b,extrapolate) result(y)
         class(bpoly_type), intent(in) :: self !! single-channel source polynomial
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
@@ -795,7 +833,7 @@ contains
         if (size(vals)==1) y=vals(1)
     end function bp_integral
 
-    pure real(dp) function binomial_coefficient(n,k) result(v)
+    recursive pure real(dp) function binomial_coefficient(n,k) result(v)
         integer, intent(in) :: n !! upper binomial argument
         integer, intent(in) :: k !! lower binomial argument
         integer :: j
@@ -809,7 +847,7 @@ contains
         end do
     end function binomial_coefficient
 
-    function bpoly_from_power(pp,extrapolate,periodic) result(bp)
+    recursive function bpoly_from_power(pp,extrapolate,periodic) result(bp)
         type(ppoly_type), intent(in) :: pp !! source PPoly object
         logical, intent(in), optional :: extrapolate !! override extrapolation policy
         logical, intent(in), optional :: periodic !! override periodic extension
@@ -841,7 +879,7 @@ contains
         bp=bpoly(c,pp%x,extrapolate=ext,periodic=per)
     end function bpoly_from_power
 
-    function ppoly_from_bernstein(bp,extrapolate,periodic) result(pp)
+    recursive function ppoly_from_bernstein(bp,extrapolate,periodic) result(pp)
         type(bpoly_type), intent(in) :: bp !! source BPoly object
         logical, intent(in), optional :: extrapolate !! override extrapolation policy
         logical, intent(in), optional :: periodic !! override periodic extension
@@ -885,13 +923,16 @@ contains
     ! Derivatives at a given node must be supplied from order zero upwards.
     ! Each interval uses its two endpoint constraints; lower-degree intervals
     ! are elevated exactly to the maximum degree using the Bernstein identity.
-    function bpoly_derivatives_scalar(x, y, counts, extrapolate, status, orders, order) result(bp)
-        real(dp), intent(in) :: x(:) !! strictly increasing interpolation knots
-        real(dp), intent(in) :: y(:,:) !! derivatives (knot, derivative order+1)
-        integer, intent(in) :: counts(:) !! available derivative orders at each knot, >=1
+    recursive function bpoly_derivatives_scalar(x, y, counts, extrapolate, status, orders, order) result(bp)
+        !! n = size(x) >= 2; r = size(y,2) >= 1; channel cubes have m = size(y,3) >= 1.
+        !! counts(i) lies in 1..r. Optional orders has n-1 entries >= 1.
+        !! orders and scalar order are mutually exclusive; data and increasing knots are finite.
+        real(dp), intent(in) :: x(:) !! shape (n); strictly increasing interpolation knots
+        real(dp), intent(in) :: y(:,:) !! shape (n,r); knot derivatives, beginning with function values
+        integer, intent(in) :: counts(:) !! shape (n); number of available derivatives at each knot
         logical, intent(in), optional :: extrapolate !! allow extrapolation beyond first/last knot
         integer, intent(out), optional :: status !! zero on success, invalid-input otherwise
-        integer, intent(in), optional :: orders(:) !! per-interval polynomial degrees (>=1), as in SciPy
+        integer, intent(in), optional :: orders(:) !! shape (n-1); optional polynomial degree per interval
         integer, intent(in), optional :: order !! one polynomial degree for all intervals (Fortran scalar convenience)
         type(bpoly_type) :: bp
         real(dp), allocatable :: yc(:,:,:)
@@ -900,13 +941,16 @@ contains
         bp=bpoly_derivatives_channels(x,yc,counts,extrapolate,status,orders,order)
     end function bpoly_derivatives_scalar
 
-    function bpoly_derivatives_channels(x,y,counts,extrapolate,status,orders,order) result(bp)
-        real(dp), intent(in) :: x(:) !! strictly increasing knots, at least two
-        real(dp), intent(in) :: y(:,:,:) !! derivatives (knot, derivative order+1, channel)
-        integer, intent(in) :: counts(:) !! number of derivatives provided at each knot, >=1
+    recursive function bpoly_derivatives_channels(x,y,counts,extrapolate,status,orders,order) result(bp)
+        !! n = size(x) >= 2; r = size(y,2) >= 1; channel cubes have m = size(y,3) >= 1.
+        !! counts(i) lies in 1..r. Optional orders has n-1 entries >= 1.
+        !! orders and scalar order are mutually exclusive; data and increasing knots are finite.
+        real(dp), intent(in) :: x(:) !! shape (n); strictly increasing interpolation knots
+        real(dp), intent(in) :: y(:,:,:) !! shape (n,r,m); knot derivatives by channel
+        integer, intent(in) :: counts(:) !! shape (n); number of available derivatives at each knot
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         integer, intent(out), optional :: status !! zero on success, invalid-input otherwise
-        integer, intent(in), optional :: orders(:) !! per-interval polynomial degrees (>=1), as in SciPy
+        integer, intent(in), optional :: orders(:) !! shape (n-1); optional polynomial degree per interval
         integer, intent(in), optional :: order !! one polynomial degree for all intervals (Fortran scalar convenience)
         type(bpoly_type) :: bp
         real(dp), allocatable :: c(:,:,:), local(:,:)
@@ -992,7 +1036,8 @@ contains
     ! tangential roots, which a simple sign-change search misses. It never
     ! requires a complex companion matrix or a system LAPACK installation.
     recursive function real_polynomial_roots(coeff, lower, upper) result(roots)
-        real(dp), intent(in) :: coeff(:) !! descending real power coefficients
+        !! k = size(coeff) >= 1; coefficients are ordered by descending power.
+        real(dp), intent(in) :: coeff(:) !! shape (k); descending polynomial coefficients
         real(dp), intent(in) :: lower !! smallest local coordinate, finite
         real(dp), intent(in) :: upper !! largest local coordinate, finite
         real(dp), allocatable :: roots(:)
@@ -1001,6 +1046,9 @@ contains
         integer :: first, degree, j, i, iteration
 
         allocate(roots(0))
+        if (size(coeff)<1) return
+        if (.not.all(ieee_is_finite(coeff))) return
+        if (.not.ieee_is_finite(lower) .or. .not.ieee_is_finite(upper)) return
         first = 1
         do while (first < size(coeff))
             if (coeff(first) /= 0.0_dp) exit
@@ -1059,16 +1107,19 @@ contains
         call sort_real_roots(roots)
     end function real_polynomial_roots
 
-    function piecewise_native_real_roots(coeff,lower,upper) result(roots)
-        real(dp), intent(in) :: coeff(:) !! descending polynomial coefficients
+    recursive function piecewise_native_real_roots(coeff,lower,upper) result(roots)
+        !! For valid input k = size(coeff) >= 1; bounds and coefficients are finite.
+        !! Invalid/empty coefficients, nonfinite bounds or reversed bounds return no roots.
+        real(dp), intent(in) :: coeff(:) !! shape (k); descending polynomial coefficients
         real(dp), intent(in) :: lower !! finite inclusive minimum local coordinate
         real(dp), intent(in) :: upper !! finite inclusive maximum local coordinate
         real(dp), allocatable :: roots(:)
         roots = real_polynomial_roots(coeff,lower,upper)
     end function piecewise_native_real_roots
 
-    pure logical function polynomial_is_zero(coeff, x) result(is_zero)
-        real(dp), intent(in) :: coeff(:) !! descending local coefficients
+    recursive pure logical function polynomial_is_zero(coeff, x) result(is_zero)
+        !! k = size(coeff) >= 1; coefficients are ordered by descending power.
+        real(dp), intent(in) :: coeff(:) !! shape (k); descending polynomial coefficients
         real(dp), intent(in) :: x !! local coordinate
         real(dp) :: bound, residual
         integer :: j
@@ -1080,8 +1131,9 @@ contains
         is_zero = abs(residual) <= 16.0_dp*epsilon(1.0_dp)*bound
     end function polynomial_is_zero
 
-    subroutine add_distinct_root(roots, root)
-        real(dp), allocatable, intent(inout) :: roots(:) !! unordered accumulated distinct roots
+    recursive subroutine add_distinct_root(roots, root)
+        !! r = size(roots) >= 0 on entry; appending may increase r by one.
+        real(dp), allocatable, intent(inout) :: roots(:) !! shape (r); allocated accumulated roots, possibly empty
         real(dp), intent(in) :: root !! candidate real root
         integer :: j
         if (.not. ieee_is_finite(root)) return
@@ -1092,8 +1144,9 @@ contains
         roots = [roots,root]
     end subroutine add_distinct_root
 
-    subroutine sort_real_roots(roots)
-        real(dp), intent(inout) :: roots(:) !! real roots to sort in increasing order
+    recursive subroutine sort_real_roots(roots)
+        !! r = size(roots) >= 0; empty arrays are permitted.
+        real(dp), intent(inout) :: roots(:) !! shape (r); roots to sort in place
         real(dp) :: value
         integer :: i, j
         do i = 2,size(roots)
@@ -1108,8 +1161,9 @@ contains
         end do
     end subroutine sort_real_roots
 
-    pure real(dp) function polynomial_root_bound(coeff, width) result(bound)
-        real(dp), intent(in) :: coeff(:) !! descending local coefficients, nonzero polynomial
+    recursive pure real(dp) function polynomial_root_bound(coeff, width) result(bound)
+        !! k = size(coeff) >= 1; coefficients are ordered by descending power.
+        real(dp), intent(in) :: coeff(:) !! shape (k); descending polynomial coefficients
         real(dp), intent(in) :: width !! magnitude of the original segment width
         real(dp) :: log_ratio
         integer :: i, first
@@ -1130,7 +1184,7 @@ contains
     ! SciPy-compatible real equation solving: polynomial roots, tangencies,
     ! discontinuity sign changes, and the [start, NaN] zero-section marker.
     ! For multiple channels, select a channel explicitly (default: first).
-    function pp_solve(self,y,discontinuity,extrapolate,channel,status,root_solver) result(roots)
+    recursive function pp_solve(self,y,discontinuity,extrapolate,channel,status,root_solver) result(roots)
         class(ppoly_type), intent(in) :: self !! piecewise real polynomial
         real(dp), intent(in), optional :: y !! solve p(x)=y; default zero
         logical, intent(in), optional :: discontinuity !! include jumps crossing y; default true
@@ -1235,7 +1289,7 @@ contains
 900     if (present(status)) status = code
     end function pp_solve
 
-    function pp_roots(self,discontinuity,extrapolate,channel,status,root_solver) result(roots)
+    recursive function pp_roots(self,discontinuity,extrapolate,channel,status,root_solver) result(roots)
         class(ppoly_type), intent(in) :: self !! real piecewise polynomial
         logical, intent(in), optional :: discontinuity !! include jump sign changes, default true
         logical, intent(in), optional :: extrapolate !! endpoint extrapolation override
@@ -1247,8 +1301,10 @@ contains
             extrapolate=extrapolate,channel=channel,status=status,root_solver=root_solver)
     end function pp_roots
 
-    subroutine append_root(buffer,n,root,deduplicate)
-        real(dp), intent(inout) :: buffer(:) !! allocated output workspace
+    recursive subroutine append_root(buffer,n,root,deduplicate)
+        !! capacity = size(buffer) >= 0; 0 <= n <= capacity.
+        !! A new root is appended only when capacity remains.
+        real(dp), intent(inout) :: buffer(:) !! shape (capacity); root accumulation slots
         integer, intent(inout) :: n !! current root count
         real(dp), intent(in) :: root !! root or NaN zero-interval marker
         logical, intent(in) :: deduplicate !! suppress adjacent near-equal finite roots
@@ -1264,9 +1320,11 @@ contains
     end subroutine append_root
 
 
-    pure logical function complex_valid_input(c,x) result(ok)
-        complex(dp), intent(in) :: c(:,:,:) !! candidate complex coefficient array
-        real(dp), intent(in) :: x(:) !! real monotone knot array
+    recursive pure logical function complex_valid_input(c,x) result(ok)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; q = size(c,3) >= 1.
+        !! Valid coefficient cubes have n-1 intervals and monotone finite breakpoints.
+        complex(dp), intent(in) :: c(:,:,:) !! shape (k,n-1,q); candidate coefficient cube
+        real(dp), intent(in) :: x(:) !! shape (n); candidate breakpoints
         integer :: n
         n = size(x)
         ok = .false.
@@ -1278,9 +1336,12 @@ contains
         ok = .true.
     end function complex_valid_input
 
-    function cppoly_scalar_coeffs(c,x,extrapolate,periodic,status) result(p)
-        complex(dp), intent(in) :: c(:,:) !! power coefficients (degree+1,intervals)
-        real(dp), intent(in) :: x(:) !! real breakpoints, either monotone direction
+    recursive function cppoly_scalar_coeffs(c,x,extrapolate,periodic,status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel.
+        complex(dp), intent(in) :: c(:,:) !! shape (k,m); finite segment coefficients
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         logical, intent(in), optional :: periodic !! wrap out-of-bounds coordinates (default false)
         integer, intent(out), optional :: status !! 0 success; 1 invalid input
@@ -1291,9 +1352,12 @@ contains
         p=cppoly_channel_coeffs(cm,x,extrapolate,periodic,status)
     end function cppoly_scalar_coeffs
 
-    function cppoly_channel_coeffs(c,x,extrapolate,periodic,status) result(p)
-        complex(dp), intent(in) :: c(:,:,:) !! power coefficients (degree+1,intervals,channels)
-        real(dp), intent(in) :: x(:) !! monotone real breakpoints
+    recursive function cppoly_channel_coeffs(c,x,extrapolate,periodic,status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel; channel cubes have q = size(c,3) >= 1.
+        complex(dp), intent(in) :: c(:,:,:) !! shape (k,m,q); finite segment coefficients by channel
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         logical, intent(in), optional :: periodic !! periodic extension (default false)
         integer, intent(out), optional :: status !! 0 success; 1 invalid input
@@ -1310,9 +1374,12 @@ contains
         if (present(status)) status=code
     end function cppoly_channel_coeffs
 
-    function cbpoly_scalar_coeffs(c,x,extrapolate,periodic,status) result(p)
-        complex(dp), intent(in) :: c(:,:) !! Bernstein coefficients (degree+1,intervals)
-        real(dp), intent(in) :: x(:) !! monotone real breakpoints
+    recursive function cbpoly_scalar_coeffs(c,x,extrapolate,periodic,status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel.
+        complex(dp), intent(in) :: c(:,:) !! shape (k,m); finite segment coefficients
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         logical, intent(in), optional :: periodic !! periodic extension (default false)
         integer, intent(out), optional :: status !! 0 success; 1 invalid input
@@ -1323,9 +1390,12 @@ contains
         p=cbpoly_channel_coeffs(cm,x,extrapolate,periodic,status)
     end function cbpoly_scalar_coeffs
 
-    function cbpoly_channel_coeffs(c,x,extrapolate,periodic,status) result(p)
-        complex(dp), intent(in) :: c(:,:,:) !! Bernstein coefficients (degree+1,intervals,channels)
-        real(dp), intent(in) :: x(:) !! monotone real breakpoints
+    recursive function cbpoly_channel_coeffs(c,x,extrapolate,periodic,status) result(p)
+        !! n = size(x) >= 2; k = size(c,1) >= 1; m = n-1.
+        !! Breakpoints are finite and monotone in either direction with unequal endpoints.
+        !! Scalar data has one channel; channel cubes have q = size(c,3) >= 1.
+        complex(dp), intent(in) :: c(:,:,:) !! shape (k,m,q); finite segment coefficients by channel
+        real(dp), intent(in) :: x(:) !! shape (n); monotone breakpoints, permitting repeated interior knots
         logical, intent(in), optional :: extrapolate !! allow extrapolation (default true)
         logical, intent(in), optional :: periodic !! periodic extension (default false)
         integer, intent(out), optional :: status !! 0 success; 1 invalid input
@@ -1342,58 +1412,59 @@ contains
         if (present(status)) status=code
     end function cbpoly_channel_coeffs
 
-    pure logical function cpp_valid(self)
+    recursive pure logical function cpp_valid(self) result(ok)
         class(complex_ppoly_type), intent(in) :: self !! complex PPoly object
-        cpp_valid=allocated(self%x) .and. allocated(self%c)
+        ok =allocated(self%x) .and. allocated(self%c)
     end function cpp_valid
 
-    pure logical function cbp_valid(self)
+    recursive pure logical function cbp_valid(self) result(ok)
         class(complex_bpoly_type), intent(in) :: self !! complex BPoly object
-        cbp_valid=allocated(self%x) .and. allocated(self%c)
+        ok =allocated(self%x) .and. allocated(self%c)
     end function cbp_valid
 
-    function cpp_knots(self) result(x)
+    recursive function cpp_knots(self) result(x)
         class(complex_ppoly_type), intent(in) :: self !! complex PPoly object
         real(dp), allocatable :: x(:)
         if (self%valid()) x=self%x
     end function cpp_knots
 
-    function cbp_knots(self) result(x)
+    recursive function cbp_knots(self) result(x)
         class(complex_bpoly_type), intent(in) :: self !! complex BPoly object
         real(dp), allocatable :: x(:)
         if (self%valid()) x=self%x
     end function cbp_knots
 
-    function cpp_coefficients(self) result(c)
+    recursive function cpp_coefficients(self) result(c)
         class(complex_ppoly_type), intent(in) :: self !! source polynomial
         complex(dp), allocatable :: c(:,:,:)
         if (self%valid()) c=self%c
     end function cpp_coefficients
 
-    function cbp_coefficients(self) result(c)
+    recursive function cbp_coefficients(self) result(c)
         class(complex_bpoly_type), intent(in) :: self !! source polynomial
         complex(dp), allocatable :: c(:,:,:)
         if (self%valid()) c=self%c
     end function cbp_coefficients
 
-    pure integer function cpp_channels(self) result(n)
+    recursive pure integer function cpp_channels(self) result(n)
         class(complex_ppoly_type), intent(in) :: self !! source polynomial
         n=0
         if (self%valid()) n=size(self%c,3)
     end function cpp_channels
 
-    pure integer function cbp_channels(self) result(n)
+    recursive pure integer function cbp_channels(self) result(n)
         class(complex_bpoly_type), intent(in) :: self !! source polynomial
         n=0
         if (self%valid()) n=size(self%c,3)
     end function cbp_channels
 
-    pure complex(dp) function complex_nan_value() result(v)
+    recursive pure complex(dp) function complex_nan_value() result(v)
         v=cmplx(nan_value(),nan_value(),dp)
     end function complex_nan_value
 
-    pure complex(dp) function evaluate_complex_power(c,h,nu) result(v)
-        complex(dp), intent(in) :: c(:) !! descending power coefficients
+    recursive pure complex(dp) function evaluate_complex_power(c,h,nu) result(v)
+        !! k = size(c) >= 1; the segment degree is k-1.
+        complex(dp), intent(in) :: c(:) !! shape (k); segment coefficients in the selected basis
         real(dp), intent(in) :: h !! local real displacement
         integer, intent(in) :: nu !! derivative order, >=0
         integer :: k, i, j
@@ -1410,8 +1481,9 @@ contains
         end do
     end function evaluate_complex_power
 
-    pure complex(dp) function evaluate_complex_bernstein(c,h,width,nu) result(v)
-        complex(dp), intent(in) :: c(:) !! Bernstein control points
+    recursive pure complex(dp) function evaluate_complex_bernstein(c,h,width,nu) result(v)
+        !! k = size(c) >= 1; the segment degree is k-1.
+        complex(dp), intent(in) :: c(:) !! shape (k); segment coefficients in the selected basis
         real(dp), intent(in) :: h !! local displacement from knot
         real(dp), intent(in) :: width !! signed interval width
         integer, intent(in) :: nu !! derivative order, >=0
@@ -1448,7 +1520,7 @@ contains
         v=scratch(1)
     end function evaluate_complex_bernstein
 
-    function cpp_evaluate_scalar(self,t,nu,extrapolate) result(y)
+    recursive function cpp_evaluate_scalar(self,t,nu,extrapolate) result(y)
         class(complex_ppoly_type), intent(in) :: self !! source polynomial
         real(dp), intent(in) :: t !! real evaluation coordinate
         integer, intent(in), optional :: nu !! derivative order, default zero
@@ -1478,7 +1550,7 @@ contains
         end do
     end function cpp_evaluate_scalar
 
-    function cbp_evaluate_scalar(self,t,nu,extrapolate) result(y)
+    recursive function cbp_evaluate_scalar(self,t,nu,extrapolate) result(y)
         class(complex_bpoly_type), intent(in) :: self !! source polynomial
         real(dp), intent(in) :: t !! real evaluation coordinate
         integer, intent(in), optional :: nu !! derivative order, default zero
@@ -1509,9 +1581,11 @@ contains
         end do
     end function cbp_evaluate_scalar
 
-    function cpp_evaluate_array(self,t,nu,extrapolate) result(y)
+    recursive function cpp_evaluate_array(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(complex_ppoly_type), intent(in) :: self !! source polynomial
-        real(dp), intent(in) :: t(:) !! query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order, default zero
         logical, intent(in), optional :: extrapolate !! extrapolation override
         complex(dp), allocatable :: y(:,:)
@@ -1522,9 +1596,11 @@ contains
         end do
     end function cpp_evaluate_array
 
-    function cbp_evaluate_array(self,t,nu,extrapolate) result(y)
+    recursive function cbp_evaluate_array(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(complex_bpoly_type), intent(in) :: self !! source polynomial
-        real(dp), intent(in) :: t(:) !! query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order, default zero
         logical, intent(in), optional :: extrapolate !! extrapolation override
         complex(dp), allocatable :: y(:,:)
@@ -1535,7 +1611,7 @@ contains
         end do
     end function cbp_evaluate_array
 
-    function cpp_value(self,t,nu,extrapolate) result(y)
+    recursive function cpp_value(self,t,nu,extrapolate) result(y)
         class(complex_ppoly_type), intent(in) :: self !! single-channel polynomial
         real(dp), intent(in) :: t !! real query coordinate
         integer, intent(in), optional :: nu !! derivative order
@@ -1547,7 +1623,7 @@ contains
         if (size(values)==1) y=values(1)
     end function cpp_value
 
-    function cbp_value(self,t,nu,extrapolate) result(y)
+    recursive function cbp_value(self,t,nu,extrapolate) result(y)
         class(complex_bpoly_type), intent(in) :: self !! single-channel polynomial
         real(dp), intent(in) :: t !! real query coordinate
         integer, intent(in), optional :: nu !! derivative order
@@ -1559,9 +1635,11 @@ contains
         if (size(values)==1) y=values(1)
     end function cbp_value
 
-    function cpp_values(self,t,nu,extrapolate) result(y)
+    recursive function cpp_values(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(complex_ppoly_type), intent(in) :: self !! single-channel polynomial
-        real(dp), intent(in) :: t(:) !! real query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         logical, intent(in), optional :: extrapolate !! extrapolation override
         complex(dp), allocatable :: y(:), values(:,:)
@@ -1571,9 +1649,11 @@ contains
         if (size(values,2)==1) y=values(:,1)
     end function cpp_values
 
-    function cbp_values(self,t,nu,extrapolate) result(y)
+    recursive function cbp_values(self,t,nu,extrapolate) result(y)
+        !! q = size(t) >= 0; empty query arrays are permitted.
+        !! Multichannel evaluation returns (q,m), with m equal to the source channel count.
         class(complex_bpoly_type), intent(in) :: self !! single-channel polynomial
-        real(dp), intent(in) :: t(:) !! real query coordinates
+        real(dp), intent(in) :: t(:) !! shape (q); query coordinates
         integer, intent(in), optional :: nu !! derivative order
         logical, intent(in), optional :: extrapolate !! extrapolation override
         complex(dp), allocatable :: y(:), values(:,:)
@@ -1593,6 +1673,7 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
         if (order<0) then
             out=self%antiderivative(-order)
             return
@@ -1626,6 +1707,8 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
+        if (order > huge(order)-size(self%c,1)) return
         if (order<0) then
             out=self%derivative(-order)
             return
@@ -1666,6 +1749,7 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
         if (order<0) then
             out=self%antiderivative(-order)
             return
@@ -1712,6 +1796,8 @@ contains
         if (.not. self%valid()) return
         order=1
         if (present(nu)) order=nu
+        if (order == -huge(order)-1) return
+        if (order > huge(order)-size(self%c,1)) return
         if (order<0) then
             out=self%derivative(-order)
             return
@@ -1740,7 +1826,7 @@ contains
         out=bpoly(cnew,self%x,extrapolate=self%allow_extrapolation,periodic=.false.)
     end function cbp_antiderivative
 
-    function cpp_integrate(self,a,b,extrapolate) result(y)
+    recursive function cpp_integrate(self,a,b,extrapolate) result(y)
         class(complex_ppoly_type), intent(in) :: self !! complex polynomial
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
@@ -1774,7 +1860,7 @@ contains
         end if
     end function cpp_integrate
 
-    function cbp_integrate(self,a,b,extrapolate) result(y)
+    recursive function cbp_integrate(self,a,b,extrapolate) result(y)
         class(complex_bpoly_type), intent(in) :: self !! complex polynomial
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
@@ -1808,7 +1894,7 @@ contains
         end if
     end function cbp_integrate
 
-    function cpp_integral(self,a,b,extrapolate) result(y)
+    recursive function cpp_integral(self,a,b,extrapolate) result(y)
         class(complex_ppoly_type), intent(in) :: self !! single-channel complex polynomial
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
@@ -1820,7 +1906,7 @@ contains
         if (size(values)==1) y=values(1)
     end function cpp_integral
 
-    function cbp_integral(self,a,b,extrapolate) result(y)
+    recursive function cbp_integral(self,a,b,extrapolate) result(y)
         class(complex_bpoly_type), intent(in) :: self !! single-channel complex polynomial
         real(dp), intent(in) :: a !! first integration bound
         real(dp), intent(in) :: b !! second integration bound
@@ -1832,7 +1918,7 @@ contains
         if (size(values)==1) y=values(1)
     end function cbp_integral
 
-    function complex_bpoly_from_power(pp,extrapolate,periodic) result(bp)
+    recursive function complex_bpoly_from_power(pp,extrapolate,periodic) result(bp)
         type(complex_ppoly_type), intent(in) :: pp !! complex power-basis polynomial
         logical, intent(in), optional :: extrapolate !! override extrapolation policy
         logical, intent(in), optional :: periodic !! override periodic extension
@@ -1865,7 +1951,7 @@ contains
         bp=bpoly(c,pp%x,extrapolate=ext,periodic=per)
     end function complex_bpoly_from_power
 
-    function complex_ppoly_from_bernstein(bp,extrapolate,periodic) result(pp)
+    recursive function complex_ppoly_from_bernstein(bp,extrapolate,periodic) result(pp)
         type(complex_bpoly_type), intent(in) :: bp !! complex Bernstein polynomial
         logical, intent(in), optional :: extrapolate !! override extrapolation policy
         logical, intent(in), optional :: periodic !! override periodic extension
@@ -1908,10 +1994,13 @@ contains
 
     ! Append or prepend intervals, keeping the receiver unchanged on error.
     ! Incoming x consists of new breakpoints, not a repeated boundary knot.
-    subroutine pp_extend_scalar(self, c, x, status)
+    recursive subroutine pp_extend_scalar(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(ppoly_type), intent(inout) :: self !! polynomial to extend in place
-        real(dp), intent(in) :: c(:,:) !! coefficients (degree+1, new intervals)
-        real(dp), intent(in) :: x(:) !! new breakpoints, same orientation as existing knots
+        real(dp), intent(in) :: c(:,:) !! shape (k,s); coefficients of new intervals
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         real(dp), allocatable :: cube(:,:,:)
         allocate(cube(size(c,1),size(c,2),1))
@@ -1919,10 +2008,13 @@ contains
         call pp_extend_channels(self,cube,x,status)
     end subroutine pp_extend_scalar
 
-    subroutine pp_extend_channels(self, c, x, status)
+    recursive subroutine pp_extend_channels(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(ppoly_type), intent(inout) :: self !! polynomial receiver, modified on success only
-        real(dp), intent(in) :: c(:,:,:) !! coefficients (degree+1, new intervals, channels)
-        real(dp), intent(in) :: x(:) !! new breakpoints, sorted with same orientation
+        real(dp), intent(in) :: c(:,:,:) !! shape (k,s,m); coefficients of new intervals by channel
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         real(dp), allocatable :: merged(:,:,:), original(:,:,:), incoming(:,:,:)
         real(dp), allocatable :: extended_x(:)
@@ -1983,10 +2075,13 @@ contains
 
     ! Append or prepend intervals, keeping the receiver unchanged on error.
     ! Incoming x consists of new breakpoints, not a repeated boundary knot.
-    subroutine bp_extend_scalar(self, c, x, status)
+    recursive subroutine bp_extend_scalar(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(bpoly_type), intent(inout) :: self !! polynomial to extend in place
-        real(dp), intent(in) :: c(:,:) !! coefficients (degree+1, new intervals)
-        real(dp), intent(in) :: x(:) !! new breakpoints, same orientation as existing knots
+        real(dp), intent(in) :: c(:,:) !! shape (k,s); coefficients of new intervals
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         real(dp), allocatable :: cube(:,:,:)
         allocate(cube(size(c,1),size(c,2),1))
@@ -1994,10 +2089,13 @@ contains
         call bp_extend_channels(self,cube,x,status)
     end subroutine bp_extend_scalar
 
-    subroutine bp_extend_channels(self, c, x, status)
+    recursive subroutine bp_extend_channels(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(bpoly_type), intent(inout) :: self !! polynomial receiver, modified on success only
-        real(dp), intent(in) :: c(:,:,:) !! coefficients (degree+1, new intervals, channels)
-        real(dp), intent(in) :: x(:) !! new breakpoints, sorted with same orientation
+        real(dp), intent(in) :: c(:,:,:) !! shape (k,s,m); coefficients of new intervals by channel
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         real(dp), allocatable :: merged(:,:,:), original(:,:,:), incoming(:,:,:)
         real(dp), allocatable :: extended_x(:)
@@ -2060,10 +2158,13 @@ contains
 
     ! Append or prepend intervals, keeping the receiver unchanged on error.
     ! Incoming x consists of new breakpoints, not a repeated boundary knot.
-    subroutine cpp_extend_scalar(self, c, x, status)
+    recursive subroutine cpp_extend_scalar(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(complex_ppoly_type), intent(inout) :: self !! polynomial to extend in place
-        complex(dp), intent(in) :: c(:,:) !! coefficients (degree+1, new intervals)
-        real(dp), intent(in) :: x(:) !! new breakpoints, same orientation as existing knots
+        complex(dp), intent(in) :: c(:,:) !! shape (k,s); coefficients of new intervals
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         complex(dp), allocatable :: cube(:,:,:)
         allocate(cube(size(c,1),size(c,2),1))
@@ -2071,10 +2172,13 @@ contains
         call cpp_extend_channels(self,cube,x,status)
     end subroutine cpp_extend_scalar
 
-    subroutine cpp_extend_channels(self, c, x, status)
+    recursive subroutine cpp_extend_channels(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(complex_ppoly_type), intent(inout) :: self !! polynomial receiver, modified on success only
-        complex(dp), intent(in) :: c(:,:,:) !! coefficients (degree+1, new intervals, channels)
-        real(dp), intent(in) :: x(:) !! new breakpoints, sorted with same orientation
+        complex(dp), intent(in) :: c(:,:,:) !! shape (k,s,m); coefficients of new intervals by channel
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         complex(dp), allocatable :: merged(:,:,:), original(:,:,:), incoming(:,:,:)
         real(dp), allocatable :: extended_x(:)
@@ -2136,10 +2240,13 @@ contains
 
     ! Append or prepend intervals, keeping the receiver unchanged on error.
     ! Incoming x consists of new breakpoints, not a repeated boundary knot.
-    subroutine cbp_extend_scalar(self, c, x, status)
+    recursive subroutine cbp_extend_scalar(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(complex_bpoly_type), intent(inout) :: self !! polynomial to extend in place
-        complex(dp), intent(in) :: c(:,:) !! coefficients (degree+1, new intervals)
-        real(dp), intent(in) :: x(:) !! new breakpoints, same orientation as existing knots
+        complex(dp), intent(in) :: c(:,:) !! shape (k,s); coefficients of new intervals
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         complex(dp), allocatable :: cube(:,:,:)
         allocate(cube(size(c,1),size(c,2),1))
@@ -2147,10 +2254,13 @@ contains
         call cbp_extend_channels(self,cube,x,status)
     end subroutine cbp_extend_scalar
 
-    subroutine cbp_extend_channels(self, c, x, status)
+    recursive subroutine cbp_extend_channels(self, c, x, status)
+        !! s = size(x) >= 0; k = size(c,1) >= 1.
+        !! Scalar extension requires a single-channel source. A channel cube has m source channels.
+        !! New breakpoints follow the source orientation and lie entirely to one side.
         class(complex_bpoly_type), intent(inout) :: self !! polynomial receiver, modified on success only
-        complex(dp), intent(in) :: c(:,:,:) !! coefficients (degree+1, new intervals, channels)
-        real(dp), intent(in) :: x(:) !! new breakpoints, sorted with same orientation
+        complex(dp), intent(in) :: c(:,:,:) !! shape (k,s,m); coefficients of new intervals by channel
+        real(dp), intent(in) :: x(:) !! shape (s); new interval endpoints, excluding the shared source boundary
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         complex(dp), allocatable :: merged(:,:,:), original(:,:,:), incoming(:,:,:)
         real(dp), allocatable :: extended_x(:)
@@ -2213,8 +2323,10 @@ contains
     end subroutine cbp_extend_channels
 
     ! Stable degree elevation, performed one Bernstein degree at a time.
-    function raise_bernstein_real(c, new_order) result(elevated)
-        real(dp), intent(in) :: c(:,:,:) !! original Bernstein coefficients
+    recursive function raise_bernstein_real(c, new_order) result(elevated)
+        !! k = size(c,1) >= 1; s = size(c,2) >= 0; m = size(c,3) >= 1.
+        !! The result has max(k,new_order) coefficient rows and the same intervals/channels.
+        real(dp), intent(in) :: c(:,:,:) !! shape (k,s,m); source Bernstein coefficients
         integer, intent(in) :: new_order !! output number of coefficients >= input count
         real(dp), allocatable :: elevated(:,:,:), updated(:,:,:)
         real(dp) :: alpha
@@ -2233,8 +2345,10 @@ contains
     end function raise_bernstein_real
 
     ! Stable degree elevation, performed one Bernstein degree at a time.
-    function raise_bernstein_complex(c, new_order) result(elevated)
-        complex(dp), intent(in) :: c(:,:,:) !! original Bernstein coefficients
+    recursive function raise_bernstein_complex(c, new_order) result(elevated)
+        !! k = size(c,1) >= 1; s = size(c,2) >= 0; m = size(c,3) >= 1.
+        !! The result has max(k,new_order) coefficient rows and the same intervals/channels.
+        complex(dp), intent(in) :: c(:,:,:) !! shape (k,s,m); source Bernstein coefficients
         integer, intent(in) :: new_order !! output number of coefficients >= input count
         complex(dp), allocatable :: elevated(:,:,:), updated(:,:,:)
         real(dp) :: alpha

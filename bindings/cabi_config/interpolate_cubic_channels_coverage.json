@@ -1,0 +1,451 @@
+{
+  "generated_symbol_count": 7,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "z",
+        "has_order",
+        "order",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "order": "has_order"
+      },
+      "procedure": "derivative_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_derivative_array"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "z",
+        "has_order",
+        "order",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "order": "has_order"
+      },
+      "procedure": "derivative_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_derivative_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "z",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_z1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "evaluate_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_evaluate_array"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "z",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "a",
+        "b",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "integrate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_integrate"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_channels_valid"
+      ]
+    }
+  ],
+  "public_api_count": 7,
+  "source": "src/c_api/generated/interpolate_cubic_channels_bridge.f90",
+  "source_sha256": "5ba0d32d58e0f5c7b40f986f0124fba908326438a898f8384423e2d25ee07191"
+}

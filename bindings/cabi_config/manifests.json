@@ -696,5 +696,13 @@
   "interpolate_clough_complex.json",
   "interpolate_griddata.json",
   "interpolate_griddata_cubic.json",
-  "interpolate_delaunay.json"
+  "interpolate_delaunay.json",
+  "interpolate_polynomial_ownership.json",
+  "interpolate_cubic.json",
+  "interpolate_cubic_scalar.json",
+  "interpolate_cubic_channels.json",
+  "interpolate_ppoly_real.json",
+  "interpolate_ppoly_complex.json",
+  "interpolate_bpoly_real.json",
+  "interpolate_bpoly_complex.json"
 ]

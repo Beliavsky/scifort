@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6023 |
+| exports | 6144 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4671 |
+| array_adapters | 4780 |
 | elementwise | 1192 |
-| python | 5863 |
+| python | 5972 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2782,6 +2782,42 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |
 | scifort_integrals_bridge | integrals_sici_array |  |  | scifort_sici_array_f64 |  | integrals.sici_array |
+| scifort_interpolate_bpoly_complex_bridge | antiderivative |  |  | scifort_interpolate_bpoly_complex_antiderivative |  | interpolate_bpoly_complex.antiderivative |
+| scifort_interpolate_bpoly_complex_bridge | channels |  |  | scifort_interpolate_bpoly_complex_channels |  | interpolate_bpoly_complex.channels |
+| scifort_interpolate_bpoly_complex_bridge | coefficients |  |  | scifort_interpolate_bpoly_complex_coefficients |  | interpolate_bpoly_complex.coefficients |
+| scifort_interpolate_bpoly_complex_bridge | derivative |  |  | scifort_interpolate_bpoly_complex_derivative |  | interpolate_bpoly_complex.derivative |
+| scifort_interpolate_bpoly_complex_bridge | evaluate_array |  |  | scifort_interpolate_bpoly_complex_evaluate_array |  | interpolate_bpoly_complex.evaluate_array |
+| scifort_interpolate_bpoly_complex_bridge | evaluate_scalar |  |  | scifort_interpolate_bpoly_complex_evaluate_scalar |  | interpolate_bpoly_complex.evaluate_scalar |
+| scifort_interpolate_bpoly_complex_bridge | extend_channels |  |  | scifort_interpolate_bpoly_complex_extend_channels |  | interpolate_bpoly_complex.extend_channels |
+| scifort_interpolate_bpoly_complex_bridge | extend_scalar |  |  | scifort_interpolate_bpoly_complex_extend_scalar |  | interpolate_bpoly_complex.extend_scalar |
+| scifort_interpolate_bpoly_complex_bridge | from_channel |  |  | scifort_interpolate_bpoly_complex_from_channel |  | interpolate_bpoly_complex.from_channel |
+| scifort_interpolate_bpoly_complex_bridge | from_other_basis |  |  | scifort_interpolate_bpoly_complex_from_other_basis |  | interpolate_bpoly_complex.from_other_basis |
+| scifort_interpolate_bpoly_complex_bridge | from_scalar |  |  | scifort_interpolate_bpoly_complex_from_scalar |  | interpolate_bpoly_complex.from_scalar |
+| scifort_interpolate_bpoly_complex_bridge | integral |  |  | scifort_interpolate_bpoly_complex_integral |  | interpolate_bpoly_complex.integral |
+| scifort_interpolate_bpoly_complex_bridge | integrate |  |  | scifort_interpolate_bpoly_complex_integrate |  | interpolate_bpoly_complex.integrate |
+| scifort_interpolate_bpoly_complex_bridge | knots |  |  | scifort_interpolate_bpoly_complex_knots |  | interpolate_bpoly_complex.knots |
+| scifort_interpolate_bpoly_complex_bridge | valid |  |  | scifort_interpolate_bpoly_complex_valid |  | interpolate_bpoly_complex.valid |
+| scifort_interpolate_bpoly_complex_bridge | value |  |  | scifort_interpolate_bpoly_complex_value |  | interpolate_bpoly_complex.value |
+| scifort_interpolate_bpoly_complex_bridge | values_single_channel |  |  | scifort_interpolate_bpoly_complex_values_single_channel |  | interpolate_bpoly_complex.values_single_channel |
+| scifort_interpolate_bpoly_real_bridge | antiderivative |  |  | scifort_interpolate_bpoly_real_antiderivative |  | interpolate_bpoly_real.antiderivative |
+| scifort_interpolate_bpoly_real_bridge | channels |  |  | scifort_interpolate_bpoly_real_channels |  | interpolate_bpoly_real.channels |
+| scifort_interpolate_bpoly_real_bridge | coefficients |  |  | scifort_interpolate_bpoly_real_coefficients |  | interpolate_bpoly_real.coefficients |
+| scifort_interpolate_bpoly_real_bridge | derivative |  |  | scifort_interpolate_bpoly_real_derivative |  | interpolate_bpoly_real.derivative |
+| scifort_interpolate_bpoly_real_bridge | evaluate_array |  |  | scifort_interpolate_bpoly_real_evaluate_array |  | interpolate_bpoly_real.evaluate_array |
+| scifort_interpolate_bpoly_real_bridge | evaluate_scalar |  |  | scifort_interpolate_bpoly_real_evaluate_scalar |  | interpolate_bpoly_real.evaluate_scalar |
+| scifort_interpolate_bpoly_real_bridge | extend_channels |  |  | scifort_interpolate_bpoly_real_extend_channels |  | interpolate_bpoly_real.extend_channels |
+| scifort_interpolate_bpoly_real_bridge | extend_scalar |  |  | scifort_interpolate_bpoly_real_extend_scalar |  | interpolate_bpoly_real.extend_scalar |
+| scifort_interpolate_bpoly_real_bridge | from_channel |  |  | scifort_interpolate_bpoly_real_from_channel |  | interpolate_bpoly_real.from_channel |
+| scifort_interpolate_bpoly_real_bridge | from_derivatives_channels |  |  | scifort_interpolate_bpoly_real_from_derivatives_channels |  | interpolate_bpoly_real.from_derivatives_channels |
+| scifort_interpolate_bpoly_real_bridge | from_derivatives_scalar |  |  | scifort_interpolate_bpoly_real_from_derivatives_scalar |  | interpolate_bpoly_real.from_derivatives_scalar |
+| scifort_interpolate_bpoly_real_bridge | from_other_basis |  |  | scifort_interpolate_bpoly_real_from_other_basis |  | interpolate_bpoly_real.from_other_basis |
+| scifort_interpolate_bpoly_real_bridge | from_scalar |  |  | scifort_interpolate_bpoly_real_from_scalar |  | interpolate_bpoly_real.from_scalar |
+| scifort_interpolate_bpoly_real_bridge | integral |  |  | scifort_interpolate_bpoly_real_integral |  | interpolate_bpoly_real.integral |
+| scifort_interpolate_bpoly_real_bridge | integrate |  |  | scifort_interpolate_bpoly_real_integrate |  | interpolate_bpoly_real.integrate |
+| scifort_interpolate_bpoly_real_bridge | knots |  |  | scifort_interpolate_bpoly_real_knots |  | interpolate_bpoly_real.knots |
+| scifort_interpolate_bpoly_real_bridge | valid |  |  | scifort_interpolate_bpoly_real_valid |  | interpolate_bpoly_real.valid |
+| scifort_interpolate_bpoly_real_bridge | value |  |  | scifort_interpolate_bpoly_real_value |  | interpolate_bpoly_real.value |
+| scifort_interpolate_bpoly_real_bridge | values_single_channel |  |  | scifort_interpolate_bpoly_real_values_single_channel |  | interpolate_bpoly_real.values_single_channel |
 | scifort_interpolate_clough_complex_bridge | converged |  |  | scifort_interpolate_clough_complex_converged |  | interpolate_clough_complex.converged |
 | scifort_interpolate_clough_complex_bridge | evaluate_many |  |  | scifort_interpolate_clough_complex_evaluate_many |  | interpolate_clough_complex.evaluate_many |
 | scifort_interpolate_clough_complex_bridge | evaluate_one |  |  | scifort_interpolate_clough_complex_evaluate_one |  | interpolate_clough_complex.evaluate_one |
@@ -2800,6 +2836,30 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_clough_real_bridge | simplices |  |  | scifort_interpolate_clough_real_simplices |  | interpolate_clough_real.simplices |
 | scifort_interpolate_clough_real_bridge | valid |  |  | scifort_interpolate_clough_real_valid |  | interpolate_clough_real.valid |
 | scifort_interpolate_clough_real_bridge | value |  |  | scifort_interpolate_clough_real_value |  | interpolate_clough_real.value |
+| scifort_interpolate_cubic_bridge | akima |  |  | scifort_interpolate_cubic_akima |  | interpolate_cubic.akima |
+| scifort_interpolate_cubic_bridge | hermite |  |  | scifort_interpolate_cubic_hermite |  | interpolate_cubic.hermite |
+| scifort_interpolate_cubic_bridge | pchip |  |  | scifort_interpolate_cubic_pchip |  | interpolate_cubic.pchip |
+| scifort_interpolate_cubic_bridge | pchip_interpolate_array |  |  | scifort_interpolate_cubic_pchip_interpolate_array |  | interpolate_cubic.pchip_interpolate_array |
+| scifort_interpolate_cubic_bridge | pchip_interpolate_scalar |  |  | scifort_interpolate_cubic_pchip_interpolate_scalar |  | interpolate_cubic.pchip_interpolate_scalar |
+| scifort_interpolate_cubic_bridge | ppoly_from_cubic_channels |  |  | scifort_interpolate_cubic_ppoly_from_cubic_channels |  | interpolate_cubic.ppoly_from_cubic_channels |
+| scifort_interpolate_cubic_bridge | ppoly_from_cubic_scalar |  |  | scifort_interpolate_cubic_ppoly_from_cubic_scalar |  | interpolate_cubic.ppoly_from_cubic_scalar |
+| scifort_interpolate_cubic_bridge | spline_channels |  |  | scifort_interpolate_cubic_spline_channels |  | interpolate_cubic.spline_channels |
+| scifort_interpolate_cubic_bridge | spline_scalar |  |  | scifort_interpolate_cubic_spline_scalar |  | interpolate_cubic.spline_scalar |
+| scifort_interpolate_cubic_channels_bridge | coefficients |  |  | scifort_interpolate_cubic_channels_coefficients |  | interpolate_cubic_channels.coefficients |
+| scifort_interpolate_cubic_channels_bridge | derivative_array |  |  | scifort_interpolate_cubic_channels_derivative_array |  | interpolate_cubic_channels.derivative_array |
+| scifort_interpolate_cubic_channels_bridge | derivative_scalar |  |  | scifort_interpolate_cubic_channels_derivative_scalar |  | interpolate_cubic_channels.derivative_scalar |
+| scifort_interpolate_cubic_channels_bridge | evaluate_array |  |  | scifort_interpolate_cubic_channels_evaluate_array |  | interpolate_cubic_channels.evaluate_array |
+| scifort_interpolate_cubic_channels_bridge | evaluate_scalar |  |  | scifort_interpolate_cubic_channels_evaluate_scalar |  | interpolate_cubic_channels.evaluate_scalar |
+| scifort_interpolate_cubic_channels_bridge | integrate |  |  | scifort_interpolate_cubic_channels_integrate |  | interpolate_cubic_channels.integrate |
+| scifort_interpolate_cubic_channels_bridge | valid |  |  | scifort_interpolate_cubic_channels_valid |  | interpolate_cubic_channels.valid |
+| scifort_interpolate_cubic_scalar_bridge | coefficients |  |  | scifort_interpolate_cubic_scalar_coefficients |  | interpolate_cubic_scalar.coefficients |
+| scifort_interpolate_cubic_scalar_bridge | derivative_array |  |  | scifort_interpolate_cubic_scalar_derivative_array |  | interpolate_cubic_scalar.derivative_array |
+| scifort_interpolate_cubic_scalar_bridge | derivative_scalar |  |  | scifort_interpolate_cubic_scalar_derivative_scalar |  | interpolate_cubic_scalar.derivative_scalar |
+| scifort_interpolate_cubic_scalar_bridge | evaluate_array |  |  | scifort_interpolate_cubic_scalar_evaluate_array |  | interpolate_cubic_scalar.evaluate_array |
+| scifort_interpolate_cubic_scalar_bridge | evaluate_scalar |  |  | scifort_interpolate_cubic_scalar_evaluate_scalar |  | interpolate_cubic_scalar.evaluate_scalar |
+| scifort_interpolate_cubic_scalar_bridge | integrate |  |  | scifort_interpolate_cubic_scalar_integrate |  | interpolate_cubic_scalar.integrate |
+| scifort_interpolate_cubic_scalar_bridge | knots |  |  | scifort_interpolate_cubic_scalar_knots |  | interpolate_cubic_scalar.knots |
+| scifort_interpolate_cubic_scalar_bridge | valid |  |  | scifort_interpolate_cubic_scalar_valid |  | interpolate_cubic_scalar.valid |
 | scifort_interpolate_delaunay_bridge | delaunay_2d |  |  | scifort_interpolate_delaunay_delaunay_2d |  | interpolate_delaunay.delaunay_2d |
 | scifort_interpolate_delaunay_bridge | delaunay_3d |  |  | scifort_interpolate_delaunay_delaunay_3d |  | interpolate_delaunay.delaunay_3d |
 | scifort_interpolate_delaunay_bridge | delaunay_nd |  |  | scifort_interpolate_delaunay_delaunay_nd |  | interpolate_delaunay.delaunay_nd |
@@ -2845,6 +2905,67 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_nearest_real_bridge | get_dimensions |  |  | scifort_interpolate_nearest_real_get_dimensions |  | interpolate_nearest_real.get_dimensions |
 | scifort_interpolate_nearest_real_bridge | valid |  |  | scifort_interpolate_nearest_real_valid |  | interpolate_nearest_real.valid |
 | scifort_interpolate_nearest_real_bridge | value |  |  | scifort_interpolate_nearest_real_value |  | interpolate_nearest_real.value |
+| scifort_interpolate_polynomial_ownership | bpoly_complex_create |  |  | scifort_interpolate_bpoly_complex_create |  | interpolate_polynomial_ownership.bpoly_complex_create |
+| scifort_interpolate_polynomial_ownership | bpoly_complex_destroy |  |  | scifort_interpolate_bpoly_complex_destroy |  | interpolate_polynomial_ownership.bpoly_complex_destroy |
+| scifort_interpolate_polynomial_ownership | bpoly_real_create |  |  | scifort_interpolate_bpoly_real_create |  | interpolate_polynomial_ownership.bpoly_real_create |
+| scifort_interpolate_polynomial_ownership | bpoly_real_destroy |  |  | scifort_interpolate_bpoly_real_destroy |  | interpolate_polynomial_ownership.bpoly_real_destroy |
+| scifort_interpolate_polynomial_ownership | cubic_channels_create |  |  | scifort_interpolate_cubic_channels_create |  | interpolate_polynomial_ownership.cubic_channels_create |
+| scifort_interpolate_polynomial_ownership | cubic_channels_destroy |  |  | scifort_interpolate_cubic_channels_destroy |  | interpolate_polynomial_ownership.cubic_channels_destroy |
+| scifort_interpolate_polynomial_ownership | cubic_scalar_create |  |  | scifort_interpolate_cubic_scalar_create |  | interpolate_polynomial_ownership.cubic_scalar_create |
+| scifort_interpolate_polynomial_ownership | cubic_scalar_destroy |  |  | scifort_interpolate_cubic_scalar_destroy |  | interpolate_polynomial_ownership.cubic_scalar_destroy |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_bpoly_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_bpoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_channels |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_channels |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | ppoly_complex_create |  |  | scifort_interpolate_ppoly_complex_create |  | interpolate_polynomial_ownership.ppoly_complex_create |
+| scifort_interpolate_polynomial_ownership | ppoly_complex_destroy |  |  | scifort_interpolate_ppoly_complex_destroy |  | interpolate_polynomial_ownership.ppoly_complex_destroy |
+| scifort_interpolate_polynomial_ownership | ppoly_real_create |  |  | scifort_interpolate_ppoly_real_create |  | interpolate_polynomial_ownership.ppoly_real_create |
+| scifort_interpolate_polynomial_ownership | ppoly_real_destroy |  |  | scifort_interpolate_ppoly_real_destroy |  | interpolate_polynomial_ownership.ppoly_real_destroy |
+| scifort_interpolate_ppoly_complex_bridge | antiderivative |  |  | scifort_interpolate_ppoly_complex_antiderivative |  | interpolate_ppoly_complex.antiderivative |
+| scifort_interpolate_ppoly_complex_bridge | channels |  |  | scifort_interpolate_ppoly_complex_channels |  | interpolate_ppoly_complex.channels |
+| scifort_interpolate_ppoly_complex_bridge | coefficients |  |  | scifort_interpolate_ppoly_complex_coefficients |  | interpolate_ppoly_complex.coefficients |
+| scifort_interpolate_ppoly_complex_bridge | derivative |  |  | scifort_interpolate_ppoly_complex_derivative |  | interpolate_ppoly_complex.derivative |
+| scifort_interpolate_ppoly_complex_bridge | evaluate_array |  |  | scifort_interpolate_ppoly_complex_evaluate_array |  | interpolate_ppoly_complex.evaluate_array |
+| scifort_interpolate_ppoly_complex_bridge | evaluate_scalar |  |  | scifort_interpolate_ppoly_complex_evaluate_scalar |  | interpolate_ppoly_complex.evaluate_scalar |
+| scifort_interpolate_ppoly_complex_bridge | extend_channels |  |  | scifort_interpolate_ppoly_complex_extend_channels |  | interpolate_ppoly_complex.extend_channels |
+| scifort_interpolate_ppoly_complex_bridge | extend_scalar |  |  | scifort_interpolate_ppoly_complex_extend_scalar |  | interpolate_ppoly_complex.extend_scalar |
+| scifort_interpolate_ppoly_complex_bridge | from_channel |  |  | scifort_interpolate_ppoly_complex_from_channel |  | interpolate_ppoly_complex.from_channel |
+| scifort_interpolate_ppoly_complex_bridge | from_other_basis |  |  | scifort_interpolate_ppoly_complex_from_other_basis |  | interpolate_ppoly_complex.from_other_basis |
+| scifort_interpolate_ppoly_complex_bridge | from_scalar |  |  | scifort_interpolate_ppoly_complex_from_scalar |  | interpolate_ppoly_complex.from_scalar |
+| scifort_interpolate_ppoly_complex_bridge | integral |  |  | scifort_interpolate_ppoly_complex_integral |  | interpolate_ppoly_complex.integral |
+| scifort_interpolate_ppoly_complex_bridge | integrate |  |  | scifort_interpolate_ppoly_complex_integrate |  | interpolate_ppoly_complex.integrate |
+| scifort_interpolate_ppoly_complex_bridge | knots |  |  | scifort_interpolate_ppoly_complex_knots |  | interpolate_ppoly_complex.knots |
+| scifort_interpolate_ppoly_complex_bridge | valid |  |  | scifort_interpolate_ppoly_complex_valid |  | interpolate_ppoly_complex.valid |
+| scifort_interpolate_ppoly_complex_bridge | value |  |  | scifort_interpolate_ppoly_complex_value |  | interpolate_ppoly_complex.value |
+| scifort_interpolate_ppoly_complex_bridge | values_single_channel |  |  | scifort_interpolate_ppoly_complex_values_single_channel |  | interpolate_ppoly_complex.values_single_channel |
+| scifort_interpolate_ppoly_real_bridge | antiderivative |  |  | scifort_interpolate_ppoly_real_antiderivative |  | interpolate_ppoly_real.antiderivative |
+| scifort_interpolate_ppoly_real_bridge | channels |  |  | scifort_interpolate_ppoly_real_channels |  | interpolate_ppoly_real.channels |
+| scifort_interpolate_ppoly_real_bridge | coefficients |  |  | scifort_interpolate_ppoly_real_coefficients |  | interpolate_ppoly_real.coefficients |
+| scifort_interpolate_ppoly_real_bridge | derivative |  |  | scifort_interpolate_ppoly_real_derivative |  | interpolate_ppoly_real.derivative |
+| scifort_interpolate_ppoly_real_bridge | evaluate_array |  |  | scifort_interpolate_ppoly_real_evaluate_array |  | interpolate_ppoly_real.evaluate_array |
+| scifort_interpolate_ppoly_real_bridge | evaluate_scalar |  |  | scifort_interpolate_ppoly_real_evaluate_scalar |  | interpolate_ppoly_real.evaluate_scalar |
+| scifort_interpolate_ppoly_real_bridge | extend_channels |  |  | scifort_interpolate_ppoly_real_extend_channels |  | interpolate_ppoly_real.extend_channels |
+| scifort_interpolate_ppoly_real_bridge | extend_scalar |  |  | scifort_interpolate_ppoly_real_extend_scalar |  | interpolate_ppoly_real.extend_scalar |
+| scifort_interpolate_ppoly_real_bridge | from_channel |  |  | scifort_interpolate_ppoly_real_from_channel |  | interpolate_ppoly_real.from_channel |
+| scifort_interpolate_ppoly_real_bridge | from_other_basis |  |  | scifort_interpolate_ppoly_real_from_other_basis |  | interpolate_ppoly_real.from_other_basis |
+| scifort_interpolate_ppoly_real_bridge | from_scalar |  |  | scifort_interpolate_ppoly_real_from_scalar |  | interpolate_ppoly_real.from_scalar |
+| scifort_interpolate_ppoly_real_bridge | integral |  |  | scifort_interpolate_ppoly_real_integral |  | interpolate_ppoly_real.integral |
+| scifort_interpolate_ppoly_real_bridge | integrate |  |  | scifort_interpolate_ppoly_real_integrate |  | interpolate_ppoly_real.integrate |
+| scifort_interpolate_ppoly_real_bridge | knots |  |  | scifort_interpolate_ppoly_real_knots |  | interpolate_ppoly_real.knots |
+| scifort_interpolate_ppoly_real_bridge | native_real_roots |  |  | scifort_interpolate_ppoly_real_native_real_roots |  | interpolate_ppoly_real.native_real_roots |
+| scifort_interpolate_ppoly_real_bridge | roots_native |  |  | scifort_interpolate_ppoly_real_roots_native |  | interpolate_ppoly_real.roots_native |
+| scifort_interpolate_ppoly_real_bridge | solve_native |  |  | scifort_interpolate_ppoly_real_solve_native |  | interpolate_ppoly_real.solve_native |
+| scifort_interpolate_ppoly_real_bridge | valid |  |  | scifort_interpolate_ppoly_real_valid |  | interpolate_ppoly_real.valid |
+| scifort_interpolate_ppoly_real_bridge | value |  |  | scifort_interpolate_ppoly_real_value |  | interpolate_ppoly_real.value |
+| scifort_interpolate_ppoly_real_bridge | values_single_channel |  |  | scifort_interpolate_ppoly_real_values_single_channel |  | interpolate_ppoly_real.values_single_channel |
 | scifort_interpolate_rbf_complex_bridge | evaluate_many |  |  | scifort_interpolate_rbf_complex_evaluate_many |  | interpolate_rbf_complex.evaluate_many |
 | scifort_interpolate_rbf_complex_bridge | evaluate_one |  |  | scifort_interpolate_rbf_complex_evaluate_one |  | interpolate_rbf_complex.evaluate_one |
 | scifort_interpolate_rbf_complex_bridge | from_matrix |  |  | scifort_interpolate_rbf_complex_from_matrix |  | interpolate_rbf_complex.from_matrix |

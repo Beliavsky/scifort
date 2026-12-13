@@ -286,7 +286,7 @@ contains
 
     ! SciPy's PPoly.from_spline: construct Taylor/power coefficients at
     ! every B-spline knot, retaining repeated knots and the full knot array.
-    function ppoly_from_spline_scalar(spline,extrapolate,periodic,status) result(poly)
+    recursive function ppoly_from_spline_scalar(spline,extrapolate,periodic,status) result(poly)
         type(bspline_interpolator_type), intent(in) :: spline !! source 1D B-spline
         logical, intent(in), optional :: extrapolate !! allow endpoint polynomial extension (default true)
         logical, intent(in), optional :: periodic !! periodic PPoly evaluation (default false)
@@ -316,7 +316,7 @@ contains
 900     if (present(status)) status = code
     end function ppoly_from_spline_scalar
 
-    function ppoly_from_spline_matrix(spline,extrapolate,periodic,status) result(poly)
+    recursive function ppoly_from_spline_matrix(spline,extrapolate,periodic,status) result(poly)
         type(bspline_array_interpolator_type), intent(in) :: spline !! multichannel B-spline
         logical, intent(in), optional :: extrapolate !! allow endpoint extrapolation (default true)
         logical, intent(in), optional :: periodic !! use periodic PPoly extrapolation (default false)
@@ -351,7 +351,7 @@ contains
     end function ppoly_from_spline_matrix
 
     ! Bridge the existing SciFort cubic interpolators into SciPy-style PPoly.
-    function ppoly_from_cubic_scalar(spline) result(poly)
+    recursive function ppoly_from_cubic_scalar(spline) result(poly)
         type(piecewise_cubic_interpolator), intent(in) :: spline !! original cubic interpolator
         type(ppoly_type) :: poly
         real(dp), allocatable :: coef(:,:), knots(:)
@@ -362,7 +362,7 @@ contains
             periodic=spline%periodic_extension)
     end function ppoly_from_cubic_scalar
 
-    function ppoly_from_cubic_matrix(spline) result(poly)
+    recursive function ppoly_from_cubic_matrix(spline) result(poly)
         type(piecewise_cubic_array_interpolator), intent(in) :: spline !! multiple cubic data channels
         type(ppoly_type) :: poly
         real(dp), allocatable :: coef(:,:,:), knots(:)
@@ -377,10 +377,11 @@ contains
     ! CubicSpline (scipy.interpolate.CubicSpline) for real, one-dimensional data.
     ! Endpoint values in natural/clamped/first/second conditions refer to
     ! derivatives of the appropriate order. Unlike PCHIP, this is globally C2.
-    function cubic_spline_1d(x, y, bc_type, status, extrapolate, bc_left, bc_right, &
+    recursive function cubic_spline_1d(x, y, bc_type, status, extrapolate, bc_left, bc_right, &
         left_value, right_value) result(poly)
-        real(dp), intent(in) :: x(:) !! strictly increasing, finite knot positions, at least two
-        real(dp), intent(in) :: y(:) !! finite ordinate values, same size as x
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
         character(len=*), intent(in), optional :: bc_type !! both endpoints: not-a-knot (default), natural, clamped, periodic
         integer, intent(out), optional :: status !! success or invalid-input status
         logical, intent(in), optional :: extrapolate !! override extrapolation policy; periodic is default for periodic splines
@@ -506,17 +507,20 @@ contains
 
     ! Matrix ordinate overload: y(i,k) is sample i of output channel k.
     ! This matches scipy.interpolate.CubicSpline(x, y, axis=0).
-    function cubic_spline_matrix(x, y, bc_type, status, extrapolate, bc_left, bc_right, &
+    recursive function cubic_spline_matrix(x, y, bc_type, status, extrapolate, bc_left, bc_right, &
         left_values, right_values) result(poly)
-        real(dp), intent(in) :: x(:) !! strictly increasing knot positions, length n >= 2
-        real(dp), intent(in) :: y(:,:) !! shape (n, m): m independent real-valued data series
+        !! n = size(x) >= 2; m = size(y,2) >= 1.
+        !! Knots are finite and strictly increasing; each data column is independent.
+        !! Optional left_values/right_values contain one boundary value per column.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observations by channel
         character(len=*), intent(in), optional :: bc_type !! shared endpoint condition name, default not-a-knot
         integer, intent(out), optional :: status !! zero on success; nonzero if any series fails
         logical, intent(in), optional :: extrapolate !! shared extrapolation setting, periodic default when periodic
         character(len=*), intent(in), optional :: bc_left !! override shared left boundary condition
         character(len=*), intent(in), optional :: bc_right !! override shared right boundary condition
-        real(dp), intent(in), optional :: left_values(:) !! length m left boundary derivative values (if applicable)
-        real(dp), intent(in), optional :: right_values(:) !! length m right boundary derivative values (if applicable)
+        real(dp), intent(in), optional :: left_values(:) !! shape (m); optional left endpoint derivative values
+        real(dp), intent(in), optional :: right_values(:) !! shape (m); optional right endpoint derivative values
         type(piecewise_cubic_array_interpolator) :: poly
         real(dp) :: lv, rv
         integer :: j, m, code
@@ -554,7 +558,7 @@ contains
 900     if (present(status)) status = code
     end function cubic_spline_matrix
 
-    pure logical function valid_matrix(self) result(ok)
+    recursive pure logical function valid_matrix(self) result(ok)
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! potentially uninitialized matrix spline
         integer :: j
         ok = allocated(self%columns)
@@ -566,7 +570,7 @@ contains
         end do
     end function valid_matrix
 
-    pure function evaluate_matrix_scalar(self, z, extrapolate) result(vals)
+    recursive pure function evaluate_matrix_scalar(self, z, extrapolate) result(vals)
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! fitted multichannel spline
         real(dp), intent(in) :: z !! single query coordinate
         logical, intent(in), optional :: extrapolate !! optional extension override
@@ -583,9 +587,11 @@ contains
         end do
     end function evaluate_matrix_scalar
 
-    pure function evaluate_matrix_array(self, z, extrapolate) result(vals)
+    recursive pure function evaluate_matrix_array(self, z, extrapolate) result(vals)
+        !! q = size(z) >= 0; empty query arrays are permitted.
+        !! Matrix evaluation returns (q,m), where m is the fitted channel count.
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! fitted multichannel spline
-        real(dp), intent(in) :: z(:) !! query coordinates, first dimension of result
+        real(dp), intent(in) :: z(:) !! shape (q); query coordinates
         logical, intent(in), optional :: extrapolate !! extension override
         real(dp), allocatable :: vals(:,:)
         integer :: j
@@ -600,7 +606,7 @@ contains
         end do
     end function evaluate_matrix_array
 
-    pure function derivative_matrix_scalar(self, z, order, extrapolate) result(vals)
+    recursive pure function derivative_matrix_scalar(self, z, order, extrapolate) result(vals)
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! fitted multichannel spline
         real(dp), intent(in) :: z !! query coordinate
         integer, intent(in), optional :: order !! derivative order, default 1
@@ -618,9 +624,11 @@ contains
         end do
     end function derivative_matrix_scalar
 
-    pure function derivative_matrix_array(self, z, order, extrapolate) result(vals)
+    recursive pure function derivative_matrix_array(self, z, order, extrapolate) result(vals)
+        !! q = size(z) >= 0; empty query arrays are permitted.
+        !! Matrix evaluation returns (q,m), where m is the fitted channel count.
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! fitted multichannel spline
-        real(dp), intent(in) :: z(:) !! first dimension of result
+        real(dp), intent(in) :: z(:) !! shape (q); query coordinates
         integer, intent(in), optional :: order !! derivative order, default 1
         logical, intent(in), optional :: extrapolate !! extension override
         real(dp), allocatable :: vals(:,:)
@@ -636,7 +644,7 @@ contains
         end do
     end function derivative_matrix_array
 
-    pure function integrate_matrix(self, a, b, extrapolate) result(vals)
+    recursive pure function integrate_matrix(self, a, b, extrapolate) result(vals)
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! fitted multichannel spline
         real(dp), intent(in) :: a !! integration starting point
         real(dp), intent(in) :: b !! integration ending point
@@ -654,7 +662,7 @@ contains
         end do
     end function integrate_matrix
 
-    pure function get_matrix_coefficients(self) result(c)
+    recursive pure function get_matrix_coefficients(self) result(c)
         class(piecewise_cubic_array_interpolator), intent(in) :: self !! fitted multichannel spline
         real(dp), allocatable :: c(:,:,:) !! ascending powers, intervals, channels
         integer :: j, n, m
@@ -671,7 +679,7 @@ contains
         end do
     end function get_matrix_coefficients
 
-    pure logical function valid_cubic_boundary(bc) result(ok)
+    recursive pure logical function valid_cubic_boundary(bc) result(ok)
         character(len=*), intent(in) :: bc !! normalized cubic boundary-condition name
         select case (bc)
         case ('not-a-knot','natural','clamped','first','second','periodic')
@@ -681,12 +689,14 @@ contains
         end select
     end function valid_cubic_boundary
 
-    subroutine solve_cubic_tridiagonal(lower, diag, upper, rhs, sol, status)
-        real(dp), intent(in) :: lower(:) !! subdiagonal coefficients; lower(1) unused
-        real(dp), intent(in) :: diag(:) !! diagonal coefficients
-        real(dp), intent(in) :: upper(:) !! superdiagonal coefficients; upper(n) unused
-        real(dp), intent(in) :: rhs(:) !! right-hand side
-        real(dp), intent(out) :: sol(:) !! tridiagonal linear-system solution
+    recursive subroutine solve_cubic_tridiagonal(lower, diag, upper, rhs, sol, status)
+        !! n = size(diag) >= 1; all coefficient, right-hand-side and solution vectors have n entries.
+        !! The first lower and last upper entries are padding for the unused corners.
+        real(dp), intent(in) :: lower(:) !! shape (n); lower diagonal with leading padding
+        real(dp), intent(in) :: diag(:) !! shape (n); main diagonal
+        real(dp), intent(in) :: upper(:) !! shape (n); upper diagonal with trailing padding
+        real(dp), intent(in) :: rhs(:) !! shape (n); right-hand side
+        real(dp), intent(out) :: sol(:) !! shape (n); solution on success
         integer, intent(out) :: status !! zero on successful finite solve
         real(dp), allocatable :: b(:), v(:)
         real(dp) :: factor
@@ -715,10 +725,11 @@ contains
         status = interpolate_status_success
     end subroutine solve_cubic_tridiagonal
 
-    subroutine periodic_cubic_slopes(h, delta, slopes, status)
-        real(dp), intent(in) :: h(:) !! validated positive interval widths
-        real(dp), intent(in) :: delta(:) !! validated interval secants with periodic endpoint values
-        real(dp), intent(out) :: slopes(:) !! resulting first derivative at every knot
+    recursive subroutine periodic_cubic_slopes(h, delta, slopes, status)
+        !! m = size(h) >= 1; n = m+1. Secants have m entries and endpoint values agree.
+        real(dp), intent(in) :: h(:) !! shape (m); positive interval widths
+        real(dp), intent(in) :: delta(:) !! shape (m); interval secants
+        real(dp), intent(out) :: slopes(:) !! shape (n); periodic first derivatives at all knots
         integer, intent(out) :: status !! zero for valid periodic spline
         real(dp), allocatable :: lower(:), diag(:), upper(:), rhs(:), &
             work_diag(:), u(:), v(:), moment(:), all_moments(:)
@@ -783,10 +794,11 @@ contains
         status = interpolate_status_success
     end subroutine periodic_cubic_slopes
 
-    function cubic_hermite_spline(x, y, dydx, status, extrapolate) result(poly)
-        real(dp), intent(in) :: x(:) !! strictly increasing finite knot coordinates, length >= 2
-        real(dp), intent(in) :: y(:) !! finite ordinates at the knots
-        real(dp), intent(in) :: dydx(:) !! caller-provided first derivatives at the knots
+    recursive function cubic_hermite_spline(x, y, dydx, status, extrapolate) result(poly)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
+        real(dp), intent(in) :: dydx(:) !! shape (n); finite first derivatives at the knots
         integer, intent(out), optional :: status !! 0 on success, 1 on invalid input
         logical, intent(in), optional :: extrapolate !! extrapolate beyond knot range, default true
         type(piecewise_cubic_interpolator) :: poly
@@ -808,9 +820,10 @@ contains
         if (present(status)) status = code
     end function cubic_hermite_spline
 
-    function pchip_interpolator(x, y, status, extrapolate) result(poly)
-        real(dp), intent(in) :: x(:) !! strictly increasing finite knot coordinates, length >= 2
-        real(dp), intent(in) :: y(:) !! finite sample ordinates, same length as x
+    recursive function pchip_interpolator(x, y, status, extrapolate) result(poly)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
         integer, intent(out), optional :: status !! 0 on success, 1 on invalid input
         logical, intent(in), optional :: extrapolate !! extrapolate outside knots, default true
         type(piecewise_cubic_interpolator) :: poly
@@ -846,9 +859,10 @@ contains
         if (present(status)) status = code
     end function pchip_interpolator
 
-    function akima1d_interpolator(x, y, method, status, extrapolate) result(poly)
-        real(dp), intent(in) :: x(:) !! strictly increasing finite knot coordinates, length >= 2
-        real(dp), intent(in) :: y(:) !! finite sample ordinates at each knot
+    recursive function akima1d_interpolator(x, y, method, status, extrapolate) result(poly)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
         character(len=*), intent(in), optional :: method !! 'akima' (default) or 'makima'
         integer, intent(out), optional :: status !! 0 on success, 1 on invalid input
         logical, intent(in), optional :: extrapolate !! extrapolate outside knots, default false
@@ -921,11 +935,12 @@ contains
         if (present(status)) status = code
     end function akima1d_interpolator
 
-    subroutine validate_samples(x, y, h, delta, status)
-        real(dp), intent(in) :: x(:) !! candidate ordered abscissas
-        real(dp), intent(in) :: y(:) !! candidate ordinate samples
-        real(dp), allocatable, intent(out) :: h(:) !! positive interval widths on success
-        real(dp), allocatable, intent(out) :: delta(:) !! secant slopes on success
+    recursive subroutine validate_samples(x, y, h, delta, status)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
+        real(dp), allocatable, intent(out) :: h(:) !! shape (n-1); interval widths on success
+        real(dp), allocatable, intent(out) :: delta(:) !! shape (n-1); secant slopes on success
         integer, intent(out) :: status !! 0 for valid finite data
         integer :: n, i
 
@@ -944,7 +959,7 @@ contains
         status = interpolate_status_success
     end subroutine validate_samples
 
-    pure function pchip_end_slope(h1, h2, s1, s2) result(d)
+    recursive pure function pchip_end_slope(h1, h2, s1, s2) result(d)
         real(dp), intent(in) :: h1 !! adjacent interval width at endpoint
         real(dp), intent(in) :: h2 !! next interior interval width
         real(dp), intent(in) :: s1 !! adjacent secant slope
@@ -959,13 +974,14 @@ contains
         end if
     end function pchip_end_slope
 
-    subroutine make_piecewise(poly, x, y, h, delta, slopes, status)
+    recursive subroutine make_piecewise(poly, x, y, h, delta, slopes, status)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
         type(piecewise_cubic_interpolator), intent(inout) :: poly !! newly fitted result
-        real(dp), intent(in) :: x(:) !! validated strictly increasing knot positions
-        real(dp), intent(in) :: y(:) !! validated ordinates
-        real(dp), intent(in) :: h(:) !! interval widths
-        real(dp), intent(in) :: delta(:) !! secant slopes
-        real(dp), intent(in) :: slopes(:) !! interpolated first derivatives
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
+        real(dp), intent(in) :: h(:) !! shape (n-1); interval widths
+        real(dp), intent(in) :: delta(:) !! shape (n-1); secant slopes
+        real(dp), intent(in) :: slopes(:) !! shape (n); validated first derivatives
         integer, intent(out) :: status !! 0 on success, else invalid numerical values
         integer :: j, n
 
@@ -990,15 +1006,16 @@ contains
         status = interpolate_status_success
     end subroutine make_piecewise
 
-    pure function primitive_segment(c, t) result(val)
+    recursive pure function primitive_segment(c, t) result(val)
         real(dp), intent(in) :: c(4) !! Hermite polynomial coefficients in ascending order
         real(dp), intent(in) :: t !! coordinate relative to left knot
         real(dp) :: val
         val = t*(c(1) + t*(c(2)/2.0_dp + t*(c(3)/3.0_dp + t*c(4)/4.0_dp)))
     end function primitive_segment
 
-    pure integer function locate_interval(x, z) result(j)
-        real(dp), intent(in) :: x(:) !! increasing fitted knot positions
+    recursive pure integer function locate_interval(x, z) result(j)
+        !! n = size(x) >= 2; knots are strictly increasing.
+        real(dp), intent(in) :: x(:) !! shape (n); interpolation knots
         real(dp), intent(in) :: z !! finite query point
         integer :: lo, hi, mid
 
@@ -1022,7 +1039,7 @@ contains
         j = lo
     end function locate_interval
 
-    pure function evaluate_scalar(self, z, extrapolate) result(val)
+    recursive pure function evaluate_scalar(self, z, extrapolate) result(val)
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: z !! coordinate at which to evaluate the cubic
         logical, intent(in), optional :: extrapolate !! override the fitted extension policy
@@ -1031,9 +1048,11 @@ contains
         val = self%derivative_scalar(z, 0, extrapolate)
     end function evaluate_scalar
 
-    pure function evaluate_array(self, z, extrapolate) result(vals)
+    recursive pure function evaluate_array(self, z, extrapolate) result(vals)
+        !! q = size(z) >= 0; empty query arrays are permitted.
+        !! Matrix evaluation returns (q,m), where m is the fitted channel count.
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: z(:) !! vector of query coordinates
+        real(dp), intent(in) :: z(:) !! shape (q); query coordinates
         logical, intent(in), optional :: extrapolate !! override extension policy
         real(dp) :: vals(size(z))
         integer :: i
@@ -1043,7 +1062,7 @@ contains
         end do
     end function evaluate_array
 
-    pure function derivative_scalar(self, z, order, extrapolate) result(val)
+    recursive pure function derivative_scalar(self, z, order, extrapolate) result(val)
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: z !! coordinate at which to evaluate a derivative
         integer, intent(in), optional :: order !! nonnegative derivative order, default 1
@@ -1082,9 +1101,11 @@ contains
         end select
     end function derivative_scalar
 
-    pure function derivative_array(self, z, order, extrapolate) result(vals)
+    recursive pure function derivative_array(self, z, order, extrapolate) result(vals)
+        !! q = size(z) >= 0; empty query arrays are permitted.
+        !! Matrix evaluation returns (q,m), where m is the fitted channel count.
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
-        real(dp), intent(in) :: z(:) !! coordinates at which to evaluate derivatives
+        real(dp), intent(in) :: z(:) !! shape (q); query coordinates
         integer, intent(in), optional :: order !! nonnegative derivative order, default 1
         logical, intent(in), optional :: extrapolate !! override extension policy
         real(dp) :: vals(size(z))
@@ -1095,7 +1116,7 @@ contains
         end do
     end function derivative_array
 
-    pure function integrate_piecewise(self, a, b, extrapolate) result(val)
+    recursive pure function integrate_piecewise(self, a, b, extrapolate) result(val)
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
         real(dp), intent(in) :: a !! left integration endpoint; may exceed b
         real(dp), intent(in) :: b !! right integration endpoint
@@ -1119,7 +1140,7 @@ contains
         end if
     end function integrate_piecewise
 
-    pure function periodic_cumulative_integral(self, z) result(val)
+    recursive pure function periodic_cumulative_integral(self, z) result(val)
         class(piecewise_cubic_interpolator), intent(in) :: self !! periodic fitted interpolator
         real(dp), intent(in) :: z !! finite integration endpoint, possibly outside base period
         real(dp) :: val, period, r, cycles
@@ -1132,7 +1153,7 @@ contains
         val = cycles*self%area(n)+cumulative_integral(self,self%x(1)+r)
     end function periodic_cumulative_integral
 
-    pure function cumulative_integral(self, z) result(val)
+    recursive pure function cumulative_integral(self, z) result(val)
         class(piecewise_cubic_interpolator), intent(in) :: self !! valid interpolator
         real(dp), intent(in) :: z !! finite position; extrapolation allowed
         real(dp) :: val
@@ -1142,12 +1163,12 @@ contains
         val = self%area(j) + primitive_segment(self%c(:,j), z-self%x(j))
     end function cumulative_integral
 
-    pure logical function valid_piecewise(self) result(ok)
+    recursive pure logical function valid_piecewise(self) result(ok)
         class(piecewise_cubic_interpolator), intent(in) :: self !! potentially uninitialized object
         ok = allocated(self%x) .and. allocated(self%c) .and. allocated(self%area)
     end function valid_piecewise
 
-    pure function get_piecewise_knots(self) result(x)
+    recursive pure function get_piecewise_knots(self) result(x)
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
         real(dp), allocatable :: x(:)
         if (allocated(self%x)) then
@@ -1157,7 +1178,7 @@ contains
         end if
     end function get_piecewise_knots
 
-    pure function get_piecewise_coefficients(self) result(c)
+    recursive pure function get_piecewise_coefficients(self) result(c)
         class(piecewise_cubic_interpolator), intent(in) :: self !! fitted interpolator
         real(dp), allocatable :: c(:,:)
         ! In contrast to scipy.interpolate.PPoly.c, this array is ascending
@@ -1169,9 +1190,10 @@ contains
         end if
     end function get_piecewise_coefficients
 
-    function pchip_interpolate_scalar(x, y, z, order, status, extrapolate) result(val)
-        real(dp), intent(in) :: x(:) !! strictly increasing interpolation knots
-        real(dp), intent(in) :: y(:) !! sampled ordinates
+    recursive function pchip_interpolate_scalar(x, y, z, order, status, extrapolate) result(val)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
         real(dp), intent(in) :: z !! query coordinate
         integer, intent(in), optional :: order !! derivative order, default zero
         integer, intent(out), optional :: status !! fitting status, zero on success
@@ -1187,10 +1209,12 @@ contains
         if (present(status)) status = code
     end function pchip_interpolate_scalar
 
-    function pchip_interpolate_array(x, y, z, order, status, extrapolate) result(vals)
-        real(dp), intent(in) :: x(:) !! strictly increasing interpolation knots
-        real(dp), intent(in) :: y(:) !! sampled ordinates
-        real(dp), intent(in) :: z(:) !! vector of query coordinates
+    recursive function pchip_interpolate_array(x, y, z, order, status, extrapolate) result(vals)
+        !! n = size(x) >= 2; x is finite and strictly increasing; y has one value per knot.
+        !! q = size(z) >= 0; the result has q entries.
+        real(dp), intent(in) :: x(:) !! shape (n); finite increasing knot coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite sample ordinates
+        real(dp), intent(in) :: z(:) !! shape (q); query coordinates
         integer, intent(in), optional :: order !! derivative order, default zero
         integer, intent(out), optional :: status !! fitting status, zero on success
         logical, intent(in), optional :: extrapolate !! default true

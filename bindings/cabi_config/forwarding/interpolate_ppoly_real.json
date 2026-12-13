@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_piecewise.f90",
+  "native_module": "scifort_interpolate_piecewise",
+  "module": "scifort_interpolate_ppoly_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_scalar",
+      "target": "ppoly",
+      "description": "Forward native ppoly_scalar_coeffs.",
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "c": "finite segment coefficients",
+        "x": "monotone breakpoints, permitting repeated interior knots",
+        "extrapolate": "allow out-of-range evaluation (default true)",
+        "periodic": "periodically extend outside the interval (default false)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "ppoly_scalar_coeffs",
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_channel",
+      "target": "ppoly",
+      "description": "Forward native ppoly_channel_coeffs.",
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "c": "finite segment coefficients by channel",
+        "x": "monotone breakpoints, permitting repeated interior knots",
+        "extrapolate": "extrapolate outside original knot span",
+        "periodic": "map out-of-range queries into the original period",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "ppoly_channel_coeffs",
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native pp_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "knots",
+      "target": "knots",
+      "description": "Forward native pp_knots.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "coefficients",
+      "target": "coefficients",
+      "description": "Forward native pp_coefficients.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "used_values3": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "channels",
+      "target": "channels",
+      "description": "Forward native pp_channels.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "polynomial object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "value",
+      "target": "value",
+      "description": "Forward native pp_value.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "one-channel polynomial",
+        "t": "query coordinate",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "values_single_channel",
+      "target": "values",
+      "description": "Forward native pp_values.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "one-channel polynomial",
+        "t": "query coordinates",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "integrate",
+      "target": "integrate",
+      "description": "Forward native pp_integrate.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source polynomial",
+        "a": "lower integration limit",
+        "b": "upper integration limit",
+        "extrapolate": "override nonperiodic extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "integral",
+      "target": "integral",
+      "description": "Forward native pp_integral.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "single-channel source polynomial",
+        "a": "first integration bound",
+        "b": "second integration bound",
+        "extrapolate": "override extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "derivative",
+      "target": "derivative",
+      "description": "Forward native pp_derivative.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "source polynomial",
+        "nu": "differentiation order (default one; negative integrates)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "antiderivative",
+      "target": "antiderivative",
+      "description": "Forward native pp_antiderivative.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "source polynomial",
+        "nu": "integration order (default one; negative differentiates)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "evaluate_scalar",
+      "target": "evaluate",
+      "description": "Forward native pp_evaluate_scalar.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "t": "evaluation location",
+        "nu": "derivative order (default zero)",
+        "extrapolate": "override nonperiodic extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "specific": "pp_evaluate_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "evaluate_array",
+      "target": "evaluate",
+      "description": "Forward native pp_evaluate_array.",
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "t": "query coordinates",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "specific": "pp_evaluate_array",
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "extend_scalar",
+      "target": "extend",
+      "description": "Forward native pp_extend_scalar.",
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "polynomial to extend in place",
+        "c": "coefficients of new intervals",
+        "x": "new interval endpoints, excluding the shared source boundary",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "specific": "pp_extend_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "transactional"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "extend_channels",
+      "target": "extend",
+      "description": "Forward native pp_extend_channels.",
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "polynomial receiver, modified on success only",
+        "c": "coefficients of new intervals by channel",
+        "x": "new interval endpoints, excluding the shared source boundary",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "specific": "pp_extend_channels",
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "transactional"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_other_basis",
+      "target": "ppoly_from_bernstein",
+      "description": "Forward native ppoly_from_bernstein.",
+      "shapes": {},
+      "argument_docs": {
+        "bp": "source BPoly object",
+        "extrapolate": "override extrapolation policy",
+        "periodic": "override periodic extension",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "bp": {
+          "type": "bpoly_real",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "bp": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "solve_native",
+      "target": "solve",
+      "description": "Forward native pp_solve.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "piecewise real polynomial",
+        "y": "solve p(x)=y; default zero",
+        "discontinuity": "include jumps crossing y; default true",
+        "extrapolate": "extend first/last pieces; default source setting",
+        "channel": "selected output channel (1-based, default 1)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "omit_optional": {
+        "root_solver": "Select the native real-root backend; custom allocated-result callbacks require a separate transport."
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "roots_native",
+      "target": "roots",
+      "description": "Forward native pp_roots.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "real piecewise polynomial",
+        "discontinuity": "include jump sign changes, default true",
+        "extrapolate": "endpoint extrapolation override",
+        "channel": "selected output channel (default first)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "omit_optional": {
+        "root_solver": "Select the native real-root backend; custom allocated-result callbacks require a separate transport."
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "native_real_roots",
+      "target": "piecewise_native_real_roots",
+      "description": "Forward native piecewise_native_real_roots.",
+      "shapes": {
+        "coeff": [
+          "n_coeff1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "descending polynomial coefficients",
+        "lower": "finite inclusive minimum local coordinate",
+        "upper": "finite inclusive maximum local coordinate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_ppoly_real_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

@@ -241,6 +241,9 @@ Never trade away correctness or provenance merely to add more functions.
   bridges also opt into the prototype.
   Reviewed pole-placement, partial-fraction/root-grouping, peak measurement and
   waveform/periodic-signal bridges also opt into the prototype.
+  Reviewed cubic and real/complex power-/Bernstein-basis polynomial ownership,
+  construction, evaluation, calculus, conversion, extension and native-root
+  bridge procedures also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

@@ -1,0 +1,696 @@
+{
+  "generated_symbol_count": 9,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_method",
+        "method",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "character_inputs": {
+        "method": {
+          "akima": 0,
+          "makima": 1
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy",
+          "type": "interpolate_cubic_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "method": "has_method"
+      },
+      "procedure": "akima",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_akima"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "dydx",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_dydx1"
+      ],
+      "dimensions": {
+        "n_dydx1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy",
+          "type": "interpolate_cubic_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "hermite",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dydx1": {
+            "argument": "dydx",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dydx1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dydx": [
+          "n_dydx1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_hermite"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy",
+          "type": "interpolate_cubic_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "pchip",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_pchip"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "has_order",
+        "order",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_z1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_z1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "order": "has_order"
+      },
+      "procedure": "pchip_interpolate_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_z1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_z1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_pchip_interpolate_array"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "has_order",
+        "order",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "order": "has_order"
+      },
+      "procedure": "pchip_interpolate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_pchip_interpolate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "spline",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        },
+        "spline": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "ppoly_from_cubic_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_ppoly_from_cubic_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "spline",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        },
+        "spline": {
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy",
+          "type": "interpolate_cubic_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "ppoly_from_cubic_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_ppoly_from_cubic_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_bc_type",
+        "bc_type",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_bc_left",
+        "bc_left",
+        "has_bc_right",
+        "bc_right",
+        "has_left_values",
+        "left_values",
+        "has_right_values",
+        "right_values",
+        "destination"
+      ],
+      "character_inputs": {
+        "bc_left": {
+          "clamped": 2,
+          "first": 4,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3,
+          "second": 5
+        },
+        "bc_right": {
+          "clamped": 2,
+          "first": 4,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3,
+          "second": 5
+        },
+        "bc_type": {
+          "clamped": 2,
+          "first": 4,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3,
+          "second": 5
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_left_values1",
+        "n_right_values1"
+      ],
+      "dimensions": {
+        "n_left_values1": 0,
+        "n_right_values1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy",
+          "type": "interpolate_cubic_channels"
+        }
+      },
+      "optional_arrays": {
+        "left_values": "has_left_values",
+        "right_values": "has_right_values"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bc_left": "has_bc_left",
+        "bc_right": "has_bc_right",
+        "bc_type": "has_bc_type",
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "spline_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_left_values1": {
+            "argument": "left_values",
+            "axis": 1
+          },
+          "n_right_values1": {
+            "argument": "right_values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_left_values1": 0,
+          "n_right_values1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left_values": [
+          "n_left_values1"
+        ],
+        "right_values": [
+          "n_right_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_spline_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_bc_type",
+        "bc_type",
+        "status",
+        "has_extrapolate",
+        "extrapolate",
+        "has_bc_left",
+        "bc_left",
+        "has_bc_right",
+        "bc_right",
+        "has_left_value",
+        "left_value",
+        "has_right_value",
+        "right_value",
+        "destination"
+      ],
+      "character_inputs": {
+        "bc_left": {
+          "clamped": 2,
+          "first": 4,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3,
+          "second": 5
+        },
+        "bc_right": {
+          "clamped": 2,
+          "first": 4,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3,
+          "second": 5
+        },
+        "bc_type": {
+          "clamped": 2,
+          "first": 4,
+          "natural": 1,
+          "not-a-knot": 0,
+          "periodic": 3,
+          "second": 5
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy",
+          "type": "interpolate_cubic_scalar"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bc_left": "has_bc_left",
+        "bc_right": "has_bc_right",
+        "bc_type": "has_bc_type",
+        "extrapolate": "has_extrapolate",
+        "left_value": "has_left_value",
+        "right_value": "has_right_value"
+      },
+      "procedure": "spline_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_cubic_spline_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 9,
+  "source": "src/c_api/generated/interpolate_cubic_bridge.f90",
+  "source_sha256": "1b5f0002d4724b34fb11aad519229e8d9873033f551ddd102c9058a424f1c630"
+}

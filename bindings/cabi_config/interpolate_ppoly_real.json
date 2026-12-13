@@ -1,0 +1,896 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_ppoly_real_bridge.f90",
+  "module": "scifort_interpolate_ppoly_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_ppoly_real",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_PPOLY_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_scalar": {
+      "symbol": "scifort_interpolate_ppoly_real_from_scalar",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native ppoly_scalar_coeffs.",
+      "argument_docs": {
+        "c": "finite segment coefficients",
+        "x": "monotone breakpoints, permitting repeated interior knots",
+        "extrapolate": "allow out-of-range evaluation (default true)",
+        "periodic": "periodically extend outside the interval (default false)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present",
+        "has_periodic": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_channel": {
+      "symbol": "scifort_interpolate_ppoly_real_from_channel",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c3",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native ppoly_channel_coeffs.",
+      "argument_docs": {
+        "c": "finite segment coefficients by channel",
+        "x": "monotone breakpoints, permitting repeated interior knots",
+        "extrapolate": "extrapolate outside original knot span",
+        "periodic": "map out-of-range queries into the original period",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present",
+        "has_periodic": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_ppoly_real_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_valid.",
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_ppoly_real_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_knots.",
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_ppoly_real_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_coefficients.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "used_values3": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_ppoly_real_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_channels.",
+      "argument_docs": {
+        "self": "polynomial object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "value": {
+      "symbol": "scifort_interpolate_ppoly_real_value",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_value.",
+      "argument_docs": {
+        "self": "one-channel polynomial",
+        "t": "query coordinate",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "values_single_channel": {
+      "symbol": "scifort_interpolate_ppoly_real_values_single_channel",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_values.",
+      "argument_docs": {
+        "self": "one-channel polynomial",
+        "t": "query coordinates",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "integrate": {
+      "symbol": "scifort_interpolate_ppoly_real_integrate",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_integrate.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "a": "lower integration limit",
+        "b": "upper integration limit",
+        "extrapolate": "override nonperiodic extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "integral": {
+      "symbol": "scifort_interpolate_ppoly_real_integral",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_integral.",
+      "argument_docs": {
+        "self": "single-channel source polynomial",
+        "a": "first integration bound",
+        "b": "second integration bound",
+        "extrapolate": "override extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "derivative": {
+      "symbol": "scifort_interpolate_ppoly_real_derivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_derivative.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "nu": "differentiation order (default one; negative integrates)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        },
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "antiderivative": {
+      "symbol": "scifort_interpolate_ppoly_real_antiderivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_antiderivative.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "nu": "integration order (default one; negative differentiates)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        },
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_ppoly_real_evaluate_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_evaluate_scalar.",
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "t": "evaluation location",
+        "nu": "derivative order (default zero)",
+        "extrapolate": "override nonperiodic extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_array": {
+      "symbol": "scifort_interpolate_ppoly_real_evaluate_array",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_evaluate_array.",
+      "argument_docs": {
+        "self": "power-basis polynomial",
+        "t": "query coordinates",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "extend_scalar": {
+      "symbol": "scifort_interpolate_ppoly_real_extend_scalar",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_extend_scalar.",
+      "argument_docs": {
+        "self": "polynomial to extend in place",
+        "c": "coefficients of new intervals",
+        "x": "new interval endpoints, excluding the shared source boundary",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      }
+    },
+    "extend_channels": {
+      "symbol": "scifort_interpolate_ppoly_real_extend_channels",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c3",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_extend_channels.",
+      "argument_docs": {
+        "self": "polynomial receiver, modified on success only",
+        "c": "coefficients of new intervals by channel",
+        "x": "new interval endpoints, excluding the shared source boundary",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      }
+    },
+    "from_other_basis": {
+      "symbol": "scifort_interpolate_ppoly_real_from_other_basis",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native ppoly_from_bernstein.",
+      "argument_docs": {
+        "bp": "source BPoly object",
+        "extrapolate": "override extrapolation policy",
+        "periodic": "override periodic extension",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present",
+        "has_periodic": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "bp": {
+          "type": "interpolate_bpoly_real",
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy"
+        },
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "solve_native": {
+      "symbol": "scifort_interpolate_ppoly_real_solve_native",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_solve.",
+      "argument_docs": {
+        "self": "piecewise real polynomial",
+        "y": "solve p(x)=y; default zero",
+        "discontinuity": "include jumps crossing y; default true",
+        "extrapolate": "extend first/last pieces; default source setting",
+        "channel": "selected output channel (1-based, default 1)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_y": "zero absent; one present",
+        "has_discontinuity": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_channel": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "y": "has_y",
+        "discontinuity": "has_discontinuity",
+        "extrapolate": "has_extrapolate",
+        "channel": "has_channel"
+      },
+      "logical_inputs": {
+        "discontinuity": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "roots_native": {
+      "symbol": "scifort_interpolate_ppoly_real_roots_native",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native pp_roots.",
+      "argument_docs": {
+        "self": "real piecewise polynomial",
+        "discontinuity": "include jump sign changes, default true",
+        "extrapolate": "endpoint extrapolation override",
+        "channel": "selected output channel (default first)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_discontinuity": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_channel": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "discontinuity": "has_discontinuity",
+        "extrapolate": "has_extrapolate",
+        "channel": "has_channel"
+      },
+      "logical_inputs": {
+        "discontinuity": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "native_real_roots": {
+      "symbol": "scifort_interpolate_ppoly_real_native_real_roots",
+      "dimensions": [
+        {
+          "name": "n_coeff1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coeff": [
+          "n_coeff1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native piecewise_native_real_roots.",
+      "argument_docs": {
+        "coeff": "descending polynomial coefficients",
+        "lower": "finite inclusive minimum local coordinate",
+        "upper": "finite inclusive maximum local coordinate",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_c1": "explicit buffer extent",
+    "n_c2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_c3": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_values3": "explicit buffer extent",
+    "n_t1": "explicit buffer extent",
+    "n_coeff1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_ppoly_real_generated.f90",
+    "header": "include/scifort_generated_interpolate_ppoly_real.h",
+    "coverage": "bindings/cabi_config/interpolate_ppoly_real_coverage.json",
+    "shape_documentation": "docs/interpolate_ppoly_real_shapes.md"
+  }
+}

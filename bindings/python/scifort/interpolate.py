@@ -164,6 +164,31 @@ class Interpolation:
         """
         return RBFInterpolator(self._groups, y, d, **options)
 
+    def cubic_spline(self,x,y,**options):
+        return CubicInterpolator(self._groups,'spline',x,y,**options)
+
+    def pchip_interpolator(self,x,y,**options):
+        return CubicInterpolator(self._groups,'pchip',x,y,**options)
+
+    def akima1d_interpolator(self,x,y,**options):
+        return CubicInterpolator(self._groups,'akima',x,y,**options)
+
+    def cubic_hermite_spline(self,x,y,dydx,**options):
+        return CubicInterpolator(self._groups,'hermite',x,y,dydx=dydx,**options)
+
+    def pchip_interpolate(self,x,y,z,*,order=None,extrapolate=None):
+        z=_real(z)
+        values=_checked(self._groups['interpolate_cubic'].pchip_interpolate_array(
+            x,y,z.ravel(order='F'),order=order,extrapolate=extrapolate))['values']
+        return values.reshape(z.shape,order='F')
+
+    def ppoly(self,c,x,**options):return PPoly(self._groups,c,x,**options)
+
+    def bpoly(self,c,x,**options):return BPoly(self._groups,c,x,**options)
+
+    def bpoly_from_derivatives(self,x,derivatives,**options):
+        return from_derivatives(self._groups,x,derivatives,**options)
+
     def nearest_nd_interpolator(self, points, values, **options):
         return NearestNDInterpolator(self._groups,points,values,**options)
 
@@ -195,3 +220,7 @@ class Interpolation:
             warnings.warn('cubic interpolation gradient estimation did not converge',
                           RuntimeWarning,stacklevel=2)
         return result['values'].reshape(batch+shape,order='F')
+
+
+from ._piecewise import POLYNOMIAL_GROUPS, PPoly, BPoly, CubicInterpolator, from_derivatives
+INTERPOLATE_GROUPS += POLYNOMIAL_GROUPS

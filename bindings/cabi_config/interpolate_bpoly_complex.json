@@ -1,0 +1,754 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_bpoly_complex_bridge.f90",
+  "module": "scifort_interpolate_bpoly_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_bpoly_complex",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_BPOLY_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_scalar": {
+      "symbol": "scifort_interpolate_bpoly_complex_from_scalar",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbpoly_scalar_coeffs.",
+      "argument_docs": {
+        "c": "finite segment coefficients",
+        "x": "monotone breakpoints, permitting repeated interior knots",
+        "extrapolate": "allow extrapolation (default true)",
+        "periodic": "periodic extension (default false)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present",
+        "has_periodic": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_channel": {
+      "symbol": "scifort_interpolate_bpoly_complex_from_channel",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c3",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbpoly_channel_coeffs.",
+      "argument_docs": {
+        "c": "finite segment coefficients by channel",
+        "x": "monotone breakpoints, permitting repeated interior knots",
+        "extrapolate": "allow extrapolation (default true)",
+        "periodic": "periodic extension (default false)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present",
+        "has_periodic": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_bpoly_complex_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_valid.",
+      "argument_docs": {
+        "self": "complex BPoly object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_bpoly_complex_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_knots.",
+      "argument_docs": {
+        "self": "complex BPoly object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_bpoly_complex_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_coefficients.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "used_values3": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_bpoly_complex_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_channels.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "value": {
+      "symbol": "scifort_interpolate_bpoly_complex_value",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_value.",
+      "argument_docs": {
+        "self": "single-channel polynomial",
+        "t": "real query coordinate",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "values_single_channel": {
+      "symbol": "scifort_interpolate_bpoly_complex_values_single_channel",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_values.",
+      "argument_docs": {
+        "self": "single-channel polynomial",
+        "t": "query coordinates",
+        "nu": "derivative order",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "integrate": {
+      "symbol": "scifort_interpolate_bpoly_complex_integrate",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_integrate.",
+      "argument_docs": {
+        "self": "complex polynomial",
+        "a": "first integration bound",
+        "b": "second integration bound",
+        "extrapolate": "override extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "integral": {
+      "symbol": "scifort_interpolate_bpoly_complex_integral",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_integral.",
+      "argument_docs": {
+        "self": "single-channel complex polynomial",
+        "a": "first integration bound",
+        "b": "second integration bound",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "derivative": {
+      "symbol": "scifort_interpolate_bpoly_complex_derivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_derivative.",
+      "argument_docs": {
+        "self": "complex Bernstein polynomial",
+        "nu": "order (default one; negative integrates)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "antiderivative": {
+      "symbol": "scifort_interpolate_bpoly_complex_antiderivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_antiderivative.",
+      "argument_docs": {
+        "self": "complex Bernstein polynomial",
+        "nu": "order (default one; negative differentiates)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "nu": "has_nu"
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_bpoly_complex_evaluate_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_evaluate_scalar.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "t": "real evaluation coordinate",
+        "nu": "derivative order, default zero",
+        "extrapolate": "override nonperiodic extrapolation",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_array": {
+      "symbol": "scifort_interpolate_bpoly_complex_evaluate_array",
+      "dimensions": [
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_evaluate_array.",
+      "argument_docs": {
+        "self": "source polynomial",
+        "t": "query coordinates",
+        "nu": "derivative order, default zero",
+        "extrapolate": "extrapolation override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_nu": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "nu": "has_nu",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "extend_scalar": {
+      "symbol": "scifort_interpolate_bpoly_complex_extend_scalar",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_extend_scalar.",
+      "argument_docs": {
+        "self": "polynomial to extend in place",
+        "c": "coefficients of new intervals",
+        "x": "new interval endpoints, excluding the shared source boundary",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      }
+    },
+    "extend_channels": {
+      "symbol": "scifort_interpolate_bpoly_complex_extend_channels",
+      "dimensions": [
+        {
+          "name": "n_c1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c2",
+          "minimum": 0
+        },
+        {
+          "name": "n_c3",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native cbp_extend_channels.",
+      "argument_docs": {
+        "self": "polynomial receiver, modified on success only",
+        "c": "coefficients of new intervals by channel",
+        "x": "new interval endpoints, excluding the shared source boundary",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      }
+    },
+    "from_other_basis": {
+      "symbol": "scifort_interpolate_bpoly_complex_from_other_basis",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native complex_bpoly_from_power.",
+      "argument_docs": {
+        "pp": "complex power-basis polynomial",
+        "extrapolate": "override extrapolation policy",
+        "periodic": "override periodic extension",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_extrapolate": "zero absent; one present",
+        "has_periodic": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "pp": {
+          "type": "interpolate_ppoly_complex",
+          "release_symbol": "scifort_interpolate_ppoly_complex_destroy"
+        },
+        "destination": {
+          "type": "interpolate_bpoly_complex",
+          "release_symbol": "scifort_interpolate_bpoly_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_c1": "explicit buffer extent",
+    "n_c2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_c3": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_values3": "explicit buffer extent",
+    "n_t1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_bpoly_complex_generated.f90",
+    "header": "include/scifort_generated_interpolate_bpoly_complex.h",
+    "coverage": "bindings/cabi_config/interpolate_bpoly_complex_coverage.json",
+    "shape_documentation": "docs/interpolate_bpoly_complex_shapes.md"
+  }
+}

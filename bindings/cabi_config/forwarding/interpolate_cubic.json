@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate.f90",
+  "native_module": "scifort_interpolate",
+  "module": "scifort_interpolate_cubic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "spline_scalar",
+      "target": "cubic_spline",
+      "description": "Forward native cubic_spline_1d.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "bc_type": "both endpoints: not-a-knot (default), natural, clamped, periodic",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "override extrapolation policy; periodic is default for periodic splines",
+        "bc_left": "override left boundary: not-a-knot, natural, clamped, first, second",
+        "bc_right": "override right boundary condition",
+        "left_value": "left derivative value for first, second, or clamped (default 0)",
+        "right_value": "right derivative value for first, second, or clamped (default 0)",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "cubic_spline_1d",
+      "owned_result": {
+        "argument": "destination",
+        "type": "cubic_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "spline_channels",
+      "target": "cubic_spline",
+      "description": "Forward native cubic_spline_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "left_values": [
+          "n_left_values1"
+        ],
+        "right_values": [
+          "n_right_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite observations by channel",
+        "bc_type": "shared endpoint condition name, default not-a-knot",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "shared extrapolation setting, periodic default when periodic",
+        "bc_left": "override shared left boundary condition",
+        "bc_right": "override shared right boundary condition",
+        "left_values": "optional left endpoint derivative values",
+        "right_values": "optional right endpoint derivative values",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "cubic_spline_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "cubic_channels",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "pchip",
+      "target": "pchip_interpolator",
+      "description": "Forward native pchip_interpolator.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate outside knots, default true",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "cubic_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "akima",
+      "target": "akima1d_interpolator",
+      "description": "Forward native akima1d_interpolator.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "method": "'akima' (default) or 'makima'",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate outside knots, default false",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "cubic_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "hermite",
+      "target": "cubic_hermite_spline",
+      "description": "Forward native cubic_hermite_spline.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "dydx": [
+          "n_dydx1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "dydx": "finite first derivatives at the knots",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "extrapolate beyond knot range, default true",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "cubic_scalar",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "pchip_interpolate_scalar",
+      "target": "pchip_interpolate",
+      "description": "Forward native pchip_interpolate_scalar.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "z": "query coordinate",
+        "order": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "default true",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "pchip_interpolate_scalar",
+      "result_argument": "values"
+    },
+    {
+      "name": "pchip_interpolate_array",
+      "target": "pchip_interpolate",
+      "description": "Forward native pchip_interpolate_array.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_z1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite increasing knot coordinates",
+        "y": "finite sample ordinates",
+        "z": "query coordinates",
+        "order": "derivative order, default zero",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "extrapolate": "default true",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "pchip_interpolate_array",
+      "result_argument": "values",
+      "automatic_result": {
+        "argument": "z"
+      }
+    },
+    {
+      "name": "ppoly_from_cubic_scalar",
+      "target": "ppoly_from_cubic",
+      "description": "Forward native ppoly_from_cubic_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "spline": "original cubic interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "ppoly_from_cubic_scalar",
+      "owned_arguments": {
+        "spline": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "spline": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "ppoly_from_cubic_channels",
+      "target": "ppoly_from_cubic",
+      "description": "Forward native ppoly_from_cubic_matrix.",
+      "shapes": {},
+      "argument_docs": {
+        "spline": "multiple cubic data channels",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "ppoly_from_cubic_matrix",
+      "owned_arguments": {
+        "spline": {
+          "type": "cubic_channels",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "spline": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_cubic_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

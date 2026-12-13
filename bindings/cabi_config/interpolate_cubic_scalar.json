@@ -1,0 +1,322 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_cubic_scalar_bridge.f90",
+  "module": "scifort_interpolate_cubic_scalar_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_cubic_scalar",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_CUBIC_SCALAR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_cubic_scalar_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native valid_piecewise.",
+      "argument_docs": {
+        "self": "potentially uninitialized object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_cubic_scalar_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native get_piecewise_coefficients.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      }
+    },
+    "integrate": {
+      "symbol": "scifort_interpolate_cubic_scalar_integrate",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native integrate_piecewise.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "a": "left integration endpoint; may exceed b",
+        "b": "right integration endpoint",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_cubic_scalar_knots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native get_piecewise_knots.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_cubic_scalar_evaluate_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native evaluate_scalar.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "coordinate at which to evaluate the cubic",
+        "extrapolate": "override the fitted extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_array": {
+      "symbol": "scifort_interpolate_cubic_scalar_evaluate_array",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_z1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native evaluate_array.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "query coordinates",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "derivative_scalar": {
+      "symbol": "scifort_interpolate_cubic_scalar_derivative_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native derivative_scalar.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "coordinate at which to evaluate a derivative",
+        "order": "nonnegative derivative order, default 1",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_order": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "order": "has_order",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "derivative_array": {
+      "symbol": "scifort_interpolate_cubic_scalar_derivative_array",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_z1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native derivative_array.",
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "query coordinates",
+        "order": "nonnegative derivative order, default 1",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_order": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_scalar",
+          "release_symbol": "scifort_interpolate_cubic_scalar_destroy"
+        }
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_z1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_cubic_scalar_generated.f90",
+    "header": "include/scifort_generated_interpolate_cubic_scalar.h",
+    "coverage": "bindings/cabi_config/interpolate_cubic_scalar_coverage.json",
+    "shape_documentation": "docs/interpolate_cubic_scalar_shapes.md"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate.f90",
+  "native_module": "scifort_interpolate",
+  "module": "scifort_interpolate_cubic_scalar_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native valid_piecewise.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "potentially uninitialized object",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "coefficients",
+      "target": "coefficients",
+      "description": "Forward native get_piecewise_coefficients.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "integrate",
+      "target": "integrate",
+      "description": "Forward native integrate_piecewise.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "a": "left integration endpoint; may exceed b",
+        "b": "right integration endpoint",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "knots",
+      "target": "knots",
+      "description": "Forward native get_piecewise_knots.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "evaluate_scalar",
+      "target": "evaluate",
+      "description": "Forward native evaluate_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "coordinate at which to evaluate the cubic",
+        "extrapolate": "override the fitted extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "evaluate_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_array",
+      "target": "evaluate",
+      "description": "Forward native evaluate_array.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_z1"
+        ]
+      },
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "query coordinates",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "evaluate_array",
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "automatic_result": {
+        "argument": "z"
+      }
+    },
+    {
+      "name": "derivative_scalar",
+      "target": "derivative",
+      "description": "Forward native derivative_scalar.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "coordinate at which to evaluate a derivative",
+        "order": "nonnegative derivative order, default 1",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "derivative_scalar",
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "derivative_array",
+      "target": "derivative",
+      "description": "Forward native derivative_array.",
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_z1"
+        ]
+      },
+      "argument_docs": {
+        "self": "fitted interpolator",
+        "z": "query coordinates",
+        "order": "nonnegative derivative order, default 1",
+        "extrapolate": "override extension policy",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "derivative_array",
+      "owned_arguments": {
+        "self": {
+          "type": "cubic_scalar",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "automatic_result": {
+        "argument": "z"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_cubic_scalar_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

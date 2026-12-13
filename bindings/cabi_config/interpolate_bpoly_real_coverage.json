@@ -1,0 +1,1217 @@
+{
+  "generated_symbol_count": 19,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "has_nu",
+        "nu",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        },
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "antiderivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_antiderivative"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_nu",
+        "nu",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        },
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "nu": "has_nu"
+      },
+      "procedure": "derivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_derivative"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "t",
+        "has_nu",
+        "nu",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "nu": "has_nu"
+      },
+      "procedure": "evaluate_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_evaluate_array"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "t",
+        "has_nu",
+        "nu",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "nu": "has_nu"
+      },
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "c",
+        "x",
+        "status"
+      ],
+      "dimension_order": [
+        "n_c1",
+        "n_c2",
+        "n_c3",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_c3": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "extend_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_c3": {
+            "argument": "c",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_c3": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_extend_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "c",
+        "x",
+        "status"
+      ],
+      "dimension_order": [
+        "n_c1",
+        "n_c2",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "extend_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_extend_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "c",
+        "x",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_c1",
+        "n_c2",
+        "n_c3",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_c3": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "from_channel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_c3": {
+            "argument": "c",
+            "axis": 3
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_c3": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2",
+          "n_c3"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_from_channel"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "counts",
+        "has_extrapolate",
+        "extrapolate",
+        "status",
+        "has_orders",
+        "orders",
+        "has_order",
+        "order",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_y3",
+        "n_counts1",
+        "n_orders1"
+      ],
+      "dimensions": {
+        "n_counts1": 0,
+        "n_orders1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0,
+        "n_y3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_arrays": {
+        "orders": "has_orders"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "order": "has_order"
+      },
+      "procedure": "from_derivatives_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_counts1": {
+            "argument": "counts",
+            "axis": 1
+          },
+          "n_orders1": {
+            "argument": "orders",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          },
+          "n_y3": {
+            "argument": "y",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_counts1": 0,
+          "n_orders1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0,
+          "n_y3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "counts": [
+          "n_counts1"
+        ],
+        "orders": [
+          "n_orders1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2",
+          "n_y3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_from_derivatives_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "counts",
+        "has_extrapolate",
+        "extrapolate",
+        "status",
+        "has_orders",
+        "orders",
+        "has_order",
+        "order",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_counts1",
+        "n_orders1"
+      ],
+      "dimensions": {
+        "n_counts1": 0,
+        "n_orders1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_arrays": {
+        "orders": "has_orders"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "order": "has_order"
+      },
+      "procedure": "from_derivatives_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_counts1": {
+            "argument": "counts",
+            "axis": 1
+          },
+          "n_orders1": {
+            "argument": "orders",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_counts1": 0,
+          "n_orders1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "counts": [
+          "n_counts1"
+        ],
+        "orders": [
+          "n_orders1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_from_derivatives_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "pp",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        },
+        "pp": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "from_other_basis",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_from_other_basis"
+      ]
+    },
+    {
+      "arguments": [
+        "c",
+        "x",
+        "has_extrapolate",
+        "extrapolate",
+        "has_periodic",
+        "periodic",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_c1",
+        "n_c2",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_c2": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "periodic": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "periodic": "has_periodic"
+      },
+      "procedure": "from_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_c2": {
+            "argument": "c",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_c2": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1",
+          "n_c2"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_from_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "a",
+        "b",
+        "has_extrapolate",
+        "extrapolate",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "integral",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_integral"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "a",
+        "b",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "integrate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_integrate"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_knots"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_valid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "t",
+        "has_nu",
+        "nu",
+        "has_extrapolate",
+        "extrapolate",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "nu": "has_nu"
+      },
+      "procedure": "value",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_value"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "t",
+        "has_nu",
+        "nu",
+        "has_extrapolate",
+        "extrapolate",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_t1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_t1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_bpoly_real_destroy",
+          "type": "interpolate_bpoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate",
+        "nu": "has_nu"
+      },
+      "procedure": "values_single_channel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_t1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "t": [
+          "n_t1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_bpoly_real_values_single_channel"
+      ]
+    }
+  ],
+  "public_api_count": 19,
+  "source": "src/c_api/generated/interpolate_bpoly_real_bridge.f90",
+  "source_sha256": "bee402800733520c16305dfd7996c9daf116ed7f6835d9706d02abc374a8af60"
+}

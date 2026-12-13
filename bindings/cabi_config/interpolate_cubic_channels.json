@@ -1,0 +1,347 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_cubic_channels_bridge.f90",
+  "module": "scifort_interpolate_cubic_channels_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_cubic_channels",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_CUBIC_CHANNELS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_cubic_channels_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native valid_matrix.",
+      "argument_docs": {
+        "self": "potentially uninitialized matrix spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_cubic_channels_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native get_matrix_coefficients.",
+      "argument_docs": {
+        "self": "fitted multichannel spline",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "used_values3": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      }
+    },
+    "integrate": {
+      "symbol": "scifort_interpolate_cubic_channels_integrate",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native integrate_matrix.",
+      "argument_docs": {
+        "self": "fitted multichannel spline",
+        "a": "integration starting point",
+        "b": "integration ending point",
+        "extrapolate": "extension override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_cubic_channels_evaluate_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native evaluate_matrix_scalar.",
+      "argument_docs": {
+        "self": "fitted multichannel spline",
+        "z": "single query coordinate",
+        "extrapolate": "optional extension override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_array": {
+      "symbol": "scifort_interpolate_cubic_channels_evaluate_array",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native evaluate_matrix_array.",
+      "argument_docs": {
+        "self": "fitted multichannel spline",
+        "z": "query coordinates",
+        "extrapolate": "extension override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "derivative_scalar": {
+      "symbol": "scifort_interpolate_cubic_channels_derivative_scalar",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native derivative_matrix_scalar.",
+      "argument_docs": {
+        "self": "fitted multichannel spline",
+        "z": "query coordinate",
+        "order": "derivative order, default 1",
+        "extrapolate": "extension override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_order": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "derivative_array": {
+      "symbol": "scifort_interpolate_cubic_channels_derivative_array",
+      "dimensions": [
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "n_z1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native derivative_matrix_array.",
+      "argument_docs": {
+        "self": "fitted multichannel spline",
+        "z": "query coordinates",
+        "order": "derivative order, default 1",
+        "extrapolate": "extension override",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_order": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_cubic_channels",
+          "release_symbol": "scifort_interpolate_cubic_channels_destroy"
+        }
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_values3": "explicit buffer extent",
+    "n_z1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_cubic_channels_generated.f90",
+    "header": "include/scifort_generated_interpolate_cubic_channels.h",
+    "coverage": "bindings/cabi_config/interpolate_cubic_channels_coverage.json",
+    "shape_documentation": "docs/interpolate_cubic_channels_shapes.md"
+  }
+}
