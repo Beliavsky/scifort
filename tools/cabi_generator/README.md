@@ -4845,3 +4845,42 @@ orientation-only path and a path with derivatives without forcing extra native
 calculations on the former. `test_forward_owned_joint_outputs.py` checks mixed
 capacity failures, missing native allocations, empty arrays, native error,
 rollback and checked/optimized strict C11/C++11/Python clients.
+
+## Required ASCII scalar-string inputs
+
+A forwarding entry's `text_inputs` mapping reviews required native
+`character(len=*), intent(in)` scalar strings:
+
+```json
+"text_inputs": {
+  "name": {"encoding": "ascii", "minimum_length": 1,
+           "maximum_length": 2147483647, "allocation_status": 8}
+}
+```
+
+The native forwarding dummy becomes a rank-one C-character buffer. Configure its
+extent in `shapes`, and configure the C policy's matching `text_inputs` rule with
+`kind: "fb_text_c_char"` in place of `allocation_status`. The public C argument
+is `const char *` with an explicit integer byte extent; no hidden character
+length or descriptor crosses C. Exclude the NUL terminator. Byte values must be
+printable ASCII (32..126); lengths and bytes are checked in both the C adapter
+and forwarding bridge. The bridge allocates and decodes an invocation-local
+native string, preserving spaces, then calls the unchanged provider.
+Python accepts str/bytes/bytearray and encodes them without adding a terminator.
+Optional/native fixed-length strings and Unicode are not part of this protocol;
+existing enum policies remain available. No consumer-specific names are in the
+implementation. `test_text_inputs.py` checks spaces, quotes, empty permitted
+strings, bad lengths/encodings, native failures, rollback and strict checked/
+optimized C11/C++11/Python clients.
+
+## Owned results with allocated index or numeric arrays
+
+`owned_result` may also combine with explicitly reviewed `output_capacity`
+arrays. Native status and owned-result completion take precedence; every numeric
+capacity must pass before the owned value or transactional inputs are replaced.
+Numeric side buffers remain unreadable on error. Optional allocated side arrays
+may instead be absent through `omit_optional` with a reviewed reason. Required
+outputs cannot be omitted. This supports values both with and without index
+arrays without allocating unnecessary results. `test_owned_result_capacities.py`
+checks native/completion failure precedence, missing allocation, insufficient
+capacity, omission and strict C11/C++11/Python calls in both profiles.

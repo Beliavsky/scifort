@@ -31,13 +31,13 @@ def prepare(policy,args,config,dtype):
                 raise ValueError('capacity sizes must have unique new names')
             reserved.add(size)
             added.append(dict(name=size,type='integer',rank=0,shape=None,intent='out',
-                              attributes=['intent(out)'],optional=False))
+                              attributes=['intent(out)'],optional=False,_capacity_output=True))
             initial.append('        '+size+'=0')
         local='fb_capacity_'+name;generate.identifier(local)
         actuals[name]=local
         declarations.append('        '+typ+', allocatable :: '+local+'('+','.join(':' for _ in sizes)+')')
         initial.append('        '+name+('=.false.' if typ=='logical' else '=0'))
-        info.update(intent='out',attributes=['intent(out)'],optional=False)
+        info.update(intent='out',attributes=['intent(out)'],optional=False,_capacity_output=True)
         metadata+=['        if (allocated('+local+')) then',*[
             '            '+size+'=size('+local+','+str(i)+')' for i,size in enumerate(sizes,1)],
             '        end if']

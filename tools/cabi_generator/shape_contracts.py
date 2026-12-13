@@ -189,6 +189,10 @@ def markdown(config, entries):
             lines += [f"`{arg}` borrows a rank-one array of `{handle['type']}` handles as `void *const *`.",
                       'Repeated entries are permitted. Keep all objects alive; no ownership is transferred.',
                       'Python freezes the list and locks all distinct owners through native execution.', '']
+        for arg,rule in entry.get('text_inputs',{}).items():
+            lines += [f"`{arg}` is printable ASCII in an explicit-length `const char *` buffer.",
+                      f"Permitted length: {rule['minimum_length']}..{rule['maximum_length']} bytes; exclude any NUL terminator.",
+                      'Python accepts str/bytes/bytearray and keeps the encoded bytes alive through the call.', '']
         if entry.get('synthetic_status'):
             lines += ['The adapter appends a call-level status; the native subroutine has no status argument.',
                       'Status 0 retains native numerical NaN/infinity; invalid extents preserve outputs.', '']

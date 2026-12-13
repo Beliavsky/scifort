@@ -16014,3 +16014,11 @@ serve as external references. Independent homogeneous-matrix multiplication and
 inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
+
+## ASCII input transport and owned-result side capacities (2026-12-13)
+
+The explicit-length printable-ASCII protocol, local string decoding, Python text
+conversion and capacity-gated owned-result composition are original MIT transport
+code. Synthetic string/counter/index fixtures verify encoding and ownership;
+no external numerical implementation is imported. Project mathematical domains,
+group-name rules and geometry behavior remain in consuming providers/policies.

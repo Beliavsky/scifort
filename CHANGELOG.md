@@ -1,3 +1,12 @@
+## 2026-12-13 - Generated ASCII inputs and owned-result side capacities
+
+- Transport required native scalar strings through printable ASCII buffers and
+  explicit byte lengths, with checked local decoding and Python text conversion.
+- Gate owned result publication on all reviewed allocated side-output capacities;
+  support explicit omission when optional index arrays are not requested.
+- Validate encodings, boundaries, native status/completion precedence and rollback
+  with checked/optimized C11/C++11/Python clients and focused legacy regressions.
+
 ## 2026-12-13 - Generated rotation splines and arbitrary-rank transform interfaces
 
 - Expose all spline and arbitrary-rank rotation/rigid native entries, with one

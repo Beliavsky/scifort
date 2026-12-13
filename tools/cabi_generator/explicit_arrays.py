@@ -9,6 +9,7 @@ import entry_docs
 import optional_outputs as optional_output_support
 import logical_outputs as logical_output_support
 import character_inputs as character_input_support
+import text_inputs as text_input_support
 import optional_scalars as optional_scalar_support
 import explicit_input_shapes
 import input_presence
@@ -33,7 +34,7 @@ def prepare(config, api, identifier, source_lines, root=None):
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
-                           'optional_outputs', 'character_inputs', 'optional_scalars', 'recursive_adapter',
+                           'optional_outputs', 'character_inputs', 'text_inputs', 'optional_scalars', 'recursive_adapter',
                            'nullable_callbacks', 'borrowed_handle_arrays','callback_input_handles',
                            'explicit_input_shapes', 'required_optional_outputs', 'native_array_attributes'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
@@ -104,6 +105,7 @@ def prepare(config, api, identifier, source_lines, root=None):
         native_args = args[:]
         fixed_inputs=explicit_input_shapes.prepare(policy,native_args,identifier)
         character_inputs = character_input_support.prepare(policy,native_args,identifier)
+        text_inputs = text_input_support.prepare(policy,native_args,identifier)
         optional_scalars = optional_scalar_support.prepare(policy,native_args,identifier)
         callbacks, optional_callbacks = callback_support.prepare(
             policy, node, native_args, identifier, config['kind_name'])
@@ -330,6 +332,10 @@ def prepare(config, api, identifier, source_lines, root=None):
                 raise ValueError(f"{name}: {arg} requires intent and no unconfigured optional attributes")
             if is_function and intent != 'in':
                 raise ValueError(f'{name}: array functions require intent(in) inputs')
+            if arg in text_inputs:
+                text_input_support.validate_native(dtype,intent,entity,text_inputs[arg])
+                metadata[arg]=dict(intent='in',rank=1,category='text')
+                continue
             if arg in character_inputs:
                 character_input_support.validate_native(dtype,intent,entity,character_inputs[arg])
                 metadata[arg]=dict(intent='in',rank=0,category='integer',optional='optional' in attrs)
@@ -545,6 +551,7 @@ def prepare(config, api, identifier, source_lines, root=None):
             entry.update(native_args=native_args, optional_arrays=optional_arrays)
         if optional_outputs:
             entry.update(native_args=native_args, optional_outputs=optional_outputs)
+        if text_inputs:entry['text_inputs']=text_inputs
         if character_inputs:
             entry['character_inputs']=character_inputs
         if optional_scalars:
@@ -692,6 +699,9 @@ def emit(entry, index, config):
             elif info['category']=='handle_array':
                 declaration='type(c_ptr), intent(in)'
                 ctype='void *const *'
+            elif info['category'] == 'text':
+                declaration='character(kind=c_char), intent(in)'
+                ctype='const char *'
             elif info['category'] == 'logical':
                 declaration = "integer(c_int), value, intent(in)"
                 ctype = "int"
@@ -774,6 +784,7 @@ def emit(entry, index, config):
     lines += optional_output_support.declarations(entry)
     lines += logical_output_support.declarations(entry)
     lines += character_input_support.declarations(entry)
+    lines += text_input_support.declarations(entry)
     lines += optional_scalar_support.declarations(entry)
     lines += complex_scalars.declarations(entry)
     lines += ["        ! Direct array association requires matching native and C kinds.",
@@ -854,6 +865,7 @@ def emit(entry, index, config):
         lines += [
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
     lines += character_input_support.decode(entry)
+    lines += text_input_support.validate(entry)
     lines += complex_scalars.decode(entry)
     for arg, codec in entry.get('state_codecs', {}).items():
         lines += [f"        call {state_aliases[arg]['load']}({arg},cg_state_{arg},cg_state_status)",
@@ -1166,6 +1178,7 @@ def emit(entry, index, config):
             ' * Optional-output flags: 0 absent, 1 present; other values return invalid status unchanged.',
             ' * Output buffers remain valid/full-sized when absent and are never accessed in that case.',
             ' * Optional outputs publish only on native success; absence and failure preserve caller buffers.']
+    if entry.get('text_inputs'):record['text_inputs']=entry['text_inputs']
     if entry.get('character_inputs'):
         record['character_inputs']=entry['character_inputs']
         header[-3:-3] = [' * Character inputs use reviewed integer enums; no character buffers cross the ABI.',

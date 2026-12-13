@@ -40,6 +40,7 @@ import forward_values
 import forward_object_arrays
 import forward_integer_kinds
 import forward_owned_array_output
+import forward_text_inputs
 
 
 def comment(value):
@@ -80,6 +81,9 @@ def fixed_extents(info):
 
 
 def declaration(name,info,rank,kind,doc,shape=None,required=False):
+    if info.get('_text_buffer'):
+        return ('        character(kind=fb_text_c_char), intent(in) :: '+name+'(:) !! shape ('
+                +','.join(shape)+'); '+comment(doc))
     if info.get('_owned_array'):
         return ('        type(c_ptr), intent(in) :: '+name+'(:) !! shape ('
                 +','.join(shape)+'); '+comment(doc))
@@ -105,7 +109,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -162,7 +166,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     for arg in args:
         if arg['name'] not in omitted:continue
         comment(omitted[arg['name']])
-        side_output=('owned_array_output' in entry and 'intent(out)' in arg['attributes']
+        side_output=(any(k in entry for k in ('owned_array_output','owned_result'))
+                     and 'intent(out)' in arg['attributes']
                      and 'allocatable' in arg['attributes'] and arg['rank']>0
                      and arg['type'].startswith(('real','complex','integer','logical')))
         if (not arg['optional'] or not ('intent(in)' in arg['attributes']
@@ -186,6 +191,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     objects['value_imports']=(forward_values.prepare(entry['value_arguments'],args,node,tree,config,root)
                               if 'value_arguments' in entry else {})
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
+    text_buffers=forward_text_inputs.prepare(entry,args,config)
     native_names={a['name'] for a in args if not a.get('_owned_array_shape')}
     owned_array_output=None
     if 'owned_array_output' in entry:
@@ -469,7 +475,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines.append(declaration(arg['name'],arg,arg['rank'],config['kind_name'],docs[arg['name']],
                                  shapes.get(arg['name']),required=arg['name']==status))
     lines+=callbacks['declarations']+capacity['declarations']+objects['declarations']+preconditions['declarations']+optional_copies['declarations']
-    lines+=logical_inputs['declarations']+character_inputs['declarations']
+    lines+=logical_inputs['declarations']+character_inputs['declarations']+text_buffers['declarations']
     temporary=result_capacity['actuals'][result['name']] if result_capacity else 'fb_result'
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
@@ -553,14 +559,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     lines+=scalar_limits
     lines+=preconditions['lines']
     lines+=optional_copies['initial']
-    lines+=logical_inputs['initial']+character_inputs['initial']
+    lines+=logical_inputs['initial']+character_inputs['initial']+text_buffers['initial']
     lines+=['        '+status+'=0']
     call=(temporary+'=' if character_result or owned_result or function and record or result and result['rank'] else result['name']+'=' if result else 'call ')
     if receiver:
         call+=objects['actuals'][receiver]+'%'+target+'('
     else:
         call+=native_alias(target)+'('
-    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'],**logical_inputs['actuals'],**character_inputs['actuals'])
+    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'],**logical_inputs['actuals'],**character_inputs['actuals'],**text_buffers['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
     actuals=[original_names.get(n,n)+'='+native_actuals.get(n,n) for n in names]
     if dispatch:
@@ -727,6 +733,8 @@ def artifacts(config,root):
         lines+=['    use iso_fortran_env, only: fb_record_size_kind => int64']
     if any('owned_array_output' in e for e in config['entries']):
         lines+=['    use iso_fortran_env, only: fb_owned_array_size_kind => int64']
+    if any('text_inputs' in e for e in config['entries']):
+        lines+=['    use iso_c_binding, only: fb_text_c_char => c_char']
     if any('scalar_limits' in e for e in config['entries']):
         lines+=['    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite']
     runtime=any('rank_dispatch' in e for e in config['entries'])

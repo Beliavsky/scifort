@@ -188,6 +188,7 @@ def prepare(policy, root, py_name):
                     spec['optional_outputs'] = entry['optional_outputs']
                 if entry['policy'].get('logical_outputs'):
                     spec['logical_outputs']=entry['policy']['logical_outputs']
+                if entry.get('text_inputs'):spec['text_inputs']=entry['text_inputs']
                 if entry.get('character_inputs'):
                     spec['character_inputs'] = entry['character_inputs']
                 if optional_scalars:

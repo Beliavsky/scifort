@@ -273,6 +273,8 @@ def _generate(config, root):
         lines[3:5] = ["    use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t"]
         if any(entry.get('opaque_handles') or entry.get('borrowed_handle_arrays') for entry in array_entries):
             lines[3] += ', c_ptr'
+    if any(entry.get('text_inputs') for entry in array_entries):
+        lines.append('    use, intrinsic :: iso_c_binding, only : c_char')
     if any(entry.get('callbacks') for entry in array_entries):
         pointer = '' if any(entry.get('opaque_handles') or entry.get('borrowed_handle_arrays')
                             for entry in array_entries) else 'c_ptr, '
