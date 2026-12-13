@@ -55,6 +55,48 @@ Its combined-dispatch case additionally checks all 225 source/destination rank
 pairs in 1..15 through an integer-coordinate callback, including independent
 callback result lengths, protected outputs on failure and concurrent calls.
 
+## Vector-reduction callbacks
+
+`callback_adapters` can forward a required real-vector to real-scalar native
+function directly, with a reviewed interface and purity:
+
+```json
+"callback_adapters": {
+  "func": {
+    "mode": "vector_reduction",
+    "source": "src/provider.f90",
+    "module": "example_provider",
+    "interface": "reduce_values",
+    "pure": false,
+    "lifetime": "call"
+  }
+}
+```
+
+The source interface must have exactly one default-bound assumed-shape
+`real(kind), intent(in)` vector and a separately declared ordinary real scalar
+result. Purity must match the explicit boolean policy. Optional functions,
+procedure pointers, other ranks/categories and allocated results are rejected.
+The generated module declares a checked local interface and forwards the
+procedure directly; it adds no numerical adapter or mutable state.
+
+Use C signature `real_vector_to_real_impure` with interface
+`fb_reduce_real_1_impure`, or `real_vector_to_real` with
+`fb_reduce_real_1_pure` when `pure` is true. Configure the borrowed context through
+the existing C callback policy. C callbacks return a double and have no integer
+error channel. Python receives an independent read-only vector, and its existing
+callback frame preserves exception identity and caller output buffers. Pure
+callbacks must obey the existing purity and read-only-context contract.
+
+`test_forward_vector_reductions.VectorReductionTests` checks all native ranks
+0..15, empty vectors, argument order, explicit purity, malformed interfaces,
+callback exceptions, reentry and concurrency with checked/optimized Fortran,
+strict C11/C++11 clients and Python. Run it with the generator test `PYTHONPATH`:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_forward_vector_reductions.VectorReductionTests -v
+```
+
 ## Independently ranked arrays
 
 A `rank_dispatch` policy may select one additional array with an independent

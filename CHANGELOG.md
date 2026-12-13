@@ -1,3 +1,11 @@
+## 2026-12-12 - Generated vector-reduction callback forwarding
+
+- Forward reviewed required real-vector to real-scalar callback functions with
+  explicit native purity and synchronous lifetime, using the existing C/Python
+  callback protocols without adding numerical wrappers or global state.
+- Check ranks 0..15, empty vectors, interface rejection, C11/C++11 contexts,
+  Python exception identity, reentry and concurrency in checked/optimized builds.
+
 ## 2026-12-12 - Rank-dispatched logical-mask interface foundation
 
 - Decode reviewed integer mask buffers into required and optional native logical
