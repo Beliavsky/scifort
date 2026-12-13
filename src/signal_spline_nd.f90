@@ -148,16 +148,20 @@ module scifort_signal_spline_nd
     abstract interface
         subroutine ndimage_coordinate_map(output_coords,input_coords)
             import dp
-            integer, intent(in) :: output_coords(:) !! one-based destination coordinates
-            real(dp), intent(out) :: input_coords(:) !! one-based source coordinates
+            implicit none
+            !! q is the destination rank and d the source rank, both in 1..15.
+            integer, intent(in) :: output_coords(:) !! shape (q); one-based destination coordinates
+            real(dp), intent(out) :: input_coords(:) !! shape (d); one-based source coordinates
         end subroutine ndimage_coordinate_map
 
         ! A whole block of one-based coordinates per callback invocation.
         ! The number of columns may be smaller in the final block.
         subroutine ndimage_coordinate_batch_map(output_coords,input_coords)
             import dp
-            integer, intent(in) :: output_coords(:,:) !! (output rank, number of points)
-            real(dp), intent(out) :: input_coords(:,:) !! (input rank, number of points)
+            implicit none
+            !! q/d are destination/source ranks in 1..15; b>=0 is the shared point count.
+            integer, intent(in) :: output_coords(:,:) !! shape (q,b); one-based destination coordinates
+            real(dp), intent(out) :: input_coords(:,:) !! shape (d,b); one-based source coordinates
         end subroutine ndimage_coordinate_batch_map
     end interface
     interface geometric_transform_nd
@@ -180,7 +184,7 @@ module scifort_signal_spline_nd
     end interface
 
 contains
-    pure integer function mirrored(raw, n) result(idx)
+    recursive pure integer function mirrored(raw, n) result(idx)
         integer, intent(in) :: raw !! zero-based integer coordinate
         integer, intent(in) :: n !! extent of axis
         integer :: t
@@ -191,7 +195,7 @@ contains
         idx = t+1
     end function mirrored
 
-    pure integer function boundary_index(raw,n,mode) result(idx)
+    recursive pure integer function boundary_index(raw,n,mode) result(idx)
         integer, intent(in) :: raw !! zero-based index
         integer, intent(in) :: n !! axis extent
         character(len=*), intent(in) :: mode !! boundary extension
@@ -214,8 +218,8 @@ contains
         end select
     end function boundary_index
 
-    pure logical function valid_boundary(mode) result(ok)
-        character(len=*), intent(in) :: mode
+    recursive pure logical function valid_boundary(mode) result(ok)
+        character(len=*), intent(in) :: mode !! boundary extension label
         select case (mode)
         case ('mirror','constant','reflect','grid-mirror','nearest', &
               'wrap','grid-wrap','grid-constant')
@@ -225,7 +229,7 @@ contains
         end select
     end function valid_boundary
 
-    pure real(dp) function cardinal(degree, t) result(v)
+    recursive pure real(dp) function cardinal(degree, t) result(v)
         integer, intent(in) :: degree !! cardinal spline degree, zero through five
         real(dp), intent(in) :: t !! coordinate measured from knot
         real(dp) :: a
@@ -257,10 +261,11 @@ contains
     ! Periodic B-spline prefilter using the causal/anticausal pole recurrences.
     ! Unlike a direct DFT, this requires O(n) arithmetic per line for orders
     ! 2 through 5. The poles follow the cardinal spline characteristic roots.
-    subroutine periodic_line_coeff(samples,degree,output,status)
-        complex(dp), intent(in) :: samples(:) !! periodic samples
+    recursive subroutine periodic_line_coeff(samples,degree,output,status)
+        !! n=size(samples)>=1; size(output)=n.
+        complex(dp), intent(in) :: samples(:) !! shape (n); samples or coefficients in column-major order
         integer, intent(in) :: degree !! spline order 2 through 5
-        complex(dp), intent(out) :: output(:) !! periodic spline coefficients
+        complex(dp), intent(out) :: output(:) !! shape (n); spline coefficients
         integer, intent(out) :: status !! numerical status
         real(dp) :: poles(2), pole, gain, power
         integer :: n, i, j, count
@@ -322,10 +327,11 @@ contains
         status=spline_status_success
     end subroutine periodic_line_coeff
 
-    subroutine line_coeff(samples, degree, output, status, mode)
-        complex(dp), intent(in) :: samples(:) !! equally spaced samples
+    recursive subroutine line_coeff(samples, degree, output, status, mode)
+        !! n=size(samples)>=1; size(output)=n.
+        complex(dp), intent(in) :: samples(:) !! shape (n); samples or coefficients in column-major order
         integer, intent(in) :: degree !! 2, 3, 4, or 5
-        complex(dp), intent(out) :: output(:) !! spline coefficients
+        complex(dp), intent(out) :: output(:) !! shape (n); spline coefficients
         integer, intent(out) :: status !! numerical status
         character(len=*), optional, intent(in) :: mode !! spline boundary mode
         complex(dp), allocatable :: rhs(:)
@@ -394,9 +400,11 @@ contains
         status = spline_status_success
     end subroutine line_coeff
 
-    subroutine filter_flat(values, dims, degree, axis, status, mode)
-        complex(dp), intent(inout) :: values(:) !! column-major packed data
-        integer, intent(in) :: dims(:) !! array extents
+    recursive subroutine filter_flat(values, dims, degree, axis, status, mode)
+        !! d=size(dims)>=1; dims are positive; n=size(values)>=product(dims).
+        !! Only the first product(dims) packed elements are filtered.
+        complex(dp), intent(inout) :: values(:) !! shape (n); packed samples filtered in place
+        integer, intent(in) :: dims(:) !! shape (d); positive packed-array extents
         integer, intent(in) :: degree !! order 0 through 5
         integer, intent(in) :: axis !! zero means all axes
         integer, intent(out) :: status !! numerical status
@@ -449,16 +457,21 @@ contains
     ! grid-constant interpolation. Padding every singleton axis would make
     ! rank-15 data impractical. Singleton nearest axes are constant, while
     ! a singleton grid-constant axis contributes a separable impulse factor.
-    subroutine prepare_interpolation_coeff(data,dims,degree,mode,fill,coeff, &
+    recursive subroutine prepare_interpolation_coeff(data,dims,degree,mode,fill,coeff, &
                                              expanded,halo,status)
-        complex(dp), intent(in) :: data(:) !! packed original samples
-        integer, intent(in) :: dims(:) !! input extents
+        !! d=size(dims)>=1; dims are positive; n is the packed sample count, at least
+        !! product(dims).
+        !! On success nc=size(coeff)>=product(expanded); expanded=dims+2*halo; halo>=0.
+        !! Expanded and halo arrays have length d; allocated coefficient storage is valid only on
+        !! success.
+        complex(dp), intent(in) :: data(:) !! shape (n); packed source samples
+        integer, intent(in) :: dims(:) !! shape (d); positive packed-array extents
         integer, intent(in) :: degree !! B-spline order
         character(len=*), intent(in) :: mode !! interpolation boundary mode
         complex(dp), intent(in) :: fill !! constant extension value
-        complex(dp), allocatable, intent(out) :: coeff(:) !! packed spline coefficients
-        integer, allocatable, intent(out) :: expanded(:) !! working extents
-        integer, allocatable, intent(out) :: halo(:) !! original-to-working offsets
+        complex(dp), allocatable, intent(out) :: coeff(:) !! shape (nc); packed interpolation coefficients
+        integer, allocatable, intent(out) :: expanded(:) !! shape (d); working extents including any halo
+        integer, allocatable, intent(out) :: halo(:) !! shape (d); original-to-working index offsets
         integer, intent(out) :: status !! spline status
         integer(int64) :: total, p, q, source, multiplier
         integer :: d, coordinate, original, n
@@ -527,17 +540,20 @@ contains
         end if
     end subroutine prepare_interpolation_coeff
 
-    subroutine evaluate_interpolation(coeff,expanded,halo,original,coords, &
+    recursive subroutine evaluate_interpolation(coeff,expanded,halo,original,coords, &
                                        degree,mode,fill,values,status)
-        complex(dp), intent(in) :: coeff(:) !! prefiltered packed coefficients
-        integer, intent(in) :: expanded(:) !! padded array shape
-        integer, intent(in) :: halo(:) !! coordinate shifts
-        integer, intent(in) :: original(:) !! original input extents
-        real(dp), intent(in) :: coords(:,:) !! one-based sample positions
+        !! d=size(expanded)>=1; original and halo have length d; expanded=original+2*halo.
+        !! Original/expanded extents are positive; halo>=0; n=size(coeff)>=product(expanded).
+        !! m=size(coords,2)>=0; size(values)=m; empty query sets are permitted.
+        complex(dp), intent(in) :: coeff(:) !! shape (n); packed interpolation coefficients
+        integer, intent(in) :: expanded(:) !! shape (d); working extents including any halo
+        integer, intent(in) :: halo(:) !! shape (d); original-to-working index offsets
+        integer, intent(in) :: original(:) !! shape (d); source extents before halo padding
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
         integer, intent(in) :: degree !! spline degree
         character(len=*), intent(in) :: mode !! chosen boundary mode
         complex(dp), intent(in) :: fill !! constant fill value
-        complex(dp), intent(out) :: values(:) !! interpolated samples
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, intent(out) :: status !! zero on success
         real(dp), allocatable :: shifted(:,:)
         complex(dp) :: impulse(25), impulse_coeff(25)
@@ -588,7 +604,7 @@ contains
         end do
     end subroutine evaluate_interpolation
 
-    subroutine support(x,n,degree,mode,indices,weights,num,dweights,ddweights)
+    recursive subroutine support(x,n,degree,mode,indices,weights,num,dweights,ddweights)
         real(dp), intent(in) :: x !! one-based coordinate
         integer, intent(in) :: n !! input axis extent
         integer, intent(in) :: degree !! 0 through 5
@@ -710,12 +726,14 @@ contains
         end do
     end subroutine support
 
-    subroutine interpolate(values,dims,coords,result,degree,mode,fill,status, &
+    recursive subroutine interpolate(values,dims,coords,result,degree,mode,fill,status, &
                            collapse_singletons)
-        complex(dp), intent(in) :: values(:) !! packed coefficients
-        integer, intent(in) :: dims(:) !! original shape
-        real(dp), intent(in) :: coords(:,:) !! (rank, npoints) one-based
-        complex(dp), intent(out) :: result(:) !! interpolated points
+        !! d=size(dims)>=1; dims are positive; n=size(values)>=product(dims).
+        !! m=size(coords,2)>=0; empty query sets are permitted; results have exactly m entries.
+        complex(dp), intent(in) :: values(:) !! shape (n); packed interpolation coefficients
+        integer, intent(in) :: dims(:) !! shape (d); positive packed-array extents
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: result(:) !! shape (m); interpolated result values
         integer, intent(in) :: degree !! spline order 0..5
         character(len=*), intent(in) :: mode !! mirror or constant
         complex(dp), intent(in) :: fill !! constant out-of-bounds value
@@ -807,13 +825,16 @@ contains
     ! Interpolate both the value and its coordinate derivatives in one support
     ! traversal. B-spline derivatives use B'_(p)(t) = B_(p-1)(t+1/2)
     ! - B_(p-1)(t-1/2). Prefix/suffix products avoid division by zero.
-    subroutine interpolate_with_gradient(values,dims,coords,result,grad,degree,mode,fill,status, &
+    recursive subroutine interpolate_with_gradient(values,dims,coords,result,grad,degree,mode,fill,status, &
                                          collapse_singletons)
-        complex(dp), intent(in) :: values(:) !! packed coefficient array
-        integer, intent(in) :: dims(:) !! coefficient extents
-        real(dp), intent(in) :: coords(:,:) !! one-based positions (rank, points)
-        complex(dp), intent(out) :: result(:) !! interpolated values
-        complex(dp), intent(out) :: grad(:,:) !! coordinate derivatives (rank, points)
+        !! d=size(dims)>=1; dims are positive; n=size(values)>=product(dims).
+        !! m=size(coords,2)>=0; empty query sets are permitted; results have exactly m entries.
+        !! Analytic gradient/Hessian evaluation additionally requires d<=15.
+        complex(dp), intent(in) :: values(:) !! shape (n); packed interpolation coefficients
+        integer, intent(in) :: dims(:) !! shape (d); positive packed-array extents
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: result(:) !! shape (m); interpolated result values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(in) :: degree !! spline order 0..5
         character(len=*), intent(in) :: mode !! extension mode
         complex(dp), intent(in) :: fill !! constant boundary value
@@ -907,11 +928,13 @@ contains
         status=spline_status_success
     end subroutine interpolate_with_gradient
 
-    subroutine evaluate_interpolation_with_gradient(plan,coords,values,grad,status)
+    recursive subroutine evaluate_interpolation_with_gradient(plan,coords,values,grad,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared spline plan
-        real(dp), intent(in) :: coords(:,:) !! one-based original coordinates
-        complex(dp), intent(out) :: values(:) !! interpolated values
-        complex(dp), intent(out) :: grad(:,:) !! partial derivatives
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(out) :: status !! zero for success
         real(dp), allocatable :: shifted(:,:)
         complex(dp) :: impulse(25),impulse_coeff(25)
@@ -977,11 +1000,13 @@ contains
         end do
     end subroutine evaluate_interpolation_with_gradient
 
-    subroutine evaluate_plan_gradient_core(plan,coords,values,grad,status)
+    recursive subroutine evaluate_plan_gradient_core(plan,coords,values,grad,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared plan
-        real(dp), intent(in) :: coords(:,:) !! one-based positions (rank, npoints)
-        complex(dp), intent(out) :: values(:) !! interpolated values
-        complex(dp), intent(out) :: grad(:,:) !! coordinate derivatives
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(out) :: status !! zero on success
 
         status=spline_status_invalid_input
@@ -1003,11 +1028,13 @@ contains
     ! This extension returns analytic derivatives with respect to the
     ! one-based source coordinates (not derivatives of the input samples).
     ! Order zero has a zero derivative away from nearest-neighbor jumps.
-    subroutine evaluate_plan_gradient_real(plan,coords,values,grad,status)
+    recursive subroutine evaluate_plan_gradient_real(plan,coords,values,grad,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! real-valued prepared plan
-        real(dp), intent(in) :: coords(:,:) !! one-based query coordinates
-        real(dp), intent(out) :: values(:) !! scalar interpolated values
-        real(dp), intent(out) :: grad(:,:) !! (source rank, npoints) Jacobian
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        real(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        real(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(out) :: status !! zero on success
         complex(dp), allocatable :: work(:),derivatives(:,:)
 
@@ -1024,11 +1051,13 @@ contains
         end if
     end subroutine evaluate_plan_gradient_real
 
-    subroutine evaluate_plan_gradient_complex(plan,coords,values,grad,status)
+    recursive subroutine evaluate_plan_gradient_complex(plan,coords,values,grad,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! complex-valued prepared plan
-        real(dp), intent(in) :: coords(:,:) !! one-based query coordinates
-        complex(dp), intent(out) :: values(:) !! scalar interpolated values
-        complex(dp), intent(out) :: grad(:,:) !! (source rank, npoints) derivatives
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(out) :: status !! zero on success
 
         status=spline_status_invalid_input
@@ -1043,14 +1072,17 @@ contains
     ! At knots where a derivative is discontinuous, the lower-degree cardinal
     ! convention provides a symmetric average (orders zero and one give zero
     ! classical second derivatives away from jumps).
-    subroutine interpolate_with_hessian(values,dims,coords,result,grad,hess,degree,mode,fill,status, &
+    recursive subroutine interpolate_with_hessian(values,dims,coords,result,grad,hess,degree,mode,fill,status, &
                                         collapse_singletons)
-        complex(dp), intent(in) :: values(:) !! packed interpolation coefficients
-        integer, intent(in) :: dims(:) !! coefficient extents
-        real(dp), intent(in) :: coords(:,:) !! one-based (source rank, points)
-        complex(dp), intent(out) :: result(:) !! interpolated values
-        complex(dp), intent(out) :: grad(:,:) !! first coordinate derivatives
-        complex(dp), intent(out) :: hess(:,:,:) !! symmetric second derivatives
+        !! d=size(dims)>=1; dims are positive; n=size(values)>=product(dims).
+        !! m=size(coords,2)>=0; empty query sets are permitted; results have exactly m entries.
+        !! Analytic gradient/Hessian evaluation additionally requires d<=15.
+        complex(dp), intent(in) :: values(:) !! shape (n); packed interpolation coefficients
+        integer, intent(in) :: dims(:) !! shape (d); positive packed-array extents
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: result(:) !! shape (m); interpolated result values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
+        complex(dp), intent(out) :: hess(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(in) :: degree !! spline order from zero to five
         character(len=*), intent(in) :: mode !! extension mode
         complex(dp), intent(in) :: fill !! constant exterior value
@@ -1158,12 +1190,14 @@ contains
         status=spline_status_success
     end subroutine interpolate_with_hessian
 
-    subroutine evaluate_interpolation_with_hessian(plan,coords,values,grad,hess,status)
+    recursive subroutine evaluate_interpolation_with_hessian(plan,coords,values,grad,hess,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! cached coefficients
-        real(dp), intent(in) :: coords(:,:) !! original, one-based coordinates
-        complex(dp), intent(out) :: values(:) !! interpolated samples
-        complex(dp), intent(out) :: grad(:,:) !! first derivatives
-        complex(dp), intent(out) :: hess(:,:,:) !! second derivatives
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
+        complex(dp), intent(out) :: hess(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(out) :: status !! spline error code
         real(dp), allocatable :: shifted(:,:)
         complex(dp) :: impulse(25), impulse_coeff(25), v0
@@ -1245,12 +1279,14 @@ contains
         end do
     end subroutine evaluate_interpolation_with_hessian
 
-    subroutine evaluate_plan_hessian_core(plan,coords,values,grad,hess,status)
+    recursive subroutine evaluate_plan_hessian_core(plan,coords,values,grad,hess,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared spline plan
-        real(dp), intent(in) :: coords(:,:) !! (input rank, points), one-based
-        complex(dp), intent(out) :: values(:) !! interpolated values
-        complex(dp), intent(out) :: grad(:,:) !! (input rank, points)
-        complex(dp), intent(out) :: hess(:,:,:) !! (input rank, input rank, points)
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        complex(dp), intent(out) :: grad(:,:) !! shape (d,m); first coordinate derivatives
+        complex(dp), intent(out) :: hess(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
         integer :: nr,np
 
@@ -1276,12 +1312,14 @@ contains
         end if
     end subroutine evaluate_plan_hessian_core
 
-    subroutine evaluate_plan_hessian_real(plan,coords,values,gradient,hessian,status)
+    recursive subroutine evaluate_plan_hessian_real(plan,coords,values,gradient,hessian,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! cached real-valued coefficients
-        real(dp), intent(in) :: coords(:,:) !! (input rank, samples), one-based
-        real(dp), intent(out) :: values(:) !! samples
-        real(dp), intent(out) :: gradient(:,:) !! first coordinate derivatives
-        real(dp), intent(out) :: hessian(:,:,:) !! second coordinate derivatives
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        real(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        real(dp), intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
+        real(dp), intent(out) :: hessian(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
         complex(dp), allocatable :: v(:),g(:,:),h(:,:,:)
         integer :: nr,np
@@ -1306,12 +1344,14 @@ contains
         end if
     end subroutine evaluate_plan_hessian_real
 
-    subroutine evaluate_plan_hessian_complex(plan,coords,values,gradient,hessian,status)
+    recursive subroutine evaluate_plan_hessian_complex(plan,coords,values,gradient,hessian,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex coefficients
-        real(dp), intent(in) :: coords(:,:) !! one-based query locations
-        complex(dp), intent(out) :: values(:) !! samples
-        complex(dp), intent(out) :: gradient(:,:) !! first coordinate derivatives
-        complex(dp), intent(out) :: hessian(:,:,:) !! second coordinate derivatives
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
+        complex(dp), intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
+        complex(dp), intent(out) :: hessian(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
         status=spline_status_invalid_input
         values=(0.0_dp,0.0_dp)
@@ -1324,12 +1364,14 @@ contains
 
     ! Grid-shaped Hessians have two leading source-coordinate dimensions.
     ! Thus a rank-13 output fits within Fortran's maximum rank 15.
-    subroutine evaluate_plan_grid_hessian_real(plan,coords,y,gradient,hessian,status)
+    recursive subroutine evaluate_plan_grid_hessian_real(plan,coords,y,gradient,hessian,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..13; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! cached real coefficients
-        real(dp), intent(in) :: coords(..) !! shape [input rank, shape(y)]
-        real(dp), intent(out) :: y(..) !! interpolated values, ranks 1 through 13
-        real(dp), intent(out) :: gradient(..) !! shape [input rank, shape(y)]
-        real(dp), intent(out) :: hessian(..) !! shape [input rank, input rank, shape(y)]
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
+        real(dp), intent(out) :: hessian(..) !! shape (d,d,t1,...,tq); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
         real(dp), allocatable :: packed(:), locations(:,:),v(:),g(:,:),h(:,:,:)
         integer :: nr,np
@@ -1359,12 +1401,14 @@ contains
         call scatter_real(reshape(h,[size(h)]),hessian)
     end subroutine evaluate_plan_grid_hessian_real
 
-    subroutine evaluate_plan_grid_hessian_complex(plan,coords,y,gradient,hessian,status)
+    recursive subroutine evaluate_plan_grid_hessian_complex(plan,coords,y,gradient,hessian,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..13; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex coefficients
-        real(dp), intent(in) :: coords(..) !! shape [input rank, shape(y)]
-        complex(dp), intent(out) :: y(..) !! interpolated values
-        complex(dp), intent(out) :: gradient(..) !! first derivatives
-        complex(dp), intent(out) :: hessian(..) !! second derivatives
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
+        complex(dp), intent(out) :: hessian(..) !! shape (d,d,t1,...,tq); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
         real(dp), allocatable :: packed(:), locations(:,:)
         complex(dp), allocatable :: v(:),g(:,:),h(:,:,:)
@@ -1397,15 +1441,18 @@ contains
 
     ! Dense displacement gradients with a grid-shaped leading source axis.
     ! Callers requiring rank-15 output should use the flat displacement API.
-    subroutine evaluate_plan_displacement_grid_gradient_real(plan,field,y,gradient,status, &
+    recursive subroutine evaluate_plan_displacement_grid_gradient_real(plan,field,y,gradient,status, &
                                                              matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real coefficients
-        real(dp), intent(in) :: field(..) !! (input rank, output dimensions)
-        real(dp), intent(out) :: y(..) !! warped image, rank 1 through 14
-        real(dp), intent(out) :: gradient(..) !! (input rank, output dimensions)
+        real(dp), intent(in) :: field(..) !! shape (d,t1,...,tq); additive source displacements on the destination grid
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! affine base mapping
-        real(dp), optional, intent(in) :: offset(:) !! affine base offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! block size
         real(dp), allocatable :: displacements(:,:),g(:,:)
         integer :: nr
@@ -1428,15 +1475,18 @@ contains
         if (status==spline_status_success) call scatter_real(reshape(g,[size(g)]),gradient)
     end subroutine evaluate_plan_displacement_grid_gradient_real
 
-    subroutine evaluate_plan_displacement_grid_gradient_complex(plan,field,y,gradient,status, &
+    recursive subroutine evaluate_plan_displacement_grid_gradient_complex(plan,field,y,gradient,status, &
                                                                 matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex coefficients
-        real(dp), intent(in) :: field(..) !! (input rank, output dimensions)
-        complex(dp), intent(out) :: y(..) !! warped image, rank 1 through 14
-        complex(dp), intent(out) :: gradient(..) !! (input rank, output dimensions)
+        real(dp), intent(in) :: field(..) !! shape (d,t1,...,tq); additive source displacements on the destination grid
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! affine base mapping
-        real(dp), optional, intent(in) :: offset(:) !! affine base offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! block size
         real(dp), allocatable :: displacements(:,:)
         complex(dp), allocatable :: g(:,:)
@@ -1460,9 +1510,12 @@ contains
         if (status==spline_status_success) call scatter_complex(reshape(g,[size(g)]),gradient)
     end subroutine evaluate_plan_displacement_grid_gradient_complex
 
-    subroutine pack_real(x,buf)
-        real(dp), intent(in) :: x(..) !! input array rank one through fifteen
-        real(dp), allocatable, intent(out) :: buf(:) !! column-major linearized data
+    recursive subroutine pack_real(x,buf)
+        !! r is the source/destination rank in 1..15; sj is its extent on axis j, sj>=0.
+        !! n is the product of these extents; empty arrays are permitted.
+        !! For unsupported ranks the allocated packed result has length zero.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sr); source samples or coefficients
+        real(dp), allocatable, intent(out) :: buf(:) !! shape (n); column-major packed values
         select rank(x)
         rank(1)
             buf=reshape(x,[size(x)])
@@ -1499,9 +1552,12 @@ contains
         end select
     end subroutine pack_real
 
-    subroutine scatter_real(buf,y)
-        real(dp), intent(in) :: buf(:) !! column-major linearized data
-        real(dp), intent(out) :: y(..) !! destination, same shape as original
+    recursive subroutine scatter_real(buf,y)
+        !! r is the source/destination rank in 1..15; sj is its extent on axis j, sj>=0.
+        !! n is the product of these extents; empty arrays are permitted.
+        !! The destination is filled only when size(buf)=n; otherwise it is undefined.
+        real(dp), intent(in) :: buf(:) !! shape (n); column-major packed values
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sr); destination values
         select rank(y)
         rank(1)
             if (size(buf)==size(y)) y=reshape(buf,shape(y))
@@ -1537,9 +1593,12 @@ contains
         end select
     end subroutine scatter_real
 
-    subroutine pack_complex(x,buf)
-        complex(dp), intent(in) :: x(..) !! input array rank one through fifteen
-        complex(dp), allocatable, intent(out) :: buf(:) !! column-major linearized data
+    recursive subroutine pack_complex(x,buf)
+        !! r is the source/destination rank in 1..15; sj is its extent on axis j, sj>=0.
+        !! n is the product of these extents; empty arrays are permitted.
+        !! For unsupported ranks the allocated packed result has length zero.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sr); source samples or coefficients
+        complex(dp), allocatable, intent(out) :: buf(:) !! shape (n); column-major packed values
         select rank(x)
         rank(1)
             buf=reshape(x,[size(x)])
@@ -1576,9 +1635,12 @@ contains
         end select
     end subroutine pack_complex
 
-    subroutine scatter_complex(buf,y)
-        complex(dp), intent(in) :: buf(:) !! column-major linearized data
-        complex(dp), intent(out) :: y(..) !! destination, same shape as original
+    recursive subroutine scatter_complex(buf,y)
+        !! r is the source/destination rank in 1..15; sj is its extent on axis j, sj>=0.
+        !! n is the product of these extents; empty arrays are permitted.
+        !! The destination is filled only when size(buf)=n; otherwise it is undefined.
+        complex(dp), intent(in) :: buf(:) !! shape (n); column-major packed values
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sr); destination values
         select rank(y)
         rank(1)
             if (size(buf)==size(y)) y=reshape(buf,shape(y))
@@ -1614,9 +1676,11 @@ contains
         end select
     end subroutine scatter_complex
 
-    subroutine filter_real_core(x,y,order,axis,status,mode)
-        real(dp), intent(in) :: x(..) !! arbitrary-rank sampled array
-        real(dp), intent(out) :: y(..) !! coefficient array, same shape
+    recursive subroutine filter_real_core(x,y,order,axis,status,mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, intent(in) :: order !! B-spline order 0..5
         integer, intent(in) :: axis !! 0 for all axes, otherwise 1..rank
         integer, intent(out) :: status !! zero for success
@@ -1647,9 +1711,11 @@ contains
         call scatter_real(input,y)
     end subroutine filter_real_core
 
-    subroutine filter_all_real(x,y,order,status,mode)
-        real(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        real(dp), intent(out) :: y(..) !! same-shape spline coefficients
+    recursive subroutine filter_all_real(x,y,order,status,mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, optional, intent(in) :: order !! default 3, supported 0..5
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default mirror
@@ -1660,9 +1726,11 @@ contains
         if (present(status)) status=code
     end subroutine filter_all_real
 
-    subroutine filter_axis_real(x,y,axis,order,status,mode)
-        real(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        real(dp), intent(out) :: y(..) !! same-shape filtered array
+    recursive subroutine filter_axis_real(x,y,axis,order,status,mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, intent(in) :: axis !! one-based axis to filter
         integer, optional, intent(in) :: order !! default 3
         integer, optional, intent(out) :: status !! zero on success
@@ -1674,23 +1742,29 @@ contains
         if (present(status)) status=code
     end subroutine filter_axis_real
 
-    subroutine cubic_real(x,y,status)
-        real(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        real(dp), intent(out) :: y(..) !! same-shape cubic spline coefficients
+    recursive subroutine cubic_real(x,y,status)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, optional, intent(out) :: status !! zero on success
         call filter_all_real(x,y,3,status)
     end subroutine cubic_real
 
-    subroutine quadratic_real(x,y,status)
-        real(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        real(dp), intent(out) :: y(..) !! same-shape quadratic spline coefficients
+    recursive subroutine quadratic_real(x,y,status)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, optional, intent(out) :: status !! zero on success
         call filter_all_real(x,y,2,status)
     end subroutine quadratic_real
 
-    subroutine filter_complex_core(x,y,order,axis,status,mode)
-        complex(dp), intent(in) :: x(..) !! arbitrary-rank sampled array
-        complex(dp), intent(out) :: y(..) !! coefficient array, same shape
+    recursive subroutine filter_complex_core(x,y,order,axis,status,mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, intent(in) :: order !! B-spline order 0..5
         integer, intent(in) :: axis !! 0 for all axes, otherwise 1..rank
         integer, intent(out) :: status !! zero for success
@@ -1721,9 +1795,11 @@ contains
         call scatter_complex(input,y)
     end subroutine filter_complex_core
 
-    subroutine filter_all_complex(x,y,order,status,mode)
-        complex(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        complex(dp), intent(out) :: y(..) !! same-shape spline coefficients
+    recursive subroutine filter_all_complex(x,y,order,status,mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, optional, intent(in) :: order !! default 3, supported 0..5
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! default mirror
@@ -1734,9 +1810,11 @@ contains
         if (present(status)) status=code
     end subroutine filter_all_complex
 
-    subroutine filter_axis_complex(x,y,axis,order,status,mode)
-        complex(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        complex(dp), intent(out) :: y(..) !! same-shape filtered array
+    recursive subroutine filter_axis_complex(x,y,axis,order,status,mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, intent(in) :: axis !! one-based axis to filter
         integer, optional, intent(in) :: order !! default 3
         integer, optional, intent(out) :: status !! zero on success
@@ -1748,25 +1826,32 @@ contains
         if (present(status)) status=code
     end subroutine filter_axis_complex
 
-    subroutine cubic_complex(x,y,status)
-        complex(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        complex(dp), intent(out) :: y(..) !! same-shape cubic spline coefficients
+    recursive subroutine cubic_complex(x,y,status)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, optional, intent(out) :: status !! zero on success
         call filter_all_complex(x,y,3,status)
     end subroutine cubic_complex
 
-    subroutine quadratic_complex(x,y,status)
-        complex(dp), intent(in) :: x(..) !! sampled array, rank 1..15
-        complex(dp), intent(out) :: y(..) !! same-shape quadratic spline coefficients
+    recursive subroutine quadratic_complex(x,y,status)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)=size(y,j)>=1.
+        !! The coefficient result retains the complete input shape.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        complex(dp), intent(out) :: y(..) !! shape (s1,...,sd); destination values
         integer, optional, intent(out) :: status !! zero on success
         call filter_all_complex(x,y,2,status)
     end subroutine quadratic_complex
 
     ! The plan owns a copy of its input (or its prefiltered coefficients),
     ! so it remains usable after the caller modifies or frees the input.
-    subroutine prepare_plan_core(samples,dims,plan,degree,boundary,filtered,fill,status,is_complex)
-        complex(dp), intent(in) :: samples(:) !! packed samples or coefficients
-        integer, intent(in) :: dims(:) !! shape of source image
+    recursive subroutine prepare_plan_core(samples,dims,plan,degree,boundary,filtered,fill,status,is_complex)
+        !! d=size(dims)>=1; dims are positive; n is the packed sample count, at least
+        !! product(dims).
+        !! Plan preparation requires d<=15 and stores one independently owned copy.
+        complex(dp), intent(in) :: samples(:) !! shape (n); samples or coefficients in column-major order
+        integer, intent(in) :: dims(:) !! shape (d); positive packed-array extents
         type(spline_interpolation_plan), intent(inout) :: plan !! prepared cache
         integer, intent(in) :: degree !! interpolation order, 0 through 5
         character(len=*), intent(in) :: boundary !! ndimage boundary extension
@@ -1814,8 +1899,9 @@ contains
         status=spline_status_success
     end subroutine prepare_plan_core
 
-    subroutine prepare_plan_real(x,plan,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: x(..) !! real samples or prefiltered coefficients
+    recursive subroutine prepare_plan_real(x,plan,order,status,mode,prefilter,cval)
+        !! d=rank(x) is in 1..15; sj=size(x,j)>=1; the plan owns its copied coefficients.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         type(spline_interpolation_plan), intent(inout) :: plan !! reusable spline cache
         integer, optional, intent(in) :: order !! spline order, default 3
         integer, intent(out) :: status !! zero for success
@@ -1846,8 +1932,9 @@ contains
             degree,boundary,filtered,fill,status,.false.)
     end subroutine prepare_plan_real
 
-    subroutine prepare_plan_complex(x,plan,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: x(..) !! complex samples or filtered coefficients
+    recursive subroutine prepare_plan_complex(x,plan,order,status,mode,prefilter,cval)
+        !! d=rank(x) is in 1..15; sj=size(x,j)>=1; the plan owns its copied coefficients.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         type(spline_interpolation_plan), intent(inout) :: plan !! reusable spline cache
         integer, optional, intent(in) :: order !! spline order, default 3
         integer, intent(out) :: status !! zero for success
@@ -1878,10 +1965,12 @@ contains
             fill,status,.true.)
     end subroutine prepare_plan_complex
 
-    subroutine evaluate_plan_core(plan,coords,values,status)
+    recursive subroutine evaluate_plan_core(plan,coords,values,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared cache
-        real(dp), intent(in) :: coords(:,:) !! one-based (rank, npoints)
-        complex(dp), intent(out) :: values(:) !! complex-valued query results
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, intent(out) :: status !! zero for success
 
         status=spline_status_invalid_input
@@ -1899,10 +1988,12 @@ contains
         end if
     end subroutine evaluate_plan_core
 
-    subroutine evaluate_plan_real(plan,coords,values,status)
+    recursive subroutine evaluate_plan_real(plan,coords,values,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real cache
-        real(dp), intent(in) :: coords(:,:) !! one-based positions
-        real(dp), intent(out) :: values(:) !! interpolated real samples
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        real(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, intent(out) :: status !! zero for success
         complex(dp), allocatable :: result(:)
 
@@ -1915,10 +2006,12 @@ contains
         if (status==spline_status_success) values=real(result,dp)
     end subroutine evaluate_plan_real
 
-    subroutine evaluate_plan_complex(plan,coords,values,status)
+    recursive subroutine evaluate_plan_complex(plan,coords,values,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! m=size(coords,2)>=0; output point count is m; empty query sets are permitted.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex cache
-        real(dp), intent(in) :: coords(:,:) !! one-based positions
-        complex(dp), intent(out) :: values(:) !! interpolated complex samples
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, intent(out) :: status !! zero for success
 
         values=(0.0_dp,0.0_dp)
@@ -1930,10 +2023,12 @@ contains
 
     ! Shape-preserving plan evaluation. Coordinate leading axis specifies
     ! source dimensions and trailing axes describe the destination shape.
-    subroutine evaluate_plan_grid_real(plan,coords,y,status)
+    recursive subroutine evaluate_plan_grid_real(plan,coords,y,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real cache
-        real(dp), intent(in) :: coords(..) !! shape (rank(source), shape(y))
-        real(dp), intent(out) :: y(..) !! output rank 1 through 14
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero for success
         real(dp), allocatable :: packed(:), locations(:,:), values(:)
         integer, allocatable :: dims(:)
@@ -1955,10 +2050,12 @@ contains
         if (status==spline_status_success) call scatter_real(values,y)
     end subroutine evaluate_plan_grid_real
 
-    subroutine evaluate_plan_grid_complex(plan,coords,y,status)
+    recursive subroutine evaluate_plan_grid_complex(plan,coords,y,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex cache
-        real(dp), intent(in) :: coords(..) !! shape (rank(source), shape(y))
-        complex(dp), intent(out) :: y(..) !! output rank 1 through 14
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero for success
         real(dp), allocatable :: packed(:), locations(:,:)
         complex(dp), allocatable :: values(:)
@@ -1984,11 +2081,13 @@ contains
     ! Grid-shaped analytic coordinate derivatives. The leading gradient axis
     ! is the input rank; the remaining axes match the image destination.
     ! Coordinates and destination may be noncontiguous; output rank <=14.
-    subroutine evaluate_plan_grid_gradient_real(plan,coords,y,gradient,status)
+    recursive subroutine evaluate_plan_grid_gradient_real(plan,coords,y,gradient,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real spline plan
-        real(dp), intent(in) :: coords(..) !! shape [input rank, shape(y)]
-        real(dp), intent(out) :: y(..) !! shape-preserving interpolated values
-        real(dp), intent(out) :: gradient(..) !! [input rank, shape(y)] derivatives
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
         integer, intent(out) :: status !! success or input/resource error
         real(dp), allocatable :: packed(:),locations(:,:),v(:),g(:,:)
         integer, allocatable :: dims(:)
@@ -2017,11 +2116,13 @@ contains
         call scatter_real(reshape(g,[size(g)]),gradient)
     end subroutine evaluate_plan_grid_gradient_real
 
-    subroutine evaluate_plan_grid_gradient_complex(plan,coords,y,gradient,status)
+    recursive subroutine evaluate_plan_grid_gradient_complex(plan,coords,y,gradient,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex spline plan
-        real(dp), intent(in) :: coords(..) !! shape [input rank, shape(y)]
-        complex(dp), intent(out) :: y(..) !! shape-preserving interpolated values
-        complex(dp), intent(out) :: gradient(..) !! [input rank, shape(y)] derivatives
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
         integer, intent(out) :: status !! success or input/resource error
         real(dp), allocatable :: packed(:),locations(:,:)
         complex(dp), allocatable :: v(:),g(:,:)
@@ -2052,10 +2153,13 @@ contains
     ! Tensor-product grid evaluation performs one-dimensional contractions
     ! instead of repeating a rank-dimensional kernel at every output pixel.
     ! Working buffers are bounded independently of the kernel rank.
-    subroutine evaluate_plan_tensor_core(plan,grid,values,status)
+    recursive subroutine evaluate_plan_tensor_core(plan,grid,values,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! size(grid)=d; each coordinate vector is allocated, finite and nonempty.
+        !! m is the product of their lengths; size(values)=m.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared source and coefficients
-        type(spline_axis_grid), intent(in) :: grid(:) !! one coordinate vector per source axis
-        complex(dp), intent(out) :: values(:) !! packed output in Fortran array order
+        type(spline_axis_grid), intent(in) :: grid(:) !! shape (d); one-based coordinate vector for each output axis
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, intent(out) :: status !! spline status
         integer(int64), parameter :: max_tensor_elements=8000000_int64
         complex(dp), allocatable :: work(:), next(:)
@@ -2201,10 +2305,13 @@ contains
         status=spline_status_success
     end subroutine evaluate_plan_tensor_core
 
-    subroutine evaluate_plan_tensor_real(plan,grid,y,status)
+    recursive subroutine evaluate_plan_tensor_real(plan,grid,y,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! q=d; size(grid)=d; each grid(j)%coordinates is allocated with length tj.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real spline source
-        type(spline_axis_grid), intent(in) :: grid(:) !! one-based axis coordinate vectors
-        real(dp), intent(out) :: y(..) !! tensor product output, rank matches source
+        type(spline_axis_grid), intent(in) :: grid(:) !! shape (d); one-based coordinate vector for each output axis
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! spline status
         complex(dp), allocatable :: values(:)
         integer :: d
@@ -2226,10 +2333,13 @@ contains
         if (status==spline_status_success) call scatter_real(real(values,dp),y)
     end subroutine evaluate_plan_tensor_real
 
-    subroutine evaluate_plan_tensor_complex(plan,grid,y,status)
+    recursive subroutine evaluate_plan_tensor_complex(plan,grid,y,status)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! q=d; size(grid)=d; each grid(j)%coordinates is allocated with length tj.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex spline source
-        type(spline_axis_grid), intent(in) :: grid(:) !! one-based axis coordinate vectors
-        complex(dp), intent(out) :: y(..) !! tensor product output, rank matches source
+        type(spline_axis_grid), intent(in) :: grid(:) !! shape (d); one-based coordinate vector for each output axis
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! spline status
         complex(dp), allocatable :: values(:)
         integer :: d
@@ -2256,25 +2366,34 @@ contains
     ! coordinate table; the source plan is not modified by any evaluation.
     ! Affine offsets and matrices follow SciPy's zero-based convention.
     ! Callback coordinates, on both sides, use Fortran one-based indexing.
-    subroutine evaluate_plan_transform_core(plan,out_dims,values,status,matrix,offset,mapping,batch_size,batch_mapping, &
+    recursive subroutine evaluate_plan_transform_core(plan,out_dims,values,status,matrix,offset,mapping,batch_size,batch_mapping, &
         displacements,gradient,dmatrix,doffset,hessian,hmm,hmo,hoo)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=size(out_dims) is in 1..15; out_dims are positive; m=product(out_dims).
+        !! Matrix and offset must occur together; without an affine base, displacement maps
+        !! require d=q.
+        !! dmatrix/doffset are paired; hmm/hmo/hoo occur together and require affine first
+        !! derivatives.
+        !! Only one coordinate callback may be present, excluding affine/displacement arguments.
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! prepared source coefficients
-        integer, intent(in) :: out_dims(:) !! destination extents
-        complex(dp), intent(out) :: values(:) !! packed destination samples
+        integer, intent(in) :: out_dims(:) !! shape (q); positive destination extents
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! source-by-output affine matrix
-        real(dp), optional, intent(in) :: offset(:) !! zero-based source offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         procedure(ndimage_coordinate_map), optional :: mapping !! one-based scalar callback
         integer, optional, intent(in) :: batch_size !! maximum positions per interpolation block
         procedure(ndimage_coordinate_batch_map), optional :: batch_mapping !! vectorized coordinate callback
-        real(dp), optional, intent(in) :: displacements(:,:) !! (input rank, flat output pixels), additive offsets
-        complex(dp), optional, intent(out) :: gradient(:,:) !! (input rank, flat output), dI/d displacement
-        complex(dp), optional, intent(out) :: dmatrix(:,:,:) !! (input rank, output rank, pixels)
-        complex(dp), optional, intent(out) :: doffset(:,:) !! (input rank, pixels)
-        complex(dp), optional, intent(out) :: hessian(:,:,:) !! displacement Hessian (input rank, input rank, pixels)
-        complex(dp), optional, intent(out) :: hmm(:,:,:,:,:) !! affine matrix-matrix second derivatives
-        complex(dp), optional, intent(out) :: hmo(:,:,:,:) !! affine matrix-offset second derivatives
-        complex(dp), optional, intent(out) :: hoo(:,:,:) !! affine offset-offset second derivatives
+        real(dp), optional, intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        complex(dp), optional, intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
+        complex(dp), optional, intent(out) :: dmatrix(:,:,:) !! shape (d,q,m); first derivatives with respect to affine matrix
+        !! entries
+        complex(dp), optional, intent(out) :: doffset(:,:) !! shape (d,m); first derivatives with respect to affine offsets
+        complex(dp), optional, intent(out) :: hessian(:,:,:) !! shape (d,d,m); second coordinate derivatives
+        complex(dp), optional, intent(out) :: hmm(:,:,:,:,:) !! shape (d,q,d,q,m); matrix-matrix second derivatives
+        complex(dp), optional, intent(out) :: hmo(:,:,:,:) !! shape (d,q,d,m); matrix-offset second derivatives
+        complex(dp), optional, intent(out) :: hoo(:,:,:) !! shape (d,d,m); offset-offset second derivatives
         real(dp), allocatable :: coords(:,:)
         integer, allocatable :: output_block(:,:)
         complex(dp), allocatable :: block_values(:),block_gradient(:,:),block_hessian(:,:,:)
@@ -2465,11 +2584,14 @@ contains
     ! A rank-15 output instead uses the flat field interface, because
     ! Fortran permits no rank-16 arrays. Source coordinates are one-based;
     ! displacements themselves are additive pixel offsets.
-    subroutine flatten_plan_displacements(field,nr,out_dims,flattened,status)
-        real(dp), intent(in) :: field(..) !! real displacement grid, rank 2..15
+    recursive subroutine flatten_plan_displacements(field,nr,out_dims,flattened,status)
+        !! q=size(out_dims) is in 1..14; tj=out_dims(j)>=1; m=product(out_dims).
+        !! nr is the prepared source rank in 1..15; rank(field)=q+1; allocation succeeds only on
+        !! status zero.
+        real(dp), intent(in) :: field(..) !! shape (nr,t1,...,tq); additive source displacements on the destination grid
         integer, intent(in) :: nr !! source rank
-        integer, intent(in) :: out_dims(:) !! destination dimensions
-        real(dp), allocatable, intent(out) :: flattened(:,:) !! (nr, product(out_dims))
+        integer, intent(in) :: out_dims(:) !! shape (q); positive destination extents
+        real(dp), allocatable, intent(out) :: flattened(:,:) !! shape (nr,m); source displacements in column-major point order
         integer, intent(out) :: status !! zero on success
         integer :: npixels,dd,d
         integer(int64) :: count
@@ -2535,15 +2657,18 @@ contains
     ! with respect to source coordinates, NOT spatial derivatives of the
     ! displacement field or the Jacobian of the affine base transform.
     ! The gradient is flattened (source rank, number of output pixels).
-    subroutine evaluate_plan_displacement_gradient_real(plan,displacements,y,gradient,status, &
+    recursive subroutine evaluate_plan_displacement_gradient_real(plan,displacements,y,gradient,status, &
                                                         matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached real source
-        real(dp), intent(in) :: displacements(:,:) !! (source rank, output pixels)
-        real(dp), intent(out) :: y(..) !! warped real image, rank 1..15
-        real(dp), intent(out) :: gradient(:,:) !! derivatives of output w.r.t. displacements
+        real(dp), intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(out) :: status !! zero for success
-        real(dp), optional, intent(in) :: matrix(:,:) !! affine source-by-output map
-        real(dp), optional, intent(in) :: offset(:) !! affine source offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! coordinate batch size
         complex(dp), allocatable :: flat(:),grad(:,:)
         integer :: nr
@@ -2569,15 +2694,18 @@ contains
         end if
     end subroutine evaluate_plan_displacement_gradient_real
 
-    subroutine evaluate_plan_displacement_gradient_complex(plan,displacements,y,gradient,status, &
+    recursive subroutine evaluate_plan_displacement_gradient_complex(plan,displacements,y,gradient,status, &
                                                            matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex source
-        real(dp), intent(in) :: displacements(:,:) !! (source rank, output pixels)
-        complex(dp), intent(out) :: y(..) !! warped complex image, rank 1..15
-        complex(dp), intent(out) :: gradient(:,:) !! derivatives of output w.r.t. displacements
+        real(dp), intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
         integer, intent(out) :: status !! zero for success
-        real(dp), optional, intent(in) :: matrix(:,:) !! affine source-by-output map
-        real(dp), optional, intent(in) :: offset(:) !! affine source offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! coordinate batch size
         complex(dp), allocatable :: flat(:)
         integer :: nr
@@ -2600,13 +2728,16 @@ contains
         if (status==spline_status_success) call scatter_complex(flat,y)
     end subroutine evaluate_plan_displacement_gradient_complex
 
-    subroutine evaluate_plan_displacement_real(plan,displacements,y,status,matrix,offset,batch_size)
+    recursive subroutine evaluate_plan_displacement_real(plan,displacements,y,status,matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached real image coefficients
-        real(dp), intent(in) :: displacements(:,:) !! (source rank, number of output pixels)
-        real(dp), intent(out) :: y(..) !! real destination, rank 1..15
+        real(dp), intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! zero-based affine source-by-output map
-        real(dp), optional, intent(in) :: offset(:) !! zero-based source offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! output pixels per interpolation block
         complex(dp), allocatable :: flat(:)
 
@@ -2624,13 +2755,16 @@ contains
         if (status==spline_status_success) call scatter_real(real(flat,dp),y)
     end subroutine evaluate_plan_displacement_real
 
-    subroutine evaluate_plan_displacement_complex(plan,displacements,y,status,matrix,offset,batch_size)
+    recursive subroutine evaluate_plan_displacement_complex(plan,displacements,y,status,matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex image coefficients
-        real(dp), intent(in) :: displacements(:,:) !! (source rank, number of output pixels)
-        complex(dp), intent(out) :: y(..) !! complex destination, rank 1..15
+        real(dp), intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! zero-based affine source-by-output map
-        real(dp), optional, intent(in) :: offset(:) !! zero-based source offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! output pixels per interpolation block
         complex(dp), allocatable :: flat(:)
 
@@ -2650,13 +2784,16 @@ contains
 
     ! Convenience interface for a dense field with a leading source-axis
     ! component. The output may have at most 14 axes in this representation.
-    subroutine evaluate_plan_displacement_grid_real(plan,field,y,status,matrix,offset,batch_size)
+    recursive subroutine evaluate_plan_displacement_grid_real(plan,field,y,status,matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached real image coefficients
-        real(dp), intent(in) :: field(..) !! shape (source rank, output extents...)
-        real(dp), intent(out) :: y(..) !! real destination, rank 1..14
+        real(dp), intent(in) :: field(..) !! shape (d,t1,...,tq); additive source displacements on the destination grid
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! optional zero-based affine matrix
-        real(dp), optional, intent(in) :: offset(:) !! optional zero-based affine offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! interpolation block size
         real(dp), allocatable :: flat_field(:,:)
 
@@ -2668,13 +2805,16 @@ contains
         call evaluate_plan_displacement_real(plan,flat_field,y,status,matrix,offset,batch_size)
     end subroutine evaluate_plan_displacement_grid_real
 
-    subroutine evaluate_plan_displacement_grid_complex(plan,field,y,status,matrix,offset,batch_size)
+    recursive subroutine evaluate_plan_displacement_grid_complex(plan,field,y,status,matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..14; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex image coefficients
-        real(dp), intent(in) :: field(..) !! shape (source rank, output extents...)
-        complex(dp), intent(out) :: y(..) !! complex destination, rank 1..14
+        real(dp), intent(in) :: field(..) !! shape (d,t1,...,tq); additive source displacements on the destination grid
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! optional zero-based affine matrix
-        real(dp), optional, intent(in) :: offset(:) !! optional zero-based affine offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! interpolation block size
         real(dp), allocatable :: flat_field(:,:)
 
@@ -2691,17 +2831,19 @@ contains
     ! hmatrix(a,j,b,k,p) = d2 value_p / dmatrix(a,j) dmatrix(b,k).
     ! hcross(a,j,b,p) = d2 value_p / dmatrix(a,j) doffset(b).
     ! hoffset(a,b,p) = d2 value_p / doffset(a) doffset(b).
-    subroutine evaluate_plan_affine_hessian_real(plan,matrix,offset,y,dmatrix,doffset, &
+    recursive subroutine evaluate_plan_affine_hessian_real(plan,matrix,offset,y,dmatrix,doffset, &
                                                 hmatrix,hcross,hoffset,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! cached real spline coefficients
-        real(dp), intent(in) :: matrix(:,:) !! source-by-destination affine map
-        real(dp), intent(in) :: offset(:) !! zero-based source offset
-        real(dp), intent(out) :: y(..) !! transformed image
-        real(dp), intent(out) :: dmatrix(:,:,:) !! (input rank, output rank, pixels)
-        real(dp), intent(out) :: doffset(:,:) !! (input rank, pixels)
-        real(dp), intent(out) :: hmatrix(:,:,:,:,:) !! (input rank, output rank, input rank, output rank, pixels)
-        real(dp), intent(out) :: hcross(:,:,:,:) !! (input rank, output rank, input rank, pixels)
-        real(dp), intent(out) :: hoffset(:,:,:) !! (input rank, input rank, pixels)
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: dmatrix(:,:,:) !! shape (d,q,m); first derivatives with respect to affine matrix entries
+        real(dp), intent(out) :: doffset(:,:) !! shape (d,m); first derivatives with respect to affine offsets
+        real(dp), intent(out) :: hmatrix(:,:,:,:,:) !! shape (d,q,d,q,m); matrix-matrix second derivatives
+        real(dp), intent(out) :: hcross(:,:,:,:) !! shape (d,q,d,m); matrix-offset second derivatives
+        real(dp), intent(out) :: hoffset(:,:,:) !! shape (d,d,m); offset-offset second derivatives
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum block size
         complex(dp), allocatable :: v(:),dm(:,:,:),db(:,:),hm(:,:,:,:,:),hc(:,:,:,:),hb(:,:,:)
@@ -2742,17 +2884,19 @@ contains
         hoffset=real(hb,dp)
     end subroutine evaluate_plan_affine_hessian_real
 
-    subroutine evaluate_plan_affine_hessian_complex(plan,matrix,offset,y,dmatrix,doffset, &
+    recursive subroutine evaluate_plan_affine_hessian_complex(plan,matrix,offset,y,dmatrix,doffset, &
                                                    hmatrix,hcross,hoffset,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex spline coefficients
-        real(dp), intent(in) :: matrix(:,:) !! source-by-destination affine map
-        real(dp), intent(in) :: offset(:) !! zero-based source offset
-        complex(dp), intent(out) :: y(..) !! transformed image
-        complex(dp), intent(out) :: dmatrix(:,:,:) !! (input rank, output rank, pixels)
-        complex(dp), intent(out) :: doffset(:,:) !! (input rank, pixels)
-        complex(dp), intent(out) :: hmatrix(:,:,:,:,:) !! second matrix derivatives
-        complex(dp), intent(out) :: hcross(:,:,:,:) !! matrix-offset derivatives
-        complex(dp), intent(out) :: hoffset(:,:,:) !! offset-offset derivatives
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: dmatrix(:,:,:) !! shape (d,q,m); first derivatives with respect to affine matrix entries
+        complex(dp), intent(out) :: doffset(:,:) !! shape (d,m); first derivatives with respect to affine offsets
+        complex(dp), intent(out) :: hmatrix(:,:,:,:,:) !! shape (d,q,d,q,m); matrix-matrix second derivatives
+        complex(dp), intent(out) :: hcross(:,:,:,:) !! shape (d,q,d,m); matrix-offset second derivatives
+        complex(dp), intent(out) :: hoffset(:,:,:) !! shape (d,d,m); offset-offset second derivatives
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum block size
         complex(dp), allocatable :: v(:)
@@ -2789,16 +2933,19 @@ contains
 
     ! A displacement is additive in source-coordinate space. Its Hessian
     ! is therefore exactly the spline coordinate Hessian at each mapped site.
-    subroutine evaluate_plan_displacement_hessian_real(plan,displacements,y,gradient,hessian,status, &
+    recursive subroutine evaluate_plan_displacement_hessian_real(plan,displacements,y,gradient,hessian,status, &
                                                        matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached real spline coefficients
-        real(dp), intent(in) :: displacements(:,:) !! (source rank, output pixels)
-        real(dp), intent(out) :: y(..) !! warped image, ranks 1 through 15
-        real(dp), intent(out) :: gradient(:,:) !! (source rank, output pixels)
-        real(dp), intent(out) :: hessian(:,:,:) !! (source rank, source rank, output pixels)
+        real(dp), intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
+        real(dp), intent(out) :: hessian(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! zero-based affine base
-        real(dp), optional, intent(in) :: offset(:) !! zero-based affine offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! maximum batch size
         complex(dp), allocatable :: v(:),g(:,:),h(:,:,:)
         integer :: nr,np
@@ -2826,16 +2973,19 @@ contains
         hessian=real(h,dp)
     end subroutine evaluate_plan_displacement_hessian_real
 
-    subroutine evaluate_plan_displacement_hessian_complex(plan,displacements,y,gradient,hessian,status, &
+    recursive subroutine evaluate_plan_displacement_hessian_complex(plan,displacements,y,gradient,hessian,status, &
                                                           matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex spline coefficients
-        real(dp), intent(in) :: displacements(:,:) !! (source rank, output pixels)
-        complex(dp), intent(out) :: y(..) !! warped image
-        complex(dp), intent(out) :: gradient(:,:) !! (source rank, output pixels)
-        complex(dp), intent(out) :: hessian(:,:,:) !! (source rank, source rank, pixels)
+        real(dp), intent(in) :: displacements(:,:) !! shape (d,m); additive source displacements in point order
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: gradient(:,:) !! shape (d,m); first coordinate derivatives
+        complex(dp), intent(out) :: hessian(:,:,:) !! shape (d,d,m); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! zero-based affine base
-        real(dp), optional, intent(in) :: offset(:) !! zero-based affine offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! maximum batch size
         complex(dp), allocatable :: v(:)
         integer :: nr,np
@@ -2862,16 +3012,19 @@ contains
 
     ! Grid-shaped displacement Hessians require two leading source axes and
     ! hence a destination of rank at most 13 under Fortran's rank-15 limit.
-    subroutine evaluate_plan_displacement_grid_hessian_real(plan,field,y,gradient,hessian,status, &
+    recursive subroutine evaluate_plan_displacement_grid_hessian_real(plan,field,y,gradient,hessian,status, &
                                                             matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..13; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached real image coefficients
-        real(dp), intent(in) :: field(..) !! shape [source rank, shape(y)]
-        real(dp), intent(out) :: y(..) !! warped grid, rank 1 through 13
-        real(dp), intent(out) :: gradient(..) !! shape [source rank, shape(y)]
-        real(dp), intent(out) :: hessian(..) !! shape [source rank, source rank, shape(y)]
+        real(dp), intent(in) :: field(..) !! shape (d,t1,...,tq); additive source displacements on the destination grid
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
+        real(dp), intent(out) :: hessian(..) !! shape (d,d,t1,...,tq); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! affine base map
-        real(dp), optional, intent(in) :: offset(:) !! affine base offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! interpolation block size
         real(dp), allocatable :: flat_field(:,:),g(:,:),h(:,:,:)
         integer :: nr
@@ -2897,16 +3050,19 @@ contains
         call scatter_real(reshape(h,[size(h)]),hessian)
     end subroutine evaluate_plan_displacement_grid_hessian_real
 
-    subroutine evaluate_plan_displacement_grid_hessian_complex(plan,field,y,gradient,hessian,status, &
+    recursive subroutine evaluate_plan_displacement_grid_hessian_complex(plan,field,y,gradient,hessian,status, &
                                                                matrix,offset,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..13; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
+        !! Optional matrix and offset must occur together; without an affine base d=q.
         type(spline_interpolation_plan), intent(in) :: plan !! cached complex image coefficients
-        real(dp), intent(in) :: field(..) !! shape [source rank, shape(y)]
-        complex(dp), intent(out) :: y(..) !! warped grid, rank 1 through 13
-        complex(dp), intent(out) :: gradient(..) !! shape [source rank, shape(y)]
-        complex(dp), intent(out) :: hessian(..) !! shape [source rank, source rank, shape(y)]
+        real(dp), intent(in) :: field(..) !! shape (d,t1,...,tq); additive source displacements on the destination grid
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: gradient(..) !! shape (d,t1,...,tq); first coordinate derivatives
+        complex(dp), intent(out) :: hessian(..) !! shape (d,d,t1,...,tq); second coordinate derivatives
         integer, intent(out) :: status !! zero on success
-        real(dp), optional, intent(in) :: matrix(:,:) !! affine base map
-        real(dp), optional, intent(in) :: offset(:) !! affine base offset
+        real(dp), optional, intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), optional, intent(in) :: offset(:) !! shape (d); zero-based source offset
         integer, optional, intent(in) :: batch_size !! interpolation block size
         real(dp), allocatable :: flat_field(:,:)
         complex(dp), allocatable :: g(:,:),h(:,:,:)
@@ -2939,13 +3095,15 @@ contains
     ! dI/d(matrix(i,j))=(x_output(j)-1)*dI/d(x_source(i)),
     ! dI/d(offset(i))=dI/d(x_source(i)). No finite differences are used.
     ! Parameter derivatives are returned in flattened column-major pixel order.
-    subroutine evaluate_plan_affine_gradient_real(plan,matrix,offset,y,dmatrix,doffset,status,batch_size)
+    recursive subroutine evaluate_plan_affine_gradient_real(plan,matrix,offset,y,dmatrix,doffset,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real-valued plan
-        real(dp), intent(in) :: matrix(:,:) !! input-rank by output-rank affine coefficients
-        real(dp), intent(in) :: offset(:) !! zero-based source offsets
-        real(dp), intent(out) :: y(..) !! transformed image
-        real(dp), intent(out) :: dmatrix(:,:,:) !! (source rank, output rank, pixels)
-        real(dp), intent(out) :: doffset(:,:) !! (source rank, pixels)
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        real(dp), intent(out) :: dmatrix(:,:,:) !! shape (d,q,m); first derivatives with respect to affine matrix entries
+        real(dp), intent(out) :: doffset(:,:) !! shape (d,m); first derivatives with respect to affine offsets
         integer, intent(out) :: status !! success or validation/resource error
         integer, optional, intent(in) :: batch_size !! samples per interpolation batch
         complex(dp), allocatable :: v(:),dm(:,:,:),db(:,:)
@@ -2978,13 +3136,15 @@ contains
         doffset=real(db,dp)
     end subroutine evaluate_plan_affine_gradient_real
 
-    subroutine evaluate_plan_affine_gradient_complex(plan,matrix,offset,y,dmatrix,doffset,status,batch_size)
+    recursive subroutine evaluate_plan_affine_gradient_complex(plan,matrix,offset,y,dmatrix,doffset,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex-valued plan
-        real(dp), intent(in) :: matrix(:,:) !! input-rank by output-rank affine coefficients
-        real(dp), intent(in) :: offset(:) !! zero-based source offsets
-        complex(dp), intent(out) :: y(..) !! transformed image
-        complex(dp), intent(out) :: dmatrix(:,:,:) !! (source rank, output rank, pixels)
-        complex(dp), intent(out) :: doffset(:,:) !! (source rank, pixels)
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
+        complex(dp), intent(out) :: dmatrix(:,:,:) !! shape (d,q,m); first derivatives with respect to affine matrix entries
+        complex(dp), intent(out) :: doffset(:,:) !! shape (d,m); first derivatives with respect to affine offsets
         integer, intent(out) :: status !! success or validation/resource error
         integer, optional, intent(in) :: batch_size !! samples per interpolation batch
         complex(dp), allocatable :: v(:)
@@ -3015,11 +3175,13 @@ contains
         call scatter_complex(v,y)
     end subroutine evaluate_plan_affine_gradient_complex
 
-    subroutine evaluate_plan_affine_real(plan,matrix,offset,y,status,batch_size)
+    recursive subroutine evaluate_plan_affine_real(plan,matrix,offset,y,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! real-valued prepared plan
-        real(dp), intent(in) :: matrix(:,:) !! shape (input rank, output rank)
-        real(dp), intent(in) :: offset(:) !! source offset, in zero-based units
-        real(dp), intent(out) :: y(..) !! caller-allocated output, rank 1 through 15
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum coordinates per batch
         complex(dp), allocatable :: flat(:)
@@ -3037,11 +3199,13 @@ contains
         if (status==spline_status_success) call scatter_real(real(flat,dp),y)
     end subroutine evaluate_plan_affine_real
 
-    subroutine evaluate_plan_affine_complex(plan,matrix,offset,y,status,batch_size)
+    recursive subroutine evaluate_plan_affine_complex(plan,matrix,offset,y,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! complex-valued prepared plan
-        real(dp), intent(in) :: matrix(:,:) !! shape (input rank, output rank)
-        real(dp), intent(in) :: offset(:) !! source offset, in zero-based units
-        complex(dp), intent(out) :: y(..) !! caller-allocated output, rank 1 through 15
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,q); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum coordinates per batch
         complex(dp), allocatable :: flat(:)
@@ -3062,10 +3226,12 @@ contains
     ! SciFort extension: the callback transforms an entire block of points.
     ! This saves one procedure call per pixel and permits array-based maps.
     ! A final block may contain fewer columns than batch_size.
-    subroutine evaluate_plan_geometric_batch_real(plan,mapping,y,status,batch_size)
+    recursive subroutine evaluate_plan_geometric_batch_real(plan,mapping,y,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared real source
         procedure(ndimage_coordinate_batch_map) :: mapping !! batched output-to-input mapping
-        real(dp), intent(out) :: y(..) !! caller-allocated real output, rank 1 through 15
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum columns per callback, 1..8192
         complex(dp), allocatable :: flat(:)
@@ -3084,10 +3250,12 @@ contains
         if (status==spline_status_success) call scatter_real(real(flat,dp),y)
     end subroutine evaluate_plan_geometric_batch_real
 
-    subroutine evaluate_plan_geometric_batch_complex(plan,mapping,y,status,batch_size)
+    recursive subroutine evaluate_plan_geometric_batch_complex(plan,mapping,y,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! prepared complex source
         procedure(ndimage_coordinate_batch_map) :: mapping !! batched output-to-input mapping
-        complex(dp), intent(out) :: y(..) !! caller-allocated complex output, rank 1 through 15
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum columns per callback, 1..8192
         complex(dp), allocatable :: flat(:)
@@ -3106,10 +3274,12 @@ contains
         if (status==spline_status_success) call scatter_complex(flat,y)
     end subroutine evaluate_plan_geometric_batch_complex
 
-    subroutine evaluate_plan_geometric_real(plan,mapping,y,status,batch_size)
+    recursive subroutine evaluate_plan_geometric_real(plan,mapping,y,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! real-valued prepared plan
         procedure(ndimage_coordinate_map) :: mapping !! one-based output-to-source mapping
-        real(dp), intent(out) :: y(..) !! caller-allocated output, rank 1 through 15
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum coordinates per batch
         complex(dp), allocatable :: flat(:)
@@ -3127,10 +3297,12 @@ contains
         if (status==spline_status_success) call scatter_real(real(flat,dp),y)
     end subroutine evaluate_plan_geometric_real
 
-    subroutine evaluate_plan_geometric_complex(plan,mapping,y,status,batch_size)
+    recursive subroutine evaluate_plan_geometric_complex(plan,mapping,y,status,batch_size)
+        !! d is the prepared source rank in 1..15; the plan must be successfully prepared.
+        !! q=rank(y) is in 1..15; tj=size(y,j)>=1; m=size(y)=product([t1,...,tq]).
         type(spline_interpolation_plan), intent(in) :: plan !! complex-valued prepared plan
         procedure(ndimage_coordinate_map) :: mapping !! one-based output-to-source mapping
-        complex(dp), intent(out) :: y(..) !! caller-allocated output, rank 1 through 15
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: batch_size !! maximum coordinates per batch
         complex(dp), allocatable :: flat(:)
@@ -3148,10 +3320,12 @@ contains
         if (status==spline_status_success) call scatter_complex(flat,y)
     end subroutine evaluate_plan_geometric_complex
 
-    subroutine coordinates_real(coeff,coords,values,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: coeff(..) !! coefficients, rank 1..15
-        real(dp), intent(in) :: coords(:,:) !! coordinates: (rank, npoints), ONE-BASED
-        real(dp), intent(out) :: values(:) !! output values, length npoints
+    recursive subroutine coordinates_real(coeff,coords,values,order,status,mode,prefilter,cval)
+        !! d=rank(coeff) is in 1..15; sj=size(coeff,j)>=1; m=size(coords,2)>=0.
+        !! size(values)=m; empty query sets are permitted.
+        real(dp), intent(in) :: coeff(..) !! shape (s1,...,sd); packed interpolation coefficients
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        real(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, optional, intent(in) :: order !! order zero through five; default three
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! ndimage boundary extension
@@ -3191,7 +3365,7 @@ contains
         allocate(result(size(values)))
         if (filter_first .and. degree>1) then
             block
-                complex(dp), allocatable :: coeff(:)
+                complex(dp), allocatable :: coeff(:) !! shape (s1,...,sd); packed interpolation coefficients
                 integer, allocatable :: expanded(:), halo(:)
                 call prepare_interpolation_coeff(work,dims,degree,boundary,fill, &
                                                  coeff,expanded,halo,code)
@@ -3210,10 +3384,12 @@ contains
         if (present(status)) status=code
     end subroutine coordinates_real
 
-    subroutine coordinates_complex(coeff,coords,values,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: coeff(..) !! coefficients, rank 1..15
-        real(dp), intent(in) :: coords(:,:) !! coordinates: (rank, npoints), ONE-BASED
-        complex(dp), intent(out) :: values(:) !! output values, length npoints
+    recursive subroutine coordinates_complex(coeff,coords,values,order,status,mode,prefilter,cval)
+        !! d=rank(coeff) is in 1..15; sj=size(coeff,j)>=1; m=size(coords,2)>=0.
+        !! size(values)=m; empty query sets are permitted.
+        complex(dp), intent(in) :: coeff(..) !! shape (s1,...,sd); packed interpolation coefficients
+        real(dp), intent(in) :: coords(:,:) !! shape (d,m); one-based source coordinates
+        complex(dp), intent(out) :: values(:) !! shape (m); interpolated values
         integer, optional, intent(in) :: order !! order zero through five; default three
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! ndimage boundary extension
@@ -3253,7 +3429,7 @@ contains
         allocate(result(size(values)))
         if (filter_first .and. degree>1) then
             block
-                complex(dp), allocatable :: coeff(:)
+                complex(dp), allocatable :: coeff(:) !! shape (s1,...,sd); packed interpolation coefficients
                 integer, allocatable :: expanded(:), halo(:)
                 call prepare_interpolation_coeff(work,dims,degree,boundary,fill, &
                                                  coeff,expanded,halo,code)
@@ -3275,10 +3451,12 @@ contains
     ! Shape-preserving map_coordinates variant. The first coordinate axis
     ! selects input dimensions and every remaining axis shapes the output.
     ! Unlike map_coordinates_nd, this new interface defaults to prefiltering.
-    subroutine coordinate_grid_real(x,coords,y,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: x(..) !! real input, rank 1 through 15
-        real(dp), intent(in) :: coords(..) !! shape (rank(x), shape(y))
-        real(dp), intent(out) :: y(..) !! output, rank 1 through 14
+    recursive subroutine coordinate_grid_real(x,coords,y,order,status,mode,prefilter,cval)
+        !! d=rank(x) is in 1..15; q=rank(y) is in 1..14; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! rank(coords)=q+1; source and destination ranks may differ.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, optional, intent(in) :: order !! interpolation degree, default 3
         integer, optional, intent(out) :: status !! spline status
         character(len=*), optional, intent(in) :: mode !! boundary mode
@@ -3313,10 +3491,12 @@ contains
         if (present(status)) status=code
     end subroutine coordinate_grid_real
 
-    subroutine coordinate_grid_complex(x,coords,y,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: x(..) !! complex input, rank 1 through 15
-        real(dp), intent(in) :: coords(..) !! shape (rank(x), shape(y))
-        complex(dp), intent(out) :: y(..) !! output, rank 1 through 14
+    recursive subroutine coordinate_grid_complex(x,coords,y,order,status,mode,prefilter,cval)
+        !! d=rank(x) is in 1..15; q=rank(y) is in 1..14; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! rank(coords)=q+1; source and destination ranks may differ.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: coords(..) !! shape (d,t1,...,tq); one-based source coordinates
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, optional, intent(in) :: order !! interpolation degree, default 3
         integer, optional, intent(out) :: status !! spline status
         character(len=*), optional, intent(in) :: mode !! boundary mode
@@ -3352,13 +3532,15 @@ contains
         if (present(status)) status=code
     end subroutine coordinate_grid_complex
 
-    subroutine affine_samples(work,in_dims,out_dims,mat,offset,out_flat,degree,boundary,filter_first,fill,status)
-        complex(dp), intent(in) :: work(:) !! input in column-major order
-        integer, intent(in) :: in_dims(:) !! dimensions of input
-        integer, intent(in) :: out_dims(:) !! dimensions of output
-        real(dp), intent(in) :: mat(:,:) !! affine matrix
-        real(dp), intent(in) :: offset(:) !! offset in 0-based input units
-        complex(dp), intent(out) :: out_flat(:) !! column-major destination
+    recursive subroutine affine_samples(work,in_dims,out_dims,mat,offset,out_flat,degree,boundary,filter_first,fill,status)
+        !! d=size(in_dims) is in 1..15; in_dims/out_dims are positive and have equal lengths.
+        !! n=size(work)>=product(in_dims); m=size(out_flat)=product(out_dims).
+        complex(dp), intent(in) :: work(:) !! shape (n); packed source samples or coefficients
+        integer, intent(in) :: in_dims(:) !! shape (d); positive source extents
+        integer, intent(in) :: out_dims(:) !! shape (d); positive destination extents
+        real(dp), intent(in) :: mat(:,:) !! shape (d,d); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        complex(dp), intent(out) :: out_flat(:) !! shape (m); interpolated values in column-major order
         integer, intent(in) :: degree !! 0 through 5
         character(len=*), intent(in) :: boundary !! boundary mode
         logical, intent(in) :: filter_first !! optionally prefilter
@@ -3426,11 +3608,12 @@ contains
         status=spline_status_success
     end subroutine affine_samples
 
-    subroutine affine_real(x,matrix,offset,y,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: x(..) !! rank 1..15 input
-        real(dp), intent(in) :: matrix(:,:) !! square affine transform
-        real(dp), intent(in) :: offset(:) !! 0-based offset into input
-        real(dp), intent(out) :: y(..) !! caller-allocated destination
+    recursive subroutine affine_real(x,matrix,offset,y,order,status,mode,prefilter,cval)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,d); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! interpolation order, default 3
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -3470,11 +3653,12 @@ contains
         if (present(status)) status=code
     end subroutine affine_real
 
-    subroutine affine_complex(x,matrix,offset,y,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: x(..) !! rank 1..15 input
-        real(dp), intent(in) :: matrix(:,:) !! square affine transform
-        real(dp), intent(in) :: offset(:) !! 0-based offset into input
-        complex(dp), intent(out) :: y(..) !! caller-allocated destination
+    recursive subroutine affine_complex(x,matrix,offset,y,order,status,mode,prefilter,cval)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: matrix(:,:) !! shape (d,d); zero-based affine output-to-input mapping
+        real(dp), intent(in) :: offset(:) !! shape (d); zero-based source offset
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! interpolation order, default 3
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -3510,10 +3694,11 @@ contains
         if (present(status)) status=code
     end subroutine affine_complex
 
-    subroutine shift_real(x,displacement,y,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: x(..) !! sampled real array
-        real(dp), intent(in) :: displacement(:) !! shifts in samples along each axis
-        real(dp), intent(out) :: y(..) !! shifted real array
+    recursive subroutine shift_real(x,displacement,y,order,status,mode,prefilter,cval)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: displacement(:) !! shape (d); additive shifts in samples along each source axis
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! order 0 through 5
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -3531,10 +3716,11 @@ contains
         call affine_real(x,identity,-displacement,y,order,status,mode,prefilter,cval)
     end subroutine shift_real
 
-    subroutine shift_complex(x,displacement,y,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: x(..) !! sampled complex array
-        real(dp), intent(in) :: displacement(:) !! shifts in samples along each axis
-        complex(dp), intent(out) :: y(..) !! shifted complex array
+    recursive subroutine shift_complex(x,displacement,y,order,status,mode,prefilter,cval)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: displacement(:) !! shape (d); additive shifts in samples along each source axis
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! order 0 through 5
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary extension
@@ -3554,7 +3740,7 @@ contains
 
 
     ! Shape helpers follow NumPy/Python's ties-to-even rounding, unlike NINT.
-    pure integer function nearest_even_positive(x) result(y)
+    recursive pure integer function nearest_even_positive(x) result(y)
         real(dp), intent(in) :: x !! nonnegative finite extent
         integer :: lower
         real(dp) :: delta
@@ -3565,9 +3751,11 @@ contains
         if (delta==0.5_dp .and. modulo(lower,2)/=0) y=lower+1
     end function nearest_even_positive
 
-    function zoom_shape_vector(input_shape,factors,status) result(out_shape)
-        integer, intent(in) :: input_shape(:) !! extents, 1 to 15 axes
-        real(dp), intent(in) :: factors(:) !! positive zoom factors, per axis
+    recursive function zoom_shape_vector(input_shape,factors,status) result(out_shape)
+        !! d=size(input_shape) is in 1..15; input extents are positive.
+        !! The allocated result has length d; valid rotation axes are distinct indices in 1..d.
+        integer, intent(in) :: input_shape(:) !! shape (d); positive source extents
+        real(dp), intent(in) :: factors(:) !! shape (d); positive zoom factors per source axis
         integer, optional, intent(out) :: status !! success or invalid input
         integer, allocatable :: out_shape(:)
         real(dp) :: scaled
@@ -3594,20 +3782,26 @@ contains
         if (present(status)) status=spline_status_success
     end function zoom_shape_vector
 
-    function zoom_shape_scalar(input_shape,factor,status) result(out_shape)
-        integer, intent(in) :: input_shape(:) !! extents, 1 to 15 axes
+    recursive function zoom_shape_scalar(input_shape,factor,status) result(out_shape)
+        !! d=size(input_shape) is in 1..15; input extents are positive.
+        !! The allocated result has length d; valid rotation axes are distinct indices in 1..d.
+        integer, intent(in) :: input_shape(:) !! shape (d); positive source extents
         real(dp), intent(in) :: factor !! common zoom factor
         integer, optional, intent(out) :: status !! zero on success
         integer, allocatable :: out_shape(:)
         out_shape=zoom_shape_vector(input_shape,spread(factor,1,size(input_shape)),status)
     end function zoom_shape_scalar
 
-    subroutine zoom_matrix(input_shape,output_shape,grid,matrix,offset)
-        integer, intent(in) :: input_shape(:) !! input array shape
-        integer, intent(in) :: output_shape(:) !! output array shape
+    recursive subroutine zoom_matrix(input_shape,output_shape,grid,matrix,offset)
+        !! d=size(input_shape)>=1; source/destination extents are positive.
+        !! s=size(output_shape)>=d; mr=size(matrix,1)>=d; mc=size(matrix,2)>=d;
+        !! no=size(offset)>=d.
+        !! The leading d-by-d block and first d offsets define the requested mapping.
+        integer, intent(in) :: input_shape(:) !! shape (d); positive source extents
+        integer, intent(in) :: output_shape(:) !! shape (s); positive destination extents
         logical, intent(in) :: grid !! count full pixel extent, not centers
-        real(dp), intent(out) :: matrix(:,:) !! output-to-input mapping
-        real(dp), intent(out) :: offset(:) !! zero-based mapping origin
+        real(dp), intent(out) :: matrix(:,:) !! shape (mr,mc); zero-based affine output-to-input mapping
+        real(dp), intent(out) :: offset(:) !! shape (no); zero-based source offset
         real(dp) :: spacing
         integer :: d,n
 
@@ -3627,10 +3821,12 @@ contains
         end do
     end subroutine zoom_matrix
 
-    subroutine zoom_real(x,factors,y,order,status,mode,prefilter,cval,grid_mode)
-        real(dp), intent(in) :: x(..) !! real input, rank 1..15
-        real(dp), intent(in) :: factors(:) !! positive factors for each axis
-        real(dp), intent(out) :: y(..) !! caller-allocated zoomed array
+    recursive subroutine zoom_real(x,factors,y,order,status,mode,prefilter,cval,grid_mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The output extents must match zoom_shape_nd for the supplied factor(s).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: factors(:) !! shape (d); positive zoom factors per source axis
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! spline order, 0..5
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
@@ -3657,10 +3853,12 @@ contains
         if (present(status)) status=code
     end subroutine zoom_real
 
-    subroutine zoom_complex(x,factors,y,order,status,mode,prefilter,cval,grid_mode)
-        complex(dp), intent(in) :: x(..) !! complex input, rank 1..15
-        real(dp), intent(in) :: factors(:) !! positive factors for each axis
-        complex(dp), intent(out) :: y(..) !! caller-allocated zoomed array
+    recursive subroutine zoom_complex(x,factors,y,order,status,mode,prefilter,cval,grid_mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The output extents must match zoom_shape_nd for the supplied factor(s).
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
+        real(dp), intent(in) :: factors(:) !! shape (d); positive zoom factors per source axis
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! spline order, 0..5
         integer, optional, intent(out) :: status !! zero on success
         character(len=*), optional, intent(in) :: mode !! boundary mode
@@ -3687,10 +3885,12 @@ contains
         if (present(status)) status=code
     end subroutine zoom_complex
 
-    subroutine zoom_real_scalar(x,factor,y,order,status,mode,prefilter,cval,grid_mode)
-        real(dp), intent(in) :: x(..) !! real input
+    recursive subroutine zoom_real_scalar(x,factor,y,order,status,mode,prefilter,cval,grid_mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The output extents must match zoom_shape_nd for the supplied factor(s).
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         real(dp), intent(in) :: factor !! common factor for all axes
-        real(dp), intent(out) :: y(..) !! caller-allocated output
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! spline order 0..5
         integer, optional, intent(out) :: status !! success status
         character(len=*), optional, intent(in) :: mode !! extension mode
@@ -3702,10 +3902,12 @@ contains
         call zoom_real(x,factors,y,order,status,mode,prefilter,cval,grid_mode)
     end subroutine zoom_real_scalar
 
-    subroutine zoom_complex_scalar(x,factor,y,order,status,mode,prefilter,cval,grid_mode)
-        complex(dp), intent(in) :: x(..) !! complex input
+    recursive subroutine zoom_complex_scalar(x,factor,y,order,status,mode,prefilter,cval,grid_mode)
+        !! d=rank(x)=rank(y) is in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The output extents must match zoom_shape_nd for the supplied factor(s).
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         real(dp), intent(in) :: factor !! common factor for all axes
-        complex(dp), intent(out) :: y(..) !! caller-allocated output
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
         integer, optional, intent(in) :: order !! spline order 0..5
         integer, optional, intent(out) :: status !! success status
         character(len=*), optional, intent(in) :: mode !! extension mode
@@ -3717,7 +3919,7 @@ contains
         call zoom_complex(x,factors,y,order,status,mode,prefilter,cval,grid_mode)
     end subroutine zoom_complex_scalar
 
-    pure subroutine rotation_trig(angle,c,s)
+    recursive pure subroutine rotation_trig(angle,c,s)
         real(dp), intent(in) :: angle !! degrees
         real(dp), intent(out) :: c,s !! cosine and sine
         real(dp) :: a
@@ -3747,10 +3949,12 @@ contains
         end if
     end subroutine rotation_trig
 
-    function rotate_shape_nd(input_shape,angle,axes,reshape,status) result(out_shape)
-        integer, intent(in) :: input_shape(:) !! extents of rank >= 2
+    recursive function rotate_shape_nd(input_shape,angle,axes,reshape,status) result(out_shape)
+        !! d=size(input_shape) is in 2..15; input extents are positive.
+        !! The allocated result has length d; valid rotation axes are distinct indices in 1..d.
+        integer, intent(in) :: input_shape(:) !! shape (d); positive source extents
         real(dp), intent(in) :: angle !! rotation angle in degrees
-        integer, optional, intent(in) :: axes(:) !! two one-based axes
+        integer, optional, intent(in) :: axes(:) !! shape (2); distinct one-based rotation axes, default [1,2] when optional
         logical, optional, intent(in) :: reshape !! default true
         integer, optional, intent(out) :: status !! zero on success
         integer, allocatable :: out_shape(:)
@@ -3794,13 +3998,17 @@ contains
         if (present(status)) status=spline_status_success
     end function rotate_shape_nd
 
-    subroutine rotate_transform(input_shape,output_shape,angle,axes,matrix,offset)
-        integer, intent(in) :: input_shape(:) !! original shape
-        integer, intent(in) :: output_shape(:) !! rotated shape
+    recursive subroutine rotate_transform(input_shape,output_shape,angle,axes,matrix,offset)
+        !! d=size(input_shape)>=1; source/destination extents are positive.
+        !! s=size(output_shape)>=d; mr=size(matrix,1)>=d; mc=size(matrix,2)>=d;
+        !! no=size(offset)>=d.
+        !! The leading d-by-d block and first d offsets define the requested mapping.
+        integer, intent(in) :: input_shape(:) !! shape (d); positive source extents
+        integer, intent(in) :: output_shape(:) !! shape (s); positive destination extents
         real(dp), intent(in) :: angle !! degrees
         integer, intent(in) :: axes(2) !! sorted one-based axes
-        real(dp), intent(out) :: matrix(:,:) !! inverse rotation matrix
-        real(dp), intent(out) :: offset(:) !! zero-based input offset
+        real(dp), intent(out) :: matrix(:,:) !! shape (mr,mc); zero-based affine output-to-input mapping
+        real(dp), intent(out) :: offset(:) !! shape (no); zero-based source offset
         real(dp) :: c,s,cen_a,cen_b
         integer :: d,a,b
 
@@ -3822,11 +4030,13 @@ contains
         offset(b)=0.5_dp*real(input_shape(b)-1,dp)+s*cen_a-c*cen_b
     end subroutine rotate_transform
 
-    subroutine rotate_real(x,angle,y,axes,reshape,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: x(..) !! real input rank 2..15
+    recursive subroutine rotate_real(x,angle,y,axes,reshape,order,status,mode,prefilter,cval)
+        !! d=rank(x)=rank(y) is in 2..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The output extents must match rotate_shape_nd; axes are distinct and lie in 1..d.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         real(dp), intent(in) :: angle !! rotation in degrees
-        real(dp), intent(out) :: y(..) !! rotated output of requested shape
-        integer, optional, intent(in) :: axes(:) !! two one-based axes, default [1,2]
+        real(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
+        integer, optional, intent(in) :: axes(:) !! shape (2); distinct one-based rotation axes, default [1,2] when optional
         logical, optional, intent(in) :: reshape !! default true
         integer, optional, intent(in) :: order !! spline order 0..5
         integer, optional, intent(out) :: status !! zero on success
@@ -3852,11 +4062,13 @@ contains
         if (present(status)) status=code
     end subroutine rotate_real
 
-    subroutine rotate_complex(x,angle,y,axes,reshape,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: x(..) !! complex input rank 2..15
+    recursive subroutine rotate_complex(x,angle,y,axes,reshape,order,status,mode,prefilter,cval)
+        !! d=rank(x)=rank(y) is in 2..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The output extents must match rotate_shape_nd; axes are distinct and lie in 1..d.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         real(dp), intent(in) :: angle !! rotation in degrees
-        complex(dp), intent(out) :: y(..) !! rotated output of requested shape
-        integer, optional, intent(in) :: axes(:) !! two one-based axes, default [1,2]
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,td); destination values
+        integer, optional, intent(in) :: axes(:) !! shape (2); distinct one-based rotation axes, default [1,2] when optional
         logical, optional, intent(in) :: reshape !! default true
         integer, optional, intent(in) :: order !! spline order 0..5
         integer, optional, intent(out) :: status !! zero on success
@@ -3884,11 +4096,14 @@ contains
 
     ! Build the full coordinate map in C-order, as SciPy invokes mapping.
     ! Coordinates remain one-based at the Fortran callback boundary.
-    subroutine geometric_coordinate_table(input_rank,out_dims,mapping,coords,status)
+    recursive subroutine geometric_coordinate_table(input_rank,out_dims,mapping,coords,status)
+        !! q=size(out_dims) and input_rank are in 1..15; destination extents are positive.
+        !! m=product(out_dims); source coordinate table is allocated only after resource
+        !! validation.
         integer, intent(in) :: input_rank !! rank of source image, 1 through 15
-        integer, intent(in) :: out_dims(:) !! positive extents of destination array
+        integer, intent(in) :: out_dims(:) !! shape (q); positive destination extents
         procedure(ndimage_coordinate_map) :: mapping !! coordinate mapping callback
-        real(dp), allocatable, intent(out) :: coords(:,:) !! source locations for output pixels
+        real(dp), allocatable, intent(out) :: coords(:,:) !! shape (input_rank,m); one-based source coordinates
         integer, intent(out) :: status !! 0 success, 1 invalid, 2 resource limit
         integer(int64) :: n,cpos,rem,flat,stride(size(out_dims))
         integer :: nd,d,component,output_coords(size(out_dims))
@@ -3929,10 +4144,13 @@ contains
 
     ! SciPy geometric_transform equivalent, with one-based callback coordinates.
     ! Destination and source ranks may differ, matching SciPy's output_shape.
-    subroutine geometric_real(x,mapping,y,order,status,mode,prefilter,cval)
-        real(dp), intent(in) :: x(..) !! real source image, ranks 1 through 15
+    recursive subroutine geometric_real(x,mapping,y,order,status,mode,prefilter,cval)
+        !! d=rank(x) and q=rank(y) are independently in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The mapping receives q one-based output indices and fills d one-based input
+        !! coordinates.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         procedure(ndimage_coordinate_map) :: mapping !! output-to-input coordinate callback
-        real(dp), intent(out) :: y(..) !! caller-shaped destination, ranks 1 through 15
+        real(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, optional, intent(in) :: order !! interpolation order 0..5, default 3
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 resource limit
         character(len=*), optional, intent(in) :: mode !! boundary mode, default constant
@@ -3972,10 +4190,13 @@ contains
         if (present(status)) status=code
     end subroutine geometric_real
 
-    subroutine geometric_complex(x,mapping,y,order,status,mode,prefilter,cval)
-        complex(dp), intent(in) :: x(..) !! complex source image, ranks 1 through 15
+    recursive subroutine geometric_complex(x,mapping,y,order,status,mode,prefilter,cval)
+        !! d=rank(x) and q=rank(y) are independently in 1..15; sj=size(x,j)>=1; tj=size(y,j)>=1.
+        !! The mapping receives q one-based output indices and fills d one-based input
+        !! coordinates.
+        complex(dp), intent(in) :: x(..) !! shape (s1,...,sd); source samples or coefficients
         procedure(ndimage_coordinate_map) :: mapping !! output-to-input coordinate callback
-        complex(dp), intent(out) :: y(..) !! caller-shaped complex destination
+        complex(dp), intent(out) :: y(..) !! shape (t1,...,tq); destination values
         integer, optional, intent(in) :: order !! interpolation order 0..5, default 3
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 resource limit
         character(len=*), optional, intent(in) :: mode !! boundary mode, default constant

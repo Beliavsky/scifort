@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "module": "scifort_spline_nd_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "spline": {
+      "source": "src/signal_spline_nd.f90",
+      "module": "scifort_signal_spline_nd",
+      "type": "spline_interpolation_plan",
+      "create": "plan_create",
+      "destroy": "plan_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/spline_nd_ownership.f90"
+}

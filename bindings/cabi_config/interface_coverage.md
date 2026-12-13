@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5355 |
+| exports | 5424 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4049 |
+| array_adapters | 4116 |
 | elementwise | 1192 |
-| python | 5241 |
+| python | 5308 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5144,6 +5144,75 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spheroidal_values_bridge | values_pro_rad2_array |  |  | scifort_pro_rad2_array_f64 |  | spheroidal_values.pro_rad2_array |
 | scifort_spheroidal_values_bridge | values_pro_rad2_cv |  |  | scifort_pro_rad2_cv_f64 |  | spheroidal_values.pro_rad2_cv |
 | scifort_spheroidal_values_bridge | values_pro_rad2_cv_array |  |  | scifort_pro_rad2_cv_array_f64 |  | spheroidal_values.pro_rad2_cv_array |
+| scifort_spline_nd_bridge | affine_complex |  |  | scifort_spline_nd_affine_complex |  | spline_nd.affine_complex |
+| scifort_spline_nd_bridge | affine_real |  |  | scifort_spline_nd_affine_real |  | spline_nd.affine_real |
+| scifort_spline_nd_bridge | coordinate_grid_complex |  |  | scifort_spline_nd_coordinate_grid_complex |  | spline_nd.coordinate_grid_complex |
+| scifort_spline_nd_bridge | coordinate_grid_real |  |  | scifort_spline_nd_coordinate_grid_real |  | spline_nd.coordinate_grid_real |
+| scifort_spline_nd_bridge | coordinates_complex |  |  | scifort_spline_nd_coordinates_complex |  | spline_nd.coordinates_complex |
+| scifort_spline_nd_bridge | coordinates_real |  |  | scifort_spline_nd_coordinates_real |  | spline_nd.coordinates_real |
+| scifort_spline_nd_bridge | cubic_complex |  |  | scifort_spline_nd_cubic_complex |  | spline_nd.cubic_complex |
+| scifort_spline_nd_bridge | cubic_real |  |  | scifort_spline_nd_cubic_real |  | spline_nd.cubic_real |
+| scifort_spline_nd_bridge | filter_all_complex |  |  | scifort_spline_nd_filter_all_complex |  | spline_nd.filter_all_complex |
+| scifort_spline_nd_bridge | filter_all_real |  |  | scifort_spline_nd_filter_all_real |  | spline_nd.filter_all_real |
+| scifort_spline_nd_bridge | filter_axis_complex |  |  | scifort_spline_nd_filter_axis_complex |  | spline_nd.filter_axis_complex |
+| scifort_spline_nd_bridge | filter_axis_real |  |  | scifort_spline_nd_filter_axis_real |  | spline_nd.filter_axis_real |
+| scifort_spline_nd_bridge | geometric_complex |  |  | scifort_spline_nd_geometric_complex |  | spline_nd.geometric_complex |
+| scifort_spline_nd_bridge | geometric_real |  |  | scifort_spline_nd_geometric_real |  | spline_nd.geometric_real |
+| scifort_spline_nd_bridge | quadratic_complex |  |  | scifort_spline_nd_quadratic_complex |  | spline_nd.quadratic_complex |
+| scifort_spline_nd_bridge | quadratic_real |  |  | scifort_spline_nd_quadratic_real |  | spline_nd.quadratic_real |
+| scifort_spline_nd_bridge | rotate_complex |  |  | scifort_spline_nd_rotate_complex |  | spline_nd.rotate_complex |
+| scifort_spline_nd_bridge | rotate_real |  |  | scifort_spline_nd_rotate_real |  | spline_nd.rotate_real |
+| scifort_spline_nd_bridge | rotate_shape_nd |  |  | scifort_spline_nd_rotate_shape_nd |  | spline_nd.rotate_shape_nd |
+| scifort_spline_nd_bridge | shift_complex |  |  | scifort_spline_nd_shift_complex |  | spline_nd.shift_complex |
+| scifort_spline_nd_bridge | shift_real |  |  | scifort_spline_nd_shift_real |  | spline_nd.shift_real |
+| scifort_spline_nd_bridge | zoom_complex |  |  | scifort_spline_nd_zoom_complex |  | spline_nd.zoom_complex |
+| scifort_spline_nd_bridge | zoom_complex_scalar |  |  | scifort_spline_nd_zoom_complex_scalar |  | spline_nd.zoom_complex_scalar |
+| scifort_spline_nd_bridge | zoom_real |  |  | scifort_spline_nd_zoom_real |  | spline_nd.zoom_real |
+| scifort_spline_nd_bridge | zoom_real_scalar |  |  | scifort_spline_nd_zoom_real_scalar |  | spline_nd.zoom_real_scalar |
+| scifort_spline_nd_bridge | zoom_shape_scalar |  |  | scifort_spline_nd_zoom_shape_scalar |  | spline_nd.zoom_shape_scalar |
+| scifort_spline_nd_bridge | zoom_shape_vector |  |  | scifort_spline_nd_zoom_shape_vector |  | spline_nd.zoom_shape_vector |
+| scifort_spline_nd_ownership | fb_owned_box_spline |  |  |  |  |  |
+| scifort_spline_nd_ownership | fb_owned_type_spline |  |  |  |  |  |
+| scifort_spline_nd_ownership | plan_create |  |  | scifort_spline_nd_create_plan |  | spline_nd_ownership.plan_create |
+| scifort_spline_nd_ownership | plan_destroy |  |  | scifort_spline_nd_destroy_plan |  | spline_nd_ownership.plan_destroy |
+| scifort_spline_nd_plan_bridge | affine_complex |  |  | scifort_spline_nd_plan_affine_complex |  | spline_nd_plan.affine_complex |
+| scifort_spline_nd_plan_bridge | affine_gradient_complex |  |  | scifort_spline_nd_plan_affine_gradient_complex |  | spline_nd_plan.affine_gradient_complex |
+| scifort_spline_nd_plan_bridge | affine_gradient_real |  |  | scifort_spline_nd_plan_affine_gradient_real |  | spline_nd_plan.affine_gradient_real |
+| scifort_spline_nd_plan_bridge | affine_hessian_complex |  |  | scifort_spline_nd_plan_affine_hessian_complex |  | spline_nd_plan.affine_hessian_complex |
+| scifort_spline_nd_plan_bridge | affine_hessian_real |  |  | scifort_spline_nd_plan_affine_hessian_real |  | spline_nd_plan.affine_hessian_real |
+| scifort_spline_nd_plan_bridge | affine_real |  |  | scifort_spline_nd_plan_affine_real |  | spline_nd_plan.affine_real |
+| scifort_spline_nd_plan_bridge | complex |  |  | scifort_spline_nd_plan_complex |  | spline_nd_plan.complex |
+| scifort_spline_nd_plan_bridge | displacement_complex |  |  | scifort_spline_nd_plan_displacement_complex |  | spline_nd_plan.displacement_complex |
+| scifort_spline_nd_plan_bridge | displacement_gradient_complex |  |  | scifort_spline_nd_plan_displacement_gradient_complex |  | spline_nd_plan.displacement_gradient_complex |
+| scifort_spline_nd_plan_bridge | displacement_gradient_real |  |  | scifort_spline_nd_plan_displacement_gradient_real |  | spline_nd_plan.displacement_gradient_real |
+| scifort_spline_nd_plan_bridge | displacement_grid_complex |  |  | scifort_spline_nd_plan_displacement_grid_complex |  | spline_nd_plan.displacement_grid_complex |
+| scifort_spline_nd_plan_bridge | displacement_grid_gradient_complex |  |  | scifort_spline_nd_plan_displacement_grid_gradient_complex |  | spline_nd_plan.displacement_grid_gradient_complex |
+| scifort_spline_nd_plan_bridge | displacement_grid_gradient_real |  |  | scifort_spline_nd_plan_displacement_grid_gradient_real |  | spline_nd_plan.displacement_grid_gradient_real |
+| scifort_spline_nd_plan_bridge | displacement_grid_hessian_complex |  |  | scifort_spline_nd_plan_displacement_grid_hessian_complex |  | spline_nd_plan.displacement_grid_hessian_complex |
+| scifort_spline_nd_plan_bridge | displacement_grid_hessian_real |  |  | scifort_spline_nd_plan_displacement_grid_hessian_real |  | spline_nd_plan.displacement_grid_hessian_real |
+| scifort_spline_nd_plan_bridge | displacement_grid_real |  |  | scifort_spline_nd_plan_displacement_grid_real |  | spline_nd_plan.displacement_grid_real |
+| scifort_spline_nd_plan_bridge | displacement_hessian_complex |  |  | scifort_spline_nd_plan_displacement_hessian_complex |  | spline_nd_plan.displacement_hessian_complex |
+| scifort_spline_nd_plan_bridge | displacement_hessian_real |  |  | scifort_spline_nd_plan_displacement_hessian_real |  | spline_nd_plan.displacement_hessian_real |
+| scifort_spline_nd_plan_bridge | displacement_real |  |  | scifort_spline_nd_plan_displacement_real |  | spline_nd_plan.displacement_real |
+| scifort_spline_nd_plan_bridge | geometric_batch_complex |  |  | scifort_spline_nd_plan_geometric_batch_complex |  | spline_nd_plan.geometric_batch_complex |
+| scifort_spline_nd_plan_bridge | geometric_batch_real |  |  | scifort_spline_nd_plan_geometric_batch_real |  | spline_nd_plan.geometric_batch_real |
+| scifort_spline_nd_plan_bridge | geometric_complex |  |  | scifort_spline_nd_plan_geometric_complex |  | spline_nd_plan.geometric_complex |
+| scifort_spline_nd_plan_bridge | geometric_real |  |  | scifort_spline_nd_plan_geometric_real |  | spline_nd_plan.geometric_real |
+| scifort_spline_nd_plan_bridge | gradient_complex |  |  | scifort_spline_nd_plan_gradient_complex |  | spline_nd_plan.gradient_complex |
+| scifort_spline_nd_plan_bridge | gradient_real |  |  | scifort_spline_nd_plan_gradient_real |  | spline_nd_plan.gradient_real |
+| scifort_spline_nd_plan_bridge | grid_complex |  |  | scifort_spline_nd_plan_grid_complex |  | spline_nd_plan.grid_complex |
+| scifort_spline_nd_plan_bridge | grid_gradient_complex |  |  | scifort_spline_nd_plan_grid_gradient_complex |  | spline_nd_plan.grid_gradient_complex |
+| scifort_spline_nd_plan_bridge | grid_gradient_real |  |  | scifort_spline_nd_plan_grid_gradient_real |  | spline_nd_plan.grid_gradient_real |
+| scifort_spline_nd_plan_bridge | grid_hessian_complex |  |  | scifort_spline_nd_plan_grid_hessian_complex |  | spline_nd_plan.grid_hessian_complex |
+| scifort_spline_nd_plan_bridge | grid_hessian_real |  |  | scifort_spline_nd_plan_grid_hessian_real |  | spline_nd_plan.grid_hessian_real |
+| scifort_spline_nd_plan_bridge | grid_real |  |  | scifort_spline_nd_plan_grid_real |  | spline_nd_plan.grid_real |
+| scifort_spline_nd_plan_bridge | hessian_complex |  |  | scifort_spline_nd_plan_hessian_complex |  | spline_nd_plan.hessian_complex |
+| scifort_spline_nd_plan_bridge | hessian_real |  |  | scifort_spline_nd_plan_hessian_real |  | spline_nd_plan.hessian_real |
+| scifort_spline_nd_plan_bridge | prepare_complex |  |  | scifort_spline_nd_plan_prepare_complex |  | spline_nd_plan.prepare_complex |
+| scifort_spline_nd_plan_bridge | prepare_real |  |  | scifort_spline_nd_plan_prepare_real |  | spline_nd_plan.prepare_real |
+| scifort_spline_nd_plan_bridge | real |  |  | scifort_spline_nd_plan_real |  | spline_nd_plan.real |
+| scifort_spline_nd_tensor_bridge | tensor_complex |  |  | scifort_spline_nd_tensor_tensor_complex |  | spline_nd_tensor.tensor_complex |
+| scifort_spline_nd_tensor_bridge | tensor_real |  |  | scifort_spline_nd_tensor_tensor_real |  | spline_nd_tensor.tensor_real |
 | scifort_statistical_legacy_bridge | extra_kolmogi | scifort_kolmogi_f64 | scifort_kolmogi_vec_f64 |  | scifort_kolmogi_elementwise_f64 | statistical_legacy.kolmogi |
 | scifort_statistical_legacy_bridge | extra_kolmogorov | scifort_kolmogorov_f64 | scifort_kolmogorov_vec_f64 |  | scifort_kolmogorov_elementwise_f64 | statistical_legacy.kolmogorov |
 | scifort_statistical_legacy_bridge | extra_smirnov | scifort_smirnov_f64 | scifort_smirnov_vec_f64 |  | scifort_smirnov_elementwise_f64 | statistical_legacy.smirnov |

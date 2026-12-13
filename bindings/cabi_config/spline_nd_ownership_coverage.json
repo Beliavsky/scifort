@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "fb_owned_box_spline",
+      "reason": "Internal native plan ownership type.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_spline",
+      "reason": "Internal native plan ownership type.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_create_plan"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "plan_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_destroy_plan"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/spline_nd_ownership.f90",
+  "source_sha256": "e95b8a1a38da6b8eb88f17c9bdb6672d25934ad97567dc976e0ab8344b1d0e3e"
+}

@@ -1,0 +1,182 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "lengths",
+        "coordinates",
+        "y",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_lengths1",
+        "n_coordinates1",
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_coordinates1": 0,
+        "n_lengths1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "tensor_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coordinates1": {
+            "argument": "coordinates",
+            "axis": 1
+          },
+          "n_lengths1": {
+            "argument": "lengths",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coordinates1": 0,
+          "n_lengths1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coordinates": [
+          "n_coordinates1"
+        ],
+        "lengths": [
+          "n_lengths1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_tensor_tensor_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "lengths",
+        "coordinates",
+        "y",
+        "status"
+      ],
+      "dimension_order": [
+        "n_lengths1",
+        "n_coordinates1",
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_coordinates1": 0,
+        "n_lengths1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "tensor_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coordinates1": {
+            "argument": "coordinates",
+            "axis": 1
+          },
+          "n_lengths1": {
+            "argument": "lengths",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coordinates1": 0,
+          "n_lengths1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coordinates": [
+          "n_coordinates1"
+        ],
+        "lengths": [
+          "n_lengths1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_tensor_tensor_real"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/spline_nd_tensor_bridge.f90",
+  "source_sha256": "b57f0991f1610f01d2f50569048fdc3181b79cb73599f2e3bd4762bfc9cb0635"
+}

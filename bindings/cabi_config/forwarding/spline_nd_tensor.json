@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/spline_nd_tensor_transport.f90",
+  "native_module": "scifort_spline_nd_tensor_transport",
+  "module": "scifort_spline_nd_tensor_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "tensor_real",
+      "target": "tensor_real",
+      "description": "Forward native tensor_real.",
+      "shapes": {
+        "lengths": [
+          "n_lengths1"
+        ],
+        "coordinates": [
+          "n_coordinates1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real source cache",
+        "lengths": "destination coordinate-axis counts",
+        "coordinates": "concatenated one-based axes",
+        "y": "tensor-product sampled values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "tensor_complex",
+      "target": "tensor_complex",
+      "description": "Forward native tensor_complex.",
+      "shapes": {
+        "lengths": [
+          "n_lengths1"
+        ],
+        "coordinates": [
+          "n_coordinates1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex source cache",
+        "lengths": "destination coordinate-axis counts",
+        "coordinates": "concatenated one-based axes",
+        "y": "tensor-product sampled values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spline_nd_tensor_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/spline_nd_ownership.json"
+}

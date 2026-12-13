@@ -1,0 +1,1890 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spline_nd.f90",
+  "native_module": "scifort_signal_spline_nd",
+  "module": "scifort_spline_nd_plan_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "hessian_real",
+      "target": "evaluate_spline_plan_with_hessian_nd",
+      "description": "Forward native evaluate_plan_hessian_real.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real-valued coefficients",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "specific": "evaluate_plan_hessian_real",
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "hessian_complex",
+      "target": "evaluate_spline_plan_with_hessian_nd",
+      "description": "Forward native evaluate_plan_hessian_complex.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex coefficients",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "specific": "evaluate_plan_hessian_complex",
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "grid_hessian_real",
+      "target": "evaluate_spline_plan_grid_with_hessian_nd",
+      "description": "Forward native evaluate_plan_grid_hessian_real.",
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real coefficients",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_grid_hessian_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "coords": "coords_shape",
+          "gradient": "gradient_shape",
+          "hessian": "hessian_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 13,
+        "rank_offsets": {
+          "coords": 1,
+          "gradient": 1,
+          "hessian": 2
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "grid_hessian_complex",
+      "target": "evaluate_spline_plan_grid_with_hessian_nd",
+      "description": "Forward native evaluate_plan_grid_hessian_complex.",
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex coefficients",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_grid_hessian_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "coords": "coords_shape",
+          "gradient": "gradient_shape",
+          "hessian": "hessian_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 13,
+        "rank_offsets": {
+          "coords": 1,
+          "gradient": 1,
+          "hessian": 2
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "affine_hessian_real",
+      "target": "evaluate_spline_plan_affine_with_hessian_nd",
+      "description": "Forward native evaluate_plan_affine_hessian_real.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "hmatrix": [
+          "n_hmatrix1",
+          "n_hmatrix2",
+          "n_hmatrix3",
+          "n_hmatrix4",
+          "n_hmatrix5"
+        ],
+        "hcross": [
+          "n_hcross1",
+          "n_hcross2",
+          "n_hcross3",
+          "n_hcross4"
+        ],
+        "hoffset": [
+          "n_hoffset1",
+          "n_hoffset2",
+          "n_hoffset3"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real spline coefficients",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "hmatrix": "matrix-matrix second derivatives",
+        "hcross": "matrix-offset second derivatives",
+        "hoffset": "offset-offset second derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum block size",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_affine_hessian_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "affine_hessian_complex",
+      "target": "evaluate_spline_plan_affine_with_hessian_nd",
+      "description": "Forward native evaluate_plan_affine_hessian_complex.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "hmatrix": [
+          "n_hmatrix1",
+          "n_hmatrix2",
+          "n_hmatrix3",
+          "n_hmatrix4",
+          "n_hmatrix5"
+        ],
+        "hcross": [
+          "n_hcross1",
+          "n_hcross2",
+          "n_hcross3",
+          "n_hcross4"
+        ],
+        "hoffset": [
+          "n_hoffset1",
+          "n_hoffset2",
+          "n_hoffset3"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex spline coefficients",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "hmatrix": "matrix-matrix second derivatives",
+        "hcross": "matrix-offset second derivatives",
+        "hoffset": "offset-offset second derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum block size",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_affine_hessian_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_hessian_real",
+      "target": "evaluate_spline_plan_displacement_with_hessian_nd",
+      "description": "Forward native evaluate_plan_displacement_hessian_real.",
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real spline coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "maximum batch size",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_hessian_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_hessian_complex",
+      "target": "evaluate_spline_plan_displacement_with_hessian_nd",
+      "description": "Forward native evaluate_plan_displacement_hessian_complex.",
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex spline coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "maximum batch size",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_hessian_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_grid_hessian_real",
+      "target": "evaluate_spline_plan_displacement_grid_with_hessian_nd",
+      "description": "Forward native evaluate_plan_displacement_grid_hessian_real.",
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_grid_hessian_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "field": "field_shape",
+          "gradient": "gradient_shape",
+          "hessian": "hessian_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 13,
+        "rank_offsets": {
+          "field": 1,
+          "gradient": 1,
+          "hessian": 2
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_grid_hessian_complex",
+      "target": "evaluate_spline_plan_displacement_grid_with_hessian_nd",
+      "description": "Forward native evaluate_plan_displacement_grid_hessian_complex.",
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_grid_hessian_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "field": "field_shape",
+          "gradient": "gradient_shape",
+          "hessian": "hessian_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 13,
+        "rank_offsets": {
+          "field": 1,
+          "gradient": 1,
+          "hessian": 2
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_grid_gradient_real",
+      "target": "evaluate_spline_plan_displacement_grid_with_gradient_nd",
+      "description": "Forward native evaluate_plan_displacement_grid_gradient_real.",
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_grid_gradient_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "field": "field_shape",
+          "gradient": "gradient_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "field": 1,
+          "gradient": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_grid_gradient_complex",
+      "target": "evaluate_spline_plan_displacement_grid_with_gradient_nd",
+      "description": "Forward native evaluate_plan_displacement_grid_gradient_complex.",
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_grid_gradient_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "field": "field_shape",
+          "gradient": "gradient_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "field": 1,
+          "gradient": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "grid_gradient_real",
+      "target": "evaluate_spline_plan_grid_with_gradient_nd",
+      "description": "Forward native evaluate_plan_grid_gradient_real.",
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real spline plan",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_grid_gradient_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "coords": "coords_shape",
+          "gradient": "gradient_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "coords": 1,
+          "gradient": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "grid_gradient_complex",
+      "target": "evaluate_spline_plan_grid_with_gradient_nd",
+      "description": "Forward native evaluate_plan_grid_gradient_complex.",
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex spline plan",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_grid_gradient_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "coords": "coords_shape",
+          "gradient": "gradient_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "coords": 1,
+          "gradient": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "affine_gradient_real",
+      "target": "evaluate_spline_plan_affine_with_gradient_nd",
+      "description": "Forward native evaluate_plan_affine_gradient_real.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real-valued plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "samples per interpolation batch",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_affine_gradient_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "affine_gradient_complex",
+      "target": "evaluate_spline_plan_affine_with_gradient_nd",
+      "description": "Forward native evaluate_plan_affine_gradient_complex.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex-valued plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "samples per interpolation batch",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_affine_gradient_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_gradient_real",
+      "target": "evaluate_spline_plan_displacement_with_gradient_nd",
+      "description": "Forward native evaluate_plan_displacement_gradient_real.",
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real source",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "coordinate batch size",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_gradient_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_gradient_complex",
+      "target": "evaluate_spline_plan_displacement_with_gradient_nd",
+      "description": "Forward native evaluate_plan_displacement_gradient_complex.",
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex source",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "coordinate batch size",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_gradient_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_real",
+      "target": "evaluate_spline_plan_displacement_nd",
+      "description": "Forward native evaluate_plan_displacement_real.",
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real image coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "output pixels per interpolation block",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_complex",
+      "target": "evaluate_spline_plan_displacement_nd",
+      "description": "Forward native evaluate_plan_displacement_complex.",
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex image coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "output pixels per interpolation block",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_grid_real",
+      "target": "evaluate_spline_plan_displacement_grid_nd",
+      "description": "Forward native evaluate_plan_displacement_grid_real.",
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached real image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_grid_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "field": "field_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "field": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "displacement_grid_complex",
+      "target": "evaluate_spline_plan_displacement_grid_nd",
+      "description": "Forward native evaluate_plan_displacement_grid_complex.",
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "cached complex image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_displacement_grid_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "field": "field_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "field": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "geometric_batch_real",
+      "target": "evaluate_spline_plan_geometric_batch_nd",
+      "description": "Forward native evaluate_plan_geometric_batch_real.",
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real source",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum columns per callback, 1..8192",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_geometric_batch_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "snapshot"
+        }
+      },
+      "callback_adapters": {
+        "mapping": {
+          "source": "src/signal_spline_nd.f90",
+          "module": "scifort_signal_spline_nd",
+          "interface": "ndimage_coordinate_batch_map",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "geometric_batch_complex",
+      "target": "evaluate_spline_plan_geometric_batch_nd",
+      "description": "Forward native evaluate_plan_geometric_batch_complex.",
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex source",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum columns per callback, 1..8192",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_geometric_batch_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "snapshot"
+        }
+      },
+      "callback_adapters": {
+        "mapping": {
+          "source": "src/signal_spline_nd.f90",
+          "module": "scifort_signal_spline_nd",
+          "interface": "ndimage_coordinate_batch_map",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "affine_real",
+      "target": "evaluate_spline_plan_affine_nd",
+      "description": "Forward native evaluate_plan_affine_real.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "real-valued prepared plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_affine_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "affine_complex",
+      "target": "evaluate_spline_plan_affine_nd",
+      "description": "Forward native evaluate_plan_affine_complex.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "complex-valued prepared plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_affine_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "geometric_real",
+      "target": "evaluate_spline_plan_geometric_nd",
+      "description": "Forward native evaluate_plan_geometric_real.",
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "real-valued prepared plan",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_geometric_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "snapshot"
+        }
+      },
+      "callback_adapters": {
+        "mapping": {
+          "source": "src/signal_spline_nd.f90",
+          "module": "scifort_signal_spline_nd",
+          "interface": "ndimage_coordinate_map",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "geometric_complex",
+      "target": "evaluate_spline_plan_geometric_nd",
+      "description": "Forward native evaluate_plan_geometric_complex.",
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "complex-valued prepared plan",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_geometric_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "snapshot"
+        }
+      },
+      "callback_adapters": {
+        "mapping": {
+          "source": "src/signal_spline_nd.f90",
+          "module": "scifort_signal_spline_nd",
+          "interface": "ndimage_coordinate_map",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "prepare_real",
+      "target": "prepare_spline_plan_nd",
+      "description": "Forward native prepare_plan_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "plan": "reusable spline cache",
+        "order": "spline order, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "extension, default mirror",
+        "prefilter": "filter samples once, default true",
+        "cval": "constant exterior, default zero",
+        "x_shape": "native extents in Fortran axis order"
+      },
+      "specific": "prepare_plan_real",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "prepare_complex",
+      "target": "prepare_spline_plan_nd",
+      "description": "Forward native prepare_plan_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "plan": "reusable spline cache",
+        "order": "spline order, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "extension, default mirror",
+        "prefilter": "filter samples once, default true",
+        "cval": "constant exterior, default zero",
+        "x_shape": "native extents in Fortran axis order"
+      },
+      "specific": "prepare_plan_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "real",
+      "target": "evaluate_spline_plan_nd",
+      "description": "Forward native evaluate_plan_real.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real cache",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "specific": "evaluate_plan_real",
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "complex",
+      "target": "evaluate_spline_plan_nd",
+      "description": "Forward native evaluate_plan_complex.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex cache",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "specific": "evaluate_plan_complex",
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "gradient_real",
+      "target": "evaluate_spline_plan_with_gradient_nd",
+      "description": "Forward native evaluate_plan_gradient_real.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "grad": [
+          "n_grad1",
+          "n_grad2"
+        ]
+      },
+      "argument_docs": {
+        "plan": "real-valued prepared plan",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "grad": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "specific": "evaluate_plan_gradient_real",
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "gradient_complex",
+      "target": "evaluate_spline_plan_with_gradient_nd",
+      "description": "Forward native evaluate_plan_gradient_complex.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "grad": [
+          "n_grad1",
+          "n_grad2"
+        ]
+      },
+      "argument_docs": {
+        "plan": "complex-valued prepared plan",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "grad": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "specific": "evaluate_plan_gradient_complex",
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "grid_real",
+      "target": "evaluate_spline_plan_grid_nd",
+      "description": "Forward native evaluate_plan_grid_real.",
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared real cache",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_grid_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "coords": "coords_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "coords": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "grid_complex",
+      "target": "evaluate_spline_plan_grid_nd",
+      "description": "Forward native evaluate_plan_grid_complex.",
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "plan": "prepared complex cache",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "evaluate_plan_grid_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "coords": "coords_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "coords": 1
+        }
+      },
+      "owned_arguments": {
+        "plan": {
+          "type": "spline",
+          "access": "read"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spline_nd_plan_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/spline_nd_ownership.json"
+}

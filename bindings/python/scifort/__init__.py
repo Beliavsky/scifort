@@ -28,6 +28,8 @@ from ._wavelets import WAVELET_GROUPS
 from ._extrema_design import EXTREMA_DESIGN_GROUPS
 from ._signal_splines import SIGNAL_SPLINE_GROUPS
 from ._spatial_filters import SPATIAL_FILTER_GROUPS, WhittakerResult
+from .ndimage import (NDIMAGE_GROUPS, NDImage, SplinePlan, SplineGradientResult,
+                      SplineHessianResult, SplineAffineGradientResult, SplineAffineHessianResult)
 from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
@@ -74,6 +76,7 @@ class Scifort(API):
             STREAM_GROUPS+SHORT_TIME_FFT_GROUPS+CONVOLUTION_GROUPS+FILTERING_GROUPS+
             UTILITY_GROUPS+DESIGN_GROUPS+STATE_GROUPS+FREQUENCY_GROUPS+SIGNAL_TOOL_GROUPS+CZT_GROUPS+WAVELET_GROUPS+EXTREMA_DESIGN_GROUPS+SIGNAL_SPLINE_GROUPS+SPATIAL_FILTER_GROUPS})
         self.exponnorm = Exponnorm(self._library)
+        self.ndimage = NDImage({name:getattr(self,name) for name in NDIMAGE_GROUPS})
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)
@@ -167,4 +170,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'PolePlacementResult', 'WhittakerResult', 'CZTPlan', 'ZoomFFTPlan', 'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
-           'ODEResult', 'DenseSolution']
+           'ODEResult', 'DenseSolution', 'SplinePlan', 'SplineGradientResult', 'SplineHessianResult',
+           'SplineAffineGradientResult', 'SplineAffineHessianResult']

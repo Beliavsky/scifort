@@ -197,10 +197,11 @@ and eight matrix procedures. R, MATLAB, and Octave
 wrappers are planned; see
 [language bindings](bindings/README.md).
 
-A [C ABI generator prototype](tools/cabi_generator/README.md) now produces
-scalar and bulk wrappers for all eight probability methods of eleven
-distribution families, plus an explicit-shape
-linear-solver adapter, from project-specific configuration.
+A [C ABI generator prototype](tools/cabi_generator/README.md) produces
+scalar, bulk and explicit-shape array interfaces from project-specific
+configuration. Reviewed interfaces cover distributions, linear algebra,
+integration, signal processing and other numerical modules, including
+[N-dimensional spline transforms and reusable plans](docs/nd_spline_c_api.md).
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

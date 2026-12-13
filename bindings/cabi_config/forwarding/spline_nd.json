@@ -1,0 +1,1141 @@
+{
+  "schema_version": 1,
+  "source": "src/signal_spline_nd.f90",
+  "native_module": "scifort_signal_spline_nd",
+  "module": "scifort_spline_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "filter_all_real",
+      "target": "spline_filter_nd",
+      "description": "Forward native filter_all_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "order": "default 3, supported 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "default mirror",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "filter_all_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filter_all_complex",
+      "target": "spline_filter_nd",
+      "description": "Forward native filter_all_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "order": "default 3, supported 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "default mirror",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "filter_all_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filter_axis_real",
+      "target": "spline_filter1d",
+      "description": "Forward native filter_axis_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "axis": "one-based axis to filter",
+        "order": "default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "default mirror",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "filter_axis_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "filter_axis_complex",
+      "target": "spline_filter1d",
+      "description": "Forward native filter_axis_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "axis": "one-based axis to filter",
+        "order": "default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "default mirror",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "filter_axis_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "cubic_real",
+      "target": "cspline_nd",
+      "description": "Forward native cubic_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "cubic_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "cubic_complex",
+      "target": "cspline_nd",
+      "description": "Forward native cubic_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "cubic_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "quadratic_real",
+      "target": "qspline_nd",
+      "description": "Forward native quadratic_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "quadratic_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "quadratic_complex",
+      "target": "qspline_nd",
+      "description": "Forward native quadratic_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "quadratic_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "coordinates_real",
+      "target": "map_coordinates_nd",
+      "description": "Forward native coordinates_real.",
+      "shapes": {
+        "coeff": [
+          "n_coeff"
+        ],
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "coeff_shape": [
+          "rank_coeff"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "packed interpolation coefficients",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "order": "order zero through five; default three",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "ndimage boundary extension",
+        "prefilter": "apply spline filtering first; default false",
+        "cval": "constant value beyond boundaries",
+        "coeff_shape": "native extents in Fortran axis order"
+      },
+      "specific": "coordinates_real",
+      "rank_dispatch": {
+        "arrays": {
+          "coeff": "coeff_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "coordinates_complex",
+      "target": "map_coordinates_nd",
+      "description": "Forward native coordinates_complex.",
+      "shapes": {
+        "coeff": [
+          "n_coeff"
+        ],
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "coeff_shape": [
+          "rank_coeff"
+        ]
+      },
+      "argument_docs": {
+        "coeff": "packed interpolation coefficients",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "order": "order zero through five; default three",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "ndimage boundary extension",
+        "prefilter": "apply spline filtering first; default false",
+        "cval": "constant value beyond boundaries",
+        "coeff_shape": "native extents in Fortran axis order"
+      },
+      "specific": "coordinates_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "coeff": "coeff_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "coordinate_grid_real",
+      "target": "map_coordinates_grid_nd",
+      "description": "Forward native coordinate_grid_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "order": "interpolation degree, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary mode",
+        "prefilter": "default true",
+        "cval": "exterior value",
+        "x_shape": "native extents in Fortran axis order",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "coordinate_grid_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape",
+          "coords": "coords_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "coords": 1
+        },
+        "independent_arrays": {
+          "x": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      }
+    },
+    {
+      "name": "coordinate_grid_complex",
+      "target": "map_coordinates_grid_nd",
+      "description": "Forward native coordinate_grid_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "order": "interpolation degree, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary mode",
+        "prefilter": "default true",
+        "cval": "exterior value",
+        "x_shape": "native extents in Fortran axis order",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "coordinate_grid_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape",
+          "coords": "coords_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 14,
+        "rank_offsets": {
+          "coords": 1
+        },
+        "independent_arrays": {
+          "x": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      }
+    },
+    {
+      "name": "geometric_real",
+      "target": "geometric_transform_nd",
+      "description": "Forward native geometric_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "order": "interpolation order 0..5, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary mode, default constant",
+        "prefilter": "apply spline prefilter; default true",
+        "cval": "outside constant value, default zero",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "geometric_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "independent_arrays": {
+          "x": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "callback_adapters": {
+        "mapping": {
+          "source": "src/signal_spline_nd.f90",
+          "module": "scifort_signal_spline_nd",
+          "interface": "ndimage_coordinate_map",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "geometric_complex",
+      "target": "geometric_transform_nd",
+      "description": "Forward native geometric_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "order": "interpolation order 0..5, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary mode, default constant",
+        "prefilter": "apply spline prefilter; default true",
+        "cval": "exterior fill, default zero",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "geometric_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "independent_arrays": {
+          "x": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "callback_adapters": {
+        "mapping": {
+          "source": "src/signal_spline_nd.f90",
+          "module": "scifort_signal_spline_nd",
+          "interface": "ndimage_coordinate_map",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "affine_real",
+      "target": "affine_transform_nd",
+      "description": "Forward native affine_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "order": "interpolation order, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary extension",
+        "prefilter": "default false",
+        "cval": "outside value",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "affine_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "affine_complex",
+      "target": "affine_transform_nd",
+      "description": "Forward native affine_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "order": "interpolation order, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary extension",
+        "prefilter": "default false",
+        "cval": "outside value",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "affine_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "shift_real",
+      "target": "shift_nd",
+      "description": "Forward native shift_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "displacement": [
+          "n_displacement1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "displacement": "additive shifts in samples along each source axis",
+        "y": "destination values",
+        "order": "order 0 through 5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary extension",
+        "prefilter": "default false",
+        "cval": "constant extension",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "shift_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "shift_complex",
+      "target": "shift_nd",
+      "description": "Forward native shift_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "displacement": [
+          "n_displacement1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "displacement": "additive shifts in samples along each source axis",
+        "y": "destination values",
+        "order": "order 0 through 5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary extension",
+        "prefilter": "default false",
+        "cval": "constant extension",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "shift_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "zoom_real",
+      "target": "zoom_nd",
+      "description": "Forward native zoom_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "factors": [
+          "n_factors1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "factors": "positive zoom factors per source axis",
+        "y": "destination values",
+        "order": "spline order, 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary mode",
+        "prefilter": "default false",
+        "cval": "constant boundary value",
+        "grid_mode": "default false",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "zoom_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "zoom_complex",
+      "target": "zoom_nd",
+      "description": "Forward native zoom_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "factors": [
+          "n_factors1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "factors": "positive zoom factors per source axis",
+        "y": "destination values",
+        "order": "spline order, 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary mode",
+        "prefilter": "default false",
+        "cval": "constant boundary value",
+        "grid_mode": "default false",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "zoom_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "zoom_real_scalar",
+      "target": "zoom_nd",
+      "description": "Forward native zoom_real_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "factor": "common factor for all axes",
+        "y": "destination values",
+        "order": "spline order 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "extension mode",
+        "prefilter": "default false",
+        "cval": "constant extension",
+        "grid_mode": "pixel extent mapping",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "zoom_real_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "zoom_complex_scalar",
+      "target": "zoom_nd",
+      "description": "Forward native zoom_complex_scalar.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "factor": "common factor for all axes",
+        "y": "destination values",
+        "order": "spline order 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "extension mode",
+        "prefilter": "default false",
+        "cval": "constant extension",
+        "grid_mode": "pixel extent mapping",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "zoom_complex_scalar",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "zoom_shape_vector",
+      "target": "zoom_shape_nd",
+      "description": "Forward native zoom_shape_vector.",
+      "shapes": {
+        "input_shape": [
+          "n_input_shape1"
+        ],
+        "factors": [
+          "n_factors1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "input_shape": "positive source extents",
+        "factors": "positive zoom factors per source axis",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "value": "computed output extents"
+      },
+      "specific": "zoom_shape_vector",
+      "result_argument": "value"
+    },
+    {
+      "name": "zoom_shape_scalar",
+      "target": "zoom_shape_nd",
+      "description": "Forward native zoom_shape_scalar.",
+      "shapes": {
+        "input_shape": [
+          "n_input_shape1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "input_shape": "positive source extents",
+        "factor": "common zoom factor",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "value": "computed output extents"
+      },
+      "specific": "zoom_shape_scalar",
+      "result_argument": "value"
+    },
+    {
+      "name": "rotate_real",
+      "target": "rotate_nd",
+      "description": "Forward native rotate_real.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "angle": "rotation in degrees",
+        "y": "destination values",
+        "axes": "distinct one-based rotation axes, default [1,2] when optional",
+        "reshape": "default true",
+        "order": "spline order 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary extension",
+        "prefilter": "default false",
+        "cval": "constant fill",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "rotate_real",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "rotate_complex",
+      "target": "rotate_nd",
+      "description": "Forward native rotate_complex.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "angle": "rotation in degrees",
+        "y": "destination values",
+        "axes": "distinct one-based rotation axes, default [1,2] when optional",
+        "reshape": "default true",
+        "order": "spline order 0..5",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "boundary extension",
+        "prefilter": "default false",
+        "cval": "constant fill",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "specific": "rotate_complex",
+      "rank_dispatch": {
+        "arrays": {
+          "y": "y_shape",
+          "x": "x_shape"
+        },
+        "minimum_rank": 2,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "rotate_shape_nd",
+      "target": "rotate_shape_nd",
+      "description": "Forward native rotate_shape_nd.",
+      "shapes": {
+        "input_shape": [
+          "n_input_shape1"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "input_shape": "positive source extents",
+        "angle": "rotation angle in degrees",
+        "axes": "distinct one-based rotation axes, default [1,2] when optional",
+        "reshape": "default true",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "value": "computed output extents"
+      },
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/spline_nd_bridge.f90"
+}

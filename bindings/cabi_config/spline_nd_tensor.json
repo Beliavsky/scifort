@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spline_nd_tensor_bridge.f90",
+  "module": "scifort_spline_nd_tensor_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spline_nd_tensor",
+  "header_guard": "SCIFORT_GENERATED_SPLINE_ND_TENSOR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "tensor_real": {
+      "symbol": "scifort_spline_nd_tensor_tensor_real",
+      "dimensions": [
+        {
+          "name": "n_lengths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coordinates1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "lengths": [
+          "n_lengths1"
+        ],
+        "coordinates": [
+          "n_coordinates1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native tensor_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real source cache",
+        "lengths": "destination coordinate-axis counts",
+        "coordinates": "concatenated one-based axes",
+        "y": "tensor-product sampled values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "tensor_complex": {
+      "symbol": "scifort_spline_nd_tensor_tensor_complex",
+      "dimensions": [
+        {
+          "name": "n_lengths1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coordinates1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "lengths": [
+          "n_lengths1"
+        ],
+        "coordinates": [
+          "n_coordinates1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native tensor_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex source cache",
+        "lengths": "destination coordinate-axis counts",
+        "coordinates": "concatenated one-based axes",
+        "y": "tensor-product sampled values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_lengths1": "caller buffer extent or native-rank vector length",
+    "n_coordinates1": "caller buffer extent or native-rank vector length",
+    "n_y": "caller buffer extent or native-rank vector length",
+    "rank_y": "caller buffer extent or native-rank vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spline_nd_tensor_generated.f90",
+    "header": "include/scifort_generated_spline_nd_tensor.h",
+    "coverage": "bindings/cabi_config/spline_nd_tensor_coverage.json",
+    "shape_documentation": "docs/spline_nd_tensor_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spline_nd_ownership.json"
+  ]
+}

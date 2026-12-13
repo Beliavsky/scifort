@@ -76,12 +76,18 @@ No full `fpm test` run is needed for these isolated generator changes; native
 numerical source is unchanged. The complete ND-spline integration will require
 native/C/Python numerical comparisons and its own focused dependency tests.
 
-## Remaining integration work
+## Numerical integration
 
-Review and document constrained arrays in public and private native procedures;
-configure shared plan ownership, all 65 wrappers and Python conventions; and
-validate the numerical interfaces. The tensor-grid record-array input requires
-reviewed serialization. The long-name limitation affecting four derivative
-overloads is resolved by deterministic compact aliases, tested through the full
-63-character native-name limit. Existing public C symbols and Python signatures
-must be preserved.
+The [ND-spline integration](nd_spline_c_api.md) now registers all 65 numerical
+overloads, shared plan ownership, tensor-coordinate serialization and Python
+conventions. Its focused tests exercise every overload, native regressions,
+SciPy comparisons, closed-form derivatives and C/C++ clients. The long-name
+limitation affecting four derivative overloads is resolved by deterministic
+compact aliases, tested through the full 63-character native-name limit.
+Existing public C symbols and Python signatures remain compatibility contracts.
+The integration generates 2,879 production artifacts and a 1,535-source build
+plan. All 65 numerical overloads are exercised, with 11 focused test groups
+passing in checked and optimized builds and nine production Python integration
+groups passing in each profile. Native arithmetic is unchanged; 649 existing
+nonaggregate headers, 615 existing Python classes/specifications and 5,874
+method signatures are preserved.

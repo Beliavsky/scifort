@@ -1,0 +1,4631 @@
+{
+  "generated_symbol_count": 36,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "matrix",
+        "offset",
+        "y",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "affine_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_affine_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "matrix",
+        "offset",
+        "y",
+        "dmatrix",
+        "doffset",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "dmatrix": "interleaved_f64",
+        "doffset": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "n_y",
+        "n_dmatrix1",
+        "n_dmatrix2",
+        "n_dmatrix3",
+        "n_doffset1",
+        "n_doffset2",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_dmatrix1": 0,
+        "n_dmatrix2": 0,
+        "n_dmatrix3": 0,
+        "n_doffset1": 0,
+        "n_doffset2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "affine_gradient_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dmatrix1": {
+            "argument": "dmatrix",
+            "axis": 1
+          },
+          "n_dmatrix2": {
+            "argument": "dmatrix",
+            "axis": 2
+          },
+          "n_dmatrix3": {
+            "argument": "dmatrix",
+            "axis": 3
+          },
+          "n_doffset1": {
+            "argument": "doffset",
+            "axis": 1
+          },
+          "n_doffset2": {
+            "argument": "doffset",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0,
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_affine_gradient_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "matrix",
+        "offset",
+        "y",
+        "dmatrix",
+        "doffset",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "n_y",
+        "n_dmatrix1",
+        "n_dmatrix2",
+        "n_dmatrix3",
+        "n_doffset1",
+        "n_doffset2",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_dmatrix1": 0,
+        "n_dmatrix2": 0,
+        "n_dmatrix3": 0,
+        "n_doffset1": 0,
+        "n_doffset2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "affine_gradient_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dmatrix1": {
+            "argument": "dmatrix",
+            "axis": 1
+          },
+          "n_dmatrix2": {
+            "argument": "dmatrix",
+            "axis": 2
+          },
+          "n_dmatrix3": {
+            "argument": "dmatrix",
+            "axis": 3
+          },
+          "n_doffset1": {
+            "argument": "doffset",
+            "axis": 1
+          },
+          "n_doffset2": {
+            "argument": "doffset",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0,
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_affine_gradient_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "matrix",
+        "offset",
+        "y",
+        "dmatrix",
+        "doffset",
+        "hmatrix",
+        "hcross",
+        "hoffset",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "dmatrix": "interleaved_f64",
+        "doffset": "interleaved_f64",
+        "hcross": "interleaved_f64",
+        "hmatrix": "interleaved_f64",
+        "hoffset": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "n_y",
+        "n_dmatrix1",
+        "n_dmatrix2",
+        "n_dmatrix3",
+        "n_doffset1",
+        "n_doffset2",
+        "n_hmatrix1",
+        "n_hmatrix2",
+        "n_hmatrix3",
+        "n_hmatrix4",
+        "n_hmatrix5",
+        "n_hcross1",
+        "n_hcross2",
+        "n_hcross3",
+        "n_hcross4",
+        "n_hoffset1",
+        "n_hoffset2",
+        "n_hoffset3",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_dmatrix1": 0,
+        "n_dmatrix2": 0,
+        "n_dmatrix3": 0,
+        "n_doffset1": 0,
+        "n_doffset2": 0,
+        "n_hcross1": 0,
+        "n_hcross2": 0,
+        "n_hcross3": 0,
+        "n_hcross4": 0,
+        "n_hmatrix1": 0,
+        "n_hmatrix2": 0,
+        "n_hmatrix3": 0,
+        "n_hmatrix4": 0,
+        "n_hmatrix5": 0,
+        "n_hoffset1": 0,
+        "n_hoffset2": 0,
+        "n_hoffset3": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "affine_hessian_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dmatrix1": {
+            "argument": "dmatrix",
+            "axis": 1
+          },
+          "n_dmatrix2": {
+            "argument": "dmatrix",
+            "axis": 2
+          },
+          "n_dmatrix3": {
+            "argument": "dmatrix",
+            "axis": 3
+          },
+          "n_doffset1": {
+            "argument": "doffset",
+            "axis": 1
+          },
+          "n_doffset2": {
+            "argument": "doffset",
+            "axis": 2
+          },
+          "n_hcross1": {
+            "argument": "hcross",
+            "axis": 1
+          },
+          "n_hcross2": {
+            "argument": "hcross",
+            "axis": 2
+          },
+          "n_hcross3": {
+            "argument": "hcross",
+            "axis": 3
+          },
+          "n_hcross4": {
+            "argument": "hcross",
+            "axis": 4
+          },
+          "n_hmatrix1": {
+            "argument": "hmatrix",
+            "axis": 1
+          },
+          "n_hmatrix2": {
+            "argument": "hmatrix",
+            "axis": 2
+          },
+          "n_hmatrix3": {
+            "argument": "hmatrix",
+            "axis": 3
+          },
+          "n_hmatrix4": {
+            "argument": "hmatrix",
+            "axis": 4
+          },
+          "n_hmatrix5": {
+            "argument": "hmatrix",
+            "axis": 5
+          },
+          "n_hoffset1": {
+            "argument": "hoffset",
+            "axis": 1
+          },
+          "n_hoffset2": {
+            "argument": "hoffset",
+            "axis": 2
+          },
+          "n_hoffset3": {
+            "argument": "hoffset",
+            "axis": 3
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0,
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_hcross1": 0,
+          "n_hcross2": 0,
+          "n_hcross3": 0,
+          "n_hcross4": 0,
+          "n_hmatrix1": 0,
+          "n_hmatrix2": 0,
+          "n_hmatrix3": 0,
+          "n_hmatrix4": 0,
+          "n_hmatrix5": 0,
+          "n_hoffset1": 0,
+          "n_hoffset2": 0,
+          "n_hoffset3": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "hcross": [
+          "n_hcross1",
+          "n_hcross2",
+          "n_hcross3",
+          "n_hcross4"
+        ],
+        "hmatrix": [
+          "n_hmatrix1",
+          "n_hmatrix2",
+          "n_hmatrix3",
+          "n_hmatrix4",
+          "n_hmatrix5"
+        ],
+        "hoffset": [
+          "n_hoffset1",
+          "n_hoffset2",
+          "n_hoffset3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_affine_hessian_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "matrix",
+        "offset",
+        "y",
+        "dmatrix",
+        "doffset",
+        "hmatrix",
+        "hcross",
+        "hoffset",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "n_y",
+        "n_dmatrix1",
+        "n_dmatrix2",
+        "n_dmatrix3",
+        "n_doffset1",
+        "n_doffset2",
+        "n_hmatrix1",
+        "n_hmatrix2",
+        "n_hmatrix3",
+        "n_hmatrix4",
+        "n_hmatrix5",
+        "n_hcross1",
+        "n_hcross2",
+        "n_hcross3",
+        "n_hcross4",
+        "n_hoffset1",
+        "n_hoffset2",
+        "n_hoffset3",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_dmatrix1": 0,
+        "n_dmatrix2": 0,
+        "n_dmatrix3": 0,
+        "n_doffset1": 0,
+        "n_doffset2": 0,
+        "n_hcross1": 0,
+        "n_hcross2": 0,
+        "n_hcross3": 0,
+        "n_hcross4": 0,
+        "n_hmatrix1": 0,
+        "n_hmatrix2": 0,
+        "n_hmatrix3": 0,
+        "n_hmatrix4": 0,
+        "n_hmatrix5": 0,
+        "n_hoffset1": 0,
+        "n_hoffset2": 0,
+        "n_hoffset3": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "affine_hessian_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dmatrix1": {
+            "argument": "dmatrix",
+            "axis": 1
+          },
+          "n_dmatrix2": {
+            "argument": "dmatrix",
+            "axis": 2
+          },
+          "n_dmatrix3": {
+            "argument": "dmatrix",
+            "axis": 3
+          },
+          "n_doffset1": {
+            "argument": "doffset",
+            "axis": 1
+          },
+          "n_doffset2": {
+            "argument": "doffset",
+            "axis": 2
+          },
+          "n_hcross1": {
+            "argument": "hcross",
+            "axis": 1
+          },
+          "n_hcross2": {
+            "argument": "hcross",
+            "axis": 2
+          },
+          "n_hcross3": {
+            "argument": "hcross",
+            "axis": 3
+          },
+          "n_hcross4": {
+            "argument": "hcross",
+            "axis": 4
+          },
+          "n_hmatrix1": {
+            "argument": "hmatrix",
+            "axis": 1
+          },
+          "n_hmatrix2": {
+            "argument": "hmatrix",
+            "axis": 2
+          },
+          "n_hmatrix3": {
+            "argument": "hmatrix",
+            "axis": 3
+          },
+          "n_hmatrix4": {
+            "argument": "hmatrix",
+            "axis": 4
+          },
+          "n_hmatrix5": {
+            "argument": "hmatrix",
+            "axis": 5
+          },
+          "n_hoffset1": {
+            "argument": "hoffset",
+            "axis": 1
+          },
+          "n_hoffset2": {
+            "argument": "hoffset",
+            "axis": 2
+          },
+          "n_hoffset3": {
+            "argument": "hoffset",
+            "axis": 3
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0,
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_hcross1": 0,
+          "n_hcross2": 0,
+          "n_hcross3": 0,
+          "n_hcross4": 0,
+          "n_hmatrix1": 0,
+          "n_hmatrix2": 0,
+          "n_hmatrix3": 0,
+          "n_hmatrix4": 0,
+          "n_hmatrix5": 0,
+          "n_hoffset1": 0,
+          "n_hoffset2": 0,
+          "n_hoffset3": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "hcross": [
+          "n_hcross1",
+          "n_hcross2",
+          "n_hcross3",
+          "n_hcross4"
+        ],
+        "hmatrix": [
+          "n_hmatrix1",
+          "n_hmatrix2",
+          "n_hmatrix3",
+          "n_hmatrix4",
+          "n_hmatrix5"
+        ],
+        "hoffset": [
+          "n_hoffset1",
+          "n_hoffset2",
+          "n_hoffset3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_affine_hessian_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "matrix",
+        "offset",
+        "y",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "affine_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_affine_real"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "coords",
+        "values",
+        "status"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coords1",
+        "n_coords2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_coords1": 0,
+        "n_coords2": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords1": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_coords2": {
+            "argument": "coords",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords1": 0,
+          "n_coords2": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "displacements",
+        "y",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_displacements1",
+        "n_displacements2",
+        "n_y",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_displacements1": 0,
+        "n_displacements2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_displacements1": {
+            "argument": "displacements",
+            "axis": 1
+          },
+          "n_displacements2": {
+            "argument": "displacements",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_displacements1": 0,
+          "n_displacements2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "displacements",
+        "y",
+        "gradient",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_displacements1",
+        "n_displacements2",
+        "n_y",
+        "n_gradient1",
+        "n_gradient2",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_displacements1": 0,
+        "n_displacements2": 0,
+        "n_gradient1": 0,
+        "n_gradient2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_gradient_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_displacements1": {
+            "argument": "displacements",
+            "axis": 1
+          },
+          "n_displacements2": {
+            "argument": "displacements",
+            "axis": 2
+          },
+          "n_gradient1": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_gradient2": {
+            "argument": "gradient",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_displacements1": 0,
+          "n_displacements2": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_gradient_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "displacements",
+        "y",
+        "gradient",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_displacements1",
+        "n_displacements2",
+        "n_y",
+        "n_gradient1",
+        "n_gradient2",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_displacements1": 0,
+        "n_displacements2": 0,
+        "n_gradient1": 0,
+        "n_gradient2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_gradient_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_displacements1": {
+            "argument": "displacements",
+            "axis": 1
+          },
+          "n_displacements2": {
+            "argument": "displacements",
+            "axis": 2
+          },
+          "n_gradient1": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_gradient2": {
+            "argument": "gradient",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_displacements1": 0,
+          "n_displacements2": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_gradient_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "field_shape",
+        "plan",
+        "field",
+        "y",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_field",
+        "n_y",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_field",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_field": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_field": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_grid_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_field": {
+            "argument": "field",
+            "axis": 1
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_field": {
+            "argument": "field_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_field": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_field": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_grid_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "field_shape",
+        "gradient_shape",
+        "plan",
+        "field",
+        "y",
+        "gradient",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_field",
+        "n_y",
+        "n_gradient",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_field",
+        "rank_y",
+        "rank_gradient"
+      ],
+      "dimensions": {
+        "n_field": 0,
+        "n_gradient": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_field": 0,
+        "rank_gradient": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_grid_gradient_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_field": {
+            "argument": "field",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_field": {
+            "argument": "field_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_field": 0,
+          "n_gradient": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_field": 0,
+          "rank_gradient": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_grid_gradient_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "field_shape",
+        "gradient_shape",
+        "plan",
+        "field",
+        "y",
+        "gradient",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_field",
+        "n_y",
+        "n_gradient",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_field",
+        "rank_y",
+        "rank_gradient"
+      ],
+      "dimensions": {
+        "n_field": 0,
+        "n_gradient": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_field": 0,
+        "rank_gradient": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_grid_gradient_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_field": {
+            "argument": "field",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_field": {
+            "argument": "field_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_field": 0,
+          "n_gradient": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_field": 0,
+          "rank_gradient": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_grid_gradient_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "field_shape",
+        "gradient_shape",
+        "hessian_shape",
+        "plan",
+        "field",
+        "y",
+        "gradient",
+        "hessian",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "hessian": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_field",
+        "n_y",
+        "n_gradient",
+        "n_hessian",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_field",
+        "rank_y",
+        "rank_gradient",
+        "rank_hessian"
+      ],
+      "dimensions": {
+        "n_field": 0,
+        "n_gradient": 0,
+        "n_hessian": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_field": 0,
+        "rank_gradient": 0,
+        "rank_hessian": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_grid_hessian_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_field": {
+            "argument": "field",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_hessian": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_field": {
+            "argument": "field_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_hessian": {
+            "argument": "hessian_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_field": 0,
+          "n_gradient": 0,
+          "n_hessian": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_field": 0,
+          "rank_gradient": 0,
+          "rank_hessian": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_grid_hessian_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "field_shape",
+        "gradient_shape",
+        "hessian_shape",
+        "plan",
+        "field",
+        "y",
+        "gradient",
+        "hessian",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_field",
+        "n_y",
+        "n_gradient",
+        "n_hessian",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_field",
+        "rank_y",
+        "rank_gradient",
+        "rank_hessian"
+      ],
+      "dimensions": {
+        "n_field": 0,
+        "n_gradient": 0,
+        "n_hessian": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_field": 0,
+        "rank_gradient": 0,
+        "rank_hessian": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_grid_hessian_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_field": {
+            "argument": "field",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_hessian": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_field": {
+            "argument": "field_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_hessian": {
+            "argument": "hessian_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_field": 0,
+          "n_gradient": 0,
+          "n_hessian": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_field": 0,
+          "rank_gradient": 0,
+          "rank_hessian": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_grid_hessian_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "field_shape",
+        "plan",
+        "field",
+        "y",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_field",
+        "n_y",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_field",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_field": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_field": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_grid_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_field": {
+            "argument": "field",
+            "axis": 1
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_field": {
+            "argument": "field_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_field": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_field": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_grid_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "displacements",
+        "y",
+        "gradient",
+        "hessian",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "hessian": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_displacements1",
+        "n_displacements2",
+        "n_y",
+        "n_gradient1",
+        "n_gradient2",
+        "n_hessian1",
+        "n_hessian2",
+        "n_hessian3",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_displacements1": 0,
+        "n_displacements2": 0,
+        "n_gradient1": 0,
+        "n_gradient2": 0,
+        "n_hessian1": 0,
+        "n_hessian2": 0,
+        "n_hessian3": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_hessian_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_displacements1": {
+            "argument": "displacements",
+            "axis": 1
+          },
+          "n_displacements2": {
+            "argument": "displacements",
+            "axis": 2
+          },
+          "n_gradient1": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_gradient2": {
+            "argument": "gradient",
+            "axis": 2
+          },
+          "n_hessian1": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_hessian2": {
+            "argument": "hessian",
+            "axis": 2
+          },
+          "n_hessian3": {
+            "argument": "hessian",
+            "axis": 3
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_displacements1": 0,
+          "n_displacements2": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_hessian_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "displacements",
+        "y",
+        "gradient",
+        "hessian",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_displacements1",
+        "n_displacements2",
+        "n_y",
+        "n_gradient1",
+        "n_gradient2",
+        "n_hessian1",
+        "n_hessian2",
+        "n_hessian3",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_displacements1": 0,
+        "n_displacements2": 0,
+        "n_gradient1": 0,
+        "n_gradient2": 0,
+        "n_hessian1": 0,
+        "n_hessian2": 0,
+        "n_hessian3": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_hessian_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_displacements1": {
+            "argument": "displacements",
+            "axis": 1
+          },
+          "n_displacements2": {
+            "argument": "displacements",
+            "axis": 2
+          },
+          "n_gradient1": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_gradient2": {
+            "argument": "gradient",
+            "axis": 2
+          },
+          "n_hessian1": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_hessian2": {
+            "argument": "hessian",
+            "axis": 2
+          },
+          "n_hessian3": {
+            "argument": "hessian",
+            "axis": 3
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_displacements1": 0,
+          "n_displacements2": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_hessian_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "displacements",
+        "y",
+        "status",
+        "has_matrix",
+        "matrix",
+        "has_offset",
+        "offset",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "dimension_order": [
+        "n_displacements1",
+        "n_displacements2",
+        "n_y",
+        "n_matrix1",
+        "n_matrix2",
+        "n_offset1",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_displacements1": 0,
+        "n_displacements2": 0,
+        "n_matrix1": 0,
+        "n_matrix2": 0,
+        "n_offset1": 0,
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "displacement_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_displacements1": {
+            "argument": "displacements",
+            "axis": 1
+          },
+          "n_displacements2": {
+            "argument": "displacements",
+            "axis": 2
+          },
+          "n_matrix1": {
+            "argument": "matrix",
+            "axis": 1
+          },
+          "n_matrix2": {
+            "argument": "matrix",
+            "axis": 2
+          },
+          "n_offset1": {
+            "argument": "offset",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_displacements1": 0,
+          "n_displacements2": 0,
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0,
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_displacement_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "mapping",
+        "mapping_context",
+        "y",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "callbacks": {
+        "mapping": {
+          "arguments": [
+            {
+              "category": "integer",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "mapping_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multii2nr2t",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "geometric_batch_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_geometric_batch_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "mapping",
+        "mapping_context",
+        "y",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "callbacks": {
+        "mapping": {
+          "arguments": [
+            {
+              "category": "integer",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "mapping_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multii2nr2t",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "geometric_batch_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_geometric_batch_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "mapping",
+        "mapping_context",
+        "y",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "callbacks": {
+        "mapping": {
+          "arguments": [
+            {
+              "category": "integer",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "mapping_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multii1nr1t",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "geometric_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_geometric_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "plan",
+        "mapping",
+        "mapping_context",
+        "y",
+        "status",
+        "has_batch_size",
+        "batch_size"
+      ],
+      "callbacks": {
+        "mapping": {
+          "arguments": [
+            {
+              "category": "integer",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "mapping_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multii1nr1t",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_y",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_y": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "procedure": "geometric_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_y": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_geometric_real"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "coords",
+        "values",
+        "grad",
+        "status"
+      ],
+      "complex_arrays": {
+        "grad": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coords1",
+        "n_coords2",
+        "n_values1",
+        "n_grad1",
+        "n_grad2"
+      ],
+      "dimensions": {
+        "n_coords1": 0,
+        "n_coords2": 0,
+        "n_grad1": 0,
+        "n_grad2": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "gradient_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords1": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_coords2": {
+            "argument": "coords",
+            "axis": 2
+          },
+          "n_grad1": {
+            "argument": "grad",
+            "axis": 1
+          },
+          "n_grad2": {
+            "argument": "grad",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords1": 0,
+          "n_coords2": 0,
+          "n_grad1": 0,
+          "n_grad2": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "grad": [
+          "n_grad1",
+          "n_grad2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_gradient_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "coords",
+        "values",
+        "grad",
+        "status"
+      ],
+      "dimension_order": [
+        "n_coords1",
+        "n_coords2",
+        "n_values1",
+        "n_grad1",
+        "n_grad2"
+      ],
+      "dimensions": {
+        "n_coords1": 0,
+        "n_coords2": 0,
+        "n_grad1": 0,
+        "n_grad2": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "gradient_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords1": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_coords2": {
+            "argument": "coords",
+            "axis": 2
+          },
+          "n_grad1": {
+            "argument": "grad",
+            "axis": 1
+          },
+          "n_grad2": {
+            "argument": "grad",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords1": 0,
+          "n_coords2": 0,
+          "n_grad1": 0,
+          "n_grad2": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "grad": [
+          "n_grad1",
+          "n_grad2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_gradient_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "coords_shape",
+        "plan",
+        "coords",
+        "y",
+        "status"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coords",
+        "n_y",
+        "rank_coords",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_coords": 0,
+        "n_y": 0,
+        "rank_coords": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_coords": {
+            "argument": "coords_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords": 0,
+          "n_y": 0,
+          "rank_coords": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_grid_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "coords_shape",
+        "gradient_shape",
+        "plan",
+        "coords",
+        "y",
+        "gradient",
+        "status"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coords",
+        "n_y",
+        "n_gradient",
+        "rank_coords",
+        "rank_y",
+        "rank_gradient"
+      ],
+      "dimensions": {
+        "n_coords": 0,
+        "n_gradient": 0,
+        "n_y": 0,
+        "rank_coords": 0,
+        "rank_gradient": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_gradient_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_coords": {
+            "argument": "coords_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords": 0,
+          "n_gradient": 0,
+          "n_y": 0,
+          "rank_coords": 0,
+          "rank_gradient": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_grid_gradient_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "coords_shape",
+        "gradient_shape",
+        "plan",
+        "coords",
+        "y",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "n_coords",
+        "n_y",
+        "n_gradient",
+        "rank_coords",
+        "rank_y",
+        "rank_gradient"
+      ],
+      "dimensions": {
+        "n_coords": 0,
+        "n_gradient": 0,
+        "n_y": 0,
+        "rank_coords": 0,
+        "rank_gradient": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_gradient_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_coords": {
+            "argument": "coords_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords": 0,
+          "n_gradient": 0,
+          "n_y": 0,
+          "rank_coords": 0,
+          "rank_gradient": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_grid_gradient_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "coords_shape",
+        "gradient_shape",
+        "hessian_shape",
+        "plan",
+        "coords",
+        "y",
+        "gradient",
+        "hessian",
+        "status"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "hessian": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coords",
+        "n_y",
+        "n_gradient",
+        "n_hessian",
+        "rank_coords",
+        "rank_y",
+        "rank_gradient",
+        "rank_hessian"
+      ],
+      "dimensions": {
+        "n_coords": 0,
+        "n_gradient": 0,
+        "n_hessian": 0,
+        "n_y": 0,
+        "rank_coords": 0,
+        "rank_gradient": 0,
+        "rank_hessian": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_hessian_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_hessian": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_coords": {
+            "argument": "coords_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_hessian": {
+            "argument": "hessian_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords": 0,
+          "n_gradient": 0,
+          "n_hessian": 0,
+          "n_y": 0,
+          "rank_coords": 0,
+          "rank_gradient": 0,
+          "rank_hessian": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_grid_hessian_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "coords_shape",
+        "gradient_shape",
+        "hessian_shape",
+        "plan",
+        "coords",
+        "y",
+        "gradient",
+        "hessian",
+        "status"
+      ],
+      "dimension_order": [
+        "n_coords",
+        "n_y",
+        "n_gradient",
+        "n_hessian",
+        "rank_coords",
+        "rank_y",
+        "rank_gradient",
+        "rank_hessian"
+      ],
+      "dimensions": {
+        "n_coords": 0,
+        "n_gradient": 0,
+        "n_hessian": 0,
+        "n_y": 0,
+        "rank_coords": 0,
+        "rank_gradient": 0,
+        "rank_hessian": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_hessian_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_gradient": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_hessian": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_coords": {
+            "argument": "coords_shape",
+            "axis": 1
+          },
+          "rank_gradient": {
+            "argument": "gradient_shape",
+            "axis": 1
+          },
+          "rank_hessian": {
+            "argument": "hessian_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords": 0,
+          "n_gradient": 0,
+          "n_hessian": 0,
+          "n_y": 0,
+          "rank_coords": 0,
+          "rank_gradient": 0,
+          "rank_hessian": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_grid_hessian_real"
+      ]
+    },
+    {
+      "arguments": [
+        "y_shape",
+        "coords_shape",
+        "plan",
+        "coords",
+        "y",
+        "status"
+      ],
+      "dimension_order": [
+        "n_coords",
+        "n_y",
+        "rank_coords",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_coords": 0,
+        "n_y": 0,
+        "rank_coords": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_coords": {
+            "argument": "coords_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords": 0,
+          "n_y": 0,
+          "rank_coords": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_grid_real"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "coords",
+        "values",
+        "gradient",
+        "hessian",
+        "status"
+      ],
+      "complex_arrays": {
+        "gradient": "interleaved_f64",
+        "hessian": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_coords1",
+        "n_coords2",
+        "n_values1",
+        "n_gradient1",
+        "n_gradient2",
+        "n_hessian1",
+        "n_hessian2",
+        "n_hessian3"
+      ],
+      "dimensions": {
+        "n_coords1": 0,
+        "n_coords2": 0,
+        "n_gradient1": 0,
+        "n_gradient2": 0,
+        "n_hessian1": 0,
+        "n_hessian2": 0,
+        "n_hessian3": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "hessian_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords1": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_coords2": {
+            "argument": "coords",
+            "axis": 2
+          },
+          "n_gradient1": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_gradient2": {
+            "argument": "gradient",
+            "axis": 2
+          },
+          "n_hessian1": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_hessian2": {
+            "argument": "hessian",
+            "axis": 2
+          },
+          "n_hessian3": {
+            "argument": "hessian",
+            "axis": 3
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords1": 0,
+          "n_coords2": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_hessian_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "coords",
+        "values",
+        "gradient",
+        "hessian",
+        "status"
+      ],
+      "dimension_order": [
+        "n_coords1",
+        "n_coords2",
+        "n_values1",
+        "n_gradient1",
+        "n_gradient2",
+        "n_hessian1",
+        "n_hessian2",
+        "n_hessian3"
+      ],
+      "dimensions": {
+        "n_coords1": 0,
+        "n_coords2": 0,
+        "n_gradient1": 0,
+        "n_gradient2": 0,
+        "n_hessian1": 0,
+        "n_hessian2": 0,
+        "n_hessian3": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "hessian_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords1": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_coords2": {
+            "argument": "coords",
+            "axis": 2
+          },
+          "n_gradient1": {
+            "argument": "gradient",
+            "axis": 1
+          },
+          "n_gradient2": {
+            "argument": "gradient",
+            "axis": 2
+          },
+          "n_hessian1": {
+            "argument": "hessian",
+            "axis": 1
+          },
+          "n_hessian2": {
+            "argument": "hessian",
+            "axis": 2
+          },
+          "n_hessian3": {
+            "argument": "hessian",
+            "axis": 3
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords1": 0,
+          "n_coords2": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_hessian_real"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "x",
+        "plan",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_prefilter",
+        "prefilter",
+        "has_cval",
+        "cval"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "grid-constant": 7,
+          "grid-mirror": 3,
+          "grid-wrap": 6,
+          "mirror": 0,
+          "nearest": 4,
+          "reflect": 2,
+          "wrap": 5
+        }
+      },
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "cval": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x",
+        "rank_x"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "rank_x": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "prefilter": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "order": "has_order",
+        "prefilter": "has_prefilter"
+      },
+      "procedure": "prepare_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "rank_x": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_prepare_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "x",
+        "plan",
+        "has_order",
+        "order",
+        "status",
+        "has_mode",
+        "mode",
+        "has_prefilter",
+        "prefilter",
+        "has_cval",
+        "cval"
+      ],
+      "character_inputs": {
+        "mode": {
+          "constant": 1,
+          "grid-constant": 7,
+          "grid-mirror": 3,
+          "grid-wrap": 6,
+          "mirror": 0,
+          "nearest": 4,
+          "reflect": 2,
+          "wrap": 5
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "rank_x"
+      ],
+      "dimensions": {
+        "n_x": 0,
+        "rank_x": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "prefilter": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "cval": "has_cval",
+        "mode": "has_mode",
+        "order": "has_order",
+        "prefilter": "has_prefilter"
+      },
+      "procedure": "prepare_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x": 0,
+          "rank_x": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_prepare_real"
+      ]
+    },
+    {
+      "arguments": [
+        "plan",
+        "coords",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_coords1",
+        "n_coords2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_coords1": 0,
+        "n_coords2": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "plan": {
+          "release_symbol": "scifort_spline_nd_destroy_plan",
+          "type": "spline_nd_plan"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coords1": {
+            "argument": "coords",
+            "axis": 1
+          },
+          "n_coords2": {
+            "argument": "coords",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coords1": 0,
+          "n_coords2": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spline_nd_plan_real"
+      ]
+    }
+  ],
+  "public_api_count": 36,
+  "source": "src/c_api/generated/spline_nd_plan_bridge.f90",
+  "source_sha256": "c9c00266de8a40046bd2f91d533735071d1e76825ea6b5a2907c787db30b30ca"
+}

@@ -1,3 +1,15 @@
+## 2026-12-12 - Generated N-dimensional spline interfaces
+
+- Generate all 65 native numerical overloads plus shared plan creation/release,
+  including independent source/output ranks and integer-coordinate callbacks.
+- Add `api.ndimage` real/complex filtering and transforms, reusable spline plans,
+  tensor-grid serialization, coordinate derivatives and affine-parameter Hessians.
+- Document constrained public/private array shapes and preserve native arithmetic;
+  mark the reviewed foreign-call chains recursive.
+- Check every numerical overload, SciPy references, closed-form derivatives,
+  rank/shape/error contracts, ownership, callbacks, concurrency, strict C11/C++11
+  clients and 13 native regressions in checked and optimized configurations.
+
 ## 2026-12-12 - Bounded native import aliases
 
 - Support native procedure names up to the full 63-character Fortran limit

@@ -34845,6 +34845,382 @@
           "n_weights1": 0
         }
       }
+    },
+    "spline_nd_ownership": {
+      "manifests": [
+        "bindings/cabi_config/spline_nd_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "spline_nd": {
+      "manifests": [
+        "bindings/cabi_config/spline_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "filter_all_real": {
+          "n_y": 0
+        },
+        "filter_all_complex": {
+          "n_y": 0
+        },
+        "filter_axis_real": {
+          "n_y": 0
+        },
+        "filter_axis_complex": {
+          "n_y": 0
+        },
+        "cubic_real": {
+          "n_y": 0
+        },
+        "cubic_complex": {
+          "n_y": 0
+        },
+        "quadratic_real": {
+          "n_y": 0
+        },
+        "quadratic_complex": {
+          "n_y": 0
+        },
+        "coordinates_real": {
+          "n_values1": 0
+        },
+        "coordinates_complex": {
+          "n_values1": 0
+        },
+        "coordinate_grid_real": {
+          "n_y": 0
+        },
+        "coordinate_grid_complex": {
+          "n_y": 0
+        },
+        "geometric_real": {
+          "n_y": 0
+        },
+        "geometric_complex": {
+          "n_y": 0
+        },
+        "affine_real": {
+          "n_y": 0
+        },
+        "affine_complex": {
+          "n_y": 0
+        },
+        "shift_real": {
+          "n_y": 0
+        },
+        "shift_complex": {
+          "n_y": 0
+        },
+        "zoom_real": {
+          "n_y": 0
+        },
+        "zoom_complex": {
+          "n_y": 0
+        },
+        "zoom_real_scalar": {
+          "n_y": 0
+        },
+        "zoom_complex_scalar": {
+          "n_y": 0
+        },
+        "zoom_shape_vector": {
+          "n_value1": 0
+        },
+        "zoom_shape_scalar": {
+          "n_value1": 0
+        },
+        "rotate_real": {
+          "n_y": 0
+        },
+        "rotate_complex": {
+          "n_y": 0
+        },
+        "rotate_shape_nd": {
+          "n_value1": 0
+        }
+      },
+      "dimension_defaults": {
+        "rotate_real": {
+          "n_axes1": 0
+        },
+        "rotate_complex": {
+          "n_axes1": 0
+        },
+        "rotate_shape_nd": {
+          "n_axes1": 0
+        }
+      }
+    },
+    "spline_nd_plan": {
+      "manifests": [
+        "bindings/cabi_config/spline_nd_plan.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "hessian_real": {
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_values1": 0
+        },
+        "hessian_complex": {
+          "n_gradient1": 0,
+          "n_gradient2": 0,
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_values1": 0
+        },
+        "grid_hessian_real": {
+          "n_hessian": 0,
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "grid_hessian_complex": {
+          "n_hessian": 0,
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "affine_hessian_real": {
+          "n_hmatrix1": 0,
+          "n_hmatrix2": 0,
+          "n_hmatrix3": 0,
+          "n_hmatrix4": 0,
+          "n_hmatrix5": 0,
+          "n_hoffset1": 0,
+          "n_hoffset2": 0,
+          "n_hoffset3": 0,
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0,
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_y": 0,
+          "n_hcross1": 0,
+          "n_hcross2": 0,
+          "n_hcross3": 0,
+          "n_hcross4": 0
+        },
+        "affine_hessian_complex": {
+          "n_hmatrix1": 0,
+          "n_hmatrix2": 0,
+          "n_hmatrix3": 0,
+          "n_hmatrix4": 0,
+          "n_hmatrix5": 0,
+          "n_hoffset1": 0,
+          "n_hoffset2": 0,
+          "n_hoffset3": 0,
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0,
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_y": 0,
+          "n_hcross1": 0,
+          "n_hcross2": 0,
+          "n_hcross3": 0,
+          "n_hcross4": 0
+        },
+        "displacement_hessian_real": {
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_y": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0
+        },
+        "displacement_hessian_complex": {
+          "n_hessian1": 0,
+          "n_hessian2": 0,
+          "n_hessian3": 0,
+          "n_y": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0
+        },
+        "displacement_grid_hessian_real": {
+          "n_hessian": 0,
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "displacement_grid_hessian_complex": {
+          "n_hessian": 0,
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "displacement_grid_gradient_real": {
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "displacement_grid_gradient_complex": {
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "grid_gradient_real": {
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "grid_gradient_complex": {
+          "n_y": 0,
+          "n_gradient": 0
+        },
+        "affine_gradient_real": {
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_y": 0,
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0
+        },
+        "affine_gradient_complex": {
+          "n_doffset1": 0,
+          "n_doffset2": 0,
+          "n_y": 0,
+          "n_dmatrix1": 0,
+          "n_dmatrix2": 0,
+          "n_dmatrix3": 0
+        },
+        "displacement_gradient_real": {
+          "n_y": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0
+        },
+        "displacement_gradient_complex": {
+          "n_y": 0,
+          "n_gradient1": 0,
+          "n_gradient2": 0
+        },
+        "displacement_real": {
+          "n_y": 0
+        },
+        "displacement_complex": {
+          "n_y": 0
+        },
+        "displacement_grid_real": {
+          "n_y": 0
+        },
+        "displacement_grid_complex": {
+          "n_y": 0
+        },
+        "geometric_batch_real": {
+          "n_y": 0
+        },
+        "geometric_batch_complex": {
+          "n_y": 0
+        },
+        "affine_real": {
+          "n_y": 0
+        },
+        "affine_complex": {
+          "n_y": 0
+        },
+        "geometric_real": {
+          "n_y": 0
+        },
+        "geometric_complex": {
+          "n_y": 0
+        },
+        "real": {
+          "n_values1": 0
+        },
+        "complex": {
+          "n_values1": 0
+        },
+        "gradient_real": {
+          "n_grad1": 0,
+          "n_grad2": 0,
+          "n_values1": 0
+        },
+        "gradient_complex": {
+          "n_grad1": 0,
+          "n_grad2": 0,
+          "n_values1": 0
+        },
+        "grid_real": {
+          "n_y": 0
+        },
+        "grid_complex": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "displacement_hessian_real": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_hessian_complex": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_grid_hessian_real": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_grid_hessian_complex": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_grid_gradient_real": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_grid_gradient_complex": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_gradient_real": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_gradient_complex": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_real": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_complex": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_grid_real": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        },
+        "displacement_grid_complex": {
+          "n_matrix1": 0,
+          "n_matrix2": 0,
+          "n_offset1": 0
+        }
+      }
+    },
+    "spline_nd_tensor": {
+      "manifests": [
+        "bindings/cabi_config/spline_nd_tensor.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "tensor_real": {
+          "n_y": 0
+        },
+        "tensor_complex": {
+          "n_y": 0
+        }
+      }
     }
   },
   "reduction_facades": {

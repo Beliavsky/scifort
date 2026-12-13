@@ -15721,6 +15721,27 @@ real tf2sos coefficient inputs only, NumPy real_if_close with tol=1000 removes
 small root-solver imaginary residue; complex coefficient inputs retain their
 imaginary parts. See docs/filter_design_c_api.md for capacities and differences.
 
+## N-dimensional spline interfaces
+
+The spline_nd forwarding configurations, tensor-coordinate serializer and Python
+ndimage facade are original SciFort MIT transport/integration work over the
+existing src/signal_spline_nd.f90 provider. Existing cardinal-spline mathematics,
+boundary conventions and provenance remain authoritative. No numerical formula,
+coefficient, license notice or external implementation is changed or imported.
+The reusable generator emits explicit-shape forwarding procedures, C adapters,
+headers and raw Python methods. SciFort configuration owns naming, plan semantics
+and callback protocols; the tensor serializer constructs native spline_axis_grid
+records from caller-supplied lengths and concatenated coordinate vectors.
+
+Native changes add readable shape constraints and recursion attributes for the
+reviewed foreign call chains, plus explicit typing inside abstract interfaces.
+Python converts zero-based coordinate conventions and reshapes copied outputs;
+all spline arithmetic and analytical derivatives remain native. Installed SciPy
+public functions supply reference outputs in tests; no SciPy implementation is
+copied. Polynomial closed forms independently verify coordinate derivatives and
+the affine chain rule. See docs/nd_spline_c_api.md for ownership, resource limits
+and the intentional transactional-preparation difference from the native API.
+
 ## Analog response, bilinear and elliptic prototype interfaces
 
 The three new forwarding recipes and C/Python configurations are original

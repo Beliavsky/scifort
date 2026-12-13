@@ -645,5 +645,9 @@
   "signal_spline2d_eval.json",
   "signal_spatial.json",
   "signal_symiir.json",
-  "signal_whittaker.json"
+  "signal_whittaker.json",
+  "spline_nd_ownership.json",
+  "spline_nd.json",
+  "spline_nd_plan.json",
+  "spline_nd_tensor.json"
 ]

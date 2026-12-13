@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4049,
+    "array_adapters": 4116,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5355,
-    "python": 5241,
+    "exports": 5424,
+    "python": 5308,
     "scalar": 1192
   },
   "procedures": [
@@ -35040,6 +35040,422 @@
       "module": "scifort_spheroidal_values_bridge",
       "procedure": "values_pro_rad2_cv_array",
       "python": "spheroidal_values.pro_rad2_cv_array"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_affine_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "affine_complex",
+      "python": "spline_nd.affine_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_affine_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "affine_real",
+      "python": "spline_nd.affine_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_coordinate_grid_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "coordinate_grid_complex",
+      "python": "spline_nd.coordinate_grid_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_coordinate_grid_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "coordinate_grid_real",
+      "python": "spline_nd.coordinate_grid_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_coordinates_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "coordinates_complex",
+      "python": "spline_nd.coordinates_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_coordinates_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "coordinates_real",
+      "python": "spline_nd.coordinates_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_cubic_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "cubic_complex",
+      "python": "spline_nd.cubic_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_cubic_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "cubic_real",
+      "python": "spline_nd.cubic_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_filter_all_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "filter_all_complex",
+      "python": "spline_nd.filter_all_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_filter_all_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "filter_all_real",
+      "python": "spline_nd.filter_all_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_filter_axis_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "filter_axis_complex",
+      "python": "spline_nd.filter_axis_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_filter_axis_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "filter_axis_real",
+      "python": "spline_nd.filter_axis_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_geometric_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "geometric_complex",
+      "python": "spline_nd.geometric_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_geometric_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "geometric_real",
+      "python": "spline_nd.geometric_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_quadratic_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "quadratic_complex",
+      "python": "spline_nd.quadratic_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_quadratic_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "quadratic_real",
+      "python": "spline_nd.quadratic_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_rotate_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "rotate_complex",
+      "python": "spline_nd.rotate_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_rotate_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "rotate_real",
+      "python": "spline_nd.rotate_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_rotate_shape_nd",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "rotate_shape_nd",
+      "python": "spline_nd.rotate_shape_nd"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_shift_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "shift_complex",
+      "python": "spline_nd.shift_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_shift_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "shift_real",
+      "python": "spline_nd.shift_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_zoom_complex",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "zoom_complex",
+      "python": "spline_nd.zoom_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_zoom_complex_scalar",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "zoom_complex_scalar",
+      "python": "spline_nd.zoom_complex_scalar"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_zoom_real",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "zoom_real",
+      "python": "spline_nd.zoom_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_zoom_real_scalar",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "zoom_real_scalar",
+      "python": "spline_nd.zoom_real_scalar"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_zoom_shape_scalar",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "zoom_shape_scalar",
+      "python": "spline_nd.zoom_shape_scalar"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_zoom_shape_vector",
+      "module": "scifort_spline_nd_bridge",
+      "procedure": "zoom_shape_vector",
+      "python": "spline_nd.zoom_shape_vector"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native plan ownership type.",
+      "module": "scifort_spline_nd_ownership",
+      "procedure": "fb_owned_box_spline",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native plan ownership type.",
+      "module": "scifort_spline_nd_ownership",
+      "procedure": "fb_owned_type_spline",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_spline_nd_create_plan",
+      "module": "scifort_spline_nd_ownership",
+      "procedure": "plan_create",
+      "python": "spline_nd_ownership.plan_create"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_destroy_plan",
+      "module": "scifort_spline_nd_ownership",
+      "procedure": "plan_destroy",
+      "python": "spline_nd_ownership.plan_destroy"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_affine_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "affine_complex",
+      "python": "spline_nd_plan.affine_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_affine_gradient_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "affine_gradient_complex",
+      "python": "spline_nd_plan.affine_gradient_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_affine_gradient_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "affine_gradient_real",
+      "python": "spline_nd_plan.affine_gradient_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_affine_hessian_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "affine_hessian_complex",
+      "python": "spline_nd_plan.affine_hessian_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_affine_hessian_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "affine_hessian_real",
+      "python": "spline_nd_plan.affine_hessian_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_affine_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "affine_real",
+      "python": "spline_nd_plan.affine_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "complex",
+      "python": "spline_nd_plan.complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_complex",
+      "python": "spline_nd_plan.displacement_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_gradient_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_gradient_complex",
+      "python": "spline_nd_plan.displacement_gradient_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_gradient_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_gradient_real",
+      "python": "spline_nd_plan.displacement_gradient_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_grid_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_grid_complex",
+      "python": "spline_nd_plan.displacement_grid_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_grid_gradient_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_grid_gradient_complex",
+      "python": "spline_nd_plan.displacement_grid_gradient_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_grid_gradient_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_grid_gradient_real",
+      "python": "spline_nd_plan.displacement_grid_gradient_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_grid_hessian_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_grid_hessian_complex",
+      "python": "spline_nd_plan.displacement_grid_hessian_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_grid_hessian_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_grid_hessian_real",
+      "python": "spline_nd_plan.displacement_grid_hessian_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_grid_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_grid_real",
+      "python": "spline_nd_plan.displacement_grid_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_hessian_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_hessian_complex",
+      "python": "spline_nd_plan.displacement_hessian_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_hessian_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_hessian_real",
+      "python": "spline_nd_plan.displacement_hessian_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_displacement_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "displacement_real",
+      "python": "spline_nd_plan.displacement_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_geometric_batch_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "geometric_batch_complex",
+      "python": "spline_nd_plan.geometric_batch_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_geometric_batch_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "geometric_batch_real",
+      "python": "spline_nd_plan.geometric_batch_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_geometric_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "geometric_complex",
+      "python": "spline_nd_plan.geometric_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_geometric_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "geometric_real",
+      "python": "spline_nd_plan.geometric_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_gradient_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "gradient_complex",
+      "python": "spline_nd_plan.gradient_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_gradient_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "gradient_real",
+      "python": "spline_nd_plan.gradient_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_grid_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "grid_complex",
+      "python": "spline_nd_plan.grid_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_grid_gradient_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "grid_gradient_complex",
+      "python": "spline_nd_plan.grid_gradient_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_grid_gradient_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "grid_gradient_real",
+      "python": "spline_nd_plan.grid_gradient_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_grid_hessian_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "grid_hessian_complex",
+      "python": "spline_nd_plan.grid_hessian_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_grid_hessian_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "grid_hessian_real",
+      "python": "spline_nd_plan.grid_hessian_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_grid_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "grid_real",
+      "python": "spline_nd_plan.grid_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_hessian_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "hessian_complex",
+      "python": "spline_nd_plan.hessian_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_hessian_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "hessian_real",
+      "python": "spline_nd_plan.hessian_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_prepare_complex",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "prepare_complex",
+      "python": "spline_nd_plan.prepare_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_prepare_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "prepare_real",
+      "python": "spline_nd_plan.prepare_real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_plan_real",
+      "module": "scifort_spline_nd_plan_bridge",
+      "procedure": "real",
+      "python": "spline_nd_plan.real"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_tensor_tensor_complex",
+      "module": "scifort_spline_nd_tensor_bridge",
+      "procedure": "tensor_complex",
+      "python": "spline_nd_tensor.tensor_complex"
+    },
+    {
+      "array_adapter": "scifort_spline_nd_tensor_tensor_real",
+      "module": "scifort_spline_nd_tensor_bridge",
+      "procedure": "tensor_real",
+      "python": "spline_nd_tensor.tensor_real"
     },
     {
       "bulk": "scifort_kolmogi_vec_f64",

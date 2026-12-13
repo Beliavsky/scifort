@@ -5913,3 +5913,9 @@ native optional defaults and support synchronous detrending callbacks.
 add 26 generated methods, rank-aware spectral `axis` support, arbitrary inverse
 frequency/frame axes and COLA/NOLA checks. Scalar inverse warning codes retain
 their reconstructed samples through a separate native completion-status output.
+
+[N-dimensional spline interfaces](../../docs/nd_spline_c_api.md) add
+`api.ndimage` filters, coordinate queries, affine/geometric transforms, shifts,
+zooms and rotations. Owned reusable plans support tensor grids, displacement
+fields and analytic coordinate/affine-parameter derivatives. All 65 native
+numerical overloads use generated C/Python interfaces.

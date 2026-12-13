@@ -1,0 +1,3366 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spline_nd_plan_bridge.f90",
+  "module": "scifort_spline_nd_plan_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spline_nd_plan",
+  "header_guard": "SCIFORT_GENERATED_SPLINE_ND_PLAN_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "hessian_real": {
+      "symbol": "scifort_spline_nd_plan_hessian_real",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_hessian_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real-valued coefficients",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "hessian_complex": {
+      "symbol": "scifort_spline_nd_plan_hessian_complex",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_hessian_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex coefficients",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "grid_hessian_real": {
+      "symbol": "scifort_spline_nd_plan_grid_hessian_real",
+      "dimensions": [
+        {
+          "name": "n_coords",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian",
+          "minimum": 0
+        },
+        {
+          "name": "rank_coords",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "rank_hessian",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_grid_hessian_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real coefficients",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "grid_hessian_complex": {
+      "symbol": "scifort_spline_nd_plan_grid_hessian_complex",
+      "dimensions": [
+        {
+          "name": "n_coords",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian",
+          "minimum": 0
+        },
+        {
+          "name": "rank_coords",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "rank_hessian",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_grid_hessian_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex coefficients",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "affine_hessian_real": {
+      "symbol": "scifort_spline_nd_plan_affine_hessian_real",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix3",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix3",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix4",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix5",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross3",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross4",
+          "minimum": 0
+        },
+        {
+          "name": "n_hoffset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hoffset2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hoffset3",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "hmatrix": [
+          "n_hmatrix1",
+          "n_hmatrix2",
+          "n_hmatrix3",
+          "n_hmatrix4",
+          "n_hmatrix5"
+        ],
+        "hcross": [
+          "n_hcross1",
+          "n_hcross2",
+          "n_hcross3",
+          "n_hcross4"
+        ],
+        "hoffset": [
+          "n_hoffset1",
+          "n_hoffset2",
+          "n_hoffset3"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_affine_hessian_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real spline coefficients",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "hmatrix": "matrix-matrix second derivatives",
+        "hcross": "matrix-offset second derivatives",
+        "hoffset": "offset-offset second derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum block size",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "affine_hessian_complex": {
+      "symbol": "scifort_spline_nd_plan_affine_hessian_complex",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix3",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix3",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix4",
+          "minimum": 0
+        },
+        {
+          "name": "n_hmatrix5",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross3",
+          "minimum": 0
+        },
+        {
+          "name": "n_hcross4",
+          "minimum": 0
+        },
+        {
+          "name": "n_hoffset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hoffset2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hoffset3",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "hmatrix": [
+          "n_hmatrix1",
+          "n_hmatrix2",
+          "n_hmatrix3",
+          "n_hmatrix4",
+          "n_hmatrix5"
+        ],
+        "hcross": [
+          "n_hcross1",
+          "n_hcross2",
+          "n_hcross3",
+          "n_hcross4"
+        ],
+        "hoffset": [
+          "n_hoffset1",
+          "n_hoffset2",
+          "n_hoffset3"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_affine_hessian_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex spline coefficients",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "hmatrix": "matrix-matrix second derivatives",
+        "hcross": "matrix-offset second derivatives",
+        "hoffset": "offset-offset second derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum block size",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_hessian_real": {
+      "symbol": "scifort_spline_nd_plan_displacement_hessian_real",
+      "dimensions": [
+        {
+          "name": "n_displacements1",
+          "minimum": 0
+        },
+        {
+          "name": "n_displacements2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian3",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_hessian_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real spline coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "maximum batch size",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_hessian_complex": {
+      "symbol": "scifort_spline_nd_plan_displacement_hessian_complex",
+      "dimensions": [
+        {
+          "name": "n_displacements1",
+          "minimum": 0
+        },
+        {
+          "name": "n_displacements2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian1",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian2",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian3",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "hessian": [
+          "n_hessian1",
+          "n_hessian2",
+          "n_hessian3"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_hessian_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex spline coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "maximum batch size",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_grid_hessian_real": {
+      "symbol": "scifort_spline_nd_plan_displacement_grid_hessian_real",
+      "dimensions": [
+        {
+          "name": "n_field",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_field",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "rank_hessian",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_grid_hessian_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_grid_hessian_complex": {
+      "symbol": "scifort_spline_nd_plan_displacement_grid_hessian_complex",
+      "dimensions": [
+        {
+          "name": "n_field",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "n_hessian",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_field",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "rank_hessian",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "hessian": [
+          "n_hessian"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ],
+        "hessian_shape": [
+          "rank_hessian"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_grid_hessian_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "hessian": "second coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "hessian_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ],
+        "hessian": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_grid_gradient_real": {
+      "symbol": "scifort_spline_nd_plan_displacement_grid_gradient_real",
+      "dimensions": [
+        {
+          "name": "n_field",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_field",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_grid_gradient_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_grid_gradient_complex": {
+      "symbol": "scifort_spline_nd_plan_displacement_grid_gradient_complex",
+      "dimensions": [
+        {
+          "name": "n_field",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_field",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_grid_gradient_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "grid_gradient_real": {
+      "symbol": "scifort_spline_nd_plan_grid_gradient_real",
+      "dimensions": [
+        {
+          "name": "n_coords",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "rank_coords",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_grid_gradient_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real spline plan",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "grid_gradient_complex": {
+      "symbol": "scifort_spline_nd_plan_grid_gradient_complex",
+      "dimensions": [
+        {
+          "name": "n_coords",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient",
+          "minimum": 0
+        },
+        {
+          "name": "rank_coords",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_gradient",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "gradient_shape": [
+          "rank_gradient"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_grid_gradient_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex spline plan",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "gradient_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "gradient": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "affine_gradient_real": {
+      "symbol": "scifort_spline_nd_plan_affine_gradient_real",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix3",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_affine_gradient_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real-valued plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "samples per interpolation batch",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "affine_gradient_complex": {
+      "symbol": "scifort_spline_nd_plan_affine_gradient_complex",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_dmatrix3",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_doffset2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "dmatrix": [
+          "n_dmatrix1",
+          "n_dmatrix2",
+          "n_dmatrix3"
+        ],
+        "doffset": [
+          "n_doffset1",
+          "n_doffset2"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_affine_gradient_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex-valued plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "dmatrix": "first derivatives with respect to affine matrix entries",
+        "doffset": "first derivatives with respect to affine offsets",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "samples per interpolation batch",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_gradient_real": {
+      "symbol": "scifort_spline_nd_plan_displacement_gradient_real",
+      "dimensions": [
+        {
+          "name": "n_displacements1",
+          "minimum": 0
+        },
+        {
+          "name": "n_displacements2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient2",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_gradient_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real source",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "coordinate batch size",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_gradient_complex": {
+      "symbol": "scifort_spline_nd_plan_displacement_gradient_complex",
+      "dimensions": [
+        {
+          "name": "n_displacements1",
+          "minimum": 0
+        },
+        {
+          "name": "n_displacements2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gradient2",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "gradient": [
+          "n_gradient1",
+          "n_gradient2"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_gradient_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex source",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "gradient": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "coordinate batch size",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_real": {
+      "symbol": "scifort_spline_nd_plan_displacement_real",
+      "dimensions": [
+        {
+          "name": "n_displacements1",
+          "minimum": 0
+        },
+        {
+          "name": "n_displacements2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real image coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "output pixels per interpolation block",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_complex": {
+      "symbol": "scifort_spline_nd_plan_displacement_complex",
+      "dimensions": [
+        {
+          "name": "n_displacements1",
+          "minimum": 0
+        },
+        {
+          "name": "n_displacements2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "displacements": [
+          "n_displacements1",
+          "n_displacements2"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex image coefficients",
+        "displacements": "additive source displacements in point order",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "output pixels per interpolation block",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_grid_real": {
+      "symbol": "scifort_spline_nd_plan_displacement_grid_real",
+      "dimensions": [
+        {
+          "name": "n_field",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_field",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_grid_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached real image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "displacement_grid_complex": {
+      "symbol": "scifort_spline_nd_plan_displacement_grid_complex",
+      "dimensions": [
+        {
+          "name": "n_field",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_field",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "field": [
+          "n_field"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "field_shape": [
+          "rank_field"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_displacement_grid_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "cached complex image coefficients",
+        "field": "additive source displacements on the destination grid",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "batch_size": "interpolation block size",
+        "field_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "has_matrix": "one when matrix is present",
+        "has_offset": "one when offset is present"
+      },
+      "native_array_attributes": {
+        "field": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "optional_arrays": {
+        "matrix": "has_matrix",
+        "offset": "has_offset"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "geometric_batch_real": {
+      "symbol": "scifort_spline_nd_plan_geometric_batch_real",
+      "dimensions": [
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_geometric_batch_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real source",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum columns per callback, 1..8192",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "mapping_context": "borrowed callback context"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "callbacks": {
+        "mapping": {
+          "interface": "fb_arrays_multii2nr2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "error_status": 8,
+          "context": "mapping_context"
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      },
+      "callback_input_handles": [
+        "plan"
+      ]
+    },
+    "geometric_batch_complex": {
+      "symbol": "scifort_spline_nd_plan_geometric_batch_complex",
+      "dimensions": [
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_geometric_batch_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex source",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum columns per callback, 1..8192",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "mapping_context": "borrowed callback context"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "callbacks": {
+        "mapping": {
+          "interface": "fb_arrays_multii2nr2t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "error_status": 8,
+          "context": "mapping_context"
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      },
+      "callback_input_handles": [
+        "plan"
+      ]
+    },
+    "affine_real": {
+      "symbol": "scifort_spline_nd_plan_affine_real",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_affine_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "real-valued prepared plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "affine_complex": {
+      "symbol": "scifort_spline_nd_plan_affine_complex",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        },
+        {
+          "name": "n_offset1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ],
+        "offset": [
+          "n_offset1"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_affine_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "complex-valued prepared plan",
+        "matrix": "zero-based affine output-to-input mapping",
+        "offset": "zero-based source offset",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "geometric_real": {
+      "symbol": "scifort_spline_nd_plan_geometric_real",
+      "dimensions": [
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_geometric_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "real-valued prepared plan",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "mapping_context": "borrowed callback context"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "callbacks": {
+        "mapping": {
+          "interface": "fb_arrays_multii1nr1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "error_status": 8,
+          "context": "mapping_context"
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      },
+      "callback_input_handles": [
+        "plan"
+      ]
+    },
+    "geometric_complex": {
+      "symbol": "scifort_spline_nd_plan_geometric_complex",
+      "dimensions": [
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_geometric_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "complex-valued prepared plan",
+        "mapping": "synchronous one-based coordinate map",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "batch_size": "maximum coordinates per batch",
+        "y_shape": "native extents in Fortran axis order",
+        "has_batch_size": "one when batch_size is present",
+        "mapping_context": "borrowed callback context"
+      },
+      "native_array_attributes": {
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "batch_size": "has_batch_size"
+      },
+      "callbacks": {
+        "mapping": {
+          "interface": "fb_arrays_multii1nr1t",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "error_status": 8,
+          "context": "mapping_context"
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      },
+      "callback_input_handles": [
+        "plan"
+      ]
+    },
+    "prepare_real": {
+      "symbol": "scifort_spline_nd_plan_prepare_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native prepare_plan_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "plan": "reusable spline cache",
+        "order": "spline order, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "extension, default mirror",
+        "prefilter": "filter samples once, default true",
+        "cval": "constant exterior, default zero",
+        "x_shape": "native extents in Fortran axis order",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present",
+        "has_prefilter": "one when prefilter is present",
+        "has_cval": "one when cval is present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "mode": "has_mode",
+        "prefilter": "has_prefilter",
+        "cval": "has_cval"
+      },
+      "logical_inputs": {
+        "prefilter": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "reflect": 2,
+          "grid-mirror": 3,
+          "nearest": 4,
+          "wrap": 5,
+          "grid-wrap": 6,
+          "grid-constant": 7
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "prepare_complex": {
+      "symbol": "scifort_spline_nd_plan_prepare_complex",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native prepare_plan_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "source samples or coefficients",
+        "plan": "reusable spline cache",
+        "order": "spline order, default 3",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "mode": "extension, default mirror",
+        "prefilter": "filter samples once, default true",
+        "cval": "constant exterior, default zero",
+        "x_shape": "native extents in Fortran axis order",
+        "has_order": "one when order is present",
+        "has_mode": "one when mode is present",
+        "has_prefilter": "one when prefilter is present",
+        "has_cval": "one when cval is present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "mode": "has_mode",
+        "prefilter": "has_prefilter",
+        "cval": "has_cval"
+      },
+      "logical_inputs": {
+        "prefilter": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "mode": {
+          "mirror": 0,
+          "constant": 1,
+          "reflect": 2,
+          "grid-mirror": 3,
+          "nearest": 4,
+          "wrap": 5,
+          "grid-wrap": 6,
+          "grid-constant": 7
+        }
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "real": {
+      "symbol": "scifort_spline_nd_plan_real",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real cache",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "complex": {
+      "symbol": "scifort_spline_nd_plan_complex",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex cache",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "gradient_real": {
+      "symbol": "scifort_spline_nd_plan_gradient_real",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_grad1",
+          "minimum": 0
+        },
+        {
+          "name": "n_grad2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "grad": [
+          "n_grad1",
+          "n_grad2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_gradient_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "real-valued prepared plan",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "grad": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "gradient_complex": {
+      "symbol": "scifort_spline_nd_plan_gradient_complex",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_grad1",
+          "minimum": 0
+        },
+        {
+          "name": "n_grad2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "grad": [
+          "n_grad1",
+          "n_grad2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_gradient_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "complex-valued prepared plan",
+        "coords": "one-based source coordinates",
+        "values": "interpolated values",
+        "grad": "first coordinate derivatives",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8"
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "grid_real": {
+      "symbol": "scifort_spline_nd_plan_grid_real",
+      "dimensions": [
+        {
+          "name": "n_coords",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_coords",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_grid_real.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared real cache",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    },
+    "grid_complex": {
+      "symbol": "scifort_spline_nd_plan_grid_complex",
+      "dimensions": [
+        {
+          "name": "n_coords",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_coords",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "coords_shape": [
+          "rank_coords"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native evaluate_plan_grid_complex.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "plan": "prepared complex cache",
+        "coords": "one-based source coordinates",
+        "y": "destination values",
+        "status": "zero success; native invalid input 1/resource limit 2; transport 9; allocation/callback failure 8",
+        "coords_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "coords": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "opaque_handles": {
+        "plan": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_coords1": "caller buffer extent or native-rank vector length",
+    "n_coords2": "caller buffer extent or native-rank vector length",
+    "n_values1": "caller buffer extent or native-rank vector length",
+    "n_gradient1": "caller buffer extent or native-rank vector length",
+    "n_gradient2": "caller buffer extent or native-rank vector length",
+    "n_hessian1": "caller buffer extent or native-rank vector length",
+    "n_hessian2": "caller buffer extent or native-rank vector length",
+    "n_hessian3": "caller buffer extent or native-rank vector length",
+    "n_coords": "caller buffer extent or native-rank vector length",
+    "n_y": "caller buffer extent or native-rank vector length",
+    "n_gradient": "caller buffer extent or native-rank vector length",
+    "n_hessian": "caller buffer extent or native-rank vector length",
+    "rank_coords": "caller buffer extent or native-rank vector length",
+    "rank_y": "caller buffer extent or native-rank vector length",
+    "rank_gradient": "caller buffer extent or native-rank vector length",
+    "rank_hessian": "caller buffer extent or native-rank vector length",
+    "n_matrix1": "caller buffer extent or native-rank vector length",
+    "n_matrix2": "caller buffer extent or native-rank vector length",
+    "n_offset1": "caller buffer extent or native-rank vector length",
+    "n_dmatrix1": "caller buffer extent or native-rank vector length",
+    "n_dmatrix2": "caller buffer extent or native-rank vector length",
+    "n_dmatrix3": "caller buffer extent or native-rank vector length",
+    "n_doffset1": "caller buffer extent or native-rank vector length",
+    "n_doffset2": "caller buffer extent or native-rank vector length",
+    "n_hmatrix1": "caller buffer extent or native-rank vector length",
+    "n_hmatrix2": "caller buffer extent or native-rank vector length",
+    "n_hmatrix3": "caller buffer extent or native-rank vector length",
+    "n_hmatrix4": "caller buffer extent or native-rank vector length",
+    "n_hmatrix5": "caller buffer extent or native-rank vector length",
+    "n_hcross1": "caller buffer extent or native-rank vector length",
+    "n_hcross2": "caller buffer extent or native-rank vector length",
+    "n_hcross3": "caller buffer extent or native-rank vector length",
+    "n_hcross4": "caller buffer extent or native-rank vector length",
+    "n_hoffset1": "caller buffer extent or native-rank vector length",
+    "n_hoffset2": "caller buffer extent or native-rank vector length",
+    "n_hoffset3": "caller buffer extent or native-rank vector length",
+    "n_displacements1": "caller buffer extent or native-rank vector length",
+    "n_displacements2": "caller buffer extent or native-rank vector length",
+    "n_field": "caller buffer extent or native-rank vector length",
+    "rank_field": "caller buffer extent or native-rank vector length",
+    "n_x": "caller buffer extent or native-rank vector length",
+    "rank_x": "caller buffer extent or native-rank vector length",
+    "n_grad1": "caller buffer extent or native-rank vector length",
+    "n_grad2": "caller buffer extent or native-rank vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spline_nd_plan_generated.f90",
+    "header": "include/scifort_generated_spline_nd_plan.h",
+    "coverage": "bindings/cabi_config/spline_nd_plan_coverage.json",
+    "shape_documentation": "docs/spline_nd_plan_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spline_nd_ownership.json"
+  ]
+}

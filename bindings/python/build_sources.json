@@ -449,6 +449,10 @@
     "spence_values",
     "spherical_bessel_values",
     "spheroidal_values",
+    "spline_nd",
+    "spline_nd_ownership",
+    "spline_nd_plan",
+    "spline_nd_tensor",
     "struve_values",
     "subspace_angles_cc",
     "subspace_angles_cr",
@@ -4180,6 +4184,39 @@
       "src/c_api/spheroidal_values_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/spline_nd_bridge.f90": [
+      "src/kinds.f90",
+      "src/signal_spline_nd.f90"
+    ],
+    "src/c_api/generated/spline_nd_generated.f90": [
+      "src/c_api/generated/spline_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spline_nd_ownership.f90": [
+      "src/signal_spline_nd.f90"
+    ],
+    "src/c_api/generated/spline_nd_ownership_generated.f90": [
+      "src/c_api/generated/spline_nd_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spline_nd_plan_bridge.f90": [
+      "src/c_api/generated/spline_nd_ownership.f90",
+      "src/kinds.f90",
+      "src/signal_spline_nd.f90"
+    ],
+    "src/c_api/generated/spline_nd_plan_generated.f90": [
+      "src/c_api/generated/spline_nd_plan_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spline_nd_tensor_bridge.f90": [
+      "src/c_api/generated/spline_nd_ownership.f90",
+      "src/c_api/spline_nd_tensor_transport.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/spline_nd_tensor_generated.f90": [
+      "src/c_api/generated/spline_nd_tensor_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/statistical_legacy_generated.f90": [
       "src/c_api/statistical_legacy_bridge.f90",
       "src/kinds.f90"
@@ -4975,6 +5012,10 @@
     "src/c_api/spheroidal_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/spheroidal.f90"
+    ],
+    "src/c_api/spline_nd_tensor_transport.f90": [
+      "src/kinds.f90",
+      "src/signal_spline_nd.f90"
     ],
     "src/c_api/statistical_legacy_bridge.f90": [
       "src/kinds.f90",
@@ -6368,6 +6409,10 @@
       "src/signal_spline.f90"
     ],
     "src/signal_spline2d_eval.f90": [
+      "src/kinds.f90",
+      "src/signal_spline.f90"
+    ],
+    "src/signal_spline_nd.f90": [
       "src/kinds.f90",
       "src/signal_spline.f90"
     ],
@@ -8646,6 +8691,10 @@
     "scifort_c_api_generated_spence_values": "src/c_api/generated/spence_values_generated.f90",
     "scifort_c_api_generated_spherical_bessel_values": "src/c_api/generated/spherical_bessel_values_generated.f90",
     "scifort_c_api_generated_spheroidal_values": "src/c_api/generated/spheroidal_values_generated.f90",
+    "scifort_c_api_generated_spline_nd": "src/c_api/generated/spline_nd_generated.f90",
+    "scifort_c_api_generated_spline_nd_ownership": "src/c_api/generated/spline_nd_ownership_generated.f90",
+    "scifort_c_api_generated_spline_nd_plan": "src/c_api/generated/spline_nd_plan_generated.f90",
+    "scifort_c_api_generated_spline_nd_tensor": "src/c_api/generated/spline_nd_tensor_generated.f90",
     "scifort_c_api_generated_statistical_legacy": "src/c_api/generated/statistical_legacy_generated.f90",
     "scifort_c_api_generated_struve_values": "src/c_api/generated/struve_values_generated.f90",
     "scifort_c_api_generated_student_t": "src/c_api/generated/student_t_generated.f90",
@@ -9295,6 +9344,7 @@
     "scifort_signal_spline2d_eval": "src/signal_spline2d_eval.f90",
     "scifort_signal_spline2d_eval_bridge": "src/c_api/generated/signal_spline2d_eval_bridge.f90",
     "scifort_signal_spline_bridge": "src/c_api/generated/signal_spline_bridge.f90",
+    "scifort_signal_spline_nd": "src/signal_spline_nd.f90",
     "scifort_signal_state_space": "src/signal_state_space.f90",
     "scifort_signal_state_space_bridge": "src/c_api/generated/signal_state_space_bridge.f90",
     "scifort_signal_stft_stream": "src/signal_stft_stream.f90",
@@ -9341,6 +9391,11 @@
     "scifort_spherical_bessel_values_bridge": "src/c_api/spherical_bessel_values_bridge.f90",
     "scifort_spheroidal": "src/special/spheroidal.f90",
     "scifort_spheroidal_values_bridge": "src/c_api/spheroidal_values_bridge.f90",
+    "scifort_spline_nd_bridge": "src/c_api/generated/spline_nd_bridge.f90",
+    "scifort_spline_nd_ownership": "src/c_api/generated/spline_nd_ownership.f90",
+    "scifort_spline_nd_plan_bridge": "src/c_api/generated/spline_nd_plan_bridge.f90",
+    "scifort_spline_nd_tensor_bridge": "src/c_api/generated/spline_nd_tensor_bridge.f90",
+    "scifort_spline_nd_tensor_transport": "src/c_api/spline_nd_tensor_transport.f90",
     "scifort_statistical_legacy_bridge": "src/c_api/statistical_legacy_bridge.f90",
     "scifort_structured_matrix_bridge": "src/c_api/structured_matrix_bridge.f90",
     "scifort_struve": "src/special/struve.f90",
@@ -10304,6 +10359,14 @@
     "src/c_api/generated/spence_values_generated.f90": "3bc3e8bc527e63e42b61a296c25ffb96be954afd4fb2c5b6fac2c407b1771bda",
     "src/c_api/generated/spherical_bessel_values_generated.f90": "9e21efddb67998c6cbf22225eac30fafedd4e985a46a67a10de47fc6e79e49f6",
     "src/c_api/generated/spheroidal_values_generated.f90": "601b2fdcaac64a742771b297eaa155b7ccee08c42c2bc04283d5363e794cc64b",
+    "src/c_api/generated/spline_nd_bridge.f90": "365aee5116edb8457f68475929cd165c316c28efdd50319abd653f91c7a25825",
+    "src/c_api/generated/spline_nd_generated.f90": "582873eb43661324e6d5124d0154898ce2921dbfab147adb2d0eb2ff64aa2c85",
+    "src/c_api/generated/spline_nd_ownership.f90": "e95b8a1a38da6b8eb88f17c9bdb6672d25934ad97567dc976e0ab8344b1d0e3e",
+    "src/c_api/generated/spline_nd_ownership_generated.f90": "02399ce2b2e8f1abfa0a8d39b0b3f0a1484991dd88dc9a1acebecd00fcc2166d",
+    "src/c_api/generated/spline_nd_plan_bridge.f90": "c9c00266de8a40046bd2f91d533735071d1e76825ea6b5a2907c787db30b30ca",
+    "src/c_api/generated/spline_nd_plan_generated.f90": "206e496b497e4703cc34889e0025ffb6b444d7898482a17a0e32bb7918829b82",
+    "src/c_api/generated/spline_nd_tensor_bridge.f90": "b57f0991f1610f01d2f50569048fdc3181b79cb73599f2e3bd4762bfc9cb0635",
+    "src/c_api/generated/spline_nd_tensor_generated.f90": "26451c70c96ed0da6baf3e1157c8ce7e66ea6b49c723eed460fe01f3df2c3fd3",
     "src/c_api/generated/statistical_legacy_generated.f90": "c8669cead3c43f25a1c9aab513c2b31ab0cc7660754df6deac7834cbdcd245bd",
     "src/c_api/generated/struve_values_generated.f90": "914f34db058c36e3e84b853b8a938339a288dc1267b6fcf07cef065f0680e1f8",
     "src/c_api/generated/student_t_generated.f90": "c86f8767f5e7114308c357eef3046b69df86442d2a864517b5987d93ee40ebdc",
@@ -10479,6 +10542,7 @@
     "src/c_api/spence_values_bridge.f90": "ada1853b8ff1e23fc3b3b41105320cfbe37af2bce064cb561a4a65eef54bc0da",
     "src/c_api/spherical_bessel_values_bridge.f90": "f2e11c2064ca4e65c64d32529d49037bc71beb39a194864ba92477bb93ec2c90",
     "src/c_api/spheroidal_values_bridge.f90": "128b9b167ed6dd9e9f2939b5f0e64219b1417e72f06bf028757f3070f3ea7ab5",
+    "src/c_api/spline_nd_tensor_transport.f90": "351b6945346999b9532d8cf5b3c5d7dc8203ba46c438f2d4360ce8d60ac0bca7",
     "src/c_api/statistical_legacy_bridge.f90": "3d50d17ad72e95bd465e4b2fc1089f04e6e79ea7d6800f83e47525a93cb295cc",
     "src/c_api/structured_matrix_bridge.f90": "c6fc96a47a74780a646acc78ce9f8f46860259d8bfa8e04c5dec15b4d24813e3",
     "src/c_api/struve_values_bridge.f90": "999c4aea2f9a56552b197af619685404f0b7c8e94bca891a491a133b638053c9",
@@ -10705,6 +10769,7 @@
     "src/signal_spline.f90": "aa5f4caa3c9bdd746d66c772a3ebc2152fdc5da75b4b74e8157e08a5a1498de8",
     "src/signal_spline2d.f90": "80ba55265b4d7a42ced50052dba3b14cfc43a8c41ebaedf8e92a0e9b55140968",
     "src/signal_spline2d_eval.f90": "b09295b552417bd1d7c3b86acc14fcef80d6ee54ac507b59d87696f896ea9de0",
+    "src/signal_spline_nd.f90": "6301d80a7a83b469b9031a69ee74b4d3e6d747ce1f09f25f466876cca533360d",
     "src/signal_state_space.f90": "2b337f25cd8bc3ceb3f40d1cc059a09e3da83fca3fa318c016baa7a13068c492",
     "src/signal_stft_stream.f90": "8ea43d15f3e0bdbbf2b6137b208cd6969bc6cc8f53ec494d44a99d58ce78d33d",
     "src/signal_stream_multi.f90": "bde54f330dfb46592f42f0ce725b5ab5d197f938a7c5700d672a191d63d291e4",
@@ -12397,6 +12462,16 @@
     "src/special/spheroidal.f90",
     "src/c_api/spheroidal_values_bridge.f90",
     "src/c_api/generated/spheroidal_values_generated.f90",
+    "src/signal_spline_nd.f90",
+    "src/c_api/generated/spline_nd_bridge.f90",
+    "src/c_api/generated/spline_nd_generated.f90",
+    "src/c_api/generated/spline_nd_ownership.f90",
+    "src/c_api/generated/spline_nd_ownership_generated.f90",
+    "src/c_api/generated/spline_nd_plan_bridge.f90",
+    "src/c_api/generated/spline_nd_plan_generated.f90",
+    "src/c_api/spline_nd_tensor_transport.f90",
+    "src/c_api/generated/spline_nd_tensor_bridge.f90",
+    "src/c_api/generated/spline_nd_tensor_generated.f90",
     "src/special/statistical_legacy.f90",
     "src/c_api/statistical_legacy_bridge.f90",
     "src/c_api/generated/statistical_legacy_generated.f90",

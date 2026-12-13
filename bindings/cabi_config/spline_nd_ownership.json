@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spline_nd_ownership.f90",
+  "module": "scifort_spline_nd_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spline_nd_ownership",
+  "header_guard": "SCIFORT_GENERATED_SPLINE_ND_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_spline": "Internal native plan ownership type.",
+    "fb_owned_box_spline": "Internal native plan ownership type."
+  },
+  "subroutines": {
+    "plan_create": {
+      "symbol": "scifort_spline_nd_create_plan",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own or release one independently allocated ND spline plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native plan slot",
+        "status": "zero success; allocation failure 8"
+      }
+    },
+    "plan_destroy": {
+      "symbol": "scifort_spline_nd_destroy_plan",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Own or release one independently allocated ND spline plan.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spline_nd_plan",
+          "release_symbol": "scifort_spline_nd_destroy_plan"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native plan slot",
+        "status": "zero success; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/spline_nd_ownership_generated.f90",
+    "header": "include/scifort_generated_spline_nd_ownership.h",
+    "coverage": "bindings/cabi_config/spline_nd_ownership_coverage.json",
+    "shape_documentation": "docs/spline_nd_ownership_shapes.md"
+  }
+}
