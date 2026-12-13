@@ -1,3 +1,12 @@
+## 2026-12-13 - Scattered interpolation returns instead of aborting
+
+- Replace fixed-depth simplex/tetrahedron BVH aborts with full containment scans
+  using the existing barycentric checks, tolerances and lowest-index match rule.
+- Report exhausted cavity face buffers through the existing degenerate-geometry
+  status path instead of terminating the caller; preserve cancellation behavior.
+- Force all four guards in checked/optimized native probes and retain the native
+  interpolation, Delaunay, Clough-Tocher, RBF and KD-tree dependency regressions.
+
 ## 2026-12-13 - Usable owned results with separate native completion codes
 
 - Allow reviewed native completion codes alongside owned function results,

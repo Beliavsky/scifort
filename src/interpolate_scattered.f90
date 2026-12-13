@@ -661,10 +661,12 @@ contains
     ! Choose the lowest-numbered containing simplex, even on shared faces,
     ! preserving the deterministic behavior of the original full scan.
     subroutine find_containing_simplex(p,query,best,weights,candidates)
+        !! d=size(p%points,2)>=2; size(query)=d and size(weights)=d+1.
+        !! A deep BVH falls back to the original simplices and the same boundary tolerances.
         type(scattered_core), intent(in) :: p !! constructed interpolator core
-        real(dp), intent(in) :: query(:) !! normalized point in ndim dimensions
+        real(dp), intent(in) :: query(:) !! shape (d); normalized query coordinates
         integer, intent(out) :: best !! containing simplex index or zero
-        real(dp), intent(out) :: weights(:) !! barycentric coordinates (ndim+1)
+        real(dp), intent(out) :: weights(:) !! shape (d+1); barycentric coordinates
         integer, intent(out), optional :: candidates !! exact affine evaluations performed
         integer :: stack(128),top,node,j,k,visited,near,start,step,next,side
         real(dp) :: w(size(weights))
@@ -709,7 +711,20 @@ contains
             if (any(query<p%simplex_index%bbox_min(:,node)-p%simplex_index%margin)) cycle
             if (any(query>p%simplex_index%bbox_max(:,node)+p%simplex_index%margin)) cycle
             if (p%simplex_index%child_l(node)>0) then
-                if (top+2>size(stack)) error stop 'generic simplex BVH stack exceeded'
+                if (top+2>size(stack)) then
+                    ! A deep or externally assembled index must not terminate its caller.
+                    ! Scan the original simplices with the same containment tolerances.
+                    do j=1,size(p%external_simplices,2)
+                        if (best>0 .and. j>=best) cycle
+                        visited=visited+1
+                        call cached_barycentric(p,j,query,w,nonsingular)
+                        if (.not.nonsingular) cycle
+                        if (minval(w)<-2.0e-13_dp .or. maxval(w)>1.0_dp+2.0e-13_dp) cycle
+                        best=j
+                        weights=w
+                    end do
+                    exit
+                end if
                 stack(top+1)=p%simplex_index%child_r(node)
                 stack(top+2)=p%simplex_index%child_l(node)
                 top=top+2
@@ -746,8 +761,10 @@ contains
     ! Degenerate/cospherical configurations and very large clouds require
     ! a robust external triangulation supplied with simplices=.
     subroutine delaunay_nd(x,simplices,code)
-        real(dp), intent(in) :: x(:,:) !! (npoints,ndim), unique finite coordinates
-        integer, allocatable, intent(out) :: simplices(:,:) !! (ndim+1,ncells), 1-based vertex indices
+        !! n=size(x,1), d=size(x,2); d=2..5 and n>=d+1; d=4,5 additionally requires n<=160.
+        !! ncells is the returned cell count; the output is defined only on success.
+        real(dp), intent(in) :: x(:,:) !! shape (n,d); unique finite site coordinates
+        integer, allocatable, intent(out) :: simplices(:,:) !! shape (d+1,ncells); one-based cell vertices
         integer, intent(out) :: code !! scattered_status_* code
         integer :: n,d,i,j,k,ns,capacity,nfaces,nleft,face_cap
         integer :: pick,seed_count
@@ -842,6 +859,7 @@ contains
                 end do
             end do
             call nd_visible_hull_faces(xnorm,cell,ns,xnorm(i,:),boundary,nfaces)
+            if (nfaces<0) return
             ! An exactly cospherical interior point might not be in any
             ! strict cavity; split its containing cell as a fallback.
             if (.not.any(bad(:ns)) .and. nfaces==0) then
@@ -860,6 +878,7 @@ contains
                     end do
                 end block
             end if
+            if (nfaces<0) return
             nleft=0
             do j=1,ns
                 if (bad(j)) cycle
@@ -962,10 +981,13 @@ contains
     end subroutine nd_circumsphere
 
     subroutine nd_toggle_face(faces,nface,face)
-        integer, intent(inout) :: faces(:,:) !! (ndim,capacity)
-        integer, intent(inout) :: nface !! used entries including canceled slots
-        integer, intent(in) :: face(:) !! unordered facet vertices
+        !! d=size(face)>=2; size(faces,1)=d; capacity=size(faces,2)>=0.
+        !! nface is -1 or lies in 0..capacity; capacity failure sets a sticky -1.
+        integer, intent(inout) :: faces(:,:) !! shape (d,capacity); cavity face slots
+        integer, intent(inout) :: nface !! used entries including canceled slots; -1 on capacity failure
+        integer, intent(in) :: face(:) !! shape (d); unordered facet vertices
         integer :: j,k
+        if (nface<0) return
         do j=1,nface
             if (faces(1,j)==0) cycle
             if (all([(any(faces(:,j)==face(k)),k=1,size(face))])) then
@@ -973,8 +995,11 @@ contains
                 return
             end if
         end do
+        if (nface>=size(faces,2)) then
+            nface=-1
+            return
+        end if
         nface=nface+1
-        if (nface>size(faces,2)) error stop 'nd_toggle_face capacity exceeded'
         faces(:,nface)=face
     end subroutine nd_toggle_face
 
@@ -1370,7 +1395,24 @@ contains
             if (p%tetra_index%child_l(node)>0) then
                 ! Median splits ensure depth < 128 for any practical mesh;
                 ! order does not change the lowest-index match rule.
-                if (top+2>tetra_bvh_stack_size) error stop 'tetra BVH stack exceeded'
+                if (top+2>tetra_bvh_stack_size) then
+                    ! Preserve the lowest-index rule with a bounded full scan.
+                    do j=1,size(p%tetrahedra,2)
+                        if (best>0 .and. j>=best) cycle
+                        a=p%tetrahedra(1,j)
+                        b=p%tetrahedra(2,j)
+                        c=p%tetrahedra(3,j)
+                        d=p%tetrahedra(4,j)
+                        visited=visited+1
+                        call tetrahedron_barycentric(p%points(a,:),p%points(b,:), &
+                            p%points(c,:),p%points(d,:),xyz,w)
+                        if (.not.all(ieee_is_finite(w))) cycle
+                        if (minval(w)<-2.0e-13_dp .or. maxval(w)>1.0_dp+2.0e-13_dp) cycle
+                        best=j
+                        wbest=w
+                    end do
+                    exit
+                end if
                 stack(top+1)=p%tetra_index%child_r(node)
                 stack(top+2)=p%tetra_index%child_l(node)
                 top=top+2
@@ -1401,10 +1443,13 @@ contains
     ! Save a face unless its opposite-oriented partner is already present.
     ! Faces are compared without regard to vertex order.
     subroutine add_cavity_face(faces,nfaces,f)
-        integer, intent(inout) :: faces(:,:) !! 3 x capacity cavity faces
-        integer, intent(inout) :: nfaces !! number of face entries, includes cancelled ones
+        !! capacity=size(faces,2)>=0; size(faces,1)=3.
+        !! nfaces is -1 or lies in 0..capacity; capacity failure sets a sticky -1.
+        integer, intent(inout) :: faces(:,:) !! shape (3,capacity); cavity face slots
+        integer, intent(inout) :: nfaces !! face entries including cancelled ones; -1 on capacity failure
         integer, intent(in) :: f(3) !! oriented boundary-face vertices
         integer :: j,k
+        if (nfaces<0) return
         do j=1,nfaces
             if (faces(1,j)==0) cycle
             if (all([(any(faces(:,j)==f(k)),k=1,3)])) then
@@ -1412,8 +1457,11 @@ contains
                 return
             end if
         end do
+        if (nfaces>=size(faces,2)) then
+            nfaces=-1
+            return
+        end if
         nfaces=nfaces+1
-        if (nfaces>size(faces,2)) error stop 'delaunay_3d cavity capacity exceeded'
         faces(:,nfaces)=f
     end subroutine add_cavity_face
 
@@ -1486,8 +1534,10 @@ contains
     end subroutine append_visible_hull_faces
 
     subroutine delaunay_3d(x,simplices,code)
-        real(dp), intent(in) :: x(:,:) !! unique finite sites, (n,3)
-        integer, allocatable, intent(out) :: simplices(:,:) !! 4 x nt, 1-based site indices
+        !! n=size(x,1)>=4; size(x,2)=3; nt is the returned tetrahedron count.
+        !! The output is defined only on success.
+        real(dp), intent(in) :: x(:,:) !! shape (n,3); unique finite sites
+        integer, allocatable, intent(out) :: simplices(:,:) !! shape (4,nt); one-based tetrahedron vertices
         integer, intent(out) :: code !! success, invalid input or degenerate geometry
         integer :: n,i,j,nt,max_t,kept,nfaces,a,b,c,d,idx(4),seed(4),nt_final
         integer, allocatable :: tetra(:,:),faces(:,:)
@@ -1580,6 +1630,7 @@ contains
                 call add_cavity_face(faces,nfaces,[a,c,b])
             end do
             call append_visible_hull_faces(points,tetra,nt,points(i,:),faces,nfaces)
+            if (nfaces<0) return
             if (.not.any(bad(:nt)) .and. all(faces(:,1:nfaces)==0)) then
                 ! A cospherical point might lie inside a tetrahedron without
                 ! strictly lying in any computed circumsphere.
@@ -1596,6 +1647,7 @@ contains
                 call add_cavity_face(faces,nfaces,[a,b,d])
                 call add_cavity_face(faces,nfaces,[a,c,b])
             end if
+            if (nfaces<0) return
             kept=0
             do j=1,nt
                 if (bad(j)) cycle

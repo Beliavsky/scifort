@@ -1,3 +1,13 @@
+## Scattered interpolation non-aborting safety paths (2026-12-13)
+
+The safety-path changes and tests are original MIT code. No third-party
+implementation is imported. Deep-index fallback scans reuse the existing native
+barycentric routines and the exact existing containment tolerances in
+`src/interpolate_scattered.f90`; ordinary BVH and triangulation paths are retained.
+Face-capacity failures propagate a private negative-count sentinel to the existing
+degenerate-geometry return. Tests temporarily change only module accessibility to
+exercise private guards, retaining every procedure body and the original notice.
+
 ## Usable owned-result completion transport (2026-12-13)
 
 The generic owned-result/native-completion protocol and its assignment-only test
