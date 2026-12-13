@@ -5943,12 +5943,12 @@ metrics through `api.spatial.distance`, including scalar conveniences, `pdist`,
 preserve native defaults. Strided/endian input conversion stays in Python;
 all metric calculations stay in Fortran.
 
-[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) expose 91
-native numerical overloads and ten create/destroy entry points. Raw generated
+[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) expose 145
+operation entry points and fourteen create/destroy entry points. Raw generated
 groups own private native values behind typed handles, preserve destinations on
 failed replacement, and expose conversions, composition, application, powers,
 Slerp and rigid-stack statistics. Stack `get_size` calls native `%size()`; raw
-`at` remains one-based. Grid/spline and N-dimensional interfaces remain subsequent work.
+`at` remains one-based. Spline and N-dimensional transform interfaces remain subsequent work.
 
 The [rotation-stack extension](../../docs/spatial_transform_c_api.md) adds all 28
 deterministic rotation-stack overloads, scalar rotation means and rigid-stack
@@ -5959,4 +5959,9 @@ indices remain one-based. Explicit rotation RNGs and Slerp caller-owned output
 slots are also generated. `api.spatial.transform` provides owned Python rotation
 objects, stack broadcasting, zero-based slicing, explicit streams and Slerp.
 See the linked guide for context-managed examples and raw slot/error contracts.
-Grid/spline and N-dimensional interfaces remain to be added.
+Both rank-two grid groups now cover all 52 native overloads, including borrowed
+value arrays, explicit rotation-grid random streams and axis means. Vector
+alignment exposes residuals and optional sensitivity. `api.spatial.transform.rigid`
+adds owned scalar/stack rigid objects over the generated adapters. Native empty
+rigid stacks remain invalid; see the guide for shape and error contracts.
+Rotation splines and N-dimensional transform interfaces remain to be added.

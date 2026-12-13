@@ -1,0 +1,1308 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_rotation_grid_bridge.f90",
+  "module": "scifort_spatial_rotation_grid_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_rotation_grid",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_ROTATION_GRID_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_davenport": {
+      "symbol": "scifort_spatial_rotation_grid_from_davenport",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes2",
+          "minimum": 0
+        },
+        {
+          "name": "n_angles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_angles2",
+          "minimum": 0
+        },
+        {
+          "name": "n_angles3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "angles": [
+          "n_angles1",
+          "n_angles2",
+          "n_angles3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_davenport.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "axes": "Davenport axes; k=size(axes,1), 1<=k<=3",
+        "order": "intrinsic or extrinsic sequence",
+        "angles": "Davenport angles",
+        "degrees": "true for degree arguments",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      }
+    },
+    "from_euler": {
+      "symbol": "scifort_spatial_rotation_grid_from_euler",
+      "dimensions": [
+        {
+          "name": "n_angles1",
+          "minimum": 0
+        },
+        {
+          "name": "n_angles2",
+          "minimum": 0
+        },
+        {
+          "name": "n_angles3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "angles": [
+          "n_angles1",
+          "n_angles2",
+          "n_angles3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_euler.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "seq": "case-sensitive Euler sequence, length 1 to 3",
+        "angles": "Euler angles; k=len(seq), 1<=k<=3",
+        "degrees": "angles in degrees when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "seq": {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "xy": 3,
+          "xz": 4,
+          "yx": 5,
+          "yz": 6,
+          "zx": 7,
+          "zy": 8,
+          "xyx": 9,
+          "xyz": 10,
+          "xzx": 11,
+          "xzy": 12,
+          "yxy": 13,
+          "yxz": 14,
+          "yzx": 15,
+          "yzy": 16,
+          "zxy": 17,
+          "zxz": 18,
+          "zyx": 19,
+          "zyz": 20,
+          "X": 21,
+          "Y": 22,
+          "Z": 23,
+          "XY": 24,
+          "XZ": 25,
+          "YX": 26,
+          "YZ": 27,
+          "ZX": 28,
+          "ZY": 29,
+          "XYX": 30,
+          "XYZ": 31,
+          "XZX": 32,
+          "XZY": 33,
+          "YXY": 34,
+          "YXZ": 35,
+          "YZX": 36,
+          "YZY": 37,
+          "ZXY": 38,
+          "ZXZ": 39,
+          "ZYX": 40,
+          "ZYZ": 41
+        }
+      }
+    },
+    "from_matrix": {
+      "symbol": "scifort_spatial_rotation_grid_from_matrix",
+      "dimensions": [
+        {
+          "name": "n_matrices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrices2",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrices3",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrices4",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrices": [
+          "n_matrices1",
+          "n_matrices2",
+          "n_matrices3",
+          "n_matrices4"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "matrices": "proper orthogonal matrices",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "from_mrp": {
+      "symbol": "scifort_spatial_rotation_grid_from_mrp",
+      "dimensions": [
+        {
+          "name": "n_mrps1",
+          "minimum": 0
+        },
+        {
+          "name": "n_mrps2",
+          "minimum": 0
+        },
+        {
+          "name": "n_mrps3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mrps": [
+          "n_mrps1",
+          "n_mrps2",
+          "n_mrps3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_mrp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "mrps": "modified Rodrigues vectors",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "from_quat": {
+      "symbol": "scifort_spatial_rotation_grid_from_quat",
+      "dimensions": [
+        {
+          "name": "n_quats1",
+          "minimum": 0
+        },
+        {
+          "name": "n_quats2",
+          "minimum": 0
+        },
+        {
+          "name": "n_quats3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "quats": [
+          "n_quats1",
+          "n_quats2",
+          "n_quats3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_quat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "quats": "quaternions",
+        "scalar_first": "w-first when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_scalar_first": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "scalar_first": "has_scalar_first"
+      },
+      "logical_inputs": {
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_rotations": {
+      "symbol": "scifort_spatial_rotation_grid_from_rotations",
+      "dimensions": [
+        {
+          "name": "n_rotations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotations_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "rotations_shape": [
+          "n_rotations_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_rotations.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "rotations": "flat borrowed values in column-major order",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "rotations_shape": "native batch extents; product equals flat borrowed handle count",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "from_rotvec": {
+      "symbol": "scifort_spatial_rotation_grid_from_rotvec",
+      "dimensions": [
+        {
+          "name": "n_rotvecs1",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotvecs2",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotvecs3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rotvecs": [
+          "n_rotvecs1",
+          "n_rotvecs2",
+          "n_rotvecs3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_from_rotvec.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "rotvecs": "rotation vectors",
+        "degrees": "angle unit flag; radians by default",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "random": {
+      "symbol": "scifort_spatial_rotation_grid_random",
+      "dimensions": [
+        {
+          "name": "n_dims1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_grid_random.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "dims": "positive lengths for two batch axes",
+        "rng": "required explicit stream; committed only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "rng": {
+          "type": "spatial_rotation_rng",
+          "release_symbol": "scifort_spatial_rotation_rng_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_rotation_grid_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_valid.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation grid to validate",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_shape": {
+      "symbol": "scifort_spatial_rotation_grid_get_shape",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_shape.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation grid to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "at": {
+      "symbol": "scifort_spatial_rotation_grid_at",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_at.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "grid to inspect",
+        "i": "one-based first batch coordinate",
+        "j": "one-based second batch coordinate",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "as_quat": {
+      "symbol": "scifort_spatial_rotation_grid_as_quat",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_quat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "canonical": "canonical quaternion signs when true",
+        "scalar_first": "return w first when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_canonical": "zero absent; one present",
+        "has_scalar_first": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "canonical": "has_canonical",
+        "scalar_first": "has_scalar_first"
+      },
+      "logical_inputs": {
+        "canonical": {
+          "false": 0,
+          "true": 1
+        },
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "as_rotvec": {
+      "symbol": "scifort_spatial_rotation_grid_as_rotvec",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_rotvec.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "degrees": "return degrees when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "as_matrix": {
+      "symbol": "scifort_spatial_rotation_grid_as_matrix",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values4",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "used_values4": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "as_mrp": {
+      "symbol": "scifort_spatial_rotation_grid_as_mrp",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_mrp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "as_euler": {
+      "symbol": "scifort_spatial_rotation_grid_as_euler",
+      "dimensions": [
+        {
+          "name": "n_gimbal_lock1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gimbal_lock2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "gimbal_lock": [
+          "n_gimbal_lock1",
+          "n_gimbal_lock2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_euler.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "seq": "case-sensitive three-axis Euler sequence",
+        "degrees": "output degrees when true",
+        "gimbal_lock": "optional singularity flags",
+        "used_gimbal_lock1": "returned side-output extent",
+        "used_gimbal_lock2": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "gimbal_lock": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 9,
+      "character_inputs": {
+        "seq": {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "xy": 3,
+          "xz": 4,
+          "yx": 5,
+          "yz": 6,
+          "zx": 7,
+          "zy": 8,
+          "xyx": 9,
+          "xyz": 10,
+          "xzx": 11,
+          "xzy": 12,
+          "yxy": 13,
+          "yxz": 14,
+          "yzx": 15,
+          "yzy": 16,
+          "zxy": 17,
+          "zxz": 18,
+          "zyx": 19,
+          "zyz": 20,
+          "X": 21,
+          "Y": 22,
+          "Z": 23,
+          "XY": 24,
+          "XZ": 25,
+          "YX": 26,
+          "YZ": 27,
+          "ZX": 28,
+          "ZY": 29,
+          "XYX": 30,
+          "XYZ": 31,
+          "XZX": 32,
+          "XZY": 33,
+          "YXY": 34,
+          "YXZ": 35,
+          "YZX": 36,
+          "YZY": 37,
+          "ZXY": 38,
+          "ZXZ": 39,
+          "ZYX": 40,
+          "ZYZ": 41
+        }
+      }
+    },
+    "as_davenport": {
+      "symbol": "scifort_spatial_rotation_grid_as_davenport",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes2",
+          "minimum": 0
+        },
+        {
+          "name": "n_gimbal_lock1",
+          "minimum": 0
+        },
+        {
+          "name": "n_gimbal_lock2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "gimbal_lock": [
+          "n_gimbal_lock1",
+          "n_gimbal_lock2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_davenport.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation grid",
+        "axes": "Davenport decomposition axes",
+        "order": "intrinsic or extrinsic sequence",
+        "degrees": "true for degrees",
+        "gimbal_lock": "optional singularity flags",
+        "used_gimbal_lock1": "returned side-output extent",
+        "used_gimbal_lock2": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "gimbal_lock": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 9,
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      }
+    },
+    "inverse": {
+      "symbol": "scifort_spatial_rotation_grid_inverse",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_inverse.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "magnitude": {
+      "symbol": "scifort_spatial_rotation_grid_magnitude",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_magnitude.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "mean": {
+      "symbol": "scifort_spatial_rotation_grid_mean",
+      "dimensions": [
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_mean.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source grid",
+        "axis": "one-based reduction axis: 1 or 2",
+        "weights": "optional finite nonnegative weights with positive sum",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_weights": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      }
+    },
+    "apply_vector": {
+      "symbol": "scifort_spatial_rotation_grid_apply_vector",
+      "dimensions": [
+        {
+          "name": "n_vector1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "vector": [
+          "n_vector1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_apply_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "vector": "common Cartesian vector",
+        "inverse": "invert rotations before application",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "has_inverse": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "apply_vectors": {
+      "symbol": "scifort_spatial_rotation_grid_apply_vectors",
+      "dimensions": [
+        {
+          "name": "n_vectors1",
+          "minimum": 0
+        },
+        {
+          "name": "n_vectors2",
+          "minimum": 0
+        },
+        {
+          "name": "n_vectors3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "vectors": [
+          "n_vectors1",
+          "n_vectors2",
+          "n_vectors3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_apply_vectors.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "source rotation grid",
+        "vectors": "Cartesian vectors; size-one batch broadcasting",
+        "inverse": "invert rotations before application",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "has_inverse": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "compose_grid": {
+      "symbol": "scifort_spatial_rotation_grid_compose_grid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_compose_grid.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "left rotation grid",
+        "other": "right rotation grid",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "other": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    },
+    "compose_rotation": {
+      "symbol": "scifort_spatial_rotation_grid_compose_rotation",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_compose_rotation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "left rotation grid",
+        "other": "one right rotation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "other": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_axes1": "explicit buffer extent",
+    "n_axes2": "explicit buffer extent",
+    "n_angles1": "explicit buffer extent",
+    "n_angles2": "explicit buffer extent",
+    "n_angles3": "explicit buffer extent",
+    "n_matrices1": "explicit buffer extent",
+    "n_matrices2": "explicit buffer extent",
+    "n_matrices3": "explicit buffer extent",
+    "n_matrices4": "explicit buffer extent",
+    "n_mrps1": "explicit buffer extent",
+    "n_mrps2": "explicit buffer extent",
+    "n_mrps3": "explicit buffer extent",
+    "n_quats1": "explicit buffer extent",
+    "n_quats2": "explicit buffer extent",
+    "n_quats3": "explicit buffer extent",
+    "n_rotations1": "explicit buffer extent",
+    "n_rotations_shape1": "explicit buffer extent",
+    "n_rotvecs1": "explicit buffer extent",
+    "n_rotvecs2": "explicit buffer extent",
+    "n_rotvecs3": "explicit buffer extent",
+    "n_dims1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_values3": "explicit buffer extent",
+    "n_values4": "explicit buffer extent",
+    "n_gimbal_lock1": "explicit buffer extent",
+    "n_gimbal_lock2": "explicit buffer extent",
+    "n_vector1": "explicit buffer extent",
+    "n_vectors1": "explicit buffer extent",
+    "n_vectors2": "explicit buffer extent",
+    "n_vectors3": "explicit buffer extent",
+    "n_weights1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_rotation_grid_generated.f90",
+    "header": "include/scifort_generated_spatial_rotation_grid.h",
+    "coverage": "bindings/cabi_config/spatial_rotation_grid_coverage.json",
+    "shape_documentation": "docs/spatial_rotation_grid_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_transform_ownership.json"
+  ]
+}

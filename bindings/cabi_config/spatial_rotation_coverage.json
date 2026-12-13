@@ -1,7 +1,204 @@
 {
-  "generated_symbol_count": 22,
+  "generated_symbol_count": 24,
   "generator_version": "0.3.0",
   "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_weights",
+        "weights",
+        "rssd",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_weights1"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "align_vectors",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_align_vectors"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_weights",
+        "weights",
+        "rssd",
+        "sensitivity",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_weights1",
+        "n_sensitivity1",
+        "n_sensitivity2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_sensitivity1": 0,
+        "n_sensitivity2": 0,
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "align_vectors_sensitivity",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_sensitivity1": {
+            "argument": "sensitivity",
+            "axis": 1
+          },
+          "n_sensitivity2": {
+            "argument": "sensitivity",
+            "axis": 2
+          },
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_sensitivity1": 0,
+          "n_sensitivity2": 0,
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "sensitivity": [
+          "n_sensitivity1",
+          "n_sensitivity2"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_align_vectors_sensitivity"
+      ]
+    },
     {
       "arguments": [
         "self",
@@ -1339,7 +1536,7 @@
       ]
     }
   ],
-  "public_api_count": 22,
+  "public_api_count": 24,
   "source": "src/c_api/generated/spatial_rotation_bridge.f90",
-  "source_sha256": "34e213fb11a2377ec77c61104e4eab2b70698d064ed8ce3c44ab04a177757c7a"
+  "source_sha256": "365c5f0f130c6e1d0c15b8098f77a958501ac268832e438b979bcda5e644b97c"
 }

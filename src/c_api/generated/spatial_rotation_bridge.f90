@@ -5,6 +5,7 @@ module scifort_spatial_rotation_bridge
     use iso_fortran_env, only: fb_owned_array_size_kind => int64
     use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr
     use scifort_spatial_transform_ownership, only: fb_owned_type_rotation,fb_owned_box_rotation
+    use scifort_spatial_transform, only: fb_native_rotation_align_vectors => rotation_align_vectors
     use scifort_spatial_transform, only: fb_native_rotation_from_davenport => rotation_from_davenport
     use scifort_spatial_transform, only: fb_native_rotation_from_euler => rotation_from_euler
     use scifort_spatial_transform, only: fb_native_rotation_from_matrix => rotation_from_matrix
@@ -17,6 +18,8 @@ module scifort_spatial_rotation_bridge
     use scifort_spatial_transform, only: fb_native_rotation_slerp_path => rotation_slerp_path
     implicit none
     private
+    public :: align_vectors
+    public :: align_vectors_sensitivity
     public :: apply
     public :: as_davenport
     public :: as_euler
@@ -761,4 +764,116 @@ contains
             end do
         end if
     end subroutine slerp_path
+    recursive subroutine align_vectors(a,b,weights,rssd,status,destination)
+        !! Fit a rotation mapping source vectors to target vectors.
+        !! @dimension n_a1 = size(a,1)
+        !! @require n_a1 >= 0
+        !! @dimension n_a2 = size(a,2)
+        !! @require n_a2 >= 0
+        !! @dimension n_b1 = size(b,1)
+        !! @require n_b1 >= 0
+        !! @dimension n_b2 = size(b,2)
+        !! @require n_b2 >= 0
+        !! @dimension n_weights1 = size(weights,1)
+        !! @require n_weights1 >= 0
+        real(kind=dp), intent(in) :: a(:,:) !! shape (n_a1,n_a2); target Cartesian vectors
+        real(kind=dp), intent(in) :: b(:,:) !! shape (n_b1,n_b2); source Cartesian vectors
+        real(kind=dp), intent(in), optional :: weights(:) !! shape (n_weights1); optional strictly positive weights; at most one
+        !! infinite
+        real(kind=dp), intent(out) :: rssd !! root weighted residual sum of squares; unreadable on error
+        integer, intent(out) :: status !! zero success; native failure 1; allocation 8; transport 9
+        type(c_ptr), intent(in) :: destination !! distinct live rotation destination; preserved on failure
+        type(fb_owned_box_rotation), pointer :: fb_result_destination
+        type(fb_owned_type_rotation), allocatable :: fb_result
+        integer :: fb_result_allocation
+        status=9
+        if (.not.c_associated(destination)) return
+        call c_f_pointer(destination,fb_result_destination)
+        if (.not.allocated(fb_result_destination%value)) return
+        status=8
+        allocate(fb_result,stat=fb_result_allocation)
+        if (fb_result_allocation/=0) return
+        status=0
+        if (present(weights)) then
+            fb_result=fb_native_rotation_align_vectors( &
+                a=a, &
+                b=b, &
+                weights=weights, &
+                rssd=rssd, &
+                status=status)
+        else
+            fb_result=fb_native_rotation_align_vectors( &
+                a=a, &
+                b=b, &
+                rssd=rssd, &
+                status=status)
+        end if
+        if (status/=0) return
+        status=merge(0,1,fb_result%valid() .eqv. .true.)
+        if (status==0) then
+            call move_alloc(fb_result,fb_result_destination%value)
+        end if
+    end subroutine align_vectors
+    recursive subroutine align_vectors_sensitivity(a,b,weights,rssd,sensitivity,status, &
+        destination)
+        !! Fit a rotation mapping source vectors to target vectors.
+        !! @dimension n_a1 = size(a,1)
+        !! @require n_a1 >= 0
+        !! @dimension n_a2 = size(a,2)
+        !! @require n_a2 >= 0
+        !! @dimension n_b1 = size(b,1)
+        !! @require n_b1 >= 0
+        !! @dimension n_b2 = size(b,2)
+        !! @require n_b2 >= 0
+        !! @dimension n_weights1 = size(weights,1)
+        !! @require n_weights1 >= 0
+        !! @dimension n_sensitivity1 = size(sensitivity,1)
+        !! @require n_sensitivity1 >= 0
+        !! @dimension n_sensitivity2 = size(sensitivity,2)
+        !! @require n_sensitivity2 >= 0
+        real(kind=dp), intent(in) :: a(:,:) !! shape (n_a1,n_a2); target Cartesian vectors
+        real(kind=dp), intent(in) :: b(:,:) !! shape (n_b1,n_b2); source Cartesian vectors
+        real(kind=dp), intent(in), optional :: weights(:) !! shape (n_weights1); optional strictly positive weights; at most one
+        !! infinite
+        real(kind=dp), intent(out) :: rssd !! root weighted residual sum of squares; unreadable on error
+        real(kind=dp), intent(out) :: sensitivity(:,:) !! shape (n_sensitivity1,n_sensitivity2); fit sensitivity; finite
+        !! multi-vector case; unreadable on error
+        integer, intent(out) :: status !! zero success; native failure 1; allocation 8; transport 9
+        type(c_ptr), intent(in) :: destination !! distinct live rotation destination; preserved on failure
+        type(fb_owned_box_rotation), pointer :: fb_result_destination
+        type(fb_owned_type_rotation), allocatable :: fb_result
+        integer :: fb_result_allocation
+        status=9
+        if (size(sensitivity,1)/=3) return
+        if (size(sensitivity,2)/=3) return
+        status=9
+        if (.not.c_associated(destination)) return
+        call c_f_pointer(destination,fb_result_destination)
+        if (.not.allocated(fb_result_destination%value)) return
+        status=8
+        allocate(fb_result,stat=fb_result_allocation)
+        if (fb_result_allocation/=0) return
+        status=0
+        if (present(weights)) then
+            fb_result=fb_native_rotation_align_vectors( &
+                a=a, &
+                b=b, &
+                weights=weights, &
+                rssd=rssd, &
+                sensitivity=sensitivity, &
+                status=status)
+        else
+            fb_result=fb_native_rotation_align_vectors( &
+                a=a, &
+                b=b, &
+                rssd=rssd, &
+                sensitivity=sensitivity, &
+                status=status)
+        end if
+        if (status/=0) return
+        status=merge(0,1,fb_result%valid() .eqv. .true.)
+        if (status==0) then
+            call move_alloc(fb_result,fb_result_destination%value)
+        end if
+    end subroutine align_vectors_sensitivity
 end module scifort_spatial_rotation_bridge

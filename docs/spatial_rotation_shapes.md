@@ -7,6 +7,59 @@ Source: `src/c_api/generated/spatial_rotation_bridge.f90`; module: `scifort_spat
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## align_vectors
+
+Fit a rotation mapping source vectors to target vectors.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_a1` | `size(a,1)` | 0 |
+| `n_a2` | `size(a,2)` | 0 |
+| `n_b1` | `size(b,1)` | 0 |
+| `n_b2` | `size(b,2)` | 0 |
+| `n_weights1` | `size(weights,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `a` | `(:,:)` | `(n_a1,n_a2)` | target Cartesian vectors |
+| `b` | `(:,:)` | `(n_b1,n_b2)` | source Cartesian vectors |
+| `weights` | `(:)` | `(n_weights1)` | optional strictly positive weights; at most one infinite |
+
+`destination` is an opaque `spatial_rotation` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
+
+`weights` is optional natively: C flag `has_weights` is 0 absent or 1 present.
+The C buffer remains required/full-sized when absent, but its values are ignored.
+
+## align_vectors_sensitivity
+
+Fit a rotation mapping source vectors to target vectors.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_a1` | `size(a,1)` | 0 |
+| `n_a2` | `size(a,2)` | 0 |
+| `n_b1` | `size(b,1)` | 0 |
+| `n_b2` | `size(b,2)` | 0 |
+| `n_weights1` | `size(weights,1)` | 0 |
+| `n_sensitivity1` | `size(sensitivity,1)` | 0 |
+| `n_sensitivity2` | `size(sensitivity,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `a` | `(:,:)` | `(n_a1,n_a2)` | target Cartesian vectors |
+| `b` | `(:,:)` | `(n_b1,n_b2)` | source Cartesian vectors |
+| `weights` | `(:)` | `(n_weights1)` | optional strictly positive weights; at most one infinite |
+| `sensitivity` | `(:,:)` | `(n_sensitivity1,n_sensitivity2)` | fit sensitivity; finite multi-vector case; unreadable on error |
+
+`destination` is an opaque `spatial_rotation` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
+
+`weights` is optional natively: C flag `has_weights` is 0 absent or 1 present.
+The C buffer remains required/full-sized when absent, but its values are ignored.
+
 ## apply
 
 Forward native rotation_apply.

@@ -1,0 +1,1200 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_rigid_grid_bridge.f90",
+  "module": "scifort_spatial_rigid_grid_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_rigid_grid",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_RIGID_GRID_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_dual_quat": {
+      "symbol": "scifort_spatial_rigid_grid_from_dual_quat",
+      "dimensions": [
+        {
+          "name": "n_duals1",
+          "minimum": 0
+        },
+        {
+          "name": "n_duals2",
+          "minimum": 0
+        },
+        {
+          "name": "n_duals3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "duals": [
+          "n_duals1",
+          "n_duals2",
+          "n_duals3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_from_dual_quat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "duals": "dual quaternions",
+        "scalar_first": "quaternion scalar-first representation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_scalar_first": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "scalar_first": "has_scalar_first"
+      },
+      "logical_inputs": {
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_exp_coords": {
+      "symbol": "scifort_spatial_rigid_grid_from_exp_coords",
+      "dimensions": [
+        {
+          "name": "n_coords1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords2",
+          "minimum": 0
+        },
+        {
+          "name": "n_coords3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2",
+          "n_coords3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_from_exp_coords.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "coords": "SE(3) exponentials",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "from_matrix": {
+      "symbol": "scifort_spatial_rigid_grid_from_matrix",
+      "dimensions": [
+        {
+          "name": "n_matrices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrices2",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrices3",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrices4",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrices": [
+          "n_matrices1",
+          "n_matrices2",
+          "n_matrices3",
+          "n_matrices4"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_from_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "matrices": "homogeneous matrices",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "from_rotation": {
+      "symbol": "scifort_spatial_rigid_grid_from_rotation",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_from_rotation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "rotations": "grid of rotations (n,m)",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "rotations": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "from_transforms": {
+      "symbol": "scifort_spatial_rigid_grid_from_transforms",
+      "dimensions": [
+        {
+          "name": "n_transforms1",
+          "minimum": 0
+        },
+        {
+          "name": "n_transforms_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "transforms": [
+          "n_transforms1"
+        ],
+        "transforms_shape": [
+          "n_transforms_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_from_transforms.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "transforms": "flat borrowed values in column-major order",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "transforms_shape": "native batch extents; product equals flat borrowed handle count",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "borrowed_handle_arrays": {
+        "transforms": {
+          "type": "spatial_rigid",
+          "release_symbol": "scifort_spatial_rigid_destroy"
+        }
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "from_translation": {
+      "symbol": "scifort_spatial_rigid_grid_from_translation",
+      "dimensions": [
+        {
+          "name": "n_translations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations2",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2",
+          "n_translations3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_from_translation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "translations": "translations",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "identity": {
+      "symbol": "scifort_spatial_rigid_grid_identity",
+      "dimensions": [
+        {
+          "name": "n_dims1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_grid_identity.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "dims": "positive grid dimensions (n,m)",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_rigid_grid_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_valid.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "grid to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "get_shape": {
+      "symbol": "scifort_spatial_rigid_grid_get_shape",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_shape.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "grid to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "at": {
+      "symbol": "scifort_spatial_rigid_grid_at",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_at.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "i": "one-based row",
+        "j": "one-based column",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid",
+          "release_symbol": "scifort_spatial_rigid_destroy"
+        }
+      }
+    },
+    "row": {
+      "symbol": "scifort_spatial_rigid_grid_row",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_row.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "i": "one-based first dimension index",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      }
+    },
+    "column": {
+      "symbol": "scifort_spatial_rigid_grid_column",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_column.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "j": "one-based second dimension index",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      }
+    },
+    "translation": {
+      "symbol": "scifort_spatial_rigid_grid_translation",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_translation.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "as_matrix": {
+      "symbol": "scifort_spatial_rigid_grid_as_matrix",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values4",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "used_values4": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "as_exp_coords": {
+      "symbol": "scifort_spatial_rigid_grid_as_exp_coords",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_exp_coords.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "as_dual_quat": {
+      "symbol": "scifort_spatial_rigid_grid_as_dual_quat",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_as_dual_quat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "scalar_first": "use scalar-first quaternions",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_scalar_first": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "scalar_first": "has_scalar_first"
+      },
+      "logical_inputs": {
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "inverse": {
+      "symbol": "scifort_spatial_rigid_grid_inverse",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_inverse.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "power": {
+      "symbol": "scifort_spatial_rigid_grid_power",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_power.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "exponent": "common exponent applied to every transform",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "mean": {
+      "symbol": "scifort_spatial_rigid_grid_mean",
+      "dimensions": [
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "weights": [
+          "n_weights1",
+          "n_weights2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_mean_all.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "grid of transforms to average",
+        "weights": "optional finite nonnegative weights broadcast over the grid; at least one positive",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_weights": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid",
+          "release_symbol": "scifort_spatial_rigid_destroy"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      }
+    },
+    "mean_axis": {
+      "symbol": "scifort_spatial_rigid_grid_mean_axis",
+      "dimensions": [
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "weights": [
+          "n_weights1",
+          "n_weights2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_mean_axis.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "grid to reduce",
+        "axis": "1 averages rows, 2 averages columns",
+        "weights": "optional finite nonnegative weights broadcast over the grid; at least one positive",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_weights": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      }
+    },
+    "apply_vector": {
+      "symbol": "scifort_spatial_rigid_grid_apply_vector",
+      "dimensions": [
+        {
+          "name": "n_point1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "point": [
+          "n_point1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_apply_vector.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "point": "common Cartesian vector",
+        "inverse": "apply inverse transforms",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_inverse": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "apply_points": {
+      "symbol": "scifort_spatial_rigid_grid_apply_points",
+      "dimensions": [
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_apply_points.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "points": "Cartesian points; broadcast against the final grid dimension",
+        "inverse": "apply inverse transforms",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_inverse": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "apply_grid_points": {
+      "symbol": "scifort_spatial_rigid_grid_apply_grid_points",
+      "dimensions": [
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        },
+        {
+          "name": "n_points3",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2",
+          "n_points3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_apply_grid_points.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input grid",
+        "points": "Cartesian points; size-one batch broadcasting",
+        "inverse": "apply inverse transforms",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_inverse": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "compose_grid": {
+      "symbol": "scifort_spatial_rigid_grid_compose_grid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_compose_grid.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "transform applied first",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "other": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "compose_stack": {
+      "symbol": "scifort_spatial_rigid_grid_compose_stack",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_compose_stack.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "rank-one transform stack, right aligned",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "other": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "compose_single": {
+      "symbol": "scifort_spatial_rigid_grid_compose_single",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native grid_compose_single.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "transform applied first",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "other": {
+          "type": "spatial_rigid",
+          "release_symbol": "scifort_spatial_rigid_destroy"
+        },
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      }
+    },
+    "from_components_array": {
+      "symbol": "scifort_spatial_rigid_grid_from_components_array",
+      "dimensions": [
+        {
+          "name": "n_translations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations2",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations3",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotations_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2",
+          "n_translations3"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ],
+        "rotations_shape": [
+          "n_rotations_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct a rigid grid from translations and rotations.",
+      "argument_docs": {
+        "translations": "Cartesian translations; size-one batch broadcasting",
+        "rotations": "flat borrowed rotations in column-major order",
+        "destination": "distinct live rigid-grid destination; preserved on failure",
+        "status": "zero success; native/validity 1; allocation 8; transport 9",
+        "rotations_shape": "native batch extents; product equals handle count"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "from_components_rotation_grid": {
+      "symbol": "scifort_spatial_rigid_grid_from_components_rotation_grid",
+      "dimensions": [
+        {
+          "name": "n_translations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations2",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations3",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2",
+          "n_translations3"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct a rigid grid from translations and rotations.",
+      "argument_docs": {
+        "translations": "Cartesian translations; size-one batch broadcasting",
+        "rotations": "borrowed rotation grid",
+        "destination": "distinct live rigid-grid destination; preserved on failure",
+        "status": "zero success; native/validity 1; allocation 8; transport 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_grid",
+          "release_symbol": "scifort_spatial_rigid_grid_destroy"
+        },
+        "rotations": {
+          "type": "spatial_rotation_grid",
+          "release_symbol": "scifort_spatial_rotation_grid_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_duals1": "explicit buffer extent",
+    "n_duals2": "explicit buffer extent",
+    "n_duals3": "explicit buffer extent",
+    "n_coords1": "explicit buffer extent",
+    "n_coords2": "explicit buffer extent",
+    "n_coords3": "explicit buffer extent",
+    "n_matrices1": "explicit buffer extent",
+    "n_matrices2": "explicit buffer extent",
+    "n_matrices3": "explicit buffer extent",
+    "n_matrices4": "explicit buffer extent",
+    "n_transforms1": "explicit buffer extent",
+    "n_transforms_shape1": "explicit buffer extent",
+    "n_translations1": "explicit buffer extent",
+    "n_translations2": "explicit buffer extent",
+    "n_translations3": "explicit buffer extent",
+    "n_dims1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_values3": "explicit buffer extent",
+    "n_values4": "explicit buffer extent",
+    "n_point1": "explicit buffer extent",
+    "n_points1": "explicit buffer extent",
+    "n_points2": "explicit buffer extent",
+    "n_points3": "explicit buffer extent",
+    "n_weights1": "explicit buffer extent",
+    "n_weights2": "explicit buffer extent",
+    "n_rotations1": "explicit buffer extent",
+    "n_rotations_shape1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_rigid_grid_generated.f90",
+    "header": "include/scifort_generated_spatial_rigid_grid.h",
+    "coverage": "bindings/cabi_config/spatial_rigid_grid_coverage.json",
+    "shape_documentation": "docs/spatial_rigid_grid_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_transform_ownership.json"
+  ]
+}

@@ -54,13 +54,13 @@ module scifort_spatial_rigid_transform_grid
 
 contains
 
-    pure subroutine set_status(status, code)
+    recursive pure subroutine set_status(status, code)
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         integer, intent(in) :: code !! status code to return
         if (present(status)) status = code
     end subroutine set_status
 
-    pure logical function grid_valid(self) result(ok)
+    recursive pure logical function grid_valid(self) result(ok)
         class(rigid_transform_grid_type), intent(in) :: self !! grid to inspect
         integer :: i, j
         ok = .false.
@@ -74,14 +74,14 @@ contains
         ok = .true.
     end function grid_valid
 
-    pure function grid_shape(self) result(dims)
+    recursive pure function grid_shape(self) result(dims)
         class(rigid_transform_grid_type), intent(in) :: self !! grid to inspect
         integer :: dims(2) !! grid dimensions, or zeros if undefined
         dims = 0
         if (allocated(self%values)) dims = shape(self%values)
     end function grid_shape
 
-    pure function grid_at(self, i, j) result(tf)
+    recursive pure function grid_at(self, i, j) result(tf)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         integer, intent(in) :: i !! one-based row
         integer, intent(in) :: j !! one-based column
@@ -98,14 +98,14 @@ contains
         tf = self%values(i,j)
     end function grid_at
 
-    pure function invalid_scalar() result(tf)
+    recursive pure function invalid_scalar() result(tf)
         type(rigid_transform_type) :: tf
         ! Reuse the scalar invalid-result convention through an empty stack.
         type(rigid_transform_stack_type) :: empty
         tf = empty%at(1)
     end function invalid_scalar
 
-    function rigid_grid_identity(dims, status) result(grid)
+    recursive function rigid_grid_identity(dims, status) result(grid)
         integer, intent(in) :: dims(2) !! positive grid dimensions (n,m)
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
@@ -121,8 +121,9 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_grid_identity
 
-    function rigid_grid_from_transforms(transforms, status) result(grid)
-        type(rigid_transform_type), intent(in) :: transforms(:,:) !! grid (n,m)
+    recursive function rigid_grid_from_transforms(transforms, status) result(grid)
+        !! n=size(transforms,1)>=1 and m=size(transforms,2)>=1; empty grids are invalid.
+        type(rigid_transform_type), intent(in) :: transforms(:,:) !! shape (n,m); scalar transforms
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
         integer :: i, j
@@ -137,9 +138,11 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_grid_from_transforms
 
-    function grid_from_components_array(translations, rotations, status) result(grid)
-        real(dp), intent(in) :: translations(:,:,:) !! translations (n,m,3), broadcast axes permitted
-        type(rotation_type), intent(in) :: rotations(:,:) !! rotation grid (n,m), broadcast axes permitted
+    recursive function grid_from_components_array(translations, rotations, status) result(grid)
+        !! a,b are the translation batch extents and c,d the rotation batch extents are all positive.
+        !! Each pair (a,c) and (b,d) must be equal or contain a size-one extent.
+        real(dp), intent(in) :: translations(:,:,:) !! shape (a,b,3); translations; size-one batch broadcasting
+        type(rotation_type), intent(in) :: rotations(:,:) !! shape (c,d); scalar rotations; size-one batch broadcasting
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
         integer :: n, m, i, j, k, l, code
@@ -167,8 +170,10 @@ contains
         call set_status(status, spatial_rigid_success)
     end function grid_from_components_array
 
-    function grid_from_components_rotation_grid(translations, rotations, status) result(grid)
-        real(dp), intent(in) :: translations(:,:,:) !! translations with shape (n,m,3)
+    recursive function grid_from_components_rotation_grid(translations, rotations, status) result(grid)
+        !! n,m=rotations%shape(); a=size(translations,1)>=1, b=size(translations,2)>=1.
+        !! Each pair (n,a) and (m,b) must be equal or contain a size-one extent.
+        real(dp), intent(in) :: translations(:,:,:) !! shape (a,b,3); translations; size-one batch broadcasting
         type(rotation_grid_type), intent(in) :: rotations !! existing SciFort rotation grid
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
@@ -186,8 +191,9 @@ contains
         grid = grid_from_components_array(translations,r,status)
     end function grid_from_components_rotation_grid
 
-    function rigid_grid_from_translation(translations, status) result(grid)
-        real(dp), intent(in) :: translations(:,:,:) !! translations (n,m,3)
+    recursive function rigid_grid_from_translation(translations, status) result(grid)
+        !! n=size(translations,1)>=1 and m=size(translations,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: translations(:,:,:) !! shape (n,m,3); translations
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
         type(rotation_type) :: identity_rotation(1,1)
@@ -195,7 +201,7 @@ contains
         grid = grid_from_components_array(translations,identity_rotation,status)
     end function rigid_grid_from_translation
 
-    function rigid_grid_from_rotation(rotations, status) result(grid)
+    recursive function rigid_grid_from_rotation(rotations, status) result(grid)
         type(rotation_grid_type), intent(in) :: rotations !! grid of rotations (n,m)
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
@@ -204,8 +210,9 @@ contains
         grid = grid_from_components_rotation_grid(translation,rotations,status)
     end function rigid_grid_from_rotation
 
-    function rigid_grid_from_matrix(matrices, status) result(grid)
-        real(dp), intent(in) :: matrices(:,:,:,:) !! homogeneous matrices (n,m,4,4)
+    recursive function rigid_grid_from_matrix(matrices, status) result(grid)
+        !! n=size(matrices,1)>=1 and m=size(matrices,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: matrices(:,:,:,:) !! shape (n,m,4,4); homogeneous matrices
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
         integer :: i, j, code
@@ -225,8 +232,9 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_grid_from_matrix
 
-    function rigid_grid_from_exp_coords(coords, status) result(grid)
-        real(dp), intent(in) :: coords(:,:,:) !! SE(3) exponentials (n,m,6)
+    recursive function rigid_grid_from_exp_coords(coords, status) result(grid)
+        !! n=size(coords,1)>=1 and m=size(coords,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: coords(:,:,:) !! shape (n,m,6); SE(3) exponentials
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
         integer :: i, j, code
@@ -245,8 +253,9 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_grid_from_exp_coords
 
-    function rigid_grid_from_dual_quat(duals, scalar_first, status) result(grid)
-        real(dp), intent(in) :: duals(:,:,:) !! dual quaternions (n,m,8)
+    recursive function rigid_grid_from_dual_quat(duals, scalar_first, status) result(grid)
+        !! n=size(duals,1)>=1 and m=size(duals,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: duals(:,:,:) !! shape (n,m,8); dual quaternions
         logical, intent(in), optional :: scalar_first !! quaternion scalar-first representation
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_grid_type) :: grid
@@ -266,13 +275,13 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_grid_from_dual_quat
 
-    pure logical function compatible(s,n)
+    recursive pure logical function compatible(s,n)
         integer, intent(in) :: s !! actual input dimension
         integer, intent(in) :: n !! broadcast result dimension
         compatible = (s == 1 .or. s == n)
     end function compatible
 
-    pure function grid_translation(self) result(t)
+    recursive pure function grid_translation(self) result(t)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         real(dp), allocatable :: t(:,:,:) !! translation array (n,m,3)
         integer :: i, j
@@ -287,7 +296,7 @@ contains
         end do
     end function grid_translation
 
-    pure function grid_as_matrix(self) result(m)
+    recursive pure function grid_as_matrix(self) result(m)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         real(dp), allocatable :: m(:,:,:,:) !! matrices (n,m,4,4)
         integer :: i, j
@@ -302,7 +311,7 @@ contains
         end do
     end function grid_as_matrix
 
-    pure function grid_as_exp_coords(self) result(coords)
+    recursive pure function grid_as_exp_coords(self) result(coords)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         real(dp), allocatable :: coords(:,:,:) !! SE(3) exponential coordinates (n,m,6)
         integer :: i, j
@@ -317,7 +326,7 @@ contains
         end do
     end function grid_as_exp_coords
 
-    pure function grid_as_dual_quat(self, scalar_first) result(duals)
+    recursive pure function grid_as_dual_quat(self, scalar_first) result(duals)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         logical, intent(in), optional :: scalar_first !! use scalar-first quaternions
         real(dp), allocatable :: duals(:,:,:) !! dual quaternions (n,m,8)
@@ -333,7 +342,7 @@ contains
         end do
     end function grid_as_dual_quat
 
-    function grid_row(self,i) result(stack)
+    recursive function grid_row(self,i) result(stack)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         integer, intent(in) :: i !! one-based first dimension index
         type(rigid_transform_stack_type) :: stack
@@ -351,7 +360,7 @@ contains
         stack = rigid_stack_from_components(t,r)
     end function grid_row
 
-    function grid_column(self,j) result(stack)
+    recursive function grid_column(self,j) result(stack)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         integer, intent(in) :: j !! one-based second dimension index
         type(rigid_transform_stack_type) :: stack
@@ -369,9 +378,9 @@ contains
         stack = rigid_stack_from_components(t,r)
     end function grid_column
 
-    pure function grid_apply_vector(self, point, inverse) result(out)
+    recursive pure function grid_apply_vector(self, point, inverse) result(out)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
-        real(dp), intent(in) :: point(:) !! common point, length 3
+        real(dp), intent(in) :: point(:) !! shape (3); common Cartesian vector
         logical, intent(in), optional :: inverse !! apply inverse transforms
         real(dp), allocatable :: out(:,:,:) !! transformed points (n,m,3)
         integer :: i, j
@@ -386,9 +395,10 @@ contains
         end do
     end function grid_apply_vector
 
-    pure function grid_apply_points(self, points, inverse) result(out)
+    recursive pure function grid_apply_points(self, points, inverse) result(out)
+        !! n,m=self%shape(); k=size(points,1)>=1; m=k or m=1 or k=1.
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
-        real(dp), intent(in) :: points(:,:) !! points (k,3), broadcast with final grid dimension
+        real(dp), intent(in) :: points(:,:) !! shape (k,3); Cartesian points; broadcast against the final grid dimension
         logical, intent(in), optional :: inverse !! apply inverse transforms
         real(dp), allocatable :: out(:,:,:) !! result (n,max(m,k),3)
         integer :: i, j, n, m, k, pj
@@ -410,9 +420,11 @@ contains
         end do
     end function grid_apply_points
 
-    pure function grid_apply_grid_points(self, points, inverse) result(out)
+    recursive pure function grid_apply_grid_points(self, points, inverse) result(out)
+        !! n,m=self%shape(); a=size(points,1)>=1, b=size(points,2)>=1.
+        !! Each pair (n,a) and (m,b) must be equal or contain a size-one extent.
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
-        real(dp), intent(in) :: points(:,:,:) !! Cartesian points (a,b,3), broadcast axes
+        real(dp), intent(in) :: points(:,:,:) !! shape (a,b,3); Cartesian points; size-one batch broadcasting
         logical, intent(in), optional :: inverse !! apply inverse transforms
         real(dp), allocatable :: out(:,:,:) !! transformed points (max(n,a), max(m,b),3)
         integer :: n, m, a, b, i, j, pi, pj
@@ -438,7 +450,7 @@ contains
         end do
     end function grid_apply_grid_points
 
-    pure function grid_inverse(self) result(out)
+    recursive pure function grid_inverse(self) result(out)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         type(rigid_transform_grid_type) :: out
         integer :: i,j
@@ -455,7 +467,7 @@ contains
         end do
     end function grid_inverse
 
-    pure function grid_compose_grid(self, other) result(out)
+    recursive pure function grid_compose_grid(self, other) result(out)
         class(rigid_transform_grid_type), intent(in) :: self !! transform applied second
         type(rigid_transform_grid_type), intent(in) :: other !! transform applied first
         type(rigid_transform_grid_type) :: out
@@ -479,7 +491,7 @@ contains
         end do
     end function grid_compose_grid
 
-    pure function grid_compose_single(self, other) result(out)
+    recursive pure function grid_compose_single(self, other) result(out)
         class(rigid_transform_grid_type), intent(in) :: self !! transform applied second
         type(rigid_transform_type), intent(in) :: other !! transform applied first
         type(rigid_transform_grid_type) :: out
@@ -497,7 +509,7 @@ contains
         end do
     end function grid_compose_single
 
-    pure function grid_compose_stack(self, other) result(out)
+    recursive pure function grid_compose_stack(self, other) result(out)
         class(rigid_transform_grid_type), intent(in) :: self !! transform applied second
         type(rigid_transform_stack_type), intent(in) :: other !! rank-one transform stack, right aligned
         type(rigid_transform_grid_type) :: out
@@ -519,7 +531,7 @@ contains
         end do
     end function grid_compose_stack
 
-    function grid_power(self, exponent, status) result(out)
+    recursive function grid_power(self, exponent, status) result(out)
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
         real(dp), intent(in) :: exponent !! common exponent applied to every transform
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
@@ -540,10 +552,13 @@ contains
         call set_status(status, spatial_rigid_success)
     end function grid_power
 
-    subroutine prepare_weights(self, weights, w, ok)
+    recursive subroutine prepare_weights(self, weights, w, ok)
+        !! n,m=self%shape(); a=size(weights,1)>=1, b=size(weights,2)>=1 when present.
+        !! a=1 or n and b=1 or m; for mean_axis each reduced slice needs positive weight.
         class(rigid_transform_grid_type), intent(in) :: self !! input grid
-        real(dp), intent(in), optional :: weights(:,:) !! finite nonnegative broadcast weights
-        real(dp), allocatable, intent(out) :: w(:,:) !! scaled weights, shape grid
+        real(dp), intent(in), optional :: weights(:,:) !! shape (a,b); optional finite nonnegative weights
+        !! broadcast over the grid; at least one positive
+        real(dp), allocatable, intent(out) :: w(:,:) !! shape (n,m) on success; scaled weights
         logical, intent(out) :: ok !! validity flag
         integer :: n,m,i,j,a,b
         ok = .false.
@@ -570,9 +585,12 @@ contains
         ok = .true.
     end subroutine prepare_weights
 
-    function grid_mean_all(self, weights, status) result(tf)
+    recursive function grid_mean_all(self, weights, status) result(tf)
+        !! n,m=self%shape(); a=size(weights,1)>=1, b=size(weights,2)>=1 when present.
+        !! a=1 or n and b=1 or m; for mean_axis each reduced slice needs positive weight.
         class(rigid_transform_grid_type), intent(in) :: self !! grid of transforms to average
-        real(dp), intent(in), optional :: weights(:,:) !! broadcast nonnegative weights
+        real(dp), intent(in), optional :: weights(:,:) !! shape (a,b); optional finite nonnegative weights
+        !! broadcast over the grid; at least one positive
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_type) :: tf
         type(rotation_type), allocatable :: rotations(:)
@@ -606,10 +624,13 @@ contains
         end if
     end function grid_mean_all
 
-    function grid_mean_axis(self, axis, weights, status) result(stack)
+    recursive function grid_mean_axis(self, axis, weights, status) result(stack)
+        !! n,m=self%shape(); a=size(weights,1)>=1, b=size(weights,2)>=1 when present.
+        !! a=1 or n and b=1 or m; for mean_axis each reduced slice needs positive weight.
         class(rigid_transform_grid_type), intent(in) :: self !! grid to reduce
         integer, intent(in) :: axis !! 1 averages rows, 2 averages columns
-        real(dp), intent(in), optional :: weights(:,:) !! broadcast nonnegative weights
+        real(dp), intent(in), optional :: weights(:,:) !! shape (a,b); optional finite nonnegative weights
+        !! broadcast over the grid; at least one positive
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rigid_transform_stack_type) :: stack
         type(rotation_type), allocatable :: rotations(:), rots_out(:)

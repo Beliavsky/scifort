@@ -6,22 +6,30 @@ module scifort_c_api_generated_spatial_transform_ownership
     use scifort_kinds, only : cg_kind => dp
     use scifort_spatial_transform_ownership, only : cg_native_0 => rigid_create
     use scifort_spatial_transform_ownership, only : cg_native_1 => rigid_destroy
-    use scifort_spatial_transform_ownership, only : cg_native_2 => rigid_stack_create
-    use scifort_spatial_transform_ownership, only : cg_native_3 => rigid_stack_destroy
-    use scifort_spatial_transform_ownership, only : cg_native_4 => rotation_create
-    use scifort_spatial_transform_ownership, only : cg_native_5 => rotation_destroy
-    use scifort_spatial_transform_ownership, only : cg_native_6 => rotation_rng_create
-    use scifort_spatial_transform_ownership, only : cg_native_7 => rotation_rng_destroy
-    use scifort_spatial_transform_ownership, only : cg_native_8 => rotation_stack_create
-    use scifort_spatial_transform_ownership, only : cg_native_9 => rotation_stack_destroy
+    use scifort_spatial_transform_ownership, only : cg_native_2 => rigid_grid_create
+    use scifort_spatial_transform_ownership, only : cg_native_3 => rigid_grid_destroy
+    use scifort_spatial_transform_ownership, only : cg_native_4 => rigid_stack_create
+    use scifort_spatial_transform_ownership, only : cg_native_5 => rigid_stack_destroy
+    use scifort_spatial_transform_ownership, only : cg_native_6 => rotation_create
+    use scifort_spatial_transform_ownership, only : cg_native_7 => rotation_destroy
+    use scifort_spatial_transform_ownership, only : cg_native_8 => rotation_grid_create
+    use scifort_spatial_transform_ownership, only : cg_native_9 => rotation_grid_destroy
+    use scifort_spatial_transform_ownership, only : cg_native_10 => rotation_rng_create
+    use scifort_spatial_transform_ownership, only : cg_native_11 => rotation_rng_destroy
+    use scifort_spatial_transform_ownership, only : cg_native_12 => rotation_stack_create
+    use scifort_spatial_transform_ownership, only : cg_native_13 => rotation_stack_destroy
     implicit none
     private
     public :: scifort_spatial_rigid_create
     public :: scifort_spatial_rigid_destroy
+    public :: scifort_spatial_rigid_grid_create
+    public :: scifort_spatial_rigid_grid_destroy
     public :: scifort_spatial_rigid_stack_create
     public :: scifort_spatial_rigid_stack_destroy
     public :: scifort_spatial_rotation_create
     public :: scifort_spatial_rotation_destroy
+    public :: scifort_spatial_rotation_grid_create
+    public :: scifort_spatial_rotation_grid_destroy
     public :: scifort_spatial_rotation_rng_create
     public :: scifort_spatial_rotation_rng_destroy
     public :: scifort_spatial_rotation_stack_create
@@ -62,6 +70,40 @@ contains
             status=status)
     end subroutine scifort_spatial_rigid_destroy
 
+    recursive subroutine scifort_spatial_rigid_grid_create( &
+        handle, status) &
+        bind(c, name="scifort_spatial_rigid_grid_create")
+        !! Manage caller-owned native rotation values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_2( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_spatial_rigid_grid_create
+
+    recursive subroutine scifort_spatial_rigid_grid_destroy( &
+        handle, status) &
+        bind(c, name="scifort_spatial_rigid_grid_destroy")
+        !! Manage caller-owned native rotation values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_3( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_spatial_rigid_grid_destroy
+
     recursive subroutine scifort_spatial_rigid_stack_create( &
         handle, status) &
         bind(c, name="scifort_spatial_rigid_stack_create")
@@ -74,7 +116,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_2( &
+        call cg_native_4( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rigid_stack_create
@@ -91,7 +133,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_3( &
+        call cg_native_5( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rigid_stack_destroy
@@ -108,7 +150,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_4( &
+        call cg_native_6( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rotation_create
@@ -125,10 +167,44 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_5( &
+        call cg_native_7( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rotation_destroy
+
+    recursive subroutine scifort_spatial_rotation_grid_create( &
+        handle, status) &
+        bind(c, name="scifort_spatial_rotation_grid_create")
+        !! Manage caller-owned native rotation values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_8( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_spatial_rotation_grid_create
+
+    recursive subroutine scifort_spatial_rotation_grid_destroy( &
+        handle, status) &
+        bind(c, name="scifort_spatial_rotation_grid_destroy")
+        !! Manage caller-owned native rotation values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_9( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_spatial_rotation_grid_destroy
 
     recursive subroutine scifort_spatial_rotation_rng_create( &
         handle, status) &
@@ -142,7 +218,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_6( &
+        call cg_native_10( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rotation_rng_create
@@ -159,7 +235,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_7( &
+        call cg_native_11( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rotation_rng_destroy
@@ -176,7 +252,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_8( &
+        call cg_native_12( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rotation_stack_create
@@ -193,7 +269,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_9( &
+        call cg_native_13( &
             handle=handle, &
             status=status)
     end subroutine scifort_spatial_rotation_stack_destroy

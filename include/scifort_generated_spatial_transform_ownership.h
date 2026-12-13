@@ -32,6 +32,22 @@ void scifort_spatial_rigid_create(void ** arg_handle, int *arg_status);
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_spatial_rigid_destroy(void ** arg_handle, int *arg_status);
 
+/* Manage caller-owned native rotation values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rigid_grid_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native rotation values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rigid_grid_destroy(void ** arg_handle, int *arg_status);
+
 /* Manage caller-owned native rigid_stack values.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
@@ -63,6 +79,22 @@ void scifort_spatial_rotation_create(void ** arg_handle, int *arg_status);
  * Handle outputs are owning; release exactly once with the configured destructor.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_spatial_rotation_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native rotation values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rotation_grid_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native rotation values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rotation_grid_destroy(void ** arg_handle, int *arg_status);
 
 /* Manage an explicit native rotation random stream.
  * All scalar output pointers must also be valid and non-NULL.

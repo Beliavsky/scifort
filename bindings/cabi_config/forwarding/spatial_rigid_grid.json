@@ -1,0 +1,1054 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rigid_transform_grid.f90",
+  "native_module": "scifort_spatial_rigid_transform_grid",
+  "module": "scifort_spatial_rigid_grid_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_dual_quat",
+      "target": "rigid_grid_from_dual_quat",
+      "description": "Forward native rigid_grid_from_dual_quat.",
+      "shapes": {
+        "duals": [
+          "n_duals1",
+          "n_duals2",
+          "n_duals3"
+        ]
+      },
+      "argument_docs": {
+        "duals": "dual quaternions",
+        "scalar_first": "quaternion scalar-first representation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_exp_coords",
+      "target": "rigid_grid_from_exp_coords",
+      "description": "Forward native rigid_grid_from_exp_coords.",
+      "shapes": {
+        "coords": [
+          "n_coords1",
+          "n_coords2",
+          "n_coords3"
+        ]
+      },
+      "argument_docs": {
+        "coords": "SE(3) exponentials",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "rigid_grid_from_matrix",
+      "description": "Forward native rigid_grid_from_matrix.",
+      "shapes": {
+        "matrices": [
+          "n_matrices1",
+          "n_matrices2",
+          "n_matrices3",
+          "n_matrices4"
+        ]
+      },
+      "argument_docs": {
+        "matrices": "homogeneous matrices",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_rotation",
+      "target": "rigid_grid_from_rotation",
+      "description": "Forward native rigid_grid_from_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "rotations": "grid of rotations (n,m)",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_arguments": {
+        "rotations": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "rotations": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_transforms",
+      "target": "rigid_grid_from_transforms",
+      "description": "Forward native rigid_grid_from_transforms.",
+      "shapes": {
+        "transforms": [
+          "n_transforms1"
+        ],
+        "transforms_shape": [
+          "n_transforms_shape1"
+        ]
+      },
+      "argument_docs": {
+        "transforms": "flat borrowed values in column-major order",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "transforms_shape": "native batch extents; product equals flat borrowed handle count",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "transforms": {
+          "type": "rigid",
+          "access": "snapshot",
+          "shape_argument": "transforms_shape"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_translation",
+      "target": "rigid_grid_from_translation",
+      "description": "Forward native rigid_grid_from_translation.",
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2",
+          "n_translations3"
+        ]
+      },
+      "argument_docs": {
+        "translations": "translations",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "identity",
+      "target": "rigid_grid_identity",
+      "description": "Forward native rigid_grid_identity.",
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ]
+      },
+      "argument_docs": {
+        "dims": "positive grid dimensions (n,m)",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native grid_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "grid to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "get_shape",
+      "target": "shape",
+      "description": "Forward native grid_shape.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "grid to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "at",
+      "target": "at",
+      "description": "Forward native grid_at.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "input grid",
+        "i": "one-based row",
+        "j": "one-based column",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "row",
+      "target": "row",
+      "description": "Forward native grid_row.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "input grid",
+        "i": "one-based first dimension index",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "column",
+      "target": "column",
+      "description": "Forward native grid_column.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "input grid",
+        "j": "one-based second dimension index",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "target": "translation",
+      "description": "Forward native grid_translation.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_matrix",
+      "target": "as_matrix",
+      "description": "Forward native grid_as_matrix.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "used_values4": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3",
+          "used_values4"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_exp_coords",
+      "target": "as_exp_coords",
+      "description": "Forward native grid_as_exp_coords.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_dual_quat",
+      "target": "as_dual_quat",
+      "description": "Forward native grid_as_dual_quat.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "scalar_first": "use scalar-first quaternions",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_vector",
+      "target": "apply",
+      "description": "Forward native grid_apply_vector.",
+      "shapes": {
+        "point": [
+          "n_point1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "point": "common Cartesian vector",
+        "inverse": "apply inverse transforms",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "grid_apply_vector",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_points",
+      "target": "apply",
+      "description": "Forward native grid_apply_points.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "points": "Cartesian points; broadcast against the final grid dimension",
+        "inverse": "apply inverse transforms",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "grid_apply_points",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_grid_points",
+      "target": "apply",
+      "description": "Forward native grid_apply_grid_points.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2",
+          "n_points3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input grid",
+        "points": "Cartesian points; size-one batch broadcasting",
+        "inverse": "apply inverse transforms",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "grid_apply_grid_points",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "inverse",
+      "target": "inverse",
+      "description": "Forward native grid_inverse.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "input grid",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_grid",
+      "target": "compose",
+      "description": "Forward native grid_compose_grid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "transform applied first",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "grid_compose_grid",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        },
+        "other": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_stack",
+      "target": "compose",
+      "description": "Forward native grid_compose_stack.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "rank-one transform stack, right aligned",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "grid_compose_stack",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        },
+        "other": {
+          "type": "rigid_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_single",
+      "target": "compose",
+      "description": "Forward native grid_compose_single.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "transform applied first",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "grid_compose_single",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        },
+        "other": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "power",
+      "target": "power",
+      "description": "Forward native grid_power.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "input grid",
+        "exponent": "common exponent applied to every transform",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "mean",
+      "target": "mean",
+      "description": "Forward native grid_mean_all.",
+      "shapes": {
+        "weights": [
+          "n_weights1",
+          "n_weights2"
+        ]
+      },
+      "argument_docs": {
+        "self": "grid of transforms to average",
+        "weights": "optional finite nonnegative weights broadcast over the grid; at least one positive",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "mean_axis",
+      "target": "mean_axis",
+      "description": "Forward native grid_mean_axis.",
+      "shapes": {
+        "weights": [
+          "n_weights1",
+          "n_weights2"
+        ]
+      },
+      "argument_docs": {
+        "self": "grid to reduce",
+        "axis": "1 averages rows, 2 averages columns",
+        "weights": "optional finite nonnegative weights broadcast over the grid; at least one positive",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_components_array",
+      "target": "rigid_grid_from_components",
+      "specific": "grid_from_components_array",
+      "description": "Construct a rigid grid from translations and rotations.",
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2",
+          "n_translations3"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ],
+        "rotations_shape": [
+          "n_rotations_shape1"
+        ]
+      },
+      "argument_docs": {
+        "translations": "Cartesian translations; size-one batch broadcasting",
+        "rotations": "flat borrowed rotations in column-major order",
+        "destination": "distinct live rigid-grid destination; preserved on failure",
+        "status": "zero success; native/validity 1; allocation 8; transport 9",
+        "rotations_shape": "native batch extents; product equals handle count"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot",
+          "shape_argument": "rotations_shape"
+        }
+      }
+    },
+    {
+      "name": "from_components_rotation_grid",
+      "target": "rigid_grid_from_components",
+      "specific": "grid_from_components_rotation_grid",
+      "description": "Construct a rigid grid from translations and rotations.",
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2",
+          "n_translations3"
+        ]
+      },
+      "argument_docs": {
+        "translations": "Cartesian translations; size-one batch broadcasting",
+        "rotations": "borrowed rotation grid",
+        "destination": "distinct live rigid-grid destination; preserved on failure",
+        "status": "zero success; native/validity 1; allocation 8; transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_arguments": {
+        "rotations": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "rotations": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rigid_grid_bridge.f90"
+}

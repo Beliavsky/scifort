@@ -1,3 +1,15 @@
+## 2026-12-13 - Generated transform grids, vector alignment and owned rigid objects
+
+- Expose all 24 rotation-grid and 28 rigid-grid native overloads, including both
+  component constructors, borrowed rank-two values, explicit streams and means.
+- Add vector alignment with residuals and a separate sensitivity variant,
+  retaining native single-vector/infinite-weight behavior when sensitivity is absent.
+- Add an owned scalar/stack Python rigid-transform layer over generated adapters.
+- Document constrained arrays in both grid providers and mark their call chains
+  recursive for independent foreign calls; numerical statements are unchanged.
+- Validate overload inventories, native/SciPy/independent-matrix references,
+  capacities, rollback, lifetimes, concurrency and strict C11/C++11 calls.
+
 ## 2026-12-13 - Reviewed owned-result side outputs and multidimensional snapshots
 
 - Add explicit required/omitted numeric side-output policies for native owned

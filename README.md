@@ -211,8 +211,9 @@ hierarchical clustering, including explicit RNG streams and copied tree results.
 condensed/cross-distance batches and square-matrix conversion.
 [Owned transform interfaces](docs/spatial_transform_c_api.md) cover scalar rotations,
 rotation stacks, explicit rotation RNGs and rigid transforms, including borrowed
-object lists and Slerp output slots. `api.spatial.transform` provides owned Python
-rotation objects over the generated interfaces.
+object lists, Slerp output slots, rank-two grids and vector alignment.
+`api.spatial.transform` provides owned Python rotation and rigid-transform objects
+over the generated interfaces.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

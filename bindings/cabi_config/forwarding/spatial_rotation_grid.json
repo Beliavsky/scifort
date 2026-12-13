@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rotation_grid.f90",
+  "native_module": "scifort_spatial_rotation_grid",
+  "module": "scifort_spatial_rotation_grid_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_davenport",
+      "target": "rotation_grid_from_davenport",
+      "description": "Forward native rotation_grid_from_davenport.",
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "angles": [
+          "n_angles1",
+          "n_angles2",
+          "n_angles3"
+        ]
+      },
+      "argument_docs": {
+        "axes": "Davenport axes; k=size(axes,1), 1<=k<=3",
+        "order": "intrinsic or extrinsic sequence",
+        "angles": "Davenport angles",
+        "degrees": "true for degree arguments",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_euler",
+      "target": "rotation_grid_from_euler",
+      "description": "Forward native rotation_grid_from_euler.",
+      "shapes": {
+        "angles": [
+          "n_angles1",
+          "n_angles2",
+          "n_angles3"
+        ]
+      },
+      "argument_docs": {
+        "seq": "case-sensitive Euler sequence, length 1 to 3",
+        "angles": "Euler angles; k=len(seq), 1<=k<=3",
+        "degrees": "angles in degrees when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "rotation_grid_from_matrix",
+      "description": "Forward native rotation_grid_from_matrix.",
+      "shapes": {
+        "matrices": [
+          "n_matrices1",
+          "n_matrices2",
+          "n_matrices3",
+          "n_matrices4"
+        ]
+      },
+      "argument_docs": {
+        "matrices": "proper orthogonal matrices",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_mrp",
+      "target": "rotation_grid_from_mrp",
+      "description": "Forward native rotation_grid_from_mrp.",
+      "shapes": {
+        "mrps": [
+          "n_mrps1",
+          "n_mrps2",
+          "n_mrps3"
+        ]
+      },
+      "argument_docs": {
+        "mrps": "modified Rodrigues vectors",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_quat",
+      "target": "rotation_grid_from_quat",
+      "description": "Forward native rotation_grid_from_quat.",
+      "shapes": {
+        "quats": [
+          "n_quats1",
+          "n_quats2",
+          "n_quats3"
+        ]
+      },
+      "argument_docs": {
+        "quats": "quaternions",
+        "scalar_first": "w-first when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_rotations",
+      "target": "rotation_grid_from_rotations",
+      "description": "Forward native rotation_grid_from_rotations.",
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "rotations_shape": [
+          "n_rotations_shape1"
+        ]
+      },
+      "argument_docs": {
+        "rotations": "flat borrowed values in column-major order",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "rotations_shape": "native batch extents; product equals flat borrowed handle count",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot",
+          "shape_argument": "rotations_shape"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_rotvec",
+      "target": "rotation_grid_from_rotvec",
+      "description": "Forward native rotation_grid_from_rotvec.",
+      "shapes": {
+        "rotvecs": [
+          "n_rotvecs1",
+          "n_rotvecs2",
+          "n_rotvecs3"
+        ]
+      },
+      "argument_docs": {
+        "rotvecs": "rotation vectors",
+        "degrees": "angle unit flag; radians by default",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "random",
+      "target": "rotation_grid_random",
+      "description": "Forward native rotation_grid_random.",
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ]
+      },
+      "argument_docs": {
+        "dims": "positive lengths for two batch axes",
+        "rng": "required explicit stream; committed only on success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_arguments": {
+        "rng": {
+          "type": "rotation_rng",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "rng": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native grid_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "rotation grid to validate",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "get_shape",
+      "target": "shape",
+      "description": "Forward native grid_shape.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "rotation grid to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "at",
+      "target": "at",
+      "description": "Forward native grid_at.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "grid to inspect",
+        "i": "one-based first batch coordinate",
+        "j": "one-based second batch coordinate",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "as_quat",
+      "target": "as_quat",
+      "description": "Forward native grid_as_quat.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "canonical": "canonical quaternion signs when true",
+        "scalar_first": "return w first when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_rotvec",
+      "target": "as_rotvec",
+      "description": "Forward native grid_as_rotvec.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "degrees": "return degrees when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_matrix",
+      "target": "as_matrix",
+      "description": "Forward native grid_as_matrix.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "used_values4": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3",
+          "used_values4"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_mrp",
+      "target": "as_mrp",
+      "description": "Forward native grid_as_mrp.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_euler",
+      "target": "as_euler",
+      "description": "Forward native grid_as_euler.",
+      "shapes": {
+        "gimbal_lock": [
+          "n_gimbal_lock1",
+          "n_gimbal_lock2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "seq": "case-sensitive three-axis Euler sequence",
+        "degrees": "output degrees when true",
+        "gimbal_lock": "optional singularity flags",
+        "used_gimbal_lock1": "returned side-output extent",
+        "used_gimbal_lock2": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "gimbal_lock": {
+          "sizes": [
+            "used_gimbal_lock1",
+            "used_gimbal_lock2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_davenport",
+      "target": "as_davenport",
+      "description": "Forward native grid_as_davenport.",
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "gimbal_lock": [
+          "n_gimbal_lock1",
+          "n_gimbal_lock2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "rotation grid",
+        "axes": "Davenport decomposition axes",
+        "order": "intrinsic or extrinsic sequence",
+        "degrees": "true for degrees",
+        "gimbal_lock": "optional singularity flags",
+        "used_gimbal_lock1": "returned side-output extent",
+        "used_gimbal_lock2": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "gimbal_lock": {
+          "sizes": [
+            "used_gimbal_lock1",
+            "used_gimbal_lock2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_vector",
+      "target": "apply",
+      "description": "Forward native grid_apply_vector.",
+      "shapes": {
+        "vector": [
+          "n_vector1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "vector": "common Cartesian vector",
+        "inverse": "invert rotations before application",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent"
+      },
+      "specific": "grid_apply_vector",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_vectors",
+      "target": "apply",
+      "description": "Forward native grid_apply_vectors.",
+      "shapes": {
+        "vectors": [
+          "n_vectors1",
+          "n_vectors2",
+          "n_vectors3"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "source rotation grid",
+        "vectors": "Cartesian vectors; size-one batch broadcasting",
+        "inverse": "invert rotations before application",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent"
+      },
+      "specific": "grid_apply_vectors",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "inverse",
+      "target": "inverse",
+      "description": "Forward native grid_inverse.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "source rotation grid",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_grid",
+      "target": "compose",
+      "description": "Forward native grid_compose_grid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "left rotation grid",
+        "other": "right rotation grid",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "specific": "grid_compose_grid",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        },
+        "other": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_rotation",
+      "target": "compose",
+      "description": "Forward native grid_compose_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "left rotation grid",
+        "other": "one right rotation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "specific": "grid_compose_rotation",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        },
+        "other": {
+          "type": "rotation",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_grid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "magnitude",
+      "target": "magnitude",
+      "description": "Forward native grid_magnitude.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "rotation grid",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "mean",
+      "target": "mean",
+      "description": "Forward native grid_mean.",
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "argument_docs": {
+        "self": "source grid",
+        "axis": "one-based reduction axis: 1 or 2",
+        "weights": "optional finite nonnegative weights with positive sum",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_grid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rotation_grid_bridge.f90"
+}

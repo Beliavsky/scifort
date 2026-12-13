@@ -4,30 +4,34 @@ module scifort_c_api_generated_spatial_rotation
     use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t, c_ptr
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
-    use scifort_spatial_rotation_bridge, only : cg_native_0 => apply
-    use scifort_spatial_rotation_bridge, only : cg_native_1 => as_davenport
-    use scifort_spatial_rotation_bridge, only : cg_native_2 => as_euler
-    use scifort_spatial_rotation_bridge, only : cg_native_3 => as_matrix
-    use scifort_spatial_rotation_bridge, only : cg_native_4 => as_mrp
-    use scifort_spatial_rotation_bridge, only : cg_native_5 => as_quat
-    use scifort_spatial_rotation_bridge, only : cg_native_6 => as_rotvec
-    use scifort_spatial_rotation_bridge, only : cg_native_7 => compose
-    use scifort_spatial_rotation_bridge, only : cg_native_8 => from_davenport_axes
-    use scifort_spatial_rotation_bridge, only : cg_native_9 => from_davenport_axis
-    use scifort_spatial_rotation_bridge, only : cg_native_10 => from_euler
-    use scifort_spatial_rotation_bridge, only : cg_native_11 => from_matrix
-    use scifort_spatial_rotation_bridge, only : cg_native_12 => from_mrp
-    use scifort_spatial_rotation_bridge, only : cg_native_13 => from_quat
-    use scifort_spatial_rotation_bridge, only : cg_native_14 => from_rotvec
-    use scifort_spatial_rotation_bridge, only : cg_native_15 => identity
-    use scifort_spatial_rotation_bridge, only : cg_native_16 => inverse
-    use scifort_spatial_rotation_bridge, only : cg_native_17 => magnitude
-    use scifort_spatial_rotation_bridge, only : cg_native_18 => mean
-    use scifort_spatial_rotation_bridge, only : cg_native_19 => slerp
-    use scifort_spatial_rotation_bridge, only : cg_native_20 => slerp_path
-    use scifort_spatial_rotation_bridge, only : cg_native_21 => valid
+    use scifort_spatial_rotation_bridge, only : cg_native_0 => align_vectors
+    use scifort_spatial_rotation_bridge, only : cg_native_1 => align_vectors_sensitivity
+    use scifort_spatial_rotation_bridge, only : cg_native_2 => apply
+    use scifort_spatial_rotation_bridge, only : cg_native_3 => as_davenport
+    use scifort_spatial_rotation_bridge, only : cg_native_4 => as_euler
+    use scifort_spatial_rotation_bridge, only : cg_native_5 => as_matrix
+    use scifort_spatial_rotation_bridge, only : cg_native_6 => as_mrp
+    use scifort_spatial_rotation_bridge, only : cg_native_7 => as_quat
+    use scifort_spatial_rotation_bridge, only : cg_native_8 => as_rotvec
+    use scifort_spatial_rotation_bridge, only : cg_native_9 => compose
+    use scifort_spatial_rotation_bridge, only : cg_native_10 => from_davenport_axes
+    use scifort_spatial_rotation_bridge, only : cg_native_11 => from_davenport_axis
+    use scifort_spatial_rotation_bridge, only : cg_native_12 => from_euler
+    use scifort_spatial_rotation_bridge, only : cg_native_13 => from_matrix
+    use scifort_spatial_rotation_bridge, only : cg_native_14 => from_mrp
+    use scifort_spatial_rotation_bridge, only : cg_native_15 => from_quat
+    use scifort_spatial_rotation_bridge, only : cg_native_16 => from_rotvec
+    use scifort_spatial_rotation_bridge, only : cg_native_17 => identity
+    use scifort_spatial_rotation_bridge, only : cg_native_18 => inverse
+    use scifort_spatial_rotation_bridge, only : cg_native_19 => magnitude
+    use scifort_spatial_rotation_bridge, only : cg_native_20 => mean
+    use scifort_spatial_rotation_bridge, only : cg_native_21 => slerp
+    use scifort_spatial_rotation_bridge, only : cg_native_22 => slerp_path
+    use scifort_spatial_rotation_bridge, only : cg_native_23 => valid
     implicit none
     private
+    public :: scifort_spatial_rotation_align_vectors
+    public :: scifort_spatial_rotation_align_vectors_sensitivity
     public :: scifort_spatial_rotation_apply
     public :: scifort_spatial_rotation_as_davenport
     public :: scifort_spatial_rotation_as_euler
@@ -51,6 +55,140 @@ module scifort_c_api_generated_spatial_rotation
     public :: scifort_spatial_rotation_slerp_path
     public :: scifort_spatial_rotation_valid
 contains
+
+    recursive subroutine scifort_spatial_rotation_align_vectors( &
+        n_a1, n_a2, n_b1, n_b2, n_weights1, a, b, has_weights, weights, rssd, status, destination) &
+        bind(c, name="scifort_spatial_rotation_align_vectors")
+        !! Fit a rotation mapping source vectors to target vectors.
+        integer(c_int), value, intent(in) :: n_a1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_a2 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_b1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_b2 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_weights1 !! explicit buffer extent
+        real(c_double), intent(in) :: a(n_a1,n_a2) !! target Cartesian vectors
+        real(c_double), intent(in) :: b(n_b1,n_b2) !! source Cartesian vectors
+        integer(c_int), value, intent(in) :: has_weights !! zero absent; one present
+        real(c_double), intent(in) :: weights(n_weights1) !! optional strictly positive weights; at most one infinite
+        real(c_double), intent(inout) :: rssd !! root weighted residual sum of squares; unreadable on error
+        integer(c_int), intent(out) :: status !! zero success; native failure 1; allocation 8; transport 9
+        type(c_ptr), value, intent(in) :: destination !! distinct live rotation destination; preserved on failure
+        real(c_double), allocatable :: cg_optional_weights(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_a1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_a2 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_b1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_b2 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_weights1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (has_weights /= 0_c_int .and. has_weights /= 1_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! An unallocated allocatable actual makes an optional array dummy absent.
+        if (has_weights == 1_c_int) then
+            allocate(cg_optional_weights, source=weights)
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_0( &
+            a=a, &
+            b=b, &
+            weights=cg_optional_weights, &
+            rssd=rssd, &
+            status=status, &
+            destination=destination)
+    end subroutine scifort_spatial_rotation_align_vectors
+
+    recursive subroutine scifort_spatial_rotation_align_vectors_sensitivity( &
+        n_a1, n_a2, n_b1, n_b2, n_weights1, n_sensitivity1, n_sensitivity2, a, b, has_weights, weights, rssd, &
+        sensitivity, status, destination) &
+        bind(c, name="scifort_spatial_rotation_align_vectors_sensitivity")
+        !! Fit a rotation mapping source vectors to target vectors.
+        integer(c_int), value, intent(in) :: n_a1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_a2 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_b1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_b2 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_weights1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_sensitivity1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_sensitivity2 !! explicit buffer extent
+        real(c_double), intent(in) :: a(n_a1,n_a2) !! target Cartesian vectors
+        real(c_double), intent(in) :: b(n_b1,n_b2) !! source Cartesian vectors
+        integer(c_int), value, intent(in) :: has_weights !! zero absent; one present
+        real(c_double), intent(in) :: weights(n_weights1) !! optional strictly positive weights; at most one infinite
+        real(c_double), intent(inout) :: rssd !! root weighted residual sum of squares; unreadable on error
+        real(c_double), intent(inout) :: &
+            sensitivity(n_sensitivity1,n_sensitivity2) !! fit sensitivity; finite multi-vector case; unreadable on error
+        integer(c_int), intent(out) :: status !! zero success; native failure 1; allocation 8; transport 9
+        type(c_ptr), value, intent(in) :: destination !! distinct live rotation destination; preserved on failure
+        real(c_double), allocatable :: cg_optional_weights(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_a1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_a2 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_b1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_b2 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_weights1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_sensitivity1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_sensitivity2 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (has_weights /= 0_c_int .and. has_weights /= 1_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! An unallocated allocatable actual makes an optional array dummy absent.
+        if (has_weights == 1_c_int) then
+            allocate(cg_optional_weights, source=weights)
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            a=a, &
+            b=b, &
+            weights=cg_optional_weights, &
+            rssd=rssd, &
+            sensitivity=sensitivity, &
+            status=status, &
+            destination=destination)
+    end subroutine scifort_spatial_rotation_align_vectors_sensitivity
 
     recursive subroutine scifort_spatial_rotation_apply( &
         n_vector1, n_values1, self, vector, has_inverse, inverse, values, status) &
@@ -96,7 +234,7 @@ contains
                 cg_logical_inverse)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_0( &
+        call cg_native_2( &
             self=self, &
             vector=vector, &
             inverse=cg_optional_scalar_0, &
@@ -174,7 +312,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_3( &
             self=self, &
             axes=axes, &
             order=cg_character_0, &
@@ -358,7 +496,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_2( &
+        call cg_native_4( &
             self=self, &
             seq=cg_character_0, &
             degrees=cg_optional_scalar_0, &
@@ -391,7 +529,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_5( &
             self=self, &
             values=values, &
             status=status)
@@ -415,7 +553,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_6( &
             self=self, &
             values=values, &
             status=status)
@@ -479,7 +617,7 @@ contains
                 cg_logical_scalar_first)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_7( &
             self=self, &
             canonical=cg_optional_scalar_0, &
             scalar_first=cg_optional_scalar_1, &
@@ -525,7 +663,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_8( &
             self=self, &
             degrees=cg_optional_scalar_0, &
             values=values, &
@@ -546,7 +684,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_7( &
+        call cg_native_9( &
             self=self, &
             other=other, &
             destination=destination, &
@@ -621,7 +759,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_8( &
+        call cg_native_10( &
             axes=axes, &
             order=cg_character_0, &
             angles=angles, &
@@ -688,7 +826,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_9( &
+        call cg_native_11( &
             axis=axis, &
             order=cg_character_0, &
             angle=angle, &
@@ -868,7 +1006,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_10( &
+        call cg_native_12( &
             seq=cg_character_0, &
             angles=angles, &
             degrees=cg_optional_scalar_0, &
@@ -899,7 +1037,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_11( &
+        call cg_native_13( &
             matrix=matrix, &
             status=status, &
             destination=destination)
@@ -923,7 +1061,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_12( &
+        call cg_native_14( &
             mrp=mrp, &
             status=status, &
             destination=destination)
@@ -967,7 +1105,7 @@ contains
                 cg_logical_scalar_first)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_15( &
             quat=quat, &
             scalar_first=cg_optional_scalar_0, &
             status=status, &
@@ -1012,7 +1150,7 @@ contains
                 cg_logical_degrees)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_14( &
+        call cg_native_16( &
             rotvec=rotvec, &
             degrees=cg_optional_scalar_0, &
             status=status, &
@@ -1031,7 +1169,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_15( &
+        call cg_native_17( &
             destination=destination, &
             status=status)
     end subroutine scifort_spatial_rotation_identity
@@ -1049,7 +1187,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_16( &
+        call cg_native_18( &
             self=self, &
             destination=destination, &
             status=status)
@@ -1068,7 +1206,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_17( &
+        call cg_native_19( &
             self=self, &
             values=values, &
             status=status)
@@ -1108,7 +1246,7 @@ contains
             allocate(cg_optional_weights, source=weights)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_18( &
+        call cg_native_20( &
             rotations=rotations, &
             weights=cg_optional_weights, &
             status=status, &
@@ -1130,7 +1268,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_19( &
+        call cg_native_21( &
             start=start, &
             finish=finish, &
             fraction=fraction, &
@@ -1175,7 +1313,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_20( &
+        call cg_native_22( &
             times=times, &
             rotations=rotations, &
             query_times=query_times, &
@@ -1198,7 +1336,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_21( &
+        call cg_native_23( &
             self=self, &
             values=cg_logical_out_0, &
             status=status)

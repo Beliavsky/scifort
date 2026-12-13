@@ -997,6 +997,141 @@
           "release_symbol": "scifort_spatial_rotation_destroy"
         }
       }
+    },
+    "align_vectors": {
+      "symbol": "scifort_spatial_rotation_align_vectors",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Fit a rotation mapping source vectors to target vectors.",
+      "argument_docs": {
+        "a": "target Cartesian vectors",
+        "b": "source Cartesian vectors",
+        "weights": "optional strictly positive weights; at most one infinite",
+        "rssd": "root weighted residual sum of squares; unreadable on error",
+        "destination": "distinct live rotation destination; preserved on failure",
+        "status": "zero success; native failure 1; allocation 8; transport 9",
+        "has_weights": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "align_vectors_sensitivity": {
+      "symbol": "scifort_spatial_rotation_align_vectors_sensitivity",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sensitivity1",
+          "minimum": 0
+        },
+        {
+          "name": "n_sensitivity2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "sensitivity": [
+          "n_sensitivity1",
+          "n_sensitivity2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Fit a rotation mapping source vectors to target vectors.",
+      "argument_docs": {
+        "a": "target Cartesian vectors",
+        "b": "source Cartesian vectors",
+        "weights": "optional strictly positive weights; at most one infinite",
+        "rssd": "root weighted residual sum of squares; unreadable on error",
+        "destination": "distinct live rotation destination; preserved on failure",
+        "status": "zero success; native failure 1; allocation 8; transport 9",
+        "sensitivity": "fit sensitivity; finite multi-vector case; unreadable on error",
+        "has_weights": "zero absent; one present"
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
     }
   },
   "argument_docs": {
@@ -1015,7 +1150,13 @@
     "n_rotations1": "explicit buffer extent",
     "n_weights1": "explicit buffer extent",
     "n_times1": "explicit buffer extent",
-    "n_query_times1": "explicit buffer extent"
+    "n_query_times1": "explicit buffer extent",
+    "n_a1": "explicit buffer extent",
+    "n_a2": "explicit buffer extent",
+    "n_b1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_sensitivity1": "explicit buffer extent",
+    "n_sensitivity2": "explicit buffer extent"
   },
   "outputs": {
     "fortran": "src/c_api/generated/spatial_rotation_generated.f90",

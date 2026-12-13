@@ -680,6 +680,89 @@
         "type": "rotation",
         "size": "used_values"
       }
+    },
+    {
+      "name": "align_vectors",
+      "target": "rotation_align_vectors",
+      "description": "Fit a rotation mapping source vectors to target vectors.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "argument_docs": {
+        "a": "target Cartesian vectors",
+        "b": "source Cartesian vectors",
+        "weights": "optional strictly positive weights; at most one infinite",
+        "rssd": "root weighted residual sum of squares; unreadable on error",
+        "destination": "distinct live rotation destination; preserved on failure",
+        "status": "zero success; native failure 1; allocation 8; transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "rssd": "required",
+          "sensitivity": "omit"
+        }
+      }
+    },
+    {
+      "name": "align_vectors_sensitivity",
+      "target": "rotation_align_vectors",
+      "description": "Fit a rotation mapping source vectors to target vectors.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "weights": [
+          "n_weights1"
+        ],
+        "sensitivity": [
+          "n_sensitivity1",
+          "n_sensitivity2"
+        ]
+      },
+      "argument_docs": {
+        "a": "target Cartesian vectors",
+        "b": "source Cartesian vectors",
+        "weights": "optional strictly positive weights; at most one infinite",
+        "rssd": "root weighted residual sum of squares; unreadable on error",
+        "destination": "distinct live rotation destination; preserved on failure",
+        "status": "zero success; native failure 1; allocation 8; transport 9",
+        "sensitivity": "fit sensitivity; finite multi-vector case; unreadable on error"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "rssd": "required",
+          "sensitivity": "required"
+        }
+      }
     }
   ],
   "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",

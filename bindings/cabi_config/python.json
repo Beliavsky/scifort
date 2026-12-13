@@ -36371,10 +36371,20 @@
         },
         "apply": {
           "n_values1": 3
+        },
+        "align_vectors_sensitivity": {
+          "n_sensitivity1": 3,
+          "n_sensitivity2": 3
         }
       },
       "dimension_defaults": {
         "mean": {
+          "n_weights1": 0
+        },
+        "align_vectors": {
+          "n_weights1": 0
+        },
+        "align_vectors_sensitivity": {
           "n_weights1": 0
         }
       },
@@ -36684,6 +36694,237 @@
         },
         "uniform": {
           "self": "state"
+        }
+      }
+    },
+    "spatial_rotation_grid": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rotation_grid.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_shape": {
+          "n_values1": 2
+        },
+        "as_quat": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_rotvec": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_matrix": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0
+        },
+        "as_mrp": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_euler": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_gimbal_lock1": 0,
+          "n_gimbal_lock2": 0
+        },
+        "as_davenport": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_gimbal_lock1": 0,
+          "n_gimbal_lock2": 0
+        },
+        "magnitude": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "apply_vector": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "apply_vectors": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      },
+      "dimension_defaults": {
+        "mean": {
+          "n_weights1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "rotation_grid"
+        },
+        "get_shape": {
+          "self": "rotation_grid"
+        },
+        "at": {
+          "self": "rotation_grid"
+        },
+        "as_quat": {
+          "self": "rotation_grid"
+        },
+        "as_rotvec": {
+          "self": "rotation_grid"
+        },
+        "as_matrix": {
+          "self": "rotation_grid"
+        },
+        "as_mrp": {
+          "self": "rotation_grid"
+        },
+        "as_euler": {
+          "self": "rotation_grid"
+        },
+        "as_davenport": {
+          "self": "rotation_grid"
+        },
+        "inverse": {
+          "self": "rotation_grid"
+        },
+        "magnitude": {
+          "self": "rotation_grid"
+        },
+        "mean": {
+          "self": "rotation_grid"
+        },
+        "apply_vector": {
+          "self": "rotation_grid"
+        },
+        "apply_vectors": {
+          "self": "rotation_grid"
+        },
+        "compose_grid": {
+          "self": "rotation_grid"
+        },
+        "compose_rotation": {
+          "self": "rotation_grid"
+        }
+      }
+    },
+    "spatial_rigid_grid": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rigid_grid.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "get_shape": {
+          "n_values1": 2
+        },
+        "translation": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_matrix": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0
+        },
+        "as_exp_coords": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_dual_quat": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "apply_vector": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "apply_points": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "apply_grid_points": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        }
+      },
+      "dimension_defaults": {
+        "mean": {
+          "n_weights1": 0,
+          "n_weights2": 0
+        },
+        "mean_axis": {
+          "n_weights1": 0,
+          "n_weights2": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "rigid_grid"
+        },
+        "get_shape": {
+          "self": "rigid_grid"
+        },
+        "at": {
+          "self": "rigid_grid"
+        },
+        "row": {
+          "self": "rigid_grid"
+        },
+        "column": {
+          "self": "rigid_grid"
+        },
+        "translation": {
+          "self": "rigid_grid"
+        },
+        "as_matrix": {
+          "self": "rigid_grid"
+        },
+        "as_exp_coords": {
+          "self": "rigid_grid"
+        },
+        "as_dual_quat": {
+          "self": "rigid_grid"
+        },
+        "inverse": {
+          "self": "rigid_grid"
+        },
+        "power": {
+          "self": "rigid_grid"
+        },
+        "mean": {
+          "self": "rigid_grid"
+        },
+        "mean_axis": {
+          "self": "rigid_grid"
+        },
+        "apply_vector": {
+          "self": "rigid_grid"
+        },
+        "apply_points": {
+          "self": "rigid_grid"
+        },
+        "apply_grid_points": {
+          "self": "rigid_grid"
+        },
+        "compose_grid": {
+          "self": "rigid_grid"
+        },
+        "compose_stack": {
+          "self": "rigid_grid"
+        },
+        "compose_single": {
+          "self": "rigid_grid"
         }
       }
     }

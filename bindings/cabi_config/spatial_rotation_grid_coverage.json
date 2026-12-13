@@ -1,0 +1,1748 @@
+{
+  "generated_symbol_count": 24,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "vector",
+        "has_inverse",
+        "inverse",
+        "status",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values"
+      ],
+      "dimension_order": [
+        "n_vector1",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_vector1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "procedure": "apply_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_vector1": {
+            "argument": "vector",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_vector1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "vector": [
+          "n_vector1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_apply_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "vectors",
+        "has_inverse",
+        "inverse",
+        "status",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values"
+      ],
+      "dimension_order": [
+        "n_vectors1",
+        "n_vectors2",
+        "n_vectors3",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_vectors1": 0,
+        "n_vectors2": 0,
+        "n_vectors3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "procedure": "apply_vectors",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_vectors1": {
+            "argument": "vectors",
+            "axis": 1
+          },
+          "n_vectors2": {
+            "argument": "vectors",
+            "axis": 2
+          },
+          "n_vectors3": {
+            "argument": "vectors",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_vectors1": 0,
+          "n_vectors2": 0,
+          "n_vectors3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ],
+        "vectors": [
+          "n_vectors1",
+          "n_vectors2",
+          "n_vectors3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_apply_vectors"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "axes",
+        "order",
+        "has_degrees",
+        "degrees",
+        "gimbal_lock",
+        "status",
+        "used_gimbal_lock1",
+        "used_gimbal_lock2",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values"
+      ],
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      },
+      "dimension_order": [
+        "n_axes1",
+        "n_axes2",
+        "n_gimbal_lock1",
+        "n_gimbal_lock2",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_axes2": 0,
+        "n_gimbal_lock1": 0,
+        "n_gimbal_lock2": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "gimbal_lock"
+      ],
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "gimbal_lock": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "output_error_status": 9,
+      "procedure": "as_davenport",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_axes2": {
+            "argument": "axes",
+            "axis": 2
+          },
+          "n_gimbal_lock1": {
+            "argument": "gimbal_lock",
+            "axis": 1
+          },
+          "n_gimbal_lock2": {
+            "argument": "gimbal_lock",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_axes2": 0,
+          "n_gimbal_lock1": 0,
+          "n_gimbal_lock2": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "gimbal_lock": [
+          "n_gimbal_lock1",
+          "n_gimbal_lock2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_as_davenport"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "seq",
+        "has_degrees",
+        "degrees",
+        "gimbal_lock",
+        "status",
+        "used_gimbal_lock1",
+        "used_gimbal_lock2",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values"
+      ],
+      "character_inputs": {
+        "seq": {
+          "X": 21,
+          "XY": 24,
+          "XYX": 30,
+          "XYZ": 31,
+          "XZ": 25,
+          "XZX": 32,
+          "XZY": 33,
+          "Y": 22,
+          "YX": 26,
+          "YXY": 34,
+          "YXZ": 35,
+          "YZ": 27,
+          "YZX": 36,
+          "YZY": 37,
+          "Z": 23,
+          "ZX": 28,
+          "ZXY": 38,
+          "ZXZ": 39,
+          "ZY": 29,
+          "ZYX": 40,
+          "ZYZ": 41,
+          "x": 0,
+          "xy": 3,
+          "xyx": 9,
+          "xyz": 10,
+          "xz": 4,
+          "xzx": 11,
+          "xzy": 12,
+          "y": 1,
+          "yx": 5,
+          "yxy": 13,
+          "yxz": 14,
+          "yz": 6,
+          "yzx": 15,
+          "yzy": 16,
+          "z": 2,
+          "zx": 7,
+          "zxy": 17,
+          "zxz": 18,
+          "zy": 8,
+          "zyx": 19,
+          "zyz": 20
+        }
+      },
+      "dimension_order": [
+        "n_gimbal_lock1",
+        "n_gimbal_lock2",
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_gimbal_lock1": 0,
+        "n_gimbal_lock2": 0,
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "gimbal_lock"
+      ],
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "gimbal_lock": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "output_error_status": 9,
+      "procedure": "as_euler",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_gimbal_lock1": {
+            "argument": "gimbal_lock",
+            "axis": 1
+          },
+          "n_gimbal_lock2": {
+            "argument": "gimbal_lock",
+            "axis": 2
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_gimbal_lock1": 0,
+          "n_gimbal_lock2": 0,
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "gimbal_lock": [
+          "n_gimbal_lock1",
+          "n_gimbal_lock2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_as_euler"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "used_values4",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2",
+        "n_values3",
+        "n_values4"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0,
+        "n_values4": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "as_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          },
+          "n_values4": {
+            "argument": "values",
+            "axis": 4
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0,
+          "n_values4": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3",
+          "n_values4"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_as_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "as_mrp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_as_mrp"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_canonical",
+        "canonical",
+        "has_scalar_first",
+        "scalar_first",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "canonical": {
+          "false": 0,
+          "true": 1
+        },
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "canonical": "has_canonical",
+        "scalar_first": "has_scalar_first"
+      },
+      "procedure": "as_quat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_as_quat"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_degrees",
+        "degrees",
+        "used_values1",
+        "used_values2",
+        "used_values3",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2",
+        "n_values3"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_values3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "procedure": "as_rotvec",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values3": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_as_rotvec"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "i",
+        "j",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "at",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_at"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        },
+        "other": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "compose_grid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_compose_grid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "other",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        },
+        "other": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "compose_rotation",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_compose_rotation"
+      ]
+    },
+    {
+      "arguments": [
+        "axes",
+        "order",
+        "angles",
+        "has_degrees",
+        "degrees",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      },
+      "dimension_order": [
+        "n_axes1",
+        "n_axes2",
+        "n_angles1",
+        "n_angles2",
+        "n_angles3"
+      ],
+      "dimensions": {
+        "n_angles1": 0,
+        "n_angles2": 0,
+        "n_angles3": 0,
+        "n_axes1": 0,
+        "n_axes2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "procedure": "from_davenport",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_angles1": {
+            "argument": "angles",
+            "axis": 1
+          },
+          "n_angles2": {
+            "argument": "angles",
+            "axis": 2
+          },
+          "n_angles3": {
+            "argument": "angles",
+            "axis": 3
+          },
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_axes2": {
+            "argument": "axes",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_angles1": 0,
+          "n_angles2": 0,
+          "n_angles3": 0,
+          "n_axes1": 0,
+          "n_axes2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "angles": [
+          "n_angles1",
+          "n_angles2",
+          "n_angles3"
+        ],
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_davenport"
+      ]
+    },
+    {
+      "arguments": [
+        "seq",
+        "angles",
+        "has_degrees",
+        "degrees",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "seq": {
+          "X": 21,
+          "XY": 24,
+          "XYX": 30,
+          "XYZ": 31,
+          "XZ": 25,
+          "XZX": 32,
+          "XZY": 33,
+          "Y": 22,
+          "YX": 26,
+          "YXY": 34,
+          "YXZ": 35,
+          "YZ": 27,
+          "YZX": 36,
+          "YZY": 37,
+          "Z": 23,
+          "ZX": 28,
+          "ZXY": 38,
+          "ZXZ": 39,
+          "ZY": 29,
+          "ZYX": 40,
+          "ZYZ": 41,
+          "x": 0,
+          "xy": 3,
+          "xyx": 9,
+          "xyz": 10,
+          "xz": 4,
+          "xzx": 11,
+          "xzy": 12,
+          "y": 1,
+          "yx": 5,
+          "yxy": 13,
+          "yxz": 14,
+          "yz": 6,
+          "yzx": 15,
+          "yzy": 16,
+          "z": 2,
+          "zx": 7,
+          "zxy": 17,
+          "zxz": 18,
+          "zy": 8,
+          "zyx": 19,
+          "zyz": 20
+        }
+      },
+      "dimension_order": [
+        "n_angles1",
+        "n_angles2",
+        "n_angles3"
+      ],
+      "dimensions": {
+        "n_angles1": 0,
+        "n_angles2": 0,
+        "n_angles3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "procedure": "from_euler",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_angles1": {
+            "argument": "angles",
+            "axis": 1
+          },
+          "n_angles2": {
+            "argument": "angles",
+            "axis": 2
+          },
+          "n_angles3": {
+            "argument": "angles",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_angles1": 0,
+          "n_angles2": 0,
+          "n_angles3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "angles": [
+          "n_angles1",
+          "n_angles2",
+          "n_angles3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_euler"
+      ]
+    },
+    {
+      "arguments": [
+        "matrices",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_matrices1",
+        "n_matrices2",
+        "n_matrices3",
+        "n_matrices4"
+      ],
+      "dimensions": {
+        "n_matrices1": 0,
+        "n_matrices2": 0,
+        "n_matrices3": 0,
+        "n_matrices4": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_matrices1": {
+            "argument": "matrices",
+            "axis": 1
+          },
+          "n_matrices2": {
+            "argument": "matrices",
+            "axis": 2
+          },
+          "n_matrices3": {
+            "argument": "matrices",
+            "axis": 3
+          },
+          "n_matrices4": {
+            "argument": "matrices",
+            "axis": 4
+          }
+        },
+        "minimums": {
+          "n_matrices1": 0,
+          "n_matrices2": 0,
+          "n_matrices3": 0,
+          "n_matrices4": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "matrices": [
+          "n_matrices1",
+          "n_matrices2",
+          "n_matrices3",
+          "n_matrices4"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "mrps",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_mrps1",
+        "n_mrps2",
+        "n_mrps3"
+      ],
+      "dimensions": {
+        "n_mrps1": 0,
+        "n_mrps2": 0,
+        "n_mrps3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_mrp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_mrps1": {
+            "argument": "mrps",
+            "axis": 1
+          },
+          "n_mrps2": {
+            "argument": "mrps",
+            "axis": 2
+          },
+          "n_mrps3": {
+            "argument": "mrps",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_mrps1": 0,
+          "n_mrps2": 0,
+          "n_mrps3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "mrps": [
+          "n_mrps1",
+          "n_mrps2",
+          "n_mrps3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_mrp"
+      ]
+    },
+    {
+      "arguments": [
+        "quats",
+        "has_scalar_first",
+        "scalar_first",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_quats1",
+        "n_quats2",
+        "n_quats3"
+      ],
+      "dimensions": {
+        "n_quats1": 0,
+        "n_quats2": 0,
+        "n_quats3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "scalar_first": "has_scalar_first"
+      },
+      "procedure": "from_quat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_quats1": {
+            "argument": "quats",
+            "axis": 1
+          },
+          "n_quats2": {
+            "argument": "quats",
+            "axis": 2
+          },
+          "n_quats3": {
+            "argument": "quats",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_quats1": 0,
+          "n_quats2": 0,
+          "n_quats3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "quats": [
+          "n_quats1",
+          "n_quats2",
+          "n_quats3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_quat"
+      ]
+    },
+    {
+      "arguments": [
+        "rotations",
+        "status",
+        "rotations_shape",
+        "destination"
+      ],
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "dimension_order": [
+        "n_rotations1",
+        "n_rotations_shape1"
+      ],
+      "dimensions": {
+        "n_rotations1": 0,
+        "n_rotations_shape1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_rotations",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_rotations1": {
+            "argument": "rotations",
+            "axis": 1
+          },
+          "n_rotations_shape1": {
+            "argument": "rotations_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_rotations1": 0,
+          "n_rotations_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "rotations_shape": [
+          "n_rotations_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_rotations"
+      ]
+    },
+    {
+      "arguments": [
+        "rotvecs",
+        "has_degrees",
+        "degrees",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_rotvecs1",
+        "n_rotvecs2",
+        "n_rotvecs3"
+      ],
+      "dimensions": {
+        "n_rotvecs1": 0,
+        "n_rotvecs2": 0,
+        "n_rotvecs3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "procedure": "from_rotvec",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_rotvecs1": {
+            "argument": "rotvecs",
+            "axis": 1
+          },
+          "n_rotvecs2": {
+            "argument": "rotvecs",
+            "axis": 2
+          },
+          "n_rotvecs3": {
+            "argument": "rotvecs",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_rotvecs1": 0,
+          "n_rotvecs2": 0,
+          "n_rotvecs3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "rotvecs": [
+          "n_rotvecs1",
+          "n_rotvecs2",
+          "n_rotvecs3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_from_rotvec"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_shape",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_get_shape"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "inverse",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_inverse"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "used_values2",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "magnitude",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_magnitude"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "axis",
+        "has_weights",
+        "weights",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_weights1"
+      ],
+      "dimensions": {
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_stack_destroy",
+          "type": "spatial_rotation_stack"
+        },
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_mean"
+      ]
+    },
+    {
+      "arguments": [
+        "dims",
+        "rng",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_dims1"
+      ],
+      "dimensions": {
+        "n_dims1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        },
+        "rng": {
+          "release_symbol": "scifort_spatial_rotation_rng_destroy",
+          "type": "spatial_rotation_rng"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "random",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dims1": {
+            "argument": "dims",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dims1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_random"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_spatial_rotation_grid_destroy",
+          "type": "spatial_rotation_grid"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_grid_valid"
+      ]
+    }
+  ],
+  "public_api_count": 24,
+  "source": "src/c_api/generated/spatial_rotation_grid_bridge.f90",
+  "source_sha256": "0c3cf9484dbea234f2eb2668b04cc5dcfa6d01d66859591a240e50d739111bff"
+}

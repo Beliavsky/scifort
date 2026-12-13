@@ -75,6 +75,43 @@
       "copy_policy": "allocatable_value",
       "allocation_status": 8,
       "component_types": []
+    },
+    "rotation_grid": {
+      "source": "src/spatial_rotation_grid.f90",
+      "module": "scifort_spatial_rotation_grid",
+      "type": "rotation_grid_type",
+      "create": "rotation_grid_create",
+      "destroy": "rotation_grid_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/spatial_transform.f90",
+          "module": "scifort_spatial_transform",
+          "type": "rotation_type"
+        }
+      ]
+    },
+    "rigid_grid": {
+      "source": "src/spatial_rigid_transform_grid.f90",
+      "module": "scifort_spatial_rigid_transform_grid",
+      "type": "rigid_transform_grid_type",
+      "create": "rigid_grid_create",
+      "destroy": "rigid_grid_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/spatial_rigid_transform.f90",
+          "module": "scifort_spatial_rigid_transform",
+          "type": "rigid_transform_type"
+        },
+        {
+          "source": "src/spatial_transform.f90",
+          "module": "scifort_spatial_transform",
+          "type": "rotation_type"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/spatial_transform_ownership.f90"

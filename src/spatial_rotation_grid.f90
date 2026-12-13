@@ -46,13 +46,13 @@ module scifort_spatial_rotation_grid
 
 contains
 
-    pure subroutine mark(status, value)
+    recursive pure subroutine mark(status, value)
         integer, intent(out), optional :: status !! zero on success, one on invalid inputs
         integer, intent(in) :: value !! integer status value
         if (present(status)) status = value
     end subroutine mark
 
-    pure logical function grid_valid(self) result(ok)
+    recursive pure logical function grid_valid(self) result(ok)
         class(rotation_grid_type), intent(in) :: self !! rotation grid to validate
         integer :: i, j
         ok = allocated(self%values)
@@ -67,15 +67,16 @@ contains
         end do
     end function grid_valid
 
-    pure function grid_shape(self) result(dims)
+    recursive pure function grid_shape(self) result(dims)
         class(rotation_grid_type), intent(in) :: self !! rotation grid to inspect
         integer :: dims(2) !! batch dimension lengths, (0,0) when invalid
         dims = 0
         if (allocated(self%values)) dims = shape(self%values)
     end function grid_shape
 
-    function rotation_grid_from_rotations(rotations, status) result(out)
-        type(rotation_type), intent(in) :: rotations(:,:) !! scalar rotations in an (n,m) grid
+    recursive function rotation_grid_from_rotations(rotations, status) result(out)
+        !! n=size(rotations,1)>=1 and m=size(rotations,2)>=1; empty grids are invalid.
+        type(rotation_type), intent(in) :: rotations(:,:) !! shape (n,m); scalar rotations
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
         integer :: i, j
@@ -90,8 +91,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_grid_from_rotations
 
-    function rotation_grid_from_quat(quats, scalar_first, status) result(out)
-        real(dp), intent(in) :: quats(:,:,:) !! quaternions, shape (n,m,4)
+    recursive function rotation_grid_from_quat(quats, scalar_first, status) result(out)
+        !! n=size(quats,1)>=1 and m=size(quats,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: quats(:,:,:) !! shape (n,m,4); quaternions
         logical, intent(in), optional :: scalar_first !! w-first when true
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
@@ -111,8 +113,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_grid_from_quat
 
-    function rotation_grid_from_rotvec(rotvecs, degrees, status) result(out)
-        real(dp), intent(in) :: rotvecs(:,:,:) !! rotation vectors, shape (n,m,3)
+    recursive function rotation_grid_from_rotvec(rotvecs, degrees, status) result(out)
+        !! n=size(rotvecs,1)>=1 and m=size(rotvecs,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: rotvecs(:,:,:) !! shape (n,m,3); rotation vectors
         logical, intent(in), optional :: degrees !! angle unit flag; radians by default
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
@@ -133,8 +136,9 @@ contains
     end function rotation_grid_from_rotvec
 
 
-    function rotation_grid_from_mrp(mrps, status) result(out)
-        real(dp), intent(in) :: mrps(:,:,:) !! modified Rodrigues vectors, shape (n,m,3)
+    recursive function rotation_grid_from_mrp(mrps, status) result(out)
+        !! n=size(mrps,1)>=1 and m=size(mrps,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: mrps(:,:,:) !! shape (n,m,3); modified Rodrigues vectors
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
         integer :: i, j, code
@@ -153,8 +157,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_grid_from_mrp
 
-    function rotation_grid_from_matrix(matrices, status) result(out)
-        real(dp), intent(in) :: matrices(:,:,:,:) !! proper orthogonal matrices, shape (n,m,3,3)
+    recursive function rotation_grid_from_matrix(matrices, status) result(out)
+        !! n=size(matrices,1)>=1 and m=size(matrices,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: matrices(:,:,:,:) !! shape (n,m,3,3); proper orthogonal matrices
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
         integer :: i, j, code
@@ -174,9 +179,10 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_grid_from_matrix
 
-    function rotation_grid_from_euler(seq, angles, degrees, status) result(out)
+    recursive function rotation_grid_from_euler(seq, angles, degrees, status) result(out)
+        !! n=size(angles,1)>=1 and m=size(angles,2)>=1; empty grids are invalid.
         character(len=*), intent(in) :: seq !! case-sensitive Euler sequence, length 1 to 3
-        real(dp), intent(in) :: angles(:,:,:) !! Euler angles, shape (n,m,len(seq))
+        real(dp), intent(in) :: angles(:,:,:) !! shape (n,m,k); Euler angles; k=len(seq), 1<=k<=3
         logical, intent(in), optional :: degrees !! angles in degrees when true
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
@@ -198,10 +204,11 @@ contains
     end function rotation_grid_from_euler
 
 
-    function rotation_grid_from_davenport(axes, order, angles, degrees, status) result(out)
-        real(dp), intent(in) :: axes(:,:) !! Davenport axes (k,3), k=1..3
+    recursive function rotation_grid_from_davenport(axes, order, angles, degrees, status) result(out)
+        !! n=size(angles,1)>=1 and m=size(angles,2)>=1; empty grids are invalid.
+        real(dp), intent(in) :: axes(:,:) !! shape (k,3); Davenport axes; k=size(axes,1), 1<=k<=3
         character(len=*), intent(in) :: order !! intrinsic or extrinsic sequence
-        real(dp), intent(in) :: angles(:,:,:) !! grid angles, shape (n,m,k)
+        real(dp), intent(in) :: angles(:,:,:) !! shape (n,m,k); Davenport angles
         logical, intent(in), optional :: degrees !! true for degree arguments
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_grid_type) :: out
@@ -222,7 +229,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_grid_from_davenport
 
-    function rotation_grid_random(dims, rng, status) result(out)
+    recursive function rotation_grid_random(dims, rng, status) result(out)
         integer, intent(in) :: dims(2) !! positive lengths for two batch axes
         type(rotation_rng_type), intent(inout), optional :: rng !! reproducible stream; otherwise intrinsic RNG
         integer, intent(out), optional :: status !! success=0; invalid=1
@@ -247,7 +254,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_grid_random
 
-    function grid_at(self, i, j, status) result(r)
+    recursive function grid_at(self, i, j, status) result(r)
         class(rotation_grid_type), intent(in) :: self !! grid to inspect
         integer, intent(in) :: i !! one-based first batch coordinate
         integer, intent(in) :: j !! one-based second batch coordinate
@@ -262,7 +269,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_at
 
-    function grid_as_quat(self, canonical, scalar_first) result(q)
+    recursive function grid_as_quat(self, canonical, scalar_first) result(q)
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
         logical, intent(in), optional :: canonical !! canonical quaternion signs when true
         logical, intent(in), optional :: scalar_first !! return w first when true
@@ -279,7 +286,7 @@ contains
         end do
     end function grid_as_quat
 
-    function grid_as_rotvec(self, degrees) result(v)
+    recursive function grid_as_rotvec(self, degrees) result(v)
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
         logical, intent(in), optional :: degrees !! return degrees when true
         real(dp), allocatable :: v(:,:,:) !! shape (n,m,3); empty on invalid input
@@ -295,7 +302,7 @@ contains
         end do
     end function grid_as_rotvec
 
-    function grid_as_matrix(self) result(m)
+    recursive function grid_as_matrix(self) result(m)
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
         real(dp), allocatable :: m(:,:,:,:) !! shape (n,m,3,3); empty on invalid input
         integer :: i, j
@@ -311,7 +318,7 @@ contains
     end function grid_as_matrix
 
 
-    function grid_as_mrp(self) result(v)
+    recursive function grid_as_mrp(self) result(v)
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
         real(dp), allocatable :: v(:,:,:) !! modified Rodrigues vectors, shape (n,m,3)
         integer :: i, j
@@ -326,11 +333,12 @@ contains
         end do
     end function grid_as_mrp
 
-    function grid_as_euler(self, seq, degrees, gimbal_lock, status) result(angles)
+    recursive function grid_as_euler(self, seq, degrees, gimbal_lock, status) result(angles)
+        !! n and m are the dimensions returned by self%shape().
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
         character(len=*), intent(in) :: seq !! case-sensitive three-axis Euler sequence
         logical, intent(in), optional :: degrees !! output degrees when true
-        logical, allocatable, intent(out), optional :: gimbal_lock(:,:) !! shape (n,m), singularity flags
+        logical, allocatable, intent(out), optional :: gimbal_lock(:,:) !! shape (n,m) on success; optional singularity flags
         integer, intent(out), optional :: status !! success=0; invalid=1
         real(dp), allocatable :: angles(:,:,:) !! shape (n,m,3) when valid
         integer :: i, j, code
@@ -360,12 +368,13 @@ contains
     end function grid_as_euler
 
 
-    function grid_as_davenport(self, axes, order, degrees, gimbal_lock, status) result(angles)
+    recursive function grid_as_davenport(self, axes, order, degrees, gimbal_lock, status) result(angles)
+        !! n and m are the dimensions returned by self%shape().
         class(rotation_grid_type), intent(in) :: self !! rotation grid
-        real(dp), intent(in) :: axes(:,:) !! Davenport axes (3,3)
+        real(dp), intent(in) :: axes(:,:) !! shape (3,3); Davenport decomposition axes
         character(len=*), intent(in) :: order !! intrinsic or extrinsic sequence
         logical, intent(in), optional :: degrees !! true for degrees
-        logical, allocatable, intent(out), optional :: gimbal_lock(:,:) !! lock flags, shape (n,m)
+        logical, allocatable, intent(out), optional :: gimbal_lock(:,:) !! shape (n,m) on success; optional singularity flags
         integer, intent(out), optional :: status !! zero on success, one otherwise
         real(dp), allocatable :: angles(:,:,:) !! shape (n,m,3), or (0,0,3) on error
         logical :: locked
@@ -394,9 +403,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_as_davenport
 
-    function grid_apply_vector(self, vector, inverse, status) result(v)
+    recursive function grid_apply_vector(self, vector, inverse, status) result(v)
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
-        real(dp), intent(in) :: vector(:) !! one 3-component vector, broadcast everywhere
+        real(dp), intent(in) :: vector(:) !! shape (3); common Cartesian vector
         logical, intent(in), optional :: inverse !! invert rotations before application
         integer, intent(out), optional :: status !! success=0; invalid=1
         real(dp), allocatable :: v(:,:,:) !! rotated vectors, shape (n,m,3)
@@ -416,9 +425,11 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_apply_vector
 
-    function grid_apply_vectors(self, vectors, inverse, status) result(v)
+    recursive function grid_apply_vectors(self, vectors, inverse, status) result(v)
+        !! n,m=self%shape(); k=size(vectors,1)>=1, l=size(vectors,2)>=1.
+        !! Each pair (n,k) and (m,l) must be equal or contain a size-one extent.
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
-        real(dp), intent(in) :: vectors(:,:,:) !! vectors, shape (k,l,3)
+        real(dp), intent(in) :: vectors(:,:,:) !! shape (k,l,3); Cartesian vectors; size-one batch broadcasting
         logical, intent(in), optional :: inverse !! invert rotations before application
         integer, intent(out), optional :: status !! success=0; invalid=1
         real(dp), allocatable :: v(:,:,:) !! shape (max(n,k),max(m,l),3) on success
@@ -449,7 +460,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_apply_vectors
 
-    function grid_inverse(self, status) result(out)
+    recursive function grid_inverse(self, status) result(out)
         class(rotation_grid_type), intent(in) :: self !! source rotation grid
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_grid_type) :: out
@@ -465,7 +476,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_inverse
 
-    function grid_compose_grid(self, other, status) result(out)
+    recursive function grid_compose_grid(self, other, status) result(out)
         class(rotation_grid_type), intent(in) :: self !! left rotation grid
         type(rotation_grid_type), intent(in) :: other !! right rotation grid
         integer, intent(out), optional :: status !! success=0; invalid=1
@@ -491,7 +502,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_compose_grid
 
-    function grid_compose_rotation(self, other, status) result(out)
+    recursive function grid_compose_rotation(self, other, status) result(out)
         class(rotation_grid_type), intent(in) :: self !! left rotation grid
         type(rotation_type), intent(in) :: other !! one right rotation
         integer, intent(out), optional :: status !! success=0; invalid=1
@@ -508,7 +519,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function grid_compose_rotation
 
-    function grid_magnitude(self) result(angles)
+    recursive function grid_magnitude(self) result(angles)
         class(rotation_grid_type), intent(in) :: self !! rotation grid
         real(dp), allocatable :: angles(:,:) !! angular magnitudes in radians
         integer :: i, j
@@ -525,10 +536,11 @@ contains
 
     ! Weighted chordal L2 mean along one batch axis. The result is a
     ! rank-one rotation stack, matching scipy Rotation.mean(axis=...).
-    function grid_mean(self, axis, weights, status) result(out)
+    recursive function grid_mean(self, axis, weights, status) result(out)
+        !! axis=1 or 2; k is the length of self along the reduced dimension.
         class(rotation_grid_type), intent(in) :: self !! source grid
         integer, intent(in) :: axis !! one-based reduction axis: 1 or 2
-        real(dp), intent(in), optional :: weights(:) !! weights along reduced axis
+        real(dp), intent(in), optional :: weights(:) !! shape (k); optional finite nonnegative weights with positive sum
         integer, intent(out), optional :: status !! success=0; invalid=1
         type(rotation_stack_type) :: out
         type(rotation_type), allocatable :: means(:)

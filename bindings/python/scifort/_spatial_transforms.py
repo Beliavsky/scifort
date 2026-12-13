@@ -6,7 +6,7 @@ import warnings
 import numpy as np
 SPATIAL_TRANSFORM_GROUPS = (
     'spatial_transform_ownership', 'spatial_rotation',
-    'spatial_rotation_stack', 'spatial_rotation_rng')
+    'spatial_rotation_stack', 'spatial_rotation_rng', 'spatial_rigid', 'spatial_rigid_stack')
 
 def _real(value, rank=None):
     if np.iscomplexobj(value):
@@ -289,6 +289,201 @@ class _RotationFactory:
                 values.append(rotation._as_stack(context)._handle)
             return self._interface._new(False, 'concatenate', values)
 
+    def align_vectors(self, a, b, weights=None, *, return_sensitivity=False):
+        """Fit source vectors to targets; return rotation, residual and optionally sensitivity."""
+        raw = self._interface._rotation
+        handle = _finish(self._interface._owner.rotation_create())['handle']
+        method = raw.align_vectors_sensitivity if return_sensitivity else raw.align_vectors
+        try:
+            result = _finish(method(_real(a, 2), _real(b, 2),
+                weights=None if weights is None else _real(weights, 1), destination=handle))
+            rotation = Rotation(self._interface, handle, True)
+            values = (rotation, float(result['rssd']))
+            return values+(result['sensitivity'],) if return_sensitivity else values
+        except Exception:
+            handle.close()
+            raise
+
+
+class RigidTransform(_OwnedValue):
+    """Owned scalar or one-dimensional stack of active SE(3) transforms."""
+
+    def __init__(self, interface, handle, single):
+        super().__init__(interface, handle)
+        self.single = single
+
+    @property
+    def _raw(self):
+        return self._interface._rigid if self.single else self._interface._rigid_stack
+
+    @property
+    def _size(self):
+        if self.closed:
+            raise ValueError('rigid transform is closed')
+        return 1 if self.single else int(_finish(self._raw.get_size(self._handle))['values'])
+
+    def __len__(self):
+        if self.single:
+            raise TypeError('a scalar transform has no len()')
+        return self._size
+
+    def _array(self, name, tail, **options):
+        if not self.single:
+            options.update({'n_values'+str(i+1):n
+                            for i, n in enumerate((self._size,)+tail)})
+        return _finish(getattr(self._raw, name)(self._handle, **options))['values']
+
+    def as_matrix(self):
+        return self._array('as_matrix', (4, 4))
+
+    def as_exp_coords(self):
+        return self._array('as_exp_coords', (6,))
+
+    def as_dual_quat(self, scalar_first=None):
+        return self._array('as_dual_quat', (8,), scalar_first=scalar_first)
+
+    @property
+    def translation(self):
+        """Return Cartesian translations as a new NumPy array."""
+        return self._array('translation', (3,))
+
+    @property
+    def rotation(self):
+        """Return independently owned scalar/stack rotations."""
+        if self.single:
+            return self._interface._new(True, 'rotation', self._handle, raw=self._raw)
+        return self._interface.rotation.from_matrix(self.as_matrix()[:, :3, :3])
+
+    def copy(self):
+        return self._interface.rigid.from_matrix(self.as_matrix())
+
+    def inv(self):
+        return self._interface.rigid._new(self.single, 'inverse', self._handle)
+
+    def __pow__(self, exponent):
+        return self._interface.rigid._new(self.single, 'power', self._handle, exponent)
+
+    def _as_stack(self, context):
+        if not self.single:
+            return self
+        return context.enter_context(self._interface.rigid.from_matrix(self.as_matrix()[None]))
+
+    def __mul__(self, other):
+        self._interface.rigid._accept(other)
+        with ExitStack() as context:
+            if self is other:
+                other = context.enter_context(other.copy())
+            if self.single and other.single:
+                return self._interface.rigid._new(True, 'compose', self._handle, other._handle)
+            left = self._as_stack(context)
+            return self._interface.rigid._new(False,
+                'compose_single' if other.single else 'compose_stack', left._handle, other._handle)
+
+    def apply(self, points, inverse=None):
+        points = _real(points)
+        if points.ndim not in (1, 2) or points.shape[-1] != 3:
+            raise ValueError('points need shape (3) or (n,3)')
+        method = 'apply_vector' if points.ndim == 1 else 'apply_points'
+        options = dict(inverse=inverse)
+        if not self.single or points.ndim == 2:
+            options.update(n_values1=self._size if points.ndim == 1 else
+                           len(points) if self.single else max(self._size, len(points)), n_values2=3)
+        return _finish(getattr(self._raw, method)(self._handle, points, **options))['values']
+
+    def mean(self, weights=None):
+        with ExitStack() as context:
+            source = self._as_stack(context)
+            return self._interface.rigid._new(True, 'mean', source._handle,
+                raw=source._raw, weights=None if weights is None else _real(weights, 1))
+
+    def __getitem__(self, key):
+        if self.single:
+            raise TypeError('a scalar transform cannot be indexed')
+        n = self._size
+        if isinstance(key, (int, np.integer)) and not isinstance(key, (bool, np.bool_)):
+            i = index(key)
+            i = i+n if i < 0 else i
+            if not 0 <= i < n:
+                raise IndexError('transform index out of range')
+            return self._interface.rigid._new(True, 'at', self._handle, i+1, raw=self._raw)
+        selected = np.arange(n)[key]
+        if selected.ndim != 1:
+            raise IndexError('transform selection must be one-dimensional')
+        return self._interface.rigid.from_matrix(self.as_matrix()[selected])
+
+
+class _RigidFactory:
+    """Library-bound SE(3) constructors; numerical validation stays native."""
+    def __init__(self, interface):
+        self._interface = interface
+
+    def _new(self, single, method, *args, raw=None, **options):
+        owner = self._interface._owner
+        factory = owner.rigid_create if single else owner.rigid_stack_create
+        handle = _finish(factory())['handle']
+        try:
+            provider = raw or (self._interface._rigid if single else self._interface._rigid_stack)
+            _finish(getattr(provider, method)(*args, destination=handle, **options))
+            return RigidTransform(self._interface, handle, single)
+        except Exception:
+            handle.close()
+            raise
+
+    def _accept(self, value):
+        if not isinstance(value, RigidTransform) or value._interface is not self._interface:
+            raise TypeError('rigid transform belongs to another interface')
+        if value.closed:
+            raise ValueError('rigid transform is closed')
+
+    def identity(self, num=None):
+        """Construct one identity or a nonempty one-dimensional identity stack."""
+        if num is None:
+            return self._new(True, 'identity')
+        # Shape construction only; the native matrix constructor validates SE(3).
+        return self.from_matrix(np.broadcast_to(np.eye(4), (_count(num), 4, 4)))
+
+    def _representation(self, name, values, rank, **options):
+        values = _real(values)
+        if values.ndim not in (rank, rank+1):
+            raise ValueError('unexpected transform data rank')
+        return self._new(values.ndim == rank, name, values, **options)
+
+    def from_matrix(self, matrix):
+        return self._representation('from_matrix', matrix, 2)
+
+    def from_exp_coords(self, coords):
+        return self._representation('from_exp_coords', coords, 1)
+
+    def from_dual_quat(self, dual_quat, scalar_first=None):
+        return self._representation('from_dual_quat', dual_quat, 1, scalar_first=scalar_first)
+
+    def from_components(self, translation, rotation):
+        """Combine translations and owned rotations using native size-one broadcasting."""
+        self._interface._accept(rotation)
+        translation = _real(translation)
+        if translation.ndim not in (1, 2) or translation.shape[-1] != 3:
+            raise ValueError('translation needs shape (3) or (n,3)')
+        if translation.ndim == 1 and rotation.single:
+            return self._new(True, 'from_components', translation, rotation._handle)
+        with ExitStack() as context:
+            rotations = [rotation] if rotation.single else [context.enter_context(rotation[i])
+                                                           for i in range(len(rotation))]
+            translation = translation[None] if translation.ndim == 1 else translation
+            return self._new(False, 'from_components', translation, [r._handle for r in rotations])
+
+    def from_translation(self, translation):
+        translation = _real(translation)
+        if translation.ndim == 1:
+            return self._new(True, 'from_translation', translation)
+        with self._interface.rotation.identity() as rotation:
+            return self.from_components(translation, rotation)
+
+    def from_rotation(self, rotation):
+        self._interface._accept(rotation)
+        if rotation.single:
+            return self._new(True, 'from_rotation', rotation._handle)
+        return self.from_components(np.zeros(3), rotation)
+
 class RotationSlerp:
     """Native piecewise Slerp with independently owned keyframes and results."""
 
@@ -361,7 +556,10 @@ class SpatialTransforms:
         self._rotation = groups['spatial_rotation']
         self._stack = groups['spatial_rotation_stack']
         self._rng = groups['spatial_rotation_rng']
+        self._rigid = groups['spatial_rigid']
+        self._rigid_stack = groups['spatial_rigid_stack']
         self.rotation = _RotationFactory(self)
+        self.rigid = _RigidFactory(self)
 
     def _accept(self, value):
         if not isinstance(value, Rotation) or value._interface is not self:

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5706 |
+| exports | 5768 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4388 |
+| array_adapters | 4446 |
 | elementwise | 1192 |
-| python | 5580 |
+| python | 5638 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5280,6 +5280,34 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_rigid_bridge | rotation |  |  | scifort_spatial_rigid_rotation |  | spatial_rigid.rotation |
 | scifort_spatial_rigid_bridge | translation |  |  | scifort_spatial_rigid_translation |  | spatial_rigid.translation |
 | scifort_spatial_rigid_bridge | valid |  |  | scifort_spatial_rigid_valid |  | spatial_rigid.valid |
+| scifort_spatial_rigid_grid_bridge | apply_grid_points |  |  | scifort_spatial_rigid_grid_apply_grid_points |  | spatial_rigid_grid.apply_grid_points |
+| scifort_spatial_rigid_grid_bridge | apply_points |  |  | scifort_spatial_rigid_grid_apply_points |  | spatial_rigid_grid.apply_points |
+| scifort_spatial_rigid_grid_bridge | apply_vector |  |  | scifort_spatial_rigid_grid_apply_vector |  | spatial_rigid_grid.apply_vector |
+| scifort_spatial_rigid_grid_bridge | as_dual_quat |  |  | scifort_spatial_rigid_grid_as_dual_quat |  | spatial_rigid_grid.as_dual_quat |
+| scifort_spatial_rigid_grid_bridge | as_exp_coords |  |  | scifort_spatial_rigid_grid_as_exp_coords |  | spatial_rigid_grid.as_exp_coords |
+| scifort_spatial_rigid_grid_bridge | as_matrix |  |  | scifort_spatial_rigid_grid_as_matrix |  | spatial_rigid_grid.as_matrix |
+| scifort_spatial_rigid_grid_bridge | at |  |  | scifort_spatial_rigid_grid_at |  | spatial_rigid_grid.at |
+| scifort_spatial_rigid_grid_bridge | column |  |  | scifort_spatial_rigid_grid_column |  | spatial_rigid_grid.column |
+| scifort_spatial_rigid_grid_bridge | compose_grid |  |  | scifort_spatial_rigid_grid_compose_grid |  | spatial_rigid_grid.compose_grid |
+| scifort_spatial_rigid_grid_bridge | compose_single |  |  | scifort_spatial_rigid_grid_compose_single |  | spatial_rigid_grid.compose_single |
+| scifort_spatial_rigid_grid_bridge | compose_stack |  |  | scifort_spatial_rigid_grid_compose_stack |  | spatial_rigid_grid.compose_stack |
+| scifort_spatial_rigid_grid_bridge | from_components_array |  |  | scifort_spatial_rigid_grid_from_components_array |  | spatial_rigid_grid.from_components_array |
+| scifort_spatial_rigid_grid_bridge | from_components_rotation_grid |  |  | scifort_spatial_rigid_grid_from_components_rotation_grid |  | spatial_rigid_grid.from_components_rotation_grid |
+| scifort_spatial_rigid_grid_bridge | from_dual_quat |  |  | scifort_spatial_rigid_grid_from_dual_quat |  | spatial_rigid_grid.from_dual_quat |
+| scifort_spatial_rigid_grid_bridge | from_exp_coords |  |  | scifort_spatial_rigid_grid_from_exp_coords |  | spatial_rigid_grid.from_exp_coords |
+| scifort_spatial_rigid_grid_bridge | from_matrix |  |  | scifort_spatial_rigid_grid_from_matrix |  | spatial_rigid_grid.from_matrix |
+| scifort_spatial_rigid_grid_bridge | from_rotation |  |  | scifort_spatial_rigid_grid_from_rotation |  | spatial_rigid_grid.from_rotation |
+| scifort_spatial_rigid_grid_bridge | from_transforms |  |  | scifort_spatial_rigid_grid_from_transforms |  | spatial_rigid_grid.from_transforms |
+| scifort_spatial_rigid_grid_bridge | from_translation |  |  | scifort_spatial_rigid_grid_from_translation |  | spatial_rigid_grid.from_translation |
+| scifort_spatial_rigid_grid_bridge | get_shape |  |  | scifort_spatial_rigid_grid_get_shape |  | spatial_rigid_grid.get_shape |
+| scifort_spatial_rigid_grid_bridge | identity |  |  | scifort_spatial_rigid_grid_identity |  | spatial_rigid_grid.identity |
+| scifort_spatial_rigid_grid_bridge | inverse |  |  | scifort_spatial_rigid_grid_inverse |  | spatial_rigid_grid.inverse |
+| scifort_spatial_rigid_grid_bridge | mean |  |  | scifort_spatial_rigid_grid_mean |  | spatial_rigid_grid.mean |
+| scifort_spatial_rigid_grid_bridge | mean_axis |  |  | scifort_spatial_rigid_grid_mean_axis |  | spatial_rigid_grid.mean_axis |
+| scifort_spatial_rigid_grid_bridge | power |  |  | scifort_spatial_rigid_grid_power |  | spatial_rigid_grid.power |
+| scifort_spatial_rigid_grid_bridge | row |  |  | scifort_spatial_rigid_grid_row |  | spatial_rigid_grid.row |
+| scifort_spatial_rigid_grid_bridge | translation |  |  | scifort_spatial_rigid_grid_translation |  | spatial_rigid_grid.translation |
+| scifort_spatial_rigid_grid_bridge | valid |  |  | scifort_spatial_rigid_grid_valid |  | spatial_rigid_grid.valid |
 | scifort_spatial_rigid_stack_bridge | apply_points |  |  | scifort_spatial_rigid_stack_apply_points |  | spatial_rigid_stack.apply_points |
 | scifort_spatial_rigid_stack_bridge | apply_vector |  |  | scifort_spatial_rigid_stack_apply_vector |  | spatial_rigid_stack.apply_vector |
 | scifort_spatial_rigid_stack_bridge | as_dual_quat |  |  | scifort_spatial_rigid_stack_as_dual_quat |  | spatial_rigid_stack.as_dual_quat |
@@ -5298,6 +5326,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_rigid_stack_bridge | power |  |  | scifort_spatial_rigid_stack_power |  | spatial_rigid_stack.power |
 | scifort_spatial_rigid_stack_bridge | translation |  |  | scifort_spatial_rigid_stack_translation |  | spatial_rigid_stack.translation |
 | scifort_spatial_rigid_stack_bridge | valid |  |  | scifort_spatial_rigid_stack_valid |  | spatial_rigid_stack.valid |
+| scifort_spatial_rotation_bridge | align_vectors |  |  | scifort_spatial_rotation_align_vectors |  | spatial_rotation.align_vectors |
+| scifort_spatial_rotation_bridge | align_vectors_sensitivity |  |  | scifort_spatial_rotation_align_vectors_sensitivity |  | spatial_rotation.align_vectors_sensitivity |
 | scifort_spatial_rotation_bridge | apply |  |  | scifort_spatial_rotation_apply |  | spatial_rotation.apply |
 | scifort_spatial_rotation_bridge | as_davenport |  |  | scifort_spatial_rotation_as_davenport |  | spatial_rotation.as_davenport |
 | scifort_spatial_rotation_bridge | as_euler |  |  | scifort_spatial_rotation_as_euler |  | spatial_rotation.as_euler |
@@ -5320,6 +5350,30 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_rotation_bridge | slerp |  |  | scifort_spatial_rotation_slerp |  | spatial_rotation.slerp |
 | scifort_spatial_rotation_bridge | slerp_path |  |  | scifort_spatial_rotation_slerp_path |  | spatial_rotation.slerp_path |
 | scifort_spatial_rotation_bridge | valid |  |  | scifort_spatial_rotation_valid |  | spatial_rotation.valid |
+| scifort_spatial_rotation_grid_bridge | apply_vector |  |  | scifort_spatial_rotation_grid_apply_vector |  | spatial_rotation_grid.apply_vector |
+| scifort_spatial_rotation_grid_bridge | apply_vectors |  |  | scifort_spatial_rotation_grid_apply_vectors |  | spatial_rotation_grid.apply_vectors |
+| scifort_spatial_rotation_grid_bridge | as_davenport |  |  | scifort_spatial_rotation_grid_as_davenport |  | spatial_rotation_grid.as_davenport |
+| scifort_spatial_rotation_grid_bridge | as_euler |  |  | scifort_spatial_rotation_grid_as_euler |  | spatial_rotation_grid.as_euler |
+| scifort_spatial_rotation_grid_bridge | as_matrix |  |  | scifort_spatial_rotation_grid_as_matrix |  | spatial_rotation_grid.as_matrix |
+| scifort_spatial_rotation_grid_bridge | as_mrp |  |  | scifort_spatial_rotation_grid_as_mrp |  | spatial_rotation_grid.as_mrp |
+| scifort_spatial_rotation_grid_bridge | as_quat |  |  | scifort_spatial_rotation_grid_as_quat |  | spatial_rotation_grid.as_quat |
+| scifort_spatial_rotation_grid_bridge | as_rotvec |  |  | scifort_spatial_rotation_grid_as_rotvec |  | spatial_rotation_grid.as_rotvec |
+| scifort_spatial_rotation_grid_bridge | at |  |  | scifort_spatial_rotation_grid_at |  | spatial_rotation_grid.at |
+| scifort_spatial_rotation_grid_bridge | compose_grid |  |  | scifort_spatial_rotation_grid_compose_grid |  | spatial_rotation_grid.compose_grid |
+| scifort_spatial_rotation_grid_bridge | compose_rotation |  |  | scifort_spatial_rotation_grid_compose_rotation |  | spatial_rotation_grid.compose_rotation |
+| scifort_spatial_rotation_grid_bridge | from_davenport |  |  | scifort_spatial_rotation_grid_from_davenport |  | spatial_rotation_grid.from_davenport |
+| scifort_spatial_rotation_grid_bridge | from_euler |  |  | scifort_spatial_rotation_grid_from_euler |  | spatial_rotation_grid.from_euler |
+| scifort_spatial_rotation_grid_bridge | from_matrix |  |  | scifort_spatial_rotation_grid_from_matrix |  | spatial_rotation_grid.from_matrix |
+| scifort_spatial_rotation_grid_bridge | from_mrp |  |  | scifort_spatial_rotation_grid_from_mrp |  | spatial_rotation_grid.from_mrp |
+| scifort_spatial_rotation_grid_bridge | from_quat |  |  | scifort_spatial_rotation_grid_from_quat |  | spatial_rotation_grid.from_quat |
+| scifort_spatial_rotation_grid_bridge | from_rotations |  |  | scifort_spatial_rotation_grid_from_rotations |  | spatial_rotation_grid.from_rotations |
+| scifort_spatial_rotation_grid_bridge | from_rotvec |  |  | scifort_spatial_rotation_grid_from_rotvec |  | spatial_rotation_grid.from_rotvec |
+| scifort_spatial_rotation_grid_bridge | get_shape |  |  | scifort_spatial_rotation_grid_get_shape |  | spatial_rotation_grid.get_shape |
+| scifort_spatial_rotation_grid_bridge | inverse |  |  | scifort_spatial_rotation_grid_inverse |  | spatial_rotation_grid.inverse |
+| scifort_spatial_rotation_grid_bridge | magnitude |  |  | scifort_spatial_rotation_grid_magnitude |  | spatial_rotation_grid.magnitude |
+| scifort_spatial_rotation_grid_bridge | mean |  |  | scifort_spatial_rotation_grid_mean |  | spatial_rotation_grid.mean |
+| scifort_spatial_rotation_grid_bridge | random |  |  | scifort_spatial_rotation_grid_random |  | spatial_rotation_grid.random |
+| scifort_spatial_rotation_grid_bridge | valid |  |  | scifort_spatial_rotation_grid_valid |  | spatial_rotation_grid.valid |
 | scifort_spatial_rotation_rng_bridge | from_seed |  |  | scifort_spatial_rotation_rng_seed |  | spatial_rotation_rng.from_seed |
 | scifort_spatial_rotation_rng_bridge | random_rotation |  |  | scifort_spatial_rotation_rng_random_rotation |  | spatial_rotation_rng.random_rotation |
 | scifort_spatial_rotation_rng_bridge | random_stack |  |  | scifort_spatial_rotation_rng_random_stack |  | spatial_rotation_rng.random_stack |
@@ -5354,21 +5408,29 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_rotation_stack_bridge | slice |  |  | scifort_spatial_rotation_stack_slice |  | spatial_rotation_stack.slice |
 | scifort_spatial_rotation_stack_bridge | valid |  |  | scifort_spatial_rotation_stack_valid |  | spatial_rotation_stack.valid |
 | scifort_spatial_transform_ownership | fb_owned_box_rigid |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_box_rigid_grid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rigid_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rotation |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_box_rotation_grid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rotation_rng |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rotation_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rigid |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_type_rigid_grid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rigid_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rotation |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_type_rotation_grid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rotation_rng |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_type_rotation_stack |  |  |  |  |  |
 | scifort_spatial_transform_ownership | rigid_create |  |  | scifort_spatial_rigid_create |  | spatial_transform_ownership.rigid_create |
 | scifort_spatial_transform_ownership | rigid_destroy |  |  | scifort_spatial_rigid_destroy |  | spatial_transform_ownership.rigid_destroy |
+| scifort_spatial_transform_ownership | rigid_grid_create |  |  | scifort_spatial_rigid_grid_create |  | spatial_transform_ownership.rigid_grid_create |
+| scifort_spatial_transform_ownership | rigid_grid_destroy |  |  | scifort_spatial_rigid_grid_destroy |  | spatial_transform_ownership.rigid_grid_destroy |
 | scifort_spatial_transform_ownership | rigid_stack_create |  |  | scifort_spatial_rigid_stack_create |  | spatial_transform_ownership.rigid_stack_create |
 | scifort_spatial_transform_ownership | rigid_stack_destroy |  |  | scifort_spatial_rigid_stack_destroy |  | spatial_transform_ownership.rigid_stack_destroy |
 | scifort_spatial_transform_ownership | rotation_create |  |  | scifort_spatial_rotation_create |  | spatial_transform_ownership.rotation_create |
 | scifort_spatial_transform_ownership | rotation_destroy |  |  | scifort_spatial_rotation_destroy |  | spatial_transform_ownership.rotation_destroy |
+| scifort_spatial_transform_ownership | rotation_grid_create |  |  | scifort_spatial_rotation_grid_create |  | spatial_transform_ownership.rotation_grid_create |
+| scifort_spatial_transform_ownership | rotation_grid_destroy |  |  | scifort_spatial_rotation_grid_destroy |  | spatial_transform_ownership.rotation_grid_destroy |
 | scifort_spatial_transform_ownership | rotation_rng_create |  |  | scifort_spatial_rotation_rng_create |  | spatial_transform_ownership.rotation_rng_create |
 | scifort_spatial_transform_ownership | rotation_rng_destroy |  |  | scifort_spatial_rotation_rng_destroy |  | spatial_transform_ownership.rotation_rng_destroy |
 | scifort_spatial_transform_ownership | rotation_stack_create |  |  | scifort_spatial_rotation_stack_create |  | spatial_transform_ownership.rotation_stack_create |

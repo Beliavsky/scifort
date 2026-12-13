@@ -1,21 +1,23 @@
 # Owned rotation and rigid-transform interfaces
 
-The generator exposes scalar rotations, rotation stacks, explicit RNG streams, scalar
-rigid transforms and rigid-transform stack methods as raw C/Python interfaces. Numerical
+The generator exposes scalar/stack rotations and rigid transforms, rank-two grids
+and explicit rotation RNG streams as raw C/Python interfaces. Numerical
 calculations stay in the original native providers. Private quaternion fields,
 allocation descriptors and derived-type layouts remain inside Fortran.
 
 | Raw Python group | Operations |
 | --- | --- |
-| `api.spatial_transform_ownership` | Create/destroy rotation, rotation-stack, rotation-RNG, rigid and rigid-stack handles |
-| `api.spatial_rotation` | Scalar constructors, conversions, apply, inverse, composition, magnitude, Slerp and means of borrowed rotation lists |
+| `api.spatial_transform_ownership` | Create/destroy rotation, rotation-stack, rotation-RNG, rigid, rigid-stack and rotation/rigid-grid handles |
+| `api.spatial_rotation` | Scalar constructors, conversions, apply, inverse, composition, magnitude, Slerp, means of borrowed rotation lists and vector alignment with optional sensitivity |
 | `api.spatial_rotation_stack` | All 28 deterministic native stack overloads, including construction/concatenation from borrowed value lists |
 | `api.spatial_rotation_rng` | Full-width seed construction, validity, uniform draws and scalar/stack random rotations |
+| `api.spatial_rotation_grid` | All 24 rank-two rotation overloads, explicit random streams and axis means |
+| `api.spatial_rigid_grid` | All 28 rank-two rigid overloads, generic constructors, broadcasting and reductions |
 | `api.spatial_rigid` | Scalar constructors, conversions, apply, inverse, composition and powers |
 | `api.spatial_rigid_stack` | Constructors including borrowed rotations, conversions, indexing, broadcasting, inverse, composition, powers and mean |
 
 These groups use the generated `ArrayResult` convention: inspect `status` before
-reading `outputs`. Together they expose 91 numerical overloads and ten ownership
+reading `outputs`. Together they expose 145 operation entry points and fourteen ownership
 entry points. They complement `api.spatial.distance` and the owned rotation
 object layer at `api.spatial.transform`. Existing native APIs are unchanged.
 
@@ -83,6 +85,9 @@ with transform.rng(123) as state:
     with transform.rotation.random(4, state=state) as rotations:
         print(rotations.as_quat())
 
+with transform.rigid.from_translation([1., 2., 3.]) as rigid:
+    print(rigid.apply([0., 0., 0.]))
+
 with transform.rotation.from_euler("z", [0., 90.], degrees=True) as keys:
     with transform.slerp([0., 1.], keys) as interpolate:
         with interpolate([0., .5, 1.]) as values:
@@ -93,13 +98,14 @@ Use `close()` or context managers for deterministic release. Representation
 arrays remain valid after their owner is closed. Explicit `rotation.copy()`
 creates an independent native value; generic Python copy/deepcopy/pickling is
 rejected. Slerp retains independent copies of its keyframes and returns new
-owners. Rigid transforms currently use the raw groups; an owned rigid facade
-remains to be added.
+owners. `transform.rigid` constructs scalar/stack rigid objects with the same
+ownership rules; its translation and rotation properties return independent values.
 
 Euler/Davenport decompositions warn when any returned orientation has gimbal
 lock. The `return_gimbal_lock=True` option is a **SciFort extension**: it returns
-`(angles, flags)` without the warning. `Rotation`, `RotationRNG` and `RotationSlerp`
-are exported value classes; construct them through this library-bound namespace.
+`(angles, flags)` without the warning. `Rotation`, `RotationRNG`, `RotationSlerp`
+and `RigidTransform` are exported value classes; construct them through this
+library-bound namespace.
 
 ## Explicit streams and Slerp output slots
 
@@ -122,6 +128,45 @@ other and every input. Native failure returns count zero; insufficient capacity
 returns status 9 and the required count. All slots remain unchanged on failure;
 successful unused slots are also unchanged. Empty queries and empty output-slot
 lists are supported. Output slots remain owned by their caller throughout.
+
+## Rank-two grids and alignment
+
+The raw grid groups retain native two-axis broadcasting and one-based indexing.
+Numeric inputs use shapes such as `(n,m,3)` for rotation vectors or translations,
+`(n,m,3,3)` for rotation matrices and `(n,m,4,4)` for homogeneous transforms.
+All reviewed public native grid overloads are represented, including constructors,
+conversion, application, composition, inversion and means. Grid factories start
+invalid; constructors require positive batch extents. See the generated guides
+for exact capacities and the dimensions of axis-reduction results.
+
+Borrowed rank-two inputs (`from_rotations`, `from_transforms` and rigid
+`from_components_array`) use a flat handle list and a separate shape vector.
+Order handles with the first grid index varying fastest, for example
+`[r00, r10, r01, r11]` with shape `[2,2]`. The shape product must equal the list
+length; negative, overflowing or inconsistent dimensions return status 9 before
+native work. The native values are copied locally; lists retain ownership and
+may repeat inputs. The destination must differ from all borrowed handles.
+`from_components_rotation_grid` accepts an existing rotation-grid handle instead.
+
+`rotation.align_vectors(a, b, weights=None, return_sensitivity=False)` returns
+an owned rotation and residual; requesting sensitivity adds its matrix to the
+tuple. The two raw entries are `align_vectors` and `align_vectors_sensitivity`.
+The former leaves native sensitivity absent, permitting native single-vector
+and infinite-weight cases. Sensitivity requires finite weights and an identifiable
+multi-vector fit. Failed calls preserve the destination rotation. Numeric side
+outputs may be overwritten on failure and must be read only after status zero.
+Native alignment weights must be strictly positive; zero weights are rejected,
+which differs from SciPy's nonnegative-weight convention.
+
+`transform.rigid` supports scalar/stack matrix, exponential-coordinate and dual
+quaternion constructors, components from owned rotations, translation/rotation
+properties, application, composition, inverse, powers and means. Numeric scalar
+versus stack ranks follow the rotation object convention. Indexing is zero-based;
+returned transforms own independent values. Native rigid stacks require at least
+one transform, so empty construction/selection raises `ValueError`. This differs
+from valid empty rotation stacks. Raw numeric methods without a native status
+channel can retain native empty-array sentinels for invalid numeric input;
+transport status zero does not turn those sentinels into a valid transform.
 
 ## Conventions and memory
 
@@ -178,7 +223,9 @@ The generated shape guides give exact signatures and enums:
 [rotation](spatial_rotation_shapes.md), [rigid](spatial_rigid_shapes.md), and
 [rigid stack](spatial_rigid_stack_shapes.md), plus
 [rotation stack](spatial_rotation_stack_shapes.md) and
-[rotation RNG](spatial_rotation_rng_shapes.md). The corresponding headers are under
+[rotation RNG](spatial_rotation_rng_shapes.md),
+[rotation grid](spatial_rotation_grid_shapes.md) and
+[rigid grid](spatial_rigid_grid_shapes.md). The corresponding headers are under
 [include](../include/). Native mathematical contracts remain documented in
 [rotation utilities](spatial_transform.md) and the source procedures.
 
@@ -186,16 +233,17 @@ The generated shape guides give exact signatures and enums:
 
 Borrowed native object-array inputs are implemented for rotation means, rotation
 stack construction/concatenation and rigid-stack construction. Interfaces still
-to add include rotation/rigid grids, rotation splines and N-dimensional transforms.
-`rotation_align_vectors` needs reviewed side
-outputs with an owned result. These remain part of the interface objective.
+to add include rotation splines and N-dimensional transforms. Python grid object
+conveniences also remain to be added; raw grid operations are generated. These
+remain part of the interface objective.
 
 ## Focused checks
 
 [Scalar/rigid tests](../bindings/python/tests/test_spatial_transform_c_api.py) and
 [rotation-stack tests](../bindings/python/tests/test_rotation_stack_c_api.py),
 [stream/Slerp tests](../bindings/python/tests/test_rotation_stream_c_api.py) and
-[Python object tests](../bindings/python/tests/test_rotation_facade.py) check
+[Python object tests](../bindings/python/tests/test_rotation_facade.py) and
+[grid/alignment/rigid tests](../bindings/python/tests/test_transform_grid_c_api.py) check
 every selected overload, constructor failure rollback, lifetime/type/alias
 checks, capacities, Euler conventions, gimbal flags, direct native value/layout
 agreement, independent concurrency and strict C11/C++11 clients.
@@ -205,9 +253,9 @@ grids, groups, splines and N-dimensional transforms. From CMD:
 ```bat
 set PYTHONPATH=bindings\python;bindings\python\tests
 set SCIFORT_QUADRATURE_CHECKED=1
-python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api test_rotation_stream_c_api test_rotation_facade -v
+python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api test_rotation_stream_c_api test_rotation_facade test_transform_grid_c_api -v
 set SCIFORT_QUADRATURE_CHECKED=0
-python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api test_rotation_stream_c_api test_rotation_facade -v
+python -m unittest test_spatial_transform_c_api test_rotation_stack_c_api test_rotation_stream_c_api test_rotation_facade test_transform_grid_c_api -v
 ```
 
 Checked builds use `-O0 -g -fcheck=all -fbacktrace -ftrapv`; optimized builds use

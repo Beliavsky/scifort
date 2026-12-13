@@ -15975,3 +15975,17 @@ protocols are original MIT implementation code. Their synthetic fixtures use
 small sums and explicit index encodings to check transport and ownership; no
 external numerical implementation is imported or reproduced. Project-specific
 shape and numerical policies remain in consuming configurations.
+
+## Transform-grid, vector-alignment and owned rigid interfaces (2026-12-13)
+
+The project configurations, generated interfaces, Python rigid ownership layer
+and tests are original MIT integration code. Numerical operations call the
+existing SciFort rotation and rigid providers; no third-party implementation is
+imported or replaced. Native grid edits add recursive qualifiers and argument
+shape documentation, including private weight preparation. Executable numerical
+statements and original copyright/license notices are retained.
+
+Tests use installed SciPy rotation/alignment operations and direct native grid
+regressions as external references. Homogeneous-matrix multiplication, inversion
+and weighted translations provide independent test references for rigid
+transforms. No numerical algorithm is copied into the Python convenience layer.

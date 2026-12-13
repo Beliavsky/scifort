@@ -100,6 +100,10 @@ class TransformTests(unittest.TestCase):
         wanted=Slerp([0.,1.],Rotation.from_quat([expected.as_quat(),second.as_quat()]))(.4)
         np.testing.assert_allclose(self.result(self.rotation,'as_matrix',out)['values'],wanted.as_matrix(),rtol=3e-13,atol=5e-14)
         called.add('slerp_path')
+        for name in ('align_vectors','align_vectors_sensitivity'):
+            self.result(self.rotation,name,np.eye(3),np.eye(3),destination=out)
+            np.testing.assert_allclose(self.result(self.rotation,'as_matrix',out)['values'],np.eye(3),atol=3e-14)
+            called.add(name)
         self.assertEqual(called, set(self.rotation._specs))
 
     def test_rotation_enums_gimbal_flags_and_conventions(self):

@@ -16,6 +16,32 @@ extern "C" {
  * Invalid individual values follow the native function's behavior.
  * The status pointer must always be valid. */
 
+/* Fit a rotation mapping source vectors to target vectors.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional-array flags: 0 absent, 1 present; other values preserve outputs and return invalid status.
+ * Buffers remain required and fully sized when absent, but are not read.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rotation_align_vectors(int arg_n_a1, int arg_n_a2, int arg_n_b1, int arg_n_b2, int arg_n_weights1, const double * arg_a, const double * arg_b, int arg_has_weights, const double * arg_weights, double * arg_rssd, int *arg_status, void * arg_destination);
+
+/* Fit a rotation mapping source vectors to target vectors.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Optional-array flags: 0 absent, 1 present; other values preserve outputs and return invalid status.
+ * Buffers remain required and fully sized when absent, but are not read.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rotation_align_vectors_sensitivity(int arg_n_a1, int arg_n_a2, int arg_n_b1, int arg_n_b2, int arg_n_weights1, int arg_n_sensitivity1, int arg_n_sensitivity2, const double * arg_a, const double * arg_b, int arg_has_weights, const double * arg_weights, double * arg_rssd, double * arg_sensitivity, int *arg_status, void * arg_destination);
+
 /* Forward native rotation_apply.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.

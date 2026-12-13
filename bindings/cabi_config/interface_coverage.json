@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4388,
+    "array_adapters": 4446,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5706,
-    "python": 5580,
+    "exports": 5768,
+    "python": 5638,
     "scalar": 1192
   },
   "procedures": [
@@ -35849,6 +35849,174 @@
       "python": "spatial_rigid.valid"
     },
     {
+      "array_adapter": "scifort_spatial_rigid_grid_apply_grid_points",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "apply_grid_points",
+      "python": "spatial_rigid_grid.apply_grid_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_apply_points",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "apply_points",
+      "python": "spatial_rigid_grid.apply_points"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_apply_vector",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "apply_vector",
+      "python": "spatial_rigid_grid.apply_vector"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_as_dual_quat",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "as_dual_quat",
+      "python": "spatial_rigid_grid.as_dual_quat"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_as_exp_coords",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "as_exp_coords",
+      "python": "spatial_rigid_grid.as_exp_coords"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_as_matrix",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "as_matrix",
+      "python": "spatial_rigid_grid.as_matrix"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_at",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "at",
+      "python": "spatial_rigid_grid.at"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_column",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "column",
+      "python": "spatial_rigid_grid.column"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_compose_grid",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "compose_grid",
+      "python": "spatial_rigid_grid.compose_grid"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_compose_single",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "compose_single",
+      "python": "spatial_rigid_grid.compose_single"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_compose_stack",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "compose_stack",
+      "python": "spatial_rigid_grid.compose_stack"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_components_array",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_components_array",
+      "python": "spatial_rigid_grid.from_components_array"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_components_rotation_grid",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_components_rotation_grid",
+      "python": "spatial_rigid_grid.from_components_rotation_grid"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_dual_quat",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_dual_quat",
+      "python": "spatial_rigid_grid.from_dual_quat"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_exp_coords",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_exp_coords",
+      "python": "spatial_rigid_grid.from_exp_coords"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_matrix",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_matrix",
+      "python": "spatial_rigid_grid.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_rotation",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_rotation",
+      "python": "spatial_rigid_grid.from_rotation"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_transforms",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_transforms",
+      "python": "spatial_rigid_grid.from_transforms"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_from_translation",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "from_translation",
+      "python": "spatial_rigid_grid.from_translation"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_get_shape",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "get_shape",
+      "python": "spatial_rigid_grid.get_shape"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_identity",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "identity",
+      "python": "spatial_rigid_grid.identity"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_inverse",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "inverse",
+      "python": "spatial_rigid_grid.inverse"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_mean",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "mean",
+      "python": "spatial_rigid_grid.mean"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_mean_axis",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "mean_axis",
+      "python": "spatial_rigid_grid.mean_axis"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_power",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "power",
+      "python": "spatial_rigid_grid.power"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_row",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "row",
+      "python": "spatial_rigid_grid.row"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_translation",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "translation",
+      "python": "spatial_rigid_grid.translation"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_valid",
+      "module": "scifort_spatial_rigid_grid_bridge",
+      "procedure": "valid",
+      "python": "spatial_rigid_grid.valid"
+    },
+    {
       "array_adapter": "scifort_spatial_rigid_stack_apply_points",
       "module": "scifort_spatial_rigid_stack_bridge",
       "procedure": "apply_points",
@@ -35955,6 +36123,18 @@
       "module": "scifort_spatial_rigid_stack_bridge",
       "procedure": "valid",
       "python": "spatial_rigid_stack.valid"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_align_vectors",
+      "module": "scifort_spatial_rotation_bridge",
+      "procedure": "align_vectors",
+      "python": "spatial_rotation.align_vectors"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_align_vectors_sensitivity",
+      "module": "scifort_spatial_rotation_bridge",
+      "procedure": "align_vectors_sensitivity",
+      "python": "spatial_rotation.align_vectors_sensitivity"
     },
     {
       "array_adapter": "scifort_spatial_rotation_apply",
@@ -36087,6 +36267,150 @@
       "module": "scifort_spatial_rotation_bridge",
       "procedure": "valid",
       "python": "spatial_rotation.valid"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_apply_vector",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "apply_vector",
+      "python": "spatial_rotation_grid.apply_vector"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_apply_vectors",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "apply_vectors",
+      "python": "spatial_rotation_grid.apply_vectors"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_as_davenport",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "as_davenport",
+      "python": "spatial_rotation_grid.as_davenport"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_as_euler",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "as_euler",
+      "python": "spatial_rotation_grid.as_euler"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_as_matrix",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "as_matrix",
+      "python": "spatial_rotation_grid.as_matrix"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_as_mrp",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "as_mrp",
+      "python": "spatial_rotation_grid.as_mrp"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_as_quat",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "as_quat",
+      "python": "spatial_rotation_grid.as_quat"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_as_rotvec",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "as_rotvec",
+      "python": "spatial_rotation_grid.as_rotvec"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_at",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "at",
+      "python": "spatial_rotation_grid.at"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_compose_grid",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "compose_grid",
+      "python": "spatial_rotation_grid.compose_grid"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_compose_rotation",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "compose_rotation",
+      "python": "spatial_rotation_grid.compose_rotation"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_davenport",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_davenport",
+      "python": "spatial_rotation_grid.from_davenport"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_euler",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_euler",
+      "python": "spatial_rotation_grid.from_euler"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_matrix",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_matrix",
+      "python": "spatial_rotation_grid.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_mrp",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_mrp",
+      "python": "spatial_rotation_grid.from_mrp"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_quat",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_quat",
+      "python": "spatial_rotation_grid.from_quat"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_rotations",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_rotations",
+      "python": "spatial_rotation_grid.from_rotations"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_from_rotvec",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "from_rotvec",
+      "python": "spatial_rotation_grid.from_rotvec"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_get_shape",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "get_shape",
+      "python": "spatial_rotation_grid.get_shape"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_inverse",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "inverse",
+      "python": "spatial_rotation_grid.inverse"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_magnitude",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "magnitude",
+      "python": "spatial_rotation_grid.magnitude"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_mean",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "mean",
+      "python": "spatial_rotation_grid.mean"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_random",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "random",
+      "python": "spatial_rotation_grid.random"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_valid",
+      "module": "scifort_spatial_rotation_grid_bridge",
+      "procedure": "valid",
+      "python": "spatial_rotation_grid.valid"
     },
     {
       "array_adapter": "scifort_spatial_rotation_rng_seed",
@@ -36297,6 +36621,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
       "module": "scifort_spatial_transform_ownership",
+      "procedure": "fb_owned_box_rigid_grid",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_transform_ownership",
       "procedure": "fb_owned_box_rigid_stack",
       "scalar_generated": false
     },
@@ -36305,6 +36636,13 @@
       "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
       "module": "scifort_spatial_transform_ownership",
       "procedure": "fb_owned_box_rotation",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "fb_owned_box_rotation_grid",
       "scalar_generated": false
     },
     {
@@ -36332,6 +36670,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
       "module": "scifort_spatial_transform_ownership",
+      "procedure": "fb_owned_type_rigid_grid",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_transform_ownership",
       "procedure": "fb_owned_type_rigid_stack",
       "scalar_generated": false
     },
@@ -36340,6 +36685,13 @@
       "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
       "module": "scifort_spatial_transform_ownership",
       "procedure": "fb_owned_type_rotation",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native ownership type; C uses opaque handles.",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "fb_owned_type_rotation_grid",
       "scalar_generated": false
     },
     {
@@ -36369,6 +36721,18 @@
       "python": "spatial_transform_ownership.rigid_destroy"
     },
     {
+      "array_adapter": "scifort_spatial_rigid_grid_create",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "rigid_grid_create",
+      "python": "spatial_transform_ownership.rigid_grid_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_rigid_grid_destroy",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "rigid_grid_destroy",
+      "python": "spatial_transform_ownership.rigid_grid_destroy"
+    },
+    {
       "array_adapter": "scifort_spatial_rigid_stack_create",
       "module": "scifort_spatial_transform_ownership",
       "procedure": "rigid_stack_create",
@@ -36391,6 +36755,18 @@
       "module": "scifort_spatial_transform_ownership",
       "procedure": "rotation_destroy",
       "python": "spatial_transform_ownership.rotation_destroy"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_create",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "rotation_grid_create",
+      "python": "spatial_transform_ownership.rotation_grid_create"
+    },
+    {
+      "array_adapter": "scifort_spatial_rotation_grid_destroy",
+      "module": "scifort_spatial_transform_ownership",
+      "procedure": "rotation_grid_destroy",
+      "python": "spatial_transform_ownership.rotation_grid_destroy"
     },
     {
       "array_adapter": "scifort_spatial_rotation_rng_create",

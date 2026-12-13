@@ -29,6 +29,28 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rigid_destroy`; copied aliases become invalid.
 
+## rigid_grid_create
+
+Manage caller-owned native rotation values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rigid_grid` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rigid_grid_destroy`; copied aliases become invalid.
+
+## rigid_grid_destroy
+
+Manage caller-owned native rotation values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rigid_grid` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rigid_grid_destroy`; copied aliases become invalid.
+
 ## rigid_stack_create
 
 Manage caller-owned native rigid_stack values.
@@ -72,6 +94,28 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `spatial_rotation` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
+
+## rotation_grid_create
+
+Manage caller-owned native rotation values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rotation_grid` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_grid_destroy`; copied aliases become invalid.
+
+## rotation_grid_destroy
+
+Manage caller-owned native rotation values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rotation_grid` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_grid_destroy`; copied aliases become invalid.
 
 ## rotation_rng_create
 

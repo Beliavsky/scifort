@@ -46,7 +46,8 @@ from .power_transform import PowerTransforms
 from .random import RandomState
 from .cluster import CLUSTER_GROUPS, Clustering, ClusterNode
 from .spatial import Spatial
-from ._spatial_transforms import SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp
+from ._spatial_transforms import (
+    SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
 from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -178,4 +179,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
            'ODEResult', 'DenseSolution', 'SplinePlan', 'SplineGradientResult', 'SplineHessianResult',
            'SplineAffineGradientResult', 'SplineAffineHessianResult', 'ClusterNode',
-           'Rotation', 'RotationRNG', 'RotationSlerp']
+           'Rotation', 'RotationRNG', 'RotationSlerp', 'RigidTransform']
