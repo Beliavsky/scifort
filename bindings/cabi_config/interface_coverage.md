@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5424 |
+| exports | 5457 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4116 |
+| array_adapters | 4149 |
 | elementwise | 1192 |
-| python | 5308 |
+| python | 5341 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3358,6 +3358,39 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ncx2_probability_bridge | ncx2_pdf | scifort_ncx2_pdf_f64 | scifort_ncx2_pdf_vec_f64 |  | scifort_ncx2_pdf_elementwise_f64 | ncx2.pdf |
 | scifort_ncx2_probability_bridge | ncx2_ppf | scifort_ncx2_ppf_f64 | scifort_ncx2_ppf_vec_f64 |  | scifort_ncx2_ppf_elementwise_f64 | ncx2.ppf |
 | scifort_ncx2_probability_bridge | ncx2_sf | scifort_ncx2_sf_f64 | scifort_ncx2_sf_vec_f64 |  | scifort_ncx2_sf_elementwise_f64 | ncx2.sf |
+| scifort_ndimage_chamfer_bridge | distance_transform_cdt |  |  | scifort_ndimage_chamfer_distance_transform_cdt |  | ndimage_chamfer.distance_transform_cdt |
+| scifort_ndimage_chamfer_bridge | distance_transform_weighted_cdt |  |  | scifort_ndimage_chamfer_distance_transform_weighted_cdt |  | ndimage_chamfer.distance_transform_weighted_cdt |
+| scifort_ndimage_distance_bridge | distance_transform_bf |  |  | scifort_ndimage_distance_distance_transform_bf |  | ndimage_distance.distance_transform_bf |
+| scifort_ndimage_distance_bridge | distance_transform_edt |  |  | scifort_ndimage_distance_distance_transform_edt |  | ndimage_distance.distance_transform_edt |
+| scifort_ndimage_measurements_bridge | bounding_boxes |  |  | scifort_ndimage_measurements_bounding_boxes |  | ndimage_measurements.bounding_boxes |
+| scifort_ndimage_measurements_bridge | center_of_mass |  |  | scifort_ndimage_measurements_center_of_mass |  | ndimage_measurements.center_of_mass |
+| scifort_ndimage_measurements_bridge | count_labels |  |  | scifort_ndimage_measurements_count_labels |  | ndimage_measurements.count_labels |
+| scifort_ndimage_measurements_bridge | extrema_labels |  |  | scifort_ndimage_measurements_extrema_labels |  | ndimage_measurements.extrema_labels |
+| scifort_ndimage_measurements_bridge | find_objects |  |  | scifort_ndimage_measurements_find_objects |  | ndimage_measurements.find_objects |
+| scifort_ndimage_measurements_bridge | histogram_labels |  |  | scifort_ndimage_measurements_histogram_labels |  | ndimage_measurements.histogram_labels |
+| scifort_ndimage_measurements_bridge | labeled_comprehension |  |  | scifort_ndimage_measurements_labeled_comprehension |  | ndimage_measurements.labeled_comprehension |
+| scifort_ndimage_measurements_bridge | maximum_labels |  |  | scifort_ndimage_measurements_maximum_labels |  | ndimage_measurements.maximum_labels |
+| scifort_ndimage_measurements_bridge | maximum_position |  |  | scifort_ndimage_measurements_maximum_position |  | ndimage_measurements.maximum_position |
+| scifort_ndimage_measurements_bridge | mean_labels |  |  | scifort_ndimage_measurements_mean_labels |  | ndimage_measurements.mean_labels |
+| scifort_ndimage_measurements_bridge | minimum_labels |  |  | scifort_ndimage_measurements_minimum_labels |  | ndimage_measurements.minimum_labels |
+| scifort_ndimage_measurements_bridge | minimum_position |  |  | scifort_ndimage_measurements_minimum_position |  | ndimage_measurements.minimum_position |
+| scifort_ndimage_measurements_bridge | standard_deviation_labels |  |  | scifort_ndimage_measurements_standard_deviation_labels |  | ndimage_measurements.standard_deviation_labels |
+| scifort_ndimage_measurements_bridge | sum_labels |  |  | scifort_ndimage_measurements_sum_labels |  | ndimage_measurements.sum_labels |
+| scifort_ndimage_measurements_bridge | value_indices |  |  | scifort_ndimage_measurements_value_indices |  | ndimage_measurements.value_indices |
+| scifort_ndimage_measurements_bridge | variance_labels |  |  | scifort_ndimage_measurements_variance_labels |  | ndimage_measurements.variance_labels |
+| scifort_ndimage_morphology_bridge | binary_closing |  |  | scifort_ndimage_morphology_binary_closing |  | ndimage_morphology.binary_closing |
+| scifort_ndimage_morphology_bridge | binary_dilation |  |  | scifort_ndimage_morphology_binary_dilation |  | ndimage_morphology.binary_dilation |
+| scifort_ndimage_morphology_bridge | binary_erosion |  |  | scifort_ndimage_morphology_binary_erosion |  | ndimage_morphology.binary_erosion |
+| scifort_ndimage_morphology_bridge | binary_fill_holes |  |  | scifort_ndimage_morphology_binary_fill_holes |  | ndimage_morphology.binary_fill_holes |
+| scifort_ndimage_morphology_bridge | binary_hit_or_miss |  |  | scifort_ndimage_morphology_binary_hit_or_miss |  | ndimage_morphology.binary_hit_or_miss |
+| scifort_ndimage_morphology_bridge | binary_opening |  |  | scifort_ndimage_morphology_binary_opening |  | ndimage_morphology.binary_opening |
+| scifort_ndimage_morphology_bridge | binary_propagation |  |  | scifort_ndimage_morphology_binary_propagation |  | ndimage_morphology.binary_propagation |
+| scifort_ndimage_morphology_bridge | generate_binary_structure |  |  | scifort_ndimage_morphology_generate_binary_structure |  | ndimage_morphology.generate_binary_structure |
+| scifort_ndimage_morphology_bridge | iterate_structure |  |  | scifort_ndimage_morphology_iterate_structure |  | ndimage_morphology.iterate_structure |
+| scifort_ndimage_morphology_bridge | label_integer |  |  | scifort_ndimage_morphology_label_integer |  | ndimage_morphology.label_integer |
+| scifort_ndimage_morphology_bridge | label_logical |  |  | scifort_ndimage_morphology_label_logical |  | ndimage_morphology.label_logical |
+| scifort_ndimage_morphology_bridge | label_real |  |  | scifort_ndimage_morphology_label_real |  | ndimage_morphology.label_real |
+| scifort_ndimage_watershed_bridge | watershed_ift |  |  | scifort_ndimage_watershed_watershed_ift |  | ndimage_watershed.watershed_ift |
 | scifort_negative_binomial_probability_bridge | negative_binomial_cdf | scifort_negative_binomial_cdf_f64 | scifort_negative_binomial_cdf_vec_f64 |  | scifort_negative_binomial_cdf_elementwise_f64 | negative_binomial.cdf |
 | scifort_negative_binomial_probability_bridge | negative_binomial_isf | scifort_negative_binomial_isf_f64 | scifort_negative_binomial_isf_vec_f64 |  | scifort_negative_binomial_isf_elementwise_f64 | negative_binomial.isf |
 | scifort_negative_binomial_probability_bridge | negative_binomial_logcdf | scifort_negative_binomial_logcdf_f64 | scifort_negative_binomial_logcdf_vec_f64 |  | scifort_negative_binomial_logcdf_elementwise_f64 | negative_binomial.logcdf |

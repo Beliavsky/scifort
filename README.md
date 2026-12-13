@@ -201,7 +201,8 @@ A [C ABI generator prototype](tools/cabi_generator/README.md) produces
 scalar, bulk and explicit-shape array interfaces from project-specific
 configuration. Reviewed interfaces cover distributions, linear algebra,
 integration, signal processing and other numerical modules, including
-[N-dimensional spline transforms and reusable plans](docs/nd_spline_c_api.md).
+[N-dimensional spline transforms and reusable plans](docs/nd_spline_c_api.md)
+and [image measurements, morphology and distance transforms](docs/ndimage_c_api.md).
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

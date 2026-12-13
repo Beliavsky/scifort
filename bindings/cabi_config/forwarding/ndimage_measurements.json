@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage_measurements.f90",
+  "native_module": "scifort_ndimage_measurements",
+  "module": "scifort_ndimage_measurements_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "bounding_boxes",
+      "target": "bounding_boxes_nd",
+      "description": "Forward native bounding_boxes_nd.",
+      "shapes": {
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "lower": [
+          "n_lower1",
+          "n_lower2"
+        ],
+        "upper": [
+          "n_upper1",
+          "n_upper2"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "labels": "labeled image of rank 1 through 15",
+        "index": "requested label values, may include zero",
+        "lower": "inclusive one-based lower bound for each region",
+        "upper": "inclusive one-based upper bound for each region",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "center_of_mass",
+      "target": "center_of_mass_nd",
+      "description": "Forward native center_of_mass_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "centers": [
+          "n_centers1",
+          "n_centers2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "mass at each image location (may be negative)",
+        "labels": "integer labeled regions",
+        "index": "selected label IDs",
+        "centers": "(rank, selected IDs), one-based coordinates",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "count_labels",
+      "target": "count_labels_nd",
+      "description": "Forward native count_labels_nd.",
+      "shapes": {
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "counts": [
+          "n_counts1"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "labels": "integer region labels, ranks 1..15",
+        "index": "selected label IDs (duplicates allowed)",
+        "counts": "number of pixels in each region",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "extrema_labels",
+      "target": "extrema_labels_nd",
+      "description": "Forward native extrema_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "minimums": [
+          "n_minimums1"
+        ],
+        "maximums": [
+          "n_maximums1"
+        ],
+        "min_positions": [
+          "n_min_positions1",
+          "n_min_positions2"
+        ],
+        "max_positions": [
+          "n_max_positions1",
+          "n_max_positions2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "real image, ranks 1 through 15",
+        "labels": "integer labels with shape(x)",
+        "index": "requested label IDs",
+        "minimums": "min values; zero if missing",
+        "maximums": "max values; zero if missing",
+        "min_positions": "(rank,number of IDs), one based, zeros if missing",
+        "max_positions": "(rank,number of IDs), one based, zeros if missing",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "find_objects",
+      "target": "find_objects_nd",
+      "description": "Forward native find_objects_nd.",
+      "shapes": {
+        "labels": [
+          "n_labels"
+        ],
+        "lower": [
+          "n_lower1",
+          "n_lower2"
+        ],
+        "upper": [
+          "n_upper1",
+          "n_upper2"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "labels": "labeled integer image",
+        "lower": "(rank,max_label), lower inclusive, missing zero",
+        "upper": "(rank,max_label), upper inclusive, missing zero",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "histogram_labels",
+      "target": "histogram_labels_nd",
+      "description": "Forward native histogram_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "histograms": [
+          "n_histograms1",
+          "n_histograms2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real-valued image",
+        "labels": "integer labels matching x",
+        "index": "IDs for which histograms are returned",
+        "low": "lower edge, inclusive",
+        "high": "upper edge, inclusive in final bin",
+        "histograms": "(number of bins, number of IDs)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "labeled_comprehension",
+      "target": "labeled_comprehension_nd",
+      "description": "Forward native labeled_comprehension_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite real image, ranks 1 through 15",
+        "labels": "same-shape integer region labels",
+        "index": "selected IDs, possibly repeated or missing",
+        "func": "synchronous real-vector reduction in native C point order",
+        "default": "return this value when an ID is absent",
+        "values": "one callback result per selected ID",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "callback_adapters": {
+        "func": {
+          "mode": "vector_reduction",
+          "source": "src/ndimage_measurements.f90",
+          "module": "scifort_ndimage_measurements",
+          "interface": "ndimage_region_reduce",
+          "pure": false,
+          "lifetime": "call"
+        }
+      }
+    },
+    {
+      "name": "maximum_labels",
+      "target": "maximum_labels_nd",
+      "description": "Forward native maximum_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "values": "maxima for selected labels",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "maximum_position",
+      "target": "maximum_position_nd",
+      "description": "Forward native maximum_position_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "positions": [
+          "n_positions1",
+          "n_positions2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "positions": "(rank, ID count), one-based",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "mean_labels",
+      "target": "mean_labels_nd",
+      "description": "Forward native mean_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "image samples",
+        "labels": "integer labeled regions",
+        "index": "selected label IDs",
+        "values": "arithmetic means",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "minimum_labels",
+      "target": "minimum_labels_nd",
+      "description": "Forward native minimum_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "values": "minima for selected labels",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "minimum_position",
+      "target": "minimum_position_nd",
+      "description": "Forward native minimum_position_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "positions": [
+          "n_positions1",
+          "n_positions2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "positions": "(rank, ID count), one-based",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "standard_deviation_labels",
+      "target": "standard_deviation_labels_nd",
+      "description": "Forward native standard_deviation_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "labels matching x",
+        "index": "labels to measure",
+        "values": "population standard deviations",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "sum_labels",
+      "target": "sum_labels_nd",
+      "description": "Forward native sum_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "totals": [
+          "n_totals1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "image samples",
+        "labels": "integer labeled regions",
+        "index": "selected integer label IDs",
+        "totals": "sums for the corresponding IDs",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "value_indices",
+      "target": "value_indices_nd",
+      "description": "Forward native value_indices_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "starts": [
+          "n_starts1"
+        ],
+        "coordinates": [
+          "n_coordinates1",
+          "n_coordinates2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "argument_docs": {
+        "x": "integer image, ranks 1 through 15",
+        "values": "ascending distinct values",
+        "starts": "1-based CSR starts, one past last at end",
+        "coordinates": "(rank(x), number of included pixels)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "ignore_value": "omit this integer key entirely",
+        "x_shape": "native extents in Fortran axis order",
+        "values_used1": "native result extent; available on insufficient capacity",
+        "starts_used1": "native result extent; available on insufficient capacity",
+        "coordinates_used1": "native result extent; available on insufficient capacity",
+        "coordinates_used2": "native result extent; available on insufficient capacity"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "output_capacity": {
+        "values": {
+          "sizes": [
+            "values_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "starts": {
+          "sizes": [
+            "starts_used1"
+          ],
+          "allow_unallocated": false
+        },
+        "coordinates": {
+          "sizes": [
+            "coordinates_used1",
+            "coordinates_used2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "variance_labels",
+      "target": "variance_labels_nd",
+      "description": "Forward native variance_labels_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "argument_docs": {
+        "x": "image samples",
+        "labels": "integer labeled regions",
+        "index": "selected label IDs",
+        "values": "population variance (divisor n)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "labels": "labels_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_measurements_bridge.f90"
+}

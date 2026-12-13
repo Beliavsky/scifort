@@ -462,6 +462,11 @@ rejects foreground at every active position of `structure2`. By default,
 `structure1` has face connectivity and `structure2` is its complement in the
 same centered box. If only `structure1` is given, its complement is used for
 `structure2`; both structures may be specified separately.
+Both patterns use unreflected offsets relative to their specified origins;
+the zero exterior can satisfy background positions. The interface regression
+corrected an unintended background-offset reflection for asymmetric patterns.
+The [C/Python guide](ndimage_c_api.md) describes the generated interfaces for
+the reviewed measurement, binary morphology, distance and watershed providers.
 
 Binary dilation, erosion, opening, and closing now accept a per-axis integer
 `origin(:)` argument (vector length equals input rank); `origin=0` is the

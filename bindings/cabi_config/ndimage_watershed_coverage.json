@@ -1,0 +1,158 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "markers_shape",
+        "y_shape",
+        "structure_shape",
+        "x",
+        "markers",
+        "y",
+        "status",
+        "has_structure",
+        "structure",
+        "has_legacy_linear_bounds",
+        "legacy_linear_bounds"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_markers",
+        "n_y",
+        "n_structure",
+        "rank_x",
+        "rank_markers",
+        "rank_y",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_markers": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_markers": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "legacy_linear_bounds": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "markers": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "legacy_linear_bounds": "has_legacy_linear_bounds"
+      },
+      "procedure": "watershed_ift",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_markers": {
+            "argument": "markers",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_markers": {
+            "argument": "markers_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_markers": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_markers": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "markers": [
+          "n_markers"
+        ],
+        "markers_shape": [
+          "rank_markers"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_watershed_watershed_ift"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/ndimage_watershed_bridge.f90",
+  "source_sha256": "3c775ecf38c5ff194dcdd9056b9abd94cd6a3dd674deddccf10ac0e7245803bc"
+}

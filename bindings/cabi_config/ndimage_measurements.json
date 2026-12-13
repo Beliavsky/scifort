@@ -1,0 +1,1252 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_measurements_bridge.f90",
+  "module": "scifort_ndimage_measurements_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_measurements",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_MEASUREMENTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "bounding_boxes": {
+      "symbol": "scifort_ndimage_measurements_bounding_boxes",
+      "dimensions": [
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower1",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower2",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper1",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "lower": [
+          "n_lower1",
+          "n_lower2"
+        ],
+        "upper": [
+          "n_upper1",
+          "n_upper2"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native bounding_boxes_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "labels": "labeled image of rank 1 through 15",
+        "index": "requested label values, may include zero",
+        "lower": "inclusive one-based lower bound for each region",
+        "upper": "inclusive one-based upper bound for each region",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "center_of_mass": {
+      "symbol": "scifort_ndimage_measurements_center_of_mass",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centers1",
+          "minimum": 0
+        },
+        {
+          "name": "n_centers2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "centers": [
+          "n_centers1",
+          "n_centers2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native center_of_mass_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "mass at each image location (may be negative)",
+        "labels": "integer labeled regions",
+        "index": "selected label IDs",
+        "centers": "(rank, selected IDs), one-based coordinates",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "count_labels": {
+      "symbol": "scifort_ndimage_measurements_count_labels",
+      "dimensions": [
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_counts1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "counts": [
+          "n_counts1"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native count_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "labels": "integer region labels, ranks 1..15",
+        "index": "selected label IDs (duplicates allowed)",
+        "counts": "number of pixels in each region",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "extrema_labels": {
+      "symbol": "scifort_ndimage_measurements_extrema_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_minimums1",
+          "minimum": 0
+        },
+        {
+          "name": "n_maximums1",
+          "minimum": 0
+        },
+        {
+          "name": "n_min_positions1",
+          "minimum": 0
+        },
+        {
+          "name": "n_min_positions2",
+          "minimum": 0
+        },
+        {
+          "name": "n_max_positions1",
+          "minimum": 0
+        },
+        {
+          "name": "n_max_positions2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "minimums": [
+          "n_minimums1"
+        ],
+        "maximums": [
+          "n_maximums1"
+        ],
+        "min_positions": [
+          "n_min_positions1",
+          "n_min_positions2"
+        ],
+        "max_positions": [
+          "n_max_positions1",
+          "n_max_positions2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native extrema_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real image, ranks 1 through 15",
+        "labels": "integer labels with shape(x)",
+        "index": "requested label IDs",
+        "minimums": "min values; zero if missing",
+        "maximums": "max values; zero if missing",
+        "min_positions": "(rank,number of IDs), one based, zeros if missing",
+        "max_positions": "(rank,number of IDs), one based, zeros if missing",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "find_objects": {
+      "symbol": "scifort_ndimage_measurements_find_objects",
+      "dimensions": [
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower1",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower2",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper1",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "labels": [
+          "n_labels"
+        ],
+        "lower": [
+          "n_lower1",
+          "n_lower2"
+        ],
+        "upper": [
+          "n_upper1",
+          "n_upper2"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native find_objects_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "labels": "labeled integer image",
+        "lower": "(rank,max_label), lower inclusive, missing zero",
+        "upper": "(rank,max_label), upper inclusive, missing zero",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "histogram_labels": {
+      "symbol": "scifort_ndimage_measurements_histogram_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_histograms1",
+          "minimum": 0
+        },
+        {
+          "name": "n_histograms2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "histograms": [
+          "n_histograms1",
+          "n_histograms2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native histogram_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real-valued image",
+        "labels": "integer labels matching x",
+        "index": "IDs for which histograms are returned",
+        "low": "lower edge, inclusive",
+        "high": "upper edge, inclusive in final bin",
+        "histograms": "(number of bins, number of IDs)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "labeled_comprehension": {
+      "symbol": "scifort_ndimage_measurements_labeled_comprehension",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native labeled_comprehension_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "finite real image, ranks 1 through 15",
+        "labels": "same-shape integer region labels",
+        "index": "selected IDs, possibly repeated or missing",
+        "func": "synchronous real-vector reduction in native C point order",
+        "default": "return this value when an ID is absent",
+        "values": "one callback result per selected ID",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order",
+        "func_context": "borrowed read-only callback context"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "func": {
+          "interface": "fb_reduce_real_1_impure",
+          "signature": "real_vector_to_real_impure",
+          "context": "func_context"
+        }
+      }
+    },
+    "maximum_labels": {
+      "symbol": "scifort_ndimage_measurements_maximum_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native maximum_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "values": "maxima for selected labels",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "maximum_position": {
+      "symbol": "scifort_ndimage_measurements_maximum_position",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_positions1",
+          "minimum": 0
+        },
+        {
+          "name": "n_positions2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "positions": [
+          "n_positions1",
+          "n_positions2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native maximum_position_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "positions": "(rank, ID count), one-based",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "mean_labels": {
+      "symbol": "scifort_ndimage_measurements_mean_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native mean_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "image samples",
+        "labels": "integer labeled regions",
+        "index": "selected label IDs",
+        "values": "arithmetic means",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "minimum_labels": {
+      "symbol": "scifort_ndimage_measurements_minimum_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native minimum_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "values": "minima for selected labels",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "minimum_position": {
+      "symbol": "scifort_ndimage_measurements_minimum_position",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_positions1",
+          "minimum": 0
+        },
+        {
+          "name": "n_positions2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "positions": [
+          "n_positions1",
+          "n_positions2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native minimum_position_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "region labels",
+        "index": "selected labels",
+        "positions": "(rank, ID count), one-based",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "standard_deviation_labels": {
+      "symbol": "scifort_ndimage_measurements_standard_deviation_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native standard_deviation_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input real image",
+        "labels": "labels matching x",
+        "index": "labels to measure",
+        "values": "population standard deviations",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "sum_labels": {
+      "symbol": "scifort_ndimage_measurements_sum_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_totals1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "totals": [
+          "n_totals1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native sum_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "image samples",
+        "labels": "integer labeled regions",
+        "index": "selected integer label IDs",
+        "totals": "sums for the corresponding IDs",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "value_indices": {
+      "symbol": "scifort_ndimage_measurements_value_indices",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_starts1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coordinates1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coordinates2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "starts": [
+          "n_starts1"
+        ],
+        "coordinates": [
+          "n_coordinates1",
+          "n_coordinates2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native value_indices_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "integer image, ranks 1 through 15",
+        "values": "ascending distinct values",
+        "starts": "1-based CSR starts, one past last at end",
+        "coordinates": "(rank(x), number of included pixels)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "ignore_value": "omit this integer key entirely",
+        "x_shape": "native extents in Fortran axis order",
+        "values_used1": "native result extent; available on insufficient capacity",
+        "starts_used1": "native result extent; available on insufficient capacity",
+        "coordinates_used1": "native result extent; available on insufficient capacity",
+        "coordinates_used2": "native result extent; available on insufficient capacity",
+        "has_ignore_value": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "ignore_value": "has_ignore_value"
+      }
+    },
+    "variance_labels": {
+      "symbol": "scifort_ndimage_measurements_variance_labels",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_labels",
+          "minimum": 0
+        },
+        {
+          "name": "n_index1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_labels",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "labels": [
+          "n_labels"
+        ],
+        "index": [
+          "n_index1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "labels_shape": [
+          "rank_labels"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native variance_labels_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "image samples",
+        "labels": "integer labeled regions",
+        "index": "selected label IDs",
+        "values": "population variance (divisor n)",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "x_shape": "native extents in Fortran axis order",
+        "labels_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "labels": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "n_labels": "caller buffer extent or native rank-vector length",
+    "n_index1": "caller buffer extent or native rank-vector length",
+    "n_lower1": "caller buffer extent or native rank-vector length",
+    "n_lower2": "caller buffer extent or native rank-vector length",
+    "n_upper1": "caller buffer extent or native rank-vector length",
+    "n_upper2": "caller buffer extent or native rank-vector length",
+    "rank_labels": "caller buffer extent or native rank-vector length",
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_centers1": "caller buffer extent or native rank-vector length",
+    "n_centers2": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "n_counts1": "caller buffer extent or native rank-vector length",
+    "n_minimums1": "caller buffer extent or native rank-vector length",
+    "n_maximums1": "caller buffer extent or native rank-vector length",
+    "n_min_positions1": "caller buffer extent or native rank-vector length",
+    "n_min_positions2": "caller buffer extent or native rank-vector length",
+    "n_max_positions1": "caller buffer extent or native rank-vector length",
+    "n_max_positions2": "caller buffer extent or native rank-vector length",
+    "n_histograms1": "caller buffer extent or native rank-vector length",
+    "n_histograms2": "caller buffer extent or native rank-vector length",
+    "n_values1": "caller buffer extent or native rank-vector length",
+    "n_positions1": "caller buffer extent or native rank-vector length",
+    "n_positions2": "caller buffer extent or native rank-vector length",
+    "n_totals1": "caller buffer extent or native rank-vector length",
+    "n_starts1": "caller buffer extent or native rank-vector length",
+    "n_coordinates1": "caller buffer extent or native rank-vector length",
+    "n_coordinates2": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_measurements_generated.f90",
+    "header": "include/scifort_generated_ndimage_measurements.h",
+    "coverage": "bindings/cabi_config/ndimage_measurements_coverage.json",
+    "shape_documentation": "docs/ndimage_measurements_shapes.md"
+  }
+}

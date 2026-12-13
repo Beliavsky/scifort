@@ -1,0 +1,141 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_watershed_bridge.f90",
+  "module": "scifort_ndimage_watershed_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_watershed",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_WATERSHED_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "watershed_ift": {
+      "symbol": "scifort_ndimage_watershed_watershed_ift",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_markers",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_markers",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "markers": [
+          "n_markers"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "markers_shape": [
+          "rank_markers"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native watershed_ift_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "nonnegative intensity image, values 0..65535",
+        "markers": "nonzero seeds; negative labels are background",
+        "y": "propagated integer labels",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "structure": "neighborhood shape (3, ...,3)",
+        "legacy_linear_bounds": "reproduce SciPy 1.17 edge wrap",
+        "x_shape": "native extents in Fortran axis order",
+        "markers_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_legacy_linear_bounds": "zero absent; one present",
+        "has_structure": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "markers": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "legacy_linear_bounds": "has_legacy_linear_bounds"
+      },
+      "optional_arrays": {
+        "structure": "has_structure"
+      },
+      "logical_inputs": {
+        "legacy_linear_bounds": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_markers": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "n_structure": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_markers": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length",
+    "rank_structure": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_watershed_generated.f90",
+    "header": "include/scifort_generated_ndimage_watershed.h",
+    "coverage": "bindings/cabi_config/ndimage_watershed_coverage.json",
+    "shape_documentation": "docs/ndimage_watershed_shapes.md"
+  }
+}

@@ -293,6 +293,11 @@
     "multivariate_probability_batch",
     "multivariate_sampling_batch",
     "multivariate_t",
+    "ndimage_chamfer",
+    "ndimage_distance",
+    "ndimage_measurements",
+    "ndimage_morphology",
+    "ndimage_watershed",
     "nested_integration",
     "normal_inverse_gamma",
     "ode",
@@ -3081,6 +3086,46 @@
     ],
     "src/c_api/generated/ncx2_generated.f90": [
       "src/c_api/ncx2_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/ndimage_chamfer_bridge.f90": [
+      "src/kinds.f90",
+      "src/ndimage_chamfer.f90"
+    ],
+    "src/c_api/generated/ndimage_chamfer_generated.f90": [
+      "src/c_api/generated/ndimage_chamfer_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/ndimage_distance_bridge.f90": [
+      "src/kinds.f90",
+      "src/ndimage_distance.f90"
+    ],
+    "src/c_api/generated/ndimage_distance_generated.f90": [
+      "src/c_api/generated/ndimage_distance_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/ndimage_measurements_bridge.f90": [
+      "src/kinds.f90",
+      "src/ndimage_measurements.f90"
+    ],
+    "src/c_api/generated/ndimage_measurements_generated.f90": [
+      "src/c_api/generated/ndimage_measurements_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/ndimage_morphology_bridge.f90": [
+      "src/kinds.f90",
+      "src/ndimage_morphology.f90"
+    ],
+    "src/c_api/generated/ndimage_morphology_generated.f90": [
+      "src/c_api/generated/ndimage_morphology_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/ndimage_watershed_bridge.f90": [
+      "src/kinds.f90",
+      "src/ndimage_watershed.f90"
+    ],
+    "src/c_api/generated/ndimage_watershed_generated.f90": [
+      "src/c_api/generated/ndimage_watershed_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/negative_binomial_generated.f90": [
@@ -6010,6 +6055,17 @@
       "src/stats/poisson.f90",
       "src/stats/studentized_range.f90"
     ],
+    "src/ndimage_chamfer.f90": [],
+    "src/ndimage_distance.f90": [
+      "src/kinds.f90"
+    ],
+    "src/ndimage_measurements.f90": [
+      "src/kinds.f90"
+    ],
+    "src/ndimage_morphology.f90": [
+      "src/kinds.f90"
+    ],
+    "src/ndimage_watershed.f90": [],
     "src/random.f90": [
       "src/kinds.f90"
     ],
@@ -8502,6 +8558,11 @@
     "scifort_c_api_generated_nchypergeom_wallenius": "src/c_api/generated/nchypergeom_wallenius_generated.f90",
     "scifort_c_api_generated_nct": "src/c_api/generated/nct_generated.f90",
     "scifort_c_api_generated_ncx2": "src/c_api/generated/ncx2_generated.f90",
+    "scifort_c_api_generated_ndimage_chamfer": "src/c_api/generated/ndimage_chamfer_generated.f90",
+    "scifort_c_api_generated_ndimage_distance": "src/c_api/generated/ndimage_distance_generated.f90",
+    "scifort_c_api_generated_ndimage_measurements": "src/c_api/generated/ndimage_measurements_generated.f90",
+    "scifort_c_api_generated_ndimage_morphology": "src/c_api/generated/ndimage_morphology_generated.f90",
+    "scifort_c_api_generated_ndimage_watershed": "src/c_api/generated/ndimage_watershed_generated.f90",
     "scifort_c_api_generated_negative_binomial": "src/c_api/generated/negative_binomial_generated.f90",
     "scifort_c_api_generated_nested_integration": "src/c_api/generated/nested_integration_generated.f90",
     "scifort_c_api_generated_nhypergeom": "src/c_api/generated/nhypergeom_generated.f90",
@@ -9142,6 +9203,16 @@
     "scifort_nct_probability_bridge": "src/c_api/nct_probability_bridge.f90",
     "scifort_ncx2": "src/stats/ncx2.f90",
     "scifort_ncx2_probability_bridge": "src/c_api/ncx2_probability_bridge.f90",
+    "scifort_ndimage_chamfer": "src/ndimage_chamfer.f90",
+    "scifort_ndimage_chamfer_bridge": "src/c_api/generated/ndimage_chamfer_bridge.f90",
+    "scifort_ndimage_distance": "src/ndimage_distance.f90",
+    "scifort_ndimage_distance_bridge": "src/c_api/generated/ndimage_distance_bridge.f90",
+    "scifort_ndimage_measurements": "src/ndimage_measurements.f90",
+    "scifort_ndimage_measurements_bridge": "src/c_api/generated/ndimage_measurements_bridge.f90",
+    "scifort_ndimage_morphology": "src/ndimage_morphology.f90",
+    "scifort_ndimage_morphology_bridge": "src/c_api/generated/ndimage_morphology_bridge.f90",
+    "scifort_ndimage_watershed": "src/ndimage_watershed.f90",
+    "scifort_ndimage_watershed_bridge": "src/c_api/generated/ndimage_watershed_bridge.f90",
     "scifort_negative_binomial": "src/stats/negative_binomial.f90",
     "scifort_negative_binomial_probability_bridge": "src/c_api/negative_binomial_probability_bridge.f90",
     "scifort_nested_integration_bridge": "src/c_api/nested_integration_bridge.f90",
@@ -10096,6 +10167,16 @@
     "src/c_api/generated/nchypergeom_wallenius_generated.f90": "662e278848c9726ac973542fe7799c23214dcfaf8ec2453363d58cf67703a4b3",
     "src/c_api/generated/nct_generated.f90": "091c84b4fa14c4b640df527cf51b29fcdfef7f33515371b163ecfa9d26b60b0c",
     "src/c_api/generated/ncx2_generated.f90": "6b0f00e28518ccd01daf9d50bab42011ef4799f4c40f3ecf845e03721e50c32d",
+    "src/c_api/generated/ndimage_chamfer_bridge.f90": "1284f840ea7cca4d85368f1019115f535aaefe712171337d4c358eb8d3c92d5c",
+    "src/c_api/generated/ndimage_chamfer_generated.f90": "ed115cdba9950373c9ac6b62cde2570555f58fe308e64b6bc8653e1e867c7e8f",
+    "src/c_api/generated/ndimage_distance_bridge.f90": "0fc5316f84257892ec5fad6865721fd8501f59c91f987818622e15c592a42494",
+    "src/c_api/generated/ndimage_distance_generated.f90": "b9b3d2af98c182f1cb1ad33d837ccd223df82c10975bc6ab22ca3d3f5aa46bf9",
+    "src/c_api/generated/ndimage_measurements_bridge.f90": "70bf3a4189cb03068648d238254d73d03a8ee05f02d76e0652fecdf827afaa91",
+    "src/c_api/generated/ndimage_measurements_generated.f90": "82daa0bf203dad85792e285e1bc1cd1cbcdd755a5423f584e776c832432f5956",
+    "src/c_api/generated/ndimage_morphology_bridge.f90": "895dcab53237fb71dff8459dcb60407f034cb4617a1012705edf78bddce95589",
+    "src/c_api/generated/ndimage_morphology_generated.f90": "c25d471b1d15312342fc9c5f84121520e225d840bf71d8d3e8f2bf4adcdf45e3",
+    "src/c_api/generated/ndimage_watershed_bridge.f90": "3c775ecf38c5ff194dcdd9056b9abd94cd6a3dd674deddccf10ac0e7245803bc",
+    "src/c_api/generated/ndimage_watershed_generated.f90": "01453f9dbb1a6bb447b146d2e85c1d031d19859b39aae11095765fd7b97c3110",
     "src/c_api/generated/negative_binomial_generated.f90": "2062f5e90c27cb720313f8ee880e6e1ed83f0b256e5ebbe97987b94edc94e9ba",
     "src/c_api/generated/nested_integration_generated.f90": "fbe271db6dd60432c4182e8f4facac04a313e348da940ea26f81513a01b1fee3",
     "src/c_api/generated/nhypergeom_generated.f90": "45f47a181ee2a5abf494337443fad37f8a2d66381296dc804463641c6c0e203c",
@@ -10709,6 +10790,11 @@
     "src/linalg_trigonometric.f90": "0ecd083cdbd371d3f8e48d7e37ac39d7626ea43bd6615e0120641f208625fb49",
     "src/math.f90": "9684406967372cdf32a1790fddb88099ab89f43cf5ac69bef88312827bddbe56",
     "src/multiple_comparisons.f90": "881f1bc2645b7ca990c9727398963800de564e670226afe3e083ecd447dfd6c8",
+    "src/ndimage_chamfer.f90": "74733d0e2d7583be852bb877b36ba18094935da07cb78e51a8f1d11cc86cc769",
+    "src/ndimage_distance.f90": "5c7a12f5cac9c52f8453e88e7e00ed96d479e07c6f817456cc259d0f2885fd00",
+    "src/ndimage_measurements.f90": "91b165d300b4832ffc71b50357f3e9134084d4645e48c7376b68ece099fb4592",
+    "src/ndimage_morphology.f90": "2f9b2b93a8408ced0d7bf3fc6aa4c427470b25f2748b308485dc91e48a52a585",
+    "src/ndimage_watershed.f90": "d8592fb71145530798651623f0368c18a88c985d52ef5a0e11bbc1c94ddb4a4c",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
@@ -12087,6 +12173,21 @@
     "src/c_api/generated/nchypergeom_wallenius_generated.f90",
     "src/c_api/generated/nct_generated.f90",
     "src/c_api/generated/ncx2_generated.f90",
+    "src/ndimage_chamfer.f90",
+    "src/c_api/generated/ndimage_chamfer_bridge.f90",
+    "src/c_api/generated/ndimage_chamfer_generated.f90",
+    "src/ndimage_distance.f90",
+    "src/c_api/generated/ndimage_distance_bridge.f90",
+    "src/c_api/generated/ndimage_distance_generated.f90",
+    "src/ndimage_measurements.f90",
+    "src/c_api/generated/ndimage_measurements_bridge.f90",
+    "src/c_api/generated/ndimage_measurements_generated.f90",
+    "src/ndimage_morphology.f90",
+    "src/c_api/generated/ndimage_morphology_bridge.f90",
+    "src/c_api/generated/ndimage_morphology_generated.f90",
+    "src/ndimage_watershed.f90",
+    "src/c_api/generated/ndimage_watershed_bridge.f90",
+    "src/c_api/generated/ndimage_watershed_generated.f90",
     "src/c_api/generated/negative_binomial_generated.f90",
     "src/integrate/lebedev.f90",
     "src/integrate/nested.f90",

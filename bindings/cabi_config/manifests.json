@@ -649,5 +649,10 @@
   "spline_nd_ownership.json",
   "spline_nd.json",
   "spline_nd_plan.json",
-  "spline_nd_tensor.json"
+  "spline_nd_tensor.json",
+  "ndimage_chamfer.json",
+  "ndimage_distance.json",
+  "ndimage_measurements.json",
+  "ndimage_morphology.json",
+  "ndimage_watershed.json"
 ]

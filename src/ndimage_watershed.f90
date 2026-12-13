@@ -10,9 +10,11 @@ module scifort_ndimage_watershed
     public :: watershed_ift_nd
     integer, parameter :: max_footprint=50000
 contains
-    subroutine pack_integer(x,flat)
-        integer, intent(in) :: x(..) !! arbitrary-rank source image
-        integer, allocatable, intent(out) :: flat(:) !! flattened source
+    recursive subroutine pack_integer(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        integer, intent(in) :: x(..) !! shape (s1,...,sd); arbitrary-rank source image
+        integer, allocatable, intent(out) :: flat(:) !! shape (n); flattened source
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -49,9 +51,11 @@ contains
         end select
     end subroutine pack_integer
 
-    subroutine pack_logical(x,flat)
-        logical, intent(in) :: x(..) !! arbitrary-rank stencil
-        logical, allocatable, intent(out) :: flat(:) !! flattened stencil
+    recursive subroutine pack_logical(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); arbitrary-rank stencil
+        logical, allocatable, intent(out) :: flat(:) !! shape (n); flattened stencil
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -88,9 +92,11 @@ contains
         end select
     end subroutine pack_logical
 
-    subroutine scatter_integer(flat,y)
-        integer, intent(in) :: flat(:) !! flattened labels
-        integer, intent(out) :: y(..) !! output with input's shape
+    recursive subroutine scatter_integer(flat,y)
+        !! d=rank(y) is in 1..15; s_j=size(y,j) may be zero.
+        !! n=size(y)=product(s_j); the packed input has exactly n entries.
+        integer, intent(in) :: flat(:) !! shape (n); flattened labels
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); output with input's shape
         select rank(y)
         rank(1)
             y=reshape(flat,shape(y))
@@ -126,10 +132,13 @@ contains
         end select
     end subroutine scatter_integer
 
-    subroutine watershed_stencil(nd,structure,offsets,status)
+    recursive subroutine watershed_stencil(nd,structure,offsets,status)
+        !! 1<=nd<=15; custom stencil rank is nd with every extent 3 and at most 50000 entries.
+        !! On success offsets has nd rows and k>=0 active noncentral neighbors.
         integer, intent(in) :: nd !! source image rank
-        logical, optional, intent(in) :: structure(..) !! 3-by-...-by-3 stencil
-        integer, allocatable, intent(out) :: offsets(:,:) !! active neighbors in C order
+        logical, optional, intent(in) :: structure(..) !! shape (3,...,3); 3-by-...-by-3 stencil
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (nd,k); active neighbors in C
+        !! order
         integer, intent(out) :: status !! status code
         logical, allocatable :: flat(:)
         integer :: d,n,k,i,coord(nd),stride(nd),j,loc,nactive
@@ -181,12 +190,19 @@ contains
         status=0
     end subroutine watershed_stencil
 
-    subroutine watershed_ift_nd(x,markers,y,status,structure,legacy_linear_bounds)
-        integer, intent(in) :: x(..) !! nonnegative intensity image, values 0..65535
-        integer, intent(in) :: markers(..) !! nonzero seeds; negative labels are background
-        integer, intent(out) :: y(..) !! propagated integer labels
+    recursive subroutine watershed_ift_nd(x,markers,y,status,structure,legacy_linear_bounds)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! A custom stencil has rank d, every extent 3 and at most 50000 entries.
+        !! Image intensities are in 0..65535; all image buffers have n entries.
+        integer, intent(in) :: x(..) !! shape (s1,...,sd); nonnegative intensity image, values
+        !! 0..65535
+        integer, intent(in) :: markers(..) !! shape (s1,...,sd); nonzero seeds; negative labels are
+        !! background
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); propagated integer labels
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 too large
-        logical, optional, intent(in) :: structure(..) !! neighborhood shape (3,...,3)
+        logical, optional, intent(in) :: structure(..) !! shape (3,...,3); neighborhood shape (3,
+        !! ...,3)
         logical, optional, intent(in) :: legacy_linear_bounds !! reproduce SciPy 1.17 edge wrap
         integer, allocatable :: values(:),labels(:),offsets(:,:)
         integer, allocatable :: cost(:),head(:),tail(:),next(:),prev(:)
@@ -308,7 +324,7 @@ contains
         call scatter_integer(labels,y)
         if (present(status)) status=0
     contains
-        subroutine remove_entry(node,bucket)
+        recursive subroutine remove_entry(node,bucket)
             integer, intent(in) :: node !! node index
             integer, intent(in) :: bucket !! bucket priority
             integer :: a,b
@@ -329,7 +345,7 @@ contains
             queued(node)=.false.
         end subroutine remove_entry
 
-        subroutine enqueue_front(node,bucket)
+        recursive subroutine enqueue_front(node,bucket)
             integer, intent(in) :: node !! node index
             integer, intent(in) :: bucket !! bucket priority
             prev(node)=0
@@ -340,7 +356,7 @@ contains
             queued(node)=.true.
         end subroutine enqueue_front
 
-        subroutine enqueue_back(node,bucket)
+        recursive subroutine enqueue_back(node,bucket)
             integer, intent(in) :: node !! node index
             integer, intent(in) :: bucket !! bucket priority
             next(node)=0

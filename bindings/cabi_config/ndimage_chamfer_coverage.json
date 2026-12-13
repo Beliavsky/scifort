@@ -1,0 +1,275 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "x",
+        "y",
+        "status",
+        "has_metric",
+        "metric",
+        "want_feature_indices",
+        "feature_indices",
+        "has_axis_weights",
+        "axis_weights"
+      ],
+      "character_inputs": {
+        "metric": {
+          "chessboard": 3,
+          "cityblock": 1,
+          "manhattan": 2,
+          "taxicab": 0
+        }
+      },
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_feature_indices1",
+        "n_feature_indices2",
+        "n_axis_weights1",
+        "rank_x",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_axis_weights1": 0,
+        "n_feature_indices1": 0,
+        "n_feature_indices2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axis_weights": "has_axis_weights"
+      },
+      "optional_outputs": {
+        "feature_indices": "want_feature_indices"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "metric": "has_metric"
+      },
+      "output_error_status": 8,
+      "procedure": "distance_transform_cdt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axis_weights1": {
+            "argument": "axis_weights",
+            "axis": 1
+          },
+          "n_feature_indices1": {
+            "argument": "feature_indices",
+            "axis": 1
+          },
+          "n_feature_indices2": {
+            "argument": "feature_indices",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axis_weights1": 0,
+          "n_feature_indices1": 0,
+          "n_feature_indices2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axis_weights": [
+          "n_axis_weights1"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_chamfer_distance_transform_cdt"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "weights_shape",
+        "y_shape",
+        "x",
+        "weights",
+        "y",
+        "status",
+        "want_feature_indices",
+        "feature_indices"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_weights",
+        "n_y",
+        "n_feature_indices1",
+        "n_feature_indices2",
+        "rank_x",
+        "rank_weights",
+        "rank_y"
+      ],
+      "dimensions": {
+        "n_feature_indices1": 0,
+        "n_feature_indices2": 0,
+        "n_weights": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_weights": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "weights": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_outputs": {
+        "feature_indices": "want_feature_indices"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 8,
+      "procedure": "distance_transform_weighted_cdt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_feature_indices1": {
+            "argument": "feature_indices",
+            "axis": 1
+          },
+          "n_feature_indices2": {
+            "argument": "feature_indices",
+            "axis": 2
+          },
+          "n_weights": {
+            "argument": "weights",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_weights": {
+            "argument": "weights_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_feature_indices1": 0,
+          "n_feature_indices2": 0,
+          "n_weights": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_weights": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_chamfer_distance_transform_weighted_cdt"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/ndimage_chamfer_bridge.f90",
+  "source_sha256": "1284f840ea7cca4d85368f1019115f535aaefe712171337d4c358eb8d3c92d5c"
+}

@@ -5919,3 +5919,9 @@ their reconstructed samples through a separate native completion-status output.
 zooms and rotations. Owned reusable plans support tensor grids, displacement
 fields and analytic coordinate/affine-parameter derivatives. All 65 native
 numerical overloads use generated C/Python interfaces.
+
+[Image-region, morphology and distance interfaces](../../docs/ndimage_c_api.md)
+add 33 generated overloads to `api.ndimage`: labeled measurements and callbacks,
+object/value locations, binary morphology, labeling, distance/site transforms
+and watershed. Python converts coordinates and result containers while keeping
+the numerical operations in native providers.

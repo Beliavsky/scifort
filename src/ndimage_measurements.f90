@@ -18,14 +18,17 @@ module scifort_ndimage_measurements
     abstract interface
         function ndimage_region_reduce(values) result(value)
             import dp
+            implicit none
             real(dp), intent(in) :: values(:) !! pixels selected by one label, C array order
             real(dp) :: value !! reduced scalar value
         end function ndimage_region_reduce
     end interface
 contains
-    subroutine pack_real(x,flat)
-        real(dp), intent(in) :: x(..) !! scalar input field, arbitrary rank
-        real(dp), allocatable, intent(out) :: flat(:) !! flattened field
+    recursive subroutine pack_real(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); scalar input field, arbitrary rank
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (n); flattened field
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -62,9 +65,11 @@ contains
         end select
     end subroutine pack_real
 
-    subroutine pack_integer(x,flat)
-        integer, intent(in) :: x(..) !! integer labels
-        integer, allocatable, intent(out) :: flat(:) !! flattened labels
+    recursive subroutine pack_integer(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        integer, intent(in) :: x(..) !! shape (s1,...,sd); integer labels
+        integer, allocatable, intent(out) :: flat(:) !! shape (n); flattened labels
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -106,11 +111,18 @@ contains
     ! locations within a key are in C-order, and coordinates are one-based.
     ! The two index vectors make arbitrary signed integer labels efficient:
     ! sorting costs O(N log N), without allocating an array of max(label).
-    subroutine value_indices_nd(x,values,starts,coordinates,status,ignore_value)
-        integer, intent(in) :: x(..) !! integer image, ranks 1 through 15
-        integer, allocatable, intent(out) :: values(:) !! ascending distinct values
-        integer, allocatable, intent(out) :: starts(:) !! 1-based CSR starts, one past last at end
-        integer, allocatable, intent(out) :: coordinates(:,:) !! (rank(x), number of included pixels)
+    recursive subroutine value_indices_nd(x,values,starts,coordinates,status,ignore_value)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! n<=huge(default_integer)-1; m is the number of included pixels, 0<=m<=n.
+        !! k is the number of distinct included values, 0<=k<=m; outputs allocate on success.
+        !! starts are one-based CSR offsets; coordinates use one-based axes and C point order.
+        integer, intent(in) :: x(..) !! shape (s1,...,sd); integer image, ranks 1 through 15
+        integer, allocatable, intent(out) :: values(:) !! shape (k); ascending distinct values
+        integer, allocatable, intent(out) :: starts(:) !! shape (k+1); 1-based CSR starts, one past
+        !! last at end
+        integer, allocatable, intent(out) :: coordinates(:,:) !! shape (d,m); (rank(x), number of
+        !! included pixels)
         integer, optional, intent(out) :: status !! 0 success, 1 invalid, 2 resource limit
         integer, optional, intent(in) :: ignore_value !! omit this integer key entirely
         integer, allocatable :: flat(:),keys(:),order(:)
@@ -187,14 +199,14 @@ contains
         end do
         if (present(status)) status=0
     contains
-        pure logical function greater(i,j)
+        recursive pure logical function greater(i,j)
             integer, intent(in) :: i !! first position to compare
             integer, intent(in) :: j !! second position to compare
             greater=(keys(i)>keys(j))
             if (keys(i)==keys(j)) greater=order(i)>order(j)
         end function greater
 
-        subroutine swap(i,j)
+        recursive subroutine swap(i,j)
             integer, intent(in) :: i !! first exchange position
             integer, intent(in) :: j !! second exchange position
             integer :: t
@@ -206,7 +218,7 @@ contains
             order(j)=t
         end subroutine swap
 
-        subroutine sift(first,last)
+        recursive subroutine sift(first,last)
             integer, intent(in) :: first !! current heap root
             integer, intent(in) :: last !! final heap item
             integer :: parent,child
@@ -226,9 +238,12 @@ contains
     ! Sort requested labels once, retaining the original output positions.
     ! A binary search per pixel avoids scanning every requested label. Repeated
     ! IDs are accumulated at the first sorted request, then copied afterward.
-    subroutine label_lookup_order(index,order)
-        integer, intent(in) :: index(:) !! arbitrary signed selected IDs
-        integer, allocatable, intent(out) :: order(:) !! permutation sorted by label and original position
+    recursive subroutine label_lookup_order(index,order)
+        !! k=size(index)>=0; order is allocated as a permutation of 1..k sorted by label then
+        !! position.
+        integer, intent(in) :: index(:) !! shape (k); arbitrary signed selected IDs
+        integer, allocatable, intent(out) :: order(:) !! shape (k); permutation sorted by label and
+        !! original position
         integer :: n,j,last,parent,child,tmp
         n=size(index)
         allocate(order(n))
@@ -243,14 +258,14 @@ contains
             call sift(1,j-1)
         end do
     contains
-        pure logical function greater(a,b)
+        recursive pure logical function greater(a,b)
             integer, intent(in) :: a !! first selected-index position
             integer, intent(in) :: b !! second selected-index position
             greater=index(a)>index(b)
             if (index(a)==index(b)) greater=a>b
         end function greater
 
-        subroutine sift(start,last)
+        recursive subroutine sift(start,last)
             integer, intent(in) :: start !! current root
             integer, intent(in) :: last !! last heap position
             parent=start
@@ -268,9 +283,10 @@ contains
         end subroutine sift
     end subroutine label_lookup_order
 
-    pure integer function lookup_label(index,order,key) result(j)
-        integer, intent(in) :: index(:) !! selected labels
-        integer, intent(in) :: order(:) !! permutation sorted by label
+    recursive pure integer function lookup_label(index,order,key) result(j)
+        !! k=size(index)=size(order)>=0; order is a permutation of 1..k sorted by index values.
+        integer, intent(in) :: index(:) !! shape (k); selected labels
+        integer, intent(in) :: order(:) !! shape (k); permutation sorted by label
         integer, intent(in) :: key !! label in flattened image
         integer :: low,high,mid
         low=1
@@ -289,15 +305,20 @@ contains
         end if
     end function lookup_label
 
-    subroutine label_statistics(x,labels,index,totals,counts,means,m2,first_moments,status)
-        real(dp), intent(in) :: x(..) !! scalar image, ranks 1 through 15
-        integer, intent(in) :: labels(..) !! same shape as x
-        integer, intent(in) :: index(:) !! label values requested, including zero
-        real(dp), intent(out) :: totals(:) !! sums of pixel values per label
-        integer, intent(out) :: counts(:) !! number of pixels per label
-        real(dp), intent(out) :: means(:) !! mean values per label
-        real(dp), intent(out) :: m2(:) !! sum of squared centered deviations
-        real(dp), intent(out) :: first_moments(:,:) !! weighted one-based coordinates
+    recursive subroutine label_statistics(x,labels,index,totals,counts,means,m2,first_moments, &
+        & status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); scalar image, ranks 1 through 15
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); same shape as x
+        integer, intent(in) :: index(:) !! shape (k); label values requested, including zero
+        real(dp), intent(out) :: totals(:) !! shape (k); sums of pixel values per label
+        integer, intent(out) :: counts(:) !! shape (k); number of pixels per label
+        real(dp), intent(out) :: means(:) !! shape (k); mean values per label
+        real(dp), intent(out) :: m2(:) !! shape (k); sum of squared centered deviations
+        real(dp), intent(out) :: first_moments(:,:) !! shape (d,k); weighted one-based coordinates
         integer, intent(out) :: status !! zero if input is valid
         real(dp), allocatable :: data(:)
         integer, allocatable :: ids(:),order(:)
@@ -354,11 +375,15 @@ contains
         status=0
     end subroutine label_statistics
 
-    subroutine sum_labels_nd(x,labels,index,totals,status)
-        real(dp), intent(in) :: x(..) !! image samples
-        integer, intent(in) :: labels(..) !! integer labeled regions
-        integer, intent(in) :: index(:) !! selected integer label IDs
-        real(dp), intent(out) :: totals(:) !! sums for the corresponding IDs
+    recursive subroutine sum_labels_nd(x,labels,index,totals,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image samples
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer labeled regions
+        integer, intent(in) :: index(:) !! shape (k); selected integer label IDs
+        real(dp), intent(out) :: totals(:) !! shape (k); sums for the corresponding IDs
         integer, optional, intent(out) :: status !! success 0, invalid input 1
         integer, allocatable :: counts(:)
         real(dp), allocatable :: means(:),m2(:),moments(:,:)
@@ -370,11 +395,15 @@ contains
         if (present(status)) status=code
     end subroutine sum_labels_nd
 
-    subroutine mean_labels_nd(x,labels,index,values,status)
-        real(dp), intent(in) :: x(..) !! image samples
-        integer, intent(in) :: labels(..) !! integer labeled regions
-        integer, intent(in) :: index(:) !! selected label IDs
-        real(dp), intent(out) :: values(:) !! arithmetic means
+    recursive subroutine mean_labels_nd(x,labels,index,values,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image samples
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer labeled regions
+        integer, intent(in) :: index(:) !! shape (k); selected label IDs
+        real(dp), intent(out) :: values(:) !! shape (k); arithmetic means
         integer, optional, intent(out) :: status !! success 0, invalid input 1
         integer, allocatable :: counts(:)
         real(dp), allocatable :: totals(:),m2(:),moments(:,:)
@@ -390,11 +419,15 @@ contains
         if (present(status)) status=0
     end subroutine mean_labels_nd
 
-    subroutine variance_labels_nd(x,labels,index,values,status)
-        real(dp), intent(in) :: x(..) !! image samples
-        integer, intent(in) :: labels(..) !! integer labeled regions
-        integer, intent(in) :: index(:) !! selected label IDs
-        real(dp), intent(out) :: values(:) !! population variance (divisor n)
+    recursive subroutine variance_labels_nd(x,labels,index,values,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); image samples
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer labeled regions
+        integer, intent(in) :: index(:) !! shape (k); selected label IDs
+        real(dp), intent(out) :: values(:) !! shape (k); population variance (divisor n)
         integer, optional, intent(out) :: status !! success 0, invalid input 1
         integer, allocatable :: counts(:)
         real(dp), allocatable :: totals(:),means(:),moments(:,:)
@@ -414,11 +447,17 @@ contains
         if (present(status)) status=0
     end subroutine variance_labels_nd
 
-    subroutine center_of_mass_nd(x,labels,index,centers,status)
-        real(dp), intent(in) :: x(..) !! mass at each image location (may be negative)
-        integer, intent(in) :: labels(..) !! integer labeled regions
-        integer, intent(in) :: index(:) !! selected label IDs
-        real(dp), intent(out) :: centers(:,:) !! (rank, selected IDs), one-based coordinates
+    recursive subroutine center_of_mass_nd(x,labels,index,centers,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); mass at each image location (may be
+        !! negative)
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer labeled regions
+        integer, intent(in) :: index(:) !! shape (k); selected label IDs
+        real(dp), intent(out) :: centers(:,:) !! shape (d,k); (rank, selected IDs), one-based
+        !! coordinates
         integer, optional, intent(out) :: status !! success 0, invalid input 1
         integer, allocatable :: counts(:)
         real(dp), allocatable :: totals(:),means(:),m2(:)
@@ -442,11 +481,15 @@ contains
         end do
         if (present(status)) status=0
     end subroutine center_of_mass_nd
-    subroutine standard_deviation_labels_nd(x,labels,index,values,status)
-        real(dp), intent(in) :: x(..) !! input real image
-        integer, intent(in) :: labels(..) !! labels matching x
-        integer, intent(in) :: index(:) !! labels to measure
-        real(dp), intent(out) :: values(:) !! population standard deviations
+    recursive subroutine standard_deviation_labels_nd(x,labels,index,values,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input real image
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); labels matching x
+        integer, intent(in) :: index(:) !! shape (k); labels to measure
+        real(dp), intent(out) :: values(:) !! shape (k); population standard deviations
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input
         integer :: code
 
@@ -457,10 +500,14 @@ contains
         if (present(status)) status=0
     end subroutine standard_deviation_labels_nd
 
-    subroutine count_labels_nd(labels,index,counts,status)
-        integer, intent(in) :: labels(..) !! integer region labels, ranks 1..15
-        integer, intent(in) :: index(:) !! selected label IDs (duplicates allowed)
-        integer, intent(out) :: counts(:) !! number of pixels in each region
+    recursive subroutine count_labels_nd(labels,index,counts,status)
+        !! d=rank(labels) is in 1..15; s_j=size(labels,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0 for selected-label methods; for find_objects k=size(lower,2)>=0.
+        !! find_objects requests positive labels 1..k; missing bounds are zero.
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer region labels, ranks 1..15
+        integer, intent(in) :: index(:) !! shape (k); selected label IDs (duplicates allowed)
+        integer, intent(out) :: counts(:) !! shape (k); number of pixels in each region
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input
         integer, allocatable :: ids(:),order(:)
         integer :: j,k
@@ -485,13 +532,18 @@ contains
         if (present(status)) status=0
     end subroutine count_labels_nd
 
-    subroutine histogram_labels_nd(x,labels,index,low,high,histograms,status)
-        real(dp), intent(in) :: x(..) !! finite real-valued image
-        integer, intent(in) :: labels(..) !! integer labels matching x
-        integer, intent(in) :: index(:) !! IDs for which histograms are returned
+    recursive subroutine histogram_labels_nd(x,labels,index,low,high,histograms,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        !! b=size(histograms,1)>=1; low and high define a finite positive-width interval.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); finite real-valued image
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer labels matching x
+        integer, intent(in) :: index(:) !! shape (k); IDs for which histograms are returned
         real(dp), intent(in) :: low !! lower edge, inclusive
         real(dp), intent(in) :: high !! upper edge, inclusive in final bin
-        integer, intent(out) :: histograms(:,:) !! (number of bins, number of IDs)
+        integer, intent(out) :: histograms(:,:) !! shape (b,k); (number of bins, number of IDs)
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input
         real(dp), allocatable :: data(:)
         integer, allocatable :: ids(:),order(:)
@@ -536,13 +588,17 @@ contains
     ! Request lookup costs O(log K) per pixel for K selected IDs. Unlike a
     ! repeated full-image scan, this is O(N log K + K log K) plus callbacks.
     ! Duplicate requests invoke the callback separately, as before.
-    subroutine labeled_comprehension_nd(x,labels,index,func,default,values,status)
-        real(dp), intent(in) :: x(..) !! finite real image, ranks 1 through 15
-        integer, intent(in) :: labels(..) !! same-shape integer region labels
-        integer, intent(in) :: index(:) !! selected IDs, possibly repeated or missing
+    recursive subroutine labeled_comprehension_nd(x,labels,index,func,default,values,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); finite real image, ranks 1 through 15
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); same-shape integer region labels
+        integer, intent(in) :: index(:) !! shape (k); selected IDs, possibly repeated or missing
         procedure(ndimage_region_reduce) :: func !! callback for each nonempty request
         real(dp), intent(in) :: default !! return this value when an ID is absent
-        real(dp), intent(out) :: values(:) !! one callback result per selected ID
+        real(dp), intent(out) :: values(:) !! shape (k); one callback result per selected ID
         integer, optional, intent(out) :: status !! 0 success, 1 invalid image or output shape
         real(dp), allocatable :: data(:),samples(:)
         integer, allocatable :: ids(:),counts(:),order(:),next_slot(:),starts(:)
@@ -611,9 +667,11 @@ contains
     end subroutine labeled_comprehension_nd
 
     ! Position ties are resolved in C-order (axis 1 first), as in SciPy.
-    pure logical function earlier_position(candidate,previous) result(earlier)
-        integer, intent(in) :: candidate(:) !! candidate one-based position
-        integer, intent(in) :: previous(:) !! previous one-based position
+    recursive pure logical function earlier_position(candidate,previous) result(earlier)
+        !! d=size(candidate)>=0; p=size(previous)>=d; only the first d previous coordinates are
+        !! compared.
+        integer, intent(in) :: candidate(:) !! shape (d); candidate one-based position
+        integer, intent(in) :: previous(:) !! shape (p); previous one-based position
         integer :: d
         earlier=.false.
         do d=1,size(candidate)
@@ -626,14 +684,21 @@ contains
         end do
     end function earlier_position
 
-    subroutine extrema_labels_nd(x,labels,index,minimums,maximums,min_positions,max_positions,status)
-        real(dp), intent(in) :: x(..) !! real image, ranks 1 through 15
-        integer, intent(in) :: labels(..) !! integer labels with shape(x)
-        integer, intent(in) :: index(:) !! requested label IDs
-        real(dp), intent(out) :: minimums(:) !! min values; zero if missing
-        real(dp), intent(out) :: maximums(:) !! max values; zero if missing
-        integer, intent(out) :: min_positions(:,:) !! (rank,number of IDs), one based, zeros if missing
-        integer, intent(out) :: max_positions(:,:) !! (rank,number of IDs), one based, zeros if missing
+    recursive subroutine extrema_labels_nd(x,labels,index,minimums,maximums,min_positions, &
+        & max_positions,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real image, ranks 1 through 15
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); integer labels with shape(x)
+        integer, intent(in) :: index(:) !! shape (k); requested label IDs
+        real(dp), intent(out) :: minimums(:) !! shape (k); min values; zero if missing
+        real(dp), intent(out) :: maximums(:) !! shape (k); max values; zero if missing
+        integer, intent(out) :: min_positions(:,:) !! shape (d,k); (rank,number of IDs), one based,
+        !! zeros if missing
+        integer, intent(out) :: max_positions(:,:) !! shape (d,k); (rank,number of IDs), one based,
+        !! zeros if missing
         integer, optional, intent(out) :: status !! 0 success, 1 invalid shape or value
         real(dp), allocatable :: data(:)
         integer, allocatable :: ids(:),order(:)
@@ -702,55 +767,77 @@ contains
         if (present(status)) status=0
     end subroutine extrema_labels_nd
 
-    subroutine minimum_labels_nd(x,labels,index,values,status)
-        real(dp), intent(in) :: x(..) !! input real image
-        integer, intent(in) :: labels(..) !! region labels
-        integer, intent(in) :: index(:) !! selected labels
-        real(dp), intent(out) :: values(:) !! minima for selected labels
+    recursive subroutine minimum_labels_nd(x,labels,index,values,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input real image
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); region labels
+        integer, intent(in) :: index(:) !! shape (k); selected labels
+        real(dp), intent(out) :: values(:) !! shape (k); minima for selected labels
         integer, optional, intent(out) :: status !! 0 success, 1 invalid
         real(dp) :: maxima(size(index))
         integer :: pmin(rank(x),size(index)),pmax(rank(x),size(index))
         call extrema_labels_nd(x,labels,index,values,maxima,pmin,pmax,status)
     end subroutine minimum_labels_nd
 
-    subroutine maximum_labels_nd(x,labels,index,values,status)
-        real(dp), intent(in) :: x(..) !! input real image
-        integer, intent(in) :: labels(..) !! region labels
-        integer, intent(in) :: index(:) !! selected labels
-        real(dp), intent(out) :: values(:) !! maxima for selected labels
+    recursive subroutine maximum_labels_nd(x,labels,index,values,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input real image
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); region labels
+        integer, intent(in) :: index(:) !! shape (k); selected labels
+        real(dp), intent(out) :: values(:) !! shape (k); maxima for selected labels
         integer, optional, intent(out) :: status !! 0 success, 1 invalid
         real(dp) :: minima(size(index))
         integer :: pmin(rank(x),size(index)),pmax(rank(x),size(index))
         call extrema_labels_nd(x,labels,index,minima,values,pmin,pmax,status)
     end subroutine maximum_labels_nd
 
-    subroutine minimum_position_nd(x,labels,index,positions,status)
-        real(dp), intent(in) :: x(..) !! input real image
-        integer, intent(in) :: labels(..) !! region labels
-        integer, intent(in) :: index(:) !! selected labels
-        integer, intent(out) :: positions(:,:) !! (rank, ID count), one-based
+    recursive subroutine minimum_position_nd(x,labels,index,positions,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input real image
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); region labels
+        integer, intent(in) :: index(:) !! shape (k); selected labels
+        integer, intent(out) :: positions(:,:) !! shape (d,k); (rank, ID count), one-based
         integer, optional, intent(out) :: status !! 0 success, 1 invalid
         real(dp) :: minima(size(index)),maxima(size(index))
         integer :: pmax(rank(x),size(index))
         call extrema_labels_nd(x,labels,index,minima,maxima,positions,pmax,status)
     end subroutine minimum_position_nd
 
-    subroutine maximum_position_nd(x,labels,index,positions,status)
-        real(dp), intent(in) :: x(..) !! input real image
-        integer, intent(in) :: labels(..) !! region labels
-        integer, intent(in) :: index(:) !! selected labels
-        integer, intent(out) :: positions(:,:) !! (rank, ID count), one-based
+    recursive subroutine maximum_position_nd(x,labels,index,positions,status)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0; requested label IDs may be signed, missing or repeated.
+        !! Scalar images must be finite; position/moment rows follow source axis order.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); input real image
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); region labels
+        integer, intent(in) :: index(:) !! shape (k); selected labels
+        integer, intent(out) :: positions(:,:) !! shape (d,k); (rank, ID count), one-based
         integer, optional, intent(out) :: status !! 0 success, 1 invalid
         real(dp) :: minima(size(index)),maxima(size(index))
         integer :: pmin(rank(x),size(index))
         call extrema_labels_nd(x,labels,index,minima,maxima,pmin,positions,status)
     end subroutine maximum_position_nd
 
-    subroutine bounding_boxes_nd(labels,index,lower,upper,status)
-        integer, intent(in) :: labels(..) !! labeled image of rank 1 through 15
-        integer, intent(in) :: index(:) !! requested label values, may include zero
-        integer, intent(out) :: lower(:,:) !! inclusive one-based lower bound for each region
-        integer, intent(out) :: upper(:,:) !! inclusive one-based upper bound for each region
+    recursive subroutine bounding_boxes_nd(labels,index,lower,upper,status)
+        !! d=rank(labels) is in 1..15; s_j=size(labels,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0 for selected-label methods; for find_objects k=size(lower,2)>=0.
+        !! find_objects requests positive labels 1..k; missing bounds are zero.
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); labeled image of rank 1 through 15
+        integer, intent(in) :: index(:) !! shape (k); requested label values, may include zero
+        integer, intent(out) :: lower(:,:) !! shape (d,k); inclusive one-based lower bound for each
+        !! region
+        integer, intent(out) :: upper(:,:) !! shape (d,k); inclusive one-based upper bound for each
+        !! region
         integer, optional, intent(out) :: status !! 0 success, 1 invalid shape
         integer, allocatable :: ids(:),order(:)
         integer :: dims(rank(labels)),coord(rank(labels)),j,d,k
@@ -792,10 +879,16 @@ contains
         if (present(status)) status=0
     end subroutine bounding_boxes_nd
 
-    subroutine find_objects_nd(labels,lower,upper,status)
-        integer, intent(in) :: labels(..) !! labeled integer image
-        integer, intent(out) :: lower(:,:) !! (rank,max_label), lower inclusive, missing zero
-        integer, intent(out) :: upper(:,:) !! (rank,max_label), upper inclusive, missing zero
+    recursive subroutine find_objects_nd(labels,lower,upper,status)
+        !! d=rank(labels) is in 1..15; s_j=size(labels,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! k=size(index)>=0 for selected-label methods; for find_objects k=size(lower,2)>=0.
+        !! find_objects requests positive labels 1..k; missing bounds are zero.
+        integer, intent(in) :: labels(..) !! shape (s1,...,sd); labeled integer image
+        integer, intent(out) :: lower(:,:) !! shape (d,k); (rank,max_label), lower inclusive,
+        !! missing zero
+        integer, intent(out) :: upper(:,:) !! shape (d,k); (rank,max_label), upper inclusive,
+        !! missing zero
         integer, optional, intent(out) :: status !! zero on success
         integer :: j
         integer, allocatable :: index(:)

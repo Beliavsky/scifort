@@ -1,3 +1,19 @@
+## 2026-12-12 - Generated image-processing interfaces
+
+- Generate all 33 numerical overloads for region measurements, binary morphology,
+  Euclidean/brute-force/chamfer distances and watershed, including compact
+  selected-axis footprints, variable-size value indices and region callbacks.
+- Extend `api.ndimage` with NumPy conventions, zero-based positions/slices,
+  scalar/vector label selections, C-order component IDs and explicit extensions
+  for selected counts/bounds and weighted directed distances.
+- Document 239 constrained array arguments in 67 public/private procedures,
+  unify the morphology working kind and make reviewed call chains recursive.
+- Correct the reflected background offsets in asymmetric hit-or-miss patterns;
+  add odd/even, shifted and two-dimensional native regressions. Other numerical
+  statements and public signatures remain unchanged.
+- Check all overloads in checked/optimized builds with SciPy references,
+  independent path/pattern checks, C11/C++11 clients and five native programs.
+
 ## 2026-12-12 - Generated vector-reduction callback forwarding
 
 - Forward reviewed required real-vector to real-scalar callback functions with

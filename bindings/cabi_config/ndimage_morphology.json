@@ -1,0 +1,1429 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_morphology_bridge.f90",
+  "module": "scifort_ndimage_morphology_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_morphology",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_MORPHOLOGY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "binary_closing": {
+      "symbol": "scifort_ndimage_morphology_binary_closing",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_mask",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_closing_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input binary image",
+        "y": "dilation followed by erosion",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "neighborhood radius-one connectivity",
+        "iterations": "dilation and erosion passes",
+        "border_value": "constant extension",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_iterations": "zero absent; one present",
+        "has_border_value": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_mask": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations",
+        "border_value": "has_border_value"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "mask": "has_mask",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "binary_dilation": {
+      "symbol": "scifort_ndimage_morphology_binary_dilation",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_mask",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_dilation_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "foreground pixels",
+        "y": "dilated foreground",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "maximum Manhattan offset",
+        "iterations": "number of dilations",
+        "border_value": "outside value",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_iterations": "zero absent; one present",
+        "has_border_value": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_mask": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations",
+        "border_value": "has_border_value"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "mask": "has_mask",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "binary_erosion": {
+      "symbol": "scifort_ndimage_morphology_binary_erosion",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_mask",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_erosion_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "foreground pixels",
+        "y": "eroded foreground",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "maximum Manhattan offset",
+        "iterations": "number of erosions",
+        "border_value": "outside value",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_iterations": "zero absent; one present",
+        "has_border_value": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_mask": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations",
+        "border_value": "has_border_value"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "mask": "has_mask",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "binary_fill_holes": {
+      "symbol": "scifort_ndimage_morphology_binary_fill_holes",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_fill_holes_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "binary image with possible internal holes",
+        "y": "internal holes filled",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "background connectivity",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "spatial dimensions defining cavities",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "axes": "has_axes"
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "binary_hit_or_miss": {
+      "symbol": "scifort_ndimage_morphology_binary_hit_or_miss",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure1",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure2",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin11",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin21",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure1": [
+          "n_structure1"
+        ],
+        "structure2": [
+          "n_structure2"
+        ],
+        "origin1": [
+          "n_origin11"
+        ],
+        "origin2": [
+          "n_origin21"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure1_shape": [
+          "rank_structure1"
+        ],
+        "structure2_shape": [
+          "rank_structure2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_hit_or_miss_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "binary image, ranks 1 through 15",
+        "y": "matches of required hits and misses",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "structure1": "foreground pattern",
+        "structure2": "background pattern",
+        "origin1": "foreground origin",
+        "origin2": "background origin, defaults to origin1",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure1_shape": "native extents in Fortran axis order",
+        "structure2_shape": "native extents in Fortran axis order",
+        "has_structure1": "zero absent; one present",
+        "has_structure2": "zero absent; one present",
+        "has_origin1": "zero absent; one present",
+        "has_origin2": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure1": [
+          "contiguous",
+          "target"
+        ],
+        "structure2": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "structure1": "has_structure1",
+        "structure2": "has_structure2",
+        "origin1": "has_origin1",
+        "origin2": "has_origin2"
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "binary_opening": {
+      "symbol": "scifort_ndimage_morphology_binary_opening",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_mask",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_opening_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "input binary image",
+        "y": "erosion followed by dilation",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "neighborhood radius-one connectivity",
+        "iterations": "erosion and dilation passes",
+        "border_value": "constant extension",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_iterations": "zero absent; one present",
+        "has_border_value": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_origin": "zero absent; one present",
+        "has_mask": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations",
+        "border_value": "has_border_value"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "origin": "has_origin",
+        "mask": "has_mask",
+        "axes": "has_axes"
+      },
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "binary_propagation": {
+      "symbol": "scifort_ndimage_morphology_binary_propagation",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_mask",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_mask",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native binary_propagation_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "foreground seeds",
+        "mask": "allowed propagation positions",
+        "y": "propagated foreground",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "neighbor connectivity",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "axes": "has_axes"
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "generate_binary_structure": {
+      "symbol": "scifort_ndimage_morphology_generate_binary_structure",
+      "dimensions": [
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native generate_binary_structure_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "connectivity": "number of coordinate axes allowed to differ",
+        "structure": "output with three samples in each dimension",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "logical_outputs": {
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      },
+      "output_error_status": 8
+    },
+    "iterate_structure": {
+      "symbol": "scifort_ndimage_morphology_iterate_structure",
+      "dimensions": [
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_expanded",
+          "minimum": 0
+        },
+        {
+          "name": "n_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "n_new_origin1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        },
+        {
+          "name": "rank_expanded",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "structure": [
+          "n_structure"
+        ],
+        "expanded": [
+          "n_expanded"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "new_origin": [
+          "n_new_origin1"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "expanded_shape": [
+          "rank_expanded"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native iterate_structure_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "structure": "original footprint, ranks 1 through 15",
+        "iterations": "iteration count, values below two copy the input",
+        "expanded": "iterated footprint",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "origin": "original origin per dimension",
+        "new_origin": "scaled output origin per dimension",
+        "structure_shape": "native extents in Fortran axis order",
+        "expanded_shape": "native extents in Fortran axis order",
+        "has_origin": "zero absent; one present",
+        "want_new_origin": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "expanded": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "origin": "has_origin"
+      },
+      "optional_outputs": {
+        "new_origin": "want_new_origin"
+      },
+      "output_error_status": 8,
+      "logical_outputs": {
+        "expanded": {
+          "false": 0,
+          "true": 1,
+          "publish_on_error": false
+        }
+      }
+    },
+    "label_logical": {
+      "symbol": "scifort_ndimage_morphology_label_logical",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native label_logical_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "Boolean source mask",
+        "y": "integer label array, zero for background",
+        "num_features": "distinct foreground components",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "1=faces, rank=full neighbors",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "selected one-based axes, all by default",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "axes": "has_axes"
+      }
+    },
+    "label_integer": {
+      "symbol": "scifort_ndimage_morphology_label_integer",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native label_integer_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "integer source image",
+        "y": "connected-component labels",
+        "num_features": "component count",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "1 to rank",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "one-based connectivity axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "axes": "has_axes"
+      }
+    },
+    "label_real": {
+      "symbol": "scifort_ndimage_morphology_label_real",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_structure",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        },
+        {
+          "name": "rank_structure",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native label_real_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "real source, nonzero is foreground",
+        "y": "connected-component labels",
+        "num_features": "component count",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "1 to rank",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "one-based connectivity axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "has_connectivity": "zero absent; one present",
+        "has_structure": "zero absent; one present",
+        "has_axes": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "optional_arrays": {
+        "structure": "has_structure",
+        "axes": "has_axes"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "n_structure": "caller buffer extent or native rank-vector length",
+    "n_origin1": "caller buffer extent or native rank-vector length",
+    "n_mask": "caller buffer extent or native rank-vector length",
+    "n_axes1": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length",
+    "rank_structure": "caller buffer extent or native rank-vector length",
+    "rank_mask": "caller buffer extent or native rank-vector length",
+    "n_structure1": "caller buffer extent or native rank-vector length",
+    "n_structure2": "caller buffer extent or native rank-vector length",
+    "n_origin11": "caller buffer extent or native rank-vector length",
+    "n_origin21": "caller buffer extent or native rank-vector length",
+    "rank_structure1": "caller buffer extent or native rank-vector length",
+    "rank_structure2": "caller buffer extent or native rank-vector length",
+    "n_expanded": "caller buffer extent or native rank-vector length",
+    "n_new_origin1": "caller buffer extent or native rank-vector length",
+    "rank_expanded": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_morphology_generated.f90",
+    "header": "include/scifort_generated_ndimage_morphology.h",
+    "coverage": "bindings/cabi_config/ndimage_morphology_coverage.json",
+    "shape_documentation": "docs/ndimage_morphology_shapes.md"
+  },
+  "omit_internal_implementations": [
+    "binary_closing",
+    "binary_dilation",
+    "binary_erosion",
+    "binary_fill_holes",
+    "binary_opening",
+    "binary_propagation",
+    "label_logical",
+    "label_integer",
+    "label_real"
+  ]
+}

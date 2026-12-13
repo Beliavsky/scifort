@@ -15721,6 +15721,40 @@ real tf2sos coefficient inputs only, NumPy real_if_close with tol=1000 removes
 small root-solver imaginary residue; complex coefficient inputs retain their
 imaginary parts. See docs/filter_design_c_api.md for capacities and differences.
 
+## Image-region, morphology, distance and watershed interfaces
+
+The five ndimage forwarding configurations and the Python image-region facade
+are original SciFort MIT integration over src/ndimage_measurements.f90,
+src/ndimage_morphology.f90, src/ndimage_distance.f90, src/ndimage_chamfer.f90 and
+src/ndimage_watershed.f90. Their existing numerical provenance and notices remain
+authoritative. No external implementation or numerical coefficients are imported.
+The project-independent generator emits all 33 explicit-shape forwarding
+procedures, C adapters/headers and raw Python methods, including independently
+ranked optional logical footprints, native allocated-result capacities and a
+reviewed real-vector reduction callback. Python owns indexing, label-selection,
+component-numbering and result-container conventions; kernels remain native.
+
+Native maintenance adds readable shape relationships, capacity conditions and
+recursion attributes to reviewed call chains. Morphology imports the existing
+scifort_kinds binary64 kind instead of repeating the identical kind expression.
+The one numerical correction removes a background-offset negation in
+binary_hit_or_miss_nd. Foreground/background offsets both follow their supplied
+pattern origins; the existing zero exterior is preserved. This independently
+derived correction uses the existing Boolean neighborhood kernel and is checked
+against the public pattern-placement specification:
+https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.ndimage.binary_hit_or_miss.html
+No SciPy implementation source is copied or translated. The new native
+test_ndimage_hit_or_miss regression fails with the old library and passes after
+the correction; its direct point-by-point pattern reference is original test code.
+
+Installed SciPy public APIs provide numerical references for shared behavior.
+Order-sensitive region callbacks are instead checked against the documented
+native C-order sample sequence; permutation-invariant callbacks are also compared
+with SciPy. Weighted directed distances use an independent dense all-pairs
+shortest-path check. Nearest-site ties are checked as attaining witnesses rather
+than requiring the same arbitrary site as SciPy. See docs/ndimage_c_api.md for
+buffer contracts, sentinels, native resource limits and compatibility differences.
+
 ## N-dimensional spline interfaces
 
 The spline_nd forwarding configurations, tensor-coordinate serializer and Python

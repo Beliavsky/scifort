@@ -35221,6 +35221,263 @@
           "n_y": 0
         }
       }
+    },
+    "ndimage_chamfer": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_chamfer.json"
+      ],
+      "defaults": {
+        "distance_transform_cdt": {
+          "want_feature_indices": 0
+        },
+        "distance_transform_weighted_cdt": {
+          "want_feature_indices": 0
+        }
+      },
+      "output_dimensions": {
+        "distance_transform_cdt": {
+          "n_y": 0,
+          "n_feature_indices1": 0,
+          "n_feature_indices2": 0
+        },
+        "distance_transform_weighted_cdt": {
+          "n_y": 0,
+          "n_feature_indices1": 0,
+          "n_feature_indices2": 0
+        }
+      },
+      "dimension_defaults": {
+        "distance_transform_cdt": {
+          "n_axis_weights1": 0
+        }
+      }
+    },
+    "ndimage_distance": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_distance.json"
+      ],
+      "defaults": {
+        "distance_transform_bf": {
+          "want_feature_indices": 0
+        },
+        "distance_transform_edt": {
+          "want_feature_indices": 0
+        }
+      },
+      "output_dimensions": {
+        "distance_transform_bf": {
+          "n_y": 0,
+          "n_feature_indices1": 0,
+          "n_feature_indices2": 0
+        },
+        "distance_transform_edt": {
+          "n_y": 0,
+          "n_feature_indices1": 0,
+          "n_feature_indices2": 0
+        }
+      },
+      "dimension_defaults": {
+        "distance_transform_bf": {
+          "n_sampling1": 0
+        },
+        "distance_transform_edt": {
+          "n_sampling1": 0
+        }
+      }
+    },
+    "ndimage_measurements": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_measurements.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "bounding_boxes": {
+          "n_lower1": 0,
+          "n_lower2": 0,
+          "n_upper1": 0,
+          "n_upper2": 0
+        },
+        "center_of_mass": {
+          "n_centers1": 0,
+          "n_centers2": 0
+        },
+        "count_labels": {
+          "n_counts1": 0
+        },
+        "extrema_labels": {
+          "n_minimums1": 0,
+          "n_maximums1": 0,
+          "n_min_positions1": 0,
+          "n_min_positions2": 0,
+          "n_max_positions1": 0,
+          "n_max_positions2": 0
+        },
+        "find_objects": {
+          "n_lower1": 0,
+          "n_lower2": 0,
+          "n_upper1": 0,
+          "n_upper2": 0
+        },
+        "histogram_labels": {
+          "n_histograms1": 0,
+          "n_histograms2": 0
+        },
+        "labeled_comprehension": {
+          "n_values1": 0
+        },
+        "maximum_labels": {
+          "n_values1": 0
+        },
+        "maximum_position": {
+          "n_positions1": 0,
+          "n_positions2": 0
+        },
+        "mean_labels": {
+          "n_values1": 0
+        },
+        "minimum_labels": {
+          "n_values1": 0
+        },
+        "minimum_position": {
+          "n_positions1": 0,
+          "n_positions2": 0
+        },
+        "standard_deviation_labels": {
+          "n_values1": 0
+        },
+        "sum_labels": {
+          "n_totals1": 0
+        },
+        "value_indices": {
+          "n_values1": 0,
+          "n_starts1": 0,
+          "n_coordinates1": 0,
+          "n_coordinates2": 0
+        },
+        "variance_labels": {
+          "n_values1": 0
+        }
+      }
+    },
+    "ndimage_morphology": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_morphology.json"
+      ],
+      "defaults": {
+        "iterate_structure": {
+          "want_new_origin": 0
+        }
+      },
+      "output_dimensions": {
+        "binary_closing": {
+          "n_y": 0
+        },
+        "binary_dilation": {
+          "n_y": 0
+        },
+        "binary_erosion": {
+          "n_y": 0
+        },
+        "binary_fill_holes": {
+          "n_y": 0
+        },
+        "binary_hit_or_miss": {
+          "n_y": 0
+        },
+        "binary_opening": {
+          "n_y": 0
+        },
+        "binary_propagation": {
+          "n_y": 0
+        },
+        "generate_binary_structure": {
+          "n_structure": 0
+        },
+        "iterate_structure": {
+          "n_expanded": 0,
+          "n_new_origin1": 0
+        },
+        "label_logical": {
+          "n_y": 0
+        },
+        "label_integer": {
+          "n_y": 0
+        },
+        "label_real": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "binary_closing": {
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_mask": 0,
+          "n_axes1": 0
+        },
+        "binary_dilation": {
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_mask": 0,
+          "n_axes1": 0
+        },
+        "binary_erosion": {
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_mask": 0,
+          "n_axes1": 0
+        },
+        "binary_fill_holes": {
+          "n_structure": 0,
+          "n_axes1": 0
+        },
+        "binary_hit_or_miss": {
+          "n_structure1": 0,
+          "n_structure2": 0,
+          "n_origin11": 0,
+          "n_origin21": 0
+        },
+        "binary_opening": {
+          "n_structure": 0,
+          "n_origin1": 0,
+          "n_mask": 0,
+          "n_axes1": 0
+        },
+        "binary_propagation": {
+          "n_structure": 0,
+          "n_axes1": 0
+        },
+        "iterate_structure": {
+          "n_origin1": 0
+        },
+        "label_logical": {
+          "n_structure": 0,
+          "n_axes1": 0
+        },
+        "label_integer": {
+          "n_structure": 0,
+          "n_axes1": 0
+        },
+        "label_real": {
+          "n_structure": 0,
+          "n_axes1": 0
+        }
+      }
+    },
+    "ndimage_watershed": {
+      "manifests": [
+        "bindings/cabi_config/ndimage_watershed.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "watershed_ift": {
+          "n_y": 0
+        }
+      },
+      "dimension_defaults": {
+        "watershed_ift": {
+          "n_structure": 0
+        }
+      }
     }
   },
   "reduction_facades": {

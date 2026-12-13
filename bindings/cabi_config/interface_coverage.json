@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4116,
+    "array_adapters": 4149,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5424,
-    "python": 5308,
+    "exports": 5457,
+    "python": 5341,
     "scalar": 1192
   },
   "procedures": [
@@ -23632,6 +23632,204 @@
       "python": "ncx2.sf",
       "scalar": "scifort_ncx2_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_ndimage_chamfer_distance_transform_cdt",
+      "module": "scifort_ndimage_chamfer_bridge",
+      "procedure": "distance_transform_cdt",
+      "python": "ndimage_chamfer.distance_transform_cdt"
+    },
+    {
+      "array_adapter": "scifort_ndimage_chamfer_distance_transform_weighted_cdt",
+      "module": "scifort_ndimage_chamfer_bridge",
+      "procedure": "distance_transform_weighted_cdt",
+      "python": "ndimage_chamfer.distance_transform_weighted_cdt"
+    },
+    {
+      "array_adapter": "scifort_ndimage_distance_distance_transform_bf",
+      "module": "scifort_ndimage_distance_bridge",
+      "procedure": "distance_transform_bf",
+      "python": "ndimage_distance.distance_transform_bf"
+    },
+    {
+      "array_adapter": "scifort_ndimage_distance_distance_transform_edt",
+      "module": "scifort_ndimage_distance_bridge",
+      "procedure": "distance_transform_edt",
+      "python": "ndimage_distance.distance_transform_edt"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_bounding_boxes",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "bounding_boxes",
+      "python": "ndimage_measurements.bounding_boxes"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_center_of_mass",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "center_of_mass",
+      "python": "ndimage_measurements.center_of_mass"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_count_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "count_labels",
+      "python": "ndimage_measurements.count_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_extrema_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "extrema_labels",
+      "python": "ndimage_measurements.extrema_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_find_objects",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "find_objects",
+      "python": "ndimage_measurements.find_objects"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_histogram_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "histogram_labels",
+      "python": "ndimage_measurements.histogram_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_labeled_comprehension",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "labeled_comprehension",
+      "python": "ndimage_measurements.labeled_comprehension"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_maximum_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "maximum_labels",
+      "python": "ndimage_measurements.maximum_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_maximum_position",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "maximum_position",
+      "python": "ndimage_measurements.maximum_position"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_mean_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "mean_labels",
+      "python": "ndimage_measurements.mean_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_minimum_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "minimum_labels",
+      "python": "ndimage_measurements.minimum_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_minimum_position",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "minimum_position",
+      "python": "ndimage_measurements.minimum_position"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_standard_deviation_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "standard_deviation_labels",
+      "python": "ndimage_measurements.standard_deviation_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_sum_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "sum_labels",
+      "python": "ndimage_measurements.sum_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_value_indices",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "value_indices",
+      "python": "ndimage_measurements.value_indices"
+    },
+    {
+      "array_adapter": "scifort_ndimage_measurements_variance_labels",
+      "module": "scifort_ndimage_measurements_bridge",
+      "procedure": "variance_labels",
+      "python": "ndimage_measurements.variance_labels"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_closing",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_closing",
+      "python": "ndimage_morphology.binary_closing"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_dilation",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_dilation",
+      "python": "ndimage_morphology.binary_dilation"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_erosion",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_erosion",
+      "python": "ndimage_morphology.binary_erosion"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_fill_holes",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_fill_holes",
+      "python": "ndimage_morphology.binary_fill_holes"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_hit_or_miss",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_hit_or_miss",
+      "python": "ndimage_morphology.binary_hit_or_miss"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_opening",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_opening",
+      "python": "ndimage_morphology.binary_opening"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_binary_propagation",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "binary_propagation",
+      "python": "ndimage_morphology.binary_propagation"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_generate_binary_structure",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "generate_binary_structure",
+      "python": "ndimage_morphology.generate_binary_structure"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_iterate_structure",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "iterate_structure",
+      "python": "ndimage_morphology.iterate_structure"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_label_integer",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "label_integer",
+      "python": "ndimage_morphology.label_integer"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_label_logical",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "label_logical",
+      "python": "ndimage_morphology.label_logical"
+    },
+    {
+      "array_adapter": "scifort_ndimage_morphology_label_real",
+      "module": "scifort_ndimage_morphology_bridge",
+      "procedure": "label_real",
+      "python": "ndimage_morphology.label_real"
+    },
+    {
+      "array_adapter": "scifort_ndimage_watershed_watershed_ift",
+      "module": "scifort_ndimage_watershed_bridge",
+      "procedure": "watershed_ift",
+      "python": "ndimage_watershed.watershed_ift"
     },
     {
       "bulk": "scifort_negative_binomial_cdf_vec_f64",

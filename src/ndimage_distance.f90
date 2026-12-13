@@ -12,9 +12,11 @@ module scifort_ndimage_distance
     public :: distance_transform_edt_nd, distance_transform_bf_nd
     real(dp), parameter :: no_site=huge(1.0_dp)/32.0_dp
 contains
-    subroutine pack_binary(x,flat)
-        logical, intent(in) :: x(..) !! input mask
-        logical, allocatable, intent(out) :: flat(:) !! flattened mask
+    recursive subroutine pack_binary(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); input mask
+        logical, allocatable, intent(out) :: flat(:) !! shape (n); flattened mask
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -51,9 +53,11 @@ contains
         end select
     end subroutine pack_binary
 
-    subroutine scatter_distances(flat,y)
-        real(dp), intent(in) :: flat(:) !! flattened distance array
-        real(dp), intent(out) :: y(..) !! real image with original shape
+    recursive subroutine scatter_distances(flat,y)
+        !! d=rank(y) is in 1..15; s_j=size(y,j) may be zero.
+        !! n=size(y)=product(s_j); the packed input has exactly n entries.
+        real(dp), intent(in) :: flat(:) !! shape (n); flattened distance array
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); real image with original shape
         select rank(y)
         rank(1)
             y=reshape(flat,shape(y))
@@ -89,11 +93,14 @@ contains
         end select
     end subroutine scatter_distances
 
-    subroutine squared_distance_line(f,spacing2,g,winner)
-        real(dp), intent(in) :: f(:) !! squared distances along a grid line
+    recursive subroutine squared_distance_line(f,spacing2,g,winner)
+        !! n=size(f)>=0; size(g)=n; an available winner buffer has nw>=n entries.
+        !! Only the first n winner entries are defined; zero denotes no winning site.
+        real(dp), intent(in) :: f(:) !! shape (n); squared distances along a grid line
         real(dp), intent(in) :: spacing2 !! squared physical spacing
-        real(dp), intent(out) :: g(:) !! minimum squared distance
-        integer, optional, intent(out) :: winner(:) !! one-based minimizing site in this line
+        real(dp), intent(out) :: g(:) !! shape (n); minimum squared distance
+        integer, optional, intent(out) :: winner(:) !! shape (nw); one-based minimizing site in
+        !! this line
         integer, allocatable :: sites(:)
         real(dp), allocatable :: cross(:)
         integer :: q,k,current,j,n
@@ -143,12 +150,18 @@ contains
         end do
     end subroutine squared_distance_line
 
-    subroutine distance_transform_edt_nd(x,y,status,sampling,feature_indices)
-        logical, intent(in) :: x(..) !! foreground (nonzero) pixels, ranks 1..15
-        real(dp), intent(out) :: y(..) !! distance to nearest zero-valued pixel
+    recursive subroutine distance_transform_edt_nd(x,y,status,sampling,feature_indices)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! Optional per-axis values have d entries; optional sites have d rows and n columns.
+        !! Nearest-site coordinates are one-based; native sentinels and resource limits apply.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); foreground (nonzero) pixels, ranks 1..15
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); distance to nearest zero-valued pixel
         integer, optional, intent(out) :: status !! zero on success, one on invalid input
-        real(dp), optional, intent(in) :: sampling(:) !! physical pixel sizes along each axis
-        integer, optional, intent(out) :: feature_indices(:,:) !! (rank, total size), one-based nearest background
+        real(dp), optional, intent(in) :: sampling(:) !! shape (d); physical pixel sizes along each
+        !! axis
+        integer, optional, intent(out) :: feature_indices(:,:) !! shape (d,n); (rank, total size),
+        !! one-based nearest background
         integer :: dims(rank(x)),n,d,i
         integer(int64) :: stride,outer,block,o,j,pos,rem
         real(dp), allocatable :: spacing(:),distance2(:),f(:),g(:),result(:)
@@ -260,13 +273,21 @@ contains
     end subroutine distance_transform_edt_nd
     ! Deliberately direct N x B search, useful as an independent check of the
     ! faster separable and chamfer transforms (N pixels, B background sites).
-    subroutine distance_transform_bf_nd(x,y,status,metric,sampling,feature_indices)
-        logical, intent(in) :: x(..) !! foreground (true) / background (false), ranks 1..15
-        real(dp), intent(out) :: y(..) !! distances, including integer-valued L1/L-infinity metrics
+    recursive subroutine distance_transform_bf_nd(x,y,status,metric,sampling,feature_indices)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! Optional per-axis values have d entries; optional sites have d rows and n columns.
+        !! Nearest-site coordinates are one-based; native sentinels and resource limits apply.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); foreground (true) / background (false),
+        !! ranks 1..15
+        real(dp), intent(out) :: y(..) !! shape (s1,...,sd); distances, including integer-valued
+        !! L1/L-infinity metrics
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 excessive work
-        character(len=*), optional, intent(in) :: metric !! euclidean, taxicab, chessboard (aliases allowed)
-        real(dp), optional, intent(in) :: sampling(:) !! Euclidean sampling per dimension
-        integer, optional, intent(out) :: feature_indices(:,:) !! one-based nearest site (rank, size(x))
+        character(len=*), optional, intent(in) :: metric !! euclidean, taxicab, chessboard (aliases
+        !! allowed)
+        real(dp), optional, intent(in) :: sampling(:) !! shape (d); Euclidean sampling per dimension
+        integer, optional, intent(out) :: feature_indices(:,:) !! shape (d,n); one-based nearest
+        !! site (rank, size(x))
         integer(int64), parameter :: max_pairs=30000000_int64
         integer(int64), parameter :: max_uint32=4294967295_int64
         real(dp), allocatable :: distances(:),spacing(:)

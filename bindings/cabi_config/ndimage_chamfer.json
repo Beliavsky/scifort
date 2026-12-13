@@ -1,0 +1,225 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_chamfer_bridge.f90",
+  "module": "scifort_ndimage_chamfer_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_chamfer",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_CHAMFER_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "distance_transform_cdt": {
+      "symbol": "scifort_ndimage_chamfer_distance_transform_cdt",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices2",
+          "minimum": 0
+        },
+        {
+          "name": "n_axis_weights1",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "axis_weights": [
+          "n_axis_weights1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native distance_transform_cdt_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "true at foreground pixels; ranks 1..15",
+        "y": "city-block or chessboard distance to background",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "metric": "taxicab, cityblock, or chessboard",
+        "feature_indices": "one-based (rank, total size) sites",
+        "axis_weights": "positive weighted taxicab costs per axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_metric": "zero absent; one present",
+        "has_axis_weights": "zero absent; one present",
+        "want_feature_indices": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "metric": "has_metric"
+      },
+      "optional_arrays": {
+        "axis_weights": "has_axis_weights"
+      },
+      "optional_outputs": {
+        "feature_indices": "want_feature_indices"
+      },
+      "output_error_status": 8,
+      "character_inputs": {
+        "metric": {
+          "taxicab": 0,
+          "cityblock": 1,
+          "manhattan": 2,
+          "chessboard": 3
+        }
+      }
+    },
+    "distance_transform_weighted_cdt": {
+      "symbol": "scifort_ndimage_chamfer_distance_transform_weighted_cdt",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_weights",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native distance_transform_weighted_cdt_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "foreground mask, ranks 1 through 15",
+        "weights": "nonnegative 3-by-...-by-3 step costs",
+        "y": "exact shortest weighted distances to background",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "feature_indices": "(rank,size), one-based sites",
+        "x_shape": "native extents in Fortran axis order",
+        "weights_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "want_feature_indices": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "weights": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_outputs": {
+        "feature_indices": "want_feature_indices"
+      },
+      "output_error_status": 8
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "n_feature_indices1": "caller buffer extent or native rank-vector length",
+    "n_feature_indices2": "caller buffer extent or native rank-vector length",
+    "n_axis_weights1": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length",
+    "n_weights": "caller buffer extent or native rank-vector length",
+    "rank_weights": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_chamfer_generated.f90",
+    "header": "include/scifort_generated_ndimage_chamfer.h",
+    "coverage": "bindings/cabi_config/ndimage_chamfer_coverage.json",
+    "shape_documentation": "docs/ndimage_chamfer_shapes.md"
+  }
+}

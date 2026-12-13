@@ -10,9 +10,12 @@ module scifort_ndimage_chamfer
     public :: distance_transform_cdt_nd, distance_transform_weighted_cdt_nd
     integer, parameter :: inf_distance=huge(1)/8
 contains
-    subroutine pack_mask(x,flat)
-        logical, intent(in) :: x(..) !! logical foreground mask, rank 1 through 15
-        logical, allocatable, intent(out) :: flat(:) !! Fortran-order flattened mask
+    recursive subroutine pack_mask(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); logical foreground mask, rank 1 through
+        !! 15
+        logical, allocatable, intent(out) :: flat(:) !! shape (n); Fortran-order flattened mask
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -49,9 +52,11 @@ contains
         end select
     end subroutine pack_mask
 
-    subroutine scatter_integer(flat,y)
-        integer, intent(in) :: flat(:) !! packed integer distances
-        integer, intent(out) :: y(..) !! output with shape of mask
+    recursive subroutine scatter_integer(flat,y)
+        !! d=rank(y) is in 1..15; s_j=size(y,j) may be zero.
+        !! n=size(y)=product(s_j); the packed input has exactly n entries.
+        integer, intent(in) :: flat(:) !! shape (n); packed integer distances
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); output with shape of mask
         select rank(y)
         rank(1)
             y=reshape(flat,shape(y))
@@ -87,10 +92,12 @@ contains
         end select
     end subroutine scatter_integer
 
-    subroutine taxicab_line(f,g,winner,step)
-        integer, intent(in) :: f(:) !! initial distance to a background site
-        integer, intent(out) :: g(:) !! one-axis L1 distances
-        integer, intent(out) :: winner(:) !! original position of best site
+    recursive subroutine taxicab_line(f,g,winner,step)
+        !! n=size(f)>=0; size(g)=n; an available winner buffer has nw>=n entries.
+        !! Only the first n winner entries are defined; zero denotes no winning site.
+        integer, intent(in) :: f(:) !! shape (n); initial distance to a background site
+        integer, intent(out) :: g(:) !! shape (n); one-axis L1 distances
+        integer, intent(out) :: winner(:) !! shape (nw); original position of best site
         integer, intent(in) :: step !! strictly positive axis step cost
         integer :: i,n
         n=size(f)
@@ -115,9 +122,13 @@ contains
         end do
     end subroutine taxicab_line
 
-    pure subroutine better_node(a,ia,b,ib,v,iv)
-        integer, intent(in) :: a,ia,b,ib !! pair of minimum costs and source indices
-        integer, intent(out) :: v,iv !! least cost; lowest index on a tie
+    recursive pure subroutine better_node(a,ia,b,ib,v,iv)
+        integer, intent(in) :: a !! pair of minimum costs and source indices
+        integer, intent(in) :: ia !! pair of minimum costs and source indices
+        integer, intent(in) :: b !! pair of minimum costs and source indices
+        integer, intent(in) :: ib !! pair of minimum costs and source indices
+        integer, intent(out) :: v !! least cost; lowest index on a tie
+        integer, intent(out) :: iv !! least cost; lowest index on a tie
         if (a<b .or. (a==b .and. ia<=ib)) then
             v=a
             iv=ia
@@ -127,10 +138,16 @@ contains
         end if
     end subroutine better_node
 
-    subroutine range_min(tree,site,base,lo,hi,v,source)
-        integer, intent(in) :: tree(:),site(:) !! binary minimum segment tree
-        integer, intent(in) :: base,lo,hi !! one-based inclusive query range
-        integer, intent(out) :: v,source !! cost and winning source position
+    recursive subroutine range_min(tree,site,base,lo,hi,v,source)
+        !! base>=1 is the first leaf of a complete binary segment tree.
+        !! nt=size(tree)>=2*base-1 and ns=size(site)>=2*base-1; 1<=lo<=hi<=base.
+        integer, intent(in) :: tree(:) !! shape (nt); segment minimum costs
+        integer, intent(in) :: site(:) !! shape (ns); winning sites paired with segment nodes
+        integer, intent(in) :: base !! one-based inclusive query range
+        integer, intent(in) :: lo !! one-based inclusive query range
+        integer, intent(in) :: hi !! one-based inclusive query range
+        integer, intent(out) :: v !! cost and winning source position
+        integer, intent(out) :: source !! cost and winning source position
         integer :: l,r,z,iz
         v=inf_distance
         source=huge(1)
@@ -155,10 +172,12 @@ contains
         if (v==inf_distance) source=0
     end subroutine range_min
 
-    subroutine chessboard_line(f,g,winner)
-        integer, intent(in) :: f(:) !! prior L-infinity distances in other axes
-        integer, intent(out) :: g(:) !! transformed L-infinity distances
-        integer, intent(out) :: winner(:) !! winning coordinate along the axis
+    recursive subroutine chessboard_line(f,g,winner)
+        !! n=size(f)>=0; size(g)=n; an available winner buffer has nw>=n entries.
+        !! Only the first n winner entries are defined; zero denotes no winning site.
+        integer, intent(in) :: f(:) !! shape (n); prior L-infinity distances in other axes
+        integer, intent(out) :: g(:) !! shape (n); transformed L-infinity distances
+        integer, intent(out) :: winner(:) !! shape (nw); winning coordinate along the axis
         integer, allocatable :: tree(:),site(:)
         integer :: base,n,i,level,v,ix,low,high,mid,maxfinite,z,iz
 
@@ -204,9 +223,12 @@ contains
         end do
     end subroutine chessboard_line
 
-    subroutine pack_weight_stencil(x,flat)
-        integer, intent(in) :: x(..) !! N-dimensional 3-wide nonnegative cost stencil
-        integer, allocatable, intent(out) :: flat(:) !! Fortran-order stencil weights
+    recursive subroutine pack_weight_stencil(x,flat)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        integer, intent(in) :: x(..) !! shape (s1,...,sd); N-dimensional 3-wide nonnegative cost
+        !! stencil
+        integer, allocatable, intent(out) :: flat(:) !! shape (n); Fortran-order stencil weights
         select rank(x)
         rank(1)
             flat=reshape(x,[size(x)])
@@ -243,10 +265,12 @@ contains
         end select
     end subroutine pack_weight_stencil
 
-    pure logical function heap_precedes(a,b,dist,source) result(before)
-        integer, intent(in) :: a,b !! packed linear pixel IDs
-        integer(int64), intent(in) :: dist(:) !! shortest path distances
-        integer, intent(in) :: source(:) !! winning background sites
+    recursive pure logical function heap_precedes(a,b,dist,source) result(before)
+        !! ndist=size(dist) and nsource=size(source); 1<=a,b<=min(ndist,nsource).
+        integer, intent(in) :: a !! packed linear pixel IDs
+        integer, intent(in) :: b !! packed linear pixel IDs
+        integer(int64), intent(in) :: dist(:) !! shape (ndist); shortest path distances
+        integer, intent(in) :: source(:) !! shape (nsource); winning background sites
         before=dist(a)<dist(b)
         if (dist(a)==dist(b)) then
             before=source(a)<source(b)
@@ -254,11 +278,19 @@ contains
         end if
     end function heap_precedes
 
-    subroutine heap_decrease(node,heap,locations,used,dist,source)
+    recursive subroutine heap_decrease(node,heap,locations,used,dist,source)
+        !! h=size(heap); n=size(locations); ndist=size(dist)>=n; nsource=size(source)>=n.
+        !! Active heap IDs lie in 1..n and locations is their inverse position map; zero means
+        !! absent.
+        !! 1<=node<=n; 0<=used<=h; a new node requires used<h.
         integer, intent(in) :: node !! inserted/decreased node
-        integer, intent(inout) :: heap(:),locations(:),used !! binary min-heap
-        integer(int64), intent(in) :: dist(:) !! priority distances
-        integer, intent(in) :: source(:) !! priority tie-break sources
+        integer, intent(inout) :: heap(:) !! shape (h); active heap node IDs in the first used
+        !! entries
+        integer, intent(inout) :: locations(:) !! shape (n); node-to-heap-position map; zero
+        !! denotes absent
+        integer, intent(inout) :: used !! active heap entry count, updated by the operation
+        integer(int64), intent(in) :: dist(:) !! shape (ndist); distance priorities for packed nodes
+        integer, intent(in) :: source(:) !! shape (nsource); winning source IDs used to break ties
         integer :: i,parent,other
 
         i=locations(node)
@@ -278,11 +310,19 @@ contains
         locations(node)=i
     end subroutine heap_decrease
 
-    subroutine heap_pop(node,heap,locations,used,dist,source)
+    recursive subroutine heap_pop(node,heap,locations,used,dist,source)
+        !! h=size(heap); n=size(locations); ndist=size(dist)>=n; nsource=size(source)>=n.
+        !! Active heap IDs lie in 1..n and locations is their inverse position map; zero means
+        !! absent.
+        !! 1<=used<=h; removal returns a node in 1..n and decrements used.
         integer, intent(out) :: node !! removed lowest-priority pixel
-        integer, intent(inout) :: heap(:),locations(:),used !! binary heap
-        integer(int64), intent(in) :: dist(:) !! distances
-        integer, intent(in) :: source(:) !! winning source IDs
+        integer, intent(inout) :: heap(:) !! shape (h); active heap node IDs in the first used
+        !! entries
+        integer, intent(inout) :: locations(:) !! shape (n); node-to-heap-position map; zero
+        !! denotes absent
+        integer, intent(inout) :: used !! active heap entry count, updated by the operation
+        integer(int64), intent(in) :: dist(:) !! shape (ndist); distance priorities for packed nodes
+        integer, intent(in) :: source(:) !! shape (nsource); winning source IDs used to break ties
         integer :: last,i,left,child
 
         node=heap(1)
@@ -311,12 +351,18 @@ contains
     ! Stencil coordinate (2,...,2)+offset stores the positive cost of moving
     ! from a pixel to its neighbor at +offset; zero forbids that move.
     ! Unlike SciPy's binary custom chamfer mask, weights are actual integer costs.
-    subroutine distance_transform_weighted_cdt_nd(x,weights,y,status,feature_indices)
-        logical, intent(in) :: x(..) !! foreground mask, ranks 1 through 15
-        integer, intent(in) :: weights(..) !! nonnegative 3-by-...-by-3 step costs
-        integer, intent(out) :: y(..) !! exact shortest weighted distances to background
+    recursive subroutine distance_transform_weighted_cdt_nd(x,weights,y,status,feature_indices)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! Optional per-axis values have d entries; optional sites have d rows and n columns.
+        !! Nearest-site coordinates are one-based; native sentinels and resource limits apply.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); foreground mask, ranks 1 through 15
+        integer, intent(in) :: weights(..) !! shape (3,...,3); nonnegative 3-by-...-by-3 step costs
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); exact shortest weighted distances to
+        !! background
         integer, optional, intent(out) :: status !! 0 success, 1 bad input, 2 cost limit
-        integer, optional, intent(out) :: feature_indices(:,:) !! (rank,size), one-based sites
+        integer, optional, intent(out) :: feature_indices(:,:) !! shape (d,n); (rank,size),
+        !! one-based sites
         integer, allocatable :: w(:),steps(:),moves(:,:),heap(:),locations(:)
         integer, allocatable :: source(:),out(:)
         integer(int64), allocatable :: dist(:),strides(:),step_linear(:)
@@ -438,13 +484,20 @@ contains
         if (present(status)) status=0
     end subroutine distance_transform_weighted_cdt_nd
 
-    subroutine distance_transform_cdt_nd(x,y,status,metric,feature_indices,axis_weights)
-        logical, intent(in) :: x(..) !! true at foreground pixels; ranks 1..15
-        integer, intent(out) :: y(..) !! city-block or chessboard distance to background
+    recursive subroutine distance_transform_cdt_nd(x,y,status,metric,feature_indices,axis_weights)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! Optional per-axis values have d entries; optional sites have d rows and n columns.
+        !! Nearest-site coordinates are one-based; native sentinels and resource limits apply.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); true at foreground pixels; ranks 1..15
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); city-block or chessboard distance to
+        !! background
         integer, optional, intent(out) :: status !! 0 success, 1 invalid input, 2 size limit
         character(len=*), optional, intent(in) :: metric !! taxicab, cityblock, or chessboard
-        integer, optional, intent(out) :: feature_indices(:,:) !! one-based (rank,total size) sites
-        integer, optional, intent(in) :: axis_weights(:) !! positive weighted taxicab costs per axis
+        integer, optional, intent(out) :: feature_indices(:,:) !! shape (d,n); one-based (rank,
+        !! total size) sites
+        integer, optional, intent(in) :: axis_weights(:) !! shape (d); positive weighted taxicab
+        !! costs per axis
         integer :: dims(rank(x)),costs(rank(x)),n,d,i,nd
         integer(int64) :: stride,outer,block,o,j,pos,rem
         logical, allocatable :: flat(:)

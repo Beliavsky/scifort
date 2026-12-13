@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage_watershed.f90",
+  "native_module": "scifort_ndimage_watershed",
+  "module": "scifort_ndimage_watershed_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "watershed_ift",
+      "target": "watershed_ift_nd",
+      "description": "Forward native watershed_ift_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "markers": [
+          "n_markers"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "markers_shape": [
+          "rank_markers"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "nonnegative intensity image, values 0..65535",
+        "markers": "nonzero seeds; negative labels are background",
+        "y": "propagated integer labels",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "structure": "neighborhood shape (3, ...,3)",
+        "legacy_linear_bounds": "reproduce SciPy 1.17 edge wrap",
+        "x_shape": "native extents in Fortran axis order",
+        "markers_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "markers": "markers_shape",
+          "y": "y_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure"
+        ]
+      },
+      "logical_array_inputs": {
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_watershed_bridge.f90"
+}

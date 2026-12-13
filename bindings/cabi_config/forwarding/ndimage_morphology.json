@@ -1,0 +1,885 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage_morphology.f90",
+  "native_module": "scifort_ndimage_morphology",
+  "module": "scifort_ndimage_morphology_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "binary_closing",
+      "target": "binary_closing_nd",
+      "description": "Forward native binary_closing_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "argument_docs": {
+        "x": "input binary image",
+        "y": "dilation followed by erosion",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "neighborhood radius-one connectivity",
+        "iterations": "dilation and erosion passes",
+        "border_value": "constant extension",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure",
+          "mask"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "binary_dilation",
+      "target": "binary_dilation_nd",
+      "description": "Forward native binary_dilation_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "argument_docs": {
+        "x": "foreground pixels",
+        "y": "dilated foreground",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "maximum Manhattan offset",
+        "iterations": "number of dilations",
+        "border_value": "outside value",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure",
+          "mask"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "binary_erosion",
+      "target": "binary_erosion_nd",
+      "description": "Forward native binary_erosion_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "argument_docs": {
+        "x": "foreground pixels",
+        "y": "eroded foreground",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "maximum Manhattan offset",
+        "iterations": "number of erosions",
+        "border_value": "outside value",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure",
+          "mask"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "binary_fill_holes",
+      "target": "binary_fill_holes_nd",
+      "description": "Forward native binary_fill_holes_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "binary image with possible internal holes",
+        "y": "internal holes filled",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "background connectivity",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "spatial dimensions defining cavities",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "binary_hit_or_miss",
+      "target": "binary_hit_or_miss_nd",
+      "description": "Forward native binary_hit_or_miss_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure1": [
+          "n_structure1"
+        ],
+        "structure2": [
+          "n_structure2"
+        ],
+        "origin1": [
+          "n_origin11"
+        ],
+        "origin2": [
+          "n_origin21"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure1_shape": [
+          "rank_structure1"
+        ],
+        "structure2_shape": [
+          "rank_structure2"
+        ]
+      },
+      "argument_docs": {
+        "x": "binary image, ranks 1 through 15",
+        "y": "matches of required hits and misses",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "structure1": "foreground pattern",
+        "structure2": "background pattern",
+        "origin1": "foreground origin",
+        "origin2": "background origin, defaults to origin1",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure1_shape": "native extents in Fortran axis order",
+        "structure2_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure1": "structure1_shape",
+          "structure2": "structure2_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure1",
+          "structure2"
+        ]
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure1": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure2": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "binary_opening",
+      "target": "binary_opening_nd",
+      "description": "Forward native binary_opening_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ]
+      },
+      "argument_docs": {
+        "x": "input binary image",
+        "y": "erosion followed by dilation",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "neighborhood radius-one connectivity",
+        "iterations": "erosion and dilation passes",
+        "border_value": "constant extension",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "origin": "per-axis displacement",
+        "mask": "only locations allowed to change",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape",
+          "mask": "mask_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure",
+          "mask"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "binary_propagation",
+      "target": "binary_propagation_nd",
+      "description": "Forward native binary_propagation_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "foreground seeds",
+        "mask": "allowed propagation positions",
+        "y": "propagated foreground",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "neighbor connectivity",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "selected one-based image axes",
+        "x_shape": "native extents in Fortran axis order",
+        "mask_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "mask": "mask_shape",
+          "y": "y_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "generate_binary_structure",
+      "target": "generate_binary_structure_nd",
+      "description": "Forward native generate_binary_structure_nd.",
+      "shapes": {
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "connectivity": "number of coordinate axes allowed to differ",
+        "structure": "output with three samples in each dimension",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      }
+    },
+    {
+      "name": "iterate_structure",
+      "target": "iterate_structure_nd",
+      "description": "Forward native iterate_structure_nd.",
+      "shapes": {
+        "structure": [
+          "n_structure"
+        ],
+        "expanded": [
+          "n_expanded"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "new_origin": [
+          "n_new_origin1"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "expanded_shape": [
+          "rank_expanded"
+        ]
+      },
+      "argument_docs": {
+        "structure": "original footprint, ranks 1 through 15",
+        "iterations": "iteration count, values below two copy the input",
+        "expanded": "iterated footprint",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "origin": "original origin per dimension",
+        "new_origin": "scaled output origin per dimension",
+        "structure_shape": "native extents in Fortran axis order",
+        "expanded_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "structure": "structure_shape",
+          "expanded": "expanded_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "logical_array_inputs": {
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "label_logical",
+      "target": "label_nd",
+      "description": "Forward native label_logical_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "Boolean source mask",
+        "y": "integer label array, zero for background",
+        "num_features": "distinct foreground components",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "1=faces, rank=full neighbors",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "selected one-based axes, all by default",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "specific": "label_logical_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "label_integer",
+      "target": "label_nd",
+      "description": "Forward native label_integer_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "integer source image",
+        "y": "connected-component labels",
+        "num_features": "component count",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "1 to rank",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "one-based connectivity axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "specific": "label_integer_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "label_real",
+      "target": "label_nd",
+      "description": "Forward native label_real_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "axes": [
+          "n_axes1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "argument_docs": {
+        "x": "real source, nonzero is foreground",
+        "y": "connected-component labels",
+        "num_features": "component count",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "connectivity": "1 to rank",
+        "structure": "compact footprint over selected axes in ascending image-axis order",
+        "axes": "one-based connectivity axes",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "structure_shape": "native extents in Fortran axis order"
+      },
+      "specific": "label_real_nd",
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape",
+          "structure": "structure_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15,
+        "optional_arrays": [
+          "structure"
+        ],
+        "independent_arrays": {
+          "structure": {
+            "minimum_rank": 1,
+            "maximum_rank": 15
+          }
+        }
+      },
+      "logical_array_inputs": {
+        "structure": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_morphology_bridge.f90"
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "source": "src/ndimage_chamfer.f90",
+  "native_module": "scifort_ndimage_chamfer",
+  "module": "scifort_ndimage_chamfer_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "distance_transform_cdt",
+      "target": "distance_transform_cdt_nd",
+      "description": "Forward native distance_transform_cdt_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "axis_weights": [
+          "n_axis_weights1"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "true at foreground pixels; ranks 1..15",
+        "y": "city-block or chessboard distance to background",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "metric": "taxicab, cityblock, or chessboard",
+        "feature_indices": "one-based (rank, total size) sites",
+        "axis_weights": "positive weighted taxicab costs per axis",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "distance_transform_weighted_cdt",
+      "target": "distance_transform_weighted_cdt_nd",
+      "description": "Forward native distance_transform_weighted_cdt_nd.",
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "weights_shape": [
+          "rank_weights"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "argument_docs": {
+        "x": "foreground mask, ranks 1 through 15",
+        "weights": "nonnegative 3-by-...-by-3 step costs",
+        "y": "exact shortest weighted distances to background",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "feature_indices": "(rank,size), one-based sites",
+        "x_shape": "native extents in Fortran axis order",
+        "weights_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "x": "x_shape",
+          "weights": "weights_shape",
+          "y": "y_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 15
+      },
+      "logical_array_inputs": {
+        "x": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/ndimage_chamfer_bridge.f90"
+}

@@ -1,0 +1,1855 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "mask_shape",
+        "x",
+        "y",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_iterations",
+        "iterations",
+        "has_border_value",
+        "border_value",
+        "has_structure",
+        "structure",
+        "has_origin",
+        "origin",
+        "has_mask",
+        "mask",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_origin1",
+        "n_mask",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure",
+        "rank_mask"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_mask": 0,
+        "n_origin1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_mask": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "mask": "has_mask",
+        "origin": "has_origin",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "border_value": "has_border_value",
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations"
+      },
+      "output_error_status": 8,
+      "procedure": "binary_closing",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_mask": {
+            "argument": "mask_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_mask": 0,
+          "n_origin1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_mask": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_closing"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "mask_shape",
+        "x",
+        "y",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_iterations",
+        "iterations",
+        "has_border_value",
+        "border_value",
+        "has_structure",
+        "structure",
+        "has_origin",
+        "origin",
+        "has_mask",
+        "mask",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_origin1",
+        "n_mask",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure",
+        "rank_mask"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_mask": 0,
+        "n_origin1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_mask": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "mask": "has_mask",
+        "origin": "has_origin",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "border_value": "has_border_value",
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations"
+      },
+      "output_error_status": 8,
+      "procedure": "binary_dilation",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_mask": {
+            "argument": "mask_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_mask": 0,
+          "n_origin1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_mask": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_dilation"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "mask_shape",
+        "x",
+        "y",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_iterations",
+        "iterations",
+        "has_border_value",
+        "border_value",
+        "has_structure",
+        "structure",
+        "has_origin",
+        "origin",
+        "has_mask",
+        "mask",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_origin1",
+        "n_mask",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure",
+        "rank_mask"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_mask": 0,
+        "n_origin1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_mask": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "mask": "has_mask",
+        "origin": "has_origin",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "border_value": "has_border_value",
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations"
+      },
+      "output_error_status": 8,
+      "procedure": "binary_erosion",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_mask": {
+            "argument": "mask_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_mask": 0,
+          "n_origin1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_mask": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_erosion"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "x",
+        "y",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_structure",
+        "structure",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "output_error_status": 8,
+      "procedure": "binary_fill_holes",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_fill_holes"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure1_shape",
+        "structure2_shape",
+        "x",
+        "y",
+        "status",
+        "has_structure1",
+        "structure1",
+        "has_structure2",
+        "structure2",
+        "has_origin1",
+        "origin1",
+        "has_origin2",
+        "origin2"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure1",
+        "n_structure2",
+        "n_origin11",
+        "n_origin21",
+        "rank_x",
+        "rank_y",
+        "rank_structure1",
+        "rank_structure2"
+      ],
+      "dimensions": {
+        "n_origin11": 0,
+        "n_origin21": 0,
+        "n_structure1": 0,
+        "n_structure2": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_structure1": 0,
+        "rank_structure2": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "structure1": [
+          "contiguous",
+          "target"
+        ],
+        "structure2": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "origin1": "has_origin1",
+        "origin2": "has_origin2",
+        "structure1": "has_structure1",
+        "structure2": "has_structure2"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 8,
+      "procedure": "binary_hit_or_miss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_origin11": {
+            "argument": "origin1",
+            "axis": 1
+          },
+          "n_origin21": {
+            "argument": "origin2",
+            "axis": 1
+          },
+          "n_structure1": {
+            "argument": "structure1",
+            "axis": 1
+          },
+          "n_structure2": {
+            "argument": "structure2",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_structure1": {
+            "argument": "structure1_shape",
+            "axis": 1
+          },
+          "rank_structure2": {
+            "argument": "structure2_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_origin11": 0,
+          "n_origin21": 0,
+          "n_structure1": 0,
+          "n_structure2": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_structure1": 0,
+          "rank_structure2": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "origin1": [
+          "n_origin11"
+        ],
+        "origin2": [
+          "n_origin21"
+        ],
+        "structure1": [
+          "n_structure1"
+        ],
+        "structure1_shape": [
+          "rank_structure1"
+        ],
+        "structure2": [
+          "n_structure2"
+        ],
+        "structure2_shape": [
+          "rank_structure2"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_hit_or_miss"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "mask_shape",
+        "x",
+        "y",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_iterations",
+        "iterations",
+        "has_border_value",
+        "border_value",
+        "has_structure",
+        "structure",
+        "has_origin",
+        "origin",
+        "has_mask",
+        "mask",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_origin1",
+        "n_mask",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure",
+        "rank_mask"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_mask": 0,
+        "n_origin1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_mask": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_inputs": {
+        "border_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "mask": "has_mask",
+        "origin": "has_origin",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "border_value": "has_border_value",
+        "connectivity": "has_connectivity",
+        "iterations": "has_iterations"
+      },
+      "output_error_status": 8,
+      "procedure": "binary_opening",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_mask": {
+            "argument": "mask_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_mask": 0,
+          "n_origin1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_mask": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_opening"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "mask_shape",
+        "y_shape",
+        "structure_shape",
+        "x",
+        "mask",
+        "y",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_structure",
+        "structure",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_mask",
+        "n_y",
+        "n_structure",
+        "n_axes1",
+        "rank_x",
+        "rank_mask",
+        "rank_y",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_mask": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_mask": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "y"
+      ],
+      "logical_outputs": {
+        "y": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "mask": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "output_error_status": 8,
+      "procedure": "binary_propagation",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_mask": {
+            "argument": "mask",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_mask": {
+            "argument": "mask_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_mask": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_mask": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "mask": [
+          "n_mask"
+        ],
+        "mask_shape": [
+          "rank_mask"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_binary_propagation"
+      ]
+    },
+    {
+      "arguments": [
+        "structure_shape",
+        "connectivity",
+        "structure",
+        "status"
+      ],
+      "dimension_order": [
+        "n_structure",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_structure": 0,
+        "rank_structure": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "structure"
+      ],
+      "logical_outputs": {
+        "structure": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 8,
+      "procedure": "generate_binary_structure",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_structure": 0,
+          "rank_structure": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_generate_binary_structure"
+      ]
+    },
+    {
+      "arguments": [
+        "structure_shape",
+        "expanded_shape",
+        "structure",
+        "iterations",
+        "expanded",
+        "status",
+        "has_origin",
+        "origin",
+        "want_new_origin",
+        "new_origin"
+      ],
+      "dimension_order": [
+        "n_structure",
+        "n_expanded",
+        "n_origin1",
+        "n_new_origin1",
+        "rank_structure",
+        "rank_expanded"
+      ],
+      "dimensions": {
+        "n_expanded": 0,
+        "n_new_origin1": 0,
+        "n_origin1": 0,
+        "n_structure": 0,
+        "rank_expanded": 0,
+        "rank_structure": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_array_outputs": [
+        "expanded"
+      ],
+      "logical_outputs": {
+        "expanded": {
+          "false": 0,
+          "publish_on_error": false,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "expanded": [
+          "contiguous",
+          "target"
+        ],
+        "structure": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "origin": "has_origin"
+      },
+      "optional_outputs": {
+        "new_origin": "want_new_origin"
+      },
+      "optional_promoted_to_required": [],
+      "output_error_status": 8,
+      "procedure": "iterate_structure",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_expanded": {
+            "argument": "expanded",
+            "axis": 1
+          },
+          "n_new_origin1": {
+            "argument": "new_origin",
+            "axis": 1
+          },
+          "n_origin1": {
+            "argument": "origin",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "rank_expanded": {
+            "argument": "expanded_shape",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_expanded": 0,
+          "n_new_origin1": 0,
+          "n_origin1": 0,
+          "n_structure": 0,
+          "rank_expanded": 0,
+          "rank_structure": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "expanded": [
+          "n_expanded"
+        ],
+        "expanded_shape": [
+          "rank_expanded"
+        ],
+        "new_origin": [
+          "n_new_origin1"
+        ],
+        "origin": [
+          "n_origin1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_iterate_structure"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "x",
+        "y",
+        "num_features",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_structure",
+        "structure",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "procedure": "label_integer",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_label_integer"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "x",
+        "y",
+        "num_features",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_structure",
+        "structure",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "procedure": "label_logical",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_label_logical"
+      ]
+    },
+    {
+      "arguments": [
+        "x_shape",
+        "y_shape",
+        "structure_shape",
+        "x",
+        "y",
+        "num_features",
+        "status",
+        "has_connectivity",
+        "connectivity",
+        "has_structure",
+        "structure",
+        "has_axes",
+        "axes"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_structure",
+        "n_axes1",
+        "rank_x",
+        "rank_y",
+        "rank_structure"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_structure": 0,
+        "n_x": 0,
+        "n_y": 0,
+        "rank_structure": 0,
+        "rank_x": 0,
+        "rank_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "structure": [
+          "contiguous",
+          "target"
+        ],
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "axes": "has_axes",
+        "structure": "has_structure"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "connectivity": "has_connectivity"
+      },
+      "procedure": "label_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_structure": {
+            "argument": "structure",
+            "axis": 1
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          },
+          "rank_structure": {
+            "argument": "structure_shape",
+            "axis": 1
+          },
+          "rank_x": {
+            "argument": "x_shape",
+            "axis": 1
+          },
+          "rank_y": {
+            "argument": "y_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_structure": 0,
+          "n_x": 0,
+          "n_y": 0,
+          "rank_structure": 0,
+          "rank_x": 0,
+          "rank_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "structure": [
+          "n_structure"
+        ],
+        "structure_shape": [
+          "rank_structure"
+        ],
+        "x": [
+          "n_x"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ndimage_morphology_label_real"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/ndimage_morphology_bridge.f90",
+  "source_sha256": "895dcab53237fb71dff8459dcb60407f034cb4617a1012705edf78bddce95589"
+}

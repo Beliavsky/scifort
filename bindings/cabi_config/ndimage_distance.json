@@ -1,0 +1,216 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/ndimage_distance_bridge.f90",
+  "module": "scifort_ndimage_distance_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ndimage_distance",
+  "header_guard": "SCIFORT_GENERATED_NDIMAGE_DISTANCE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "distance_transform_bf": {
+      "symbol": "scifort_ndimage_distance_distance_transform_bf",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sampling1",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sampling": [
+          "n_sampling1"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native distance_transform_bf_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "foreground (true) / background (false), ranks 1..15",
+        "y": "distances, including integer-valued L1/L-infinity metrics",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "metric": "euclidean, taxicab, chessboard (aliases allowed)",
+        "sampling": "Euclidean sampling per dimension",
+        "feature_indices": "one-based nearest site (rank, size(x))",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_metric": "zero absent; one present",
+        "has_sampling": "zero absent; one present",
+        "want_feature_indices": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_scalars": {
+        "metric": "has_metric"
+      },
+      "optional_arrays": {
+        "sampling": "has_sampling"
+      },
+      "optional_outputs": {
+        "feature_indices": "want_feature_indices"
+      },
+      "output_error_status": 8,
+      "character_inputs": {
+        "metric": {
+          "euclidean": 0,
+          "taxicab": 1,
+          "chessboard": 2,
+          "cityblock": 3,
+          "manhattan": 4
+        }
+      }
+    },
+    "distance_transform_edt": {
+      "symbol": "scifort_ndimage_distance_distance_transform_edt",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_sampling1",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices1",
+          "minimum": 0
+        },
+        {
+          "name": "n_feature_indices2",
+          "minimum": 0
+        },
+        {
+          "name": "rank_x",
+          "minimum": 0
+        },
+        {
+          "name": "rank_y",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x"
+        ],
+        "y": [
+          "n_y"
+        ],
+        "sampling": [
+          "n_sampling1"
+        ],
+        "feature_indices": [
+          "n_feature_indices1",
+          "n_feature_indices2"
+        ],
+        "x_shape": [
+          "rank_x"
+        ],
+        "y_shape": [
+          "rank_y"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native distance_transform_edt_nd.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "x": "foreground (nonzero) pixels, ranks 1..15",
+        "y": "distance to nearest zero-valued pixel",
+        "status": "zero success; native invalid/resource status 1/2; transport/shape 9; logical allocation 8",
+        "sampling": "physical pixel sizes along each axis",
+        "feature_indices": "(rank, total size), one-based nearest background",
+        "x_shape": "native extents in Fortran axis order",
+        "y_shape": "native extents in Fortran axis order",
+        "has_sampling": "zero absent; one present",
+        "want_feature_indices": "zero absent; one present"
+      },
+      "native_array_attributes": {
+        "x": [
+          "contiguous",
+          "target"
+        ],
+        "y": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "optional_arrays": {
+        "sampling": "has_sampling"
+      },
+      "optional_outputs": {
+        "feature_indices": "want_feature_indices"
+      },
+      "output_error_status": 8
+    }
+  },
+  "argument_docs": {
+    "n_x": "caller buffer extent or native rank-vector length",
+    "n_y": "caller buffer extent or native rank-vector length",
+    "n_sampling1": "caller buffer extent or native rank-vector length",
+    "n_feature_indices1": "caller buffer extent or native rank-vector length",
+    "n_feature_indices2": "caller buffer extent or native rank-vector length",
+    "rank_x": "caller buffer extent or native rank-vector length",
+    "rank_y": "caller buffer extent or native rank-vector length"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ndimage_distance_generated.f90",
+    "header": "include/scifort_generated_ndimage_distance.h",
+    "coverage": "bindings/cabi_config/ndimage_distance_coverage.json",
+    "shape_documentation": "docs/ndimage_distance_shapes.md"
+  }
+}

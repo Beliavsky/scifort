@@ -5,9 +5,9 @@
 ! Neighborhoods are radius-one Boolean stencils with L1 connectivity.
 module scifort_ndimage_morphology
     use, intrinsic :: iso_fortran_env, only : int64
+    use scifort_kinds, only : dp
     implicit none
     private
-    integer, parameter :: dp=kind(1.0d0)
     integer, parameter, public :: morphology_status_success=0
     integer, parameter, public :: morphology_status_invalid_input=1
     integer, parameter, public :: morphology_status_too_expensive=2
@@ -20,10 +20,12 @@ module scifort_ndimage_morphology
         module procedure label_logical_nd, label_integer_nd, label_real_nd
     end interface
 contains
-    subroutine generate_neighbors(nd,connectivity,offsets,status)
+    recursive subroutine generate_neighbors(nd,connectivity,offsets,status)
+        !! 1<=nd<=15 and 1<=connectivity<=nd; k is the generated neighbor count, 1..50000.
+        !! offsets is allocated only on success.
         integer, intent(in) :: nd !! rank, 1 through 15
         integer, intent(in) :: connectivity !! maximum nonzero offset components
-        integer, allocatable, intent(out) :: offsets(:,:) !! (rank, neighbors)
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (nd,k); (rank, neighbors)
         integer, intent(out) :: status !! success or too large
         integer, allocatable :: tmp(:,:),vec(:)
         integer :: count
@@ -58,15 +60,20 @@ contains
         end subroutine enumerate
     end subroutine generate_neighbors
 
-    subroutine morphological_kernel(samples,dims,offsets,iterations,border,dilate,result,mask,status)
-        logical, intent(in) :: samples(:) !! column-major foreground mask
-        integer, intent(in) :: dims(:) !! shape
-        integer, intent(in) :: offsets(:,:) !! neighboring offsets
+    recursive subroutine morphological_kernel(samples,dims,offsets,iterations,border,dilate, &
+        & result,mask,status)
+        !! d=size(dims) is in 1..15; dims are positive and n=product(dims) fits default
+        !! integers.
+        !! k=size(offsets,2)>=0; offsets have d rows; an available mask has nm>=n entries.
+        !! All packed images/results have n entries; only the first n mask entries are read.
+        logical, intent(in) :: samples(:) !! shape (n); column-major foreground mask
+        integer, intent(in) :: dims(:) !! shape (d); shape
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); neighboring offsets
         integer, intent(in) :: iterations !! positive passes; <=0 means until stable
         logical, intent(in) :: border !! exterior value
         logical, intent(in) :: dilate !! dilation rather than erosion
-        logical, intent(out) :: result(:) !! processed foreground mask
-        logical, optional, intent(in) :: mask(:) !! writable locations on each iteration
+        logical, intent(out) :: result(:) !! shape (n); processed foreground mask
+        logical, optional, intent(in) :: mask(:) !! shape (nm); writable locations on each iteration
         integer, optional, intent(out) :: status !! success or iteration limit
         logical, allocatable :: source(:)
         integer(int64) :: stride(size(dims)),pos,q,remainder
@@ -130,8 +137,10 @@ contains
         end do
     end subroutine morphological_kernel
 
-    integer function root(parent,i) result(r)
-        integer, intent(inout) :: parent(:) !! union-find parent array
+    recursive integer function root(parent,i) result(r)
+        !! n=size(parent)>=1; 1<=i<=n; every traversed parent lies in 1..n.
+        !! The chain must terminate at a self-parented root; visited parents are compressed.
+        integer, intent(inout) :: parent(:) !! shape (n); union-find parent array
         integer, intent(in) :: i !! foreground node index
         integer :: j,p
         r=i
@@ -146,11 +155,15 @@ contains
         end do
     end function root
 
-    subroutine label_kernel(samples,dims,offsets,labels,num_features)
-        logical, intent(in) :: samples(:) !! foreground mask
-        integer, intent(in) :: dims(:) !! extents
-        integer, intent(in) :: offsets(:,:) !! connectivity neighborhood
-        integer, intent(out) :: labels(:) !! contiguous labels, background zero
+    recursive subroutine label_kernel(samples,dims,offsets,labels,num_features)
+        !! d=size(dims) is in 1..15; dims are positive and n=product(dims) fits default
+        !! integers.
+        !! k=size(offsets,2)>=0; offsets have d rows; an available mask has nm>=n entries.
+        !! All packed images/results have n entries; only the first n mask entries are read.
+        logical, intent(in) :: samples(:) !! shape (n); foreground mask
+        integer, intent(in) :: dims(:) !! shape (d); extents
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); connectivity neighborhood
+        integer, intent(out) :: labels(:) !! shape (n); contiguous labels, background zero
         integer, intent(out) :: num_features !! number of connected components
         integer, allocatable :: parent(:),map(:)
         integer(int64) :: stride(size(dims)),pos,q,remainder
@@ -203,9 +216,11 @@ contains
         end do
     end subroutine label_kernel
 
-    subroutine pack_logical(x,buf)
-        logical, intent(in) :: x(..) !! arbitrary-rank source mask
-        logical, allocatable, intent(out) :: buf(:) !! packed mask
+    recursive subroutine pack_logical(x,buf)
+        !! d=rank(x) is supported in 1..15; s_j=size(x,j) may be zero.
+        !! The allocated result has n=size(x); unsupported ranks return an empty result.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); arbitrary-rank source mask
+        logical, allocatable, intent(out) :: buf(:) !! shape (n); packed mask
         select rank(x)
         rank(1)
             buf=reshape(x,[size(x)])
@@ -243,15 +258,20 @@ contains
     end subroutine pack_logical
 
 
-    subroutine prepare_offsets(nd,connectivity,structure,offsets,status,complement,origin)
+    recursive subroutine prepare_offsets(nd,connectivity,structure,offsets,status,complement,origin)
+        !! 1<=nd<=15; a present origin has nd entries.
+        !! A custom footprint has rank nd, positive extents and at most 50000 elements.
+        !! Its origins lie in -t_j/2..(t_j-1)/2; default footprint origins lie in -1..1.
+        !! On success k>=0 active offsets are allocated; default connectivity is in 1..nd.
         integer, intent(in) :: nd !! dimensionality of the image
         integer, intent(in) :: connectivity !! connectivity if no custom structure
-        logical, optional, intent(in) :: structure(..) !! custom structuring element
-        integer, allocatable, intent(out) :: offsets(:,:) !! active offsets
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tnd); custom structuring
+        !! element
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (nd,k); active offsets
         integer, intent(out) :: status !! success, invalid input, or resource limit
         logical, optional, intent(in) :: complement !! invert selected footprint entries
         logical, allocatable :: active(:)
-        integer, optional, intent(in) :: origin(:) !! per-axis origin displacements
+        integer, optional, intent(in) :: origin(:) !! shape (nd); per-axis origin displacements
         integer :: dims(nd),loc(nd),origins(nd),j,d,k,n
         integer(int64) :: rem
 
@@ -309,13 +329,21 @@ contains
     ! while origin(:) follows the caller's axes(:) order, like scipy.ndimage.
     ! Embed the compact offsets in full image coordinates without allocating
     ! a potentially enormous rank-15 Boolean footprint.
-    subroutine prepare_morphology_axes_offsets(nd,connectivity,structure,origin,axes,offsets,status)
+    recursive subroutine prepare_morphology_axes_offsets(nd,connectivity,structure,origin,axes, &
+        & offsets,status)
+        !! 1<=nd<=15; q=size(axes) if present, otherwise q=nd; 0<=q<=nd.
+        !! Axes are distinct in 1..nd; present origin has q entries in caller axes order.
+        !! A present footprint has rank q>=1, positive extents and at most 50000 entries.
+        !! q=0 requires no footprint and produces a single zero offset; otherwise k>=0.
+        !! Origins obey prepare_offsets limits after reordering to ascending selected axes.
         integer, intent(in) :: nd !! rank of the full image
         integer, intent(in) :: connectivity !! connectivity among selected axes
-        logical, optional, intent(in) :: structure(..) !! compact structuring element
-        integer, optional, intent(in) :: origin(:) !! shifts in axes(:) order
-        integer, optional, intent(in) :: axes(:) !! one-based selected axes
-        integer, allocatable, intent(out) :: offsets(:,:) !! full-rank neighbor offsets
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact structuring
+        !! element
+        integer, optional, intent(in) :: origin(:) !! shape (q); shifts in axes(:) order
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based selected axes
+        integer, allocatable, intent(out) :: offsets(:,:) !! shape (nd,k); full-rank neighbor
+        !! offsets
         integer, intent(out) :: status !! validation result
         integer, allocatable :: small(:,:),selected(:),ordered_origin(:)
         integer :: nsel,d,i,j
@@ -361,9 +389,11 @@ contains
         end do
     end subroutine prepare_morphology_axes_offsets
 
-    subroutine scatter_logical(buf,y)
-        logical, intent(in) :: buf(:) !! column-major source
-        logical, intent(out) :: y(..) !! destination of same size
+    recursive subroutine scatter_logical(buf,y)
+        !! d=rank(y) is in 1..15; s_j=size(y,j) may be zero.
+        !! n=size(y)=product(s_j); the packed input has exactly n entries.
+        logical, intent(in) :: buf(:) !! shape (n); column-major source
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); destination of same size
         select rank(y)
         rank(1)
             if (size(buf)==size(y)) y=reshape(buf,shape(y))
@@ -399,9 +429,11 @@ contains
         end select
     end subroutine scatter_logical
 
-    subroutine scatter_integer(buf,y)
-        integer, intent(in) :: buf(:) !! column-major source
-        integer, intent(out) :: y(..) !! destination of same size
+    recursive subroutine scatter_integer(buf,y)
+        !! d=rank(y) is in 1..15; s_j=size(y,j) may be zero.
+        !! n=size(y)=product(s_j); the packed input has exactly n entries.
+        integer, intent(in) :: buf(:) !! shape (n); column-major source
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); destination of same size
         select rank(y)
         rank(1)
             if (size(buf)==size(y)) y=reshape(buf,shape(y))
@@ -437,20 +469,30 @@ contains
         end select
     end subroutine scatter_integer
 
-    subroutine morphological_work(x,y,dilate,status,connectivity,iterations,border_value,structure,origin,mask,axes)
-        logical, intent(in) :: x(..) !! Boolean input, ranks 1 through 15
-        logical, intent(out) :: y(..) !! same-shape morphological result
+    recursive subroutine morphological_work(x,y,dilate,status,connectivity,iterations, &
+        & border_value,structure,origin,mask,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); Boolean input, ranks 1 through 15
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); same-shape morphological result
         logical, intent(in) :: dilate !! select dilation or erosion
         integer, optional, intent(out) :: status !! zero for success
         integer, optional, intent(in) :: connectivity !! 1 (faces) to rank
-        logical, optional, intent(in) :: structure(..) !! custom footprint, same rank as image
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
         integer, optional, intent(in) :: iterations !! count of passes, default one
         logical, optional, intent(in) :: border_value !! outside mask, default false
         logical, allocatable :: flat(:),result(:),editable(:)
         integer, allocatable :: offsets(:,:)
-        integer, optional, intent(in) :: origin(:) !! per-axis displacement
-        logical, optional, intent(in) :: mask(..) !! only locations allowed to change
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis displacement
+        logical, optional, intent(in) :: mask(..) !! shape (s1,...,sd); only locations allowed to
+        !! change
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         integer :: neighbors,passes,code
         logical :: border
 
@@ -491,42 +533,71 @@ contains
         if (present(status)) status=morphology_status_success
     end subroutine morphological_work
 
-    subroutine binary_dilation_nd(x,y,status,connectivity,iterations,border_value,structure,origin,mask,axes)
-        logical, intent(in) :: x(..) !! foreground pixels
-        logical, intent(out) :: y(..) !! dilated foreground
+    recursive subroutine binary_dilation_nd(x,y,status,connectivity,iterations,border_value, &
+        & structure,origin,mask,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); foreground pixels
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); dilated foreground
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! maximum Manhattan offset
-        logical, optional, intent(in) :: structure(..) !! custom footprint, same rank as image
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
         integer, optional, intent(in) :: iterations !! number of dilations
         logical, optional, intent(in) :: border_value !! outside value
-        integer, optional, intent(in) :: origin(:) !! per-axis displacement
-        logical, optional, intent(in) :: mask(..) !! only locations allowed to change
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis displacement
+        logical, optional, intent(in) :: mask(..) !! shape (s1,...,sd); only locations allowed to
+        !! change
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         call morphological_work(x,y,.true.,status,connectivity,iterations,border_value,structure,origin,mask,axes)
     end subroutine binary_dilation_nd
 
-    subroutine binary_erosion_nd(x,y,status,connectivity,iterations,border_value,structure,origin,mask,axes)
-        logical, intent(in) :: x(..) !! foreground pixels
-        logical, intent(out) :: y(..) !! eroded foreground
+    recursive subroutine binary_erosion_nd(x,y,status,connectivity,iterations,border_value, &
+        & structure,origin,mask,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); foreground pixels
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); eroded foreground
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! maximum Manhattan offset
-        logical, optional, intent(in) :: structure(..) !! custom footprint, same rank as image
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
         integer, optional, intent(in) :: iterations !! number of erosions
         logical, optional, intent(in) :: border_value !! outside value
-        integer, optional, intent(in) :: origin(:) !! per-axis displacement
-        logical, optional, intent(in) :: mask(..) !! only locations allowed to change
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis displacement
+        logical, optional, intent(in) :: mask(..) !! shape (s1,...,sd); only locations allowed to
+        !! change
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         call morphological_work(x,y,.false.,status,connectivity,iterations,border_value,structure,origin,mask,axes)
     end subroutine binary_erosion_nd
 
-    subroutine label_logical_nd(x,y,num_features,status,connectivity,structure,axes)
-        logical, intent(in) :: x(..) !! Boolean source mask
-        integer, intent(out) :: y(..) !! integer label array, zero for background
+    recursive subroutine label_logical_nd(x,y,num_features,status,connectivity,structure,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); Boolean source mask
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); integer label array, zero for background
         integer, intent(out) :: num_features !! distinct foreground components
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! 1=faces, rank=full neighbors
-        logical, optional, intent(in) :: structure(..) !! full or selected-axis footprint
-        integer, optional, intent(in) :: axes(:) !! selected one-based axes, all by default
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based axes, all by
+        !! default
         logical, allocatable :: flat(:)
         integer, allocatable :: labels(:),offsets(:,:)
         integer :: code,neighbors
@@ -563,20 +634,30 @@ contains
         call scatter_integer(labels,y)
         if (present(status)) status=morphology_status_success
     end subroutine label_logical_nd
-    subroutine morphological_sequence(x,y,closing,status,connectivity,iterations,border_value,structure,origin,mask,axes)
-        logical, intent(in) :: x(..) !! input mask, ranks 1 through 15
-        logical, intent(out) :: y(..) !! result of opening or closing
+    recursive subroutine morphological_sequence(x,y,closing,status,connectivity,iterations, &
+        & border_value,structure,origin,mask,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); input mask, ranks 1 through 15
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); result of opening or closing
         logical, intent(in) :: closing !! close when true, open otherwise
         integer, optional, intent(out) :: status !! status code
         integer, optional, intent(in) :: connectivity !! stencil connectivity
-        logical, optional, intent(in) :: structure(..) !! custom footprint, same rank as image
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
         integer, optional, intent(in) :: iterations !! positive passes in each stage
         logical, optional, intent(in) :: border_value !! out-of-bounds state
         logical, allocatable :: flat(:),tmp(:),result(:),editable(:)
         integer, allocatable :: offsets(:,:)
-        integer, optional, intent(in) :: origin(:) !! per-axis displacement
-        logical, optional, intent(in) :: mask(..) !! only locations allowed to change
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis displacement
+        logical, optional, intent(in) :: mask(..) !! shape (s1,...,sd); only locations allowed to
+        !! change
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         integer :: neighbors,passes,code
         logical :: border
 
@@ -632,40 +713,64 @@ contains
         if (present(status)) status=morphology_status_success
     end subroutine morphological_sequence
 
-    subroutine binary_opening_nd(x,y,status,connectivity,iterations,border_value,structure,origin,mask,axes)
-        logical, intent(in) :: x(..) !! input binary image
-        logical, intent(out) :: y(..) !! erosion followed by dilation
+    recursive subroutine binary_opening_nd(x,y,status,connectivity,iterations,border_value, &
+        & structure,origin,mask,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); input binary image
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); erosion followed by dilation
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! neighborhood radius-one connectivity
-        logical, optional, intent(in) :: structure(..) !! custom footprint, same rank as image
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
         integer, optional, intent(in) :: iterations !! erosion and dilation passes
         logical, optional, intent(in) :: border_value !! constant extension
-        integer, optional, intent(in) :: origin(:) !! per-axis displacement
-        logical, optional, intent(in) :: mask(..) !! only locations allowed to change
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis displacement
+        logical, optional, intent(in) :: mask(..) !! shape (s1,...,sd); only locations allowed to
+        !! change
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         call morphological_sequence(x,y,.false.,status,connectivity,iterations,border_value,structure,origin,mask,axes)
     end subroutine binary_opening_nd
 
-    subroutine binary_closing_nd(x,y,status,connectivity,iterations,border_value,structure,origin,mask,axes)
-        logical, intent(in) :: x(..) !! input binary image
-        logical, intent(out) :: y(..) !! dilation followed by erosion
+    recursive subroutine binary_closing_nd(x,y,status,connectivity,iterations,border_value, &
+        & structure,origin,mask,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); input binary image
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); dilation followed by erosion
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! neighborhood radius-one connectivity
-        logical, optional, intent(in) :: structure(..) !! custom footprint, same rank as image
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
         integer, optional, intent(in) :: iterations !! dilation and erosion passes
         logical, optional, intent(in) :: border_value !! constant extension
-        integer, optional, intent(in) :: origin(:) !! per-axis displacement
-        logical, optional, intent(in) :: mask(..) !! only locations allowed to change
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        integer, optional, intent(in) :: origin(:) !! shape (q); per-axis displacement
+        logical, optional, intent(in) :: mask(..) !! shape (s1,...,sd); only locations allowed to
+        !! change
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         call morphological_sequence(x,y,.true.,status,connectivity,iterations,border_value,structure,origin,mask,axes)
     end subroutine binary_closing_nd
 
-    subroutine flood_fill(seed,mask,dims,offsets,reached)
-        logical, intent(in) :: seed(:) !! initial foreground seeds
-        logical, intent(in) :: mask(:) !! allowed additional points
-        integer, intent(in) :: dims(:) !! grid extents
-        integer, intent(in) :: offsets(:,:) !! neighbor offsets
-        logical, intent(out) :: reached(:) !! full geodesic propagation
+    recursive subroutine flood_fill(seed,mask,dims,offsets,reached)
+        !! d=size(dims) is in 1..15; dims are positive and n=product(dims) fits default
+        !! integers.
+        !! k=size(offsets,2)>=0; offsets have d rows; an available mask has nm>=n entries.
+        !! All packed images/results have n entries; only the first n mask entries are read.
+        logical, intent(in) :: seed(:) !! shape (n); initial foreground seeds
+        logical, intent(in) :: mask(:) !! shape (nm); allowed additional points
+        integer, intent(in) :: dims(:) !! shape (d); grid extents
+        integer, intent(in) :: offsets(:,:) !! shape (d,k); neighbor offsets
+        logical, intent(out) :: reached(:) !! shape (n); full geodesic propagation
         integer, allocatable :: queue(:)
         integer(int64) :: stride(size(dims)),rem,q,pos
         integer :: head,tail,n,d,k,loc(size(dims))
@@ -713,14 +818,22 @@ contains
         end do
     end subroutine flood_fill
 
-    subroutine binary_propagation_nd(x,mask,y,status,connectivity,structure,axes)
-        logical, intent(in) :: x(..) !! foreground seeds
-        logical, intent(in) :: mask(..) !! allowed propagation positions
-        logical, intent(out) :: y(..) !! propagated foreground
+    recursive subroutine binary_propagation_nd(x,mask,y,status,connectivity,structure,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); foreground seeds
+        logical, intent(in) :: mask(..) !! shape (s1,...,sd); allowed propagation positions
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); propagated foreground
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! neighbor connectivity
-        logical, optional, intent(in) :: structure(..) !! full-rank or selected-axis footprint
-        integer, optional, intent(in) :: axes(:) !! selected one-based image axes
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
+        integer, optional, intent(in) :: axes(:) !! shape (q); selected one-based image axes
         logical, allocatable :: seeds(:),allowed(:),reached(:)
         integer, allocatable :: offsets(:,:)
         integer :: neighbors,code
@@ -745,13 +858,21 @@ contains
         if (present(status)) status=morphology_status_success
     end subroutine binary_propagation_nd
 
-    subroutine binary_fill_holes_nd(x,y,status,connectivity,structure,axes)
-        logical, intent(in) :: x(..) !! binary image with possible internal holes
-        logical, intent(out) :: y(..) !! internal holes filled
+    recursive subroutine binary_fill_holes_nd(x,y,status,connectivity,structure,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); binary image with possible internal holes
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); internal holes filled
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! background connectivity
-        logical, optional, intent(in) :: structure(..) !! full-rank or selected-axis footprint
-        integer, optional, intent(in) :: axes(:) !! spatial dimensions defining cavities
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
+        integer, optional, intent(in) :: axes(:) !! shape (q); spatial dimensions defining cavities
         logical, allocatable :: flat(:),seed(:),background(:),reached(:)
         integer, allocatable :: offsets(:,:)
         integer(int64) :: pos,rem
@@ -804,14 +925,20 @@ contains
         if (present(status)) status=morphology_status_success
     end subroutine binary_fill_holes_nd
 
-    subroutine binary_hit_or_miss_nd(x,y,status,structure1,structure2,origin1,origin2)
-        logical, intent(in) :: x(..) !! binary image, ranks 1 through 15
-        logical, intent(out) :: y(..) !! matches of required hits and misses
+    recursive subroutine binary_hit_or_miss_nd(x,y,status,structure1,structure2,origin1,origin2)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! Present footprints have positive extents and at most 50000 entries each.
+        !! Each present origin has d entries and must fit its corresponding footprint center.
+        !! The background origin defaults to origin1; absent footprints use native defaults.
+        logical, intent(in) :: x(..) !! shape (s1,...,sd); binary image, ranks 1 through 15
+        logical, intent(out) :: y(..) !! shape (s1,...,sd); matches of required hits and misses
         integer, optional, intent(out) :: status !! zero for success
-        logical, optional, intent(in) :: structure1(..) !! foreground pattern
-        logical, optional, intent(in) :: structure2(..) !! background pattern
-        integer, optional, intent(in) :: origin1(:) !! foreground origin
-        integer, optional, intent(in) :: origin2(:) !! background origin, defaults to origin1
+        logical, optional, intent(in) :: structure1(..) !! shape (t1,...,td); foreground pattern
+        logical, optional, intent(in) :: structure2(..) !! shape (u1,...,ud); background pattern
+        integer, optional, intent(in) :: origin1(:) !! shape (d); foreground origin
+        integer, optional, intent(in) :: origin2(:) !! shape (d); background origin, defaults to
+        !! origin1
         integer, allocatable :: hit_offsets(:,:),miss_offsets(:,:),all_offsets(:,:),temporary(:,:)
         logical, allocatable :: flat(:),hits(:),misses(:)
         integer :: code,nd,j,k
@@ -879,17 +1006,21 @@ contains
         call pack_logical(x,flat)
         allocate(hits(size(flat)),misses(size(flat)))
         call morphological_kernel(flat,shape(x),hit_offsets,1,.false.,.false.,hits)
-        ! A miss is a pixel hit by a dilation using the background pattern.
-        call morphological_kernel(flat,shape(x),-miss_offsets,1,.false.,.true.,misses)
+        ! The background predicate samples the same unreflected pattern offsets.
+        ! Its logical complement accepts only positions without foreground there.
+        call morphological_kernel(flat,shape(x),miss_offsets,1,.false.,.true.,misses)
         call scatter_logical(hits.and.(.not.misses),y)
         if (present(status)) status=morphology_status_success
     end subroutine binary_hit_or_miss_nd
 
     ! Generate the (3,)*rank face/full-connectivity footprint.
     ! Connectivity is clamped to [1,rank], as in scipy.ndimage.
-    subroutine generate_binary_structure_nd(connectivity,structure,status)
+    recursive subroutine generate_binary_structure_nd(connectivity,structure,status)
+        !! d=rank(structure) is in 1..15; every output extent is exactly 3.
+        !! At most 20000000 output entries are permitted; connectivity is clamped to 1..d.
         integer, intent(in) :: connectivity !! number of coordinate axes allowed to differ
-        logical, intent(out) :: structure(..) !! output with three samples in each dimension
+        logical, intent(out) :: structure(..) !! shape (3,...,3); output with three samples in each
+        !! dimension
         integer, optional, intent(out) :: status !! validation or memory-limit status
         logical, allocatable :: flat(:)
         integer :: nd,degree,j,d,n
@@ -920,13 +1051,19 @@ contains
 
     ! Repeated Minkowski addition of the set of active footprint coordinates.
     ! This is the support of an iterations-fold binary self-dilation.
-    subroutine iterate_structure_nd(structure,iterations,expanded,status,origin,new_origin)
-        logical, intent(in) :: structure(..) !! original footprint, ranks 1 through 15
+    recursive subroutine iterate_structure_nd(structure,iterations,expanded,status,origin, &
+        & new_origin)
+        !! d=rank(structure)=rank(expanded) is in 1..15; s_j=size(structure,j)>=1.
+        !! k=max(iterations,1); t_j=(s_j-1)*k+1; present origins each have d entries.
+        !! The output has at most 20000000 entries; origin scaling must fit default integers.
+        logical, intent(in) :: structure(..) !! shape (s1,...,sd); original footprint, ranks 1
+        !! through 15
         integer, intent(in) :: iterations !! iteration count, values below two copy the input
-        logical, intent(out) :: expanded(..) !! ((shape(structure)-1)*iterations+1) extent for iterations > 1
+        logical, intent(out) :: expanded(..) !! shape (t1,...,td); iterated footprint
         integer, optional, intent(out) :: status !! status code
-        integer, optional, intent(in) :: origin(:) !! original origin per dimension
-        integer, optional, intent(out) :: new_origin(:) !! scaled output origin per dimension
+        integer, optional, intent(in) :: origin(:) !! shape (d); original origin per dimension
+        integer, optional, intent(out) :: new_origin(:) !! shape (d); scaled output origin per
+        !! dimension
         logical, allocatable :: active(:),current(:),next(:)
         integer, allocatable :: coordinates(:,:),cur_dims(:),target_dims(:)
         integer(int64) :: target_len,remaining,index,steps,work_count,origin_scale
@@ -1030,14 +1167,22 @@ contains
     end subroutine iterate_structure_nd
 
     ! Numeric image labeling: any nonzero scalar is foreground.
-    subroutine label_integer_nd(x,y,num_features,status,connectivity,structure,axes)
-        integer, intent(in) :: x(..) !! integer source image
-        integer, intent(out) :: y(..) !! connected-component labels
+    recursive subroutine label_integer_nd(x,y,num_features,status,connectivity,structure,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        integer, intent(in) :: x(..) !! shape (s1,...,sd); integer source image
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); connected-component labels
         integer, intent(out) :: num_features !! component count
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! 1 to rank
-        logical, optional, intent(in) :: structure(..) !! compact or full structuring element
-        integer, optional, intent(in) :: axes(:) !! one-based connectivity axes
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based connectivity axes
         num_features=0
         if (present(status)) status=morphology_status_invalid_input
         if (rank(x)<1 .or. rank(x)>15) return
@@ -1076,14 +1221,22 @@ contains
         end select
     end subroutine label_integer_nd
 
-    subroutine label_real_nd(x,y,num_features,status,connectivity,structure,axes)
-        real(dp), intent(in) :: x(..) !! real source, nonzero is foreground
-        integer, intent(out) :: y(..) !! connected-component labels
+    recursive subroutine label_real_nd(x,y,num_features,status,connectivity,structure,axes)
+        !! d=rank(x) is in 1..15; s_j=size(x,j)>=1.
+        !! n=product(s_j) fits the default integer; image outputs have the source shape.
+        !! q=size(axes) when present, otherwise q=d; 0<=q<=d; axes are distinct in 1..d.
+        !! A present footprint has rank q>=1 and positive extents t_j; at most 50000 entries.
+        !! A present origin has q entries in caller axes order; q=0 requires no footprint.
+        !! For a custom footprint, -t_j/2<=origin_j<=(t_j-1)/2 using integer division.
+        !! Without a footprint, origins lie in -1..1; mask extents match x when present.
+        real(dp), intent(in) :: x(..) !! shape (s1,...,sd); real source, nonzero is foreground
+        integer, intent(out) :: y(..) !! shape (s1,...,sd); connected-component labels
         integer, intent(out) :: num_features !! component count
         integer, optional, intent(out) :: status !! zero on success
         integer, optional, intent(in) :: connectivity !! 1 to rank
-        logical, optional, intent(in) :: structure(..) !! compact or full structuring element
-        integer, optional, intent(in) :: axes(:) !! one-based connectivity axes
+        logical, optional, intent(in) :: structure(..) !! shape (t1,...,tq); compact footprint over
+        !! selected axes in ascending image-axis order
+        integer, optional, intent(in) :: axes(:) !! shape (q); one-based connectivity axes
         num_features=0
         if (present(status)) status=morphology_status_invalid_input
         if (rank(x)<1 .or. rank(x)>15) return
