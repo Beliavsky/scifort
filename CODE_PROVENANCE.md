@@ -1,3 +1,14 @@
+## Variable callback vectors and array side-output protocols (2026-12-13)
+
+The generic callback validation/forwarding/C transport, Python call-frame storage,
+explicit assumed-shape side-output review and independent regression fixtures
+are original MIT code. No external numerical implementation or new numerical
+formula is imported. The protocol copies caller-owned result buffers into native
+allocated arrays without transferring allocators or descriptors. It reuses
+existing owned-input snapshot semantics rather than changing object lifetimes.
+All project-specific callback meanings, limits, native names and numerical
+policies remain in consuming configurations and facades.
+
 ## Global interpolation foreign interfaces (2026-12-13)
 
 The reviewed ownership/forwarding/C/Python policies, generated transports,

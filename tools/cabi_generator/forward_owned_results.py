@@ -182,12 +182,12 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
     return finish
 
 
-def side_outputs(policy, args, node, config):
+def side_outputs(policy, args, node, config, shapes=None):
     """Review ordinary outputs separately from the transactional native value.
 
     Required outputs are passed directly and may be overwritten on native error.
-    Omission is permitted only for optional native outputs. Literal extents keep
-    the public numeric buffer independent of native descriptors and allocation.
+    Omission is permitted only for optional native outputs. Assumed-shape buffers
+    require the distinct required_array action and an explicit shape review.
     """
     if not isinstance(policy, dict) or 'side_outputs' not in policy:
         return args
@@ -202,14 +202,22 @@ def side_outputs(policy, args, node, config):
         arg = native[name]
         ordinary_result(node, name)
         allowed = {'intent(out)', 'optional'} if arg['optional'] else {'intent(out)'}
-        if (action not in ('required', 'omit') or set(arg['attributes']) != allowed
+        reviewed_array = (action == 'required_array' and 1 <= arg['rank'] <= 15
+            and arg['shape'].replace(' ','') == ','.join(':' for _ in range(arg['rank']))
+            and isinstance(shapes,dict) and isinstance(shapes.get(name),list)
+            and len(shapes[name]) == arg['rank'])
+        if reviewed_array:
+            for dimension in shapes[name]:
+                generate.identifier(dimension)
+        if (action not in ('required', 'omit', 'required_array') or set(arg['attributes']) != allowed
                 or arg.get('assumed_rank')
                 or not re.fullmatch(r'integer|(?:real|complex)\((?:kind=)?'+kind+r'\)',
                                     arg['type'].replace(' ', ''))
-                or arg['rank'] and not re.fullmatch(r'[1-9][0-9]*(?:,[1-9][0-9]*)*',
+                or action == 'required_array' and not reviewed_array
+                or arg['rank'] and not reviewed_array and not re.fullmatch(r'[1-9][0-9]*(?:,[1-9][0-9]*)*',
                                                     arg['shape'].replace(' ', ''))
                 or action == 'omit' and not arg['optional']):
-            raise ValueError('owned side outputs require ordinary numeric scalars/literal arrays')
-        if action == 'required':
+            raise ValueError('owned side outputs require ordinary numeric scalars or explicitly reviewed arrays')
+        if action in ('required', 'required_array'):
             arg.update(optional=False, attributes=['intent(out)'], _owned_side_output=True)
     return [a for a in args if rules.get(a['name']) != 'omit']

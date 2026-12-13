@@ -276,14 +276,16 @@ def _generate(config, root):
     if any(entry.get('text_inputs') for entry in array_entries):
         lines.append('    use, intrinsic :: iso_c_binding, only : c_char')
     if any(entry.get('callbacks') for entry in array_entries):
+        borrowed_vector = any(explicit_arrays.callback_support.borrowed_vector_callbacks.is_output(rule)
+                              for entry in array_entries for rule in entry.get('callbacks',{}).values())
         pointer = '' if any(entry.get('opaque_handles') or entry.get('borrowed_handle_arrays')
                             for entry in array_entries) else 'c_ptr, '
-        null_pointer = (', c_null_ptr' if any(explicit_arrays.callback_handles.outputs(entry)
+        null_pointer = (', c_null_ptr' if borrowed_vector or any(explicit_arrays.callback_handles.outputs(entry)
                          or any(explicit_arrays.callback_support.owned_output_callbacks.is_output(rule)
                                 for rule in entry.get('callbacks',{}).values())
                          for entry in array_entries) else '')
         lines.append('    use, intrinsic :: iso_c_binding, only : c_funptr, '+pointer+
-                     'c_associated, c_f_procpointer'+null_pointer)
+                     'c_associated, c_f_procpointer'+null_pointer+(', c_f_pointer' if borrowed_vector else ''))
     if any(explicit_arrays.callback_support.fill_callbacks.is_fill(r)
            or explicit_arrays.callback_support.scalar_callbacks.has_vector(r)
            or r['signature']=='real_vector_to_real_impure'

@@ -1,3 +1,12 @@
+## 2026-12-13 - Variable callback vectors and reviewed array side outputs
+
+- Add project-independent allocated-vector callbacks with borrowed foreign
+  result storage, independent output lengths, immediate native copying,
+  exception deferral and existing snapshot lifetime semantics.
+- Add explicit `required_array` review for assumed-shape numeric side outputs
+  of owned-result functions, preserving existing scalar/literal-array rules
+  and destination commit behavior. Add checked/optimized C/C++/Python tests.
+
 ## 2026-12-13 - Generated real/complex global interpolation interfaces
 
 - Add all 74 native barycentric, Krogh and Floater-Hormann C/Python entry

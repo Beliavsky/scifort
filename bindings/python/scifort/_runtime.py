@@ -236,16 +236,22 @@ class CallbackFrame:
     _owned_output_signatures = {
         ir:C.CFUNCTYPE(C.c_int,C.c_double,*([C.c_int]*ir),C.POINTER(C.c_double),
                       C.POINTER(C.c_void_p),C.c_void_p) for ir in (1,2)}
+    _borrowed_vector_signature = C.CFUNCTYPE(
+        C.c_int,C.c_int,C.POINTER(C.c_double),C.c_double,C.c_double,
+        C.POINTER(C.c_int),C.POINTER(C.c_void_p),C.c_void_p)
 
     def __init__(self, library=None):
         self.functions = []
         self.error = None
         self.library = library
+        self.borrowed_results = []
 
     def wrap(self, function, name, signature='real_vector_to_real', state_length=None, arity=None,
              input_rank=None, output_rank=None, result_handle=None, arguments=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature == 'real_vector_and_two_reals_to_allocated_vector':
+            return self._wrap_borrowed_vector(function,name)
         if signature in ('complex_to_complex','complex_and_integer_to_complex'):
             return self._wrap_complex_result(function,name,signature=='complex_and_integer_to_complex')
         if signature in ('complex_to_logical','two_complex_to_logical'):
@@ -303,6 +309,34 @@ class CallbackFrame:
                 return float('nan')
 
         callback = (self._signature if vector_count == 1 else self._two_signature)(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_borrowed_vector(self, function, name):
+        def invoke(count, pointer, first, second, used, output, context):
+            used[0], output[0] = 0, None
+            if self.error is not None:
+                return 1
+            try:
+                if count < 0 or count and not pointer:
+                    raise ValueError('invalid callback input vector')
+                values = (np.ctypeslib.as_array(pointer,shape=(count,)).copy()
+                          if count else np.empty(0,dtype=np.float64))
+                values.setflags(write=False)
+                result = np.asarray(function(values,first,second))
+                if result.ndim != 1 or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return a real vector')
+                if result.size > np.iinfo(np.intc).max:
+                    raise ValueError('callback result exceeds the C integer range')
+                result = np.ascontiguousarray(result,dtype=np.float64)
+                self.borrowed_results.append(result)
+                used[0] = result.size
+                output[0] = result.ctypes.data if result.size else None
+                return 0
+            except BaseException as error:
+                self.error = error
+                return 1
+        callback = self._borrowed_vector_signature(invoke)
         self.functions.append(callback)
         return callback
 

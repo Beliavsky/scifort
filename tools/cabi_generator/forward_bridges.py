@@ -177,7 +177,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             raise ValueError('only optional inputs or reviewed allocated side outputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
     if 'owned_result' in entry:
-        args=forward_owned_results.side_outputs(entry['owned_result'],args,node,config)
+        args=forward_owned_results.side_outputs(entry['owned_result'],args,node,config,entry.get('shapes'))
     args=forward_polymorphic.prepare(entry,args,config['kind_name'])
     owned=entry.get('owned_arguments',{})
     if 'owned_arguments' in entry and not owned:

@@ -1,5 +1,66 @@
 # C ABI generator prototype
 
+## Borrowed variable-length callback results
+
+`borrowed_vector_function` reviews a native non-pure callback of the form
+`function mapping(vector, first, second) result(values)`, with a required
+assumed-shape real input vector, two required real scalars and an allocatable
+real vector result. The forwarding rule names the exact source/module/interface,
+sets `lifetime: "call"`, and sets `promote_optional` to true for an optional native
+procedure (false for a required one). The adapted callback is always required;
+use a separate native-default entry to preserve optional absence.
+
+The bridge interface is `fb_borrowed_real_vector`. Its C callback policy selects
+`signature: "real_vector_and_two_reals_to_allocated_vector"`, a context argument
+and a positive `error_status`. The C signature is:
+
+```c
+int mapping(int n, const double *input, double first, double second,
+            int *count, const double **values, void *context);
+```
+
+Return zero with a nonnegative C-int count and contiguous, borrowed binary64
+storage. A nonempty result requires a valid pointer; an empty result may use NULL.
+Result storage must stay alive through the outer call. The adapter copies it
+immediately into a private allocated Fortran result and never frees foreign
+storage. Result length is independent of input length; no numerical bound is
+inferred. Negative counts, nonempty NULL pointers and nonzero callback status
+set the configured call error and skip subsequent foreign callbacks.
+
+Python receives an owned read-only input copy and both scalar values. It returns
+a numeric real vector, converted to contiguous native binary64 storage and kept
+alive by the call frame. Bad rank/type/length and callback exceptions are deferred
+until Fortran returns. Ordinary outputs are protected on callback failure;
+caller context side effects cannot be rolled back. Owned native inputs require
+the existing `access: "snapshot"` policy, which permits mutation or closure of
+the original owner during the callback while its private native copy stays alive.
+These forwarding entries cannot simultaneously mutate an owned input or publish
+an owned function result. No Fortran procedure/array descriptor or allocator
+crosses C.
+
+`test_borrowed_vector_callbacks.py` covers required/promoted callbacks, declaration
+rejections, variable/empty/strided/endian results, reused foreign storage,
+capacity errors, null/negative results, exception identity, reentry and threads
+with checked/optimized Fortran and C11/C++11/Python clients.
+
+## Reviewed assumed-shape owned-result side outputs
+
+`owned_result.side_outputs` supports a distinct `"required_array"` action for a
+nonallocatable numeric assumed-shape `intent(out)` array of rank 1..15. Its shape
+must be explicitly reviewed in the entry's `shapes` mapping and matching C policy.
+An optional native output becomes required in the bridge and is always passed.
+Input-derived dimensions can make its caller-owned buffer agree with a required
+input's extent; independent reviewed output extents remain ordinary C dimensions.
+
+This opt-in does not relax `"required"`, which still permits only scalars and
+literal explicit-shape arrays. Pointer/allocatable/logical outputs, nondefault
+lower bounds, assumed rank and additional ownership attributes are rejected.
+Numeric side buffers may be overwritten on native error and are readable only
+after status zero. The owned destination and transactional inputs retain their
+completion/commit rules. `test_owned_array_side_outputs.py` checks shape review,
+empty extents, native errors, destination preservation and compiled C/C++/Python
+calls in checked and optimized profiles.
+
 ## Reviewed input-sized automatic function results
 
 A forwarding entry can review a numeric rank-one result declared with exactly

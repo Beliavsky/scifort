@@ -16,6 +16,7 @@ import forward_array_subroutines
 import forward_vector_reductions
 import forward_packed_callbacks
 import forward_callback_capture
+import forward_borrowed_vectors
 
 
 def describe(node,args):
@@ -44,12 +45,13 @@ def prepare(rules,args,node,tree,config,root):
         name=arg['name']
         if name not in rules:continue
         rule=rules[name]
-        if isinstance(rule,dict) and rule.get('mode') in ('array_function','allocated_array_function','pure_predicate','array_subroutine','vector_reduction','packed_array_subroutine'):
+        if isinstance(rule,dict) and rule.get('mode') in ('array_function','allocated_array_function','pure_predicate','array_subroutine','vector_reduction','packed_array_subroutine','borrowed_vector_function'):
             helper={'array_function':forward_array_functions,
                     'allocated_array_function':forward_allocated_callbacks,
                     'pure_predicate':forward_predicates,'array_subroutine':forward_array_subroutines,
                     'vector_reduction':forward_vector_reductions,
-                    'packed_array_subroutine':forward_packed_callbacks}[rule['mode']]
+                    'packed_array_subroutine':forward_packed_callbacks,
+                    'borrowed_vector_function':forward_borrowed_vectors}[rule['mode']]
             function=helper.prepare(rule,arg,tree,imports,config,root)
             for key,value in function['interfaces'].items():
                 if key in interfaces and interfaces[key]!=value:raise ValueError('callback interfaces collide')

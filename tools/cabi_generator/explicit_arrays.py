@@ -1114,6 +1114,20 @@ def emit(entry, index, config):
             ' * Input arrays are borrowed/read-only; fill every requested output element and return 0.',
             ' * Nonzero callback status preserves ordinary caller outputs and skips later foreign callbacks.',
             ' * Never retain array pointers; context side effects cannot be rolled back.']
+    if any(callback_support.borrowed_vector_callbacks.is_output(rule)
+           for rule in entry.get('callbacks',{}).values()):
+        header=[h for h in header if 'Pure scalar callback contract:' not in h
+                and 'Scalar-statistic inputs are borrowed/read-only' not in h]
+        header[-3:-3] = [
+            ' * Allocated-vector callbacks return a borrowed contiguous real buffer and count.',
+            ' * Input vectors are borrowed/read-only; callback context may be mutated and is not rolled back.',
+            ' * A nonempty result needs a valid pointer; empty results may use NULL.',
+            ' * Keep result storage alive through the outer call; the adapter copies it and never frees it.',
+              ' * Nonzero callback status, negative counts and nonempty NULL results fail the call.']
+        for name, rule in entry.get('callbacks', {}).items():
+            if rule['signature'] in ('real_vector_to_real', 'two_real_vectors_to_real'):
+                header[-3:-3] = [
+                    f' * Callback {name} is pure: do not mutate inputs, context or external/global state.']
     if any(callback_support.owned_output_callbacks.is_output(rule)
            for rule in entry.get('callbacks',{}).values()):
         header=[h for h in header if 'Pure scalar callback contract:' not in h
