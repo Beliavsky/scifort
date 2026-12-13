@@ -1,3 +1,11 @@
+## 2026-12-13 - Logical completion for generated owned results
+
+- Allow explicitly mapped logical validity methods for owned function results,
+  object preconditions and owned record fields, without exposing logical layout.
+- Preserve native constructor failure status before result validation or commit.
+- Keep existing integer completion output unchanged; check true/false predicates,
+  rollback, concurrency and C11/C++11/Python in checked and optimized profiles.
+
 ## 2026-12-13 - Generated spatial distance interfaces
 
 - Generate all five spatial-distance overloads for C/Python, supporting 19

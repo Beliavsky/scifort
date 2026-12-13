@@ -15869,3 +15869,13 @@ remain authoritative. Feature-count comment names change no numerical statement.
 Tests call installed SciPy public APIs as references, use direct native results
 and compile original C11/C++11 clients. No SciPy implementation is copied.
 See docs/spatial_distance_c_api.md for contracts and validation commands.
+
+## Logical completion in generated owned adapters
+
+The explicit logical-predicate mapping and native-status precedence changes are
+original SciFort MIT generator work. They inspect declarations and emit thin
+transport/ownership code; no external implementation or numerical algorithm is
+imported. Predicate names, successful values and failure codes are consuming
+project policy. Independent synthetic counter fixtures cover both predicate
+polarities, private nested values, failure rollback, concurrency and compiled
+C11/C++11/Python transport. Existing integer status policies retain their output.

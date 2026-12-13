@@ -48,9 +48,16 @@ def ordinary_result(node, name):
 
 
 def completion_lines(completion, label, tree, config, root, types, actual='fb_result'):
-    """Validate a public integer component or a no-extra-input status method."""
-    if not isinstance(completion, dict) or set(completion) not in ({'component'}, {'method'}):
+    """Validate an integer status or explicitly mapped logical result method."""
+    if not isinstance(completion, dict) or set(completion) not in (
+            {'component'}, {'method'}, {'method', 'success', 'failure_status'}):
         raise ValueError('owned result completion requires one public component or method')
+    predicate = 'success' in completion
+    if predicate:
+        if (type(completion['success']) is not bool
+                or type(completion['failure_status']) is not int
+                or not 0 < completion['failure_status'] < 2**31):
+            raise ValueError('logical completion needs boolean success and positive C integer failure_status')
     if 'component' in completion:
         return forward_methods.status_lines(
             dict(argument='value', component=completion['component']),
@@ -68,6 +75,12 @@ def completion_lines(completion, label, tree, config, root, types, actual='fb_re
         if len(specs) != 1:
             raise ValueError('owned result status method needs a declared integer result')
         result = dict(type=str(specs[0]).lower(), rank=0, attributes=[])
+    if predicate:
+        if result['type'] != 'logical' or result['rank'] or result['attributes']:
+            raise ValueError('logical completion method must return a plain default logical scalar')
+        expected = '.true.' if completion['success'] else '.false.'
+        return ['        '+config['status_argument']+'=merge(0,'+str(completion['failure_status'])+','
+                +actual+'%'+method+'() .eqv. '+expected+')']
     if result['type'] != 'integer' or result['rank'] or result['attributes']:
         raise ValueError('owned result status method must return a plain default integer scalar')
     return ['        '+config['status_argument']+'='+actual+'%'+method+'()']
@@ -132,7 +145,8 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
     imports = dict(discover.imports(module), **discover.imports(node))
     if imports.get(match[1], (config['native_module'],match[1])) != (owner['module'],owner['type']):
         raise ValueError('owned result identity disagrees with its reviewed type provider')
-    if objects['mutable'] or any(a['intent'] != 'in' for a in args):
+    if objects['mutable'] or any(a['intent'] != 'in' and a['name'] != config['status_argument']
+                                 for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
     finish = completion_lines(policy['completion'],label,tree,config,root,types)
     pointer = 'fb_result_destination'

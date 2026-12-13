@@ -748,6 +748,27 @@ result and return a plain default-integer scalar. Private components may remain
 hidden behind this method. The generator checks declarations and binding access;
 the consuming project must review the method's numerical and resource semantics.
 
+A logical validity method uses an explicit mapping instead:
+
+```json
+"completion": {"method": "valid", "success": true, "failure_status": 1}
+```
+
+The same public/read-only/no-extra-input requirements apply. The method must
+return a plain default-logical scalar. `success` is a JSON boolean selecting the
+successful predicate value; `failure_status` is a positive signed C integer.
+The generator evaluates the method once and maps success to zero entirely inside
+Fortran. It exposes no native logical representation. Both true-success and
+false-success predicates are supported. The same mapping can be used in reviewed
+`object_preconditions` and owned record fields; it adds no project-specific
+type or method names to the generator.
+
+An owned-result function may also have the configured native integer `intent(out)`
+status argument. It is always requested, and any nonzero native status returns
+before result validation or destination replacement. A zero native status is
+followed by the reviewed result completion check. Other native output arguments,
+mutable inputs and competing completion protocols remain unsupported here.
+
 Native function results must be ordinary scalar values of the exact reviewed
 type. Inputs must be read-only. This protocol rejects allocated/pointer results,
 mutable input objects, callbacks, runtime rank dispatch and competing result or
@@ -761,6 +782,13 @@ method in checked and optimized builds. C11/C++11/Python clients check successfu
 replacement, failed replacement, deep-copied private storage, source preservation,
 optional and empty inputs, null/aliased destinations, type/lifetime checks and
 independent concurrent calls.
+
+`test_forward_owned_predicates.py` additionally compiles true/false-success
+predicates, a separate native completion status and precondition checks in
+checked/optimized Fortran, strict C11/C++11 and Python clients. It verifies
+failed replacement preserves the old value, native errors take precedence,
+existing integer completion output is unchanged, and malformed policies,
+private methods, arrays and owned/nondefault-kind predicate results are rejected.
 
 ## Owned fields in numerical result records
 

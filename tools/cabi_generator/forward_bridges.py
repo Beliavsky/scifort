@@ -301,7 +301,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     character_result=None
     owned_result=None
     if 'owned_result' in entry:
-        if (not function or native_status or callbacks['adapters'] or dispatch
+        if (not function or callbacks['adapters'] or dispatch
                 or any(k in entry for k in ('result_record','result_argument','character_result',
                     'object_status','native_status_output','output_record'))):
             raise ValueError('owned_result needs a function without another result/completion protocol')
@@ -594,7 +594,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
     if result_capacity:lines+=result_capacity['finish']
     if record:lines+=record['finish']
-    if owned_result:lines+=owned_result
+    if owned_result:
+        if native_status:lines+=['        if ('+status+'/=0) return']
+        lines+=owned_result
     lines+=capacity['finish']
     if objects['commit']:
         lines+=['        if ('+status+'==0) then',*['    '+s for s in objects['commit']],
