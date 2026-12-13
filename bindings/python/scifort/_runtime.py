@@ -642,6 +642,7 @@ class ArrayGroup:
 
     @staticmethod
     def _array_dtype(info):
+        if info.get('category')=='text':return np.dtype(np.uint8)
         if info.get('integer_bits'):
             return np.dtype('int'+str(info['integer_bits']))
         return np.dtype({'integer': np.intc, 'complex': np.complex128}.get(info['category'], np.float64))
@@ -779,6 +780,17 @@ class ArrayGroup:
                 if not isinstance(value, (bool, np.bool_)):
                     raise TypeError(f'{arg} must be a boolean')
                 values[arg] = spec['logical_inputs'][arg]['true' if value else 'false']
+                continue
+            if info['category']=='text':
+                if not isinstance(value,(str,bytes,bytearray)):
+                    raise TypeError(f'{arg} must be ASCII text or bytes')
+                payload=value.encode('ascii') if isinstance(value,str) else bytes(value)
+                rule=spec['text_inputs'][arg]
+                if not rule['minimum_length']<=len(payload)<=rule['maximum_length']:
+                    raise ValueError(f'{arg} has an unsupported text length')
+                if any(c<32 or c>126 for c in payload):
+                    raise ValueError(f'{arg} must contain printable ASCII without NUL')
+                originals[arg]=np.frombuffer(payload,dtype=np.uint8)
                 continue
             array = (self._integer_array(value, arg) if info['category'] == 'integer' else
                      self._complex_array(value, arg) if info['category'] == 'complex' else

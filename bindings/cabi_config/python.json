@@ -37102,6 +37102,70 @@
           "self": "rigid_nd"
         }
       }
+    },
+    "spatial_symmetry": {
+      "manifests": [
+        "bindings/cabi_config/spatial_symmetry.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "reduce_stack_none_indices": {
+          "n_index_left1": 0,
+          "n_index_right1": 0
+        },
+        "reduce_stack_right_indices": {
+          "n_index_left1": 0,
+          "n_index_right1": 0
+        },
+        "reduce_stack_left_indices": {
+          "n_index_left1": 0,
+          "n_index_right1": 0
+        },
+        "reduce_stack_both_indices": {
+          "n_index_left1": 0,
+          "n_index_right1": 0
+        }
+      }
+    },
+    "spatial_hausdorff": {
+      "manifests": [
+        "bindings/cabi_config/spatial_hausdorff.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {}
+    },
+    "spatial_procrustes": {
+      "manifests": [
+        "bindings/cabi_config/spatial_procrustes.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "procrustes": {
+          "n_mtx11": 0,
+          "n_mtx12": 0,
+          "n_mtx21": 0,
+          "n_mtx22": 0
+        },
+        "orthogonal_procrustes": {
+          "n_rotation1": 0,
+          "n_rotation2": 0
+        }
+      }
+    },
+    "spatial_slerp": {
+      "manifests": [
+        "bindings/cabi_config/spatial_slerp.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "geometric_slerp_scalar": {
+          "n_value1": 0
+        },
+        "geometric_slerp_array": {
+          "n_value1": 0,
+          "n_value2": 0
+        }
+      }
     }
   },
   "reduction_facades": {

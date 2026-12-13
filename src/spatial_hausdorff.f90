@@ -15,9 +15,10 @@ module scifort_spatial_hausdorff
 
 contains
 
-    pure function euclidean_distance_scaled(a, b) result(d)
-        real(dp), intent(in) :: a(:) !! coordinates of the first point
-        real(dp), intent(in) :: b(:) !! coordinates of the second point
+    recursive pure function euclidean_distance_scaled(a, b) result(d)
+        !! d=size(a)>=1; size(b)=d.
+        real(dp), intent(in) :: a(:) !! shape (d); first point coordinates
+        real(dp), intent(in) :: b(:) !! shape (d); second point coordinates
         real(dp) :: d
         real(dp) :: delta(size(a)), scale
         delta = a-b
@@ -32,9 +33,10 @@ contains
         end if
     end function euclidean_distance_scaled
 
-    function directed_hausdorff(u, v, index_u, index_v, status, early_break) result(d)
-        real(dp), intent(in) :: u(:,:) !! source points (observations, dimensions)
-        real(dp), intent(in) :: v(:,:) !! target points (observations, dimensions)
+    recursive function directed_hausdorff(u, v, index_u, index_v, status, early_break) result(d)
+        !! m=size(u,1)>=1, n=size(v,1)>=1, d=size(u,2)>=1; size(v,2)=d.
+        real(dp), intent(in) :: u(:,:) !! shape (m,d); first finite point cloud
+        real(dp), intent(in) :: v(:,:) !! shape (n,d); second finite point cloud
         integer, intent(out), optional :: index_u !! 1-based source witness index, 0 on error
         integer, intent(out), optional :: index_v !! 1-based target witness index, 0 on error
         integer, intent(out), optional :: status !! zero if valid; one for invalid input
@@ -80,9 +82,10 @@ contains
         if (present(status)) status = code
     end function directed_hausdorff
 
-    function hausdorff_distance(u, v, index_u, index_v, from_u, status) result(d)
-        real(dp), intent(in) :: u(:,:) !! first point cloud (observations, dimensions)
-        real(dp), intent(in) :: v(:,:) !! second point cloud (observations, dimensions)
+    recursive function hausdorff_distance(u, v, index_u, index_v, from_u, status) result(d)
+        !! m=size(u,1)>=1, n=size(v,1)>=1, d=size(u,2)>=1; size(v,2)=d.
+        real(dp), intent(in) :: u(:,:) !! shape (m,d); first finite point cloud
+        real(dp), intent(in) :: v(:,:) !! shape (n,d); second finite point cloud
         integer, intent(out), optional :: index_u !! 1-based witness index in u; 0 on error
         integer, intent(out), optional :: index_v !! 1-based witness index in v; 0 on error
         logical, intent(out), optional :: from_u !! true if directed u-to-v distance maximizes

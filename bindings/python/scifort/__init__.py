@@ -49,6 +49,7 @@ from .spatial import Spatial
 from ._spatial_transforms import (
     SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
 from ._spatial_extended import EXTENDED_TRANSFORM_GROUPS, RotationSpline, TransformArray
+from ._spatial_geometry import GEOMETRY_GROUPS
 from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -85,7 +86,7 @@ class Scifort(API):
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
                                {name: getattr(self, name) for name in
-                                SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS})
+                                SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS})
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)

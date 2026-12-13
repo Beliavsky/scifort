@@ -1,0 +1,181 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "u",
+        "v",
+        "index_u",
+        "index_v",
+        "status",
+        "has_early_break",
+        "early_break",
+        "value"
+      ],
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_v1",
+        "n_v2"
+      ],
+      "dimensions": {
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_v1": 0,
+        "n_v2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "early_break": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "index_u",
+        "index_v"
+      ],
+      "optional_scalars": {
+        "early_break": "has_early_break"
+      },
+      "procedure": "directed_hausdorff",
+      "required_optional_outputs": [
+        "index_u",
+        "index_v"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_v1": {
+            "argument": "v",
+            "axis": 1
+          },
+          "n_v2": {
+            "argument": "v",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_v1": 0,
+          "n_v2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v": [
+          "n_v1",
+          "n_v2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_hausdorff_directed_hausdorff"
+      ]
+    },
+    {
+      "arguments": [
+        "u",
+        "v",
+        "index_u",
+        "index_v",
+        "from_u",
+        "status",
+        "value"
+      ],
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_v1",
+        "n_v2"
+      ],
+      "dimensions": {
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_v1": 0,
+        "n_v2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_outputs": {
+        "from_u": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "index_u",
+        "index_v",
+        "from_u"
+      ],
+      "procedure": "hausdorff_distance",
+      "required_optional_outputs": [
+        "index_u",
+        "index_v",
+        "from_u"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_v1": {
+            "argument": "v",
+            "axis": 1
+          },
+          "n_v2": {
+            "argument": "v",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_v1": 0,
+          "n_v2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v": [
+          "n_v1",
+          "n_v2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_hausdorff_hausdorff_distance"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/spatial_hausdorff_bridge.f90",
+  "source_sha256": "86332c3c6bd069fa896b9aa9a7af854ba111507068b4d8cfa12621b9da342a30"
+}

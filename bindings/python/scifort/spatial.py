@@ -105,6 +105,24 @@ class Spatial:
     """Spatial interfaces; numerical work is performed by native procedures."""
     def __init__(self, distance, transforms=None):
         self.distance = Distances(distance)
+        from ._spatial_geometry import Geometry
+        self._geometry = Geometry(transforms or {})
         if transforms is not None:
             from ._spatial_transforms import SpatialTransforms
             self.transform = SpatialTransforms(transforms)
+
+    def directed_hausdorff(self, u, v, *, early_break=None):
+        return self._geometry.directed_hausdorff(u, v, early_break=early_break)
+
+    def hausdorff_distance(self, u, v):
+        """SciFort extension: symmetric distance with witnesses and direction."""
+        return self._geometry.hausdorff_distance(u, v)
+
+    def procrustes(self, data1, data2):
+        return self._geometry.procrustes(data1, data2)
+
+    def orthogonal_procrustes(self, a, b):
+        return self._geometry.orthogonal_procrustes(a, b)
+
+    def geometric_slerp(self, start, finish, t, *, tol=None):
+        return self._geometry.geometric_slerp(start, finish, t, tol=tol)

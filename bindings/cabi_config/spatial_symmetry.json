@@ -1,0 +1,660 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_symmetry_bridge.f90",
+  "module": "scifort_spatial_symmetry_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_symmetry",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_SYMMETRY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "create_group": {
+      "symbol": "scifort_spatial_symmetry_create_group",
+      "dimensions": [
+        {
+          "name": "n_group1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "group": [
+          "n_group1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native rotation_create_group.",
+      "argument_docs": {
+        "group": "'Cn', 'Dn', 'T', 'O', or 'I', case-sensitive",
+        "axis": "X/Y/Z for Cn/Dn (default Z); ignored for T/O/I",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure",
+        "has_axis": "zero absent; one present"
+      },
+      "text_inputs": {
+        "group": {
+          "encoding": "ascii",
+          "minimum_length": 1,
+          "maximum_length": 2147483647,
+          "kind": "fb_text_c_char"
+        }
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      },
+      "optional_scalars": {
+        "axis": "has_axis"
+      },
+      "character_inputs": {
+        "axis": {
+          "X": 0,
+          "x": 1,
+          "Y": 2,
+          "y": 3,
+          "Z": 4,
+          "z": 5
+        }
+      }
+    },
+    "reduce_rotation_none": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_none",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_none_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_none_indices",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_right": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_right",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_right_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_right_indices",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "right": "right symmetry group",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_left": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_left",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_left_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_left_indices",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_both": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_both",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_rotation_both_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_rotation_both_indices",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation.",
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "reduce_stack_none": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_none",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_none_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_none_indices",
+      "dimensions": [
+        {
+          "name": "n_index_left1",
+          "minimum": 0
+        },
+        {
+          "name": "n_index_right1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_right": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_right",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_right_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_right_indices",
+      "dimensions": [
+        {
+          "name": "n_index_left1",
+          "minimum": 0
+        },
+        {
+          "name": "n_index_right1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "right": "right symmetry group",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_left": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_left",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_left_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_left_indices",
+      "dimensions": [
+        {
+          "name": "n_index_left1",
+          "minimum": 0
+        },
+        {
+          "name": "n_index_right1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_both": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_both",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    },
+    "reduce_stack_both_indices": {
+      "symbol": "scifort_spatial_symmetry_reduce_stack_both_indices",
+      "dimensions": [
+        {
+          "name": "n_index_left1",
+          "minimum": 0
+        },
+        {
+          "name": "n_index_right1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native reduce_rotation_stack.",
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "opaque_handles": {
+        "p": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "left": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "right": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_group1": "explicit buffer extent",
+    "n_index_left1": "explicit buffer extent",
+    "n_index_right1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_symmetry_generated.f90",
+    "header": "include/scifort_generated_spatial_symmetry.h",
+    "coverage": "bindings/cabi_config/spatial_symmetry_coverage.json",
+    "shape_documentation": "docs/spatial_symmetry_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_transform_ownership.json"
+  ]
+}

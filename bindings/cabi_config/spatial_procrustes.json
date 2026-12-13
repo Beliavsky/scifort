@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_procrustes_bridge.f90",
+  "module": "scifort_spatial_procrustes_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_procrustes",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_PROCRUSTES_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "procrustes": {
+      "symbol": "scifort_spatial_procrustes_procrustes",
+      "dimensions": [
+        {
+          "name": "n_data11",
+          "minimum": 0
+        },
+        {
+          "name": "n_data12",
+          "minimum": 0
+        },
+        {
+          "name": "n_data21",
+          "minimum": 0
+        },
+        {
+          "name": "n_data22",
+          "minimum": 0
+        },
+        {
+          "name": "n_mtx11",
+          "minimum": 0
+        },
+        {
+          "name": "n_mtx12",
+          "minimum": 0
+        },
+        {
+          "name": "n_mtx21",
+          "minimum": 0
+        },
+        {
+          "name": "n_mtx22",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data1": [
+          "n_data11",
+          "n_data12"
+        ],
+        "data2": [
+          "n_data21",
+          "n_data22"
+        ],
+        "mtx1": [
+          "n_mtx11",
+          "n_mtx12"
+        ],
+        "mtx2": [
+          "n_mtx21",
+          "n_mtx22"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native procrustes.",
+      "argument_docs": {
+        "data1": "reference point configuration",
+        "data2": "configuration to align",
+        "mtx1": "centered unit-Frobenius reference",
+        "used_mtx11": "returned native extent",
+        "used_mtx12": "returned native extent",
+        "mtx2": "aligned scaled coordinates",
+        "used_mtx21": "returned native extent",
+        "used_mtx22": "returned native extent",
+        "disparity": "sum of squared pointwise differences",
+        "status": "zero success; native error 1/2; allocation 8; transport/capacity 9"
+      }
+    },
+    "orthogonal_procrustes": {
+      "symbol": "scifort_spatial_procrustes_orthogonal_procrustes",
+      "dimensions": [
+        {
+          "name": "n_a1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotation1",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotation2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "rotation": [
+          "n_rotation1",
+          "n_rotation2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native orthogonal_procrustes.",
+      "argument_docs": {
+        "a": "source observations",
+        "b": "target observations",
+        "rotation": "orthogonal map a R to b",
+        "used_rotation1": "returned native extent",
+        "used_rotation2": "returned native extent",
+        "scale": "nuclear norm of transpose(a) times b",
+        "status": "zero success; native error 1/2; allocation 8; transport/capacity 9"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_data11": "explicit buffer extent",
+    "n_data12": "explicit buffer extent",
+    "n_data21": "explicit buffer extent",
+    "n_data22": "explicit buffer extent",
+    "n_mtx11": "explicit buffer extent",
+    "n_mtx12": "explicit buffer extent",
+    "n_mtx21": "explicit buffer extent",
+    "n_mtx22": "explicit buffer extent",
+    "n_a1": "explicit buffer extent",
+    "n_a2": "explicit buffer extent",
+    "n_b1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_rotation1": "explicit buffer extent",
+    "n_rotation2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_procrustes_generated.f90",
+    "header": "include/scifort_generated_spatial_procrustes.h",
+    "coverage": "bindings/cabi_config/spatial_procrustes_coverage.json",
+    "shape_documentation": "docs/spatial_procrustes_shapes.md"
+  }
+}

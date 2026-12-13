@@ -212,10 +212,21 @@ class Rotation(_OwnedValue):
         return self._interface._new(
             False, 'slice', self._handle, np.asarray(selected + 1, dtype=np.intc))
 
+    def reduce(self, left=None, right=None, *, return_indices=False):
+        """Choose a native minimum-angle representative under supplied symmetry groups."""
+        from ._spatial_geometry import reduce_rotation
+        return reduce_rotation(self, left, right, return_indices)
+
+
 class _RotationFactory:
 
     def __init__(self, interface):
         self._interface = interface
+
+    def create_group(self, group, axis=None):
+        """Construct a finite native Cn/Dn/T/O/I proper-rotation symmetry group."""
+        from ._spatial_geometry import create_group
+        return create_group(self._interface, group, axis)
 
     def identity(self, num=None):
         return self._interface._new(num is None, 'identity', *(() if num is None else (_count(num),)))
@@ -558,6 +569,7 @@ class SpatialTransforms:
         self._rng = groups['spatial_rotation_rng']
         self._rigid = groups['spatial_rigid']
         self._rigid_stack = groups['spatial_rigid_stack']
+        self._symmetry = groups.get('spatial_symmetry')
         self.rotation = _RotationFactory(self)
         self.rigid = _RigidFactory(self)
         from ._spatial_extended import attach_extended

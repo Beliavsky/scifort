@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_slerp.f90",
+  "native_module": "scifort_spatial_slerp",
+  "module": "scifort_spatial_slerp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "geometric_slerp_scalar",
+      "target": "geometric_slerp",
+      "description": "Forward native geometric_slerp_scalar.",
+      "shapes": {
+        "start": [
+          "n_start1"
+        ],
+        "finish": [
+          "n_finish1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "argument_docs": {
+        "start": "starting unit-sphere point",
+        "finish": "ending unit-sphere point",
+        "t": "path fraction, any finite value (may extrapolate)",
+        "tol": "antipodal chord threshold, default 1e-7",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "value": "native result",
+        "used_value1": "returned native extent"
+      },
+      "specific": "geometric_slerp_scalar",
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "used_value1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "geometric_slerp_array",
+      "target": "geometric_slerp",
+      "description": "Forward native geometric_slerp_array.",
+      "shapes": {
+        "start": [
+          "n_start1"
+        ],
+        "finish": [
+          "n_finish1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "argument_docs": {
+        "start": "starting unit-sphere point",
+        "finish": "ending unit-sphere point",
+        "t": "finite path fractions; unordered; extrapolation allowed",
+        "tol": "antipodal chord threshold, default 1e-7",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "value": "native result",
+        "used_value1": "returned native extent",
+        "used_value2": "returned native extent"
+      },
+      "specific": "geometric_slerp_array",
+      "result_argument": "value",
+      "result_capacity": {
+        "sizes": [
+          "used_value1",
+          "used_value2"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spatial_slerp_bridge.f90"
+}

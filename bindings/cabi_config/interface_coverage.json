@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4492,
+    "array_adapters": 4515,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5820,
-    "python": 5684,
+    "exports": 5843,
+    "python": 5707,
     "scalar": 1192
   },
   "procedures": [
@@ -35741,6 +35741,30 @@
       "python": "spatial_distance.squareform_to_vector"
     },
     {
+      "array_adapter": "scifort_spatial_hausdorff_directed_hausdorff",
+      "module": "scifort_spatial_hausdorff_bridge",
+      "procedure": "directed_hausdorff",
+      "python": "spatial_hausdorff.directed_hausdorff"
+    },
+    {
+      "array_adapter": "scifort_spatial_hausdorff_hausdorff_distance",
+      "module": "scifort_spatial_hausdorff_bridge",
+      "procedure": "hausdorff_distance",
+      "python": "spatial_hausdorff.hausdorff_distance"
+    },
+    {
+      "array_adapter": "scifort_spatial_procrustes_orthogonal_procrustes",
+      "module": "scifort_spatial_procrustes_bridge",
+      "procedure": "orthogonal_procrustes",
+      "python": "spatial_procrustes.orthogonal_procrustes"
+    },
+    {
+      "array_adapter": "scifort_spatial_procrustes_procrustes",
+      "module": "scifort_spatial_procrustes_bridge",
+      "procedure": "procrustes",
+      "python": "spatial_procrustes.procrustes"
+    },
+    {
       "array_adapter": "scifort_spatial_rigid_apply_points",
       "module": "scifort_spatial_rigid_bridge",
       "procedure": "apply_points",
@@ -36849,6 +36873,120 @@
       "module": "scifort_spatial_rotation_stack_bridge",
       "procedure": "valid",
       "python": "spatial_rotation_stack.valid"
+    },
+    {
+      "array_adapter": "scifort_spatial_slerp_geometric_slerp_array",
+      "module": "scifort_spatial_slerp_bridge",
+      "procedure": "geometric_slerp_array",
+      "python": "spatial_slerp.geometric_slerp_array"
+    },
+    {
+      "array_adapter": "scifort_spatial_slerp_geometric_slerp_scalar",
+      "module": "scifort_spatial_slerp_bridge",
+      "procedure": "geometric_slerp_scalar",
+      "python": "spatial_slerp.geometric_slerp_scalar"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_create_group",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "create_group",
+      "python": "spatial_symmetry.create_group"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_both",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_both",
+      "python": "spatial_symmetry.reduce_rotation_both"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_both_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_both_indices",
+      "python": "spatial_symmetry.reduce_rotation_both_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_left",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_left",
+      "python": "spatial_symmetry.reduce_rotation_left"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_left_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_left_indices",
+      "python": "spatial_symmetry.reduce_rotation_left_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_none",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_none",
+      "python": "spatial_symmetry.reduce_rotation_none"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_none_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_none_indices",
+      "python": "spatial_symmetry.reduce_rotation_none_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_right",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_right",
+      "python": "spatial_symmetry.reduce_rotation_right"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_rotation_right_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_rotation_right_indices",
+      "python": "spatial_symmetry.reduce_rotation_right_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_both",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_both",
+      "python": "spatial_symmetry.reduce_stack_both"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_both_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_both_indices",
+      "python": "spatial_symmetry.reduce_stack_both_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_left",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_left",
+      "python": "spatial_symmetry.reduce_stack_left"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_left_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_left_indices",
+      "python": "spatial_symmetry.reduce_stack_left_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_none",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_none",
+      "python": "spatial_symmetry.reduce_stack_none"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_none_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_none_indices",
+      "python": "spatial_symmetry.reduce_stack_none_indices"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_right",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_right",
+      "python": "spatial_symmetry.reduce_stack_right"
+    },
+    {
+      "array_adapter": "scifort_spatial_symmetry_reduce_stack_right_indices",
+      "module": "scifort_spatial_symmetry_bridge",
+      "procedure": "reduce_stack_right_indices",
+      "python": "spatial_symmetry.reduce_stack_right_indices"
     },
     {
       "bulk_generated": false,

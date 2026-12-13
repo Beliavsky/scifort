@@ -18,12 +18,13 @@ module scifort_spatial_slerp
 
 contains
 
-    pure subroutine prepare_arc(start, finish, tol, x, tangent, angle, valid)
-        real(dp), intent(in) :: start(:) !! starting unit-sphere vector
-        real(dp), intent(in) :: finish(:) !! ending unit-sphere vector
+    recursive pure subroutine prepare_arc(start, finish, tol, x, tangent, angle, valid)
+        !! d=size(start)>=2; size(finish)=d; finite unit vectors and a unique shortest arc are required.
+        real(dp), intent(in) :: start(:) !! shape (d); starting unit-sphere point
+        real(dp), intent(in) :: finish(:) !! shape (d); ending unit-sphere point
         real(dp), intent(in), optional :: tol !! antipodal chord threshold, default 1e-7
-        real(dp), intent(out) :: x(:) !! normalized starting coordinate vector
-        real(dp), intent(out) :: tangent(:) !! unit tangent towards finish, if distinct
+        real(dp), intent(out) :: x(:) !! shape (d); normalized starting vector
+        real(dp), intent(out) :: tangent(:) !! shape (d); unit great-circle tangent
         real(dp), intent(out) :: angle !! shortest arc angle in radians, from 0 to pi
         logical, intent(out) :: valid !! true for valid unit points and unique shortest arc
         real(dp) :: na, nb, dot_product, tangent_norm, antipodal_tol
@@ -52,12 +53,13 @@ contains
         valid = .true.
     end subroutine prepare_arc
 
-    pure function point_on_arc(x, tangent, angle, fraction, finish) result(point)
-        real(dp), intent(in) :: x(:) !! normalized starting vector
-        real(dp), intent(in) :: tangent(:) !! tangent defining the great circle
+    recursive pure function point_on_arc(x, tangent, angle, fraction, finish) result(point)
+        !! d=size(x)>=2; tangent and finish share d.
+        real(dp), intent(in) :: x(:) !! shape (d); normalized starting vector
+        real(dp), intent(in) :: tangent(:) !! shape (d); great-circle tangent
         real(dp), intent(in) :: angle !! arc angle, radians
         real(dp), intent(in) :: fraction !! arc parameter (extrapolation allowed)
-        real(dp), intent(in) :: finish(:) !! exact supplied end vector
+        real(dp), intent(in) :: finish(:) !! shape (d); exact unit end vector
         real(dp) :: point(size(x))
         if (fraction == 0.0_dp) then
             point = x
@@ -70,9 +72,10 @@ contains
         end if
     end function point_on_arc
 
-    function geometric_slerp_scalar(start, finish, t, tol, status) result(point)
-        real(dp), intent(in) :: start(:) !! starting point on a unit sphere
-        real(dp), intent(in) :: finish(:) !! ending point on a unit sphere
+    recursive function geometric_slerp_scalar(start, finish, t, tol, status) result(point)
+        !! d=size(start)>=2; size(finish)=d; finite unit vectors and a unique shortest arc are required.
+        real(dp), intent(in) :: start(:) !! shape (d); starting unit-sphere point
+        real(dp), intent(in) :: finish(:) !! shape (d); ending unit-sphere point
         real(dp), intent(in) :: t !! path fraction, any finite value (may extrapolate)
         real(dp), intent(in), optional :: tol !! antipodal chord threshold, default 1e-7
         integer, intent(out), optional :: status !! zero on success; one on invalid input
@@ -94,10 +97,12 @@ contains
         if (present(status)) status = code
     end function geometric_slerp_scalar
 
-    function geometric_slerp_array(start, finish, t, tol, status) result(points)
-        real(dp), intent(in) :: start(:) !! starting point on a unit sphere
-        real(dp), intent(in) :: finish(:) !! ending point on a unit sphere
-        real(dp), intent(in) :: t(:) !! finite path fractions, may be unsorted/extrapolated
+    recursive function geometric_slerp_array(start, finish, t, tol, status) result(points)
+        !! d=size(start)>=2; size(finish)=d; finite unit vectors and a unique shortest arc are required.
+        !! m=size(t)>=0; an empty query vector is permitted.
+        real(dp), intent(in) :: start(:) !! shape (d); starting unit-sphere point
+        real(dp), intent(in) :: finish(:) !! shape (d); ending unit-sphere point
+        real(dp), intent(in) :: t(:) !! shape (m); finite path fractions; unordered; extrapolation allowed
         real(dp), intent(in), optional :: tol !! antipodal chord threshold, default 1e-7
         integer, intent(out), optional :: status !! zero on success; one on invalid input
         real(dp), allocatable :: points(:,:)

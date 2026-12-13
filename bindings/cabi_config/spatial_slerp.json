@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_slerp_bridge.f90",
+  "module": "scifort_spatial_slerp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_slerp",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_SLERP_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "geometric_slerp_scalar": {
+      "symbol": "scifort_spatial_slerp_geometric_slerp_scalar",
+      "dimensions": [
+        {
+          "name": "n_start1",
+          "minimum": 0
+        },
+        {
+          "name": "n_finish1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "start": [
+          "n_start1"
+        ],
+        "finish": [
+          "n_finish1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometric_slerp_scalar.",
+      "argument_docs": {
+        "start": "starting unit-sphere point",
+        "finish": "ending unit-sphere point",
+        "t": "path fraction, any finite value (may extrapolate)",
+        "tol": "antipodal chord threshold, default 1e-7",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "value": "native result",
+        "used_value1": "returned native extent",
+        "has_tol": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    },
+    "geometric_slerp_array": {
+      "symbol": "scifort_spatial_slerp_geometric_slerp_array",
+      "dimensions": [
+        {
+          "name": "n_start1",
+          "minimum": 0
+        },
+        {
+          "name": "n_finish1",
+          "minimum": 0
+        },
+        {
+          "name": "n_t1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value1",
+          "minimum": 0
+        },
+        {
+          "name": "n_value2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "start": [
+          "n_start1"
+        ],
+        "finish": [
+          "n_finish1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native geometric_slerp_array.",
+      "argument_docs": {
+        "start": "starting unit-sphere point",
+        "finish": "ending unit-sphere point",
+        "t": "finite path fractions; unordered; extrapolation allowed",
+        "tol": "antipodal chord threshold, default 1e-7",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "value": "native result",
+        "used_value1": "returned native extent",
+        "used_value2": "returned native extent",
+        "has_tol": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "tol": "has_tol"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_start1": "explicit buffer extent",
+    "n_finish1": "explicit buffer extent",
+    "n_value1": "explicit buffer extent",
+    "n_t1": "explicit buffer extent",
+    "n_value2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_slerp_generated.f90",
+    "header": "include/scifort_generated_spatial_slerp.h",
+    "coverage": "bindings/cabi_config/spatial_slerp_coverage.json",
+    "shape_documentation": "docs/spatial_slerp_shapes.md"
+  }
+}

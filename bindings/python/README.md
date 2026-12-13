@@ -5943,7 +5943,7 @@ metrics through `api.spatial.distance`, including scalar conveniences, `pdist`,
 preserve native defaults. Strided/endian input conversion stays in Python;
 all metric calculations stay in Fortran.
 
-[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) expose 185
+[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) expose 202
 operation entry points and twenty create/destroy entry points. Raw generated
 groups own private native values behind typed handles, preserve destinations on
 failed replacement, and expose conversions, composition, application, powers,
@@ -5971,3 +5971,11 @@ or body derivatives. `rotation_array` and `rigid_array` pack arbitrary-rank inpu
 reshape native flat outputs and manage ownership; native component inputs support
 ranks 1..15 and matrix inputs ranks 2..15. See the guide for limits, examples,
 raw shape-vector contracts and focused verification commands.
+
+[Symmetry and point geometry](../../docs/spatial_geometry_c_api.md) add 17 rotation
+group/reduction entries and six Hausdorff, Procrustes and sphere-path entries.
+`rotation.create_group` and `Rotation.reduce` reuse owned transform handles;
+Python converts witness and group indices to zero-based values and manages
+repeated handles. Point-geometry conveniences are on `api.spatial`. The generated
+C interfaces retain native one-based indices, explicit capacities and ASCII byte
+lengths for group names. See the guide for endpoint and error contracts.

@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated symmetry and point geometry interfaces
+
+- Generate 17 finite-group/reduction entries and six Hausdorff, Procrustes and
+  geometric-slerp entries, preserving existing transform symbols and ownership.
+- Add Python group construction/reduction and point-geometry conveniences,
+  zero-based indices, overlapping-input copies and deterministic owned release.
+- Document constrained public/private native arrays and keep foreign call chains
+  recursive without changing numerical statements or existing attribution.
+- Check native and SciPy references, ASCII transport, capacities, failure rollback,
+  strict C11/C++11 clients, documentation examples and independent concurrency.
+
 ## 2026-12-13 - Generated ASCII inputs and owned-result side capacities
 
 - Transport required native scalar strings through printable ASCII buffers and

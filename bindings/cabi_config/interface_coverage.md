@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5820 |
+| exports | 5843 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4492 |
+| array_adapters | 4515 |
 | elementwise | 1192 |
-| python | 5684 |
+| python | 5707 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5262,6 +5262,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_distance_bridge | point_distance |  |  | scifort_spatial_distance_point_distance |  | spatial_distance.point_distance |
 | scifort_spatial_distance_bridge | squareform_to_matrix |  |  | scifort_spatial_distance_squareform_to_matrix |  | spatial_distance.squareform_to_matrix |
 | scifort_spatial_distance_bridge | squareform_to_vector |  |  | scifort_spatial_distance_squareform_to_vector |  | spatial_distance.squareform_to_vector |
+| scifort_spatial_hausdorff_bridge | directed_hausdorff |  |  | scifort_spatial_hausdorff_directed_hausdorff |  | spatial_hausdorff.directed_hausdorff |
+| scifort_spatial_hausdorff_bridge | hausdorff_distance |  |  | scifort_spatial_hausdorff_hausdorff_distance |  | spatial_hausdorff.hausdorff_distance |
+| scifort_spatial_procrustes_bridge | orthogonal_procrustes |  |  | scifort_spatial_procrustes_orthogonal_procrustes |  | spatial_procrustes.orthogonal_procrustes |
+| scifort_spatial_procrustes_bridge | procrustes |  |  | scifort_spatial_procrustes_procrustes |  | spatial_procrustes.procrustes |
 | scifort_spatial_rigid_bridge | apply_points |  |  | scifort_spatial_rigid_apply_points |  | spatial_rigid.apply_points |
 | scifort_spatial_rigid_bridge | apply_vector |  |  | scifort_spatial_rigid_apply_vector |  | spatial_rigid.apply_vector |
 | scifort_spatial_rigid_bridge | as_dual_quat |  |  | scifort_spatial_rigid_as_dual_quat |  | spatial_rigid.as_dual_quat |
@@ -5447,6 +5451,25 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_rotation_stack_bridge | power |  |  | scifort_spatial_rotation_stack_power |  | spatial_rotation_stack.power |
 | scifort_spatial_rotation_stack_bridge | slice |  |  | scifort_spatial_rotation_stack_slice |  | spatial_rotation_stack.slice |
 | scifort_spatial_rotation_stack_bridge | valid |  |  | scifort_spatial_rotation_stack_valid |  | spatial_rotation_stack.valid |
+| scifort_spatial_slerp_bridge | geometric_slerp_array |  |  | scifort_spatial_slerp_geometric_slerp_array |  | spatial_slerp.geometric_slerp_array |
+| scifort_spatial_slerp_bridge | geometric_slerp_scalar |  |  | scifort_spatial_slerp_geometric_slerp_scalar |  | spatial_slerp.geometric_slerp_scalar |
+| scifort_spatial_symmetry_bridge | create_group |  |  | scifort_spatial_symmetry_create_group |  | spatial_symmetry.create_group |
+| scifort_spatial_symmetry_bridge | reduce_rotation_both |  |  | scifort_spatial_symmetry_reduce_rotation_both |  | spatial_symmetry.reduce_rotation_both |
+| scifort_spatial_symmetry_bridge | reduce_rotation_both_indices |  |  | scifort_spatial_symmetry_reduce_rotation_both_indices |  | spatial_symmetry.reduce_rotation_both_indices |
+| scifort_spatial_symmetry_bridge | reduce_rotation_left |  |  | scifort_spatial_symmetry_reduce_rotation_left |  | spatial_symmetry.reduce_rotation_left |
+| scifort_spatial_symmetry_bridge | reduce_rotation_left_indices |  |  | scifort_spatial_symmetry_reduce_rotation_left_indices |  | spatial_symmetry.reduce_rotation_left_indices |
+| scifort_spatial_symmetry_bridge | reduce_rotation_none |  |  | scifort_spatial_symmetry_reduce_rotation_none |  | spatial_symmetry.reduce_rotation_none |
+| scifort_spatial_symmetry_bridge | reduce_rotation_none_indices |  |  | scifort_spatial_symmetry_reduce_rotation_none_indices |  | spatial_symmetry.reduce_rotation_none_indices |
+| scifort_spatial_symmetry_bridge | reduce_rotation_right |  |  | scifort_spatial_symmetry_reduce_rotation_right |  | spatial_symmetry.reduce_rotation_right |
+| scifort_spatial_symmetry_bridge | reduce_rotation_right_indices |  |  | scifort_spatial_symmetry_reduce_rotation_right_indices |  | spatial_symmetry.reduce_rotation_right_indices |
+| scifort_spatial_symmetry_bridge | reduce_stack_both |  |  | scifort_spatial_symmetry_reduce_stack_both |  | spatial_symmetry.reduce_stack_both |
+| scifort_spatial_symmetry_bridge | reduce_stack_both_indices |  |  | scifort_spatial_symmetry_reduce_stack_both_indices |  | spatial_symmetry.reduce_stack_both_indices |
+| scifort_spatial_symmetry_bridge | reduce_stack_left |  |  | scifort_spatial_symmetry_reduce_stack_left |  | spatial_symmetry.reduce_stack_left |
+| scifort_spatial_symmetry_bridge | reduce_stack_left_indices |  |  | scifort_spatial_symmetry_reduce_stack_left_indices |  | spatial_symmetry.reduce_stack_left_indices |
+| scifort_spatial_symmetry_bridge | reduce_stack_none |  |  | scifort_spatial_symmetry_reduce_stack_none |  | spatial_symmetry.reduce_stack_none |
+| scifort_spatial_symmetry_bridge | reduce_stack_none_indices |  |  | scifort_spatial_symmetry_reduce_stack_none_indices |  | spatial_symmetry.reduce_stack_none_indices |
+| scifort_spatial_symmetry_bridge | reduce_stack_right |  |  | scifort_spatial_symmetry_reduce_stack_right |  | spatial_symmetry.reduce_stack_right |
+| scifort_spatial_symmetry_bridge | reduce_stack_right_indices |  |  | scifort_spatial_symmetry_reduce_stack_right_indices |  | spatial_symmetry.reduce_stack_right_indices |
 | scifort_spatial_transform_ownership | fb_owned_box_rigid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rigid_grid |  |  |  |  |  |
 | scifort_spatial_transform_ownership | fb_owned_box_rigid_nd |  |  |  |  |  |

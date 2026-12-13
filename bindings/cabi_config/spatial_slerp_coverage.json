@@ -1,0 +1,164 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "start",
+        "finish",
+        "t",
+        "has_tol",
+        "tol",
+        "status",
+        "used_value1",
+        "used_value2",
+        "value"
+      ],
+      "dimension_order": [
+        "n_start1",
+        "n_finish1",
+        "n_t1",
+        "n_value1",
+        "n_value2"
+      ],
+      "dimensions": {
+        "n_finish1": 0,
+        "n_start1": 0,
+        "n_t1": 0,
+        "n_value1": 0,
+        "n_value2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "procedure": "geometric_slerp_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_finish1": {
+            "argument": "finish",
+            "axis": 1
+          },
+          "n_start1": {
+            "argument": "start",
+            "axis": 1
+          },
+          "n_t1": {
+            "argument": "t",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_value2": {
+            "argument": "value",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_finish1": 0,
+          "n_start1": 0,
+          "n_t1": 0,
+          "n_value1": 0,
+          "n_value2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "finish": [
+          "n_finish1"
+        ],
+        "start": [
+          "n_start1"
+        ],
+        "t": [
+          "n_t1"
+        ],
+        "value": [
+          "n_value1",
+          "n_value2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_slerp_geometric_slerp_array"
+      ]
+    },
+    {
+      "arguments": [
+        "start",
+        "finish",
+        "t",
+        "has_tol",
+        "tol",
+        "status",
+        "used_value1",
+        "value"
+      ],
+      "dimension_order": [
+        "n_start1",
+        "n_finish1",
+        "n_value1"
+      ],
+      "dimensions": {
+        "n_finish1": 0,
+        "n_start1": 0,
+        "n_value1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "tol": "has_tol"
+      },
+      "procedure": "geometric_slerp_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_finish1": {
+            "argument": "finish",
+            "axis": 1
+          },
+          "n_start1": {
+            "argument": "start",
+            "axis": 1
+          },
+          "n_value1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_finish1": 0,
+          "n_start1": 0,
+          "n_value1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "finish": [
+          "n_finish1"
+        ],
+        "start": [
+          "n_start1"
+        ],
+        "value": [
+          "n_value1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_slerp_geometric_slerp_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/spatial_slerp_bridge.f90",
+  "source_sha256": "d4d2b0c6fb6a8da35a6f4f416a5aa9ab987336a5e2358155fc9ceb84ef8a0263"
+}

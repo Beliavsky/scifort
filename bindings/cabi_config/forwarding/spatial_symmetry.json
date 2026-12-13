@@ -1,0 +1,957 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rotation_group.f90",
+  "native_module": "scifort_spatial_rotation_group",
+  "module": "scifort_spatial_symmetry_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "create_group",
+      "target": "rotation_create_group",
+      "description": "Forward native rotation_create_group.",
+      "shapes": {
+        "group": [
+          "n_group1"
+        ]
+      },
+      "argument_docs": {
+        "group": "'Cn', 'Dn', 'T', 'O', or 'I', case-sensitive",
+        "axis": "X/Y/Z for Cn/Dn (default Z); ignored for T/O/I",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "text_inputs": {
+        "group": {
+          "encoding": "ascii",
+          "minimum_length": 1,
+          "maximum_length": 2147483647,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_none",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "omit_optional": {
+        "left": "This symmetry group is absent.",
+        "right": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "omit",
+          "index_right": "omit"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_none_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "omit_optional": {
+        "left": "This symmetry group is absent.",
+        "right": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "required",
+          "index_right": "required"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_right",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "omit_optional": {
+        "left": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "omit",
+          "index_right": "omit"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_right_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "right": "right symmetry group",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "omit_optional": {
+        "left": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "required",
+          "index_right": "required"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_left",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "omit_optional": {
+        "right": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "omit",
+          "index_right": "omit"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_left_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "omit_optional": {
+        "right": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "required",
+          "index_right": "required"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_both",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "omit",
+          "index_right": "omit"
+        }
+      }
+    },
+    {
+      "name": "reduce_rotation_both_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input rotation",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "index_left": "1-based group index, or 0 if omitted",
+        "index_right": "1-based group index, or 0 if omitted",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation",
+      "owned_arguments": {
+        "p": {
+          "type": "rotation",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "index_left": "required",
+          "index_right": "required"
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_none",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input stack",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "left": "This symmetry group is absent.",
+        "right": "This symmetry group is absent.",
+        "index_left": "Index arrays are not requested.",
+        "index_right": "Index arrays are not requested."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_none_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "argument_docs": {
+        "p": "input stack",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "left": "This symmetry group is absent.",
+        "right": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "index_left": {
+          "sizes": [
+            "used_index_left1"
+          ],
+          "allow_unallocated": false
+        },
+        "index_right": {
+          "sizes": [
+            "used_index_right1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_right",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input stack",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "left": "This symmetry group is absent.",
+        "index_left": "Index arrays are not requested.",
+        "index_right": "Index arrays are not requested."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_right_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "argument_docs": {
+        "p": "input stack",
+        "right": "right symmetry group",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "left": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "index_left": {
+          "sizes": [
+            "used_index_left1"
+          ],
+          "allow_unallocated": false
+        },
+        "index_right": {
+          "sizes": [
+            "used_index_right1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_left",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "right": "This symmetry group is absent.",
+        "index_left": "Index arrays are not requested.",
+        "index_right": "Index arrays are not requested."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_left_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "right": "This symmetry group is absent."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "index_left": {
+          "sizes": [
+            "used_index_left1"
+          ],
+          "allow_unallocated": false
+        },
+        "index_right": {
+          "sizes": [
+            "used_index_right1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_both",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {},
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "omit_optional": {
+        "index_left": "Index arrays are not requested.",
+        "index_right": "Index arrays are not requested."
+      },
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reduce_stack_both_indices",
+      "target": "rotation_reduce",
+      "description": "Forward native reduce_rotation_stack.",
+      "shapes": {
+        "index_left": [
+          "n_index_left1"
+        ],
+        "index_right": [
+          "n_index_right1"
+        ]
+      },
+      "argument_docs": {
+        "p": "input stack",
+        "left": "left symmetry group",
+        "right": "right symmetry group",
+        "index_left": "one-based left group indices; zero when absent",
+        "used_index_left1": "returned native extent",
+        "index_right": "one-based right group indices; zero when absent",
+        "used_index_right1": "returned native extent",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live result slot; preserved on failure"
+      },
+      "specific": "reduce_rotation_stack",
+      "owned_arguments": {
+        "p": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "left": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        },
+        "right": {
+          "type": "rotation_stack",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "object_preconditions": {
+        "p": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "left": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "right": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "output_capacity": {
+        "index_left": {
+          "sizes": [
+            "used_index_left1"
+          ],
+          "allow_unallocated": false
+        },
+        "index_right": {
+          "sizes": [
+            "used_index_right1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spatial_symmetry_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json"
+}

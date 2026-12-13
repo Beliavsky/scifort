@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_procrustes.f90",
+  "native_module": "scifort_spatial_procrustes",
+  "module": "scifort_spatial_procrustes_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "procrustes",
+      "target": "procrustes",
+      "description": "Forward native procrustes.",
+      "shapes": {
+        "data1": [
+          "n_data11",
+          "n_data12"
+        ],
+        "data2": [
+          "n_data21",
+          "n_data22"
+        ],
+        "mtx1": [
+          "n_mtx11",
+          "n_mtx12"
+        ],
+        "mtx2": [
+          "n_mtx21",
+          "n_mtx22"
+        ]
+      },
+      "argument_docs": {
+        "data1": "reference point configuration",
+        "data2": "configuration to align",
+        "mtx1": "centered unit-Frobenius reference",
+        "used_mtx11": "returned native extent",
+        "used_mtx12": "returned native extent",
+        "mtx2": "aligned scaled coordinates",
+        "used_mtx21": "returned native extent",
+        "used_mtx22": "returned native extent",
+        "disparity": "sum of squared pointwise differences",
+        "status": "zero success; native error 1/2; allocation 8; transport/capacity 9"
+      },
+      "output_capacity": {
+        "mtx1": {
+          "sizes": [
+            "used_mtx11",
+            "used_mtx12"
+          ],
+          "allow_unallocated": false
+        },
+        "mtx2": {
+          "sizes": [
+            "used_mtx21",
+            "used_mtx22"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "orthogonal_procrustes",
+      "target": "orthogonal_procrustes",
+      "description": "Forward native orthogonal_procrustes.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "rotation": [
+          "n_rotation1",
+          "n_rotation2"
+        ]
+      },
+      "argument_docs": {
+        "a": "source observations",
+        "b": "target observations",
+        "rotation": "orthogonal map a R to b",
+        "used_rotation1": "returned native extent",
+        "used_rotation2": "returned native extent",
+        "scale": "nuclear norm of transpose(a) times b",
+        "status": "zero success; native error 1/2; allocation 8; transport/capacity 9"
+      },
+      "output_capacity": {
+        "rotation": {
+          "sizes": [
+            "used_rotation1",
+            "used_rotation2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/spatial_procrustes_bridge.f90"
+}

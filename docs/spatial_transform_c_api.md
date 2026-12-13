@@ -11,6 +11,7 @@ allocation descriptors and derived-type layouts remain inside Fortran.
 | `api.spatial_rotation` | Scalar constructors, conversions, apply, inverse, composition, magnitude, Slerp, means of borrowed rotation lists and vector alignment with optional sensitivity |
 | `api.spatial_rotation_stack` | All 28 deterministic native stack overloads, including construction/concatenation from borrowed value lists |
 | `api.spatial_rotation_rng` | Full-width seed construction, validity, uniform draws and scalar/stack random rotations |
+| `api.spatial_symmetry` | Finite proper-rotation groups and scalar/stack symmetry reduction, with optional group indices |
 | `api.spatial_rotation_grid` | All 24 rank-two rotation overloads, explicit random streams and axis means |
 | `api.spatial_rigid_grid` | All 28 rank-two rigid overloads, generic constructors, broadcasting and reductions |
 | `api.spatial_rotation_spline` | Cubic orientation paths, body angular rates and accelerations |
@@ -19,9 +20,11 @@ allocation descriptors and derived-type layouts remain inside Fortran.
 | `api.spatial_rigid_stack` | Constructors including borrowed rotations, conversions, indexing, broadcasting, inverse, composition, powers and mean |
 
 These groups use the generated `ArrayResult` convention: inspect `status` before
-reading `outputs`. Together they expose 185 operation entry points and twenty ownership
+reading `outputs`. Together they expose 202 operation entry points and twenty ownership
 entry points. They complement `api.spatial.distance` and the owned rotation
 object layer at `api.spatial.transform`. Existing native APIs are unchanged.
+See [symmetry and point geometry](spatial_geometry_c_api.md) for group reduction,
+ASCII input, index conventions and the six additional point-geometry entries.
 
 ```python
 from scifort import Scifort

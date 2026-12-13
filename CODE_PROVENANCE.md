@@ -1,3 +1,19 @@
+## Symmetry and point geometry interfaces (2026-12-13)
+
+The generator configuration, generated C/Python interfaces, Python conveniences
+and integration tests are original MIT code. No third-party implementation is
+imported. Numerical calculations remain in `src/spatial_rotation_group.f90`,
+`src/spatial_hausdorff.f90`, `src/spatial_procrustes.f90` and
+`src/spatial_slerp.f90`. Source changes add recursive qualifiers and constrained
+argument documentation; numerical statements and existing notices are retained.
+Their existing mathematical/provenance records remain authoritative.
+
+Installed SciPy is used as an external test reference for rotation-group sets,
+minimum-angle reduction, Hausdorff distance, standardized/orthogonal Procrustes
+and great-circle interpolation. No SciPy implementation is copied. Independent
+references include pairwise Euclidean max-min distances, quaternion group
+membership/reconstruction, optimal-fit residuals and analytic unit-circle paths.
+
 ## Spatial-filter interfaces and logical input transport (2026-12-12)
 
 The integer-to-logical forwarding protocol, generated C/Python interfaces,

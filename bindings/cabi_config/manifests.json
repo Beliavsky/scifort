@@ -675,5 +675,9 @@
   "spatial_rigid_grid.json",
   "spatial_rotation_spline.json",
   "spatial_rotation_nd.json",
-  "spatial_rigid_nd.json"
+  "spatial_rigid_nd.json",
+  "spatial_symmetry.json",
+  "spatial_hausdorff.json",
+  "spatial_procrustes.json",
+  "spatial_slerp.json"
 ]

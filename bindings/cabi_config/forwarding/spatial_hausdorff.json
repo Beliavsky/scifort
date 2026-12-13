@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_hausdorff.f90",
+  "native_module": "scifort_spatial_hausdorff",
+  "module": "scifort_spatial_hausdorff_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "directed_hausdorff",
+      "target": "directed_hausdorff",
+      "description": "Forward native directed_hausdorff.",
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v": [
+          "n_v1",
+          "n_v2"
+        ]
+      },
+      "argument_docs": {
+        "u": "first finite point cloud",
+        "v": "second finite point cloud",
+        "index_u": "1-based source witness index, 0 on error",
+        "index_v": "1-based target witness index, 0 on error",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "early_break": "abandon non-maximal points, default true",
+        "value": "native result"
+      },
+      "result_argument": "value"
+    },
+    {
+      "name": "hausdorff_distance",
+      "target": "hausdorff_distance",
+      "description": "Forward native hausdorff_distance.",
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v": [
+          "n_v1",
+          "n_v2"
+        ]
+      },
+      "argument_docs": {
+        "u": "first finite point cloud",
+        "v": "second finite point cloud",
+        "index_u": "1-based witness index in u; 0 on error",
+        "index_v": "1-based witness index in v; 0 on error",
+        "from_u": "true if directed u-to-v distance maximizes",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "value": "native result"
+      },
+      "result_argument": "value"
+    }
+  ],
+  "output": "src/c_api/generated/spatial_hausdorff_bridge.f90"
+}

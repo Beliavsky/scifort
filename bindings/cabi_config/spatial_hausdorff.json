@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_hausdorff_bridge.f90",
+  "module": "scifort_spatial_hausdorff_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_hausdorff",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_HAUSDORFF_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "directed_hausdorff": {
+      "symbol": "scifort_spatial_hausdorff_directed_hausdorff",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_v1",
+          "minimum": 0
+        },
+        {
+          "name": "n_v2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v": [
+          "n_v1",
+          "n_v2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native directed_hausdorff.",
+      "argument_docs": {
+        "u": "first finite point cloud",
+        "v": "second finite point cloud",
+        "index_u": "1-based source witness index, 0 on error",
+        "index_v": "1-based target witness index, 0 on error",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "early_break": "abandon non-maximal points, default true",
+        "value": "native result",
+        "has_early_break": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "early_break": "has_early_break"
+      },
+      "required_optional_outputs": [
+        "index_u",
+        "index_v"
+      ],
+      "logical_inputs": {
+        "early_break": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "hausdorff_distance": {
+      "symbol": "scifort_spatial_hausdorff_hausdorff_distance",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_u2",
+          "minimum": 0
+        },
+        {
+          "name": "n_v1",
+          "minimum": 0
+        },
+        {
+          "name": "n_v2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v": [
+          "n_v1",
+          "n_v2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native hausdorff_distance.",
+      "argument_docs": {
+        "u": "first finite point cloud",
+        "v": "second finite point cloud",
+        "index_u": "1-based witness index in u; 0 on error",
+        "index_v": "1-based witness index in v; 0 on error",
+        "from_u": "true if directed u-to-v distance maximizes",
+        "status": "zero success; native error 1; allocation 8; transport/capacity 9",
+        "value": "native result"
+      },
+      "required_optional_outputs": [
+        "index_u",
+        "index_v",
+        "from_u"
+      ],
+      "logical_outputs": {
+        "from_u": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_u1": "explicit buffer extent",
+    "n_u2": "explicit buffer extent",
+    "n_v1": "explicit buffer extent",
+    "n_v2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_hausdorff_generated.f90",
+    "header": "include/scifort_generated_spatial_hausdorff.h",
+    "coverage": "bindings/cabi_config/spatial_hausdorff_coverage.json",
+    "shape_documentation": "docs/spatial_hausdorff_shapes.md"
+  }
+}

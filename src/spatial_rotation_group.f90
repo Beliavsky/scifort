@@ -25,20 +25,20 @@ module scifort_spatial_rotation_group
 
 contains
 
-    pure subroutine mark(status, code)
+    recursive pure subroutine mark(status, code)
         integer, intent(out), optional :: status !! zero for success, one for invalid input
         integer, intent(in) :: code !! spatial rotation status code
         if (present(status)) status = code
     end subroutine mark
 
-    function invalid_rotation() result(r)
+    recursive function invalid_rotation() result(r)
         type(rotation_type) :: r
         r = rotation_from_quat([0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp])
     end function invalid_rotation
 
     ! Add a quaternion unless it is equal up to the q/-q equivalence. The
     ! tetrahedral, octahedral and icosahedral groups contain at most 60 elements.
-    subroutine add_unique(quats, n, q)
+    recursive subroutine add_unique(quats, n, q)
         real(dp), intent(inout) :: quats(4,60) !! accepted scalar-last unit quaternions
         integer, intent(inout) :: n !! number of accepted rotations, updated in place
         real(dp), intent(in) :: q(4) !! new quaternion in scalar-last convention
@@ -59,7 +59,7 @@ contains
     ! proper rotations), extended to the binary octahedral and binary
     ! icosahedral groups. The latter uses the 120 vertices of the 600-cell:
     ! coordinate permutations are EVEN and the three nonzero signs independent.
-    subroutine polyhedral_quaternions(group, quats, n)
+    recursive subroutine polyhedral_quaternions(group, quats, n)
         character(len=1), intent(in) :: group !! one of T, O, I
         real(dp), intent(out) :: quats(4,60) !! distinct elements, scalar-last
         integer, intent(out) :: n !! group order
@@ -142,7 +142,7 @@ contains
 
     ! Match SciPy Rotation.create_group('Cn'|'Dn'|'T'|'O'|'I'). Group
     ! elements may have a different enumeration order than in SciPy.
-    function rotation_create_group(group, axis, status) result(out)
+    recursive function rotation_create_group(group, axis, status) result(out)
         character(len=*), intent(in) :: group !! 'Cn', 'Dn', 'T', 'O', or 'I', case-sensitive
         character(len=*), intent(in), optional :: axis !! X/Y/Z for Cn/Dn (default Z); ignored for T/O/I
         integer, intent(out), optional :: status !! zero on success, invalid input otherwise
@@ -219,7 +219,7 @@ contains
     ! Return the minimum-angle representative of l*p*r over the supplied
     ! symmetries. Abs(q_w) is monotonic in the principal rotation angle;
     ! maximizing it avoids repeated acos and is stable near zero rotation.
-    function reduce_rotation(p, left, right, index_left, index_right, status) result(out)
+    recursive function reduce_rotation(p, left, right, index_left, index_right, status) result(out)
         type(rotation_type), intent(in) :: p !! input rotation
         type(rotation_stack_type), intent(in), optional :: left !! left symmetry group
         type(rotation_stack_type), intent(in), optional :: right !! right symmetry group
@@ -282,12 +282,15 @@ contains
 
     ! Batch version corresponding to Rotation.reduce on a Rotation stack.
     ! Each input rotation is reduced independently using the same groups.
-    function reduce_rotation_stack(p, left, right, index_left, index_right, status) result(out)
+    recursive function reduce_rotation_stack(p, left, right, index_left, index_right, status) result(out)
+        !! n=p%size()>=1; supplied groups must be valid and nonempty.
         type(rotation_stack_type), intent(in) :: p !! input stack
         type(rotation_stack_type), intent(in), optional :: left !! left symmetry group
         type(rotation_stack_type), intent(in), optional :: right !! right symmetry group
-        integer, allocatable, intent(out), optional :: index_left(:) !! 1-based group indices; zeros if omitted
-        integer, allocatable, intent(out), optional :: index_right(:) !! 1-based group indices; zeros if omitted
+        integer, allocatable, intent(out), optional :: index_left(:) !! shape (n) on success; one-based left group indices; zero
+        !! when absent
+        integer, allocatable, intent(out), optional :: index_right(:) !! shape (n) on success; one-based right group indices; zero
+        !! when absent
         integer, intent(out), optional :: status !! zero on success, invalid input otherwise
         type(rotation_stack_type) :: out
         type(rotation_type), allocatable :: result(:)

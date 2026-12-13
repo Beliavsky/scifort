@@ -1,0 +1,206 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "rotation",
+        "scale",
+        "status",
+        "used_rotation1",
+        "used_rotation2"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2",
+        "n_b1",
+        "n_b2",
+        "n_rotation1",
+        "n_rotation2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0,
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_rotation1": 0,
+        "n_rotation2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "orthogonal_procrustes",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_rotation1": {
+            "argument": "rotation",
+            "axis": 1
+          },
+          "n_rotation2": {
+            "argument": "rotation",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0,
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_rotation1": 0,
+          "n_rotation2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ],
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "rotation": [
+          "n_rotation1",
+          "n_rotation2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_procrustes_orthogonal_procrustes"
+      ]
+    },
+    {
+      "arguments": [
+        "data1",
+        "data2",
+        "mtx1",
+        "mtx2",
+        "disparity",
+        "status",
+        "used_mtx11",
+        "used_mtx12",
+        "used_mtx21",
+        "used_mtx22"
+      ],
+      "dimension_order": [
+        "n_data11",
+        "n_data12",
+        "n_data21",
+        "n_data22",
+        "n_mtx11",
+        "n_mtx12",
+        "n_mtx21",
+        "n_mtx22"
+      ],
+      "dimensions": {
+        "n_data11": 0,
+        "n_data12": 0,
+        "n_data21": 0,
+        "n_data22": 0,
+        "n_mtx11": 0,
+        "n_mtx12": 0,
+        "n_mtx21": 0,
+        "n_mtx22": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "procrustes",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_data11": {
+            "argument": "data1",
+            "axis": 1
+          },
+          "n_data12": {
+            "argument": "data1",
+            "axis": 2
+          },
+          "n_data21": {
+            "argument": "data2",
+            "axis": 1
+          },
+          "n_data22": {
+            "argument": "data2",
+            "axis": 2
+          },
+          "n_mtx11": {
+            "argument": "mtx1",
+            "axis": 1
+          },
+          "n_mtx12": {
+            "argument": "mtx1",
+            "axis": 2
+          },
+          "n_mtx21": {
+            "argument": "mtx2",
+            "axis": 1
+          },
+          "n_mtx22": {
+            "argument": "mtx2",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_data11": 0,
+          "n_data12": 0,
+          "n_data21": 0,
+          "n_data22": 0,
+          "n_mtx11": 0,
+          "n_mtx12": 0,
+          "n_mtx21": 0,
+          "n_mtx22": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data1": [
+          "n_data11",
+          "n_data12"
+        ],
+        "data2": [
+          "n_data21",
+          "n_data22"
+        ],
+        "mtx1": [
+          "n_mtx11",
+          "n_mtx12"
+        ],
+        "mtx2": [
+          "n_mtx21",
+          "n_mtx22"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_procrustes_procrustes"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/spatial_procrustes_bridge.f90",
+  "source_sha256": "58168b524da3f2ca80bc684d4c8ac215315ce4465deca9e3594d63f508f4824f"
+}

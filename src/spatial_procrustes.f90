@@ -20,9 +20,10 @@ contains
     ! One-sided Jacobi orthogonalization of C's columns supplies the polar
     ! factor U V^T directly. Unlike an eigendecomposition of C^T C, it does
     ! not square C's singular-value condition number.
-    pure subroutine polar_rotation(cross, rotation, nuclear_norm, status)
-        real(dp), intent(in) :: cross(:,:) !! square real cross-product matrix
-        real(dp), intent(out) :: rotation(:,:) !! orthogonal factor, same shape as cross
+    recursive pure subroutine polar_rotation(cross, rotation, nuclear_norm, status)
+        !! d=size(cross,1)>=1; both arrays are square and share d.
+        real(dp), intent(in) :: cross(:,:) !! shape (d,d); real cross-product matrix
+        real(dp), intent(out) :: rotation(:,:) !! shape (d,d); orthogonal polar factor
         real(dp), intent(out) :: nuclear_norm !! sum of singular values of cross
         integer, intent(out) :: status !! 0 success; 1 invalid; 2 no convergence
         integer, parameter :: max_sweeps = 120
@@ -158,10 +159,11 @@ contains
         status = spatial_distance_success
     end subroutine polar_rotation
 
-    pure subroutine orthogonal_procrustes(a, b, rotation, scale, status)
-        real(dp), intent(in) :: a(:,:) !! input observations (rows, coordinates)
-        real(dp), intent(in) :: b(:,:) !! target observations, same shape as a
-        real(dp), allocatable, intent(out) :: rotation(:,:) !! orthogonal mapping a R to b
+    recursive pure subroutine orthogonal_procrustes(a, b, rotation, scale, status)
+        !! n=size(a,1)>=1, d=size(a,2)>=1; b has the same shape as a.
+        real(dp), intent(in) :: a(:,:) !! shape (n,d); source observations
+        real(dp), intent(in) :: b(:,:) !! shape (n,d); target observations
+        real(dp), allocatable, intent(out) :: rotation(:,:) !! shape (d,d) on success; orthogonal map a R to b
         real(dp), intent(out) :: scale !! nuclear norm of transpose(a) times b
         integer, intent(out), optional :: status !! 0 success; 1 invalid; 2 no convergence
         real(dp), allocatable :: left(:,:), right(:,:), c(:,:)
@@ -205,9 +207,10 @@ contains
         if (present(status)) status = code
     end subroutine orthogonal_procrustes
 
-    pure subroutine standardize_points(data, standardized, valid)
-        real(dp), intent(in) :: data(:,:) !! finite rows of point coordinates
-        real(dp), intent(out) :: standardized(:,:) !! centered, unit-Frobenius data
+    recursive pure subroutine standardize_points(data, standardized, valid)
+        !! n=size(data,1)>=2, d=size(data,2)>=1; output extents match data.
+        real(dp), intent(in) :: data(:,:) !! shape (n,d); finite point coordinates
+        real(dp), intent(out) :: standardized(:,:) !! shape (n,d); centered unit-Frobenius coordinates
         logical, intent(out) :: valid !! true if input has nonzero centered norm
         real(dp) :: maximum, magnitude, anchor
         integer :: j, n, d
@@ -234,11 +237,13 @@ contains
         valid = .true.
     end subroutine standardize_points
 
-    pure subroutine procrustes(data1, data2, mtx1, mtx2, disparity, status)
-        real(dp), intent(in) :: data1(:,:) !! reference point configuration, rows are points
-        real(dp), intent(in) :: data2(:,:) !! configuration to align, same shape as data1
-        real(dp), allocatable, intent(out) :: mtx1(:,:) !! centered, unit-Frobenius reference
-        real(dp), allocatable, intent(out) :: mtx2(:,:) !! rotated/reflected/scaled data2
+    recursive pure subroutine procrustes(data1, data2, mtx1, mtx2, disparity, status)
+        !! n=size(data1,1)>=2, d=size(data1,2)>=1; data2 has the same shape.
+        !! Both inputs must have a nonzero centered norm; failure outputs have shape (0,0).
+        real(dp), intent(in) :: data1(:,:) !! shape (n,d); reference point configuration
+        real(dp), intent(in) :: data2(:,:) !! shape (n,d); configuration to align
+        real(dp), allocatable, intent(out) :: mtx1(:,:) !! shape (n,d) on success; centered unit-Frobenius reference
+        real(dp), allocatable, intent(out) :: mtx2(:,:) !! shape (n,d) on success; aligned scaled coordinates
         real(dp), intent(out) :: disparity !! sum of squared pointwise differences
         integer, intent(out), optional :: status !! 0 success; 1 invalid; 2 no convergence
         real(dp), allocatable :: rotation(:,:)
