@@ -80,10 +80,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -178,7 +183,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine periodogram_complex
@@ -219,10 +224,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -329,7 +339,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine welch_complex
@@ -373,10 +383,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_cross_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -487,7 +502,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine csd_complex
@@ -528,10 +543,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -630,7 +650,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine coherence_complex
@@ -680,10 +700,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_stft_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         times=0
@@ -804,7 +829,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine stft_complex
@@ -860,10 +885,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_spectrogram_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         times=0
@@ -988,7 +1018,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine spectrogram_complex
@@ -1032,10 +1062,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_cross_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -1146,7 +1181,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine csd_real_complex
@@ -1190,10 +1225,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_cross_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -1304,7 +1344,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine csd_complex_real
@@ -1345,10 +1385,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -1447,7 +1492,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine coherence_real_complex
@@ -1488,10 +1533,15 @@ contains
         integer, intent(out) :: status !! native status; 9 invalid capacity; 10 callback failure
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         type(fb_type_spectral_result) :: fb_result
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         frequencies=0
         frequencies_used1=0
         power=0
@@ -1590,7 +1640,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine coherence_complex_real

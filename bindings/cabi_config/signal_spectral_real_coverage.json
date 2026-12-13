@@ -1528,5 +1528,5 @@
   ],
   "public_api_count": 6,
   "source": "src/c_api/generated/signal_spectral_real_bridge.f90",
-  "source_sha256": "be51d343cf8bdd3d66a3d18a218d0d367ca0cc2300505aac54de1ee2880b605a"
+  "source_sha256": "018e36309ef13b3a184ec0af34267320b791358429879054b63c18085bb2e58e"
 }

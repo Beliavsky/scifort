@@ -6,6 +6,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_callback_capture
 
 
 def prepare(rule,arg,tree,imports,config,root):
@@ -71,24 +72,14 @@ def prepare(rule,arg,tree,imports,config,root):
     optional=arg['optional']
     arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
                _paired_procedure=paired)
-    declarations=[];initialize=[];actual=adapter;callback=arg['name']
     if optional:
         interfaces[native]=[
             '    abstract interface','        function '+native+'('+','.join(inputs)+') result(fb_result)',
             '            import '+kind,'            implicit none',*declarations_in,
             '            '+category+'('+kind+'), allocatable :: fb_result(:)',
             '        end function '+native,'    end interface']
-        actual='fb_proc_'+arg['name'];generate.identifier(actual)
-        # Some supported compilers lose the interface of an optional procedure
-        # dummy when it is called from an internal function. Capture it through
-        # an explicitly typed, per-call pointer before entering that function.
-        callback='fb_callback_'+arg['name'];generate.identifier(callback)
-        declarations=['        procedure('+native+'), pointer :: '+actual,
-                      '        procedure('+paired+'), pointer :: '+callback]
-        initialize=['        nullify('+actual+')','        nullify('+callback+')',
-                    '        if (present('+arg['name']+')) then',
-                    '            '+callback+' => '+arg['name'],
-                    '            '+actual+' => '+adapter,'        end if']
+    callback,actual,declarations,initialize=forward_callback_capture.prepare(
+        arg['name'],paired,native,adapter,optional)
     adapters=[
         '        recursive function '+adapter+'('+','.join(inputs)+') result(fb_result)',
         '            use, intrinsic :: ieee_arithmetic, only: ieee_is_finite',

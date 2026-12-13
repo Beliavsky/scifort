@@ -1,9 +1,12 @@
 # C ABI generator prototype
 
-Optional allocated-result callback adapters capture the supplied procedure in an
+Optional callback adapters capture the supplied procedure in an
 explicitly typed, call-local procedure pointer before invoking it from an internal
-function. This preserves the callback interface on gfortran 16, including real
-and complex results. Initialize both callback and native-adapter pointers on each
+procedure. This preserves the callback interface on gfortran 16, including real
+and complex results. This applies to in-place callbacks, array-returning
+functions, allocated-result functions and pure predicates through the shared
+`forward_callback_capture.py` helper. Required callbacks retain their direct
+call target. Initialize both callback and native-adapter pointers on each
 call, and associate them only when the optional callback is present; otherwise
 the native default remains active. The pointers have no saved or global state.
 

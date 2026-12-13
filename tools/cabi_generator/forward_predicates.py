@@ -6,6 +6,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_callback_capture
 
 
 def prepare(rule,arg,tree,imports,config,root):
@@ -62,19 +63,18 @@ def prepare(rule,arg,tree,imports,config,root):
     optional=arg['optional']
     arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
                _paired_procedure=paired)
-    declarations=[];initialize=[];actual=adapter
+    native=None
     if optional:
         native='fb_native_predicate_'+str(count)
         interfaces[native]=[
             '    abstract interface','        pure function '+native+'('+','.join(names)+') result(fb_value)',
             '            import '+kind,'            implicit none',*declarations_in,
             '            logical :: fb_value','        end function '+native,'    end interface']
-        actual='fb_proc_'+arg['name'];generate.identifier(actual)
-        declarations=['        procedure('+native+'), pointer :: '+actual]
-        initialize=['        nullify('+actual+')','        if (present('+arg['name']+')) '+actual+' => '+adapter]
+    callback,actual,declarations,initialize=forward_callback_capture.prepare(
+        arg['name'],paired,native,adapter,optional)
     adapters=['        recursive pure function '+adapter+'('+','.join(names)+') result(fb_value)',
         *declarations_in,'            logical :: fb_value',
-        '            fb_value='+arg['name']+'('+','.join(names)+')==1.0_'+kind,
+        '            fb_value='+callback+'('+','.join(names)+')==1.0_'+kind,
         '        end function '+adapter]
     return dict(interfaces=interfaces,adapters=adapters,declarations=declarations,
                 initialize=initialize,actual=actual)

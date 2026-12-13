@@ -1685,5 +1685,5 @@
   ],
   "public_api_count": 8,
   "source": "src/c_api/generated/signal_fourier_rate_bridge.f90",
-  "source_sha256": "fd3d109a7c6b113225779711d8c47a1f16f6d3ab1f037b176dab2034ac27ca5c"
+  "source_sha256": "f833bf539adfede2f15a24b2a8a82419c55ee275b8da6adc2fbc04eb3eb22fe5"
 }

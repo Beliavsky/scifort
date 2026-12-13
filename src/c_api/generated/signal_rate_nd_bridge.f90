@@ -99,6 +99,7 @@ contains
         !! weights
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         real(kind=dp), target :: fb_dummy_x(1)
@@ -136,7 +137,11 @@ contains
         real(kind=dp), contiguous, pointer :: fb_y_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         !! Zero-initialized native inout: independent staging output; publish only after native completion
         y=0
         status=9
@@ -421,7 +426,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
     end subroutine resample_into_real
     recursive subroutine resample_into_complex(x_shape,y_shape,x,y,num,window,t,output_times, &
@@ -467,7 +472,9 @@ contains
         !! weights
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         procedure(fb_function_real_complex_1), pointer :: fb_proc_complex_window_function
+        procedure(fb_pair_function_real_complex_1), pointer :: fb_callback_complex_window_function
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         complex(kind=dp), target :: fb_dummy_x(1)
@@ -505,9 +512,17 @@ contains
         complex(kind=dp), contiguous, pointer :: fb_y_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         nullify(fb_proc_complex_window_function)
-        if (present(complex_window_function)) fb_proc_complex_window_function => fb_adapter_complex_window_function
+        nullify(fb_callback_complex_window_function)
+        if (present(complex_window_function)) then
+            fb_callback_complex_window_function => complex_window_function
+            fb_proc_complex_window_function => fb_adapter_complex_window_function
+        end if
         !! Zero-initialized native inout: independent staging output; publish only after native completion
         y=0
         status=9
@@ -837,7 +852,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
         recursive function fb_adapter_complex_window_function(fb_values) result(fb_function_result)
             !! n1=size(fb_values,1)>=0
@@ -845,7 +860,7 @@ contains
             complex(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call complex_window_function(fb_values,fb_function_result)
+            call fb_callback_complex_window_function(fb_values,fb_function_result)
         end function fb_adapter_complex_window_function
     end subroutine resample_into_complex
     recursive subroutine poly_into_rr(x_shape,y_shape,x,y,up,down,taps,window,beta,padtype,cval, &

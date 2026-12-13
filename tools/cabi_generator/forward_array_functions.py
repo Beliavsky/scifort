@@ -6,6 +6,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_callback_capture
 
 
 def prepare(rule,arg,tree,imports,config,root):
@@ -79,7 +80,6 @@ def prepare(rule,arg,tree,imports,config,root):
     optional=arg['optional']
     arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
                _paired_procedure=paired)
-    declarations=[];initialize=[];actual=adapter
     if optional:
         interfaces[native]=[
             '    abstract interface','        function '+native+'(fb_values) result(fb_function_result)',
@@ -87,9 +87,8 @@ def prepare(rule,arg,tree,imports,config,root):
             '            '+category+'('+kind+'), intent(in) :: fb_values('+dimensions+') !! shape ('+symbols+'); input',
             '            '+result_category+'('+kind+') :: fb_function_result('+extents+')',
             '        end function '+native,'    end interface']
-        actual='fb_proc_'+arg['name'];generate.identifier(actual)
-        declarations=['        procedure('+native+'), pointer :: '+actual]
-        initialize=['        nullify('+actual+')','        if (present('+arg['name']+')) '+actual+' => '+adapter]
+    callback,actual,declarations,initialize=forward_callback_capture.prepare(
+        arg['name'],paired,native,adapter,optional)
     adapters=[
         '        recursive function '+adapter+'(fb_values) result(fb_function_result)',
         '            !! '+note,
@@ -97,7 +96,7 @@ def prepare(rule,arg,tree,imports,config,root):
         '            '+result_category+'('+kind+') :: fb_function_result('+extents+')',
         '            fb_function_result=0',
         '            if (fb_callback_failure/=0) return',
-        '            call '+arg['name']+'(fb_values,fb_function_result)',
+        '            call '+callback+'(fb_values,fb_function_result)',
         '        end function '+adapter]
     return dict(interfaces=interfaces,adapters=adapters,declarations=declarations,
                 initialize=initialize,actual=actual)

@@ -88,11 +88,16 @@ contains
         real(kind=dp), intent(out) :: values(:,:) !! shape (n_values1,n_values2); native result in an exact-size caller buffer
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         real(kind=dp), allocatable :: fb_result(:,:)
         values=0
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         status=0
         if (present(t)) then
             if (present(frequency_window)) then
@@ -224,7 +229,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
     end subroutine resample_nd_r2
     recursive subroutine resample_nd_c2(x,num,window,t,output_times,domain,axis,status, &
@@ -268,14 +273,24 @@ contains
         complex(kind=dp), intent(out) :: values(:,:) !! shape (n_values1,n_values2); native result in an exact-size caller buffer
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         procedure(fb_function_real_complex_1), pointer :: fb_proc_complex_window_function
+        procedure(fb_pair_function_real_complex_1), pointer :: fb_callback_complex_window_function
         complex(kind=dp), allocatable :: fb_result(:,:)
         values=0
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         nullify(fb_proc_complex_window_function)
-        if (present(complex_window_function)) fb_proc_complex_window_function => fb_adapter_complex_window_function
+        nullify(fb_callback_complex_window_function)
+        if (present(complex_window_function)) then
+            fb_callback_complex_window_function => complex_window_function
+            fb_proc_complex_window_function => fb_adapter_complex_window_function
+        end if
         status=0
         if (present(t)) then
             if (present(frequency_window)) then
@@ -563,7 +578,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
         recursive function fb_adapter_complex_window_function(fb_values) result(fb_function_result)
             !! n1=size(fb_values,1)>=0
@@ -571,7 +586,7 @@ contains
             complex(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call complex_window_function(fb_values,fb_function_result)
+            call fb_callback_complex_window_function(fb_values,fb_function_result)
         end function fb_adapter_complex_window_function
     end subroutine resample_nd_c2
     recursive subroutine resample_nd_r3(x,num,window,t,output_times,axis,status, &
@@ -615,11 +630,16 @@ contains
         !! buffer
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         real(kind=dp), allocatable :: fb_result(:,:,:)
         values=0
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         status=0
         if (present(t)) then
             if (present(frequency_window)) then
@@ -751,7 +771,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
     end subroutine resample_nd_r3
     recursive subroutine resample_nd_c3(x,num,window,t,output_times,domain,axis,status, &
@@ -800,14 +820,24 @@ contains
         !! caller buffer
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         procedure(fb_function_real_complex_1), pointer :: fb_proc_complex_window_function
+        procedure(fb_pair_function_real_complex_1), pointer :: fb_callback_complex_window_function
         complex(kind=dp), allocatable :: fb_result(:,:,:)
         values=0
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         nullify(fb_proc_complex_window_function)
-        if (present(complex_window_function)) fb_proc_complex_window_function => fb_adapter_complex_window_function
+        nullify(fb_callback_complex_window_function)
+        if (present(complex_window_function)) then
+            fb_callback_complex_window_function => complex_window_function
+            fb_proc_complex_window_function => fb_adapter_complex_window_function
+        end if
         status=0
         if (present(t)) then
             if (present(frequency_window)) then
@@ -1095,7 +1125,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
         recursive function fb_adapter_complex_window_function(fb_values) result(fb_function_result)
             !! n1=size(fb_values,1)>=0
@@ -1103,7 +1133,7 @@ contains
             complex(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call complex_window_function(fb_values,fb_function_result)
+            call fb_callback_complex_window_function(fb_values,fb_function_result)
         end function fb_adapter_complex_window_function
     end subroutine resample_nd_c3
     recursive subroutine resample_real(x,num,window,t,output_times,status,frequency_window, &
@@ -1136,11 +1166,16 @@ contains
         real(kind=dp), intent(out) :: values(:) !! shape (n_values1); native result in an exact-size caller buffer
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         real(kind=dp), allocatable :: fb_result(:)
         values=0
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         status=0
         if (present(t)) then
             if (present(frequency_window)) then
@@ -1264,7 +1299,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
     end subroutine resample_real
     recursive subroutine resample_complex(x,num,window,t,output_times,domain,status, &
@@ -1304,14 +1339,24 @@ contains
         complex(kind=dp), intent(out) :: values(:) !! shape (n_values1); native result in an exact-size caller buffer
         integer :: fb_callback_failure
         procedure(fb_function_real_real_1), pointer :: fb_proc_window_function
+        procedure(fb_pair_function_real_real_1), pointer :: fb_callback_window_function
         procedure(fb_function_real_complex_1), pointer :: fb_proc_complex_window_function
+        procedure(fb_pair_function_real_complex_1), pointer :: fb_callback_complex_window_function
         complex(kind=dp), allocatable :: fb_result(:)
         values=0
         fb_callback_failure=0
         nullify(fb_proc_window_function)
-        if (present(window_function)) fb_proc_window_function => fb_adapter_window_function
+        nullify(fb_callback_window_function)
+        if (present(window_function)) then
+            fb_callback_window_function => window_function
+            fb_proc_window_function => fb_adapter_window_function
+        end if
         nullify(fb_proc_complex_window_function)
-        if (present(complex_window_function)) fb_proc_complex_window_function => fb_adapter_complex_window_function
+        nullify(fb_callback_complex_window_function)
+        if (present(complex_window_function)) then
+            fb_callback_complex_window_function => complex_window_function
+            fb_proc_complex_window_function => fb_adapter_complex_window_function
+        end if
         status=0
         if (present(t)) then
             if (present(frequency_window)) then
@@ -1599,7 +1644,7 @@ contains
             real(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call window_function(fb_values,fb_function_result)
+            call fb_callback_window_function(fb_values,fb_function_result)
         end function fb_adapter_window_function
         recursive function fb_adapter_complex_window_function(fb_values) result(fb_function_result)
             !! n1=size(fb_values,1)>=0
@@ -1607,7 +1652,7 @@ contains
             complex(dp) :: fb_function_result(size(fb_values,1))
             fb_function_result=0
             if (fb_callback_failure/=0) return
-            call complex_window_function(fb_values,fb_function_result)
+            call fb_callback_complex_window_function(fb_values,fb_function_result)
         end function fb_adapter_complex_window_function
     end subroutine resample_complex
     recursive subroutine evaluate_real_frequency_window(nx,callback,weights,status)

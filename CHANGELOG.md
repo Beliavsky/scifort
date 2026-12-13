@@ -1,3 +1,14 @@
+## 2026-12-13 - Portable optional callbacks across forwarding adapters
+
+- Extend typed, call-local callback capture to in-place callbacks, array-returning
+  functions and pure predicates, fixing the gfortran 16 spectral detrend bridge
+  compilation failure. All four optional callback families now share one generic
+  capture helper, including the previously corrected allocated-result family.
+- Regenerate affected bridges and checksum manifests without changing C symbols
+  or buffer contracts. Regression tests cover absent and supplied callbacks,
+  required callbacks, real/complex arrays and higher ranks with strict interface
+  checks and runtime checks as well as optimized builds.
+
 ## 2026-12-13 - Portable optional allocated-result callbacks
 
 - Generate an explicitly typed, call-local procedure pointer for optional

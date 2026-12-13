@@ -2522,5 +2522,5 @@
   ],
   "public_api_count": 10,
   "source": "src/c_api/generated/signal_spectral_complex_bridge.f90",
-  "source_sha256": "22f5bc2928d6268695f74067b2cfe6e3d69420138a8fcd00b94e74d2fe09e0b0"
+  "source_sha256": "965b406575c5beb66316599229b10050fb0cde038ab423e1eea72187c7baa00c"
 }

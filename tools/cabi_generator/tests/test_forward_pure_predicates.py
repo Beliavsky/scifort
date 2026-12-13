@@ -91,6 +91,12 @@ class PurePredicateTests(unittest.TestCase):
 
     def test_validation_and_reproducibility(self):
         self.assertEqual(self.emit(),self.emit())
+        text=self.source.read_text()
+        self.assertIn('procedure(fb_pure_predicate_3), pointer :: fb_callback_func',text)
+        self.assertIn('nullify(fb_callback_func)',text)
+        self.assertIn('fb_callback_func => func',text)
+        self.assertIn('fb_value=fb_callback_func(fb_x1,fb_x2,fb_x3)==',text)
+        self.assertIn('fb_value=func(fb_x1,fb_x2)==',text)
         outputs=generate.generate(self.config,self.root)
         header=outputs[self.root/'adapter.h']
         self.assertIn('Pure scalar callbacks must not mutate inputs, context, or external/global state.',header)

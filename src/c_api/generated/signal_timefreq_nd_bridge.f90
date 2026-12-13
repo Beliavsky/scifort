@@ -93,6 +93,7 @@ contains
         procedure(fb_pair_real_1), optional :: detrend_callback !! paired segment transform; borrowed until return
         integer :: fb_callback_failure
         procedure(fb_inplace_real_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_real_1), pointer :: fb_callback_detrend_callback
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         real(kind=dp), target :: fb_dummy_x(1)
@@ -128,7 +129,11 @@ contains
         complex(kind=dp), contiguous, pointer :: fb_result_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         !! Zero-initialized native inout: native staging writes a complete result; select zero initial data
         result=0
         status=9
@@ -513,7 +518,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine stft_real
@@ -562,6 +567,7 @@ contains
         procedure(fb_pair_complex_1), optional :: detrend_callback !! paired segment transform; borrowed until return
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         complex(kind=dp), target :: fb_dummy_x(1)
@@ -597,7 +603,11 @@ contains
         complex(kind=dp), contiguous, pointer :: fb_result_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         !! Zero-initialized native inout: native staging writes a complete result; select zero initial data
         result=0
         status=9
@@ -982,7 +992,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine stft_complex
@@ -1030,6 +1040,7 @@ contains
         procedure(fb_pair_real_1), optional :: detrend_callback !! paired segment transform; borrowed until return
         integer :: fb_callback_failure
         procedure(fb_inplace_real_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_real_1), pointer :: fb_callback_detrend_callback
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         real(kind=dp), target :: fb_dummy_x(1)
@@ -1065,7 +1076,11 @@ contains
         real(kind=dp), contiguous, pointer :: fb_result_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         !! Zero-initialized native inout: native staging writes a complete result; select zero initial data
         result=0
         status=9
@@ -1436,7 +1451,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine spectrogram_rr
@@ -1484,6 +1499,7 @@ contains
         procedure(fb_pair_complex_1), optional :: detrend_callback !! paired segment transform; borrowed until return
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         complex(kind=dp), target :: fb_dummy_x(1)
@@ -1519,7 +1535,11 @@ contains
         real(kind=dp), contiguous, pointer :: fb_result_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         !! Zero-initialized native inout: native staging writes a complete result; select zero initial data
         result=0
         status=9
@@ -1890,7 +1910,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine spectrogram_cr
@@ -1938,6 +1958,7 @@ contains
         procedure(fb_pair_real_1), optional :: detrend_callback !! paired segment transform; borrowed until return
         integer :: fb_callback_failure
         procedure(fb_inplace_real_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_real_1), pointer :: fb_callback_detrend_callback
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         real(kind=dp), target :: fb_dummy_x(1)
@@ -1973,7 +1994,11 @@ contains
         complex(kind=dp), contiguous, pointer :: fb_result_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         !! Zero-initialized native inout: native staging writes a complete result; select zero initial data
         result=0
         status=9
@@ -2344,7 +2369,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine spectrogram_rc
@@ -2392,6 +2417,7 @@ contains
         procedure(fb_pair_complex_1), optional :: detrend_callback !! paired segment transform; borrowed until return
         integer :: fb_callback_failure
         procedure(fb_inplace_complex_1), pointer :: fb_proc_detrend_callback
+        procedure(fb_pair_complex_1), pointer :: fb_callback_detrend_callback
         integer :: fb_rank
         type(c_ptr) :: fb_address_x
         complex(kind=dp), target :: fb_dummy_x(1)
@@ -2427,7 +2453,11 @@ contains
         complex(kind=dp), contiguous, pointer :: fb_result_15(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
         fb_callback_failure=0
         nullify(fb_proc_detrend_callback)
-        if (present(detrend_callback)) fb_proc_detrend_callback => fb_adapter_detrend_callback
+        nullify(fb_callback_detrend_callback)
+        if (present(detrend_callback)) then
+            fb_callback_detrend_callback => detrend_callback
+            fb_proc_detrend_callback => fb_adapter_detrend_callback
+        end if
         !! Zero-initialized native inout: native staging writes a complete result; select zero initial data
         result=0
         status=9
@@ -2798,7 +2828,7 @@ contains
                 fb_callback_failure=9
                 return
             end if
-            call detrend_callback(fb_values,fb_output)
+            call fb_callback_detrend_callback(fb_values,fb_output)
             fb_values=fb_output
         end subroutine fb_adapter_detrend_callback
     end subroutine spectrogram_cc

@@ -109,6 +109,13 @@ class ForwardArrayFunctionTests(unittest.TestCase):
         self.assertEqual(self.emit(),self.emit())
         text=self.source.read_text()
         self.assertIn('nullify(fb_proc_func)',text)
+        self.assertIn('nullify(fb_callback_func)',text)
+        self.assertIn('fb_callback_func => func',text)
+        self.assertIn('call fb_callback_func(fb_values,fb_function_result)',text)
+        # The required fill/total callbacks retain direct calls; only the
+        # optional apply callbacks need captured pointers.
+        self.assertEqual(text.count('call fb_callback_func(fb_values,fb_function_result)'),len(CASES))
+        self.assertEqual(text.count('call func(fb_values,fb_function_result)'),len(CASES)+1)
         self.assertNotIn('=> null()',text)
         generate.generate(self.config,self.root)
         baseline=copy.deepcopy(self.bridge)

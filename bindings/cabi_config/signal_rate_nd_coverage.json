@@ -2700,5 +2700,5 @@
   ],
   "public_api_count": 15,
   "source": "src/c_api/generated/signal_rate_nd_bridge.f90",
-  "source_sha256": "9e2544c3a787ee90fec13d2f4d30a84e1ae011e2f733f72daa2b8dde939d4f31"
+  "source_sha256": "846d3686722c79d97e7e3b283074bafb24421d0f93597c24529c7c31f6d21bb8"
 }

@@ -15,6 +15,7 @@ import forward_predicates
 import forward_array_subroutines
 import forward_vector_reductions
 import forward_packed_callbacks
+import forward_callback_capture
 
 
 def describe(node,args):
@@ -112,6 +113,7 @@ def prepare(rules,args,node,tree,config,root):
         optional=arg['optional']
         arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
                    _paired_procedure=paired)
+        inplace=None
         if optional:
             inplace='fb_inplace_'+category+'_'+str(rank)
             interfaces[inplace]=[
@@ -120,11 +122,11 @@ def prepare(rules,args,node,tree,config,root):
                 '            import '+kind,'            implicit none',
                 '            '+category+'('+kind+'), intent(inout) :: values('+dimensions+') !! shape ('+symbols+'); values',
                 '        end subroutine '+inplace,'    end interface']
-            pointer='fb_proc_'+name;generate.identifier(pointer)
-            actuals[name]=pointer
-            declarations+=['        procedure('+inplace+'), pointer :: '+pointer]
-            initialize+=['        nullify('+pointer+')','        if (present('+name+')) '+pointer+' => '+adapter]
-        else:actuals[name]=adapter
+        callback,actual,local_declarations,local_initialize=forward_callback_capture.prepare(
+            name,paired,inplace,adapter,optional)
+        actuals[name]=actual
+        declarations+=local_declarations
+        initialize+=local_initialize
         adapters += ['        recursive subroutine '+adapter+'(fb_values)',
             '            !! '+note.replace('size(values,','size(fb_values,'),
             '            '+category+'('+kind+'), intent(inout) :: fb_values('+dimensions+') !! shape ('+symbols+'); values',
@@ -135,7 +137,7 @@ def prepare(rules,args,node,tree,config,root):
             '            if (fb_allocation_status/=0) then',
             '                fb_callback_failure='+str(config['invalid_status']),
             '                return','            end if',
-            '            call '+name+'(fb_values,fb_output)',
+            '            call '+callback+'(fb_values,fb_output)',
             '            fb_values=fb_output','        end subroutine '+adapter]
     if adapters:
         declarations=['        integer :: fb_callback_failure',*declarations]
