@@ -22,10 +22,12 @@ module scifort_interpolate_smoothing
     end interface
 contains
 
-    function smoothing_spline_scalar(x, y, w, lam, status, selected_lam) result(spline)
-        real(dp), intent(in) :: x(:) !! increasing x coordinates, length n >= 5
-        real(dp), intent(in) :: y(:) !! scalar observations at x, length n
-        real(dp), intent(in), optional :: w(:) !! positive weights, length n; default one
+    recursive function smoothing_spline_scalar(x, y, w, lam, status, selected_lam) result(spline)
+        !! n = size(x) >= 5; nodes are finite and strictly increasing.
+        !! Optional weights are finite and positive; lambda is finite and nonnegative.
+        real(dp), intent(in) :: x(:) !! shape (n); increasing real observation sites
+        real(dp), intent(in) :: y(:) !! shape (n); finite observations
+        real(dp), intent(in), optional :: w(:) !! shape (n); optional positive observation weights
         real(dp), intent(in), optional :: lam !! smoothing penalty, >=0; absent selects GCV optimum
         integer, intent(out), optional :: status !! 0 success, 1 invalid inputs, 2 singular solve
         real(dp), intent(out), optional :: selected_lam !! penalty chosen by GCV, or supplied lam
@@ -44,13 +46,16 @@ contains
         end if
     end function smoothing_spline_scalar
 
-    function smoothing_spline_channels(x, y, w, lam, status, selected_lam) result(spline)
-        real(dp), intent(in) :: x(:) !! increasing x coordinates, length n >= 5
-        real(dp), intent(in) :: y(:,:) !! observations (n, nchannels), matching SciPy axis=0
-        real(dp), intent(in), optional :: w(:) !! shared positive point weights, length n
+    recursive function smoothing_spline_channels(x, y, w, lam, status, selected_lam) result(spline)
+        !! n = size(x) >= 5; nodes are finite and strictly increasing.
+        !! Optional weights are finite and positive; lambda is finite and nonnegative.
+        !! m = size(y,2) >= 1; optional selected_lam contains one penalty per channel.
+        real(dp), intent(in) :: x(:) !! shape (n); increasing real observation sites
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observations
+        real(dp), intent(in), optional :: w(:) !! shape (n); optional positive observation weights
         real(dp), intent(in), optional :: lam !! common penalty, >=0; absent chooses GCV per channel
         integer, intent(out), optional :: status !! 0 success, 1 invalid inputs, 2 singular solve
-        real(dp), intent(out), optional :: selected_lam(:) !! chosen penalty for each channel
+        real(dp), intent(out), optional :: selected_lam(:) !! shape (m); chosen penalties on success, zero on failure
         type(ppoly_type) :: spline
         real(dp), allocatable :: coeff(:,:,:), lambdas(:)
         integer :: code
@@ -68,13 +73,15 @@ contains
         end if
     end function smoothing_spline_channels
 
-    subroutine make_coefficients(x,y,w_in,lam_in,coeff,lambdas,status)
-        real(dp), intent(in) :: x(:) !! strictly increasing finite observation sites
-        real(dp), intent(in) :: y(:,:) !! finite observations (n, channels)
-        real(dp), intent(in), optional :: w_in(:) !! positive observation weights
+    recursive subroutine make_coefficients(x,y,w_in,lam_in,coeff,lambdas,status)
+        !! n = size(x) >= 5; m = size(y,2) >= 1.
+        !! Nodes/data/positive weights are finite; optional lambda is finite and nonnegative.
+        real(dp), intent(in) :: x(:) !! shape (n); strictly increasing observation sites
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observations
+        real(dp), intent(in), optional :: w_in(:) !! shape (n); optional positive observation weights
         real(dp), intent(in), optional :: lam_in !! nonnegative penalty; absent uses GCV
-        real(dp), allocatable, intent(out) :: coeff(:,:,:) !! descending cubic coefficients (4,n-1,channels)
-        real(dp), allocatable, intent(out) :: lambdas(:) !! chosen penalties per channel
+        real(dp), allocatable, intent(out) :: coeff(:,:,:) !! shape (4,n-1,m) on success; allocated descending cubic coefficients
+        real(dp), allocatable, intent(out) :: lambdas(:) !! shape (m) on success; allocated selected penalties
         integer, intent(out) :: status !! success, invalid, or singular
         real(dp), allocatable :: h(:), w(:), q(:,:), b0(:), b1(:), b2(:), r0(:), r1(:)
         real(dp), allocatable :: rhs(:), m(:), fit(:), curv(:), residual(:)
@@ -157,16 +164,17 @@ contains
         status=smoothing_status_success
     end subroutine make_coefficients
 
-    subroutine factor_penalty(lambda,r0,r1,b0,b1,b2,d,l1,l2,status)
+    recursive subroutine factor_penalty(lambda,r0,r1,b0,b1,b2,d,l1,l2,status)
+        !! p = size(r0) >= 0; padded Cholesky outputs have p entries; empty systems are permitted.
         real(dp), intent(in) :: lambda !! smoothing penalty
-        real(dp), intent(in) :: r0(:) !! R main diagonal
-        real(dp), intent(in) :: r1(:) !! R first upper diagonal
-        real(dp), intent(in) :: b0(:) !! Q^T W^-1 Q main diagonal
-        real(dp), intent(in) :: b1(:) !! Q^T W^-1 Q first upper diagonal
-        real(dp), intent(in) :: b2(:) !! Q^T W^-1 Q second upper diagonal
-        real(dp), intent(out) :: d(:) !! Cholesky diagonal (positive)
-        real(dp), intent(out) :: l1(:) !! Cholesky first lower diagonal, l1(1)=0
-        real(dp), intent(out) :: l2(:) !! Cholesky second lower diagonal, l2(1:2)=0
+        real(dp), intent(in) :: r0(:) !! shape (p); roughness main diagonal
+        real(dp), intent(in) :: r1(:) !! shape (max(0,p-1)); roughness upper diagonal
+        real(dp), intent(in) :: b0(:) !! shape (p); weighted penalty main diagonal
+        real(dp), intent(in) :: b1(:) !! shape (max(0,p-1)); weighted penalty first upper diagonal
+        real(dp), intent(in) :: b2(:) !! shape (max(0,p-2)); weighted penalty second upper diagonal
+        real(dp), intent(out) :: d(:) !! shape (p); Cholesky diagonal on success
+        real(dp), intent(out) :: l1(:) !! shape (p); first lower diagonal with leading zero padding
+        real(dp), intent(out) :: l2(:) !! shape (p); second lower diagonal with leading zero padding
         integer, intent(out) :: status !! 0 for positive definite, 2 otherwise
         real(dp) :: pivot
         integer :: i, n
@@ -191,12 +199,14 @@ contains
         status=smoothing_status_success
     end subroutine factor_penalty
 
-    subroutine solve_factored(d,l1,l2,rhs,x)
-        real(dp), intent(in) :: d(:) !! lower Cholesky diagonal
-        real(dp), intent(in) :: l1(:) !! first subdiagonal
-        real(dp), intent(in) :: l2(:) !! second subdiagonal
-        real(dp), intent(in) :: rhs(:) !! system right-hand side
-        real(dp), intent(out) :: x(:) !! solution to L L^T x = rhs
+    recursive subroutine solve_factored(d,l1,l2,rhs,x)
+        !! p = size(rhs) >= 0; factors and solution all have p entries.
+        !! Diagonal entries are nonzero; lower diagonals have leading unused padding.
+        real(dp), intent(in) :: d(:) !! shape (p); Cholesky diagonal
+        real(dp), intent(in) :: l1(:) !! shape (p); padded first lower diagonal
+        real(dp), intent(in) :: l2(:) !! shape (p); padded second lower diagonal
+        real(dp), intent(in) :: rhs(:) !! shape (p); right-hand side
+        real(dp), intent(out) :: x(:) !! shape (p); solution
         real(dp) :: y(size(rhs)), z
         integer :: i, n
 
@@ -215,15 +225,16 @@ contains
         end do
     end subroutine solve_factored
 
-    subroutine solve_penalty(lambda,r0,r1,b0,b1,b2,rhs,x,status)
+    recursive subroutine solve_penalty(lambda,r0,r1,b0,b1,b2,rhs,x,status)
+        !! p = size(r0) >= 0; right-hand side and solution have p entries.
         real(dp), intent(in) :: lambda !! smoothing penalty
-        real(dp), intent(in) :: r0(:) !! R main diagonal
-        real(dp), intent(in) :: r1(:) !! R offdiagonal
-        real(dp), intent(in) :: b0(:) !! quadratic penalty main diagonal
-        real(dp), intent(in) :: b1(:) !! quadratic penalty first offdiagonal
-        real(dp), intent(in) :: b2(:) !! quadratic penalty second offdiagonal
-        real(dp), intent(in) :: rhs(:) !! system rhs
-        real(dp), intent(out) :: x(:) !! fitted inner second derivatives
+        real(dp), intent(in) :: r0(:) !! shape (p); roughness main diagonal
+        real(dp), intent(in) :: r1(:) !! shape (max(0,p-1)); roughness upper diagonal
+        real(dp), intent(in) :: b0(:) !! shape (p); weighted penalty main diagonal
+        real(dp), intent(in) :: b1(:) !! shape (max(0,p-1)); weighted penalty first upper diagonal
+        real(dp), intent(in) :: b2(:) !! shape (max(0,p-2)); weighted penalty second upper diagonal
+        real(dp), intent(in) :: rhs(:) !! shape (p); right-hand side
+        real(dp), intent(out) :: x(:) !! shape (p); solution on success
         integer, intent(out) :: status !! solve status
         real(dp) :: d(size(rhs)),l1(size(rhs)),l2(size(rhs))
 
@@ -233,17 +244,18 @@ contains
         if (.not. all(ieee_is_finite(x))) status=smoothing_status_singular
     end subroutine solve_penalty
 
-    function gcv_score(lambda,y,w,q,r0,r1,b0,b1,b2,rhs,status) result(score)
+    recursive function gcv_score(lambda,y,w,q,r0,r1,b0,b1,b2,rhs,status) result(score)
+        !! n = size(y) >= 5; p = n-2; weights are positive and finite.
         real(dp), intent(in) :: lambda !! candidate penalty
-        real(dp), intent(in) :: y(:) !! observed data (used for size)
-        real(dp), intent(in) :: w(:) !! positive observation weights
-        real(dp), intent(in) :: q(:,:) !! three-point second-difference rows
-        real(dp), intent(in) :: r0(:) !! R diagonal
-        real(dp), intent(in) :: r1(:) !! R first upper diagonal
-        real(dp), intent(in) :: b0(:) !! penalty main diagonal
-        real(dp), intent(in) :: b1(:) !! penalty first upper diagonal
-        real(dp), intent(in) :: b2(:) !! penalty second upper diagonal
-        real(dp), intent(in) :: rhs(:) !! second-difference RHS
+        real(dp), intent(in) :: y(:) !! shape (n); observed data
+        real(dp), intent(in) :: w(:) !! shape (n); positive weights
+        real(dp), intent(in) :: q(:,:) !! shape (3,p); local second-difference coefficients
+        real(dp), intent(in) :: r0(:) !! shape (p); roughness main diagonal
+        real(dp), intent(in) :: r1(:) !! shape (max(0,p-1)); roughness upper diagonal
+        real(dp), intent(in) :: b0(:) !! shape (p); weighted penalty main diagonal
+        real(dp), intent(in) :: b1(:) !! shape (max(0,p-1)); weighted penalty first upper diagonal
+        real(dp), intent(in) :: b2(:) !! shape (max(0,p-2)); weighted penalty second upper diagonal
+        real(dp), intent(in) :: rhs(:) !! shape (p); second-difference right-hand side
         integer, intent(out) :: status !! 0 for successful evaluation
         real(dp) :: score
         real(dp) :: d(size(rhs)),l1(size(rhs)),l2(size(rhs)),m(size(rhs)),r(size(y))
@@ -281,17 +293,18 @@ contains
         if (.not. ieee_is_finite(score)) status=smoothing_status_singular
     end function gcv_score
 
-    subroutine minimize_gcv(upper,y,w,q,r0,r1,b0,b1,b2,rhs,lambda,status)
+    recursive subroutine minimize_gcv(upper,y,w,q,r0,r1,b0,b1,b2,rhs,lambda,status)
+        !! n = size(y) >= 5; p = n-2; weights are positive and finite.
         real(dp), intent(in) :: upper !! upper bound on lambda, SciPy uses n
-        real(dp), intent(in) :: y(:) !! data
-        real(dp), intent(in) :: w(:) !! weights
-        real(dp), intent(in) :: q(:,:) !! second difference coefficients
-        real(dp), intent(in) :: r0(:) !! R diagonal
-        real(dp), intent(in) :: r1(:) !! R first offdiagonal
-        real(dp), intent(in) :: b0(:) !! Q^T W^-1 Q diagonal
-        real(dp), intent(in) :: b1(:) !! Q^T W^-1 Q first offdiagonal
-        real(dp), intent(in) :: b2(:) !! Q^T W^-1 Q second offdiagonal
-        real(dp), intent(in) :: rhs(:) !! second difference right-hand side
+        real(dp), intent(in) :: y(:) !! shape (n); observed data
+        real(dp), intent(in) :: w(:) !! shape (n); positive weights
+        real(dp), intent(in) :: q(:,:) !! shape (3,p); local second-difference coefficients
+        real(dp), intent(in) :: r0(:) !! shape (p); roughness main diagonal
+        real(dp), intent(in) :: r1(:) !! shape (max(0,p-1)); roughness upper diagonal
+        real(dp), intent(in) :: b0(:) !! shape (p); weighted penalty main diagonal
+        real(dp), intent(in) :: b1(:) !! shape (max(0,p-1)); weighted penalty first upper diagonal
+        real(dp), intent(in) :: b2(:) !! shape (max(0,p-2)); weighted penalty second upper diagonal
+        real(dp), intent(in) :: rhs(:) !! shape (p); second-difference right-hand side
         real(dp), intent(out) :: lambda !! minimizing lambda in [0,upper]
         integer, intent(out) :: status !! zero if optimization successful
         real(dp), parameter :: invphi = 0.6180339887498948482_dp

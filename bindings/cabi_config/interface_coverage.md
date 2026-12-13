@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6273 |
+| exports | 6299 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4893 |
+| array_adapters | 4915 |
 | elementwise | 1192 |
-| python | 6085 |
+| python | 6107 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2992,6 +2992,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_krogh_real_bridge | nodes |  |  | scifort_interpolate_krogh_real_nodes |  | interpolate_krogh_real.nodes |
 | scifort_interpolate_krogh_real_bridge | valid |  |  | scifort_interpolate_krogh_real_valid |  | interpolate_krogh_real.valid |
 | scifort_interpolate_krogh_real_bridge | value |  |  | scifort_interpolate_krogh_real_value |  | interpolate_krogh_real.value |
+| scifort_interpolate_legacy_bridge | from_complex_matrix |  |  | scifort_interpolate_legacy_from_complex_matrix |  | interpolate_legacy.from_complex_matrix |
+| scifort_interpolate_legacy_bridge | from_complex_vector |  |  | scifort_interpolate_legacy_from_complex_vector |  | interpolate_legacy.from_complex_vector |
+| scifort_interpolate_legacy_bridge | from_real_matrix |  |  | scifort_interpolate_legacy_from_real_matrix |  | interpolate_legacy.from_real_matrix |
+| scifort_interpolate_legacy_bridge | from_real_vector |  |  | scifort_interpolate_legacy_from_real_vector |  | interpolate_legacy.from_real_vector |
+| scifort_interpolate_legacy_complex_bridge | channels |  |  | scifort_interpolate_legacy_complex_channels |  | interpolate_legacy_complex.channels |
+| scifort_interpolate_legacy_complex_bridge | evaluate_many |  |  | scifort_interpolate_legacy_complex_evaluate_many |  | interpolate_legacy_complex.evaluate_many |
+| scifort_interpolate_legacy_complex_bridge | evaluate_one |  |  | scifort_interpolate_legacy_complex_evaluate_one |  | interpolate_legacy_complex.evaluate_one |
+| scifort_interpolate_legacy_complex_bridge | valid |  |  | scifort_interpolate_legacy_complex_valid |  | interpolate_legacy_complex.valid |
+| scifort_interpolate_legacy_complex_bridge | value |  |  | scifort_interpolate_legacy_complex_value |  | interpolate_legacy_complex.value |
+| scifort_interpolate_legacy_real_bridge | channels |  |  | scifort_interpolate_legacy_real_channels |  | interpolate_legacy_real.channels |
+| scifort_interpolate_legacy_real_bridge | evaluate_many |  |  | scifort_interpolate_legacy_real_evaluate_many |  | interpolate_legacy_real.evaluate_many |
+| scifort_interpolate_legacy_real_bridge | evaluate_one |  |  | scifort_interpolate_legacy_real_evaluate_one |  | interpolate_legacy_real.evaluate_one |
+| scifort_interpolate_legacy_real_bridge | valid |  |  | scifort_interpolate_legacy_real_valid |  | interpolate_legacy_real.valid |
+| scifort_interpolate_legacy_real_bridge | value |  |  | scifort_interpolate_legacy_real_value |  | interpolate_legacy_real.value |
 | scifort_interpolate_linear_complex_bridge | evaluate_many |  |  | scifort_interpolate_linear_complex_evaluate_many |  | interpolate_linear_complex.evaluate_many |
 | scifort_interpolate_linear_complex_bridge | evaluate_one |  |  | scifort_interpolate_linear_complex_evaluate_one |  | interpolate_linear_complex.evaluate_one |
 | scifort_interpolate_linear_complex_bridge | from_matrix |  |  | scifort_interpolate_linear_complex_from_matrix |  | interpolate_linear_complex.from_matrix |
@@ -3026,6 +3040,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_nearest_real_bridge | get_dimensions |  |  | scifort_interpolate_nearest_real_get_dimensions |  | interpolate_nearest_real.get_dimensions |
 | scifort_interpolate_nearest_real_bridge | valid |  |  | scifort_interpolate_nearest_real_valid |  | interpolate_nearest_real.valid |
 | scifort_interpolate_nearest_real_bridge | value |  |  | scifort_interpolate_nearest_real_value |  | interpolate_nearest_real.value |
+| scifort_interpolate_piecewise_callbacks_bridge | roots_with_solver |  |  | scifort_interpolate_piecewise_callbacks_roots_with_solver |  | interpolate_piecewise_callbacks.roots_with_solver |
+| scifort_interpolate_piecewise_callbacks_bridge | solve_with_solver |  |  | scifort_interpolate_piecewise_callbacks_solve_with_solver |  | interpolate_piecewise_callbacks.solve_with_solver |
 | scifort_interpolate_polynomial_ownership | bpoly_complex_create |  |  | scifort_interpolate_bpoly_complex_create |  | interpolate_polynomial_ownership.bpoly_complex_create |
 | scifort_interpolate_polynomial_ownership | bpoly_complex_destroy |  |  | scifort_interpolate_bpoly_complex_destroy |  | interpolate_polynomial_ownership.bpoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | bpoly_real_create |  |  | scifort_interpolate_bpoly_real_create |  | interpolate_polynomial_ownership.bpoly_real_create |
@@ -3044,6 +3060,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bspline_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_channels |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_legacy_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_complex |  |  |  |  |  |
@@ -3052,8 +3070,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bspline_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_channels |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_legacy_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | legacy_complex_create |  |  | scifort_interpolate_legacy_complex_create |  | interpolate_polynomial_ownership.legacy_complex_create |
+| scifort_interpolate_polynomial_ownership | legacy_complex_destroy |  |  | scifort_interpolate_legacy_complex_destroy |  | interpolate_polynomial_ownership.legacy_complex_destroy |
+| scifort_interpolate_polynomial_ownership | legacy_real_create |  |  | scifort_interpolate_legacy_real_create |  | interpolate_polynomial_ownership.legacy_real_create |
+| scifort_interpolate_polynomial_ownership | legacy_real_destroy |  |  | scifort_interpolate_legacy_real_destroy |  | interpolate_polynomial_ownership.legacy_real_destroy |
 | scifort_interpolate_polynomial_ownership | ppoly_complex_create |  |  | scifort_interpolate_ppoly_complex_create |  | interpolate_polynomial_ownership.ppoly_complex_create |
 | scifort_interpolate_polynomial_ownership | ppoly_complex_destroy |  |  | scifort_interpolate_ppoly_complex_destroy |  | interpolate_polynomial_ownership.ppoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | ppoly_real_create |  |  | scifort_interpolate_ppoly_real_create |  | interpolate_polynomial_ownership.ppoly_real_create |
@@ -3143,6 +3167,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_scattered_ownership | rbf_complex_destroy |  |  | scifort_interpolate_rbf_complex_destroy |  | interpolate_scattered_ownership.rbf_complex_destroy |
 | scifort_interpolate_scattered_ownership | rbf_real_create |  |  | scifort_interpolate_rbf_real_create |  | interpolate_scattered_ownership.rbf_real_create |
 | scifort_interpolate_scattered_ownership | rbf_real_destroy |  |  | scifort_interpolate_rbf_real_destroy |  | interpolate_scattered_ownership.rbf_real_destroy |
+| scifort_interpolate_smoothing_bridge | channels |  |  | scifort_interpolate_smoothing_channels |  | interpolate_smoothing.channels |
+| scifort_interpolate_smoothing_bridge | scalar |  |  | scifort_interpolate_smoothing_scalar |  | interpolate_smoothing.scalar |
 | scifort_interpolative_bridge | interp_decomp_tol |  |  | scifort_id_adaptive_complex_interp_decomp_tol |  | id_adaptive_complex.interp_decomp_tol |
 | scifort_interpolative_bridge | interpolative_svd_tol |  |  | scifort_id_adaptive_complex_interpolative_svd_tol |  | id_adaptive_complex.interpolative_svd_tol |
 | scifort_interpolative_bridge | randomized_interp_decomp_tol |  |  | scifort_id_adaptive_complex_randomized_interp_decomp_tol |  | id_adaptive_complex.randomized_interp_decomp_tol |

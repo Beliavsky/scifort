@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_piecewise.f90",
+  "native_module": "scifort_interpolate_piecewise",
+  "module": "scifort_interpolate_piecewise_callbacks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "roots_with_solver",
+      "target": "roots",
+      "description": "Solve real piecewise polynomials using a caller-owned root callback.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "real piecewise polynomial",
+        "discontinuity": "include jump sign changes, default true",
+        "extrapolate": "endpoint extrapolation override",
+        "channel": "selected output channel (default first)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "root_solver": "SciFort extension: real roots of descending coefficients in supplied local bounds"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "snapshot"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "callback_adapters": {
+        "root_solver": {
+          "source": "src/interpolate_piecewise.f90",
+          "module": "scifort_interpolate_piecewise",
+          "interface": "piecewise_root_solver",
+          "mode": "borrowed_vector_function",
+          "lifetime": "call",
+          "promote_optional": true
+        }
+      }
+    },
+    {
+      "name": "solve_with_solver",
+      "target": "solve",
+      "description": "Solve real piecewise polynomials using a caller-owned root callback.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "piecewise real polynomial",
+        "y": "solve p(x)=y; default zero",
+        "discontinuity": "include jumps crossing y; default true",
+        "extrapolate": "extend first/last pieces; default source setting",
+        "channel": "selected output channel (1-based, default 1)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "root_solver": "SciFort extension: real roots of descending coefficients in supplied local bounds"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "ppoly_real",
+          "access": "snapshot"
+        }
+      },
+      "method_receiver": "self",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "callback_adapters": {
+        "root_solver": {
+          "source": "src/interpolate_piecewise.f90",
+          "module": "scifort_interpolate_piecewise",
+          "interface": "piecewise_root_solver",
+          "mode": "borrowed_vector_function",
+          "lifetime": "call",
+          "promote_optional": true
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_piecewise_callbacks_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

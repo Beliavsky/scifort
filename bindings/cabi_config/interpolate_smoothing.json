@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_smoothing_bridge.f90",
+  "module": "scifort_interpolate_smoothing_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_smoothing",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_SMOOTHING_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "scalar": {
+      "symbol": "scifort_interpolate_smoothing_scalar",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native smoothing_spline_scalar.",
+      "argument_docs": {
+        "x": "increasing real observation sites",
+        "y": "finite observations",
+        "w": "optional positive observation weights",
+        "lam": "smoothing penalty, >=0; absent selects GCV optimum",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "selected_lam": "penalty chosen by GCV, or supplied lam",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_lam": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "lam": "has_lam"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_smoothing_channels",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "selected_lam": [
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native smoothing_spline_channels.",
+      "argument_docs": {
+        "x": "increasing real observation sites",
+        "y": "finite observations",
+        "w": "optional positive observation weights",
+        "lam": "common penalty, >=0; absent chooses GCV per channel",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "selected_lam": "chosen penalties on success, zero on failure",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_lam": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "lam": "has_lam"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_w1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_smoothing_generated.f90",
+    "header": "include/scifort_generated_interpolate_smoothing.h",
+    "coverage": "bindings/cabi_config/interpolate_smoothing_coverage.json",
+    "shape_documentation": "docs/interpolate_smoothing_shapes.md"
+  }
+}

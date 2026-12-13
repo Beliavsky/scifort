@@ -1,0 +1,469 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_kind",
+        "kind",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_fill_below",
+        "fill_below",
+        "has_fill_above",
+        "fill_above",
+        "has_extrapolate",
+        "extrapolate",
+        "has_assume_sorted",
+        "assume_sorted",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "kind": {
+          "cubic": 8,
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "next": 4,
+          "previous": 3,
+          "quadratic": 7,
+          "slinear": 6,
+          "zero": 5
+        }
+      },
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fill_above": "interleaved_f64",
+        "fill_below": "interleaved_f64",
+        "fill_value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        },
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_legacy_complex_destroy",
+          "type": "interpolate_legacy_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "assume_sorted": "has_assume_sorted",
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_above": "has_fill_above",
+        "fill_below": "has_fill_below",
+        "fill_value": "has_fill_value",
+        "kind": "has_kind"
+      },
+      "procedure": "from_complex_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_legacy_from_complex_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_kind",
+        "kind",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_fill_below",
+        "fill_below",
+        "has_fill_above",
+        "fill_above",
+        "has_extrapolate",
+        "extrapolate",
+        "has_assume_sorted",
+        "assume_sorted",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "kind": {
+          "cubic": 8,
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "next": 4,
+          "previous": 3,
+          "quadratic": 7,
+          "slinear": 6,
+          "zero": 5
+        }
+      },
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fill_above": "interleaved_f64",
+        "fill_below": "interleaved_f64",
+        "fill_value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        },
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_legacy_complex_destroy",
+          "type": "interpolate_legacy_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "assume_sorted": "has_assume_sorted",
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_above": "has_fill_above",
+        "fill_below": "has_fill_below",
+        "fill_value": "has_fill_value",
+        "kind": "has_kind"
+      },
+      "procedure": "from_complex_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_legacy_from_complex_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_kind",
+        "kind",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_fill_below",
+        "fill_below",
+        "has_fill_above",
+        "fill_above",
+        "has_extrapolate",
+        "extrapolate",
+        "has_assume_sorted",
+        "assume_sorted",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "kind": {
+          "cubic": 8,
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "next": 4,
+          "previous": 3,
+          "quadratic": 7,
+          "slinear": 6,
+          "zero": 5
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        },
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_legacy_real_destroy",
+          "type": "interpolate_legacy_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "assume_sorted": "has_assume_sorted",
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_above": "has_fill_above",
+        "fill_below": "has_fill_below",
+        "fill_value": "has_fill_value",
+        "kind": "has_kind"
+      },
+      "procedure": "from_real_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_legacy_from_real_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_kind",
+        "kind",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_fill_below",
+        "fill_below",
+        "has_fill_above",
+        "fill_above",
+        "has_extrapolate",
+        "extrapolate",
+        "has_assume_sorted",
+        "assume_sorted",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "kind": {
+          "cubic": 8,
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "next": 4,
+          "previous": 3,
+          "quadratic": 7,
+          "slinear": 6,
+          "zero": 5
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        },
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_legacy_real_destroy",
+          "type": "interpolate_legacy_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "assume_sorted": "has_assume_sorted",
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_above": "has_fill_above",
+        "fill_below": "has_fill_below",
+        "fill_value": "has_fill_value",
+        "kind": "has_kind"
+      },
+      "procedure": "from_real_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_legacy_from_real_vector"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/interpolate_legacy_bridge.f90",
+  "source_sha256": "6937c0b83d5a71889b47de1a52cb2e694eacb451b3c1da79135327912e69ccb9"
+}

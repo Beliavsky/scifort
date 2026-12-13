@@ -1,0 +1,166 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_piecewise_callbacks_bridge.f90",
+  "module": "scifort_interpolate_piecewise_callbacks_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_piecewise_callbacks",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_PIECEWISE_CALLBACKS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "roots_with_solver": {
+      "symbol": "scifort_interpolate_piecewise_callbacks_roots_with_solver",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve real piecewise polynomials using a caller-owned root callback.",
+      "argument_docs": {
+        "self": "real piecewise polynomial",
+        "discontinuity": "include jump sign changes, default true",
+        "extrapolate": "endpoint extrapolation override",
+        "channel": "selected output channel (default first)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_discontinuity": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_channel": "zero absent; one present",
+        "root_solver": "SciFort extension: real roots of descending coefficients in supplied local bounds",
+        "solver_context": "borrowed callback context; may be NULL"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "discontinuity": "has_discontinuity",
+        "extrapolate": "has_extrapolate",
+        "channel": "has_channel"
+      },
+      "logical_inputs": {
+        "discontinuity": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "callback_input_handles": [
+        "self"
+      ],
+      "callbacks": {
+        "root_solver": {
+          "interface": "fb_borrowed_real_vector",
+          "signature": "real_vector_and_two_reals_to_allocated_vector",
+          "context": "solver_context",
+          "error_status": 9
+        }
+      }
+    },
+    "solve_with_solver": {
+      "symbol": "scifort_interpolate_piecewise_callbacks_solve_with_solver",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve real piecewise polynomials using a caller-owned root callback.",
+      "argument_docs": {
+        "self": "piecewise real polynomial",
+        "y": "solve p(x)=y; default zero",
+        "discontinuity": "include jumps crossing y; default true",
+        "extrapolate": "extend first/last pieces; default source setting",
+        "channel": "selected output channel (1-based, default 1)",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_y": "zero absent; one present",
+        "has_discontinuity": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_channel": "zero absent; one present",
+        "root_solver": "SciFort extension: real roots of descending coefficients in supplied local bounds",
+        "solver_context": "borrowed callback context; may be NULL"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_ppoly_real",
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "y": "has_y",
+        "discontinuity": "has_discontinuity",
+        "extrapolate": "has_extrapolate",
+        "channel": "has_channel"
+      },
+      "logical_inputs": {
+        "discontinuity": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "callback_input_handles": [
+        "self"
+      ],
+      "callbacks": {
+        "root_solver": {
+          "interface": "fb_borrowed_real_vector",
+          "signature": "real_vector_and_two_reals_to_allocated_vector",
+          "context": "solver_context",
+          "error_status": 9
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_c1": "explicit buffer extent",
+    "n_c2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_c3": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_values3": "explicit buffer extent",
+    "n_t1": "explicit buffer extent",
+    "n_coeff1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_piecewise_callbacks_generated.f90",
+    "header": "include/scifort_generated_interpolate_piecewise_callbacks.h",
+    "coverage": "bindings/cabi_config/interpolate_piecewise_callbacks_coverage.json",
+    "shape_documentation": "docs/interpolate_piecewise_callbacks_shapes.md"
+  }
+}

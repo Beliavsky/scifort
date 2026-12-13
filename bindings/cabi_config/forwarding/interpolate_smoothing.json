@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_smoothing.f90",
+  "native_module": "scifort_interpolate_smoothing",
+  "module": "scifort_interpolate_smoothing_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "scalar",
+      "target": "make_smoothing_spline",
+      "description": "Forward native smoothing_spline_scalar.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "argument_docs": {
+        "x": "increasing real observation sites",
+        "y": "finite observations",
+        "w": "optional positive observation weights",
+        "lam": "smoothing penalty, >=0; absent selects GCV optimum",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "selected_lam": "penalty chosen by GCV, or supplied lam",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "smoothing_spline_scalar",
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "selected_lam": "required"
+        }
+      }
+    },
+    {
+      "name": "channels",
+      "target": "make_smoothing_spline",
+      "description": "Forward native smoothing_spline_channels.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "selected_lam": [
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "increasing real observation sites",
+        "y": "finite observations",
+        "w": "optional positive observation weights",
+        "lam": "common penalty, >=0; absent chooses GCV per channel",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "selected_lam": "chosen penalties on success, zero on failure",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "smoothing_spline_channels",
+      "owned_result": {
+        "argument": "destination",
+        "type": "ppoly_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "side_outputs": {
+          "selected_lam": "required_array"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_smoothing_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

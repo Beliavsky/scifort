@@ -1,3 +1,15 @@
+## Legacy interpolation and smoothing foreign interfaces (2026-12-13)
+
+The reviewed ownership, forwarding/C/Python policies, generated adapters,
+facades and regression tests are original MIT code. Existing numerical providers
+retain their notices and recorded provenance. No external implementation or
+new numerical formula is imported; installed SciPy is a black-box reference.
+Native changes add shape comments and recursive declarations, preserving
+numerical statements. The reusable generator defines the borrowed-vector and
+side-output protocols; consuming policies define interpolation semantics,
+snapshot ownership, statuses and output capacities. Python contains layout
+and ownership conventions and calls native numerical procedures.
+
 ## Variable callback vectors and array side-output protocols (2026-12-13)
 
 The generic callback validation/forwarding/C transport, Python call-frame storage,

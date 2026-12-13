@@ -38816,6 +38816,119 @@
           "self": "interpolator"
         }
       }
+    },
+    "interpolate_legacy": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_legacy.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_legacy_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_legacy_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "value": {
+          "self": "polynomial"
+        },
+        "evaluate_one": {
+          "self": "polynomial"
+        },
+        "evaluate_many": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_legacy_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_legacy_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_one": {
+          "n_values1": 0
+        },
+        "evaluate_many": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "polynomial"
+        },
+        "channels": {
+          "self": "polynomial"
+        },
+        "value": {
+          "self": "polynomial"
+        },
+        "evaluate_one": {
+          "self": "polynomial"
+        },
+        "evaluate_many": {
+          "self": "polynomial"
+        }
+      }
+    },
+    "interpolate_smoothing": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_smoothing.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {
+        "scalar": {
+          "n_w1": 0
+        },
+        "channels": {
+          "n_w1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "interpolate_piecewise_callbacks": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_piecewise_callbacks.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "roots_with_solver": {
+          "n_values1": 0
+        },
+        "solve_with_solver": {
+          "n_values1": 0
+        }
+      },
+      "input_names": {
+        "roots_with_solver": {
+          "self": "polynomial"
+        },
+        "solve_with_solver": {
+          "self": "polynomial"
+        }
+      }
     }
   },
   "reduction_facades": {

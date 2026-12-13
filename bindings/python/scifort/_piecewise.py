@@ -126,22 +126,33 @@ class PPoly(_PiecewisePolynomial):
 
     def to_bernstein(self,**options):return self._convert('bpoly',BPoly,**options)
 
-    def _roots(self,method,*,channel=0,**options):
+    def _roots(self,method,*,channel=0,root_solver=None,**options):
         if self._label!='ppoly_real':raise TypeError('native root solving requires real coefficients')
         if isinstance(channel,(bool,np.bool_)) or not isinstance(channel,(int,np.integer)):
             raise TypeError('channel must be an integer')
         channels=int(np.prod(self._data_shape,dtype=object))
         if not 0<=channel<channels:raise ValueError('channel outside polynomial data range')
         with self._handle._lock:
+            if root_solver is not None:
+                # The native solver's accumulation buffer has this capacity.
+                # Call once: a snapshot callback may close the original owner.
+                coefficients = self.c
+                capacity = coefficients.shape[1]*(coefficients.shape[0]+4)+2
+                raw = self._groups['interpolate_piecewise_callbacks']
+                name = method.replace('_native', '_with_solver')
+                outputs = _checked(getattr(raw,name)(
+                    self._handle, root_solver=root_solver, channel=int(channel)+1,
+                    n_values1=capacity, **options))
+                return outputs['values'][:int(outputs['used_values1'])].copy()
             return _capacity(self._raw,method,self._handle,channel=int(channel)+1,**options)['values']
 
-    def roots(self,*,channel=0,discontinuity=None,extrapolate=None):
+    def roots(self,*,channel=0,discontinuity=None,extrapolate=None,root_solver=None):
         return self._roots('roots_native',channel=channel,discontinuity=discontinuity,
-                           extrapolate=extrapolate)
+                           extrapolate=extrapolate,root_solver=root_solver)
 
-    def solve(self,y=None,*,channel=0,discontinuity=None,extrapolate=None):
+    def solve(self,y=None,*,channel=0,discontinuity=None,extrapolate=None,root_solver=None):
         return self._roots('solve_native',channel=channel,y=y,discontinuity=discontinuity,
-                           extrapolate=extrapolate)
+                           extrapolate=extrapolate,root_solver=root_solver)
 
 
 class BPoly(_PiecewisePolynomial):

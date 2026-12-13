@@ -16,10 +16,14 @@ module scifort_c_api_generated_interpolate_polynomial_ownership
     use scifort_interpolate_polynomial_ownership, only : cg_native_9 => cubic_channels_destroy
     use scifort_interpolate_polynomial_ownership, only : cg_native_10 => cubic_scalar_create
     use scifort_interpolate_polynomial_ownership, only : cg_native_11 => cubic_scalar_destroy
-    use scifort_interpolate_polynomial_ownership, only : cg_native_12 => ppoly_complex_create
-    use scifort_interpolate_polynomial_ownership, only : cg_native_13 => ppoly_complex_destroy
-    use scifort_interpolate_polynomial_ownership, only : cg_native_14 => ppoly_real_create
-    use scifort_interpolate_polynomial_ownership, only : cg_native_15 => ppoly_real_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_12 => legacy_complex_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_13 => legacy_complex_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_14 => legacy_real_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_15 => legacy_real_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_16 => ppoly_complex_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_17 => ppoly_complex_destroy
+    use scifort_interpolate_polynomial_ownership, only : cg_native_18 => ppoly_real_create
+    use scifort_interpolate_polynomial_ownership, only : cg_native_19 => ppoly_real_destroy
     implicit none
     private
     public :: scifort_interpolate_bpoly_complex_create
@@ -34,6 +38,10 @@ module scifort_c_api_generated_interpolate_polynomial_ownership
     public :: scifort_interpolate_cubic_channels_destroy
     public :: scifort_interpolate_cubic_scalar_create
     public :: scifort_interpolate_cubic_scalar_destroy
+    public :: scifort_interpolate_legacy_complex_create
+    public :: scifort_interpolate_legacy_complex_destroy
+    public :: scifort_interpolate_legacy_real_create
+    public :: scifort_interpolate_legacy_real_destroy
     public :: scifort_interpolate_ppoly_complex_create
     public :: scifort_interpolate_ppoly_complex_destroy
     public :: scifort_interpolate_ppoly_real_create
@@ -244,6 +252,74 @@ contains
             status=status)
     end subroutine scifort_interpolate_cubic_scalar_destroy
 
+    recursive subroutine scifort_interpolate_legacy_complex_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_legacy_complex_create")
+        !! Manage caller-owned native legacy_complex values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_12( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_legacy_complex_create
+
+    recursive subroutine scifort_interpolate_legacy_complex_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_legacy_complex_destroy")
+        !! Manage caller-owned native legacy_complex values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_13( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_legacy_complex_destroy
+
+    recursive subroutine scifort_interpolate_legacy_real_create( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_legacy_real_create")
+        !! Manage caller-owned native legacy_real values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_14( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_legacy_real_create
+
+    recursive subroutine scifort_interpolate_legacy_real_destroy( &
+        handle, status) &
+        bind(c, name="scifort_interpolate_legacy_real_destroy")
+        !! Manage caller-owned native legacy_real values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_15( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_interpolate_legacy_real_destroy
+
     recursive subroutine scifort_interpolate_ppoly_complex_create( &
         handle, status) &
         bind(c, name="scifort_interpolate_ppoly_complex_create")
@@ -256,7 +332,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_12( &
+        call cg_native_16( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_complex_create
@@ -273,7 +349,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_13( &
+        call cg_native_17( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_complex_destroy
@@ -290,7 +366,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_14( &
+        call cg_native_18( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_real_create
@@ -307,7 +383,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_15( &
+        call cg_native_19( &
             handle=handle, &
             status=status)
     end subroutine scifort_interpolate_ppoly_real_destroy

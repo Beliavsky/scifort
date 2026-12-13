@@ -139,6 +139,50 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_interpolate_cubic_scalar_destroy`; copied aliases become invalid.
 
+## legacy_complex_create
+
+Manage caller-owned native legacy_complex values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_legacy_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_legacy_complex_destroy`; copied aliases become invalid.
+
+## legacy_complex_destroy
+
+Manage caller-owned native legacy_complex values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_legacy_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_legacy_complex_destroy`; copied aliases become invalid.
+
+## legacy_real_create
+
+Manage caller-owned native legacy_real values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_legacy_real` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_legacy_real_destroy`; copied aliases become invalid.
+
+## legacy_real_destroy
+
+Manage caller-owned native legacy_real values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_legacy_real` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_legacy_real_destroy`; copied aliases become invalid.
+
 ## ppoly_complex_create
 
 Manage caller-owned native ppoly_complex values.

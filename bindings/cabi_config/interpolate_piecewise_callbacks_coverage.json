@@ -1,0 +1,168 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "has_discontinuity",
+        "discontinuity",
+        "has_extrapolate",
+        "extrapolate",
+        "has_channel",
+        "channel",
+        "status",
+        "root_solver",
+        "solver_context",
+        "used_values1",
+        "values"
+      ],
+      "callbacks": {
+        "root_solver": {
+          "context": "solver_context",
+          "error_status": 9,
+          "interface": "fb_borrowed_real_vector",
+          "signature": "real_vector_and_two_reals_to_allocated_vector"
+        }
+      },
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "discontinuity": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "channel": "has_channel",
+        "discontinuity": "has_discontinuity",
+        "extrapolate": "has_extrapolate"
+      },
+      "procedure": "roots_with_solver",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_piecewise_callbacks_roots_with_solver"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "has_y",
+        "y",
+        "has_discontinuity",
+        "discontinuity",
+        "has_extrapolate",
+        "extrapolate",
+        "has_channel",
+        "channel",
+        "status",
+        "root_solver",
+        "solver_context",
+        "used_values1",
+        "values"
+      ],
+      "callbacks": {
+        "root_solver": {
+          "context": "solver_context",
+          "error_status": 9,
+          "interface": "fb_borrowed_real_vector",
+          "signature": "real_vector_and_two_reals_to_allocated_vector"
+        }
+      },
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "discontinuity": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "channel": "has_channel",
+        "discontinuity": "has_discontinuity",
+        "extrapolate": "has_extrapolate",
+        "y": "has_y"
+      },
+      "procedure": "solve_with_solver",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_piecewise_callbacks_solve_with_solver"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/interpolate_piecewise_callbacks_bridge.f90",
+  "source_sha256": "3815073f8ab7421363b782c723cb0763070a5aa8e741a8a4f87393a8e7256903"
+}

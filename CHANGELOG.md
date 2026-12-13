@@ -1,3 +1,11 @@
+## 2026-12-13 - Legacy interpolation, smoothing and root callback interfaces
+
+- Add 22 generated C/Python entry points for real/complex legacy interpolation,
+  smoothing fits with selected penalties, and custom polynomial root solvers.
+- Preserve observation/query shapes, owned destination rollback, callback
+  exceptions and private snapshot lifetimes. Document native compatibility
+  differences and constrained assumed-shape arguments in both providers.
+
 ## 2026-12-13 - Variable callback vectors and reviewed array side outputs
 
 - Add project-independent allocated-vector callbacks with borrowed foreign

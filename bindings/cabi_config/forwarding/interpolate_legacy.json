@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_legacy.f90",
+  "native_module": "scifort_interpolate_legacy",
+  "module": "scifort_interpolate_legacy_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_real_vector",
+      "target": "interp1d",
+      "description": "Forward native create_real_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "linear, nearest, previous, next, ...",
+        "bounds_error": "default true, unless extrapolating",
+        "fill_value": "common fill value; default NaN",
+        "fill_below": "asymmetric fill for low values",
+        "fill_above": "asymmetric fill for high values",
+        "extrapolate": "use endpoint extrapolation",
+        "assume_sorted": "require sorted input instead of sorting",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_real_vector",
+      "owned_result": {
+        "argument": "destination",
+        "type": "legacy_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_real_matrix",
+      "target": "interp1d",
+      "description": "Forward native create_real_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "interpolation mode",
+        "bounds_error": "reject points outside domain",
+        "fill_value": "fallback outside domain",
+        "fill_below": "fallback below domain",
+        "fill_above": "fallback above domain",
+        "extrapolate": "extend interpolation beyond domain",
+        "assume_sorted": "require x sorted, else sort input",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_real_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "legacy_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_complex_vector",
+      "target": "interp1d",
+      "description": "Forward native create_complex_vector.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "interpolation mode",
+        "bounds_error": "reject out-of-bounds queries",
+        "fill_value": "common out-of-bounds fill",
+        "fill_below": "low fill",
+        "fill_above": "high fill",
+        "extrapolate": "enable extrapolation",
+        "assume_sorted": "require sorted nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_complex_vector",
+      "owned_result": {
+        "argument": "destination",
+        "type": "legacy_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_complex_matrix",
+      "target": "interp1d",
+      "description": "Forward native create_complex_matrix.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "interpolation mode",
+        "bounds_error": "reject out-of-bounds queries",
+        "fill_value": "common fill",
+        "fill_below": "below-domain fill",
+        "fill_above": "above-domain fill",
+        "extrapolate": "interpolate outside data range",
+        "assume_sorted": "require already sorted nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_complex_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "legacy_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_legacy_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

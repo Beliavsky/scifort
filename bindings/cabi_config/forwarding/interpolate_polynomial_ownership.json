@@ -94,6 +94,58 @@
           "type": "bspline_interpolator_type"
         }
       ]
+    },
+    "legacy_real": {
+      "source": "src/interpolate_legacy.f90",
+      "module": "scifort_interpolate_legacy",
+      "type": "interp1d_type",
+      "create": "legacy_real_create",
+      "destroy": "legacy_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_legacy.f90",
+          "module": "scifort_interpolate_legacy",
+          "type": "interp1d_core"
+        },
+        {
+          "source": "src/interpolate_bspline.f90",
+          "module": "scifort_interpolate_bspline",
+          "type": "bspline_array_interpolator_type"
+        },
+        {
+          "source": "src/interpolate_bspline.f90",
+          "module": "scifort_interpolate_bspline",
+          "type": "bspline_interpolator_type"
+        }
+      ]
+    },
+    "legacy_complex": {
+      "source": "src/interpolate_legacy.f90",
+      "module": "scifort_interpolate_legacy",
+      "type": "complex_interp1d_type",
+      "create": "legacy_complex_create",
+      "destroy": "legacy_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_legacy.f90",
+          "module": "scifort_interpolate_legacy",
+          "type": "interp1d_core"
+        },
+        {
+          "source": "src/interpolate_bspline.f90",
+          "module": "scifort_interpolate_bspline",
+          "type": "bspline_array_interpolator_type"
+        },
+        {
+          "source": "src/interpolate_bspline.f90",
+          "module": "scifort_interpolate_bspline",
+          "type": "bspline_interpolator_type"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/interpolate_polynomial_ownership.f90"

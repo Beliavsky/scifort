@@ -1,0 +1,176 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_w",
+        "w",
+        "has_lam",
+        "lam",
+        "status",
+        "selected_lam",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_y2",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lam": "has_lam"
+      },
+      "procedure": "channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "selected_lam": [
+          "n_y2"
+        ],
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_smoothing_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_w",
+        "w",
+        "has_lam",
+        "lam",
+        "status",
+        "selected_lam",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_w1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_ppoly_real_destroy",
+          "type": "interpolate_ppoly_real"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lam": "has_lam"
+      },
+      "procedure": "scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_w1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "w": [
+          "n_w1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_smoothing_scalar"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/interpolate_smoothing_bridge.f90",
+  "source_sha256": "467dc5eaeaa71b8b33f4f69131f994ae0ba17e2a621b036ec05253382a9bc94d"
+}

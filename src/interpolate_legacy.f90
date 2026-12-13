@@ -54,36 +54,38 @@ module scifort_interpolate_legacy
 
 contains
 
-    pure real(dp) function nan() result(v)
+    recursive pure real(dp) function nan() result(v)
         v=ieee_value(0.0_dp,ieee_quiet_nan)
     end function nan
 
-    pure logical function real_valid(self) result(ok)
+    recursive pure logical function real_valid(self) result(ok)
         class(interp1d_type), intent(in) :: self !! interpolator
         ok=allocated(self%core%x) .and. allocated(self%core%y)
     end function real_valid
 
-    pure logical function complex_valid(self) result(ok)
+    recursive pure logical function complex_valid(self) result(ok)
         class(complex_interp1d_type), intent(in) :: self !! interpolator
         ok=allocated(self%core%x) .and. allocated(self%core%y)
     end function complex_valid
 
-    pure integer function real_channels(self) result(n)
+    recursive pure integer function real_channels(self) result(n)
         class(interp1d_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%y)) n=size(self%core%y,2)
     end function real_channels
 
-    pure integer function complex_channels(self) result(n)
+    recursive pure integer function complex_channels(self) result(n)
         class(complex_interp1d_type), intent(in) :: self !! interpolator
         n=0
         if (allocated(self%core%y)) n=size(self%core%y,2)
     end function complex_channels
 
-    function create_real_vector(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
+    recursive function create_real_vector(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
         extrapolate,assume_sorted,status) result(f)
-        real(dp), intent(in) :: x(:) !! input abscissas, may be unsorted
-        real(dp), intent(in) :: y(:) !! observed values
+        !! n = size(x) >= 2; nodes and data are finite; nodes must be distinct.
+        !! Cubic/quadratic modes need at least four/three nodes; default modes may sort x.
+        real(dp), intent(in) :: x(:) !! shape (n); real sample coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); finite observed values
         character(len=*), intent(in), optional :: kind !! linear, nearest, previous, next, ...
         logical, intent(in), optional :: bounds_error !! default true, unless extrapolating
         real(dp), intent(in), optional :: fill_value !! common fill value; default NaN
@@ -97,10 +99,13 @@ contains
             fill_below,fill_above,extrapolate,assume_sorted,status)
     end function create_real_vector
 
-    function create_real_matrix(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
+    recursive function create_real_matrix(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
         extrapolate,assume_sorted,status) result(f)
-        real(dp), intent(in) :: x(:) !! input abscissas
-        real(dp), intent(in) :: y(:,:) !! ordinates, shape (sample, channel)
+        !! n = size(x) >= 2; nodes and data are finite; nodes must be distinct.
+        !! Cubic/quadratic modes need at least four/three nodes; default modes may sort x.
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); real sample coordinates
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observed values
         character(len=*), intent(in), optional :: kind !! interpolation mode
         logical, intent(in), optional :: bounds_error !! reject points outside domain
         real(dp), intent(in), optional :: fill_value !! fallback outside domain
@@ -117,10 +122,12 @@ contains
         if (present(status)) status=code
     end function create_real_matrix
 
-    function create_complex_vector(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
+    recursive function create_complex_vector(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
         extrapolate,assume_sorted,status) result(f)
-        real(dp), intent(in) :: x(:) !! sample abscissas
-        complex(dp), intent(in) :: y(:) !! complex samples
+        !! n = size(x) >= 2; nodes and data are finite; nodes must be distinct.
+        !! Cubic/quadratic modes need at least four/three nodes; default modes may sort x.
+        real(dp), intent(in) :: x(:) !! shape (n); real sample coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); finite observed values
         character(len=*), intent(in), optional :: kind !! interpolation mode
         logical, intent(in), optional :: bounds_error !! reject out-of-bounds queries
         complex(dp), intent(in), optional :: fill_value !! common out-of-bounds fill
@@ -134,10 +141,13 @@ contains
             fill_value,fill_below,fill_above,extrapolate,assume_sorted,status)
     end function create_complex_vector
 
-    function create_complex_matrix(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
+    recursive function create_complex_matrix(x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
         extrapolate,assume_sorted,status) result(f)
-        real(dp), intent(in) :: x(:) !! sample abscissas
-        complex(dp), intent(in) :: y(:,:) !! complex ordinates
+        !! n = size(x) >= 2; nodes and data are finite; nodes must be distinct.
+        !! Cubic/quadratic modes need at least four/three nodes; default modes may sort x.
+        !! m = size(y,2) >= 1; each data column is independent.
+        real(dp), intent(in) :: x(:) !! shape (n); real sample coordinates
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); finite observed values
         character(len=*), intent(in), optional :: kind !! interpolation mode
         logical, intent(in), optional :: bounds_error !! reject out-of-bounds queries
         complex(dp), intent(in), optional :: fill_value !! common fill
@@ -154,23 +164,24 @@ contains
         if (present(status)) status=code
     end function create_complex_matrix
 
-    pure complex(dp) function cmplx_fill(v) result(z)
+    recursive pure complex(dp) function cmplx_fill(v) result(z)
         real(dp), intent(in), optional :: v !! optional real fill value
         z=cmplx(nan(),0.0_dp,dp)
         if (present(v)) z=cmplx(v,0.0_dp,dp)
     end function cmplx_fill
 
-    pure complex(dp) function complex_fill(v) result(z)
+    recursive pure complex(dp) function complex_fill(v) result(z)
         complex(dp), intent(in), optional :: v !! optional complex fill value
         z=cmplx(nan(),0.0_dp,dp)
         if (present(v)) z=v
     end function complex_fill
 
-    subroutine initialize(p,x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
+    recursive subroutine initialize(p,x,y,kind,bounds_error,fill_value,fill_below,fill_above, &
         got_value,got_below,got_above,extrapolate,assume_sorted,code)
+        !! n = size(x) >= 2; m = size(y,2) >= 1; data/nodes are finite and nodes distinct.
         type(interp1d_core), intent(out) :: p !! fitted legacy interpolator
-        real(dp), intent(in) :: x(:) !! sample coordinates
-        complex(dp), intent(in) :: y(:,:) !! samples, (knot, channel)
+        real(dp), intent(in) :: x(:) !! shape (n); sample coordinates, optionally sorted
+        complex(dp), intent(in) :: y(:,:) !! shape (n,m); observed data by channel
         character(len=*), intent(in), optional :: kind !! interpolation mode
         logical, intent(in), optional :: bounds_error !! reject outside domain
         complex(dp), intent(in) :: fill_value !! default fill if provided
@@ -266,7 +277,7 @@ contains
         code=interp1d_success
     end subroutine initialize
 
-    function evaluate_core(p,q,code) result(v)
+    recursive function evaluate_core(p,q,code) result(v)
         type(interp1d_core), intent(in) :: p !! constructed interpolator
         real(dp), intent(in) :: q !! query coordinate
         integer, intent(out) :: code !! status
@@ -339,7 +350,7 @@ contains
         end select
     end function evaluate_core
 
-    function real_value(self,x,channel,status) result(v)
+    recursive function real_value(self,x,channel,status) result(v)
         class(interp1d_type), intent(in) :: self !! interpolator
         real(dp), intent(in) :: x !! query coordinate
         integer, intent(in), optional :: channel !! output channel, default 1
@@ -361,7 +372,7 @@ contains
         if (present(status)) status=code
     end function real_value
 
-    function complex_value(self,x,channel,status) result(v)
+    recursive function complex_value(self,x,channel,status) result(v)
         class(complex_interp1d_type), intent(in) :: self !! interpolator
         real(dp), intent(in) :: x !! query coordinate
         integer, intent(in), optional :: channel !! output channel, default 1
@@ -383,7 +394,7 @@ contains
         if (present(status)) status=code
     end function complex_value
 
-    function real_one(self,x,status) result(v)
+    recursive function real_one(self,x,status) result(v)
         class(interp1d_type), intent(in) :: self !! interpolator
         real(dp), intent(in) :: x !! query coordinate
         integer, intent(out), optional :: status !! return status
@@ -395,7 +406,7 @@ contains
         if (present(status)) status=code
     end function real_one
 
-    function complex_one(self,x,status) result(v)
+    recursive function complex_one(self,x,status) result(v)
         class(complex_interp1d_type), intent(in) :: self !! interpolator
         real(dp), intent(in) :: x !! query coordinate
         integer, intent(out), optional :: status !! return status
@@ -405,9 +416,11 @@ contains
         if (present(status)) status=code
     end function complex_one
 
-    function real_many(self,x,status) result(v)
+    recursive function real_many(self,x,status) result(v)
+        !! q = size(x) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (q,m) entries; status is nonzero for invalid/out-of-bounds requests.
         class(interp1d_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates
         integer, intent(out), optional :: status !! first error if any
         real(dp), allocatable :: v(:,:)
         complex(dp), allocatable :: ans(:)
@@ -423,9 +436,11 @@ contains
         if (present(status)) status=first_error
     end function real_many
 
-    function complex_many(self,x,status) result(v)
+    recursive function complex_many(self,x,status) result(v)
+        !! q = size(x) >= 0; m = self%channels(); empty query arrays are permitted.
+        !! The result has (q,m) entries; status is nonzero for invalid/out-of-bounds requests.
         class(complex_interp1d_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (q); query coordinates
         integer, intent(out), optional :: status !! first error if any
         complex(dp), allocatable :: v(:,:)
         complex(dp), allocatable :: ans(:)

@@ -248,6 +248,8 @@ Never trade away correctness or provenance merely to add more functions.
   matrix and PPoly conversion bridge procedures also opt into the prototype.
   Reviewed real/complex barycentric, Krogh and Floater-Hormann construction,
   evaluation, derivative, getter and transactional-update bridges also opt in.
+  Reviewed real/complex legacy interpolation, smoothing with selected-penalty
+  outputs and snapshot polynomial-root callback bridges also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

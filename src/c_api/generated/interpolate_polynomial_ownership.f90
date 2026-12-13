@@ -10,6 +10,8 @@ module scifort_interpolate_polynomial_ownership
     use scifort_interpolate_piecewise, only: fb_owned_type_bpoly_complex => complex_bpoly_type
     use scifort_interpolate_bspline, only: fb_owned_type_bspline_scalar => bspline_interpolator_type
     use scifort_interpolate_bspline, only: fb_owned_type_bspline_channels => bspline_array_interpolator_type
+    use scifort_interpolate_legacy, only: fb_owned_type_legacy_real => interp1d_type
+    use scifort_interpolate_legacy, only: fb_owned_type_legacy_complex => complex_interp1d_type
     implicit none
     private
     public :: bpoly_complex_create
@@ -30,6 +32,8 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_box_bspline_scalar
     public :: fb_owned_box_cubic_channels
     public :: fb_owned_box_cubic_scalar
+    public :: fb_owned_box_legacy_complex
+    public :: fb_owned_box_legacy_real
     public :: fb_owned_box_ppoly_complex
     public :: fb_owned_box_ppoly_real
     public :: fb_owned_type_bpoly_complex
@@ -38,8 +42,14 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_type_bspline_scalar
     public :: fb_owned_type_cubic_channels
     public :: fb_owned_type_cubic_scalar
+    public :: fb_owned_type_legacy_complex
+    public :: fb_owned_type_legacy_real
     public :: fb_owned_type_ppoly_complex
     public :: fb_owned_type_ppoly_real
+    public :: legacy_complex_create
+    public :: legacy_complex_destroy
+    public :: legacy_real_create
+    public :: legacy_real_destroy
     public :: ppoly_complex_create
     public :: ppoly_complex_destroy
     public :: ppoly_real_create
@@ -68,6 +78,12 @@ module scifort_interpolate_polynomial_ownership
     type :: fb_owned_box_bspline_channels
         type(fb_owned_type_bspline_channels), allocatable :: value
     end type fb_owned_box_bspline_channels
+    type :: fb_owned_box_legacy_real
+        type(fb_owned_type_legacy_real), allocatable :: value
+    end type fb_owned_box_legacy_real
+    type :: fb_owned_box_legacy_complex
+        type(fb_owned_type_legacy_complex), allocatable :: value
+    end type fb_owned_box_legacy_complex
 contains
     recursive subroutine cubic_scalar_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -309,4 +325,64 @@ contains
         end if
         status=0
     end subroutine bspline_channels_destroy
+    recursive subroutine legacy_real_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_legacy_real), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine legacy_real_create
+    recursive subroutine legacy_real_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_legacy_real), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine legacy_real_destroy
+    recursive subroutine legacy_complex_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_legacy_complex), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine legacy_complex_create
+    recursive subroutine legacy_complex_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_legacy_complex), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine legacy_complex_destroy
 end module scifort_interpolate_polynomial_ownership

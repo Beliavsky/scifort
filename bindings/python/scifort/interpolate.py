@@ -157,6 +157,13 @@ class Interpolation:
     def __init__(self, groups):
         self._groups = groups
 
+    def interp1d(self, x, y, **options):
+        return Interp1D(self._groups, x, y, **options)
+
+    def make_smoothing_spline(self, x, y, *, w=None, lam=None, return_penalty=False):
+        return smoothing_spline(self._groups, x, y, w=w, lam=lam,
+                                return_penalty=return_penalty)
+
     def barycentric_interpolator(self, x, y):
         return BarycentricInterpolator(self._groups, x, y)
 
@@ -264,3 +271,5 @@ from ._global_interpolation import (
     GLOBAL_INTERPOLATION_GROUPS, BarycentricInterpolator, KroghInterpolator,
     FloaterHormannInterpolator, interpolate as global_interpolate)
 INTERPOLATE_GROUPS += GLOBAL_INTERPOLATION_GROUPS
+from ._legacy_interpolation import LEGACY_INTERPOLATION_GROUPS, Interp1D, smoothing_spline
+INTERPOLATE_GROUPS += LEGACY_INTERPOLATION_GROUPS

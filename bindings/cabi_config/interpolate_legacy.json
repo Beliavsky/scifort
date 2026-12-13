@@ -1,0 +1,389 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_legacy_bridge.f90",
+  "module": "scifort_interpolate_legacy_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_legacy",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_LEGACY_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_real_vector": {
+      "symbol": "scifort_interpolate_legacy_from_real_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_real_vector.",
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "linear, nearest, previous, next, ...",
+        "bounds_error": "default true, unless extrapolating",
+        "fill_value": "common fill value; default NaN",
+        "fill_below": "asymmetric fill for low values",
+        "fill_above": "asymmetric fill for high values",
+        "extrapolate": "use endpoint extrapolation",
+        "assume_sorted": "require sorted input instead of sorting",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_kind": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_fill_below": "zero absent; one present",
+        "has_fill_above": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_assume_sorted": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_legacy_real",
+          "release_symbol": "scifort_interpolate_legacy_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "fill_below": "has_fill_below",
+        "fill_above": "has_fill_above",
+        "extrapolate": "has_extrapolate",
+        "assume_sorted": "has_assume_sorted"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "previous": 3,
+          "next": 4,
+          "zero": 5,
+          "slinear": 6,
+          "quadratic": 7,
+          "cubic": 8
+        }
+      }
+    },
+    "from_real_matrix": {
+      "symbol": "scifort_interpolate_legacy_from_real_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_real_matrix.",
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "interpolation mode",
+        "bounds_error": "reject points outside domain",
+        "fill_value": "fallback outside domain",
+        "fill_below": "fallback below domain",
+        "fill_above": "fallback above domain",
+        "extrapolate": "extend interpolation beyond domain",
+        "assume_sorted": "require x sorted, else sort input",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_kind": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_fill_below": "zero absent; one present",
+        "has_fill_above": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_assume_sorted": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_legacy_real",
+          "release_symbol": "scifort_interpolate_legacy_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "fill_below": "has_fill_below",
+        "fill_above": "has_fill_above",
+        "extrapolate": "has_extrapolate",
+        "assume_sorted": "has_assume_sorted"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "previous": 3,
+          "next": 4,
+          "zero": 5,
+          "slinear": 6,
+          "quadratic": 7,
+          "cubic": 8
+        }
+      }
+    },
+    "from_complex_vector": {
+      "symbol": "scifort_interpolate_legacy_from_complex_vector",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_complex_vector.",
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "interpolation mode",
+        "bounds_error": "reject out-of-bounds queries",
+        "fill_value": "common out-of-bounds fill",
+        "fill_below": "low fill",
+        "fill_above": "high fill",
+        "extrapolate": "enable extrapolation",
+        "assume_sorted": "require sorted nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_kind": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_fill_below": "zero absent; one present",
+        "has_fill_above": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_assume_sorted": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_legacy_complex",
+          "release_symbol": "scifort_interpolate_legacy_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "fill_below": "has_fill_below",
+        "fill_above": "has_fill_above",
+        "extrapolate": "has_extrapolate",
+        "assume_sorted": "has_assume_sorted"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "previous": 3,
+          "next": 4,
+          "zero": 5,
+          "slinear": 6,
+          "quadratic": 7,
+          "cubic": 8
+        }
+      }
+    },
+    "from_complex_matrix": {
+      "symbol": "scifort_interpolate_legacy_from_complex_matrix",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Forward native create_complex_matrix.",
+      "argument_docs": {
+        "x": "real sample coordinates",
+        "y": "finite observed values",
+        "kind": "interpolation mode",
+        "bounds_error": "reject out-of-bounds queries",
+        "fill_value": "common fill",
+        "fill_below": "below-domain fill",
+        "fill_above": "above-domain fill",
+        "extrapolate": "interpolate outside data range",
+        "assume_sorted": "require already sorted nodes",
+        "status": "zero success; invalid native request/fit 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_kind": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_fill_below": "zero absent; one present",
+        "has_fill_above": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present",
+        "has_assume_sorted": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_legacy_complex",
+          "release_symbol": "scifort_interpolate_legacy_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "kind": "has_kind",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "fill_below": "has_fill_below",
+        "fill_above": "has_fill_above",
+        "extrapolate": "has_extrapolate",
+        "assume_sorted": "has_assume_sorted"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        },
+        "assume_sorted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "kind": {
+          "linear": 0,
+          "nearest": 1,
+          "nearest-up": 2,
+          "previous": 3,
+          "next": 4,
+          "zero": 5,
+          "slinear": 6,
+          "quadratic": 7,
+          "cubic": 8
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_y2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_legacy_generated.f90",
+    "header": "include/scifort_generated_interpolate_legacy.h",
+    "coverage": "bindings/cabi_config/interpolate_legacy_coverage.json",
+    "shape_documentation": "docs/interpolate_legacy_shapes.md"
+  }
+}

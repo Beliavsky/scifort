@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+Owned [legacy interpolation, smoothing and root callback interfaces](../../docs/interpolate_legacy_smoothing_c_api.md)
+cover all nine native real/complex `interp1d` modes, smoothing with selected
+penalties, and snapshot-safe caller-supplied real-polynomial root solvers.
+
 Owned [global interpolation interfaces](../../docs/interpolate_global_c_api.md)
 cover real/complex barycentric, Krogh and Floater-Hormann fits, scalar/tensor
 queries, derivatives, conveniences and transactional barycentric data updates.

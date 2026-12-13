@@ -112,6 +112,38 @@ void scifort_interpolate_cubic_scalar_create(void ** arg_handle, int *arg_status
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_interpolate_cubic_scalar_destroy(void ** arg_handle, int *arg_status);
 
+/* Manage caller-owned native legacy_complex values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_legacy_complex_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native legacy_complex values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_legacy_complex_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native legacy_real values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_legacy_real_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native legacy_real values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_legacy_real_destroy(void ** arg_handle, int *arg_status);
+
 /* Manage caller-owned native ppoly_complex values.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.

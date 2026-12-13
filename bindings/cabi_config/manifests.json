@@ -717,5 +717,10 @@
   "interpolate_krogh_real.json",
   "interpolate_krogh_complex.json",
   "interpolate_floater_real.json",
-  "interpolate_floater_complex.json"
+  "interpolate_floater_complex.json",
+  "interpolate_legacy.json",
+  "interpolate_legacy_real.json",
+  "interpolate_legacy_complex.json",
+  "interpolate_smoothing.json",
+  "interpolate_piecewise_callbacks.json"
 ]
