@@ -36,6 +36,7 @@ import forward_optional_arrays
 import forward_scalar_limits
 import forward_logical_inputs
 import forward_independent_ranks
+import forward_values
 
 
 def comment(value):
@@ -75,6 +76,9 @@ def fixed_extents(info):
 
 
 def declaration(name,info,rank,kind,doc,shape=None,required=False):
+    if info.get('_value_type'):
+        optional=', optional' if info['optional'] and not required else ''
+        return '        type('+info['_value_type']+'), intent(inout)'+optional+' :: '+name+' !! '+comment(doc)
     if info.get('_owned'):
         return '        type(c_ptr), intent(in) :: '+name+' !! '+comment(doc)
     if info.get('_paired_procedure'):
@@ -94,7 +98,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -159,6 +163,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if 'owned_arguments' in entry and not owned:
         raise ValueError('owned_arguments must review native object inputs')
     objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
+    objects['value_imports']=(forward_values.prepare(entry['value_arguments'],args,node,tree,config,root)
+                              if 'value_arguments' in entry else {})
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
     native_names={a['name'] for a in args}
     capacity=dict(declarations=[],initial=[],finish=[],actuals={})
@@ -631,10 +637,14 @@ def artifacts(config,root):
         raise ValueError('properties must be a nonempty list when present')
     if not isinstance(config['entries'],list) or not (config['entries'] or properties):
         raise ValueError('entries must be nonempty unless properties are configured')
-    bodies=[];targets=set();names=set();records={};interfaces={};used_types=set()
+    bodies=[];targets=set();names=set();records={};interfaces={};used_types=set();value_imports={}
     for entry in config['entries']:
         body,target,record,callbacks,objects=procedure(config,entry,tree,source,root,owned_types)
         used_types.update(objects['used'])
+        for local,identity in objects['value_imports'].items():
+            if local in value_imports and value_imports[local]!=identity:
+                raise ValueError('value type imports collide')
+            value_imports[local]=identity
         for key,lines in callbacks['interfaces'].items():
             if key in interfaces and interfaces[key]!=lines:raise ValueError('callback interfaces collide')
             interfaces[key]=lines
@@ -666,6 +676,10 @@ def artifacts(config,root):
             lines+=['    use '+policy['module']+', only: '+spec['alias']+' => '+policy['type']]
     elif runtime:lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_size_t']
     aliases={target:native_alias(target) for target in targets}
+    if set(value_imports)&(names|set(aliases.values())|set(records)|{config['kind_name'],config['module']}):
+        raise ValueError('value type import collides with a generated name')
+    for local,(module,typename) in sorted(value_imports.items()):
+        lines+=['    use '+module+', only: '+local]
     if len(set(aliases.values()))!=len(aliases):raise ValueError('native import aliases collide')
     for target in sorted(targets):lines+=['    use '+config['native_module']+', only: '+aliases[target]+' => '+target]
     for alias,(module,typename) in sorted(records.items()):

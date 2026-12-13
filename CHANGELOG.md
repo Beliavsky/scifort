@@ -1,3 +1,12 @@
+## 2026-12-13 - Generated value-state forwarding
+
+- Forward explicitly reviewed scalar native state objects without exposing their
+  layout or moving numerical policies into the generator. Preserve optional
+  presence and compose with the existing C serialized-state codecs.
+- Check required/optional states, renamed imports, independent concurrent streams,
+  native failure writes and state advancement, invalid-state protection, caller
+  capacities and separate completion statuses in checked/optimized clients.
+
 ## 2026-12-12 - Generated multidimensional image-filter interfaces
 
 - Add seven generated C/Python groups covering all 71 numerical filter overloads

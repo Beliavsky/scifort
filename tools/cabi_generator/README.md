@@ -2965,6 +2965,33 @@ add memory overhead. Native partial outputs and statuses remain unchanged.
 
 ## Reviewed serialized state codecs
 
+Forwarding recipes can preserve a scalar native value-state argument with an
+explicit `value_arguments` mapping:
+
+```json
+"value_arguments": {
+  "state": {"source": "state_provider.f90", "module": "example_states", "type": "state_type"}
+}
+```
+
+This requires a required or optional scalar `type`, with `intent(inout)`, whose
+public, local, nonparameterized provider type is reviewed explicitly. Native
+import renames are resolved and optional presence is retained. The generated
+module imports the type once and forwards the native object directly; it does
+not inspect its components, copy its numerical implementation, serialize it or
+make it interoperable. Unsupported attributes, wrong providers and generated-name
+collisions are rejected. A consuming C policy must still supply a reviewed codec
+or another supported transport; an unconfigured native derived type is rejected
+by the C generator. For an optional state required at the C boundary, select the
+existing codec's `promote_optional: true` policy explicitly.
+
+`test_forward_values` compiles required/optional states and renamed imports with
+checked/optimized Fortran, strict C11/C++11 and Python clients. It checks invalid
+serialized states, concurrent independent streams, native failure advancement,
+native absent-state calls, capacity outputs and separate completion statuses.
+Ordinary output writes on native failure retain their existing semantics;
+value forwarding does not make those outputs transactional.
+
 A `subroutines` or `array_functions` policy may opt into `state_codecs` for scalar
 `type(name), intent(inout)` arguments. Each entry declares `module`,
 `type_module`, `type`, `load`, `store`, fixed positive `length`, and positive
