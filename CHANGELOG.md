@@ -1,3 +1,13 @@
+## 2026-12-13 - Generated record arrays and external completion
+
+- Support scalar record results whose completion comes from a native status
+  argument, without requiring an artificial status component in the native type.
+- Flatten reviewed rank-one arrays of numeric scalar records into caller-owned
+  buffers, with a shared used count, wide count checks and capacity validation.
+- Check nondefault bounds, empty arrays, separate native failures, independent
+  capacities and concurrent calls in checked/optimized C11/C++11/Python clients;
+  preserve existing scalar-record and output-record behavior.
+
 ## 2026-12-13 - Generated value-state forwarding
 
 - Forward explicitly reviewed scalar native state objects without exposing their

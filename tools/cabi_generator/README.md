@@ -3985,6 +3985,33 @@ real/complex/integer fields, optional allocations, native failures, capacity
 errors without partial field copies, empty results, imported type aliases,
 presence-sensitive inputs, zero padding and concurrent calls.
 
+A function whose record has no completion component can set `"status": null`
+inside `result_record`. It must have the ordinary native default-integer
+`intent(out)` status argument configured by `status_argument`; the generated
+bridge always supplies that argument, including when it is optional natively.
+The native status gates field validation and copying. Every record component
+must still be reviewed; no successful completion is inferred from its data.
+
+For a rank-one allocated array of records with numeric scalar components,
+add `"array_size": "records_used"` to that status-null policy. The field rules
+retain `sizes: []` and `allow_unallocated: false`, describing their scalar native
+components. Each corresponding bridge field becomes a rank-one numeric output
+buffer in the ordinary `shapes` mapping. `records_used` is one additional integer
+output shared by all fields. Native order is retained, all capacities are checked
+before any component values are copied, and remaining buffer elements are zero.
+Empty allocated results are supported. Array-valued/owned/pointer components and
+per-record completion interpretation are not supported by this mode.
+
+An allocatable function result must be allocated on every native return, including
+error and empty returns. This is the native function's reviewed Fortran contract;
+the bridge cannot safely recover by assigning an unallocated function result.
+For scalar records, individual unallocated components retain their existing
+explicit allocation policies. Record-array counts are checked in a wide integer
+kind before narrowing to the default-integer result count. The compiled
+`test_forward_record_arrays` fixtures cover scalar records with external status,
+record arrays, nondefault bounds, empty results, failure codes, missing scalar-record
+components, independent capacities, concurrency and strict C11/C++11 clients.
+
 ## Native array attributes and logical presence
 
 Reviewed numeric assumed-shape arguments may opt into

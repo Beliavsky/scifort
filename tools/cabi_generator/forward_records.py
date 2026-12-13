@@ -12,15 +12,23 @@ import forward_record_objects
 
 def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types=None,objects=None):
     required={'source','module','type','status','fields'}
-    if not isinstance(policy,dict) or set(policy)-{'owned_fields'}!=required:
+    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size'}!=required:
         raise ValueError('result_record requires source/module/type/status/fields')
     if not isinstance(policy['source'],str) or not policy['source']:
         raise ValueError('record source must name a plain Fortran source file')
-    for key in ('module','type','status'):generate.identifier(policy[key])
+    for key in ('module','type'):generate.identifier(policy[key])
+    external_status=policy['status'] is None
+    if not external_status:generate.identifier(policy['status'])
+    array_size=policy.get('array_size')
+    if 'array_size' in policy:generate.identifier(array_size)
     typename=policy['type'];module=policy['module']
     match=re.fullmatch(r'type\s*\(\s*([a-z][a-z0-9_]*)\s*\)',result['type'])
-    if not match or result['rank'] or result['attributes']:
-        raise ValueError('result_record requires an ordinary scalar derived-type result')
+    if (not match or (not array_size and (result['rank'] or result['attributes']))
+            or array_size and (not external_status or result['rank']!=1
+                or result['attributes']!=['allocatable'] or result['shape'].replace(' ','')!=':')):
+        raise ValueError('record results require a scalar value or reviewed allocated rank-one array')
+    if external_status and config['status_argument'] not in names:
+        raise ValueError('status-null record results require a native status argument')
     native_module=next(m for m in walk(native_tree,F.Module)
                        if str(m.content[0].items[1]).lower()==config['native_module'])
     imports=dict(discover.imports(native_module),**discover.imports(node))
@@ -53,6 +61,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             shape=entity.items[1];rank=len(shape.items) if shape else 0
             info=dict(type=str(typ).lower(),rank=rank,shape=str(shape).lower() if shape else None,
                       attributes=attributes,optional=False)
+            if array_size and (rank or attributes):
+                raise ValueError('record arrays require scalar numeric value components')
             field=str(entity.items[0]).lower()
             if field in owned_fields:
                 components[field]=info
@@ -66,12 +76,24 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             if not rank and attributes:raise ValueError('scalar record fields cannot own storage')
             components[str(entity.items[0]).lower()]=info
     status=config['status_argument'];native_status=policy['status']
-    if components.get(native_status)!={'type':'integer','rank':0,'shape':None,'attributes':[],'optional':False}:
+    if not external_status and components.get(native_status)!={'type':'integer','rank':0,'shape':None,'attributes':[],'optional':False}:
         raise ValueError('record status must be a default integer scalar component')
     fields=policy['fields']
     if not isinstance(fields,dict) or set(fields)!=set(components)-{native_status}-set(owned_fields) or (not fields and not owned_fields):
         raise ValueError('result_record must review every non-status field exactly')
     reserved=set(names)|{status};args=[];initial=[];checks=[];copies=[];metadata=[]
+    if array_size:
+        if array_size in reserved or array_size.startswith('fb_'):
+            raise ValueError('record array size must be a new nonreserved name')
+        reserved.add(array_size)
+        args.append(dict(name=array_size,type='integer',rank=0,shape=None,intent='out',
+                         attributes=['intent(out)'],optional=False))
+        initial.append('        '+array_size+'=0')
+        checks+=['        if (.not.allocated(fb_result)) return']
+        metadata+=['        if (allocated(fb_result)) then',
+                   '            if (size(fb_result,kind=fb_record_size_kind)>int(huge('+array_size+'),fb_record_size_kind)) return',
+                   '            '+array_size+'=int(size(fb_result,kind=fb_record_size_kind))','        end if']
+        if owned_fields:raise ValueError('record arrays cannot contain owned fields')
     nested=dict(arguments=[],checks=[],copies=[])
     if owned_fields:
         if objects is None or native_status in owned_fields:
@@ -93,14 +115,18 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             generate.identifier(value)
             if value in reserved or value.startswith('fb_'):raise ValueError('record outputs must have unique new names')
             reserved.add(value)
-        args.append(dict(info,name=name,intent='out',attributes=['intent(out)']))
+        args.append(dict(info,name=name,rank=1 if array_size else info['rank'],
+                         intent='out',attributes=['intent(out)']))
         initial.append('        '+name+'=0')
         for size in sizes:
             args.append(dict(name=size,type='integer',rank=0,shape=None,intent='out',
                              attributes=['intent(out)'],optional=False))
             initial.append('        '+size+'=0')
         member='fb_result%'+field
-        if info['rank']:
+        if array_size:
+            checks.append('        if (size('+name+',kind=fb_record_size_kind)<'+array_size+') return')
+            copies.append('        '+name+'(1:'+array_size+')='+member)
+        elif info['rank']:
             if not options['allow_unallocated']:checks.append('        if (.not.allocated('+member+')) return')
             metadata.append('        if (allocated('+member+')) then')
             metadata += ['            '+size+'=size('+member+','+str(i)+')' for i,size in enumerate(sizes,1)]
@@ -110,8 +136,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             section=','.join('1:'+size for size in sizes)
             copies+=['        if (allocated('+member+')) '+name+'('+section+')='+member]
         else:copies+=['        '+name+'='+member]
-    finish=['        '+status+'=fb_result%'+native_status,'        if ('+status+'/=0) return',
+    finish=([] if external_status else ['        '+status+'=fb_result%'+native_status])+['        if ('+status+'/=0) return',
             *nested['checks'],'        '+status+'='+str(config['invalid_status']),
             *metadata,*checks,*nested['copies'],*copies,'        '+status+'=0']
-    return dict(arguments=args,declarations=['        type('+alias+') :: fb_result'],
+    return dict(arguments=args,declarations=['        type('+alias+')'+(', allocatable' if array_size else '')+' :: fb_result'+('(:)' if array_size else '')],
                 initial=initial,finish=finish,module=module,typename=typename,alias=alias)
