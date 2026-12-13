@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4576,
+    "array_adapters": 4608,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 5912,
-    "python": 5768,
+    "exports": 5960,
+    "python": 5800,
     "scalar": 1192
   },
   "procedures": [
@@ -19018,6 +19018,310 @@
       "module": "scifort_integrals_bridge",
       "procedure": "integrals_sici_array",
       "python": "integrals.sici_array"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_evaluate_many",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_rbf_complex.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_evaluate_one",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_rbf_complex.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_from_matrix",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_rbf_complex.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_from_vector",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_rbf_complex.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_get_channels",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_rbf_complex.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_get_dimensions",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "get_dimensions",
+      "python": "interpolate_rbf_complex.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_valid",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_rbf_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_value",
+      "module": "scifort_interpolate_rbf_complex_bridge",
+      "procedure": "value",
+      "python": "interpolate_rbf_complex.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_evaluate_many",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_rbf_real.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_evaluate_one",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_rbf_real.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_from_matrix",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "from_matrix",
+      "python": "interpolate_rbf_real.from_matrix"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_from_vector",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "from_vector",
+      "python": "interpolate_rbf_real.from_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_get_channels",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "get_channels",
+      "python": "interpolate_rbf_real.get_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_get_dimensions",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "get_dimensions",
+      "python": "interpolate_rbf_real.get_dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_valid",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_rbf_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_value",
+      "module": "scifort_interpolate_rbf_real_bridge",
+      "procedure": "value",
+      "python": "interpolate_rbf_real.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "clough_complex_create",
+      "python": "interpolate_scattered_ownership.clough_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_complex_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "clough_complex_destroy",
+      "python": "interpolate_scattered_ownership.clough_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "clough_real_create",
+      "python": "interpolate_scattered_ownership.clough_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_clough_real_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "clough_real_destroy",
+      "python": "interpolate_scattered_ownership.clough_real_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_clough_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_clough_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_linear_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_linear_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_nearest_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_nearest_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_rbf_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_box_rbf_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_clough_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_clough_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_linear_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_linear_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_nearest_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_nearest_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_rbf_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owning type; C uses opaque handles.",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "fb_owned_type_rbf_real",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "linear_complex_create",
+      "python": "interpolate_scattered_ownership.linear_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_complex_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "linear_complex_destroy",
+      "python": "interpolate_scattered_ownership.linear_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "linear_real_create",
+      "python": "interpolate_scattered_ownership.linear_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_linear_real_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "linear_real_destroy",
+      "python": "interpolate_scattered_ownership.linear_real_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "nearest_complex_create",
+      "python": "interpolate_scattered_ownership.nearest_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_complex_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "nearest_complex_destroy",
+      "python": "interpolate_scattered_ownership.nearest_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "nearest_real_create",
+      "python": "interpolate_scattered_ownership.nearest_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_nearest_real_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "nearest_real_destroy",
+      "python": "interpolate_scattered_ownership.nearest_real_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "rbf_complex_create",
+      "python": "interpolate_scattered_ownership.rbf_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_complex_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "rbf_complex_destroy",
+      "python": "interpolate_scattered_ownership.rbf_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_create",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "rbf_real_create",
+      "python": "interpolate_scattered_ownership.rbf_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_rbf_real_destroy",
+      "module": "scifort_interpolate_scattered_ownership",
+      "procedure": "rbf_real_destroy",
+      "python": "interpolate_scattered_ownership.rbf_real_destroy"
     },
     {
       "array_adapter": "scifort_id_adaptive_complex_interp_decomp_tol",

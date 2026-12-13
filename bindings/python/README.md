@@ -1,5 +1,11 @@
 # SciFort Python interface
 
+`lib.interpolate.rbf_interpolator(sites, data, **options)` creates an owned
+real or complex native RBF fit. The facade preserves trailing data-channel and
+query-batch shapes; generated groups expose scalar and batched evaluation with
+explicit buffer capacities. See the [RBF C/Python guide](../../docs/interpolate_rbf_c_api.md)
+for kernels, options, ownership, shapes and native limitations.
+
 [Spatial, symmetric-IIR and Whittaker-Henderson interfaces](../../docs/spatial_filter_c_api.md)
 cover 39 raw methods and five Python conveniences, including logical footprints,
 mixed real/complex FIR filters, convergence statuses and weighted/REML smoothing.

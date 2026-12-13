@@ -1,3 +1,17 @@
+## RBF interpolation foreign interfaces (2026-12-13)
+
+The reviewed ownership/forwarding configuration, generated C/Python adapters,
+Python facade, argument documentation and regression tests are original MIT
+code. Numerical calculations remain in `src/interpolate_rbf.f90` and its existing
+native dependencies; their provenance and notices remain authoritative. Native
+edits add shape documentation and recursive attributes, without importing or
+translating an external numerical implementation. The generator implementation
+is unchanged and remains independent of SciFort's kernels and status policies.
+
+Installed SciPy RBFInterpolator is used only as a black-box numerical test
+reference. Extension kernels additionally use independent affine-reproduction
+identities and the existing native RBF tests. No SciPy source is copied.
+
 ## Scattered interpolation non-aborting safety paths (2026-12-13)
 
 The safety-path changes and tests are original MIT code. No third-party

@@ -61,59 +61,62 @@ module scifort_interpolate_rbf
 
 contains
 
-    pure real(dp) function nan() result(v)
+    recursive pure real(dp) function nan() result(v)
         v = ieee_value(0.0_dp,ieee_quiet_nan)
     end function nan
 
-    pure logical function core_valid(p) result(ok)
+    recursive pure logical function core_valid(p) result(ok)
         type(rbf_core), intent(in) :: p !! interpolation data
         ok = allocated(p%y) .and. allocated(p%d) .and. allocated(p%smooth)
         if (.not. ok) return
         ok = (p%neighbors > 0 .and. p%spatial_index%valid()) .or. allocated(p%coeff)
     end function core_valid
 
-    pure logical function valid_real(self) result(ok)
+    recursive pure logical function valid_real(self) result(ok)
         class(rbf_interpolator_type), intent(in) :: self !! interpolator
         ok = core_valid(self%core)
     end function valid_real
 
-    pure logical function valid_complex(self) result(ok)
+    recursive pure logical function valid_complex(self) result(ok)
         class(complex_rbf_interpolator_type), intent(in) :: self !! interpolator
         ok = core_valid(self%core)
     end function valid_complex
 
-    pure integer function dimensions_real(self) result(n)
+    recursive pure integer function dimensions_real(self) result(n)
         class(rbf_interpolator_type), intent(in) :: self !! interpolator
         n = 0
         if (allocated(self%core%y)) n = size(self%core%y,2)
     end function dimensions_real
 
-    pure integer function dimensions_complex(self) result(n)
+    recursive pure integer function dimensions_complex(self) result(n)
         class(complex_rbf_interpolator_type), intent(in) :: self !! interpolator
         n = 0
         if (allocated(self%core%y)) n = size(self%core%y,2)
     end function dimensions_complex
 
-    pure integer function channels_real(self) result(n)
+    recursive pure integer function channels_real(self) result(n)
         class(rbf_interpolator_type), intent(in) :: self !! interpolator
         n = 0
         if (allocated(self%core%d)) n = size(self%core%d,2)
     end function channels_real
 
-    pure integer function channels_complex(self) result(n)
+    recursive pure integer function channels_complex(self) result(n)
         class(complex_rbf_interpolator_type), intent(in) :: self !! interpolator
         n = 0
         if (allocated(self%core%d)) n = size(self%core%d,2)
     end function channels_complex
 
-    function create_real_vector(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
-        real(dp), intent(in) :: y(:,:)             !! (observations, coordinates)
-        real(dp), intent(in) :: d(:)               !! observed values
+    recursive function create_real_vector(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
+        !! n = size(y,1) >= 1; m = size(y,2) >= 1; c >= 1.
+        !! Observations are rows; d has one row per site. Optional smoothing_values
+        !! has n entries and cannot accompany scalar smoothing. Matrix data has c columns.
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observation coordinates
+        real(dp), intent(in) :: d(:) !! shape (n); observed values
         character(len=*), intent(in), optional :: kernel !! radial kernel name
         real(dp), intent(in), optional :: epsilon  !! radial scale, mandatory for nonhomogeneous kernels
         integer, intent(in), optional :: degree    !! polynomial degree, -1 disables polynomial
         real(dp), intent(in), optional :: smoothing !! common nonnegative smoothing parameter
-        real(dp), intent(in), optional :: smoothing_values(:) !! per-node smoothing
+        real(dp), intent(in), optional :: smoothing_values(:) !! shape (n); finite nonnegative smoothing per site
         integer, intent(in), optional :: neighbors !! number of local nearest data sites
         integer, intent(out), optional :: status   !! 0 success, 1 invalid, 2 singular
         type(rbf_interpolator_type) :: p
@@ -121,14 +124,17 @@ contains
             smoothing,smoothing_values,neighbors,status)
     end function create_real_vector
 
-    function create_real_matrix(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
-        real(dp), intent(in) :: y(:,:)            !! (observations, coordinates)
-        real(dp), intent(in) :: d(:,:)            !! (observations, channels)
+    recursive function create_real_matrix(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
+        !! n = size(y,1) >= 1; m = size(y,2) >= 1; c >= 1.
+        !! Observations are rows; d has one row per site. Optional smoothing_values
+        !! has n entries and cannot accompany scalar smoothing. Matrix data has c columns.
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observation coordinates
+        real(dp), intent(in) :: d(:,:) !! shape (n,c); observed values by channel
         character(len=*), intent(in), optional :: kernel !! name of RBF kernel
         real(dp), intent(in), optional :: epsilon !! kernel shape parameter
         integer, intent(in), optional :: degree   !! polynomial degree, -1 to suppress
         real(dp), intent(in), optional :: smoothing !! scalar smoothing
-        real(dp), intent(in), optional :: smoothing_values(:) !! per-site smoothing
+        real(dp), intent(in), optional :: smoothing_values(:) !! shape (n); finite nonnegative smoothing per site
         integer, intent(in), optional :: neighbors !! local neighbor count
         integer, intent(out), optional :: status !! return status
         type(rbf_interpolator_type) :: p
@@ -138,14 +144,17 @@ contains
         if (present(status)) status=code
     end function create_real_matrix
 
-    function create_complex_vector(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
-        real(dp), intent(in) :: y(:,:) !! (observations, coordinates)
-        complex(dp), intent(in) :: d(:) !! complex observations
+    recursive function create_complex_vector(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
+        !! n = size(y,1) >= 1; m = size(y,2) >= 1; c >= 1.
+        !! Observations are rows; d has one row per site. Optional smoothing_values
+        !! has n entries and cannot accompany scalar smoothing. Matrix data has c columns.
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observation coordinates
+        complex(dp), intent(in) :: d(:) !! shape (n); observed values
         character(len=*), intent(in), optional :: kernel !! radial kernel name
         real(dp), intent(in), optional :: epsilon !! radial scale
         integer, intent(in), optional :: degree !! polynomial degree
         real(dp), intent(in), optional :: smoothing !! shared smoothing
-        real(dp), intent(in), optional :: smoothing_values(:) !! vector smoothing
+        real(dp), intent(in), optional :: smoothing_values(:) !! shape (n); finite nonnegative smoothing per site
         integer, intent(in), optional :: neighbors !! nearest sites per query
         integer, intent(out), optional :: status !! error code
         type(complex_rbf_interpolator_type) :: p
@@ -153,14 +162,17 @@ contains
             smoothing,smoothing_values,neighbors,status)
     end function create_complex_vector
 
-    function create_complex_matrix(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
-        real(dp), intent(in) :: y(:,:) !! coordinates
-        complex(dp), intent(in) :: d(:,:) !! (observations, channels)
+    recursive function create_complex_matrix(y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,status) result(p)
+        !! n = size(y,1) >= 1; m = size(y,2) >= 1; c >= 1.
+        !! Observations are rows; d has one row per site. Optional smoothing_values
+        !! has n entries and cannot accompany scalar smoothing. Matrix data has c columns.
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observation coordinates
+        complex(dp), intent(in) :: d(:,:) !! shape (n,c); observed values by channel
         character(len=*), intent(in), optional :: kernel !! radial kernel name
         real(dp), intent(in), optional :: epsilon !! radial scale
         integer, intent(in), optional :: degree !! polynomial degree
         real(dp), intent(in), optional :: smoothing !! scalar smoothing
-        real(dp), intent(in), optional :: smoothing_values(:) !! smoothing per site
+        real(dp), intent(in), optional :: smoothing_values(:) !! shape (n); finite nonnegative smoothing per site
         integer, intent(in), optional :: neighbors !! number of nearest points
         integer, intent(out), optional :: status !! error status
         type(complex_rbf_interpolator_type) :: p
@@ -169,7 +181,7 @@ contains
         if (present(status)) status=code
     end function create_complex_matrix
 
-    pure integer function min_degree(kernel) result(k)
+    recursive pure integer function min_degree(kernel) result(k)
         character(len=*), intent(in) :: kernel !! kernel name
         select case(kernel)
         case('linear','multiquadric')
@@ -186,21 +198,24 @@ contains
         end select
     end function min_degree
 
-    pure logical function homogeneous_kernel(kernel) result(ok)
+    recursive pure logical function homogeneous_kernel(kernel) result(ok)
         character(len=*), intent(in) :: kernel !! kernel name
         ok = kernel=='linear' .or. kernel=='thin_plate_spline' .or. &
              kernel=='cubic' .or. kernel=='quintic'
     end function homogeneous_kernel
 
-    subroutine initialize(p,y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,code)
+    recursive subroutine initialize(p,y,d,kernel,epsilon,degree,smoothing,smoothing_values,neighbors,code)
+        !! n = size(y,1) >= 1; m = size(y,2) >= 1; c >= 1.
+        !! Observations are rows; d has one row per site. Optional smoothing_values
+        !! has n entries and cannot accompany scalar smoothing. Matrix data has c columns.
         type(rbf_core), intent(out) :: p !! fitted interpolator
-        real(dp), intent(in) :: y(:,:) !! (observation, dimension)
-        complex(dp), intent(in) :: d(:,:) !! observed values, may have multiple channels
+        real(dp), intent(in) :: y(:,:) !! shape (n,m); finite observation coordinates
+        complex(dp), intent(in) :: d(:,:) !! shape (n,c); observed values by channel
         character(len=*), intent(in), optional :: kernel !! RBF kernel name
         real(dp), intent(in), optional :: epsilon !! shape parameter
         integer, intent(in), optional :: degree !! polynomial degree
         real(dp), intent(in), optional :: smoothing !! scalar nonnegative smoothing
-        real(dp), intent(in), optional :: smoothing_values(:) !! site-specific smoothing
+        real(dp), intent(in), optional :: smoothing_values(:) !! shape (n); finite nonnegative smoothing per site
         integer, intent(in), optional :: neighbors !! local interpolation count
         integer, intent(out) :: code !! 0 success, 1 invalid or 2 singular
         integer :: n,m,nb,nvar
@@ -270,16 +285,18 @@ contains
         end if
     end subroutine initialize
 
-    subroutine invalidate(p)
+    recursive subroutine invalidate(p)
         type(rbf_core), intent(inout) :: p !! interpolation object to mark invalid
         if (allocated(p%y)) deallocate(p%y)
         if (allocated(p%d)) deallocate(p%d)
     end subroutine invalidate
 
-    subroutine make_powers(dim,deg,powers)
+    recursive subroutine make_powers(dim,deg,powers)
+        !! dim >= 1. Output q counts monomials of total degree at most deg;
+        !! q = 0 for deg < 0 or when bounded enumeration is rejected.
         integer, intent(in) :: dim !! coordinate dimension
         integer, intent(in) :: deg !! maximum total polynomial degree
-        integer, allocatable, intent(out) :: powers(:,:) !! multi-indices
+        integer, allocatable, intent(out) :: powers(:,:) !! shape (dim,q) on return; monomial exponents by column
         integer, allocatable :: candidate(:), out(:,:)
         integer :: n, index, radix, j, d, total, count
         if (deg<0) then
@@ -314,7 +331,7 @@ contains
         powers=out(:,:count)
     end subroutine make_powers
 
-    pure real(dp) function kernel_value(r,kernel) result(v)
+    recursive pure real(dp) function kernel_value(r,kernel) result(v)
         real(dp), intent(in) :: r !! nonnegative scaled Euclidean distance
         character(len=*), intent(in) :: kernel !! kernel name
         select case(kernel)
@@ -346,9 +363,10 @@ contains
         end select
     end function kernel_value
 
-    pure real(dp) function basis_term(x,powers) result(v)
-        real(dp), intent(in) :: x(:) !! normalized coordinate
-        integer, intent(in) :: powers(:) !! nonnegative exponents
+    recursive pure real(dp) function basis_term(x,powers) result(v)
+        !! m = size(x) = size(powers); m >= 1.
+        real(dp), intent(in) :: x(:) !! shape (m); normalized coordinates
+        integer, intent(in) :: powers(:) !! shape (m); nonnegative monomial exponents
         integer :: j
         v=1.0_dp
         do j=1,size(x)
@@ -356,11 +374,15 @@ contains
         end do
     end function basis_term
 
-    subroutine solve_subset(p,ids,coeff,shift,scale,code)
+    recursive subroutine solve_subset(p,ids,coeff,shift,scale,code)
+        !! n = size(ids) >= 1; m = size(p%y,2); c = size(p%d,2);
+        !! q = size(p%powers,2). IDs lie in 1..size(p%y,1).
+        !! coeff is allocated only after a successful nonsingular solve.
         type(rbf_core), intent(in) :: p !! RBF data and hyperparameters
-        integer, intent(in) :: ids(:) !! one-based observation IDs
-        complex(dp), allocatable, intent(out) :: coeff(:,:) !! fit coefficients
-        real(dp), allocatable, intent(out) :: shift(:),scale(:) !! polynomial normalization
+        integer, intent(in) :: ids(:) !! shape (n); one-based observation IDs
+        complex(dp), allocatable, intent(out) :: coeff(:,:) !! shape (n+q,c) on success; fitted kernel and polynomial coefficients
+        real(dp), allocatable, intent(out) :: shift(:) !! shape (m) on return; coordinate centering
+        real(dp), allocatable, intent(out) :: scale(:) !! shape (m) on return; positive coordinate scaling
         integer, intent(out) :: code !! error flag
         integer :: n,dim,nb,m,i,j,k,c
         real(dp), allocatable :: mat(:,:),rhs(:,:),tmp(:)
@@ -425,16 +447,19 @@ contains
 
     ! Strict total ordering for stable nearest-neighbor ties. A larger
     ! distance (or later input index when distances tie) is "worse".
-    subroutine nearest_ids(p,x,ids)
+    recursive subroutine nearest_ids(p,x,ids)
+        !! m = size(p%y,2); k = p%neighbors >= 1 for a valid local fit.
         type(rbf_core), intent(in) :: p !! RBF sites and constructed spatial index
-        real(dp), intent(in) :: x(:) !! query point
-        integer, allocatable, intent(out) :: ids(:) !! neighbors, increasing distance and input ID
+        real(dp), intent(in) :: x(:) !! shape (m); query coordinates
+        integer, allocatable, intent(out) :: ids(:) !! shape (k) on return; neighbors ordered by distance and input ID
         call p%spatial_index%query(x,ids,k=p%neighbors)
     end subroutine nearest_ids
 
-    function core_evaluate(p,x,code) result(v)
+    recursive function core_evaluate(p,x,code) result(v)
+        !! m = size(p%y,2) for a valid fit. Result has size(p%d,2) entries;
+        !! an invalid fit returns an empty result.
         type(rbf_core), intent(in) :: p !! global or local fitted interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (m); finite query coordinates
         integer, intent(out) :: code !! zero success, 1 invalid, 2 singular local system
         complex(dp), allocatable :: v(:)
         complex(dp), allocatable :: coeff(:,:)
@@ -476,9 +501,11 @@ contains
         code=rbf_status_success
     end function core_evaluate
 
-    function value_real(self,x,channel,status) result(v)
+    recursive function value_real(self,x,channel,status) result(v)
+        !! m = self%dimensions(); c = self%channels() for a valid fit.
+        !! The evaluate result has c entries; value selects channel 1..c.
         class(rbf_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (m); finite query coordinates
         integer, intent(in), optional :: channel !! output channel, default one
         integer, intent(out), optional :: status !! returned status
         real(dp) :: v
@@ -498,9 +525,11 @@ contains
         if (present(status)) status=code
     end function value_real
 
-    function value_complex(self,x,channel,status) result(v)
+    recursive function value_complex(self,x,channel,status) result(v)
+        !! m = self%dimensions(); c = self%channels() for a valid fit.
+        !! The evaluate result has c entries; value selects channel 1..c.
         class(complex_rbf_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (m); finite query coordinates
         integer, intent(in), optional :: channel !! output channel, default one
         integer, intent(out), optional :: status !! return code
         complex(dp) :: v
@@ -520,9 +549,11 @@ contains
         if (present(status)) status=code
     end function value_complex
 
-    function evaluate_one_real(self,x,status) result(v)
+    recursive function evaluate_one_real(self,x,status) result(v)
+        !! m = self%dimensions(); c = self%channels() for a valid fit.
+        !! The evaluate result has c entries; value selects channel 1..c.
         class(rbf_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (m); finite query coordinates
         integer, intent(out), optional :: status !! return status
         real(dp), allocatable :: v(:)
         complex(dp), allocatable :: ans(:)
@@ -532,9 +563,11 @@ contains
         if (present(status)) status=code
     end function evaluate_one_real
 
-    function evaluate_many_real(self,x,status) result(v)
+    recursive function evaluate_many_real(self,x,status) result(v)
+        !! m = self%dimensions(); c = self%channels() for a valid fit.
+        !! q = size(x,1) >= 0; the returned matrix has shape (q,c).
         class(rbf_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries, coordinates)
+        real(dp), intent(in) :: x(:,:) !! shape (q,m); finite query points by row
         integer, intent(out), optional :: status !! first query error, if any
         real(dp), allocatable :: v(:,:)
         real(dp), allocatable :: one(:)
@@ -550,9 +583,11 @@ contains
         if (present(status)) status=first_error
     end function evaluate_many_real
 
-    function evaluate_one_complex(self,x,status) result(v)
+    recursive function evaluate_one_complex(self,x,status) result(v)
+        !! m = self%dimensions(); c = self%channels() for a valid fit.
+        !! The evaluate result has c entries; value selects channel 1..c.
         class(complex_rbf_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:) !! query coordinates
+        real(dp), intent(in) :: x(:) !! shape (m); finite query coordinates
         integer, intent(out), optional :: status !! return status
         complex(dp), allocatable :: v(:)
         integer :: code
@@ -560,9 +595,11 @@ contains
         if (present(status)) status=code
     end function evaluate_one_complex
 
-    function evaluate_many_complex(self,x,status) result(v)
+    recursive function evaluate_many_complex(self,x,status) result(v)
+        !! m = self%dimensions(); c = self%channels() for a valid fit.
+        !! q = size(x,1) >= 0; the returned matrix has shape (q,c).
         class(complex_rbf_interpolator_type), intent(in) :: self !! interpolator
-        real(dp), intent(in) :: x(:,:) !! (queries, coordinates)
+        real(dp), intent(in) :: x(:,:) !! shape (q,m); finite query points by row
         integer, intent(out), optional :: status !! first failure
         complex(dp), allocatable :: v(:,:)
         complex(dp), allocatable :: one(:)

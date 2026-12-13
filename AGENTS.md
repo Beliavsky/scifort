@@ -170,6 +170,8 @@ Never trade away correctness or provenance merely to add more functions.
   association/regression and contingency/meta-analysis bridges
   also opt into the prototype. Reviewed multiple-comparison and simultaneous-interval
   bridges also opt into the prototype. Reviewed binned-statistic bridges also opt in.
+  Reviewed real/complex RBF interpolation constructor and evaluation bridges
+  also opt into the prototype.
   Reviewed one-dimensional real/complex spectral-estimator record bridges also opt in.
   Reviewed multidimensional spectral, inverse-STFT and overlap-check bridges also opt in.
   Reviewed owned single/multichannel STFT, spectrogram and inverse-stream bridges

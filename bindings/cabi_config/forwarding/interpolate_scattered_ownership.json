@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "module": "scifort_interpolate_scattered_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "rbf_real": {
+      "source": "src/interpolate_rbf.f90",
+      "module": "scifort_interpolate_rbf",
+      "type": "rbf_interpolator_type",
+      "create": "rbf_real_create",
+      "destroy": "rbf_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_rbf.f90",
+          "module": "scifort_interpolate_rbf",
+          "type": "rbf_core"
+        },
+        {
+          "source": "src/interpolate_kdtree.f90",
+          "module": "scifort_interpolate_kdtree",
+          "type": "kd_tree_type"
+        }
+      ]
+    },
+    "rbf_complex": {
+      "source": "src/interpolate_rbf.f90",
+      "module": "scifort_interpolate_rbf",
+      "type": "complex_rbf_interpolator_type",
+      "create": "rbf_complex_create",
+      "destroy": "rbf_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_rbf.f90",
+          "module": "scifort_interpolate_rbf",
+          "type": "rbf_core"
+        },
+        {
+          "source": "src/interpolate_kdtree.f90",
+          "module": "scifort_interpolate_kdtree",
+          "type": "kd_tree_type"
+        }
+      ]
+    },
+    "nearest_real": {
+      "source": "src/interpolate_scattered.f90",
+      "module": "scifort_interpolate_scattered",
+      "type": "nearest_nd_interpolator_type",
+      "create": "nearest_real_create",
+      "destroy": "nearest_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "scattered_core"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "tetra_bvh_type"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "simplex_bvh_type"
+        },
+        {
+          "source": "src/interpolate_kdtree.f90",
+          "module": "scifort_interpolate_kdtree",
+          "type": "kd_tree_type"
+        }
+      ]
+    },
+    "nearest_complex": {
+      "source": "src/interpolate_scattered.f90",
+      "module": "scifort_interpolate_scattered",
+      "type": "complex_nearest_nd_interpolator_type",
+      "create": "nearest_complex_create",
+      "destroy": "nearest_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "scattered_core"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "tetra_bvh_type"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "simplex_bvh_type"
+        },
+        {
+          "source": "src/interpolate_kdtree.f90",
+          "module": "scifort_interpolate_kdtree",
+          "type": "kd_tree_type"
+        }
+      ]
+    },
+    "linear_real": {
+      "source": "src/interpolate_scattered.f90",
+      "module": "scifort_interpolate_scattered",
+      "type": "linear_nd_interpolator_type",
+      "create": "linear_real_create",
+      "destroy": "linear_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "scattered_core"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "tetra_bvh_type"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "simplex_bvh_type"
+        },
+        {
+          "source": "src/interpolate_kdtree.f90",
+          "module": "scifort_interpolate_kdtree",
+          "type": "kd_tree_type"
+        }
+      ]
+    },
+    "linear_complex": {
+      "source": "src/interpolate_scattered.f90",
+      "module": "scifort_interpolate_scattered",
+      "type": "complex_linear_nd_interpolator_type",
+      "create": "linear_complex_create",
+      "destroy": "linear_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "scattered_core"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "tetra_bvh_type"
+        },
+        {
+          "source": "src/interpolate_scattered.f90",
+          "module": "scifort_interpolate_scattered",
+          "type": "simplex_bvh_type"
+        },
+        {
+          "source": "src/interpolate_kdtree.f90",
+          "module": "scifort_interpolate_kdtree",
+          "type": "kd_tree_type"
+        }
+      ]
+    },
+    "clough_real": {
+      "source": "src/interpolate_clough_tocher.f90",
+      "module": "scifort_interpolate_clough_tocher",
+      "type": "clough_tocher_2d_interpolator_type",
+      "create": "clough_real_create",
+      "destroy": "clough_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_clough_tocher.f90",
+          "module": "scifort_interpolate_clough_tocher",
+          "type": "ct_core"
+        }
+      ]
+    },
+    "clough_complex": {
+      "source": "src/interpolate_clough_tocher.f90",
+      "module": "scifort_interpolate_clough_tocher",
+      "type": "complex_clough_tocher_2d_interpolator_type",
+      "create": "clough_complex_create",
+      "destroy": "clough_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_clough_tocher.f90",
+          "module": "scifort_interpolate_clough_tocher",
+          "type": "ct_core"
+        }
+      ]
+    }
+  },
+  "output": "src/c_api/generated/interpolate_scattered_ownership.f90"
+}

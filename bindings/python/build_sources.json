@@ -111,6 +111,9 @@
     "indefinite_real_vector",
     "integer_sequences",
     "integrals",
+    "interpolate_rbf_complex",
+    "interpolate_rbf_real",
+    "interpolate_scattered_ownership",
     "invwishart",
     "jacobi_elliptic_values",
     "kde_bridge",
@@ -2247,6 +2250,33 @@
     ],
     "src/c_api/generated/integrals_generated.f90": [
       "src/c_api/integrals_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_rbf_complex_bridge.f90": [
+      "src/c_api/generated/interpolate_scattered_ownership.f90",
+      "src/interpolate_rbf.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_rbf_complex_generated.f90": [
+      "src/c_api/generated/interpolate_rbf_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_rbf_real_bridge.f90": [
+      "src/c_api/generated/interpolate_scattered_ownership.f90",
+      "src/interpolate_rbf.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_rbf_real_generated.f90": [
+      "src/c_api/generated/interpolate_rbf_real_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_scattered_ownership.f90": [
+      "src/interpolate_clough_tocher.f90",
+      "src/interpolate_rbf.f90",
+      "src/interpolate_scattered.f90"
+    ],
+    "src/c_api/generated/interpolate_scattered_ownership_generated.f90": [
+      "src/c_api/generated/interpolate_scattered_ownership.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/invgamma_generated.f90": [
@@ -5888,7 +5918,19 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/interpolate_clough_tocher.f90": [
+      "src/interpolate_scattered.f90",
+      "src/kinds.f90"
+    ],
     "src/interpolate_kdtree.f90": [
+      "src/kinds.f90"
+    ],
+    "src/interpolate_rbf.f90": [
+      "src/interpolate_kdtree.f90",
+      "src/kinds.f90"
+    ],
+    "src/interpolate_scattered.f90": [
+      "src/interpolate_kdtree.f90",
       "src/kinds.f90"
     ],
     "src/kinds.f90": [],
@@ -8723,6 +8765,9 @@
     "scifort_c_api_generated_indefinite_real_vector": "src/c_api/generated/indefinite_real_vector_generated.f90",
     "scifort_c_api_generated_integer_sequences": "src/c_api/generated/integer_sequences_generated.f90",
     "scifort_c_api_generated_integrals": "src/c_api/generated/integrals_generated.f90",
+    "scifort_c_api_generated_interpolate_rbf_complex": "src/c_api/generated/interpolate_rbf_complex_generated.f90",
+    "scifort_c_api_generated_interpolate_rbf_real": "src/c_api/generated/interpolate_rbf_real_generated.f90",
+    "scifort_c_api_generated_interpolate_scattered_ownership": "src/c_api/generated/interpolate_scattered_ownership_generated.f90",
     "scifort_c_api_generated_invgamma": "src/c_api/generated/invgamma_generated.f90",
     "scifort_c_api_generated_invgauss": "src/c_api/generated/invgauss_generated.f90",
     "scifort_c_api_generated_invweibull": "src/c_api/generated/invweibull_generated.f90",
@@ -9452,7 +9497,13 @@
     "scifort_integrate_sparse_jacobian": "src/integrate/sparse_jacobian.f90",
     "scifort_integrate_sparse_lu": "src/integrate/sparse_lu.f90",
     "scifort_integrate_tanhsinh": "src/integrate/tanhsinh.f90",
+    "scifort_interpolate_clough_tocher": "src/interpolate_clough_tocher.f90",
     "scifort_interpolate_kdtree": "src/interpolate_kdtree.f90",
+    "scifort_interpolate_rbf": "src/interpolate_rbf.f90",
+    "scifort_interpolate_rbf_complex_bridge": "src/c_api/generated/interpolate_rbf_complex_bridge.f90",
+    "scifort_interpolate_rbf_real_bridge": "src/c_api/generated/interpolate_rbf_real_bridge.f90",
+    "scifort_interpolate_scattered": "src/interpolate_scattered.f90",
+    "scifort_interpolate_scattered_ownership": "src/c_api/generated/interpolate_scattered_ownership.f90",
     "scifort_interpolative_bridge": "src/c_api/interpolative_bridge.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
     "scifort_invgamma_probability_bridge": "src/c_api/invgamma_probability_bridge.f90",
@@ -10412,6 +10463,12 @@
     "src/c_api/generated/indefinite_real_vector_generated.f90": "10c34420919782ab1e2c99ddff4b867727e7966cdc96b7216ba808a13f2156eb",
     "src/c_api/generated/integer_sequences_generated.f90": "218bb9e745fa87ce32d1ee04667ac2e1a6803440ef064ec8cb3e55849264d401",
     "src/c_api/generated/integrals_generated.f90": "76542f76833633d8d73438296061c5d9b6c187c736fac77f644aa6595a75c8d4",
+    "src/c_api/generated/interpolate_rbf_complex_bridge.f90": "5d0bff0e7e79311bbc41ab3de327c10e821bd7c9691c15e6d839e1de67d53dcd",
+    "src/c_api/generated/interpolate_rbf_complex_generated.f90": "8084e6fa8f368f4b31e10172cf4055c4b96b0529a4479616d5a0a0bfc91a9bdf",
+    "src/c_api/generated/interpolate_rbf_real_bridge.f90": "5973e4a0fc5f4c234c465327addb662c64fe35a3aa31bb6854c033ee674e70a4",
+    "src/c_api/generated/interpolate_rbf_real_generated.f90": "530063da088e4e859c814e91720111afefbdf1b61831e36b383859a91c43d3ba",
+    "src/c_api/generated/interpolate_scattered_ownership.f90": "1854bc79d33a35624d0bed451ed9dc95a06919fa6d81123cf5bb82a4ac4d04d1",
+    "src/c_api/generated/interpolate_scattered_ownership_generated.f90": "ba16235e0d4864d72823eef505ae080798b54fd800013ce635c3a040e730599c",
     "src/c_api/generated/invgamma_generated.f90": "da6121f9e923df79d2c9e07a98a4d82519d39fb75733c4cbab1466196c33fb30",
     "src/c_api/generated/invgauss_generated.f90": "9ec7dd23238760af81b89267b8de40473583f50add13ce1227f82fda454faa7b",
     "src/c_api/generated/invweibull_generated.f90": "37447a75a6375a98c3a2e16a461393515e731cbb4935f8d2afd7484709dcef2d",
@@ -11240,7 +11297,10 @@
     "src/integrate/sparse_jacobian.f90": "54bb752bdaa2264d8f9295feadff9bca28213b87ec03e14d9022b620b2ae2f34",
     "src/integrate/sparse_lu.f90": "cf1866865d8ec71222049be5894dbdc5a89db4d6ebdf4b2e4869f9012a6da4ae",
     "src/integrate/tanhsinh.f90": "5313534ee799928436d87a13963a18a7f5fcbaaf652fb361b9ac43e34730e5b3",
+    "src/interpolate_clough_tocher.f90": "63608dacf10cd25b2f515b169deb099d3c6225eeaa48ff685adcc70efd4b9d4a",
     "src/interpolate_kdtree.f90": "6b86dd5d008c035785c9f013d64a1136b62bfd5608f5f164d714386114a3e457",
+    "src/interpolate_rbf.f90": "7473fcc0cda60082b0d5e8033cb1013e84ff913a2698252f9aef64cfd5db2a46",
+    "src/interpolate_scattered.f90": "8af72735b602e171c3a57a546916af1336ced4541780a4ece8624b2b6fac233c",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "126e3f1db743fe9f8e4bdf9e06d2f181a40d499a76b22062792c512013bd6b49",
@@ -12442,6 +12502,16 @@
     "src/c_api/generated/integer_sequences_generated.f90",
     "src/c_api/integrals_bridge.f90",
     "src/c_api/generated/integrals_generated.f90",
+    "src/interpolate_kdtree.f90",
+    "src/interpolate_scattered.f90",
+    "src/interpolate_clough_tocher.f90",
+    "src/interpolate_rbf.f90",
+    "src/c_api/generated/interpolate_scattered_ownership.f90",
+    "src/c_api/generated/interpolate_rbf_complex_bridge.f90",
+    "src/c_api/generated/interpolate_rbf_complex_generated.f90",
+    "src/c_api/generated/interpolate_rbf_real_bridge.f90",
+    "src/c_api/generated/interpolate_rbf_real_generated.f90",
+    "src/c_api/generated/interpolate_scattered_ownership_generated.f90",
     "src/c_api/generated/invgamma_generated.f90",
     "src/c_api/generated/invgauss_generated.f90",
     "src/c_api/generated/invweibull_generated.f90",
@@ -13111,7 +13181,6 @@
     "src/c_api/generated/skewnorm_generated.f90",
     "src/c_api/generated/spatial_distance_bridge.f90",
     "src/c_api/generated/spatial_distance_generated.f90",
-    "src/interpolate_kdtree.f90",
     "src/spatial_convex_hull.f90",
     "src/spatial_halfspace.f90",
     "src/spatial_voronoi.f90",

@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_rbf.f90",
+  "native_module": "scifort_interpolate_rbf",
+  "module": "scifort_interpolate_rbf_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "from_vector",
+      "target": "rbf_interpolator",
+      "description": "Forward native create_real_vector.",
+      "shapes": {
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "d": [
+          "n_d1"
+        ],
+        "smoothing_values": [
+          "n_smoothing_values1"
+        ]
+      },
+      "argument_docs": {
+        "y": "finite observation coordinates",
+        "d": "observed values",
+        "kernel": "radial kernel name",
+        "epsilon": "radial scale, mandatory for nonhomogeneous kernels",
+        "degree": "polynomial degree, -1 disables polynomial",
+        "smoothing": "common nonnegative smoothing parameter",
+        "smoothing_values": "finite nonnegative smoothing per site",
+        "neighbors": "number of local nearest data sites",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_real_vector",
+      "owned_result": {
+        "argument": "destination",
+        "type": "rbf_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "rbf_interpolator",
+      "description": "Forward native create_real_matrix.",
+      "shapes": {
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "smoothing_values": [
+          "n_smoothing_values1"
+        ]
+      },
+      "argument_docs": {
+        "y": "finite observation coordinates",
+        "d": "observed values by channel",
+        "kernel": "name of RBF kernel",
+        "epsilon": "kernel shape parameter",
+        "degree": "polynomial degree, -1 to suppress",
+        "smoothing": "scalar smoothing",
+        "smoothing_values": "finite nonnegative smoothing per site",
+        "neighbors": "local neighbor count",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "specific": "create_real_matrix",
+      "owned_result": {
+        "argument": "destination",
+        "type": "rbf_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native valid_real.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "interpolator",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "rbf_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "get_dimensions",
+      "target": "dimensions",
+      "description": "Forward native dimensions_real.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "interpolator",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "rbf_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "get_channels",
+      "target": "channels",
+      "description": "Forward native channels_real.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "interpolator",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "rbf_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "value",
+      "target": "value",
+      "description": "Forward native value_real.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "self": "interpolator",
+        "x": "finite query coordinates",
+        "channel": "output channel, default one",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "rbf_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "evaluate_one",
+      "target": "evaluate",
+      "description": "Forward native evaluate_one_real.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "interpolator",
+        "x": "finite query coordinates",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "rbf_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "specific": "evaluate_one_real",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "evaluate_many",
+      "target": "evaluate",
+      "description": "Forward native evaluate_many_real.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "interpolator",
+        "x": "finite query points by row",
+        "status": "zero success; invalid native request 1; singular fit 2; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "rbf_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "specific": "evaluate_many_real",
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_rbf_real_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_scattered_ownership.json"
+}

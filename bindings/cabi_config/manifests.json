@@ -684,5 +684,8 @@
   "spatial_hull.json",
   "spatial_halfspace.json",
   "spatial_voronoi.json",
-  "spatial_kdtree.json"
+  "spatial_kdtree.json",
+  "interpolate_scattered_ownership.json",
+  "interpolate_rbf_real.json",
+  "interpolate_rbf_complex.json"
 ]

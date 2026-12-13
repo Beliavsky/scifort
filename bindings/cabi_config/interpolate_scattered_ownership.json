@@ -1,0 +1,373 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_scattered_ownership.f90",
+  "module": "scifort_interpolate_scattered_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_scattered_ownership",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_SCATTERED_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_rbf_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_rbf_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_rbf_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_rbf_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_nearest_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_nearest_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_nearest_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_nearest_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_linear_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_linear_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_linear_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_linear_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_clough_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_clough_real": "Internal owning type; C uses opaque handles.",
+    "fb_owned_type_clough_complex": "Internal owning type; C uses opaque handles.",
+    "fb_owned_box_clough_complex": "Internal owning type; C uses opaque handles."
+  },
+  "subroutines": {
+    "rbf_real_create": {
+      "symbol": "scifort_interpolate_rbf_real_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rbf_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_rbf_real",
+          "release_symbol": "scifort_interpolate_rbf_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rbf_real_destroy": {
+      "symbol": "scifort_interpolate_rbf_real_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rbf_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_rbf_real",
+          "release_symbol": "scifort_interpolate_rbf_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rbf_complex_create": {
+      "symbol": "scifort_interpolate_rbf_complex_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rbf_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_rbf_complex",
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rbf_complex_destroy": {
+      "symbol": "scifort_interpolate_rbf_complex_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rbf_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_rbf_complex",
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "nearest_real_create": {
+      "symbol": "scifort_interpolate_nearest_real_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native nearest_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "nearest_real_destroy": {
+      "symbol": "scifort_interpolate_nearest_real_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native nearest_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_nearest_real",
+          "release_symbol": "scifort_interpolate_nearest_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "nearest_complex_create": {
+      "symbol": "scifort_interpolate_nearest_complex_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native nearest_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_nearest_complex",
+          "release_symbol": "scifort_interpolate_nearest_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "nearest_complex_destroy": {
+      "symbol": "scifort_interpolate_nearest_complex_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native nearest_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_nearest_complex",
+          "release_symbol": "scifort_interpolate_nearest_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "linear_real_create": {
+      "symbol": "scifort_interpolate_linear_real_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native linear_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_linear_real",
+          "release_symbol": "scifort_interpolate_linear_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "linear_real_destroy": {
+      "symbol": "scifort_interpolate_linear_real_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native linear_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_linear_real",
+          "release_symbol": "scifort_interpolate_linear_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "linear_complex_create": {
+      "symbol": "scifort_interpolate_linear_complex_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native linear_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_linear_complex",
+          "release_symbol": "scifort_interpolate_linear_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "linear_complex_destroy": {
+      "symbol": "scifort_interpolate_linear_complex_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native linear_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_linear_complex",
+          "release_symbol": "scifort_interpolate_linear_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "clough_real_create": {
+      "symbol": "scifort_interpolate_clough_real_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native clough_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_clough_real",
+          "release_symbol": "scifort_interpolate_clough_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "clough_real_destroy": {
+      "symbol": "scifort_interpolate_clough_real_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native clough_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_clough_real",
+          "release_symbol": "scifort_interpolate_clough_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "clough_complex_create": {
+      "symbol": "scifort_interpolate_clough_complex_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native clough_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "clough_complex_destroy": {
+      "symbol": "scifort_interpolate_clough_complex_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native clough_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_clough_complex",
+          "release_symbol": "scifort_interpolate_clough_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_scattered_ownership_generated.f90",
+    "header": "include/scifort_generated_interpolate_scattered_ownership.h",
+    "coverage": "bindings/cabi_config/interpolate_scattered_ownership_coverage.json",
+    "shape_documentation": "docs/interpolate_scattered_ownership_shapes.md"
+  }
+}

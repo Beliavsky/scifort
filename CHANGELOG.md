@@ -1,3 +1,18 @@
+## 2026-12-13 - Generated real/complex RBF interpolation interfaces
+
+- Add generated C/Python interfaces for both RBF constructors and every native
+  type-bound method, with explicit array capacities, kernel enums, validity
+  checks and transactional replacement of owned fits. Add the shared ownership
+  factories for the forthcoming nearest/linear/Clough-Tocher methods.
+- Add `lib.interpolate.rbf_interpolator` for real/complex data, arbitrary trailing
+  data-channel shapes, query batches and deterministic cleanup. Retain native
+  kernel, smoothing, neighbor and polynomial-degree contracts.
+- Document all native RBF assumed-shape dummy constraints, including private
+  helpers. Mark native call paths recursive for independent concurrent fits;
+  numerical formulas and native public signatures are unchanged.
+- Add focused numerical, capacity, failed-fit rollback, lifetime, concurrency,
+  strict C/C++ and original-native-program regression checks.
+
 ## 2026-12-13 - Avoid oversized Linux archive commands in CI
 
 - Pin the Linux and Windows CI jobs to fpm 0.14.0 instead of the setup action's

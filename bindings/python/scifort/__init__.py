@@ -46,6 +46,7 @@ from .power_transform import PowerTransforms
 from .random import RandomState
 from .cluster import CLUSTER_GROUPS, Clustering, ClusterNode
 from .spatial import Spatial
+from .interpolate import INTERPOLATE_GROUPS, Interpolation, RBFInterpolator
 from ._spatial_transforms import (
     SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
 from ._spatial_extended import EXTENDED_TRANSFORM_GROUPS, RotationSpline, TransformArray
@@ -85,6 +86,7 @@ class Scifort(API):
         self.exponnorm = Exponnorm(self._library)
         self.ndimage = NDImage({name:getattr(self,name) for name in NDIMAGE_GROUPS})
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
+        self.interpolate = Interpolation({name:getattr(self,name) for name in INTERPOLATE_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
                                {name: getattr(self, name) for name in
                                 SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS+OBJECT_GROUPS})
@@ -185,4 +187,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'SplineAffineGradientResult', 'SplineAffineHessianResult', 'ClusterNode',
            'Rotation', 'RotationRNG', 'RotationSlerp', 'RigidTransform',
            'RotationSpline', 'TransformArray', 'ConvexHull', 'HalfspaceIntersection',
-           'SphericalVoronoi', 'KDTree']
+           'SphericalVoronoi', 'KDTree', 'RBFInterpolator']

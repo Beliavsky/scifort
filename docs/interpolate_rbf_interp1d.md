@@ -12,6 +12,9 @@ was not copied or translated.
 
 ## Radial basis interpolation
 
+The [C/Python interface guide](interpolate_rbf_c_api.md) describes generated
+real/complex RBF constructors, owned fits and scalar/batched evaluation.
+
 `rbf_interpolator(y, d, ...)` accepts `y(npoints,ndim)` and real or complex
 `d(npoints)` or `d(npoints,nchannel)`. It returns either
 `rbf_interpolator_type` or `complex_rbf_interpolator_type`, according to

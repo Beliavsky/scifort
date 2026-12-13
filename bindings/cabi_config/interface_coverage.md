@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5912 |
+| exports | 5960 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4576 |
+| array_adapters | 4608 |
 | elementwise | 1192 |
-| python | 5768 |
+| python | 5800 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2782,6 +2782,54 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |
 | scifort_integrals_bridge | integrals_sici_array |  |  | scifort_sici_array_f64 |  | integrals.sici_array |
+| scifort_interpolate_rbf_complex_bridge | evaluate_many |  |  | scifort_interpolate_rbf_complex_evaluate_many |  | interpolate_rbf_complex.evaluate_many |
+| scifort_interpolate_rbf_complex_bridge | evaluate_one |  |  | scifort_interpolate_rbf_complex_evaluate_one |  | interpolate_rbf_complex.evaluate_one |
+| scifort_interpolate_rbf_complex_bridge | from_matrix |  |  | scifort_interpolate_rbf_complex_from_matrix |  | interpolate_rbf_complex.from_matrix |
+| scifort_interpolate_rbf_complex_bridge | from_vector |  |  | scifort_interpolate_rbf_complex_from_vector |  | interpolate_rbf_complex.from_vector |
+| scifort_interpolate_rbf_complex_bridge | get_channels |  |  | scifort_interpolate_rbf_complex_get_channels |  | interpolate_rbf_complex.get_channels |
+| scifort_interpolate_rbf_complex_bridge | get_dimensions |  |  | scifort_interpolate_rbf_complex_get_dimensions |  | interpolate_rbf_complex.get_dimensions |
+| scifort_interpolate_rbf_complex_bridge | valid |  |  | scifort_interpolate_rbf_complex_valid |  | interpolate_rbf_complex.valid |
+| scifort_interpolate_rbf_complex_bridge | value |  |  | scifort_interpolate_rbf_complex_value |  | interpolate_rbf_complex.value |
+| scifort_interpolate_rbf_real_bridge | evaluate_many |  |  | scifort_interpolate_rbf_real_evaluate_many |  | interpolate_rbf_real.evaluate_many |
+| scifort_interpolate_rbf_real_bridge | evaluate_one |  |  | scifort_interpolate_rbf_real_evaluate_one |  | interpolate_rbf_real.evaluate_one |
+| scifort_interpolate_rbf_real_bridge | from_matrix |  |  | scifort_interpolate_rbf_real_from_matrix |  | interpolate_rbf_real.from_matrix |
+| scifort_interpolate_rbf_real_bridge | from_vector |  |  | scifort_interpolate_rbf_real_from_vector |  | interpolate_rbf_real.from_vector |
+| scifort_interpolate_rbf_real_bridge | get_channels |  |  | scifort_interpolate_rbf_real_get_channels |  | interpolate_rbf_real.get_channels |
+| scifort_interpolate_rbf_real_bridge | get_dimensions |  |  | scifort_interpolate_rbf_real_get_dimensions |  | interpolate_rbf_real.get_dimensions |
+| scifort_interpolate_rbf_real_bridge | valid |  |  | scifort_interpolate_rbf_real_valid |  | interpolate_rbf_real.valid |
+| scifort_interpolate_rbf_real_bridge | value |  |  | scifort_interpolate_rbf_real_value |  | interpolate_rbf_real.value |
+| scifort_interpolate_scattered_ownership | clough_complex_create |  |  | scifort_interpolate_clough_complex_create |  | interpolate_scattered_ownership.clough_complex_create |
+| scifort_interpolate_scattered_ownership | clough_complex_destroy |  |  | scifort_interpolate_clough_complex_destroy |  | interpolate_scattered_ownership.clough_complex_destroy |
+| scifort_interpolate_scattered_ownership | clough_real_create |  |  | scifort_interpolate_clough_real_create |  | interpolate_scattered_ownership.clough_real_create |
+| scifort_interpolate_scattered_ownership | clough_real_destroy |  |  | scifort_interpolate_clough_real_destroy |  | interpolate_scattered_ownership.clough_real_destroy |
+| scifort_interpolate_scattered_ownership | fb_owned_box_clough_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_clough_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_linear_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_linear_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_nearest_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_nearest_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_rbf_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_box_rbf_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_clough_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_clough_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_linear_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_linear_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_nearest_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_nearest_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_rbf_complex |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | fb_owned_type_rbf_real |  |  |  |  |  |
+| scifort_interpolate_scattered_ownership | linear_complex_create |  |  | scifort_interpolate_linear_complex_create |  | interpolate_scattered_ownership.linear_complex_create |
+| scifort_interpolate_scattered_ownership | linear_complex_destroy |  |  | scifort_interpolate_linear_complex_destroy |  | interpolate_scattered_ownership.linear_complex_destroy |
+| scifort_interpolate_scattered_ownership | linear_real_create |  |  | scifort_interpolate_linear_real_create |  | interpolate_scattered_ownership.linear_real_create |
+| scifort_interpolate_scattered_ownership | linear_real_destroy |  |  | scifort_interpolate_linear_real_destroy |  | interpolate_scattered_ownership.linear_real_destroy |
+| scifort_interpolate_scattered_ownership | nearest_complex_create |  |  | scifort_interpolate_nearest_complex_create |  | interpolate_scattered_ownership.nearest_complex_create |
+| scifort_interpolate_scattered_ownership | nearest_complex_destroy |  |  | scifort_interpolate_nearest_complex_destroy |  | interpolate_scattered_ownership.nearest_complex_destroy |
+| scifort_interpolate_scattered_ownership | nearest_real_create |  |  | scifort_interpolate_nearest_real_create |  | interpolate_scattered_ownership.nearest_real_create |
+| scifort_interpolate_scattered_ownership | nearest_real_destroy |  |  | scifort_interpolate_nearest_real_destroy |  | interpolate_scattered_ownership.nearest_real_destroy |
+| scifort_interpolate_scattered_ownership | rbf_complex_create |  |  | scifort_interpolate_rbf_complex_create |  | interpolate_scattered_ownership.rbf_complex_create |
+| scifort_interpolate_scattered_ownership | rbf_complex_destroy |  |  | scifort_interpolate_rbf_complex_destroy |  | interpolate_scattered_ownership.rbf_complex_destroy |
+| scifort_interpolate_scattered_ownership | rbf_real_create |  |  | scifort_interpolate_rbf_real_create |  | interpolate_scattered_ownership.rbf_real_create |
+| scifort_interpolate_scattered_ownership | rbf_real_destroy |  |  | scifort_interpolate_rbf_real_destroy |  | interpolate_scattered_ownership.rbf_real_destroy |
 | scifort_interpolative_bridge | interp_decomp_tol |  |  | scifort_id_adaptive_complex_interp_decomp_tol |  | id_adaptive_complex.interp_decomp_tol |
 | scifort_interpolative_bridge | interpolative_svd_tol |  |  | scifort_id_adaptive_complex_interpolative_svd_tol |  | id_adaptive_complex.interpolative_svd_tol |
 | scifort_interpolative_bridge | randomized_interp_decomp_tol |  |  | scifort_id_adaptive_complex_randomized_interp_decomp_tol |  | id_adaptive_complex.randomized_interp_decomp_tol |

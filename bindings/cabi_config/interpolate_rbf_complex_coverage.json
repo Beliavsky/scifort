@@ -1,0 +1,540 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "evaluate_many",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_evaluate_many"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "evaluate_one",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_evaluate_one"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "d",
+        "has_kernel",
+        "kernel",
+        "has_epsilon",
+        "epsilon",
+        "has_degree",
+        "degree",
+        "has_smoothing",
+        "smoothing",
+        "has_smoothing_values",
+        "smoothing_values",
+        "has_neighbors",
+        "neighbors",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "kernel": {
+          "cubic": 2,
+          "gaussian": 7,
+          "inverse_multiquadric": 5,
+          "inverse_quadratic": 6,
+          "linear": 1,
+          "matern1_2": 8,
+          "matern3_2": 9,
+          "matern5_2": 10,
+          "multiquadric": 4,
+          "quintic": 3,
+          "thin_plate_spline": 0
+        }
+      },
+      "complex_arrays": {
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_y1",
+        "n_y2",
+        "n_d1",
+        "n_d2",
+        "n_smoothing_values1"
+      ],
+      "dimensions": {
+        "n_d1": 0,
+        "n_d2": 0,
+        "n_smoothing_values1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_arrays": {
+        "smoothing_values": "has_smoothing_values"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degree": "has_degree",
+        "epsilon": "has_epsilon",
+        "kernel": "has_kernel",
+        "neighbors": "has_neighbors",
+        "smoothing": "has_smoothing"
+      },
+      "procedure": "from_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_d2": {
+            "argument": "d",
+            "axis": 2
+          },
+          "n_smoothing_values1": {
+            "argument": "smoothing_values",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_d1": 0,
+          "n_d2": 0,
+          "n_smoothing_values1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "d": [
+          "n_d1",
+          "n_d2"
+        ],
+        "smoothing_values": [
+          "n_smoothing_values1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_from_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "d",
+        "has_kernel",
+        "kernel",
+        "has_epsilon",
+        "epsilon",
+        "has_degree",
+        "degree",
+        "has_smoothing",
+        "smoothing",
+        "has_smoothing_values",
+        "smoothing_values",
+        "has_neighbors",
+        "neighbors",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "kernel": {
+          "cubic": 2,
+          "gaussian": 7,
+          "inverse_multiquadric": 5,
+          "inverse_quadratic": 6,
+          "linear": 1,
+          "matern1_2": 8,
+          "matern3_2": 9,
+          "matern5_2": 10,
+          "multiquadric": 4,
+          "quintic": 3,
+          "thin_plate_spline": 0
+        }
+      },
+      "complex_arrays": {
+        "d": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_y1",
+        "n_y2",
+        "n_d1",
+        "n_smoothing_values1"
+      ],
+      "dimensions": {
+        "n_d1": 0,
+        "n_smoothing_values1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_arrays": {
+        "smoothing_values": "has_smoothing_values"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "degree": "has_degree",
+        "epsilon": "has_epsilon",
+        "kernel": "has_kernel",
+        "neighbors": "has_neighbors",
+        "smoothing": "has_smoothing"
+      },
+      "procedure": "from_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_d1": {
+            "argument": "d",
+            "axis": 1
+          },
+          "n_smoothing_values1": {
+            "argument": "smoothing_values",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_d1": 0,
+          "n_smoothing_values1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "d": [
+          "n_d1"
+        ],
+        "smoothing_values": [
+          "n_smoothing_values1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_from_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_get_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "get_dimensions",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_get_dimensions"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_valid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "has_channel",
+        "channel",
+        "status",
+        "values"
+      ],
+      "complex_scalars": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_rbf_complex_destroy",
+          "type": "interpolate_rbf_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "channel": "has_channel"
+      },
+      "procedure": "value",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_rbf_complex_value"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/interpolate_rbf_complex_bridge.f90",
+  "source_sha256": "5d0bff0e7e79311bbc41ab3de327c10e821bd7c9691c15e6d839e1de67d53dcd"
+}
