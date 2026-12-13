@@ -15967,3 +15967,11 @@ The separate signed-seed normalization record documents the native bug fix.
 Tests use direct native calls for full-width seed sequences and installed SciPy
 rotation/Slerp operations as external references. The Python facade manages
 ownership, shapes, indexing and warnings; it adds no rotation algorithm or RNG.
+
+## Owned-result side outputs and fixed-rank value snapshots (2026-12-13)
+
+The generator side-output review and flat-handle-to-native-array reconstruction
+protocols are original MIT implementation code. Their synthetic fixtures use
+small sums and explicit index encodings to check transport and ownership; no
+external numerical implementation is imported or reproduced. Project-specific
+shape and numerical policies remain in consuming configurations.

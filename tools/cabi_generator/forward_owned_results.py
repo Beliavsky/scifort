@@ -130,7 +130,7 @@ def preconditions(entry, tree, config, root, types, objects):
 
 def prepare(policy, result, args, node, tree, config, root, types, objects):
     """Add one stable destination box; commit only after native completion."""
-    if (not isinstance(policy, dict) or set(policy)-{'commit_inputs'} != {'argument','type','completion'}
+    if (not isinstance(policy, dict) or set(policy)-{'commit_inputs','side_outputs'} != {'argument','type','completion'}
             or not isinstance(policy['type'], str) or policy['type'] not in types):
         raise ValueError('owned_result requires argument/type/completion and a reviewed owned type')
     name = generate.identifier(policy['argument']); label = policy['type']
@@ -149,6 +149,7 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
     if ('commit_inputs' in policy and (commit_inputs is not True or not objects['mutable'])):
         raise ValueError('commit_inputs must explicitly select transactional native inputs')
     if (objects['mutable'] and not commit_inputs) or any(a['intent'] != 'in' and a['name'] != config['status_argument']
+                                 and not a.get('_owned_side_output')
                                  for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
     finish = completion_lines(policy['completion'],label,tree,config,root,types)
@@ -177,3 +178,36 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
     args.append(dict(name=name,type='type(c_ptr)',intent='in',rank=0,shape='',
                      attributes=['intent(in)'],optional=False,_owned=True))
     return finish
+
+
+def side_outputs(policy, args, node, config):
+    """Review ordinary outputs separately from the transactional native value.
+
+    Required outputs are passed directly and may be overwritten on native error.
+    Omission is permitted only for optional native outputs. Literal extents keep
+    the public numeric buffer independent of native descriptors and allocation.
+    """
+    if not isinstance(policy, dict) or 'side_outputs' not in policy:
+        return args
+    rules = policy['side_outputs']
+    native = {a['name']: a for a in args}
+    if (not isinstance(node, F.Function_Subprogram) or not isinstance(rules, dict)
+            or not rules or set(rules)-set(native)
+            or config['status_argument'] in rules):
+        raise ValueError('owned result side_outputs must review known function outputs')
+    kind = re.escape(config['kind_name'])
+    for name, action in rules.items():
+        arg = native[name]
+        ordinary_result(node, name)
+        allowed = {'intent(out)', 'optional'} if arg['optional'] else {'intent(out)'}
+        if (action not in ('required', 'omit') or set(arg['attributes']) != allowed
+                or arg.get('assumed_rank')
+                or not re.fullmatch(r'integer|(?:real|complex)\((?:kind=)?'+kind+r'\)',
+                                    arg['type'].replace(' ', ''))
+                or arg['rank'] and not re.fullmatch(r'[1-9][0-9]*(?:,[1-9][0-9]*)*',
+                                                    arg['shape'].replace(' ', ''))
+                or action == 'omit' and not arg['optional']):
+            raise ValueError('owned side outputs require ordinary numeric scalars/literal arrays')
+        if action == 'required':
+            arg.update(optional=False, attributes=['intent(out)'], _owned_side_output=True)
+    return [a for a in args if rules.get(a['name']) != 'omit']

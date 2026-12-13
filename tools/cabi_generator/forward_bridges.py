@@ -165,6 +165,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if not arg['optional'] or ('intent(in)' not in arg['attributes'] and not arg.get('_procedure')) or arg['name']==config['status_argument']:
             raise ValueError('only native optional data/procedure inputs can be omitted')
     args=[a for a in args if a['name'] not in omitted]
+    if 'owned_result' in entry:
+        args=forward_owned_results.side_outputs(entry['owned_result'],args,node,config)
     args=forward_polymorphic.prepare(entry,args,config['kind_name'])
     owned=entry.get('owned_arguments',{})
     if 'owned_arguments' in entry and not owned:
@@ -180,7 +182,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     objects['value_imports']=(forward_values.prepare(entry['value_arguments'],args,node,tree,config,root)
                               if 'value_arguments' in entry else {})
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
-    native_names={a['name'] for a in args}
+    native_names={a['name'] for a in args if not a.get('_owned_array_shape')}
     owned_array_output=None
     if 'owned_array_output' in entry:
         if any(k in entry for k in ('callback_adapters','rank_dispatch','result_record','result_argument',

@@ -4772,3 +4772,46 @@ optimized Fortran plus strict C11/C++11 clients.
 ```text
 build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_multi_array_callbacks.py -v
 ```
+
+## Owned results with numeric side outputs
+
+An `owned_result` may opt into `side_outputs` for ordinary native numeric
+`intent(out)` scalars or literal explicit-shape arrays:
+
+```json
+"side_outputs": {"residual": "required", "sensitivity": "omit"}
+```
+
+`required` promotes an optional native output to a required bridge output and
+always passes it to the native function. `omit` leaves an optional native output
+absent; required native outputs cannot be omitted. Every retained output must be
+reviewed. Allocatable/pointer outputs, runtime extents, logical values and
+`intent(inout)` buffers are excluded from this protocol. Numeric buffers are
+passed directly and may be overwritten even when native completion fails;
+read them only after status zero. The owned destination and any transactional
+inputs retain their existing completion/commit rules. Separate configured
+entries can expose a result with and without an expensive or restricted output.
+`test_forward_owned_side_outputs.py` checks native status precedence, completion
+failure, omission, fixed capacities and checked/optimized C11/C++11/Python calls.
+
+## Multidimensional borrowed native value inputs
+
+For a reviewed required native `type`/`class` assumed-shape `intent(in)` array
+with rank 2..15, add `shape_argument` to its `owned_array_arguments` rule:
+
+```json
+"items": {"type": "value", "access": "snapshot", "shape_argument": "items_shape"}
+```
+
+The bridge still receives a rank-one list of opaque handles, plus the new
+required integer shape vector. Its length must equal the native rank; all extents
+must be nonnegative and their product must equal the handle count. Product checks
+avoid integer overflow, including shapes with zero extents. Handles are ordered
+column-major (first index varies fastest), and are copied into invocation-local
+native values before the unchanged provider executes. Repetition and ordinary
+borrowed ownership/alias rules are unchanged. Configure the bridge shape vector
+in `shapes` and `argument_docs`; it is not passed as a new native dummy.
+Rank-one policies retain their existing signatures and omit `shape_argument`.
+`test_forward_object_grids.py` compiles rank-two and rank-fifteen providers,
+checks column-major order, zero extents, overflow/mismatched shapes and strict
+C11/C++11/Python clients in both build profiles.

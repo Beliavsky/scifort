@@ -1,3 +1,12 @@
+## 2026-12-13 - Reviewed owned-result side outputs and multidimensional snapshots
+
+- Add explicit required/omitted numeric side-output policies for native owned
+  function results, retaining native status precedence and destination rollback.
+- Reconstruct rank-two through rank-fifteen native object arrays from borrowed
+  flat handles plus checked dimensions, without exposing object layouts.
+- Validate literal output extents, column-major order, empty/overflowing shapes,
+  native failure and checked/optimized strict C11/C++11/Python calls.
+
 ## 2026-12-13 - Generated rotation streams, Slerp slots and Python objects
 
 - Add five explicit rotation-RNG calls and two ownership entry points, using
