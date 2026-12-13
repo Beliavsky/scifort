@@ -642,6 +642,55 @@
           "release_symbol": "scifort_spatial_rigid_stack_destroy"
         }
       }
+    },
+    "from_components": {
+      "symbol": "scifort_spatial_rigid_stack_from_components",
+      "dimensions": [
+        {
+          "name": "n_translations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_translations2",
+          "minimum": 0
+        },
+        {
+          "name": "n_rotations1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rigid_stack_from_components.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "translations": "Cartesian translations",
+        "rotations": "rotations with size-one broadcasting",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      }
     }
   },
   "argument_docs": {
@@ -658,7 +707,10 @@
     "n_vector1": "explicit buffer extent",
     "n_points1": "explicit buffer extent",
     "n_points2": "explicit buffer extent",
-    "n_weights1": "explicit buffer extent"
+    "n_weights1": "explicit buffer extent",
+    "n_translations1": "explicit buffer extent",
+    "n_translations2": "explicit buffer extent",
+    "n_rotations1": "explicit buffer extent"
   },
   "outputs": {
     "fortran": "src/c_api/generated/spatial_rigid_stack_generated.f90",

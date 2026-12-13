@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 17,
+  "generated_symbol_count": 18,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -472,6 +472,77 @@
     },
     {
       "arguments": [
+        "translations",
+        "rotations",
+        "status",
+        "destination"
+      ],
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "dimension_order": [
+        "n_translations1",
+        "n_translations2",
+        "n_rotations1"
+      ],
+      "dimensions": {
+        "n_rotations1": 0,
+        "n_translations1": 0,
+        "n_translations2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rigid_stack_destroy",
+          "type": "spatial_rigid_stack"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_components",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_rotations1": {
+            "argument": "rotations",
+            "axis": 1
+          },
+          "n_translations1": {
+            "argument": "translations",
+            "axis": 1
+          },
+          "n_translations2": {
+            "argument": "translations",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_rotations1": 0,
+          "n_translations1": 0,
+          "n_translations2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "translations": [
+          "n_translations1",
+          "n_translations2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rigid_stack_from_components"
+      ]
+    },
+    {
+      "arguments": [
         "dqs",
         "has_scalar_first",
         "scalar_first",
@@ -902,7 +973,7 @@
       ]
     }
   ],
-  "public_api_count": 17,
+  "public_api_count": 18,
   "source": "src/c_api/generated/spatial_rigid_stack_bridge.f90",
-  "source_sha256": "1eed7d70029f68e9fb540f357d83821d2739d1796590ab970f5190892a730c8e"
+  "source_sha256": "0735b411c77781d751c5865bc3b7e316f845643f2318ddfde31782a1396a2d85"
 }

@@ -608,6 +608,40 @@
         }
       },
       "result_argument": "values"
+    },
+    {
+      "name": "mean",
+      "target": "rotation_mean",
+      "description": "Forward native rotation_mean.",
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "argument_docs": {
+        "rotations": "source rotations",
+        "weights": "finite nonnegative weights; default unit weights",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
     }
   ],
   "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",

@@ -3,8 +3,10 @@
 module scifort_spatial_rigid_stack_bridge
     use scifort_kinds, only: dp
     use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr
+    use scifort_spatial_transform_ownership, only: fb_owned_type_rotation,fb_owned_box_rotation
     use scifort_spatial_transform_ownership, only: fb_owned_type_rigid,fb_owned_box_rigid
     use scifort_spatial_transform_ownership, only: fb_owned_type_rigid_stack,fb_owned_box_rigid_stack
+    use scifort_spatial_rigid_transform, only: fb_native_rigid_stack_from_components => rigid_stack_from_components
     use scifort_spatial_rigid_transform, only: fb_native_rigid_stack_from_dual_quat => rigid_stack_from_dual_quat
     use scifort_spatial_rigid_transform, only: fb_native_rigid_stack_from_exp_coords => rigid_stack_from_exp_coords
     use scifort_spatial_rigid_transform, only: fb_native_rigid_stack_from_matrix => rigid_stack_from_matrix
@@ -18,6 +20,7 @@ module scifort_spatial_rigid_stack_bridge
     public :: at
     public :: compose_single
     public :: compose_stack
+    public :: from_components
     public :: from_dual_quat
     public :: from_exp_coords
     public :: from_matrix
@@ -605,4 +608,53 @@ contains
             call move_alloc(fb_result,fb_result_destination%value)
         end if
     end subroutine mean
+    recursive subroutine from_components(translations,rotations,status,destination)
+        !! Forward native rigid_stack_from_components.
+        !! @dimension n_translations1 = size(translations,1)
+        !! @require n_translations1 >= 0
+        !! @dimension n_translations2 = size(translations,2)
+        !! @require n_translations2 >= 0
+        !! @dimension n_rotations1 = size(rotations,1)
+        !! @require n_rotations1 >= 0
+        real(kind=dp), intent(in) :: translations(:,:) !! shape (n_translations1,n_translations2); Cartesian translations
+        type(c_ptr), intent(in) :: rotations(:) !! shape (n_rotations1); rotations with size-one broadcasting
+        integer, intent(out) :: status !! zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9
+        type(c_ptr), intent(in) :: destination !! distinct live destination handle; replaced only after success
+        type(fb_owned_type_rotation), allocatable :: fb_array_rotations(:)
+        type(fb_owned_box_rotation), pointer :: fb_element_rotations
+        integer :: fb_index_rotations,fb_allocation_rotations
+        type(fb_owned_box_rigid_stack), pointer :: fb_result_destination
+        type(fb_owned_type_rigid_stack), allocatable :: fb_result
+        integer :: fb_result_allocation
+        status=8
+        allocate(fb_array_rotations(size(rotations)),stat=fb_allocation_rotations)
+        if (fb_allocation_rotations/=0) return
+        status=9
+        do fb_index_rotations=1,size(rotations)
+            if (.not.c_associated(rotations(fb_index_rotations))) return
+            call c_f_pointer(rotations(fb_index_rotations),fb_element_rotations)
+            if (.not.allocated(fb_element_rotations%value)) return
+            fb_array_rotations(fb_index_rotations)=fb_element_rotations%value
+        end do
+        status=9
+        if (.not.c_associated(destination)) return
+        do fb_index_rotations=1,size(rotations)
+            if (c_associated(destination,rotations(fb_index_rotations))) return
+        end do
+        call c_f_pointer(destination,fb_result_destination)
+        if (.not.allocated(fb_result_destination%value)) return
+        status=8
+        allocate(fb_result,stat=fb_result_allocation)
+        if (fb_result_allocation/=0) return
+        status=0
+        fb_result=fb_native_rigid_stack_from_components( &
+            translations=translations, &
+            rotations=fb_array_rotations, &
+            status=status)
+        if (status/=0) return
+        status=merge(0,1,fb_result%valid() .eqv. .true.)
+        if (status==0) then
+            call move_alloc(fb_result,fb_result_destination%value)
+        end if
+    end subroutine from_components
 end module scifort_spatial_rigid_stack_bridge

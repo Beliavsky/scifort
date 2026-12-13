@@ -107,6 +107,20 @@ void scifort_spatial_rigid_stack_compose_single(void * arg_self, void * arg_othe
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_spatial_rigid_stack_compose_stack(void * arg_self, void * arg_other, void * arg_destination, int *arg_status);
 
+/* Forward native rigid_stack_from_components.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Pointer arrays borrow live handles of the reviewed type for the duration of the call.
+ * Repeated input handles are permitted; no ownership is transferred.
+ * Keep every referenced object alive and exclude concurrent destruction or mutation.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rigid_stack_from_components(int arg_n_translations1, int arg_n_translations2, int arg_n_rotations1, const double * arg_translations, void *const * arg_rotations, int *arg_status, void * arg_destination);
+
 /* Forward native rigid_stack_from_dual_quat.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.

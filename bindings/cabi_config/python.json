@@ -36373,7 +36373,11 @@
           "n_values1": 3
         }
       },
-      "dimension_defaults": {},
+      "dimension_defaults": {
+        "mean": {
+          "n_weights1": 0
+        }
+      },
       "input_names": {
         "valid": {
           "self": "rotation"
@@ -36553,6 +36557,119 @@
         },
         "get_size": {
           "self": "rigid_stack"
+        }
+      }
+    },
+    "spatial_rotation_stack": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rotation_stack.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "as_quat": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_matrix": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_rotvec": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_mrp": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_euler": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_gimbal_lock1": 0
+        },
+        "as_davenport": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_gimbal_lock1": 0
+        },
+        "apply_vector": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "apply_vectors": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "magnitude": {
+          "n_values1": 0
+        },
+        "approx_equal": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {
+        "mean": {
+          "n_weights1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "rotation_stack"
+        },
+        "get_size": {
+          "self": "rotation_stack"
+        },
+        "at": {
+          "self": "rotation_stack"
+        },
+        "slice": {
+          "self": "rotation_stack"
+        },
+        "as_quat": {
+          "self": "rotation_stack"
+        },
+        "as_matrix": {
+          "self": "rotation_stack"
+        },
+        "as_rotvec": {
+          "self": "rotation_stack"
+        },
+        "as_mrp": {
+          "self": "rotation_stack"
+        },
+        "as_euler": {
+          "self": "rotation_stack"
+        },
+        "as_davenport": {
+          "self": "rotation_stack"
+        },
+        "apply_vector": {
+          "self": "rotation_stack"
+        },
+        "apply_vectors": {
+          "self": "rotation_stack"
+        },
+        "inverse": {
+          "self": "rotation_stack"
+        },
+        "compose_stack": {
+          "self": "rotation_stack"
+        },
+        "compose_rotation": {
+          "self": "rotation_stack"
+        },
+        "magnitude": {
+          "self": "rotation_stack"
+        },
+        "mean": {
+          "self": "rotation_stack"
+        },
+        "power": {
+          "self": "rotation_stack"
+        },
+        "approx_equal": {
+          "self": "rotation_stack"
         }
       }
     }

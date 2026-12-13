@@ -5,20 +5,25 @@ module scifort_spatial_transform_ownership
     use scifort_spatial_transform, only: fb_owned_type_rotation => rotation_type
     use scifort_spatial_rigid_transform, only: fb_owned_type_rigid => rigid_transform_type
     use scifort_spatial_rigid_transform, only: fb_owned_type_rigid_stack => rigid_transform_stack_type
+    use scifort_spatial_rotation_stack, only: fb_owned_type_rotation_stack => rotation_stack_type
     implicit none
     private
     public :: fb_owned_box_rigid
     public :: fb_owned_box_rigid_stack
     public :: fb_owned_box_rotation
+    public :: fb_owned_box_rotation_stack
     public :: fb_owned_type_rigid
     public :: fb_owned_type_rigid_stack
     public :: fb_owned_type_rotation
+    public :: fb_owned_type_rotation_stack
     public :: rigid_create
     public :: rigid_destroy
     public :: rigid_stack_create
     public :: rigid_stack_destroy
     public :: rotation_create
     public :: rotation_destroy
+    public :: rotation_stack_create
+    public :: rotation_stack_destroy
     type :: fb_owned_box_rotation
         type(fb_owned_type_rotation), allocatable :: value
     end type fb_owned_box_rotation
@@ -28,6 +33,9 @@ module scifort_spatial_transform_ownership
     type :: fb_owned_box_rigid_stack
         type(fb_owned_type_rigid_stack), allocatable :: value
     end type fb_owned_box_rigid_stack
+    type :: fb_owned_box_rotation_stack
+        type(fb_owned_type_rotation_stack), allocatable :: value
+    end type fb_owned_box_rotation_stack
 contains
     recursive subroutine rotation_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -119,4 +127,34 @@ contains
         end if
         status=0
     end subroutine rigid_stack_destroy
+    recursive subroutine rotation_stack_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_rotation_stack), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine rotation_stack_create
+    recursive subroutine rotation_stack_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_rotation_stack), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine rotation_stack_destroy
 end module scifort_spatial_transform_ownership

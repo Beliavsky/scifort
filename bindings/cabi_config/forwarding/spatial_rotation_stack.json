@@ -1,0 +1,1026 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rotation_stack.f90",
+  "native_module": "scifort_spatial_rotation_stack",
+  "module": "scifort_spatial_rotation_stack_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "identity",
+      "target": "rotation_stack_identity",
+      "description": "Forward native rotation_stack_identity.",
+      "shapes": {},
+      "argument_docs": {
+        "n": "number of rotations, >= 0",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_rotations",
+      "target": "rotation_stack_from_rotations",
+      "description": "Forward native rotation_stack_from_rotations.",
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ]
+      },
+      "argument_docs": {
+        "rotations": "input rotations",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_quat",
+      "target": "rotation_stack_from_quat",
+      "description": "Forward native rotation_stack_from_quat.",
+      "shapes": {
+        "quats": [
+          "n_quats1",
+          "n_quats2"
+        ]
+      },
+      "argument_docs": {
+        "quats": "quaternions, scalar-last by default",
+        "scalar_first": "quaternion w first when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_rotvec",
+      "target": "rotation_stack_from_rotvec",
+      "description": "Forward native rotation_stack_from_rotvec.",
+      "shapes": {
+        "rotvecs": [
+          "n_rotvecs1",
+          "n_rotvecs2"
+        ]
+      },
+      "argument_docs": {
+        "rotvecs": "one rotation vector per row",
+        "degrees": "true if vectors are in degrees",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "rotation_stack_from_matrix",
+      "description": "Forward native rotation_stack_from_matrix.",
+      "shapes": {
+        "matrices": [
+          "n_matrices1",
+          "n_matrices2",
+          "n_matrices3"
+        ]
+      },
+      "argument_docs": {
+        "matrices": "one active rotation matrix per element",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_mrp",
+      "target": "rotation_stack_from_mrp",
+      "description": "Forward native rotation_stack_from_mrp.",
+      "shapes": {
+        "mrps": [
+          "n_mrps1",
+          "n_mrps2"
+        ]
+      },
+      "argument_docs": {
+        "mrps": "modified Rodrigues parameters",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_euler",
+      "target": "rotation_stack_from_euler",
+      "description": "Forward native rotation_stack_from_euler.",
+      "shapes": {
+        "angles": [
+          "n_angles1",
+          "n_angles2"
+        ]
+      },
+      "argument_docs": {
+        "seq": "case-sensitive Euler axis sequence",
+        "angles": "one Euler-angle sequence per row",
+        "degrees": "angles in degrees when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_davenport",
+      "target": "rotation_stack_from_davenport",
+      "description": "Forward native rotation_stack_from_davenport.",
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "angles": [
+          "n_angles1",
+          "n_angles2"
+        ]
+      },
+      "argument_docs": {
+        "axes": "ordered Cartesian axes",
+        "order": "'e'/'extrinsic' or 'i'/'intrinsic'",
+        "angles": "one angle per axis and orientation",
+        "degrees": "true for degree arguments",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "concatenate",
+      "target": "rotation_stack_concatenate",
+      "description": "Forward native rotation_stack_concatenate.",
+      "shapes": {
+        "stacks": [
+          "n_stacks1"
+        ]
+      },
+      "argument_docs": {
+        "stacks": "input stacks concatenated in order",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "stacks": {
+          "type": "rotation_stack",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native stack_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "stack to validate",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "get_size",
+      "target": "size",
+      "description": "Forward native stack_size.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "stack to inspect",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "at",
+      "target": "at",
+      "description": "Forward native stack_at.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "stack to inspect",
+        "index": "one-based element index",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "slice",
+      "target": "slice",
+      "description": "Forward native stack_slice.",
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "self": "stack to subset",
+        "indices": "one-based indices, repetition and reordering allowed",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "as_quat",
+      "target": "as_quat",
+      "description": "Forward native stack_as_quat.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "input stack",
+        "canonical": "canonical signs when true",
+        "scalar_first": "scalar first when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_matrix",
+      "target": "as_matrix",
+      "description": "Forward native stack_as_matrix.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2",
+          "n_values3"
+        ]
+      },
+      "argument_docs": {
+        "self": "input stack",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "used_values3": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2",
+          "used_values3"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_rotvec",
+      "target": "as_rotvec",
+      "description": "Forward native stack_as_rotvec.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "input stack",
+        "degrees": "vectors in degrees when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_mrp",
+      "target": "as_mrp",
+      "description": "Forward native stack_as_mrp.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "input stack",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_euler",
+      "target": "as_euler",
+      "description": "Forward native stack_as_euler.",
+      "shapes": {
+        "gimbal_lock": [
+          "n_gimbal_lock1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "input stack",
+        "seq": "three axis letters",
+        "degrees": "output degrees when true",
+        "gimbal_lock": "one flag per rotation; empty on error",
+        "used_gimbal_lock1": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "gimbal_lock": {
+          "sizes": [
+            "used_gimbal_lock1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "as_davenport",
+      "target": "as_davenport",
+      "description": "Forward native stack_as_davenport.",
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "gimbal_lock": [
+          "n_gimbal_lock1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "rotation stack",
+        "axes": "ordered Davenport axes",
+        "order": "intrinsic or extrinsic sequence",
+        "degrees": "true for degrees",
+        "gimbal_lock": "one flag per rotation; empty on error",
+        "used_gimbal_lock1": "returned side-output extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "gimbal_lock": {
+          "sizes": [
+            "used_gimbal_lock1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_vector",
+      "target": "apply",
+      "description": "Forward native stack_apply_vector.",
+      "shapes": {
+        "vector": [
+          "n_vector1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "input rotation stack",
+        "vector": "common Cartesian vector",
+        "inverse": "inverse rotations when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      },
+      "specific": "stack_apply_vector",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "apply_vectors",
+      "target": "apply",
+      "description": "Forward native stack_apply_vectors.",
+      "shapes": {
+        "vectors": [
+          "n_vectors1",
+          "n_vectors2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "input rotation stack",
+        "vectors": "Cartesian vectors with size-one broadcasting",
+        "inverse": "inverse rotations when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent"
+      },
+      "specific": "stack_apply_vectors",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "inverse",
+      "target": "inverse",
+      "description": "Forward native stack_inverse.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "input stack",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_stack",
+      "target": "compose",
+      "description": "Forward native stack_compose_stack.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "left rotation stack",
+        "other": "right rotation stack",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "specific": "stack_compose_stack",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "other": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose_rotation",
+      "target": "compose",
+      "description": "Forward native stack_compose_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "left rotation stack",
+        "other": "one right rotation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "specific": "stack_compose_rotation",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "other": {
+          "type": "rotation",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "magnitude",
+      "target": "magnitude",
+      "description": "Forward native stack_magnitude.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "input rotation stack",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "mean",
+      "target": "mean",
+      "description": "Forward native stack_mean.",
+      "shapes": {
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "argument_docs": {
+        "self": "stack to average",
+        "weights": "finite nonnegative weights, default unit weights",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "power",
+      "target": "power",
+      "description": "Forward native stack_power.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "stack to exponentiate",
+        "exponent": "common exponent for all rotations",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "approx_equal",
+      "target": "approx_equal",
+      "description": "Forward native stack_approx_equal.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "first rotation stack",
+        "other": "second rotation stack",
+        "atol": "maximum angular difference, default 1e-8 rad",
+        "degrees": "atol given in degrees when true",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "used_values1": "returned result extent"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rotation_stack",
+          "access": "read"
+        },
+        "other": {
+          "type": "rotation_stack",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rotation_stack_bridge.f90"
+}

@@ -11,6 +11,7 @@ module scifort_spatial_rotation_bridge
     use scifort_spatial_transform, only: fb_native_rotation_from_quat => rotation_from_quat
     use scifort_spatial_transform, only: fb_native_rotation_from_rotvec => rotation_from_rotvec
     use scifort_spatial_transform, only: fb_native_rotation_identity => rotation_identity
+    use scifort_spatial_transform, only: fb_native_rotation_mean => rotation_mean
     use scifort_spatial_transform, only: fb_native_rotation_slerp => rotation_slerp
     implicit none
     private
@@ -32,6 +33,7 @@ module scifort_spatial_rotation_bridge
     public :: identity
     public :: inverse
     public :: magnitude
+    public :: mean
     public :: slerp
     public :: valid
 contains
@@ -627,4 +629,57 @@ contains
         status=0
         values=fb_object_self%value%magnitude()
     end subroutine magnitude
+    recursive subroutine mean(rotations,weights,status,destination)
+        !! Forward native rotation_mean.
+        !! @dimension n_rotations1 = size(rotations,1)
+        !! @require n_rotations1 >= 0
+        !! @dimension n_weights1 = size(weights,1)
+        !! @require n_weights1 >= 0
+        type(c_ptr), intent(in) :: rotations(:) !! shape (n_rotations1); source rotations
+        real(kind=dp), intent(in), optional :: weights(:) !! shape (n_weights1); finite nonnegative weights; default unit weights
+        integer, intent(out) :: status !! zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9
+        type(c_ptr), intent(in) :: destination !! distinct live destination handle; replaced only after success
+        type(fb_owned_type_rotation), allocatable :: fb_array_rotations(:)
+        type(fb_owned_box_rotation), pointer :: fb_element_rotations
+        integer :: fb_index_rotations,fb_allocation_rotations
+        type(fb_owned_box_rotation), pointer :: fb_result_destination
+        type(fb_owned_type_rotation), allocatable :: fb_result
+        integer :: fb_result_allocation
+        status=8
+        allocate(fb_array_rotations(size(rotations)),stat=fb_allocation_rotations)
+        if (fb_allocation_rotations/=0) return
+        status=9
+        do fb_index_rotations=1,size(rotations)
+            if (.not.c_associated(rotations(fb_index_rotations))) return
+            call c_f_pointer(rotations(fb_index_rotations),fb_element_rotations)
+            if (.not.allocated(fb_element_rotations%value)) return
+            fb_array_rotations(fb_index_rotations)=fb_element_rotations%value
+        end do
+        status=9
+        if (.not.c_associated(destination)) return
+        do fb_index_rotations=1,size(rotations)
+            if (c_associated(destination,rotations(fb_index_rotations))) return
+        end do
+        call c_f_pointer(destination,fb_result_destination)
+        if (.not.allocated(fb_result_destination%value)) return
+        status=8
+        allocate(fb_result,stat=fb_result_allocation)
+        if (fb_result_allocation/=0) return
+        status=0
+        if (present(weights)) then
+            fb_result=fb_native_rotation_mean( &
+                rotations=fb_array_rotations, &
+                weights=weights, &
+                status=status)
+        else
+            fb_result=fb_native_rotation_mean( &
+                rotations=fb_array_rotations, &
+                status=status)
+        end if
+        if (status/=0) return
+        status=merge(0,1,fb_result%valid() .eqv. .true.)
+        if (status==0) then
+            call move_alloc(fb_result,fb_result_destination%value)
+        end if
+    end subroutine mean
 end module scifort_spatial_rotation_bridge

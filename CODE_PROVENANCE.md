@@ -15908,3 +15908,17 @@ Independent synthetic nested-counter and logical-result fixtures check compiled
 Fortran/C11/C++11/Python behavior, empty/repeated inputs, aliases, failure rollback,
 capacity publication and concurrency. Existing scalar ownership and numerical
 capacity tests remain regression coverage.
+
+## Generated rotation stacks and borrowed spatial value lists
+
+The added ownership/forwarding/C/Python policies are original SciFort MIT
+integration over src/spatial_rotation_stack.f90 and existing rotation/rigid
+providers. The reusable generator snapshots borrowed object lists and emits all
+adapters; native constructors and bound methods perform the numerical work.
+No numerical algorithm, third-party implementation or dependency is imported.
+Existing rotation/Davenport attribution remains authoritative. Shape comments
+and recursion attributes change no numerical statement. Tests invoke installed
+SciPy Rotation methods, defining transformation identities and direct native
+values; no SciPy implementation is copied. Original C11/C++11 clients validate
+borrowed-list transport and destination protection. See
+docs/spatial_transform_c_api.md for coverage and remaining interfaces.

@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated deterministic rotation stacks and object-list methods
+
+- Add all 28 deterministic rotation-stack overloads and two ownership entry
+  points, plus rotation means and rigid-stack constructors using borrowed lists.
+- Preserve private native value layouts and ownership; allow repeated borrowed
+  handles and protect destinations against aliases and failed replacement.
+- Add independently sized logical gimbal outputs and approximate-equality arrays.
+- Document 16 constrained assumed-shape arguments and review native recursion.
+- Cover every overload, scalar/rigid regressions, native value/layout agreement,
+  empty stacks, capacities, lifetime, concurrency and strict C11/C++11 clients.
+
 ## 2026-12-13 - Generated native object arrays and logical capacities
 
 - Snapshot reviewed rank-one native value arrays from borrowed handle lists,

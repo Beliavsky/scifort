@@ -668,5 +668,6 @@
   "spatial_transform_ownership.json",
   "spatial_rotation.json",
   "spatial_rigid.json",
-  "spatial_rigid_stack.json"
+  "spatial_rigid_stack.json",
+  "spatial_rotation_stack.json"
 ]

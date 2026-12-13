@@ -62,18 +62,18 @@ module scifort_spatial_rotation_stack
 
 contains
 
-    pure subroutine mark(status, value)
+    recursive pure subroutine mark(status, value)
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         integer, intent(in) :: value !! output status code
         if (present(status)) status = value
     end subroutine mark
 
-    function invalid_rotation() result(r)
+    recursive function invalid_rotation() result(r)
         type(rotation_type) :: r
         r = rotation_from_quat([0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp])
     end function invalid_rotation
 
-    pure logical function stack_valid(self) result(ok)
+    recursive pure logical function stack_valid(self) result(ok)
         class(rotation_stack_type), intent(in) :: self !! stack to validate
         integer :: i
         ok = allocated(self%values)
@@ -86,7 +86,7 @@ contains
         end do
     end function stack_valid
 
-    pure integer function stack_size(self) result(n)
+    recursive pure integer function stack_size(self) result(n)
         class(rotation_stack_type), intent(in) :: self !! stack to inspect
         n = 0
         if (allocated(self%values)) n = size(self%values)
@@ -96,18 +96,18 @@ contains
     ! The classic Park-Miller generator has a 2**31-2 period. Two updates
     ! produce an approximately double-precision uniform variate. It is
     ! reproducible, not cryptographically secure, and not NumPy-bit-compatible.
-    pure function rotation_rng(seed) result(rng)
+    recursive pure function rotation_rng(seed) result(rng)
         integer(int64), intent(in) :: seed !! arbitrary 64-bit reproducibility seed
         type(rotation_rng_type) :: rng
         rng%state = modulo(seed, rng_modulus - 1_int64) + 1_int64
     end function rotation_rng
 
-    pure logical function rng_valid(self) result(ok)
+    recursive pure logical function rng_valid(self) result(ok)
         class(rotation_rng_type), intent(in) :: self !! random stream to inspect
         ok = self%state > 0_int64 .and. self%state < rng_modulus
     end function rng_valid
 
-    function rng_uniform(self) result(u)
+    recursive function rng_uniform(self) result(u)
         class(rotation_rng_type), intent(inout) :: self !! stream advanced twice per sample
         real(dp) :: u
         integer(int64) :: first, second
@@ -127,7 +127,7 @@ contains
 
     ! The Shoemake transform maps three independent U[0,1) variates to a
     ! Haar-uniform rotation of SO(3), using scalar-last quaternions.
-    function rotation_random(rng, status) result(r)
+    recursive function rotation_random(rng, status) result(r)
         type(rotation_rng_type), intent(inout), optional :: rng !! explicit random stream; otherwise RANDOM_NUMBER
         integer, intent(out), optional :: status !! zero on success, one on invalid RNG
         type(rotation_type) :: r
@@ -154,7 +154,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_random
 
-    function rotation_stack_random(n, rng, status) result(stack)
+    recursive function rotation_stack_random(n, rng, status) result(stack)
         integer, intent(in) :: n !! number of independent Haar-uniform rotations; >= 0
         type(rotation_rng_type), intent(inout), optional :: rng !! reproducible stream, advanced 3 samples per rotation
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -176,7 +176,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_random
 
-    function rotation_stack_identity(n, status) result(stack)
+    recursive function rotation_stack_identity(n, status) result(stack)
         integer, intent(in) :: n !! number of rotations, >= 0
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
@@ -190,8 +190,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_identity
 
-    function rotation_stack_from_rotations(rotations, status) result(stack)
-        type(rotation_type), intent(in) :: rotations(:) !! input rotations, at least one
+    recursive function rotation_stack_from_rotations(rotations, status) result(stack)
+        !! n=size(rotations)>=1.
+        type(rotation_type), intent(in) :: rotations(:) !! shape (n); input rotations
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
         integer :: i
@@ -205,8 +206,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_from_rotations
 
-    function rotation_stack_from_quat(quats, scalar_first, status) result(stack)
-        real(dp), intent(in) :: quats(:,:) !! shape (n,4), scalar-last by default
+    recursive function rotation_stack_from_quat(quats, scalar_first, status) result(stack)
+        !! n=size(quats,1)>=1.
+        real(dp), intent(in) :: quats(:,:) !! shape (n,4); quaternions, scalar-last by default
         logical, intent(in), optional :: scalar_first !! quaternion w first when true
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
@@ -224,8 +226,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_from_quat
 
-    function rotation_stack_from_rotvec(rotvecs, degrees, status) result(stack)
-        real(dp), intent(in) :: rotvecs(:,:) !! shape (n,3), one rotation vector per row
+    recursive function rotation_stack_from_rotvec(rotvecs, degrees, status) result(stack)
+        !! n=size(rotvecs,1)>=1.
+        real(dp), intent(in) :: rotvecs(:,:) !! shape (n,3); one rotation vector per row
         logical, intent(in), optional :: degrees !! true if vectors are in degrees
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
@@ -243,8 +246,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_from_rotvec
 
-    function rotation_stack_from_matrix(matrices, status) result(stack)
-        real(dp), intent(in) :: matrices(:,:,:) !! shape (n,3,3), matrix for each rotation
+    recursive function rotation_stack_from_matrix(matrices, status) result(stack)
+        !! n=size(matrices,1)>=1.
+        real(dp), intent(in) :: matrices(:,:,:) !! shape (n,3,3); one active rotation matrix per element
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
         integer :: i, code
@@ -261,8 +265,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_from_matrix
 
-    function rotation_stack_from_mrp(mrps, status) result(stack)
-        real(dp), intent(in) :: mrps(:,:) !! shape (n,3), MRP vectors
+    recursive function rotation_stack_from_mrp(mrps, status) result(stack)
+        !! n=size(mrps,1)>=1.
+        real(dp), intent(in) :: mrps(:,:) !! shape (n,3); modified Rodrigues parameters
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
         integer :: i, code
@@ -279,9 +284,10 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_from_mrp
 
-    function rotation_stack_from_euler(seq, angles, degrees, status) result(stack)
+    recursive function rotation_stack_from_euler(seq, angles, degrees, status) result(stack)
+        !! n=size(angles,1)>=1; k=len(seq), 1<=k<=3.
         character(len=*), intent(in) :: seq !! case-sensitive Euler axis sequence
-        real(dp), intent(in) :: angles(:,:) !! shape (n,len(seq))
+        real(dp), intent(in) :: angles(:,:) !! shape (n,k); one Euler-angle sequence per row
         logical, intent(in), optional :: degrees !! angles in degrees when true
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
@@ -300,10 +306,11 @@ contains
     end function rotation_stack_from_euler
 
 
-    function rotation_stack_from_davenport(axes, order, angles, degrees, status) result(stack)
-        real(dp), intent(in) :: axes(:,:) !! 1-3 input axes; shape (k,3)
+    recursive function rotation_stack_from_davenport(axes, order, angles, degrees, status) result(stack)
+        !! n=size(angles,1)>=1; k=size(axes,1), 1<=k<=3.
+        real(dp), intent(in) :: axes(:,:) !! shape (k,3); ordered Cartesian axes
         character(len=*), intent(in) :: order !! 'e'/'extrinsic' or 'i'/'intrinsic'
-        real(dp), intent(in) :: angles(:,:) !! angles in shape (n,k)
+        real(dp), intent(in) :: angles(:,:) !! shape (n,k); one angle per axis and orientation
         logical, intent(in), optional :: degrees !! true for degree arguments
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: stack
@@ -321,7 +328,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function rotation_stack_from_davenport
 
-    function stack_at(self, index, status) result(r)
+    recursive function stack_at(self, index, status) result(r)
         class(rotation_stack_type), intent(in) :: self !! stack to inspect
         integer, intent(in) :: index !! one-based element index
         integer, intent(out), optional :: status !! zero on success, one otherwise
@@ -334,9 +341,10 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_at
 
-    function stack_slice(self, indices, status) result(out)
+    recursive function stack_slice(self, indices, status) result(out)
+        !! n=self%size()>=0; m=size(indices)>=0; indices must lie in 1..n.
         class(rotation_stack_type), intent(in) :: self !! stack to subset
-        integer, intent(in) :: indices(:) !! one-based indices, may repeat and reorder
+        integer, intent(in) :: indices(:) !! shape (m); one-based indices, repetition and reordering allowed
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: out
         call mark(status, spatial_rotation_invalid_input)
@@ -347,7 +355,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_slice
 
-    function stack_as_quat(self, canonical, scalar_first) result(quats)
+    recursive function stack_as_quat(self, canonical, scalar_first) result(quats)
         class(rotation_stack_type), intent(in) :: self !! input stack
         logical, intent(in), optional :: canonical !! canonical signs when true
         logical, intent(in), optional :: scalar_first !! scalar first when true
@@ -362,7 +370,7 @@ contains
         end do
     end function stack_as_quat
 
-    function stack_as_matrix(self) result(matrices)
+    recursive function stack_as_matrix(self) result(matrices)
         class(rotation_stack_type), intent(in) :: self !! input stack
         real(dp), allocatable :: matrices(:,:,:) !! shape (n,3,3) on success
         integer :: i
@@ -375,7 +383,7 @@ contains
         end do
     end function stack_as_matrix
 
-    function stack_as_rotvec(self, degrees) result(rotvecs)
+    recursive function stack_as_rotvec(self, degrees) result(rotvecs)
         class(rotation_stack_type), intent(in) :: self !! input stack
         logical, intent(in), optional :: degrees !! vectors in degrees when true
         real(dp), allocatable :: rotvecs(:,:) !! shape (n,3) on success
@@ -389,7 +397,7 @@ contains
         end do
     end function stack_as_rotvec
 
-    function stack_as_mrp(self) result(mrps)
+    recursive function stack_as_mrp(self) result(mrps)
         class(rotation_stack_type), intent(in) :: self !! input stack
         real(dp), allocatable :: mrps(:,:) !! shape (n,3) on success
         integer :: i
@@ -402,11 +410,12 @@ contains
         end do
     end function stack_as_mrp
 
-    function stack_as_euler(self, seq, degrees, gimbal_lock, status) result(angles)
+    recursive function stack_as_euler(self, seq, degrees, gimbal_lock, status) result(angles)
+        !! n=self%size()>=0 for a valid stack; output lock flags have extent n on success, zero on error.
         class(rotation_stack_type), intent(in) :: self !! input stack
         character(len=*), intent(in) :: seq !! three axis letters
         logical, intent(in), optional :: degrees !! output degrees when true
-        logical, allocatable, intent(out), optional :: gimbal_lock(:) !! lock flags per rotation
+        logical, allocatable, intent(out), optional :: gimbal_lock(:) !! shape (n) on success; one flag per rotation; empty on error
         integer, intent(out), optional :: status !! zero on success, one otherwise
         real(dp), allocatable :: angles(:,:) !! shape (n,3) on success
         logical :: locked
@@ -434,12 +443,13 @@ contains
     end function stack_as_euler
 
 
-    function stack_as_davenport(self, axes, order, degrees, gimbal_lock, status) result(angles)
+    recursive function stack_as_davenport(self, axes, order, degrees, gimbal_lock, status) result(angles)
+        !! n=self%size()>=0 for a valid stack; exactly three ordered axes are required.
         class(rotation_stack_type), intent(in) :: self !! rotation stack
-        real(dp), intent(in) :: axes(:,:) !! three Davenport axes, shape (3,3)
+        real(dp), intent(in) :: axes(:,:) !! shape (3,3); ordered Davenport axes
         character(len=*), intent(in) :: order !! intrinsic or extrinsic sequence
         logical, intent(in), optional :: degrees !! true for degrees
-        logical, allocatable, intent(out), optional :: gimbal_lock(:) !! one flag per orientation
+        logical, allocatable, intent(out), optional :: gimbal_lock(:) !! shape (n) on success; one flag per rotation; empty on error
         integer, intent(out), optional :: status !! zero on success, one otherwise
         real(dp), allocatable :: angles(:,:) !! shape (n,3), or (0,3) on error
         logical :: locked
@@ -467,9 +477,10 @@ contains
     end function stack_as_davenport
 
     ! Broadcast a common vector across every rotation.
-    function stack_apply_vector(self, vector, inverse, status) result(out)
+    recursive function stack_apply_vector(self, vector, inverse, status) result(out)
+        !! n=self%size()>=0 for a valid stack; a common vector has three finite components.
         class(rotation_stack_type), intent(in) :: self !! input rotation stack
-        real(dp), intent(in) :: vector(:) !! single 3D vector
+        real(dp), intent(in) :: vector(:) !! shape (3); common Cartesian vector
         logical, intent(in), optional :: inverse !! inverse rotations when true
         integer, intent(out), optional :: status !! zero on success, one otherwise
         real(dp), allocatable :: out(:,:) !! shape (n,3)
@@ -488,9 +499,10 @@ contains
     end function stack_apply_vector
 
     ! NumPy/SciPy leading-axis broadcast: either both sizes match or one is 1.
-    function stack_apply_vectors(self, vectors, inverse, status) result(out)
+    recursive function stack_apply_vectors(self, vectors, inverse, status) result(out)
+        !! n=self%size()>=1; m=size(vectors,1)>=1. Require n=m, n=1 or m=1.
         class(rotation_stack_type), intent(in) :: self !! input rotation stack
-        real(dp), intent(in) :: vectors(:,:) !! vectors in rows, shape (m,3)
+        real(dp), intent(in) :: vectors(:,:) !! shape (m,3); Cartesian vectors with size-one broadcasting
         logical, intent(in), optional :: inverse !! inverse rotations when true
         integer, intent(out), optional :: status !! zero on success, one otherwise
         real(dp), allocatable :: out(:,:) !! shape (max(n,m),3)
@@ -518,7 +530,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_apply_vectors
 
-    function stack_inverse(self, status) result(out)
+    recursive function stack_inverse(self, status) result(out)
         class(rotation_stack_type), intent(in) :: self !! input stack
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: out
@@ -532,7 +544,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_inverse
 
-    function stack_compose_stack(self, other, status) result(out)
+    recursive function stack_compose_stack(self, other, status) result(out)
         class(rotation_stack_type), intent(in) :: self !! left rotation stack
         type(rotation_stack_type), intent(in) :: other !! right rotation stack
         integer, intent(out), optional :: status !! zero on success, one otherwise
@@ -551,7 +563,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_compose_stack
 
-    function stack_compose_rotation(self, other, status) result(out)
+    recursive function stack_compose_rotation(self, other, status) result(out)
         class(rotation_stack_type), intent(in) :: self !! left rotation stack
         type(rotation_type), intent(in) :: other !! one right rotation
         integer, intent(out), optional :: status !! zero on success, one otherwise
@@ -566,7 +578,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_compose_rotation
 
-    function stack_magnitude(self) result(angles)
+    recursive function stack_magnitude(self) result(angles)
         class(rotation_stack_type), intent(in) :: self !! input rotation stack
         real(dp), allocatable :: angles(:) !! principal angles in radians
         integer :: i
@@ -579,9 +591,10 @@ contains
         end do
     end function stack_magnitude
 
-    function stack_mean(self, weights, status) result(r)
+    recursive function stack_mean(self, weights, status) result(r)
+        !! n=self%size()>=1; supplied weights must have positive total.
         class(rotation_stack_type), intent(in) :: self !! stack to average
-        real(dp), intent(in), optional :: weights(:) !! nonnegative weights
+        real(dp), intent(in), optional :: weights(:) !! shape (n); finite nonnegative weights, default unit weights
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_type) :: r
         r = invalid_rotation()
@@ -591,7 +604,7 @@ contains
         r = rotation_mean(self%values, weights, status)
     end function stack_mean
 
-    function stack_power(self, exponent, status) result(out)
+    recursive function stack_power(self, exponent, status) result(out)
         class(rotation_stack_type), intent(in) :: self !! stack to exponentiate
         real(dp), intent(in) :: exponent !! common exponent for all rotations
         integer, intent(out), optional :: status !! zero on success, one otherwise
@@ -616,7 +629,7 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_power
 
-    function stack_approx_equal(self, other, atol, degrees, status) result(equal)
+    recursive function stack_approx_equal(self, other, atol, degrees, status) result(equal)
         class(rotation_stack_type), intent(in) :: self !! first rotation stack
         type(rotation_stack_type), intent(in) :: other !! second rotation stack
         real(dp), intent(in), optional :: atol !! maximum angular difference, default 1e-8 rad
@@ -648,8 +661,9 @@ contains
         call mark(status, spatial_rotation_success)
     end function stack_approx_equal
 
-    function rotation_stack_concatenate(stacks, status) result(out)
-        type(rotation_stack_type), intent(in) :: stacks(:) !! stacks to concatenate
+    recursive function rotation_stack_concatenate(stacks, status) result(out)
+        !! m=size(stacks)>=0; every input stack must be valid; empty lists are permitted.
+        type(rotation_stack_type), intent(in) :: stacks(:) !! shape (m); input stacks concatenated in order
         integer, intent(out), optional :: status !! zero on success, one otherwise
         type(rotation_stack_type) :: out
         integer :: i, j, n

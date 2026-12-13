@@ -22,8 +22,9 @@ module scifort_c_api_generated_spatial_rotation
     use scifort_spatial_rotation_bridge, only : cg_native_15 => identity
     use scifort_spatial_rotation_bridge, only : cg_native_16 => inverse
     use scifort_spatial_rotation_bridge, only : cg_native_17 => magnitude
-    use scifort_spatial_rotation_bridge, only : cg_native_18 => slerp
-    use scifort_spatial_rotation_bridge, only : cg_native_19 => valid
+    use scifort_spatial_rotation_bridge, only : cg_native_18 => mean
+    use scifort_spatial_rotation_bridge, only : cg_native_19 => slerp
+    use scifort_spatial_rotation_bridge, only : cg_native_20 => valid
     implicit none
     private
     public :: scifort_spatial_rotation_apply
@@ -44,6 +45,7 @@ module scifort_c_api_generated_spatial_rotation
     public :: scifort_spatial_rotation_identity
     public :: scifort_spatial_rotation_inverse
     public :: scifort_spatial_rotation_magnitude
+    public :: scifort_spatial_rotation_mean
     public :: scifort_spatial_rotation_slerp
     public :: scifort_spatial_rotation_valid
 contains
@@ -1070,6 +1072,47 @@ contains
             status=status)
     end subroutine scifort_spatial_rotation_magnitude
 
+    recursive subroutine scifort_spatial_rotation_mean( &
+        n_rotations1, n_weights1, rotations, has_weights, weights, status, destination) &
+        bind(c, name="scifort_spatial_rotation_mean")
+        !! Forward native rotation_mean.
+        integer(c_int), value, intent(in) :: n_rotations1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_weights1 !! explicit buffer extent
+        type(c_ptr), intent(in) :: rotations(n_rotations1) !! source rotations
+        integer(c_int), value, intent(in) :: has_weights !! zero absent; one present
+        real(c_double), intent(in) :: weights(n_weights1) !! finite nonnegative weights; default unit weights
+        integer(c_int), intent(out) :: status !! zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9
+        type(c_ptr), value, intent(in) :: destination !! distinct live destination handle; replaced only after success
+        real(c_double), allocatable :: cg_optional_weights(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_rotations1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_weights1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (has_weights /= 0_c_int .and. has_weights /= 1_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! An unallocated allocatable actual makes an optional array dummy absent.
+        if (has_weights == 1_c_int) then
+            allocate(cg_optional_weights, source=weights)
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_18( &
+            rotations=rotations, &
+            weights=cg_optional_weights, &
+            status=status, &
+            destination=destination)
+    end subroutine scifort_spatial_rotation_mean
+
     recursive subroutine scifort_spatial_rotation_slerp( &
         start, finish, fraction, status, destination) &
         bind(c, name="scifort_spatial_rotation_slerp")
@@ -1085,7 +1128,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_18( &
+        call cg_native_19( &
             start=start, &
             finish=finish, &
             fraction=fraction, &
@@ -1107,7 +1150,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_19( &
+        call cg_native_20( &
             self=self, &
             values=cg_logical_out_0, &
             status=status)

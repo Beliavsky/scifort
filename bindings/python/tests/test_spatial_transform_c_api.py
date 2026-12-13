@@ -90,6 +90,11 @@ class TransformTests(unittest.TestCase):
             self.assertEqual(values['gimbal_lock'], 0)
             called.add(name)
         called.add('as_matrix')
+        self.result(self.rotation,'mean',[r,other],weights=[1.,2.],destination=out)
+        np.testing.assert_allclose(self.result(self.rotation,'as_matrix',out)['values'],
+            Rotation.from_quat([expected.as_quat(),second.as_quat()]).mean(weights=[1.,2.]).as_matrix(),
+            rtol=3e-13,atol=5e-14)
+        called.add('mean')
         self.assertEqual(called, set(self.rotation._specs))
 
     def test_rotation_enums_gimbal_flags_and_conventions(self):
@@ -194,6 +199,12 @@ class TransformTests(unittest.TestCase):
         np.testing.assert_allclose(data('apply_vector', vector=point, shape=(2,3)), want, atol=5e-14, rtol=3e-13)
         np.testing.assert_allclose(data('apply_points', points=point[None], shape=(2,3)), want, atol=5e-14, rtol=3e-13)
         called.update(('as_matrix','translation','get_size','valid','at','inverse','compose_stack','compose_single','power','mean','apply_vector','apply_points'))
+        rotations=[self.handle('rotation') for _ in range(2)]
+        for handle,m in zip(rotations,matrix):
+            self.result(self.rotation,'from_matrix',m[:3,:3],destination=handle)
+        self.result(self.stack,'from_components',matrix[:,:3,3],rotations,destination=out)
+        np.testing.assert_allclose(data('as_matrix',out,(2,4,4)),matrix,rtol=3e-13,atol=5e-14)
+        called.add('from_components')
         self.assertEqual(called,set(self.stack._specs))
 
     def test_failure_rollback_lifetime_types_capacity_and_concurrency(self):

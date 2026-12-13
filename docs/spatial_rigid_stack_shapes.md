@@ -160,6 +160,29 @@ Release ownership using `scifort_spatial_rigid_stack_destroy`; copied aliases be
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rigid_stack_destroy`; copied aliases become invalid.
 
+## from_components
+
+Forward native rigid_stack_from_components.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_translations1` | `size(translations,1)` | 0 |
+| `n_translations2` | `size(translations,2)` | 0 |
+| `n_rotations1` | `size(rotations,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `translations` | `(:,:)` | `(n_translations1,n_translations2)` | Cartesian translations |
+| `rotations` | `(:)` | `(n_rotations1)` | rotations with size-one broadcasting |
+
+`destination` is an opaque `spatial_rigid_stack` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rigid_stack_destroy`; copied aliases become invalid.
+
+`rotations` borrows a rank-one array of `spatial_rotation` handles as `void *const *`.
+Repeated entries are permitted. Keep all objects alive; no ownership is transferred.
+Python freezes the list and locks all distinct owners through native execution.
+
 ## from_dual_quat
 
 Forward native rigid_stack_from_dual_quat.

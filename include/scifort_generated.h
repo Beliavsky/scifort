@@ -605,6 +605,7 @@
 #include "scifort_generated_spatial_rigid.h"
 #include "scifort_generated_spatial_rigid_stack.h"
 #include "scifort_generated_spatial_rotation.h"
+#include "scifort_generated_spatial_rotation_stack.h"
 #include "scifort_generated_spatial_transform_ownership.h"
 #include "scifort_generated_special_ortho_group.h"
 #include "scifort_generated_spectral_dense_complex.h"

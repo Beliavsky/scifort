@@ -891,6 +891,54 @@
           "release_symbol": "scifort_spatial_rotation_destroy"
         }
       }
+    },
+    "mean": {
+      "symbol": "scifort_spatial_rotation_mean",
+      "dimensions": [
+        {
+          "name": "n_rotations1",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_mean.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "rotations": "source rotations",
+        "weights": "finite nonnegative weights; default unit weights",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_weights": "zero absent; one present"
+      },
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      }
     }
   },
   "argument_docs": {
@@ -905,7 +953,9 @@
     "n_axes2": "explicit buffer extent",
     "n_values1": "explicit buffer extent",
     "n_values2": "explicit buffer extent",
-    "n_vector1": "explicit buffer extent"
+    "n_vector1": "explicit buffer extent",
+    "n_rotations1": "explicit buffer extent",
+    "n_weights1": "explicit buffer extent"
   },
   "outputs": {
     "fortran": "src/c_api/generated/spatial_rotation_generated.f90",

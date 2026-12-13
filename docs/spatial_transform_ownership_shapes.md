@@ -72,3 +72,25 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `spatial_rotation` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
+
+## rotation_stack_create
+
+Manage caller-owned native rotation_stack values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rotation_stack` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_stack_destroy`; copied aliases become invalid.
+
+## rotation_stack_destroy
+
+Manage caller-owned native rotation_stack values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `spatial_rotation_stack` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_stack_destroy`; copied aliases become invalid.

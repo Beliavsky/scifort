@@ -612,6 +612,41 @@
           "failure_status": 1
         }
       }
+    },
+    {
+      "name": "from_components",
+      "target": "rigid_stack_from_components",
+      "description": "Forward native rigid_stack_from_components.",
+      "shapes": {
+        "translations": [
+          "n_translations1",
+          "n_translations2"
+        ],
+        "rotations": [
+          "n_rotations1"
+        ]
+      },
+      "argument_docs": {
+        "translations": "Cartesian translations",
+        "rotations": "rotations with size-one broadcasting",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_array_arguments": {
+        "rotations": {
+          "type": "rotation",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid_stack",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
     }
   ],
   "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",

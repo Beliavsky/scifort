@@ -261,6 +261,22 @@ void scifort_spatial_rotation_inverse(void * arg_self, void * arg_destination, i
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_spatial_rotation_magnitude(void * arg_self, double * arg_values, int *arg_status);
 
+/* Forward native rotation_mean.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 9 without changing output.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Pointer arrays borrow live handles of the reviewed type for the duration of the call.
+ * Repeated input handles are permitted; no ownership is transferred.
+ * Keep every referenced object alive and exclude concurrent destruction or mutation.
+ * Optional-array flags: 0 absent, 1 present; other values preserve outputs and return invalid status.
+ * Buffers remain required and fully sized when absent, but are not read.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_spatial_rotation_mean(int arg_n_rotations1, int arg_n_weights1, void *const * arg_rotations, int arg_has_weights, const double * arg_weights, int *arg_status, void * arg_destination);
+
 /* Forward native rotation_slerp.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.

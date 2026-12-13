@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 20,
+  "generated_symbol_count": 21,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -1112,6 +1112,73 @@
     },
     {
       "arguments": [
+        "rotations",
+        "has_weights",
+        "weights",
+        "status",
+        "destination"
+      ],
+      "borrowed_handle_arrays": {
+        "rotations": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "dimension_order": [
+        "n_rotations1",
+        "n_weights1"
+      ],
+      "dimensions": {
+        "n_rotations1": 0,
+        "n_weights1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_spatial_rotation_destroy",
+          "type": "spatial_rotation"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_rotations1": {
+            "argument": "rotations",
+            "axis": 1
+          },
+          "n_weights1": {
+            "argument": "weights",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_rotations1": 0,
+          "n_weights1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "rotations": [
+          "n_rotations1"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_spatial_rotation_mean"
+      ]
+    },
+    {
+      "arguments": [
         "start",
         "finish",
         "fraction",
@@ -1189,7 +1256,7 @@
       ]
     }
   ],
-  "public_api_count": 20,
+  "public_api_count": 21,
   "source": "src/c_api/generated/spatial_rotation_bridge.f90",
-  "source_sha256": "fa9959849fddb27452fd41417f0fb1306b924b2153599bb3638fa713f9d6bf34"
+  "source_sha256": "e46ee31cd1e8973587daa4a77da6a9beced01eb6fb6cf060a7e67d5427af94b3"
 }

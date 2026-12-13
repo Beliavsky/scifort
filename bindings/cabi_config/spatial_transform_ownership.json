@@ -13,7 +13,9 @@
     "fb_owned_type_rigid": "Internal native ownership type; C uses opaque handles.",
     "fb_owned_box_rigid": "Internal native ownership type; C uses opaque handles.",
     "fb_owned_type_rigid_stack": "Internal native ownership type; C uses opaque handles.",
-    "fb_owned_box_rigid_stack": "Internal native ownership type; C uses opaque handles."
+    "fb_owned_box_rigid_stack": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_type_rotation_stack": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_rotation_stack": "Internal native ownership type; C uses opaque handles."
   },
   "subroutines": {
     "rotation_create": {
@@ -135,6 +137,48 @@
         "handle": {
           "type": "spatial_rigid_stack",
           "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rotation_stack_create": {
+      "symbol": "scifort_spatial_rotation_stack_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rotation_stack values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rotation_stack_destroy": {
+      "symbol": "scifort_spatial_rotation_stack_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rotation_stack values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rotation_stack",
+          "release_symbol": "scifort_spatial_rotation_stack_destroy"
         }
       },
       "argument_docs": {

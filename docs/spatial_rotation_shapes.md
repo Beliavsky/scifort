@@ -465,6 +465,31 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
 
+## mean
+
+Forward native rotation_mean.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_rotations1` | `size(rotations,1)` | 0 |
+| `n_weights1` | `size(weights,1)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `rotations` | `(:)` | `(n_rotations1)` | source rotations |
+| `weights` | `(:)` | `(n_weights1)` | finite nonnegative weights; default unit weights |
+
+`destination` is an opaque `spatial_rotation` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_spatial_rotation_destroy`; copied aliases become invalid.
+
+`rotations` borrows a rank-one array of `spatial_rotation` handles as `void *const *`.
+Repeated entries are permitted. Keep all objects alive; no ownership is transferred.
+Python freezes the list and locks all distinct owners through native execution.
+
+`weights` is optional natively: C flag `has_weights` is 0 absent or 1 present.
+The C buffer remains required/full-sized when absent, but its values are ignored.
+
 ## slerp
 
 Forward native rotation_slerp.

@@ -12,15 +12,16 @@ module scifort_c_api_generated_spatial_rigid_stack
     use scifort_spatial_rigid_stack_bridge, only : cg_native_5 => at
     use scifort_spatial_rigid_stack_bridge, only : cg_native_6 => compose_single
     use scifort_spatial_rigid_stack_bridge, only : cg_native_7 => compose_stack
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_8 => from_dual_quat
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_9 => from_exp_coords
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_10 => from_matrix
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_11 => get_size
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_12 => inverse
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_13 => mean
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_14 => power
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_15 => translation
-    use scifort_spatial_rigid_stack_bridge, only : cg_native_16 => valid
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_8 => from_components
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_9 => from_dual_quat
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_10 => from_exp_coords
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_11 => from_matrix
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_12 => get_size
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_13 => inverse
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_14 => mean
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_15 => power
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_16 => translation
+    use scifort_spatial_rigid_stack_bridge, only : cg_native_17 => valid
     implicit none
     private
     public :: scifort_spatial_rigid_stack_apply_points
@@ -31,6 +32,7 @@ module scifort_c_api_generated_spatial_rigid_stack
     public :: scifort_spatial_rigid_stack_at
     public :: scifort_spatial_rigid_stack_compose_single
     public :: scifort_spatial_rigid_stack_compose_stack
+    public :: scifort_spatial_rigid_stack_from_components
     public :: scifort_spatial_rigid_stack_from_dual_quat
     public :: scifort_spatial_rigid_stack_from_exp_coords
     public :: scifort_spatial_rigid_stack_from_matrix
@@ -360,6 +362,42 @@ contains
             status=status)
     end subroutine scifort_spatial_rigid_stack_compose_stack
 
+    recursive subroutine scifort_spatial_rigid_stack_from_components( &
+        n_translations1, n_translations2, n_rotations1, translations, rotations, status, destination) &
+        bind(c, name="scifort_spatial_rigid_stack_from_components")
+        !! Forward native rigid_stack_from_components.
+        integer(c_int), value, intent(in) :: n_translations1 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_translations2 !! explicit buffer extent
+        integer(c_int), value, intent(in) :: n_rotations1 !! explicit buffer extent
+        real(c_double), intent(in) :: translations(n_translations1,n_translations2) !! Cartesian translations
+        type(c_ptr), intent(in) :: rotations(n_rotations1) !! rotations with size-one broadcasting
+        integer(c_int), intent(out) :: status !! zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9
+        type(c_ptr), value, intent(in) :: destination !! distinct live destination handle; replaced only after success
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_translations1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_translations2 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        if (n_rotations1 < 0_c_int) then
+            status=9_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_8( &
+            translations=translations, &
+            rotations=rotations, &
+            status=status, &
+            destination=destination)
+    end subroutine scifort_spatial_rigid_stack_from_components
+
     recursive subroutine scifort_spatial_rigid_stack_from_dual_quat( &
         n_dqs1, n_dqs2, dqs, has_scalar_first, scalar_first, status, destination) &
         bind(c, name="scifort_spatial_rigid_stack_from_dual_quat")
@@ -403,7 +441,7 @@ contains
                 cg_logical_scalar_first)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_8( &
+        call cg_native_9( &
             dqs=dqs, &
             scalar_first=cg_optional_scalar_0, &
             status=status, &
@@ -433,7 +471,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_9( &
+        call cg_native_10( &
             coords=coords, &
             status=status, &
             destination=destination)
@@ -467,7 +505,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_10( &
+        call cg_native_11( &
             matrices=matrices, &
             status=status, &
             destination=destination)
@@ -486,7 +524,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_11( &
+        call cg_native_12( &
             self=self, &
             values=values, &
             status=status)
@@ -505,7 +543,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_12( &
+        call cg_native_13( &
             self=self, &
             destination=destination, &
             status=status)
@@ -540,7 +578,7 @@ contains
             allocate(cg_optional_weights, source=weights)
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_14( &
             self=self, &
             weights=cg_optional_weights, &
             status=status, &
@@ -561,7 +599,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_14( &
+        call cg_native_15( &
             self=self, &
             exponent=exponent, &
             status=status, &
@@ -593,7 +631,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_15( &
+        call cg_native_16( &
             self=self, &
             used_values1=used_values1, &
             used_values2=used_values2, &
@@ -615,7 +653,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_16( &
+        call cg_native_17( &
             self=self, &
             values=cg_logical_out_0, &
             status=status)
