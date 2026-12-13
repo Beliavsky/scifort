@@ -1,3 +1,14 @@
+## 2026-12-13 - Generated owned rotation and rigid-transform interfaces
+
+- Generate 55 numerical overloads and six ownership entry points for scalar
+  rotations, scalar rigid transforms and numeric rigid-transform stacks.
+- Preserve failed object replacements, validate logical result completion and
+  keep type layouts and native logical flags inside Fortran.
+- Document 35 constrained assumed-shape arguments in both native providers;
+  mark reviewed native call chains recursive without changing numerical code.
+- Cover Euler conventions, Davenport/Slerp, rigid composition/powers/means,
+  capacity errors, ownership, rollback, concurrency and strict C11/C++11 clients.
+
 ## 2026-12-13 - Logical completion for generated owned results
 
 - Allow explicitly mapped logical validity methods for owned function results,

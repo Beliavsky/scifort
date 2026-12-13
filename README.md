@@ -209,6 +209,8 @@ neighborhood, Fourier and grayscale filters, including Python callbacks.
 hierarchical clustering, including explicit RNG streams and copied tree results.
 [Spatial distance interfaces](docs/spatial_distance_c_api.md) cover 19 metrics,
 condensed/cross-distance batches and square-matrix conversion.
+[Owned transform interfaces](docs/spatial_transform_c_api.md) add scalar rotations,
+rigid transforms and numeric rigid-transform stacks through generated raw groups.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

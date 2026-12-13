@@ -36337,6 +36337,224 @@
           "n_inv_cov2": 0
         }
       }
+    },
+    "spatial_transform_ownership": {
+      "manifests": [
+        "bindings/cabi_config/spatial_transform_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "spatial_rotation": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rotation.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "as_quat": {
+          "n_values1": 4
+        },
+        "as_matrix": {
+          "n_values1": 3,
+          "n_values2": 3
+        },
+        "as_rotvec": {
+          "n_values1": 3
+        },
+        "as_euler": {
+          "n_values1": 3
+        },
+        "as_mrp": {
+          "n_values1": 3
+        },
+        "as_davenport": {
+          "n_values1": 3
+        },
+        "apply": {
+          "n_values1": 3
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "rotation"
+        },
+        "as_quat": {
+          "self": "rotation"
+        },
+        "as_matrix": {
+          "self": "rotation"
+        },
+        "as_rotvec": {
+          "self": "rotation"
+        },
+        "as_euler": {
+          "self": "rotation"
+        },
+        "as_mrp": {
+          "self": "rotation"
+        },
+        "as_davenport": {
+          "self": "rotation"
+        },
+        "apply": {
+          "self": "rotation"
+        },
+        "inverse": {
+          "self": "rotation"
+        },
+        "compose": {
+          "self": "rotation"
+        },
+        "magnitude": {
+          "self": "rotation"
+        }
+      }
+    },
+    "spatial_rigid": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rigid.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "translation": {
+          "n_values1": 3
+        },
+        "as_matrix": {
+          "n_values1": 4,
+          "n_values2": 4
+        },
+        "as_exp_coords": {
+          "n_values1": 6
+        },
+        "as_dual_quat": {
+          "n_values1": 8
+        },
+        "apply_vector": {
+          "n_values1": 3
+        },
+        "apply_points": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "rigid"
+        },
+        "rotation": {
+          "self": "rigid"
+        },
+        "translation": {
+          "self": "rigid"
+        },
+        "as_matrix": {
+          "self": "rigid"
+        },
+        "as_exp_coords": {
+          "self": "rigid"
+        },
+        "as_dual_quat": {
+          "self": "rigid"
+        },
+        "apply_vector": {
+          "self": "rigid"
+        },
+        "apply_points": {
+          "self": "rigid"
+        },
+        "inverse": {
+          "self": "rigid"
+        },
+        "compose": {
+          "self": "rigid"
+        },
+        "power": {
+          "self": "rigid"
+        }
+      }
+    },
+    "spatial_rigid_stack": {
+      "manifests": [
+        "bindings/cabi_config/spatial_rigid_stack.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "as_matrix": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "as_exp_coords": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "as_dual_quat": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "translation": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "apply_vector": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "apply_points": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {
+        "mean": {
+          "n_weights1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "rigid_stack"
+        },
+        "at": {
+          "self": "rigid_stack"
+        },
+        "as_matrix": {
+          "self": "rigid_stack"
+        },
+        "as_exp_coords": {
+          "self": "rigid_stack"
+        },
+        "as_dual_quat": {
+          "self": "rigid_stack"
+        },
+        "translation": {
+          "self": "rigid_stack"
+        },
+        "apply_vector": {
+          "self": "rigid_stack"
+        },
+        "apply_points": {
+          "self": "rigid_stack"
+        },
+        "inverse": {
+          "self": "rigid_stack"
+        },
+        "compose_stack": {
+          "self": "rigid_stack"
+        },
+        "compose_single": {
+          "self": "rigid_stack"
+        },
+        "power": {
+          "self": "rigid_stack"
+        },
+        "mean": {
+          "self": "rigid_stack"
+        },
+        "get_size": {
+          "self": "rigid_stack"
+        }
+      }
     }
   },
   "reduction_facades": {

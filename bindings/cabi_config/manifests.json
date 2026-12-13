@@ -664,5 +664,9 @@
   "ndimage_vectorized.json",
   "cluster_vq.json",
   "cluster_hierarchy.json",
-  "spatial_distance.json"
+  "spatial_distance.json",
+  "spatial_transform_ownership.json",
+  "spatial_rotation.json",
+  "spatial_rigid.json",
+  "spatial_rigid_stack.json"
 ]

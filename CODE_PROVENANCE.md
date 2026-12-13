@@ -15879,3 +15879,20 @@ imported. Predicate names, successful values and failure codes are consuming
 project policy. Independent synthetic counter fixtures cover both predicate
 polarities, private nested values, failure rollback, concurrency and compiled
 C11/C++11/Python transport. Existing integer status policies retain their output.
+
+## Generated owned rotation and rigid-transform interfaces
+
+The shared ownership registry, forwarding recipes and C/Python policies are
+original SciFort MIT integration work over src/spatial_transform.f90 and
+src/spatial_rigid_transform.f90. Native private values remain in Fortran boxes;
+public native constructors and type-bound methods perform every numerical
+calculation. Project type names, validity policies, dimensions and enums remain
+in consuming configuration. No external source or numerical algorithm is added.
+
+Existing native rotation/Davenport attribution and the SciPy BSD notice in the
+provider are retained. Shape comments and recursion attributes change no
+numerical statement. Installed SciPy Rotation/Slerp APIs provide test references;
+rigid transformations also use homogeneous-matrix identities and native tests.
+The original strict C11/C++11 clients exercise generated ownership transport.
+No SciPy implementation is copied. See docs/spatial_transform_c_api.md for
+coverage, buffer contracts, raw index conventions and remaining interface gaps.

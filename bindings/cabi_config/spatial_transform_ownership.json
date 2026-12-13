@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_transform_ownership.f90",
+  "module": "scifort_spatial_transform_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_transform_ownership",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_TRANSFORM_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_rotation": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_rotation": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_type_rigid": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_rigid": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_type_rigid_stack": "Internal native ownership type; C uses opaque handles.",
+    "fb_owned_box_rigid_stack": "Internal native ownership type; C uses opaque handles."
+  },
+  "subroutines": {
+    "rotation_create": {
+      "symbol": "scifort_spatial_rotation_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rotation values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rotation_destroy": {
+      "symbol": "scifort_spatial_rotation_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rotation values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rigid_create": {
+      "symbol": "scifort_spatial_rigid_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rigid values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rigid",
+          "release_symbol": "scifort_spatial_rigid_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rigid_destroy": {
+      "symbol": "scifort_spatial_rigid_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rigid values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rigid",
+          "release_symbol": "scifort_spatial_rigid_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rigid_stack_create": {
+      "symbol": "scifort_spatial_rigid_stack_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rigid_stack values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "rigid_stack_destroy": {
+      "symbol": "scifort_spatial_rigid_stack_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native rigid_stack values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "spatial_rigid_stack",
+          "release_symbol": "scifort_spatial_rigid_stack_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_transform_ownership_generated.f90",
+    "header": "include/scifort_generated_spatial_transform_ownership.h",
+    "coverage": "bindings/cabi_config/spatial_transform_ownership_coverage.json",
+    "shape_documentation": "docs/spatial_transform_ownership_shapes.md"
+  }
+}

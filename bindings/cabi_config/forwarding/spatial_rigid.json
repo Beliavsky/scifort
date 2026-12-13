@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "source": "src/spatial_rigid_transform.f90",
+  "native_module": "scifort_spatial_rigid_transform",
+  "module": "scifort_spatial_rigid_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "identity",
+      "target": "rigid_identity",
+      "description": "Forward native rigid_identity.",
+      "shapes": {},
+      "argument_docs": {
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_components",
+      "target": "rigid_from_components",
+      "description": "Forward native rigid_from_components.",
+      "shapes": {
+        "translation": [
+          "n_translation1"
+        ]
+      },
+      "argument_docs": {
+        "translation": "Cartesian translation",
+        "rotation": "active rotation, applied before translation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_arguments": {
+        "rotation": {
+          "type": "rotation",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "rotation": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_translation",
+      "target": "rigid_from_translation",
+      "description": "Forward native rigid_from_translation.",
+      "shapes": {
+        "translation": [
+          "n_translation1"
+        ]
+      },
+      "argument_docs": {
+        "translation": "Cartesian translation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_rotation",
+      "target": "rigid_from_rotation",
+      "description": "Forward native rigid_from_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "rotation": "active rotation",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_arguments": {
+        "rotation": {
+          "type": "rotation",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "rotation": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_matrix",
+      "target": "rigid_from_matrix",
+      "description": "Forward native rigid_from_matrix.",
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ]
+      },
+      "argument_docs": {
+        "matrix": "homogeneous rigid transform",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_exp_coords",
+      "target": "rigid_from_exp_coords",
+      "description": "Forward native rigid_from_exp_coords.",
+      "shapes": {
+        "exp_coords": [
+          "n_exp_coords1"
+        ]
+      },
+      "argument_docs": {
+        "exp_coords": "coordinates (rx,ry,rz,vx,vy,vz)",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "from_dual_quat",
+      "target": "rigid_from_dual_quat",
+      "description": "Forward native rigid_from_dual_quat.",
+      "shapes": {
+        "dual_quat": [
+          "n_dual_quat1"
+        ]
+      },
+      "argument_docs": {
+        "dual_quat": "real quaternion followed by dual quaternion",
+        "scalar_first": "true for (w,x,y,z) within each quaternion",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Forward native rigid_valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "SE(3) transform",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "rotation",
+      "target": "rotation",
+      "description": "Forward native rigid_rotation.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "SE(3) transform",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rotation",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "translation",
+      "target": "translation",
+      "description": "Forward native rigid_translation.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) transform",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "as_matrix",
+      "target": "as_matrix",
+      "description": "Forward native rigid_as_matrix.",
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "SE(3) transform",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "as_exp_coords",
+      "target": "as_exp_coords",
+      "description": "Forward native rigid_as_exp_coords.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "rigid transform",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "as_dual_quat",
+      "target": "as_dual_quat",
+      "description": "Forward native rigid_as_dual_quat.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "rigid transform",
+        "scalar_first": "true for (w,x,y,z) within each quaternion",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "apply_vector",
+      "target": "apply",
+      "description": "Forward native rigid_apply_vector.",
+      "shapes": {
+        "vector": [
+          "n_vector1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "rigid transform",
+        "vector": "Cartesian vector",
+        "inverse": "use the inverse transform when true",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "rigid_apply_vector",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values"
+    },
+    {
+      "name": "apply_points",
+      "target": "apply",
+      "description": "Forward native rigid_apply_points.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "rigid transform",
+        "points": "Cartesian point cloud",
+        "inverse": "apply inverse transform when true",
+        "values": "native method result",
+        "used_values1": "returned result extent",
+        "used_values2": "returned result extent",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "specific": "rigid_apply_points",
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "inverse",
+      "target": "inverse",
+      "description": "Forward native rigid_inverse.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "rigid transform",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "compose",
+      "target": "compose",
+      "description": "Forward native rigid_compose.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "transform applied second",
+        "other": "transform applied first",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        },
+        "other": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        },
+        "other": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "power",
+      "target": "power",
+      "description": "Forward native rigid_power.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "rigid transform",
+        "exponent": "real exponent, may be fractional or negative",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "method_receiver": "self",
+      "owned_arguments": {
+        "self": {
+          "type": "rigid",
+          "access": "read"
+        }
+      },
+      "object_preconditions": {
+        "self": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "rigid",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "ownership_registry": "bindings/cabi_config/forwarding/spatial_transform_ownership.json",
+  "output": "src/c_api/generated/spatial_rigid_bridge.f90"
+}

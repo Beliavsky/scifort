@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 5595 |
+| exports | 5662 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4287 |
+| array_adapters | 4348 |
 | elementwise | 1192 |
-| python | 5479 |
+| python | 5540 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5262,6 +5262,73 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spatial_distance_bridge | point_distance |  |  | scifort_spatial_distance_point_distance |  | spatial_distance.point_distance |
 | scifort_spatial_distance_bridge | squareform_to_matrix |  |  | scifort_spatial_distance_squareform_to_matrix |  | spatial_distance.squareform_to_matrix |
 | scifort_spatial_distance_bridge | squareform_to_vector |  |  | scifort_spatial_distance_squareform_to_vector |  | spatial_distance.squareform_to_vector |
+| scifort_spatial_rigid_bridge | apply_points |  |  | scifort_spatial_rigid_apply_points |  | spatial_rigid.apply_points |
+| scifort_spatial_rigid_bridge | apply_vector |  |  | scifort_spatial_rigid_apply_vector |  | spatial_rigid.apply_vector |
+| scifort_spatial_rigid_bridge | as_dual_quat |  |  | scifort_spatial_rigid_as_dual_quat |  | spatial_rigid.as_dual_quat |
+| scifort_spatial_rigid_bridge | as_exp_coords |  |  | scifort_spatial_rigid_as_exp_coords |  | spatial_rigid.as_exp_coords |
+| scifort_spatial_rigid_bridge | as_matrix |  |  | scifort_spatial_rigid_as_matrix |  | spatial_rigid.as_matrix |
+| scifort_spatial_rigid_bridge | compose |  |  | scifort_spatial_rigid_compose |  | spatial_rigid.compose |
+| scifort_spatial_rigid_bridge | from_components |  |  | scifort_spatial_rigid_from_components |  | spatial_rigid.from_components |
+| scifort_spatial_rigid_bridge | from_dual_quat |  |  | scifort_spatial_rigid_from_dual_quat |  | spatial_rigid.from_dual_quat |
+| scifort_spatial_rigid_bridge | from_exp_coords |  |  | scifort_spatial_rigid_from_exp_coords |  | spatial_rigid.from_exp_coords |
+| scifort_spatial_rigid_bridge | from_matrix |  |  | scifort_spatial_rigid_from_matrix |  | spatial_rigid.from_matrix |
+| scifort_spatial_rigid_bridge | from_rotation |  |  | scifort_spatial_rigid_from_rotation |  | spatial_rigid.from_rotation |
+| scifort_spatial_rigid_bridge | from_translation |  |  | scifort_spatial_rigid_from_translation |  | spatial_rigid.from_translation |
+| scifort_spatial_rigid_bridge | identity |  |  | scifort_spatial_rigid_identity |  | spatial_rigid.identity |
+| scifort_spatial_rigid_bridge | inverse |  |  | scifort_spatial_rigid_inverse |  | spatial_rigid.inverse |
+| scifort_spatial_rigid_bridge | power |  |  | scifort_spatial_rigid_power |  | spatial_rigid.power |
+| scifort_spatial_rigid_bridge | rotation |  |  | scifort_spatial_rigid_rotation |  | spatial_rigid.rotation |
+| scifort_spatial_rigid_bridge | translation |  |  | scifort_spatial_rigid_translation |  | spatial_rigid.translation |
+| scifort_spatial_rigid_bridge | valid |  |  | scifort_spatial_rigid_valid |  | spatial_rigid.valid |
+| scifort_spatial_rigid_stack_bridge | apply_points |  |  | scifort_spatial_rigid_stack_apply_points |  | spatial_rigid_stack.apply_points |
+| scifort_spatial_rigid_stack_bridge | apply_vector |  |  | scifort_spatial_rigid_stack_apply_vector |  | spatial_rigid_stack.apply_vector |
+| scifort_spatial_rigid_stack_bridge | as_dual_quat |  |  | scifort_spatial_rigid_stack_as_dual_quat |  | spatial_rigid_stack.as_dual_quat |
+| scifort_spatial_rigid_stack_bridge | as_exp_coords |  |  | scifort_spatial_rigid_stack_as_exp_coords |  | spatial_rigid_stack.as_exp_coords |
+| scifort_spatial_rigid_stack_bridge | as_matrix |  |  | scifort_spatial_rigid_stack_as_matrix |  | spatial_rigid_stack.as_matrix |
+| scifort_spatial_rigid_stack_bridge | at |  |  | scifort_spatial_rigid_stack_at |  | spatial_rigid_stack.at |
+| scifort_spatial_rigid_stack_bridge | compose_single |  |  | scifort_spatial_rigid_stack_compose_single |  | spatial_rigid_stack.compose_single |
+| scifort_spatial_rigid_stack_bridge | compose_stack |  |  | scifort_spatial_rigid_stack_compose_stack |  | spatial_rigid_stack.compose_stack |
+| scifort_spatial_rigid_stack_bridge | from_dual_quat |  |  | scifort_spatial_rigid_stack_from_dual_quat |  | spatial_rigid_stack.from_dual_quat |
+| scifort_spatial_rigid_stack_bridge | from_exp_coords |  |  | scifort_spatial_rigid_stack_from_exp_coords |  | spatial_rigid_stack.from_exp_coords |
+| scifort_spatial_rigid_stack_bridge | from_matrix |  |  | scifort_spatial_rigid_stack_from_matrix |  | spatial_rigid_stack.from_matrix |
+| scifort_spatial_rigid_stack_bridge | get_size |  |  | scifort_spatial_rigid_stack_size |  | spatial_rigid_stack.get_size |
+| scifort_spatial_rigid_stack_bridge | inverse |  |  | scifort_spatial_rigid_stack_inverse |  | spatial_rigid_stack.inverse |
+| scifort_spatial_rigid_stack_bridge | mean |  |  | scifort_spatial_rigid_stack_mean |  | spatial_rigid_stack.mean |
+| scifort_spatial_rigid_stack_bridge | power |  |  | scifort_spatial_rigid_stack_power |  | spatial_rigid_stack.power |
+| scifort_spatial_rigid_stack_bridge | translation |  |  | scifort_spatial_rigid_stack_translation |  | spatial_rigid_stack.translation |
+| scifort_spatial_rigid_stack_bridge | valid |  |  | scifort_spatial_rigid_stack_valid |  | spatial_rigid_stack.valid |
+| scifort_spatial_rotation_bridge | apply |  |  | scifort_spatial_rotation_apply |  | spatial_rotation.apply |
+| scifort_spatial_rotation_bridge | as_davenport |  |  | scifort_spatial_rotation_as_davenport |  | spatial_rotation.as_davenport |
+| scifort_spatial_rotation_bridge | as_euler |  |  | scifort_spatial_rotation_as_euler |  | spatial_rotation.as_euler |
+| scifort_spatial_rotation_bridge | as_matrix |  |  | scifort_spatial_rotation_as_matrix |  | spatial_rotation.as_matrix |
+| scifort_spatial_rotation_bridge | as_mrp |  |  | scifort_spatial_rotation_as_mrp |  | spatial_rotation.as_mrp |
+| scifort_spatial_rotation_bridge | as_quat |  |  | scifort_spatial_rotation_as_quat |  | spatial_rotation.as_quat |
+| scifort_spatial_rotation_bridge | as_rotvec |  |  | scifort_spatial_rotation_as_rotvec |  | spatial_rotation.as_rotvec |
+| scifort_spatial_rotation_bridge | compose |  |  | scifort_spatial_rotation_compose |  | spatial_rotation.compose |
+| scifort_spatial_rotation_bridge | from_davenport_axes |  |  | scifort_spatial_rotation_from_davenport_axes |  | spatial_rotation.from_davenport_axes |
+| scifort_spatial_rotation_bridge | from_davenport_axis |  |  | scifort_spatial_rotation_from_davenport_axis |  | spatial_rotation.from_davenport_axis |
+| scifort_spatial_rotation_bridge | from_euler |  |  | scifort_spatial_rotation_from_euler |  | spatial_rotation.from_euler |
+| scifort_spatial_rotation_bridge | from_matrix |  |  | scifort_spatial_rotation_from_matrix |  | spatial_rotation.from_matrix |
+| scifort_spatial_rotation_bridge | from_mrp |  |  | scifort_spatial_rotation_from_mrp |  | spatial_rotation.from_mrp |
+| scifort_spatial_rotation_bridge | from_quat |  |  | scifort_spatial_rotation_from_quat |  | spatial_rotation.from_quat |
+| scifort_spatial_rotation_bridge | from_rotvec |  |  | scifort_spatial_rotation_from_rotvec |  | spatial_rotation.from_rotvec |
+| scifort_spatial_rotation_bridge | identity |  |  | scifort_spatial_rotation_identity |  | spatial_rotation.identity |
+| scifort_spatial_rotation_bridge | inverse |  |  | scifort_spatial_rotation_inverse |  | spatial_rotation.inverse |
+| scifort_spatial_rotation_bridge | magnitude |  |  | scifort_spatial_rotation_magnitude |  | spatial_rotation.magnitude |
+| scifort_spatial_rotation_bridge | slerp |  |  | scifort_spatial_rotation_slerp |  | spatial_rotation.slerp |
+| scifort_spatial_rotation_bridge | valid |  |  | scifort_spatial_rotation_valid |  | spatial_rotation.valid |
+| scifort_spatial_transform_ownership | fb_owned_box_rigid |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_box_rigid_stack |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_box_rotation |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_type_rigid |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_type_rigid_stack |  |  |  |  |  |
+| scifort_spatial_transform_ownership | fb_owned_type_rotation |  |  |  |  |  |
+| scifort_spatial_transform_ownership | rigid_create |  |  | scifort_spatial_rigid_create |  | spatial_transform_ownership.rigid_create |
+| scifort_spatial_transform_ownership | rigid_destroy |  |  | scifort_spatial_rigid_destroy |  | spatial_transform_ownership.rigid_destroy |
+| scifort_spatial_transform_ownership | rigid_stack_create |  |  | scifort_spatial_rigid_stack_create |  | spatial_transform_ownership.rigid_stack_create |
+| scifort_spatial_transform_ownership | rigid_stack_destroy |  |  | scifort_spatial_rigid_stack_destroy |  | spatial_transform_ownership.rigid_stack_destroy |
+| scifort_spatial_transform_ownership | rotation_create |  |  | scifort_spatial_rotation_create |  | spatial_transform_ownership.rotation_create |
+| scifort_spatial_transform_ownership | rotation_destroy |  |  | scifort_spatial_rotation_destroy |  | spatial_transform_ownership.rotation_destroy |
 | scifort_special_ortho_group | special_ortho_group_rvs |  |  | scifort_special_ortho_group_rvs_f64 |  | special_ortho_group.rvs |
 | scifort_special_ortho_group | special_ortho_group_rvs_array |  |  | scifort_special_ortho_group_rvs_array_f64 |  | special_ortho_group.rvs_array |
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |

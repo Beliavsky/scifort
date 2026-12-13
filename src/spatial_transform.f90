@@ -48,24 +48,24 @@ module scifort_spatial_transform
 
 contains
 
-    pure function invalid_rotation() result(r)
+    recursive pure function invalid_rotation() result(r)
         type(rotation_type) :: r
         r%q = ieee_value(0.0_dp, ieee_quiet_nan)
         r%defined = .false.
     end function invalid_rotation
 
-    pure subroutine set_status(status, code)
+    recursive pure subroutine set_status(status, code)
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         integer, intent(in) :: code !! status value to return
         if (present(status)) status = code
     end subroutine set_status
 
-    pure logical function rotation_valid(self) result(ok)
+    recursive pure logical function rotation_valid(self) result(ok)
         class(rotation_type), intent(in) :: self !! rotation to check
         ok = self%defined .and. all(ieee_is_finite(self%q))
     end function rotation_valid
 
-    pure function rotation_identity() result(r)
+    recursive pure function rotation_identity() result(r)
         type(rotation_type) :: r
         r%q = [0.0_dp,0.0_dp,0.0_dp,1.0_dp]
         r%defined = .true.
@@ -73,7 +73,7 @@ contains
 
     ! Scale before taking the norm: otherwise very small/large input
     ! quaternions can underflow or overflow even when their direction is valid.
-    pure subroutine normalize_quaternion(q, success)
+    recursive pure subroutine normalize_quaternion(q, success)
         real(dp), intent(inout) :: q(4) !! quaternion, normalized in place
         logical, intent(out) :: success !! true if finite and nonzero
         real(dp) :: scale, mag
@@ -87,8 +87,9 @@ contains
         success = .true.
     end subroutine normalize_quaternion
 
-    function rotation_from_quat(quat, scalar_first, status) result(r)
-        real(dp), intent(in) :: quat(:) !! four quaternion components; nonzero, finite
+    recursive function rotation_from_quat(quat, scalar_first, status) result(r)
+        !! The quaternion has four finite components and nonzero norm.
+        real(dp), intent(in) :: quat(:) !! shape (4); quaternion components
         logical, intent(in), optional :: scalar_first !! w,x,y,z order when true; default false
         integer, intent(out), optional :: status !! zero on success; one on invalid input
         type(rotation_type) :: r
@@ -112,8 +113,9 @@ contains
         call set_status(status, spatial_rotation_success)
     end function rotation_from_quat
 
-    function rotation_from_rotvec(rotvec, degrees, status) result(r)
-        real(dp), intent(in) :: rotvec(:) !! axis multiplied by angle, length three
+    recursive function rotation_from_rotvec(rotvec, degrees, status) result(r)
+        !! The rotation vector has three finite components.
+        real(dp), intent(in) :: rotvec(:) !! shape (3); axis multiplied by angle
         logical, intent(in), optional :: degrees !! interpret angle in degrees; default radians
         integer, intent(out), optional :: status !! zero on success; one on invalid input
         type(rotation_type) :: r
@@ -153,8 +155,9 @@ contains
         call set_status(status, spatial_rotation_success)
     end function rotation_from_rotvec
 
-    function rotation_from_matrix(matrix, status) result(r)
-        real(dp), intent(in) :: matrix(:,:) !! 3x3 proper orthogonal active rotation
+    recursive function rotation_from_matrix(matrix, status) result(r)
+        !! The input is a finite proper orthogonal active rotation matrix.
+        real(dp), intent(in) :: matrix(:,:) !! shape (3,3); active rotation matrix
         integer, intent(out), optional :: status !! zero on success; one on invalid matrix
         type(rotation_type) :: r
         real(dp) :: m(3,3), e(3,3), trace, s, det
@@ -208,7 +211,7 @@ contains
         call set_status(status, spatial_rotation_success)
     end function rotation_from_matrix
 
-    pure function cross3(a,b) result(c)
+    recursive pure function cross3(a,b) result(c)
         real(dp), intent(in) :: a(3) !! first vector
         real(dp), intent(in) :: b(3) !! second vector
         real(dp) :: c(3)
@@ -216,7 +219,7 @@ contains
              a(1)*b(2)-a(2)*b(1)]
     end function cross3
 
-    pure function rotation_as_quat(self, canonical, scalar_first) result(quat)
+    recursive pure function rotation_as_quat(self, canonical, scalar_first) result(quat)
         class(rotation_type), intent(in) :: self !! input rotation
         logical, intent(in), optional :: canonical !! choose deterministic q/-q sign; default false
         logical, intent(in), optional :: scalar_first !! put scalar component first; default false
@@ -246,7 +249,7 @@ contains
         if (scalar_head) quat = [quat(4),quat(1:3)]
     end function rotation_as_quat
 
-    pure function rotation_as_matrix(self) result(m)
+    recursive pure function rotation_as_matrix(self) result(m)
         class(rotation_type), intent(in) :: self !! input rotation
         real(dp) :: m(3,3)
         real(dp) :: x, y, z, w
@@ -263,7 +266,7 @@ contains
         m(3,:) = [2.0_dp*(x*z-y*w), 2.0_dp*(y*z+x*w), 1.0_dp-2.0_dp*(x*x+y*y)]
     end function rotation_as_matrix
 
-    pure function rotation_as_rotvec(self, degrees) result(v)
+    recursive pure function rotation_as_rotvec(self, degrees) result(v)
         class(rotation_type), intent(in) :: self !! input rotation
         logical, intent(in), optional :: degrees !! return degrees, default radians
         real(dp) :: v(3), q(4), s, angle, factor, s2
@@ -287,9 +290,10 @@ contains
         end if
     end function rotation_as_rotvec
 
-    pure function rotation_apply(self, vector, inverse) result(v)
+    recursive pure function rotation_apply(self, vector, inverse) result(v)
+        !! The input vector has three Cartesian components.
         class(rotation_type), intent(in) :: self !! active 3D rotation
-        real(dp), intent(in) :: vector(:) !! three Cartesian vector components
+        real(dp), intent(in) :: vector(:) !! shape (3); Cartesian vector
         logical, intent(in), optional :: inverse !! apply inverse rotation; default false
         real(dp) :: v(3), qv(3), t(3), w
         logical :: backward
@@ -310,7 +314,7 @@ contains
         v = vector + w*t + cross3(qv,t)
     end function rotation_apply
 
-    pure function rotation_inverse(self) result(r)
+    recursive pure function rotation_inverse(self) result(r)
         class(rotation_type), intent(in) :: self !! input rotation
         type(rotation_type) :: r
         if (.not. self%valid()) then
@@ -321,7 +325,7 @@ contains
         r%q(4) = self%q(4)
     end function rotation_inverse
 
-    pure function rotation_compose(self, other) result(r)
+    recursive pure function rotation_compose(self, other) result(r)
         class(rotation_type), intent(in) :: self !! rotation applied second
         type(rotation_type), intent(in) :: other !! rotation applied first
         type(rotation_type) :: r
@@ -339,7 +343,7 @@ contains
         if (.not. ok) r = invalid_rotation()
     end function rotation_compose
 
-    pure function rotation_magnitude(self) result(angle)
+    recursive pure function rotation_magnitude(self) result(angle)
         class(rotation_type), intent(in) :: self !! input rotation
         real(dp) :: angle
         if (.not. self%valid()) then
@@ -352,7 +356,7 @@ contains
 
     ! Validate axis strings without changing SciPy's case-sensitive distinction:
     ! lowercase = extrinsic (fixed axes), uppercase = intrinsic (moving axes).
-    pure logical function valid_euler_sequence(seq, full_length) result(ok)
+    recursive pure logical function valid_euler_sequence(seq, full_length) result(ok)
         character(len=*), intent(in) :: seq !! axis string, case-sensitive
         logical, intent(in) :: full_length !! require exactly 3 axes when true
         logical :: lowercase, uppercase
@@ -370,7 +374,7 @@ contains
         ok = .true.
     end function valid_euler_sequence
 
-    pure integer function axis_number(ch) result(axis)
+    recursive pure integer function axis_number(ch) result(axis)
         character(len=1), intent(in) :: ch !! x, y, z, X, Y, or Z
         select case(ch)
         case('x', 'X')
@@ -385,7 +389,7 @@ contains
     end function axis_number
 
     ! Elementary active rotation, implemented directly as a quaternion.
-    pure function axis_rotation(axis, angle) result(r)
+    recursive pure function axis_rotation(axis, angle) result(r)
         integer, intent(in) :: axis !! Cartesian axis (1:3)
         real(dp), intent(in) :: angle !! rotation angle in radians
         type(rotation_type) :: r
@@ -395,9 +399,10 @@ contains
         r%q(4) = cos(0.5_dp*angle)
     end function axis_rotation
 
-    function rotation_from_euler(seq, angles, degrees, status) result(r)
+    recursive function rotation_from_euler(seq, angles, degrees, status) result(r)
+        !! n=len(seq), 1<=n<=3; adjacent axes must differ and use consistent case.
         character(len=*), intent(in) :: seq !! 1-3 lowercase extrinsic or uppercase intrinsic axes
-        real(dp), intent(in) :: angles(:) !! one angle for each axis in seq
+        real(dp), intent(in) :: angles(:) !! shape (n); one angle for each axis in seq
         logical, intent(in), optional :: degrees !! angles in degrees when true; default false
         integer, intent(out), optional :: status !! success or invalid-input code
         type(rotation_type) :: r, elementary
@@ -434,7 +439,7 @@ contains
     ! Recover a single active elementary rotation angle from its matrix.
     ! Used at intrinsic gimbal lock to force the *last* returned Euler angle
     ! to zero, matching SciPy's convention rather than only reconstructing SO(3).
-    pure function matrix_axis_angle(m, axis) result(angle)
+    recursive pure function matrix_axis_angle(m, axis) result(angle)
         real(dp), intent(in) :: m(3,3) !! near-elementary rotation matrix
         integer, intent(in) :: axis !! one-based rotation axis
         real(dp) :: angle
@@ -452,7 +457,7 @@ contains
     ! active-rotation matrix. Intrinsic X-Y-Z is reverse extrinsic z-y-x.
     ! This uses direct rotation-matrix identities, with a separate case for
     ! repeated axes (proper Euler angles) and for Tait-Bryan angles.
-    function rotation_as_euler(self, seq, degrees, gimbal_lock, status) result(angles)
+    recursive function rotation_as_euler(self, seq, degrees, gimbal_lock, status) result(angles)
         class(rotation_type), intent(in) :: self !! rotation to represent
         character(len=*), intent(in) :: seq !! three axes; uppercase intrinsic, lowercase extrinsic
         logical, intent(in), optional :: degrees !! output degrees when true; default radians
@@ -562,8 +567,9 @@ contains
     ! For a Davenport sequence the adjacent axes must be orthogonal, but
     ! the first and third axes need not be either parallel or orthogonal.
     ! Axes are supplied as (number_of_axes, 3) in sequence order.
-    pure subroutine validate_davenport_axes(axes, order, unit, intrinsic, ok)
-        real(dp), intent(in) :: axes(:,:) !! 1-3 Cartesian axes, one per row
+    recursive pure subroutine validate_davenport_axes(axes, order, unit, intrinsic, ok)
+        !! n=size(axes,1), 1<=n<=3; adjacent nonzero axes must be orthogonal.
+        real(dp), intent(in) :: axes(:,:) !! shape (n,3); Cartesian axes in sequence order
         character(len=*), intent(in) :: order !! 'e', 'extrinsic', 'i', or 'intrinsic'
         real(dp), intent(out) :: unit(3,3) !! unit vectors; only first n rows used
         logical, intent(out) :: intrinsic !! true for intrinsic/body-fixed rotations
@@ -599,10 +605,11 @@ contains
 
     ! Generalized Euler (Davenport) rotations. Composition uses the same
     ! active-rotation and intrinsic/extrinsic conventions as rotation_from_euler.
-    function rotation_from_davenport_axes(axes, order, angles, degrees, status) result(r)
-        real(dp), intent(in) :: axes(:,:) !! axes in order, shape (n,3), n=1..3
+    recursive function rotation_from_davenport_axes(axes, order, angles, degrees, status) result(r)
+        !! n=size(axes,1), 1<=n<=3; size(angles)=n.
+        real(dp), intent(in) :: axes(:,:) !! shape (n,3); ordered Cartesian axes
         character(len=*), intent(in) :: order !! 'e'/'extrinsic' or 'i'/'intrinsic'
-        real(dp), intent(in) :: angles(:) !! one radian angle per input axis
+        real(dp), intent(in) :: angles(:) !! shape (n); one angle per input axis
         logical, intent(in), optional :: degrees !! input angles in degrees, default false
         integer, intent(out), optional :: status !! 0 success, 1 invalid input
         type(rotation_type) :: r, elementary
@@ -642,8 +649,9 @@ contains
     end function rotation_from_davenport_axes
 
     ! Single Cartesian axis and a scalar angle, the rank-one SciPy form.
-    function rotation_from_davenport_axis(axis, order, angle, degrees, status) result(r)
-        real(dp), intent(in) :: axis(:) !! one Cartesian axis, length three
+    recursive function rotation_from_davenport_axis(axis, order, angle, degrees, status) result(r)
+        !! The input is one nonzero Cartesian axis.
+        real(dp), intent(in) :: axis(:) !! shape (3); Cartesian axis
         character(len=*), intent(in) :: order !! 'e'/'extrinsic' or 'i'/'intrinsic'
         real(dp), intent(in) :: angle !! one rotation angle
         logical, intent(in), optional :: degrees !! true for degrees
@@ -661,9 +669,10 @@ contains
     ! reference frame. The remaining half-angle sums and differences follow
     ! from the vector/scalar projections of the transformed quaternion.
     ! The singular gauge uses a zero THIRD angle, as SciPy does.
-    function rotation_as_davenport(self, axes, order, degrees, gimbal_lock, status) result(angles)
+    recursive function rotation_as_davenport(self, axes, order, degrees, gimbal_lock, status) result(angles)
+        !! Exactly three ordered Cartesian axes are required.
         class(rotation_type), intent(in) :: self !! rotation to decompose
-        real(dp), intent(in) :: axes(:,:) !! 3 axis vectors, shape (3,3)
+        real(dp), intent(in) :: axes(:,:) !! shape (3,3); Cartesian axes in sequence order
         character(len=*), intent(in) :: order !! 'e'/'extrinsic' or 'i'/'intrinsic'
         logical, intent(in), optional :: degrees !! output degrees, default radians
         logical, intent(out), optional :: gimbal_lock !! true for degenerate decomposition
@@ -738,8 +747,9 @@ contains
 
     ! MRPs sigma = axis*tan(angle/4); q = [2*sigma, 1-|sigma|^2]
     ! divided by (1+|sigma|^2). The scale split avoids intermediate overflow.
-    function rotation_from_mrp(mrp, status) result(r)
-        real(dp), intent(in) :: mrp(:) !! three modified Rodrigues parameters
+    recursive function rotation_from_mrp(mrp, status) result(r)
+        !! Exactly three finite modified Rodrigues parameters are required.
+        real(dp), intent(in) :: mrp(:) !! shape (3); modified Rodrigues parameters
         integer, intent(out), optional :: status !! success or invalid-input code
         type(rotation_type) :: r
         real(dp) :: scale, ss, invscale, den, u(3)
@@ -771,7 +781,7 @@ contains
         call set_status(status, spatial_rotation_success)
     end function rotation_from_mrp
 
-    pure function rotation_as_mrp(self) result(mrp)
+    recursive pure function rotation_as_mrp(self) result(mrp)
         class(rotation_type), intent(in) :: self !! rotation to represent
         real(dp) :: mrp(3)
         real(dp) :: q(4)
@@ -782,7 +792,7 @@ contains
         mrp = q(1:3)/(1.0_dp+q(4))
     end function rotation_as_mrp
 
-    function rotation_slerp(start, finish, fraction, status) result(r)
+    recursive function rotation_slerp(start, finish, fraction, status) result(r)
         type(rotation_type), intent(in) :: start !! starting 3D rotation
         type(rotation_type), intent(in) :: finish !! ending 3D rotation
         real(dp), intent(in) :: fraction !! interpolation fraction; extrapolation permitted
@@ -821,11 +831,12 @@ contains
         call set_status(status,spatial_rotation_success)
     end function rotation_slerp
 
-    subroutine rotation_slerp_path(times, rotations, query_times, values, status)
-        real(dp), intent(in) :: times(:) !! strictly increasing keyframe times, at least 2
-        type(rotation_type), intent(in) :: rotations(:) !! one rotation per keyframe time
-        real(dp), intent(in) :: query_times(:) !! interpolation times in the keyframe range
-        type(rotation_type), allocatable, intent(out) :: values(:) !! interpolated rotations
+    recursive subroutine rotation_slerp_path(times, rotations, query_times, values, status)
+        !! n=size(times)>=2; m=size(query_times)>=0. Values have extent m on success, zero on failure.
+        real(dp), intent(in) :: times(:) !! shape (n); strictly increasing keyframe times
+        type(rotation_type), intent(in) :: rotations(:) !! shape (n); one rotation per keyframe
+        real(dp), intent(in) :: query_times(:) !! shape (m); query times within the keyframe range
+        type(rotation_type), allocatable, intent(out) :: values(:) !! shape (m) on success; interpolated rotations; empty on failure
         integer, intent(out), optional :: status !! zero on success; one if any input is invalid
         integer :: n, j, lo, hi, mid, k, code
         real(dp) :: time, weight
@@ -870,7 +881,7 @@ contains
     ! a unit quaternion for both Markley's mean and Davenport's Wahba fit.
     ! Uses only bounded-size local storage and does not square a condition
     ! number by forming a normal matrix of an already ill-conditioned matrix.
-    pure subroutine largest_eigenvector4(matrix, vector, success)
+    recursive pure subroutine largest_eigenvector4(matrix, vector, success)
         real(dp), intent(in) :: matrix(4,4) !! real symmetric input matrix
         real(dp), intent(out) :: vector(4) !! normalized leading eigenvector
         logical, intent(out) :: success !! Jacobi convergence flag
@@ -938,9 +949,10 @@ contains
 
     ! Markley chordal L2 mean: maximize the weighted sum of squared
     ! quaternion inner products. Quaternion antipodes contribute equally.
-    function rotation_mean(rotations, weights, status) result(r)
-        type(rotation_type), intent(in) :: rotations(:) !! source rotations, at least one
-        real(dp), intent(in), optional :: weights(:) !! nonnegative weights; default unit weights
+    recursive function rotation_mean(rotations, weights, status) result(r)
+        !! n=size(rotations)>=1; supplied weights have extent n and positive total.
+        type(rotation_type), intent(in) :: rotations(:) !! shape (n); source rotations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); finite nonnegative weights; default unit weights
         integer, intent(out), optional :: status !! zero success, one invalid inputs
         type(rotation_type) :: r
         real(dp) :: matrix(4,4), q(4), weight, scale
@@ -985,7 +997,7 @@ contains
 
     ! Stable length and normalization for a three-vector, including inputs
     ! of very small/large nonzero magnitude.
-    pure subroutine unit_vector3(vector, unit, success)
+    recursive pure subroutine unit_vector3(vector, unit, success)
         real(dp), intent(in) :: vector(3) !! finite input vector
         real(dp), intent(out) :: unit(3) !! unit direction
         logical, intent(out) :: success !! vector has positive magnitude
@@ -1000,7 +1012,7 @@ contains
         success = .true.
     end subroutine unit_vector3
 
-    pure function shortest_vector_rotation(a, b) result(r)
+    recursive pure function shortest_vector_rotation(a, b) result(r)
         real(dp), intent(in) :: a(3) !! destination vector
         real(dp), intent(in) :: b(3) !! source vector
         type(rotation_type) :: r
@@ -1039,7 +1051,7 @@ contains
 
     ! Compute the inverse of a 3x3 positive-definite information matrix.
     ! The scale-free matrix makes the inversion insensitive to units.
-    pure subroutine invert_information3(matrix, inverse, success)
+    recursive pure subroutine invert_information3(matrix, inverse, success)
         real(dp), intent(in) :: matrix(3,3) !! symmetric positive-definite matrix
         real(dp), intent(out) :: inverse(3,3) !! inverse on success
         logical, intent(out) :: success !! matrix is invertible
@@ -1078,10 +1090,11 @@ contains
     ! Uses the leading eigenvector of Davenport's 4x4 quaternion matrix,
     ! without requiring LAPACK. The infinite-weight case is handled as an
     ! exact primary-vector constraint followed by rotation about that axis.
-    function rotation_align_vectors(a, b, weights, rssd, sensitivity, status) result(r)
-        real(dp), intent(in) :: a(:,:) !! target vectors, shape (n,3)
-        real(dp), intent(in) :: b(:,:) !! source vectors, shape (n,3)
-        real(dp), intent(in), optional :: weights(:) !! strictly positive weights; at most one +Inf
+    recursive function rotation_align_vectors(a, b, weights, rssd, sensitivity, status) result(r)
+        !! n=size(a,1)>=1; b and supplied weights share n. Sensitivity requires n>=2 and finite weights.
+        real(dp), intent(in) :: a(:,:) !! shape (n,3); target vectors
+        real(dp), intent(in) :: b(:,:) !! shape (n,3); source vectors
+        real(dp), intent(in), optional :: weights(:) !! shape (n); strictly positive weights; at most one positive infinity
         real(dp), intent(out), optional :: rssd !! root weighted sum of squared residual distances
         real(dp), intent(out), optional :: sensitivity(3,3) !! sensitivity of rotation-vector fit; finite multi-vector case only
         integer, intent(out), optional :: status !! zero success; one invalid or non-identifiable inputs
@@ -1222,7 +1235,7 @@ contains
         call set_status(status,spatial_rotation_success)
     end function rotation_align_vectors
 
-    pure function identity3() result(m)
+    recursive pure function identity3() result(m)
         real(dp) :: m(3,3)
         m = 0.0_dp
         m(1,1) = 1.0_dp

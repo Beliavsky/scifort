@@ -5942,3 +5942,11 @@ metrics through `api.spatial.distance`, including scalar conveniences, `pdist`,
 `cdist` and `squareform`. Optional weights and variance/covariance estimates
 preserve native defaults. Strided/endian input conversion stays in Python;
 all metric calculations stay in Fortran.
+
+[Owned rotation/rigid interfaces](../../docs/spatial_transform_c_api.md) add 55
+native numerical overloads and six create/destroy entry points. Raw generated
+groups own private native values behind typed handles, preserve destinations on
+failed replacement, and expose conversions, composition, application, powers,
+Slerp and rigid-stack statistics. Stack `get_size` calls native `%size()`; raw
+`at` remains one-based. Object-array, grid/spline and N-dimensional interfaces,
+plus a SciPy-style owned-object facade, remain subsequent work.

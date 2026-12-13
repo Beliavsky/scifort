@@ -67,37 +67,38 @@ module scifort_spatial_rigid_transform
 
 contains
 
-    pure subroutine set_status(status, code)
+    recursive pure subroutine set_status(status, code)
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         integer, intent(in) :: code !! status to return
         if (present(status)) status = code
     end subroutine set_status
 
-    pure function nan3() result(v)
+    recursive pure function nan3() result(v)
         real(dp) :: v(3)
         v = ieee_value(0.0_dp, ieee_quiet_nan)
     end function nan3
 
-    pure function invalid_rigid() result(tf)
+    recursive pure function invalid_rigid() result(tf)
         type(rigid_transform_type) :: tf
         tf%defined = .false.
         tf%t = nan3()
     end function invalid_rigid
 
-    pure logical function rigid_valid(self) result(ok)
+    recursive pure logical function rigid_valid(self) result(ok)
         class(rigid_transform_type), intent(in) :: self !! SE(3) transform
         ok = self%defined .and. self%r%valid() .and. all(ieee_is_finite(self%t))
     end function rigid_valid
 
-    pure function rigid_identity() result(tf)
+    recursive pure function rigid_identity() result(tf)
         type(rigid_transform_type) :: tf
         tf%r = rotation_identity()
         tf%t = 0.0_dp
         tf%defined = .true.
     end function rigid_identity
 
-    function rigid_from_components(translation, rotation, status) result(tf)
-        real(dp), intent(in) :: translation(:) !! translation components; length 3
+    recursive function rigid_from_components(translation, rotation, status) result(tf)
+        !! Exactly three finite translation components are required.
+        real(dp), intent(in) :: translation(:) !! shape (3); Cartesian translation
         type(rotation_type), intent(in) :: rotation !! active rotation, applied before translation
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
@@ -112,22 +113,24 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_from_components
 
-    function rigid_from_translation(translation, status) result(tf)
-        real(dp), intent(in) :: translation(:) !! Cartesian translation, length 3
+    recursive function rigid_from_translation(translation, status) result(tf)
+        !! Exactly three finite translation components are required.
+        real(dp), intent(in) :: translation(:) !! shape (3); Cartesian translation
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
         tf = rigid_from_components(translation, rotation_identity(), status)
     end function rigid_from_translation
 
-    function rigid_from_rotation(rotation, status) result(tf)
+    recursive function rigid_from_rotation(rotation, status) result(tf)
         type(rotation_type), intent(in) :: rotation !! active rotation
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
         tf = rigid_from_components([0.0_dp,0.0_dp,0.0_dp], rotation, status)
     end function rigid_from_rotation
 
-    function rigid_from_matrix(matrix, status) result(tf)
-        real(dp), intent(in) :: matrix(:,:) !! 4x4 homogeneous rigid transform
+    recursive function rigid_from_matrix(matrix, status) result(tf)
+        !! The input is a finite homogeneous SE(3) matrix.
+        real(dp), intent(in) :: matrix(:,:) !! shape (4,4); homogeneous rigid transform
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
         type(rotation_type) :: r
@@ -142,21 +145,21 @@ contains
         tf = rigid_from_components(matrix(1:3,4), r, status)
     end function rigid_from_matrix
 
-    function rigid_rotation(self) result(r)
+    recursive function rigid_rotation(self) result(r)
         class(rigid_transform_type), intent(in) :: self !! SE(3) transform
         type(rotation_type) :: r
         r = self%r
         if (.not. self%valid()) r = rotation_from_quat([0.0_dp,0.0_dp,0.0_dp,0.0_dp])
     end function rigid_rotation
 
-    pure function rigid_translation(self) result(t)
+    recursive pure function rigid_translation(self) result(t)
         class(rigid_transform_type), intent(in) :: self !! SE(3) transform
         real(dp) :: t(3)
         t = self%t
         if (.not. self%valid()) t = nan3()
     end function rigid_translation
 
-    pure function rigid_as_matrix(self) result(matrix)
+    recursive pure function rigid_as_matrix(self) result(matrix)
         class(rigid_transform_type), intent(in) :: self !! SE(3) transform
         real(dp) :: matrix(4,4)
         matrix = 0.0_dp
@@ -169,7 +172,7 @@ contains
         matrix(4,4) = 1.0_dp
     end function rigid_as_matrix
 
-    pure function cross3(a,b) result(c)
+    recursive pure function cross3(a,b) result(c)
         real(dp), intent(in) :: a(3) !! first 3-vector
         real(dp), intent(in) :: b(3) !! second 3-vector
         real(dp) :: c(3)
@@ -179,7 +182,7 @@ contains
 
     ! Left Jacobian of SO(3) times a vector. Taylor polynomials preserve
     ! accuracy at zero rotation, without dividing by tiny angles.
-    pure function so3_left_jacobian_times(w, v) result(t)
+    recursive pure function so3_left_jacobian_times(w, v) result(t)
         real(dp), intent(in) :: w(3) !! rotation vector
         real(dp), intent(in) :: v(3) !! infinitesimal translation vector
         real(dp) :: t(3), theta, theta2, a, b
@@ -195,7 +198,7 @@ contains
         t = v + a*cross3(w,v) + b*cross3(w,cross3(w,v))
     end function so3_left_jacobian_times
 
-    pure function so3_left_jacobian_inverse_times(w,t) result(v)
+    recursive pure function so3_left_jacobian_inverse_times(w,t) result(v)
         real(dp), intent(in) :: w(3) !! principal SO(3) rotation vector
         real(dp), intent(in) :: t(3) !! Cartesian translation
         real(dp) :: v(3), theta, theta2, c
@@ -209,8 +212,9 @@ contains
         v = t - 0.5_dp*cross3(w,t) + c*cross3(w,cross3(w,t))
     end function so3_left_jacobian_inverse_times
 
-    function rigid_from_exp_coords(exp_coords, status) result(tf)
-        real(dp), intent(in) :: exp_coords(:) !! 6-vector (rx,ry,rz,vx,vy,vz)
+    recursive function rigid_from_exp_coords(exp_coords, status) result(tf)
+        !! Exactly six finite exponential coordinates are required.
+        real(dp), intent(in) :: exp_coords(:) !! shape (6); coordinates (rx,ry,rz,vx,vy,vz)
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
         type(rotation_type) :: r
@@ -227,7 +231,7 @@ contains
         tf = rigid_from_components(t,r,status)
     end function rigid_from_exp_coords
 
-    pure function rigid_as_exp_coords(self) result(coords)
+    recursive pure function rigid_as_exp_coords(self) result(coords)
         class(rigid_transform_type), intent(in) :: self !! rigid transform
         real(dp) :: coords(6)
         if (.not. self%valid()) then
@@ -238,7 +242,7 @@ contains
         coords(4:6) = so3_left_jacobian_inverse_times(coords(1:3),self%t)
     end function rigid_as_exp_coords
 
-    pure function quat_product(a,b) result(q)
+    recursive pure function quat_product(a,b) result(q)
         real(dp), intent(in) :: a(4) !! left scalar-last quaternion
         real(dp), intent(in) :: b(4) !! right scalar-last quaternion
         real(dp) :: q(4)
@@ -246,7 +250,7 @@ contains
         q(4) = a(4)*b(4) - dot_product(a(1:3),b(1:3))
     end function quat_product
 
-    pure function rigid_as_dual_quat(self, scalar_first) result(dq)
+    recursive pure function rigid_as_dual_quat(self, scalar_first) result(dq)
         class(rigid_transform_type), intent(in) :: self !! rigid transform
         logical, intent(in), optional :: scalar_first !! true for (w,x,y,z) within each quaternion
         real(dp) :: dq(8), q(4), d(4)
@@ -266,8 +270,9 @@ contains
         end if
     end function rigid_as_dual_quat
 
-    function rigid_from_dual_quat(dual_quat, scalar_first, status) result(tf)
-        real(dp), intent(in) :: dual_quat(:) !! eight dual quaternion components
+    recursive function rigid_from_dual_quat(dual_quat, scalar_first, status) result(tf)
+        !! Exactly eight finite dual-quaternion components are required.
+        real(dp), intent(in) :: dual_quat(:) !! shape (8); real quaternion followed by dual quaternion
         logical, intent(in), optional :: scalar_first !! true for (w,x,y,z) within each quaternion
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
@@ -305,9 +310,10 @@ contains
         tf = rigid_from_components(t,r,status)
     end function rigid_from_dual_quat
 
-    pure function rigid_apply_vector(self, vector, inverse) result(v)
+    recursive pure function rigid_apply_vector(self, vector, inverse) result(v)
+        !! The input has three Cartesian components.
         class(rigid_transform_type), intent(in) :: self !! rigid transform
-        real(dp), intent(in) :: vector(:) !! Cartesian vector, length 3
+        real(dp), intent(in) :: vector(:) !! shape (3); Cartesian vector
         logical, intent(in), optional :: inverse !! use the inverse transform when true
         real(dp) :: v(3)
         logical :: backwards
@@ -323,9 +329,10 @@ contains
         end if
     end function rigid_apply_vector
 
-    pure function rigid_apply_points(self, points, inverse) result(v)
+    recursive pure function rigid_apply_points(self, points, inverse) result(v)
+        !! n=size(points,1)>=0; empty point clouds are allowed.
         class(rigid_transform_type), intent(in) :: self !! rigid transform
-        real(dp), intent(in) :: points(:,:) !! point cloud, shape (n,3)
+        real(dp), intent(in) :: points(:,:) !! shape (n,3); Cartesian point cloud
         logical, intent(in), optional :: inverse !! apply inverse transform when true
         real(dp), allocatable :: v(:,:)
         integer :: i
@@ -337,7 +344,7 @@ contains
         end do
     end function rigid_apply_points
 
-    pure function rigid_inverse(self) result(tf)
+    recursive pure function rigid_inverse(self) result(tf)
         class(rigid_transform_type), intent(in) :: self !! rigid transform
         type(rigid_transform_type) :: tf
         tf = invalid_rigid()
@@ -348,7 +355,7 @@ contains
         if (.not. tf%defined) tf = invalid_rigid()
     end function rigid_inverse
 
-    pure function rigid_compose(self, other) result(tf)
+    recursive pure function rigid_compose(self, other) result(tf)
         class(rigid_transform_type), intent(in) :: self !! transform applied second
         type(rigid_transform_type), intent(in) :: other !! transform applied first
         type(rigid_transform_type) :: tf
@@ -360,7 +367,7 @@ contains
         if (.not. tf%defined) tf = invalid_rigid()
     end function rigid_compose
 
-    function rigid_power(self, exponent, status) result(tf)
+    recursive function rigid_power(self, exponent, status) result(tf)
         class(rigid_transform_type), intent(in) :: self !! rigid transform
         real(dp), intent(in) :: exponent !! real exponent, may be fractional or negative
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -384,7 +391,7 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_power
 
-    pure logical function rigid_stack_valid(self) result(ok)
+    recursive pure logical function rigid_stack_valid(self) result(ok)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         integer :: i
         ok = .false.
@@ -396,13 +403,13 @@ contains
         ok = .true.
     end function rigid_stack_valid
 
-    pure integer function rigid_stack_size(self) result(n)
+    recursive pure integer function rigid_stack_size(self) result(n)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         n = 0
         if (allocated(self%values)) n = size(self%values)
     end function rigid_stack_size
 
-    pure function rigid_stack_at(self, i) result(tf)
+    recursive pure function rigid_stack_at(self, i) result(tf)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         integer, intent(in) :: i !! one-based index
         type(rigid_transform_type) :: tf
@@ -412,9 +419,10 @@ contains
         tf = self%values(i)
     end function rigid_stack_at
 
-    function rigid_stack_from_components(translations, rotations, status) result(stack)
-        real(dp), intent(in) :: translations(:,:) !! translations (n,3), n>=1
-        type(rotation_type), intent(in) :: rotations(:) !! rotations, length n or 1
+    recursive function rigid_stack_from_components(translations, rotations, status) result(stack)
+        !! nt=size(translations,1)>=1; nr=size(rotations)>=1; n=max(nt,nr). Each count must equal n or one.
+        real(dp), intent(in) :: translations(:,:) !! shape (nt,3); Cartesian translations
+        type(rotation_type), intent(in) :: rotations(:) !! shape (nr); rotations with size-one broadcasting
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_stack_type) :: stack
         integer :: i, n, nt, nr, it, ir
@@ -436,8 +444,9 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_stack_from_components
 
-    function rigid_stack_from_matrix(matrices, status) result(stack)
-        real(dp), intent(in) :: matrices(:,:,:) !! matrices with shape (n,4,4)
+    recursive function rigid_stack_from_matrix(matrices, status) result(stack)
+        !! n=size(matrices,1)>=1.
+        real(dp), intent(in) :: matrices(:,:,:) !! shape (n,4,4); homogeneous rigid transforms
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_stack_type) :: stack
         integer :: i, n
@@ -453,8 +462,9 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_stack_from_matrix
 
-    function rigid_stack_from_exp_coords(coords, status) result(stack)
-        real(dp), intent(in) :: coords(:,:) !! exponential coords, shape (n,6)
+    recursive function rigid_stack_from_exp_coords(coords, status) result(stack)
+        !! n=size(coords,1)>=1.
+        real(dp), intent(in) :: coords(:,:) !! shape (n,6); exponential coordinates
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_stack_type) :: stack
         integer :: i, n
@@ -470,8 +480,9 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_stack_from_exp_coords
 
-    function rigid_stack_from_dual_quat(dqs, scalar_first, status) result(stack)
-        real(dp), intent(in) :: dqs(:,:) !! dual quaternions, shape (n,8)
+    recursive function rigid_stack_from_dual_quat(dqs, scalar_first, status) result(stack)
+        !! n=size(dqs,1)>=1.
+        real(dp), intent(in) :: dqs(:,:) !! shape (n,8); dual-quaternion components
         logical, intent(in), optional :: scalar_first !! scalar-first order within both quaternions
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_stack_type) :: stack
@@ -488,7 +499,7 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_stack_from_dual_quat
 
-    pure function rigid_stack_as_matrix(self) result(matrices)
+    recursive pure function rigid_stack_as_matrix(self) result(matrices)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         real(dp), allocatable :: matrices(:,:,:)
         integer :: i
@@ -500,7 +511,7 @@ contains
         end do
     end function rigid_stack_as_matrix
 
-    pure function rigid_stack_as_exp_coords(self) result(coords)
+    recursive pure function rigid_stack_as_exp_coords(self) result(coords)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         real(dp), allocatable :: coords(:,:)
         integer :: i
@@ -512,7 +523,7 @@ contains
         end do
     end function rigid_stack_as_exp_coords
 
-    pure function rigid_stack_as_dual_quat(self, scalar_first) result(dqs)
+    recursive pure function rigid_stack_as_dual_quat(self, scalar_first) result(dqs)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         logical, intent(in), optional :: scalar_first !! quaternion component order
         real(dp), allocatable :: dqs(:,:)
@@ -525,7 +536,7 @@ contains
         end do
     end function rigid_stack_as_dual_quat
 
-    pure function rigid_stack_translation(self) result(translations)
+    recursive pure function rigid_stack_translation(self) result(translations)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         real(dp), allocatable :: translations(:,:)
         integer :: i
@@ -537,9 +548,10 @@ contains
         end do
     end function rigid_stack_translation
 
-    pure function rigid_stack_apply_vector(self, vector, inverse) result(out)
+    recursive pure function rigid_stack_apply_vector(self, vector, inverse) result(out)
+        !! A valid stack has n=self%size()>=1; the vector has three components.
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
-        real(dp), intent(in) :: vector(:) !! common Cartesian vector, length 3
+        real(dp), intent(in) :: vector(:) !! shape (3); common Cartesian vector
         logical, intent(in), optional :: inverse !! apply inverse transforms
         real(dp), allocatable :: out(:,:)
         integer :: i
@@ -551,9 +563,10 @@ contains
         end do
     end function rigid_stack_apply_vector
 
-    pure function rigid_stack_apply_points(self, points, inverse) result(out)
+    recursive pure function rigid_stack_apply_points(self, points, inverse) result(out)
+        !! n=self%size()>=1; m=size(points,1)>=1. Require m=n, m=1 or n=1.
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
-        real(dp), intent(in) :: points(:,:) !! Cartesian points, shape (m,3), m=n or 1, or n=1
+        real(dp), intent(in) :: points(:,:) !! shape (m,3); Cartesian points with size-one broadcasting
         logical, intent(in), optional :: inverse !! apply inverse transforms
         real(dp), allocatable :: out(:,:)
         integer :: i, n, m, k, ip
@@ -570,7 +583,7 @@ contains
         end do
     end function rigid_stack_apply_points
 
-    pure function rigid_stack_inverse(self) result(stack)
+    recursive pure function rigid_stack_inverse(self) result(stack)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         type(rigid_transform_stack_type) :: stack
         integer :: i
@@ -583,7 +596,7 @@ contains
         stack%defined = .true.
     end function rigid_stack_inverse
 
-    pure function rigid_stack_compose_stack(self, other) result(stack)
+    recursive pure function rigid_stack_compose_stack(self, other) result(stack)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack applied second
         type(rigid_transform_stack_type), intent(in) :: other !! transform stack applied first
         type(rigid_transform_stack_type) :: stack
@@ -603,7 +616,7 @@ contains
         stack%defined = .true.
     end function rigid_stack_compose_stack
 
-    pure function rigid_stack_compose_single(self, other) result(stack)
+    recursive pure function rigid_stack_compose_single(self, other) result(stack)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack applied second
         type(rigid_transform_type), intent(in) :: other !! transform applied first
         type(rigid_transform_stack_type) :: stack
@@ -617,7 +630,7 @@ contains
         stack%defined = .true.
     end function rigid_stack_compose_single
 
-    function rigid_stack_power(self, exponent, status) result(stack)
+    recursive function rigid_stack_power(self, exponent, status) result(stack)
         class(rigid_transform_stack_type), intent(in) :: self !! transform stack
         real(dp), intent(in) :: exponent !! real transform exponent
         integer, intent(out), optional :: status !! zero on success, one on invalid input
@@ -634,9 +647,10 @@ contains
         call set_status(status, spatial_rigid_success)
     end function rigid_stack_power
 
-    function rigid_stack_mean(self, weights, status) result(tf)
+    recursive function rigid_stack_mean(self, weights, status) result(tf)
+        !! n=self%size()>=1 for a valid stack; supplied weights have positive total.
         class(rigid_transform_stack_type), intent(in) :: self !! stack of transforms to average
-        real(dp), intent(in), optional :: weights(:) !! nonnegative weights, length n
+        real(dp), intent(in), optional :: weights(:) !! shape (n); finite nonnegative weights; default unit weights
         integer, intent(out), optional :: status !! zero on success, one on invalid input
         type(rigid_transform_type) :: tf
         type(rotation_type), allocatable :: rotations(:)

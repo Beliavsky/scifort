@@ -1,0 +1,919 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/spatial_rotation_bridge.f90",
+  "module": "scifort_spatial_rotation_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spatial_rotation",
+  "header_guard": "SCIFORT_GENERATED_SPATIAL_ROTATION_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "identity": {
+      "symbol": "scifort_spatial_rotation_identity",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_identity.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "from_quat": {
+      "symbol": "scifort_spatial_rotation_from_quat",
+      "dimensions": [
+        {
+          "name": "n_quat1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "quat": [
+          "n_quat1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_quat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "quat": "quaternion components",
+        "scalar_first": "w,x,y,z order when true; default false",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_scalar_first": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "scalar_first": "has_scalar_first"
+      },
+      "logical_inputs": {
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_rotvec": {
+      "symbol": "scifort_spatial_rotation_from_rotvec",
+      "dimensions": [
+        {
+          "name": "n_rotvec1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rotvec": [
+          "n_rotvec1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_rotvec.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "rotvec": "axis multiplied by angle",
+        "degrees": "interpret angle in degrees; default radians",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "from_matrix": {
+      "symbol": "scifort_spatial_rotation_from_matrix",
+      "dimensions": [
+        {
+          "name": "n_matrix1",
+          "minimum": 0
+        },
+        {
+          "name": "n_matrix2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "matrix": [
+          "n_matrix1",
+          "n_matrix2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "matrix": "active rotation matrix",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "from_euler": {
+      "symbol": "scifort_spatial_rotation_from_euler",
+      "dimensions": [
+        {
+          "name": "n_angles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "angles": [
+          "n_angles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_euler.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "seq": "1-3 lowercase extrinsic or uppercase intrinsic axes",
+        "angles": "one angle for each axis in seq",
+        "degrees": "angles in degrees when true; default false",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "seq": {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "xy": 3,
+          "xz": 4,
+          "yx": 5,
+          "yz": 6,
+          "zx": 7,
+          "zy": 8,
+          "xyx": 9,
+          "xyz": 10,
+          "xzx": 11,
+          "xzy": 12,
+          "yxy": 13,
+          "yxz": 14,
+          "yzx": 15,
+          "yzy": 16,
+          "zxy": 17,
+          "zxz": 18,
+          "zyx": 19,
+          "zyz": 20,
+          "X": 21,
+          "Y": 22,
+          "Z": 23,
+          "XY": 24,
+          "XZ": 25,
+          "YX": 26,
+          "YZ": 27,
+          "ZX": 28,
+          "ZY": 29,
+          "XYX": 30,
+          "XYZ": 31,
+          "XZX": 32,
+          "XZY": 33,
+          "YXY": 34,
+          "YXZ": 35,
+          "YZX": 36,
+          "YZY": 37,
+          "ZXY": 38,
+          "ZXZ": 39,
+          "ZYX": 40,
+          "ZYZ": 41
+        }
+      }
+    },
+    "from_mrp": {
+      "symbol": "scifort_spatial_rotation_from_mrp",
+      "dimensions": [
+        {
+          "name": "n_mrp1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mrp": [
+          "n_mrp1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_mrp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "mrp": "modified Rodrigues parameters",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "slerp": {
+      "symbol": "scifort_spatial_rotation_slerp",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_slerp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "start": "starting 3D rotation",
+        "finish": "ending 3D rotation",
+        "fraction": "interpolation fraction; extrapolation permitted",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "start": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "finish": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "from_davenport_axis": {
+      "symbol": "scifort_spatial_rotation_from_davenport_axis",
+      "dimensions": [
+        {
+          "name": "n_axis1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axis": [
+          "n_axis1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_davenport_axis.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "axis": "Cartesian axis",
+        "order": "'e'/'extrinsic' or 'i'/'intrinsic'",
+        "angle": "one rotation angle",
+        "degrees": "true for degrees",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      }
+    },
+    "from_davenport_axes": {
+      "symbol": "scifort_spatial_rotation_from_davenport_axes",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes2",
+          "minimum": 0
+        },
+        {
+          "name": "n_angles1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "angles": [
+          "n_angles1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_from_davenport_axes.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "axes": "ordered Cartesian axes",
+        "order": "'e'/'extrinsic' or 'i'/'intrinsic'",
+        "angles": "one angle per input axis",
+        "degrees": "input angles in degrees, default false",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "destination": "distinct live destination handle; replaced only after success",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      }
+    },
+    "valid": {
+      "symbol": "scifort_spatial_rotation_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_valid.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation to check",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "as_quat": {
+      "symbol": "scifort_spatial_rotation_as_quat",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_as_quat.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input rotation",
+        "canonical": "choose deterministic q/-q sign; default false",
+        "scalar_first": "put scalar component first; default false",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_canonical": "zero absent; one present",
+        "has_scalar_first": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "canonical": "has_canonical",
+        "scalar_first": "has_scalar_first"
+      },
+      "logical_inputs": {
+        "canonical": {
+          "false": 0,
+          "true": 1
+        },
+        "scalar_first": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "as_matrix": {
+      "symbol": "scifort_spatial_rotation_as_matrix",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_as_matrix.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input rotation",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "as_rotvec": {
+      "symbol": "scifort_spatial_rotation_as_rotvec",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_as_rotvec.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input rotation",
+        "degrees": "return degrees, default radians",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "as_euler": {
+      "symbol": "scifort_spatial_rotation_as_euler",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_as_euler.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation to represent",
+        "seq": "three axes; uppercase intrinsic, lowercase extrinsic",
+        "degrees": "output degrees when true; default radians",
+        "gimbal_lock": "true when first and third angles are not unique",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "required_optional_outputs": [
+        "gimbal_lock"
+      ],
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "gimbal_lock": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "seq": {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "xy": 3,
+          "xz": 4,
+          "yx": 5,
+          "yz": 6,
+          "zx": 7,
+          "zy": 8,
+          "xyx": 9,
+          "xyz": 10,
+          "xzx": 11,
+          "xzy": 12,
+          "yxy": 13,
+          "yxz": 14,
+          "yzx": 15,
+          "yzy": 16,
+          "zxy": 17,
+          "zxz": 18,
+          "zyx": 19,
+          "zyz": 20,
+          "X": 21,
+          "Y": 22,
+          "Z": 23,
+          "XY": 24,
+          "XZ": 25,
+          "YX": 26,
+          "YZ": 27,
+          "ZX": 28,
+          "ZY": 29,
+          "XYX": 30,
+          "XYZ": 31,
+          "XZX": 32,
+          "XZY": 33,
+          "YXY": 34,
+          "YXZ": 35,
+          "YZX": 36,
+          "YZY": 37,
+          "ZXY": 38,
+          "ZXZ": 39,
+          "ZYX": 40,
+          "ZYZ": 41
+        }
+      }
+    },
+    "as_mrp": {
+      "symbol": "scifort_spatial_rotation_as_mrp",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_as_mrp.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation to represent",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "as_davenport": {
+      "symbol": "scifort_spatial_rotation_as_davenport",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_axes2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1",
+          "n_axes2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_as_davenport.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation to decompose",
+        "axes": "Cartesian axes in sequence order",
+        "order": "'e'/'extrinsic' or 'i'/'intrinsic'",
+        "degrees": "output degrees, default radians",
+        "gimbal_lock": "true for degenerate decomposition",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "values": "native method result",
+        "has_degrees": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "degrees": "has_degrees"
+      },
+      "required_optional_outputs": [
+        "gimbal_lock"
+      ],
+      "logical_inputs": {
+        "degrees": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "logical_outputs": {
+        "gimbal_lock": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "e": 0,
+          "extrinsic": 1,
+          "i": 2,
+          "intrinsic": 3
+        }
+      }
+    },
+    "apply": {
+      "symbol": "scifort_spatial_rotation_apply",
+      "dimensions": [
+        {
+          "name": "n_vector1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "vector": [
+          "n_vector1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_apply.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "active 3D rotation",
+        "vector": "Cartesian vector",
+        "inverse": "apply inverse rotation; default false",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9",
+        "has_inverse": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      },
+      "optional_scalars": {
+        "inverse": "has_inverse"
+      },
+      "logical_inputs": {
+        "inverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "inverse": {
+      "symbol": "scifort_spatial_rotation_inverse",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_inverse.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input rotation",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "compose": {
+      "symbol": "scifort_spatial_rotation_compose",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_compose.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "rotation applied second",
+        "other": "rotation applied first",
+        "destination": "distinct live destination handle; replaced only after success",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "other": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        },
+        "destination": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    },
+    "magnitude": {
+      "symbol": "scifort_spatial_rotation_magnitude",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Forward native rotation_magnitude.",
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "argument_docs": {
+        "self": "input rotation",
+        "values": "native method result",
+        "status": "zero success; native/validity failure 1; allocation 8; invalid transport/capacity 9"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "self": {
+          "type": "spatial_rotation",
+          "release_symbol": "scifort_spatial_rotation_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_quat1": "explicit buffer extent",
+    "n_rotvec1": "explicit buffer extent",
+    "n_matrix1": "explicit buffer extent",
+    "n_matrix2": "explicit buffer extent",
+    "n_angles1": "explicit buffer extent",
+    "n_mrp1": "explicit buffer extent",
+    "n_axis1": "explicit buffer extent",
+    "n_axes1": "explicit buffer extent",
+    "n_axes2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent",
+    "n_vector1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spatial_rotation_generated.f90",
+    "header": "include/scifort_generated_spatial_rotation.h",
+    "coverage": "bindings/cabi_config/spatial_rotation_coverage.json",
+    "shape_documentation": "docs/spatial_rotation_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/spatial_transform_ownership.json"
+  ]
+}
