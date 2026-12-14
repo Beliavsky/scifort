@@ -1,0 +1,389 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_tracea",
+        "tracea",
+        "has_tol",
+        "tol",
+        "scaling_steps",
+        "products",
+        "used_y1",
+        "used_y2",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [
+        "scaling_steps",
+        "products"
+      ],
+      "optional_scalars": {
+        "t": "has_t",
+        "tol": "has_tol",
+        "tracea": "has_tracea"
+      },
+      "procedure": "expm_matrix",
+      "required_optional_outputs": [
+        "scaling_steps",
+        "products"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_expm_actions_expm_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_tracea",
+        "tracea",
+        "has_tol",
+        "tol",
+        "scaling_steps",
+        "products",
+        "used_y1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [
+        "scaling_steps",
+        "products"
+      ],
+      "optional_scalars": {
+        "t": "has_t",
+        "tol": "has_tol",
+        "tracea": "has_tracea"
+      },
+      "procedure": "expm_vector",
+      "required_optional_outputs": [
+        "scaling_steps",
+        "products"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_expm_actions_expm_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "start",
+        "stop",
+        "num",
+        "y",
+        "info",
+        "has_endpoint",
+        "endpoint",
+        "has_tracea",
+        "tracea",
+        "has_tol",
+        "tol",
+        "products",
+        "used_y1",
+        "used_y2",
+        "used_y3",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_y1",
+        "n_y2",
+        "n_y3"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_y1": 0,
+        "n_y2": 0,
+        "n_y3": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [
+        "products"
+      ],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "tol": "has_tol",
+        "tracea": "has_tracea"
+      },
+      "procedure": "interval_matrix",
+      "required_optional_outputs": [
+        "products"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          },
+          "n_y3": {
+            "argument": "y",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_y1": 0,
+          "n_y2": 0,
+          "n_y3": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2",
+          "n_y3"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_expm_actions_interval_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "start",
+        "stop",
+        "num",
+        "y",
+        "info",
+        "has_endpoint",
+        "endpoint",
+        "has_tracea",
+        "tracea",
+        "has_tol",
+        "tol",
+        "products",
+        "used_y1",
+        "used_y2",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [
+        "products"
+      ],
+      "optional_scalars": {
+        "endpoint": "has_endpoint",
+        "tol": "has_tol",
+        "tracea": "has_tracea"
+      },
+      "procedure": "interval_vector",
+      "required_optional_outputs": [
+        "products"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_expm_actions_interval_vector"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/sparse_real_expm_actions_bridge.f90",
+  "source_sha256": "05d47e54334d0d67843cbae845b00f18d4a7ec6376ac9c2060379a2fd442753d"
+}

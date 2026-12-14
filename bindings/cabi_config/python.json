@@ -40885,6 +40885,67 @@
           "n_v01": 0
         }
       }
+    },
+    "sparse_real_expm_actions": {
+      "manifests": [
+        "bindings/cabi_config/sparse_real_expm_actions.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "expm_vector": {
+          "n_y1": 0
+        },
+        "expm_matrix": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "interval_vector": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "interval_matrix": {
+          "n_y1": 0,
+          "n_y2": 0,
+          "n_y3": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_real_funm": {
+      "manifests": [
+        "bindings/cabi_config/sparse_real_funm.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "funm_csr": {
+          "n_y1": 0
+        },
+        "funm_operator": {
+          "n_y1": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_real_norm_estimator": {
+      "manifests": [
+        "bindings/cabi_config/sparse_real_norm_estimator.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "onenormest": {
+          "n_v1": 0,
+          "n_w1": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_real_exponential": {
+      "manifests": [
+        "bindings/cabi_config/sparse_real_exponential.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {}
     }
   },
   "reduction_facades": {

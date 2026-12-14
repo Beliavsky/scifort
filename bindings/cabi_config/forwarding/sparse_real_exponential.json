@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg.f90",
+  "native_module": "scifort_sparse_linalg",
+  "module": "scifort_sparse_real_exponential_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "expm",
+      "target": "expm",
+      "description": "Apply native expm with caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Square one-based real CSR operator.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "drop_tol": "Absolute sparsification cutoff, default 0.",
+        "block_size": "Identity columns per action call, default 8.",
+        "tol": "Relative exponential-action tolerance.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_real_exponential_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

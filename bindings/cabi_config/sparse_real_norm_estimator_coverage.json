@@ -1,0 +1,78 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "has_t",
+        "t",
+        "has_itmax",
+        "itmax",
+        "v",
+        "w",
+        "info",
+        "used_v1",
+        "used_w1",
+        "native_info",
+        "values_out"
+      ],
+      "dimension_order": [
+        "n_v1",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_v1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "itmax": "has_itmax",
+        "t": "has_t"
+      },
+      "procedure": "onenormest",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_v1": {
+            "argument": "v",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_v1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "v": [
+          "n_v1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_norm_estimator_onenormest"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/sparse_real_norm_estimator_bridge.f90",
+  "source_sha256": "a14751ebadb013b1f3b1f88e57a1a5e7d7aff808782a0e511cf97e95489b22c0"
+}

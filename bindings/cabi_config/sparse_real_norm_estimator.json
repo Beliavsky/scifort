@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_real_norm_estimator_bridge.f90",
+  "module": "scifort_sparse_real_norm_estimator_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_real_norm_estimator",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_REAL_NORM_ESTIMATOR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "onenormest": {
+      "symbol": "scifort_sparse_real_norm_estimator_onenormest",
+      "dimensions": [
+        {
+          "name": "n_v1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "n_v1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native onenormest with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square, real, canonical one-based CSR matrix.",
+        "t": "Number of probe vectors, default 2, >= 1.",
+        "itmax": "Sign/adjoint iterations, default 5, >= 1.",
+        "v": "Witness with ||v||_1=1.",
+        "used_v1": "required native output extent",
+        "w": "A*v; ||w||_1=estimate.",
+        "used_w1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "has_t": "zero absent; one present",
+        "has_itmax": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "itmax": "has_itmax"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_v1": "explicit buffer extent",
+    "n_w1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_real_norm_estimator_generated.f90",
+    "header": "include/scifort_generated_sparse_real_norm_estimator.h",
+    "coverage": "bindings/cabi_config/sparse_real_norm_estimator_coverage.json",
+    "shape_documentation": "docs/sparse_real_norm_estimator_shapes.md"
+  }
+}

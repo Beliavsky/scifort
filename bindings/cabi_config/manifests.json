@@ -782,5 +782,9 @@
   "sparse_complex_shift.json",
   "sparse_complex_expm.json",
   "sparse_complex_funm.json",
-  "sparse_complex_eigen_operator.json"
+  "sparse_complex_eigen_operator.json",
+  "sparse_real_expm_actions.json",
+  "sparse_real_funm.json",
+  "sparse_real_norm_estimator.json",
+  "sparse_real_exponential.json"
 ]

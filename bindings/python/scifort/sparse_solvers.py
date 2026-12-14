@@ -366,17 +366,11 @@ class SparseSolvers:
         from .sparse_complex_actions import ComplexSparseActions
         return ComplexSparseActions(self._groups).eigen_operator(n, k, matvec, **options)
 
-    def expm_multiply(self, a, b, **options):
-        from .sparse_complex_actions import ComplexSparseActions
-        return ComplexSparseActions(self._groups).expm_multiply(a, b, **options)
 
     def expm_multiply_operator(self, n, b, matvec, norm_bound, **options):
         from .sparse_complex_actions import ComplexSparseActions
         return ComplexSparseActions(self._groups).expm_multiply_operator(n, b, matvec, norm_bound, **options)
 
-    def funm_multiply(self, a, b, f, **options):
-        from .sparse_complex_actions import ComplexSparseActions
-        return ComplexSparseActions(self._groups).funm_multiply(a, b, f, **options)
 
     def funm_multiply_operator(self, n, b, matvec, f, **options):
         from .sparse_complex_actions import ComplexSparseActions
@@ -387,3 +381,29 @@ class SparseSolvers:
         from .sparse import Sparse
         return Sparse(self._groups)._owned('inv_'+a._label, a._label,
             a._handle, group='sparse_matrix_functions', **options)
+
+    def expm_multiply(self, a, b, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_actions import ComplexSparseActions
+            return ComplexSparseActions(self._groups).expm_multiply(a, b, **options)
+        from .sparse_real_actions import RealSparseActions
+        return RealSparseActions(self._groups).expm_multiply(a, b, **options)
+
+    def funm_multiply(self, a, b, f, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_actions import ComplexSparseActions
+            return ComplexSparseActions(self._groups).funm_multiply(a, b, f, **options)
+        from .sparse_real_actions import RealSparseActions
+        return RealSparseActions(self._groups).funm_multiply(a, b, f, **options)
+
+    def funm_multiply_real_operator(self, n, b, matvec, f, **options):
+        from .sparse_real_actions import RealSparseActions
+        return RealSparseActions(self._groups).funm_multiply_operator(n, b, matvec, f, **options)
+
+    def onenormest(self, a, **options):
+        from .sparse_real_actions import RealSparseActions
+        return RealSparseActions(self._groups).onenormest(a, **options)
+
+    def expm(self, a, **options):
+        from .sparse_real_actions import RealSparseActions
+        return RealSparseActions(self._groups).expm(a, **options)

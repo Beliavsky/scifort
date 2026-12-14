@@ -1,0 +1,263 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir2nr2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "funm_csr",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_funm_funm_csr"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "b",
+        "matvec",
+        "matvec_context",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir2nr2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "matvec": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "funm_operator",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_real_funm_funm_operator"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/sparse_real_funm_bridge.f90",
+  "source_sha256": "1d95ba72fdbab528100a8ef0605c6281e9fdf5f7cc6ba8451249af9b6f29d912"
+}

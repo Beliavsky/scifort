@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7046 |
+| exports | 7054 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5592 |
+| array_adapters | 5600 |
 | elementwise | 1192 |
-| python | 6784 |
+| python | 6792 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -6354,6 +6354,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | recycle_destroy |  |  | scifort_sparse_recycle_destroy |  | sparse_ownership.recycle_destroy |
 | scifort_sparse_ownership | shift_complex_create |  |  | scifort_sparse_shift_complex_create |  | sparse_ownership.shift_complex_create |
 | scifort_sparse_ownership | shift_complex_destroy |  |  | scifort_sparse_shift_complex_destroy |  | sparse_ownership.shift_complex_destroy |
+| scifort_sparse_real_expm_actions_bridge | expm_matrix |  |  | scifort_sparse_real_expm_actions_expm_matrix |  | sparse_real_expm_actions.expm_matrix |
+| scifort_sparse_real_expm_actions_bridge | expm_vector |  |  | scifort_sparse_real_expm_actions_expm_vector |  | sparse_real_expm_actions.expm_vector |
+| scifort_sparse_real_expm_actions_bridge | interval_matrix |  |  | scifort_sparse_real_expm_actions_interval_matrix |  | sparse_real_expm_actions.interval_matrix |
+| scifort_sparse_real_expm_actions_bridge | interval_vector |  |  | scifort_sparse_real_expm_actions_interval_vector |  | sparse_real_expm_actions.interval_vector |
+| scifort_sparse_real_exponential_bridge | expm |  |  | scifort_sparse_real_exponential_expm |  | sparse_real_exponential.expm |
+| scifort_sparse_real_funm_bridge | funm_csr |  |  | scifort_sparse_real_funm_funm_csr |  | sparse_real_funm.funm_csr |
+| scifort_sparse_real_funm_bridge | funm_operator |  |  | scifort_sparse_real_funm_funm_operator |  | sparse_real_funm.funm_operator |
+| scifort_sparse_real_norm_estimator_bridge | onenormest |  |  | scifort_sparse_real_norm_estimator_onenormest |  | sparse_real_norm_estimator.onenormest |
 | scifort_sparse_recycle_state_bridge | recycle_allocated |  |  | scifort_sparse_recycle_allocated |  | sparse_recycle_state.recycle_allocated |
 | scifort_sparse_recycle_state_bridge | recycle_clear |  |  | scifort_sparse_recycle_clear |  | sparse_recycle_state.recycle_clear |
 | scifort_sparse_recycle_state_bridge | recycle_from_vectors |  |  | scifort_sparse_recycle_from_vectors |  | sparse_recycle_state.recycle_from_vectors |

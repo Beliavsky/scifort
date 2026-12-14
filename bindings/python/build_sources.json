@@ -549,6 +549,10 @@
     "sparse_matrix_functions",
     "sparse_norms",
     "sparse_ownership",
+    "sparse_real_expm_actions",
+    "sparse_real_exponential",
+    "sparse_real_funm",
+    "sparse_real_norm_estimator",
     "sparse_recycle_state",
     "sparse_recycled",
     "sparse_spectral",
@@ -5259,6 +5263,43 @@
     ],
     "src/c_api/generated/sparse_ownership_generated.f90": [
       "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_real_expm_actions_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg.f90"
+    ],
+    "src/c_api/generated/sparse_real_expm_actions_generated.f90": [
+      "src/c_api/generated/sparse_real_expm_actions_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_real_exponential_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_linalg.f90"
+    ],
+    "src/c_api/generated/sparse_real_exponential_generated.f90": [
+      "src/c_api/generated/sparse_real_exponential_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_real_funm_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg.f90"
+    ],
+    "src/c_api/generated/sparse_real_funm_generated.f90": [
+      "src/c_api/generated/sparse_real_funm_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_real_norm_estimator_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg.f90"
+    ],
+    "src/c_api/generated/sparse_real_norm_estimator_generated.f90": [
+      "src/c_api/generated/sparse_real_norm_estimator_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/sparse_recycle_state_bridge.f90": [
@@ -10470,6 +10511,10 @@
     "scifort_c_api_generated_sparse_matrix_functions": "src/c_api/generated/sparse_matrix_functions_generated.f90",
     "scifort_c_api_generated_sparse_norms": "src/c_api/generated/sparse_norms_generated.f90",
     "scifort_c_api_generated_sparse_ownership": "src/c_api/generated/sparse_ownership_generated.f90",
+    "scifort_c_api_generated_sparse_real_expm_actions": "src/c_api/generated/sparse_real_expm_actions_generated.f90",
+    "scifort_c_api_generated_sparse_real_exponential": "src/c_api/generated/sparse_real_exponential_generated.f90",
+    "scifort_c_api_generated_sparse_real_funm": "src/c_api/generated/sparse_real_funm_generated.f90",
+    "scifort_c_api_generated_sparse_real_norm_estimator": "src/c_api/generated/sparse_real_norm_estimator_generated.f90",
     "scifort_c_api_generated_sparse_recycle_state": "src/c_api/generated/sparse_recycle_state_generated.f90",
     "scifort_c_api_generated_sparse_recycled": "src/c_api/generated/sparse_recycled_generated.f90",
     "scifort_c_api_generated_sparse_spectral": "src/c_api/generated/sparse_spectral_generated.f90",
@@ -11354,6 +11399,10 @@
     "scifort_sparse_matrix_functions_bridge": "src/c_api/generated/sparse_matrix_functions_bridge.f90",
     "scifort_sparse_norms_bridge": "src/c_api/generated/sparse_norms_bridge.f90",
     "scifort_sparse_ownership": "src/c_api/generated/sparse_ownership.f90",
+    "scifort_sparse_real_expm_actions_bridge": "src/c_api/generated/sparse_real_expm_actions_bridge.f90",
+    "scifort_sparse_real_exponential_bridge": "src/c_api/generated/sparse_real_exponential_bridge.f90",
+    "scifort_sparse_real_funm_bridge": "src/c_api/generated/sparse_real_funm_bridge.f90",
+    "scifort_sparse_real_norm_estimator_bridge": "src/c_api/generated/sparse_real_norm_estimator_bridge.f90",
     "scifort_sparse_recycle_state_bridge": "src/c_api/generated/sparse_recycle_state_bridge.f90",
     "scifort_sparse_recycled_bridge": "src/c_api/generated/sparse_recycled_bridge.f90",
     "scifort_sparse_solver_state": "src/c_api/sparse_solver_state.f90",
@@ -12588,6 +12637,14 @@
     "src/c_api/generated/sparse_norms_generated.f90": "e1db219e7e4b5dbbf9bc3ab6f1ea1df7637a2877b557ae34bdc6b4f223571f0d",
     "src/c_api/generated/sparse_ownership.f90": "c118425df7a769fef6217661f5c0919b1cd59559ec263b7ef70978cd93f42a20",
     "src/c_api/generated/sparse_ownership_generated.f90": "975a839bfdbd8129a6bc6f43a2a82407c88714cadfa4f63e17423571e2931fd9",
+    "src/c_api/generated/sparse_real_expm_actions_bridge.f90": "05d47e54334d0d67843cbae845b00f18d4a7ec6376ac9c2060379a2fd442753d",
+    "src/c_api/generated/sparse_real_expm_actions_generated.f90": "e80fa2aa4895bbc4157f7a5721d156cf9bddaa7368fe852fa7810fc3396b93fa",
+    "src/c_api/generated/sparse_real_exponential_bridge.f90": "a14e186c258d7eb38eca1dd10ef72463a4e609af00c994de39f4f69481da6465",
+    "src/c_api/generated/sparse_real_exponential_generated.f90": "58e907733c74f75c033a530af44f46e86e5f483cba24ae91bddf6bd0822bcdb9",
+    "src/c_api/generated/sparse_real_funm_bridge.f90": "1d95ba72fdbab528100a8ef0605c6281e9fdf5f7cc6ba8451249af9b6f29d912",
+    "src/c_api/generated/sparse_real_funm_generated.f90": "fcbd97b3ab5de28f323ae686f701235725d8bcc9d7fe86aa6d5f453f41d44068",
+    "src/c_api/generated/sparse_real_norm_estimator_bridge.f90": "a14751ebadb013b1f3b1f88e57a1a5e7d7aff808782a0e511cf97e95489b22c0",
+    "src/c_api/generated/sparse_real_norm_estimator_generated.f90": "861eb3bf339f89f553dcc9c1f7bd37d14321f9ef9a47cab0754485acfee9ddbd",
     "src/c_api/generated/sparse_recycle_state_bridge.f90": "541e7a3dde1056a2f85e865a631770b253f7f8b18fdd751145da87f1ba650ca4",
     "src/c_api/generated/sparse_recycle_state_generated.f90": "bdfffd347b0724adc718a83b88732393cd9c67ef4040562da053f88cde46d21d",
     "src/c_api/generated/sparse_recycled_bridge.f90": "eca60b2343492bf2d3f073c86a7c2fe4e0b44b25528837867adb201428a2ff5e",
@@ -13119,7 +13176,7 @@
     "src/sparse_csgraph.f90": "5bb36ddde9bcf7955a96ede5188b841903689bded2a823a715e25f72639f91d2",
     "src/sparse_dok_lil.f90": "958e6d71d56114ef4424127e6b0297c9be4ccc7a6f09f40f478f1a67ba8560f5",
     "src/sparse_laplacian_nd.f90": "7d09138fea42031fca142c9d69ebd4d7cf6f6f682000cec2b49da0cbd00928c0",
-    "src/sparse_linalg.f90": "70553787003fba183dda5d38b21014bcbef044ee2bfe5cb412be1b6b8c710f43",
+    "src/sparse_linalg.f90": "75470a6e3912f386579c7b1281a9a652b331683be4aed4fd4d8ccf0c820148b8",
     "src/sparse_linalg_complex.f90": "c330ae62aed6941dac2c51a97499318dbec9df159151d2f493a7401364aed84e",
     "src/sparse_linalg_complex_direct.f90": "ec41e22ce9a81616b96ed7bfc5e178e74779217859c67163e1c07027668d365e",
     "src/sparse_linalg_complex_eigen.f90": "6a5719485c46103c2bf952f136419d1e7728a9033b231d7b4f0dcddc1b71c323",
@@ -15090,6 +15147,14 @@
     "src/c_api/generated/sparse_norms_bridge.f90",
     "src/c_api/generated/sparse_norms_generated.f90",
     "src/c_api/generated/sparse_ownership_generated.f90",
+    "src/c_api/generated/sparse_real_expm_actions_bridge.f90",
+    "src/c_api/generated/sparse_real_expm_actions_generated.f90",
+    "src/c_api/generated/sparse_real_exponential_bridge.f90",
+    "src/c_api/generated/sparse_real_exponential_generated.f90",
+    "src/c_api/generated/sparse_real_funm_bridge.f90",
+    "src/c_api/generated/sparse_real_funm_generated.f90",
+    "src/c_api/generated/sparse_real_norm_estimator_bridge.f90",
+    "src/c_api/generated/sparse_real_norm_estimator_generated.f90",
     "src/c_api/generated/sparse_recycle_state_bridge.f90",
     "src/c_api/generated/sparse_recycle_state_generated.f90",
     "src/c_api/generated/sparse_recycled_bridge.f90",

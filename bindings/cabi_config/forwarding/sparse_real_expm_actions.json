@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg.f90",
+  "native_module": "scifort_sparse_linalg",
+  "module": "scifort_sparse_real_expm_actions_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "expm_vector",
+      "target": "expm_multiply",
+      "description": "Apply native expm_multiply with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square, real, canonical CSR matrix.",
+        "b": "Finite input vector of length n.",
+        "y": "exp(t*A)*b, length n.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Scalar time, default 1.",
+        "tracea": "Optional exact or approximate trace.",
+        "tol": "Relative Taylor-tail target.",
+        "scaling_steps": "Number of scaling substeps.",
+        "products": "Number of sparse products.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_multiply_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "expm_matrix",
+      "target": "expm_multiply",
+      "description": "Apply native expm_multiply with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square, real, canonical CSR matrix.",
+        "b": "Finite RHS block, shape (n,nrhs).",
+        "y": "exp(t*A)*b, shape (n,nrhs).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Scalar time, default 1.",
+        "tracea": "Trace for shifting, default exact trace.",
+        "tol": "Relative Taylor-tail target, default 4e-15.",
+        "scaling_steps": "Number of scaling substeps.",
+        "products": "Number of CSR times dense-block products.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_multiply_matrix",
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "interval_vector",
+      "target": "expm_multiply_interval",
+      "description": "Apply native expm_multiply_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square real CSR coefficient matrix.",
+        "b": "RHS vector of length n.",
+        "start": "First requested time.",
+        "stop": "Last requested bound.",
+        "num": "Requested number of output times.",
+        "y": "Shape (n,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop, default true.",
+        "tracea": "Optional trace for scalar shifting.",
+        "tol": "Relative Taylor-tail target.",
+        "products": "Total sparse products.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_multiply_interval_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "interval_matrix",
+      "target": "expm_multiply_interval",
+      "description": "Apply native expm_multiply_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2",
+          "n_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square real CSR coefficient matrix.",
+        "b": "RHS block (n,nrhs).",
+        "start": "First time in the grid.",
+        "stop": "Last bound of the grid.",
+        "num": "Number of grid samples, at least one.",
+        "y": "Shape (n,nrhs,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "used_y3": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop in the grid, default true.",
+        "tracea": "Optional trace for scalar shifting.",
+        "tol": "Relative Taylor-tail target.",
+        "products": "Total CSR times block products.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_multiply_interval_matrix",
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2",
+            "used_y3"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_real_expm_actions_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

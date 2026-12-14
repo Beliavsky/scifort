@@ -7,6 +7,15 @@ or changing their numerical recurrences. Existing notices remain applicable.
 NumPy/SciPy provide development-time references; their implementations are not
 copied and no runtime dependency is added.
 
+## Real sparse action foreign interfaces (2026-12-14)
+
+The eight forwarding/C policies, Python action/norm facade and foreign-interface
+tests are original MIT integration code. They call existing native exponential,
+Krylov and norm-estimation algorithms without importing an implementation or
+changing numerical recurrences. Existing notices remain applicable. NumPy/SciPy
+provide development-time references; their implementation code is not copied.
+No runtime dependency is added.
+
 ## Native target and callback-status forwarding (2026-12-14)
 
 The scalar target-argument review, synchronous callback forwarding extension

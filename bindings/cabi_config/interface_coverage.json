@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5592,
+    "array_adapters": 5600,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7046,
-    "python": 6784,
+    "exports": 7054,
+    "python": 6792,
     "scalar": 1192
   },
   "procedures": [
@@ -42409,6 +42409,54 @@
       "module": "scifort_sparse_ownership",
       "procedure": "shift_complex_destroy",
       "python": "sparse_ownership.shift_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_expm_actions_expm_matrix",
+      "module": "scifort_sparse_real_expm_actions_bridge",
+      "procedure": "expm_matrix",
+      "python": "sparse_real_expm_actions.expm_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_expm_actions_expm_vector",
+      "module": "scifort_sparse_real_expm_actions_bridge",
+      "procedure": "expm_vector",
+      "python": "sparse_real_expm_actions.expm_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_expm_actions_interval_matrix",
+      "module": "scifort_sparse_real_expm_actions_bridge",
+      "procedure": "interval_matrix",
+      "python": "sparse_real_expm_actions.interval_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_expm_actions_interval_vector",
+      "module": "scifort_sparse_real_expm_actions_bridge",
+      "procedure": "interval_vector",
+      "python": "sparse_real_expm_actions.interval_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_exponential_expm",
+      "module": "scifort_sparse_real_exponential_bridge",
+      "procedure": "expm",
+      "python": "sparse_real_exponential.expm"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_funm_funm_csr",
+      "module": "scifort_sparse_real_funm_bridge",
+      "procedure": "funm_csr",
+      "python": "sparse_real_funm.funm_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_funm_funm_operator",
+      "module": "scifort_sparse_real_funm_bridge",
+      "procedure": "funm_operator",
+      "python": "sparse_real_funm.funm_operator"
+    },
+    {
+      "array_adapter": "scifort_sparse_real_norm_estimator_onenormest",
+      "module": "scifort_sparse_real_norm_estimator_bridge",
+      "procedure": "onenormest",
+      "python": "sparse_real_norm_estimator.onenormest"
     },
     {
       "array_adapter": "scifort_sparse_recycle_allocated",

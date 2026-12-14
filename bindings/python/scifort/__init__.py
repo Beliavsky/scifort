@@ -85,6 +85,7 @@ from .sparse_solvers import (SOLVER_GROUPS, SparseSolvers, SparseFactor, SparseR
                              SparseEigenResult, SparseSVDResult)
 from .sparse_complex_solvers import COMPLEX_SOLVER_GROUPS, ComplexSparseFactor
 from .sparse_complex_actions import ACTION_GROUPS, ComplexShiftCache, SparseActionResult
+from .sparse_real_actions import REAL_ACTION_GROUPS, RealSparseActionResult, SparseNormEstimate
 
 
 class Scifort(API):
@@ -102,7 +103,7 @@ class Scifort(API):
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
         self.interpolate = Interpolation({name:getattr(self,name) for name in INTERPOLATE_GROUPS})
         self.sparse = Sparse({name:getattr(self,name) for name in
-                             SPARSE_GROUPS+COO_GROUPS+STORAGE_GROUPS+GRAPH_GROUPS+SOLVER_GROUPS+COMPLEX_SOLVER_GROUPS+ACTION_GROUPS})
+                             SPARSE_GROUPS+COO_GROUPS+STORAGE_GROUPS+GRAPH_GROUPS+SOLVER_GROUPS+COMPLEX_SOLVER_GROUPS+ACTION_GROUPS+REAL_ACTION_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
                                {name: getattr(self, name) for name in
                                 SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS+OBJECT_GROUPS})
@@ -211,4 +212,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'EditableSparseMatrix', 'GridLaplacian', 'Graphs', 'Graph', 'BipartiteGraph',
            'SparseSolvers', 'SparseFactor', 'SparseRecycle', 'SparseSolveResult',
            'SparseEigenResult', 'SparseSVDResult', 'ComplexSparseFactor', 'ComplexShiftCache',
-           'SparseActionResult']
+           'SparseActionResult', 'RealSparseActionResult', 'SparseNormEstimate']

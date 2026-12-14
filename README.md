@@ -244,6 +244,9 @@ and GCROT directions in independent caller-owned states.
 complex CSR/CSC systems, adjoint solves, least squares and owned LU/ILU factors.
 [Complex sparse spectra and actions](docs/sparse_complex_actions_c_api.md) add
 selected eigenpairs/SVD, shift caches and callback-driven matrix actions.
+
+[Real sparse actions](docs/sparse_real_actions_c_api.md) add exponential and
+analytic Krylov actions, norm witnesses and owned sparse exponentials.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_real_exponential_bridge.f90",
+  "module": "scifort_sparse_real_exponential_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_real_exponential",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_REAL_EXPONENTIAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "expm": {
+      "symbol": "scifort_sparse_real_exponential_expm",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native expm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square one-based real CSR operator.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "drop_tol": "Absolute sparsification cutoff, default 0.",
+        "block_size": "Identity columns per action call, default 8.",
+        "tol": "Relative exponential-action tolerance.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "destination": "distinct live destination; preserved on failure",
+        "has_drop_tol": "zero absent; one present",
+        "has_block_size": "zero absent; one present",
+        "has_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "drop_tol": "has_drop_tol",
+        "block_size": "has_block_size",
+        "tol": "has_tol"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_real_exponential_generated.f90",
+    "header": "include/scifort_generated_sparse_real_exponential.h",
+    "coverage": "bindings/cabi_config/sparse_real_exponential_coverage.json",
+    "shape_documentation": "docs/sparse_real_exponential_shapes.md"
+  }
+}

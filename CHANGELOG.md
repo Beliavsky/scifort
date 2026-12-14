@@ -6,6 +6,13 @@
 - Retain native completion codes, caller capacities and synchronous callback
   cleanup/exception behavior, including copied matrix inputs during callbacks.
 
+## 2026-12-14 - Generated real sparse matrix actions
+
+- Add eight generated entries for exponential actions/time grids, analytic
+  Krylov callbacks, norm witnesses and owned sparse exponential construction.
+- Preserve callback cleanup, copied matrix inputs and transactional destinations.
+- Publish interval values only after every requested native action succeeds.
+
 ## 2026-12-14 - Real sparse action contracts
 
 - Document purpose, constrained shapes and Krylov capacity relationships for

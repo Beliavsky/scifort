@@ -6069,3 +6069,7 @@ transpose/adjoint factor solves and rectangular LSMR/LSQR problems.
 [Complex sparse spectra and actions](../../docs/sparse_complex_actions_c_api.md)
 add `eigsh`, `eigs`, `svds`, reusable shift caches, matrix-free eigensolvers and
 exponential/analytic matrix-function actions with explicit callbacks.
+
+[Real sparse actions](../../docs/sparse_real_actions_c_api.md) add real CSR
+`expm_multiply`, analytic Krylov callbacks, norm-estimator witnesses and owned
+sparse exponential results to `api.sparse.linalg`.
