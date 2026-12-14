@@ -1,3 +1,16 @@
+## 2026-12-14 - Independent optional input ranks
+
+- Generate independently ranked optional real, complex and integer inputs without
+  requiring a runtime-rank anchor or a shared rank among those inputs.
+- Preserve scalar, empty and absent inputs, validate shape metadata and flat
+  capacities, and factor rank selection through recursive per-call helpers.
+- Project required allocated record-array subroutine outputs with per-lane statuses.
+- Omit absent arrays at the native call and reject array-result function
+  combinations that trigger GNU descriptor reads; use native subroutine entries
+  to expose that functionality.
+- Register compiler runtime DLL directories in existing Windows rank/presence
+  regression clients.
+
 ## 2026-12-14 - Multidimensional automatic record results
 
 - Review shape-preserving automatic record-array results through rank fifteen.

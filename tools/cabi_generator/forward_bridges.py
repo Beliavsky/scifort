@@ -43,6 +43,7 @@ import forward_integer_kinds
 import forward_owned_array_output
 import forward_text_inputs
 import forward_automatic_results
+import forward_optional_ranks
 
 
 def comment(value):
@@ -115,7 +116,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind','automatic_result'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind','automatic_result','optional_rank_inputs'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -164,10 +165,15 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             raise ValueError('output_record requires one subroutine record output and no other result channel')
         record_argument=generate.identifier(policy['argument'])
         selected=[a for a in args if a['name']==record_argument]
-        if (len(selected)!=1 or selected[0]['rank'] or selected[0]['optional']
-                or set(selected[0]['attributes'])!={'intent(out)'}):
-            raise ValueError('output_record requires a required scalar intent(out) native record')
-        record_info=dict(selected[0],attributes=[])
+        array=(len(selected)==1 and selected[0]['rank']==1
+               and not selected[0].get('assumed_rank') and selected[0]['shape']==':'
+               and set(selected[0]['attributes'])=={'intent(out)','allocatable'}
+               and bool(policy.get('array_size')))
+        scalar=(len(selected)==1 and not selected[0]['rank']
+                and set(selected[0]['attributes'])=={'intent(out)'})
+        if len(selected)!=1 or selected[0]['optional'] or not (array or scalar):
+            raise ValueError('output_record requires a required scalar or allocated vector intent(out) record')
+        record_info=dict(selected[0],attributes=['allocatable'] if array else [])
         args=[a for a in args if a['name']!=record_argument]
     omitted=entry.get('omit_optional',{})
     if (not isinstance(omitted,dict) or ('omit_optional' in entry and not omitted)
@@ -275,6 +281,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             raise ValueError('mutable owned forwarding does not support borrowed callbacks')
         if allocated:
             raise ValueError('mutable objects require bridge-validated capacities for allocated outputs')
+    optional_ranks=forward_optional_ranks.prepare(entry,args,config)
     dispatch=entry.get('rank_dispatch')
     dispatch_optional=set();dispatch_fixed={}
     dispatch_independent={}
@@ -314,10 +321,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     for a in args:
         a['intent']=next((i for i in ('in','out') if 'intent('+i+')' in a['attributes']),None)
         if a.get('assumed_rank'):
-            rank=1 if dispatch else ranks.get(a['name'])
+            rank=1 if dispatch or optional_ranks else ranks.get(a['name'])
             if type(rank) is not int or not 0<=rank<=15:
                 raise ValueError('each assumed-rank argument needs a reviewed rank in 0..15')
             a['rank']=rank
+            if optional_ranks:
+                a['runtime_array']=True
             if dispatch:
                 if not a['type'].startswith(('real','complex','integer','logical')):
                     raise ValueError('runtime dispatch requires numeric arrays or logical outputs')
@@ -338,6 +347,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if dispatch:
         args=[dict(name=n,type='integer',rank=1,shape=':',intent='in',optional=False,
                    attributes=['intent(in)']) for n in dispatch['arrays'].values()]+args
+    if optional_ranks:
+        args=forward_optional_ranks.shape_arguments(optional_ranks)+args
     status=config['status_argument']
     native_status=next((a for a in args if a['name']==status),None)
     if record_argument and (native_status or 'native_status_output' in entry):
@@ -404,6 +415,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             result=dict(result)
             forward_integer_kinds.prepare_result(entry['result_integer_kind'],result,node,tree,config,
                                                  objects['integer_imports'])
+        if optional_ranks and result.get('rank'):
+            raise ValueError('optional ranks with array function results require a native subroutine entry')
         if 'owned_result' in entry:
             owned_result=forward_owned_results.prepare(entry['owned_result'],result,args,node,
                 tree,config,root,owned_types or {},objects)
@@ -474,6 +487,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     scalar_limits=(forward_scalar_limits.prepare(entry['scalar_limits'],args,config)
                    if 'scalar_limits' in entry else [])
     docs=entry['argument_docs'];shapes=entry['shapes']
+    if optional_ranks and len({a['name'] for a in args})!=len(args):
+        raise ValueError('optional rank shape arguments must not shadow result fields')
     if not isinstance(docs,dict) or set(docs)!={a['name'] for a in args}:
         raise ValueError('argument_docs must describe every bridge argument exactly')
     if not isinstance(shapes,dict) or set(shapes)!={a['name'] for a in args if a['rank']}:
@@ -524,6 +539,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if character_result:
         lines+=['        '+character_result['native_type']+' :: '+temporary]
     if record:lines+=record['declarations']
+    lines+=forward_optional_ranks.declarations(optional_ranks,args,view_dtype,config['kind_name'])
     result_initial=[]
     if result and result['rank']:
         lines+=['        '+dtype(result,config['kind_name'])+', allocatable :: '+temporary+
@@ -587,6 +603,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
             if n in dispatch_optional:
                 lines+=['        if (present('+n+')) then',*['    '+s for s in checks],'        end if']
             else:lines+=checks
+    if optional_ranks:
+        lines+=['        '+status+'='+str(config['invalid_status'])]
+        lines+=forward_optional_ranks.checks(optional_ranks)
     if fixed_checks:lines+=['        '+status+'='+str(config['invalid_status'])]
     for arg,extents,optional in fixed_checks:
         indent='            ' if optional else '        '
@@ -615,7 +634,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         **character_inputs['actuals'],**text_buffers['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
     actuals=[original_names.get(n,n)+'='+native_actuals.get(n,n) for n in names]
-    if dispatch:
+    if optional_ranks:
+        lines+=['        call fb_optional_rank_0()']
+    elif dispatch:
         lines+=['        select case (fb_rank)']
         for rank in range(dispatch['minimum_rank'],dispatch['maximum_rank']+1):
             lines+=['        case ('+str(rank)+')']
@@ -710,6 +731,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                 '        end if']
     helpers=(forward_independent_ranks.helper(dispatch,dispatch_independent,args,names,
                 native_actuals,call,view_dtype,config['kind_name']) if dispatch_independent else [])
+    if optional_ranks:
+        helpers+=forward_optional_ranks.helpers(optional_ranks,args,names,native_actuals,
+                                               call,view_dtype,config['kind_name'])
     if callbacks['adapters'] or helpers:lines+=['    contains',*callbacks['adapters'],*helpers]
     lines+=['    end subroutine '+name]
     lines=fortran_lines.fold(lines)
@@ -799,7 +823,8 @@ def artifacts(config,root):
             raise ValueError('completion provider must not be overwritten by generated outputs')
     lines=['! SPDX-License-Identifier: MIT','! Generated by cabi_generator; do not edit.',
            'module '+config['module'],'    use '+config['kind_module']+', only: '+config['kind_name']]
-    if any(isinstance(e.get('result_record'),dict) and 'array_size' in e['result_record'] for e in config['entries']):
+    if any(isinstance(e.get(key),dict) and 'array_size' in e[key]
+           for e in config['entries'] for key in ('result_record','output_record')):
         lines+=['    use iso_fortran_env, only: fb_record_size_kind => int64']
     if any('owned_array_output' in e for e in config['entries']):
         lines+=['    use iso_fortran_env, only: fb_owned_array_size_kind => int64']
@@ -807,7 +832,7 @@ def artifacts(config,root):
         lines+=['    use iso_c_binding, only: fb_text_c_char => c_char']
     if any('scalar_limits' in e for e in config['entries']):
         lines+=['    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite']
-    runtime=any('rank_dispatch' in e for e in config['entries'])
+    runtime=any('rank_dispatch' in e or 'optional_rank_inputs' in e for e in config['entries'])
     if owned_types:
         lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr'+(',c_size_t' if runtime else '')]
         for label,spec in owned_types.items():

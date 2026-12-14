@@ -1,5 +1,56 @@
 # C ABI generator prototype
 
+## Independently ranked optional input arrays
+
+The `optional_rank_inputs` entry policy preserves absence and independently
+selected ranks when a native procedure has optional numeric assumed-rank inputs:
+
+```json
+"optional_rank_inputs": {
+  "lower": {"shape": "lower_shape", "minimum_rank": 0, "maximum_rank": 15},
+  "upper": {"shape": "upper_shape", "minimum_rank": 0, "maximum_rank": 15}
+}
+```
+
+Review every native assumed-rank input in this mapping, with at most six entries.
+Each must be optional `intent(in)` with the configured real/complex kind or
+default integer type. Other fixed-rank arguments, scalar callbacks and reviewed
+record results can coexist. This policy does not combine with `ranks`,
+`rank_dispatch`, argument aliases or copied/encoded optional-array policies.
+No required runtime-rank anchor or common rank among the optional inputs is
+needed. Shape-argument names must be unique and must not shadow native arguments.
+Array-result functions are rejected with this policy: GNU 16/17 can
+read unused or missing descriptor dimensions while preparing their result
+specification, before entering the function. Use a reviewed native subroutine
+entry for that functionality. Scalar function results retain their ordinary
+forwarding rules. An `output_record` can review a required rank-one allocatable
+`intent(out)` record array with `array_size` and the ordinary per-field capacity
+rules. The native subroutine controls allocation and defines empty results.
+
+Each native array becomes a presence-controlled flat buffer plus a required
+integer shape vector. Review those arrays and their dimension names in `shapes`
+and `argument_docs`. The buffer uses Fortran element order. An empty shape vector
+represents a scalar and requires one element when present. Zero extents represent
+present empty arrays. The bridge checks the reviewed rank interval, nonnegative
+extents, exact flat element count and descriptor-stride representability before
+calling native code. An absent buffer stays absent; its shape metadata is ignored.
+The generator restores native descriptors but does not implement or infer the
+provider's broadcasting rules.
+
+The C manifest must review `native_array_attributes` as `contiguous` and `target`
+for these flat buffers, plus its ordinary `optional_arrays` presence flags. Its
+`omit_internal_implementations` list must include the forwarding procedure,
+because its internal helpers use native assumed-rank declarations. These helpers
+are compiled from their original generated source; interface inspection does not
+rewrite the numerical provider. A Python `dimension_defaults` value of zero can
+represent the missing flat buffer without conflating absence with present empties.
+
+One helper per input selects its native rank and forwards earlier optional
+descriptors. The final call omits absent inputs explicitly; at most six optional
+arrays in total are supported. This factors rank selection instead of emitting a
+Cartesian product of all rank combinations. Buffer views and callback state belong to the current
+recursive call; no saved pointers or global mutable state are added.
+
 ## Record arrays with per-lane status and logical fields
 
 A native function returning a rank-one array of public value records
@@ -16,6 +67,13 @@ per-lane status, must still have a `fields` mapping. For example:
   "success": {"false": 0, "true": 1}
 }
 ```
+
+The same projection can review a required rank-one allocatable `intent(out)`
+record array from a native subroutine. Use `output_record` instead of
+`result_record` and add `"argument": "records"` for the native output dummy.
+Its allocation and capacity checks match allocated function results. An
+unallocated subroutine output is valid Fortran, but returns the configured
+transport error; return an allocated empty array for a successful empty result.
 
 By default this opt-in requires an allocatable rank-one record-array result and no native
 argument matching the configured adapter status. It cannot suppress an existing
