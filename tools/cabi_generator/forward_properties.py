@@ -6,13 +6,14 @@ from fparser.two.utils import walk
 import audit_parser
 import forward_methods
 import generate
+import forward_integer_kinds
 import fortran_lines
 
 
-def prepare(entry,config,tree,root,types,comment,dtype):
+def prepare(entry,config,tree,root,types,comment,dtype,*,integer_imports=None):
     required={'name','type','component','argument','output','shape','sizes',
               'allow_unallocated','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'choices'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'choices','integer_kind'}!=required:
         raise ValueError('property requires a reviewed owner, public component and output contract')
     for key in ('name','type','component','argument','output'):generate.identifier(entry[key])
     label=entry['type']
@@ -45,6 +46,8 @@ def prepare(entry,config,tree,root,types,comment,dtype):
             or entry['allow_unallocated'] and ('allocatable' not in attrs or not rank)):
         raise ValueError('property shapes, size metadata and allocation policy must match the component')
     choices=entry.get('choices')
+    if 'integer_kind' in entry and (choices is not None or not native_type.startswith('integer(')):
+        raise ValueError('property integer_kind requires an explicit integer component kind')
     if native_type.startswith('character'):
         match=re.fullmatch(r'character\((?:len=)?(\d+)\)',native_type)
         if (not match or rank or 'allocatable' in attrs or not isinstance(choices,dict) or not choices
@@ -57,11 +60,15 @@ def prepare(entry,config,tree,root,types,comment,dtype):
     else:
         if choices is not None or not rank and 'allocatable' in attrs:
             raise ValueError('numeric properties cannot have choices or allocated scalars')
-        result_type=dtype(dict(type=native_type),config['kind_name'])
+        result_type=(forward_integer_kinds.prepare_component(entry['integer_kind'],native_type,
+                     tree,policy['module'],integer_imports) if 'integer_kind' in entry
+                     else dtype(dict(type=native_type),config['kind_name']))
         if rank and not native_type.startswith(('real','complex','integer')):
             raise ValueError('array properties require numeric components')
     names=[entry['argument'],entry['output'],*entry['sizes'],config['status_argument']]
     for name in [*names,*entry['shape']]:generate.identifier(name)
+    if 'integer_kind' in entry and entry['integer_kind']['kind'] in names:
+        raise ValueError('property arguments must not shadow their integer kind')
     if (len(set(names))!=len(names) or entry['name'] in names
             or any(n.startswith('fb_') for n in names)
             or len(set(entry['shape']))!=rank or set(entry['shape']) & set(names)):

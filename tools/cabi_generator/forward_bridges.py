@@ -210,6 +210,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                                   owned_types or {},objects)
     objects['value_imports']=(forward_values.prepare(entry['value_arguments'],args,node,tree,config,root)
                               if 'value_arguments' in entry else {})
+    forward_values.snapshots(args,config,objects)
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
     text_buffers=forward_text_inputs.prepare(entry,args,config)
     native_names={a['name'] for a in args if not a.get('_owned_array_shape')}
@@ -599,7 +600,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         call+=objects['actuals'][receiver]+'%'+target+'('
     else:
         call+=native_alias(target)+'('
-    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],**optional_copies['actuals'],**logical_inputs['actuals'],**character_inputs['actuals'],**text_buffers['actuals'])
+    native_actuals=dict(callbacks['actuals'],**capacity['actuals'],**objects['actuals'],
+        **objects['value_actuals'],**optional_copies['actuals'],**logical_inputs['actuals'],
+        **character_inputs['actuals'],**text_buffers['actuals'])
     if record_argument:native_actuals[record_argument]=temporary
     actuals=[original_names.get(n,n)+'='+native_actuals.get(n,n) for n in names]
     if dispatch:
@@ -765,12 +768,14 @@ def artifacts(config,root):
         names.add(entry['name']);bodies+=body
         if target is not None:targets.add(target)
     for entry in properties:
-        body,label=forward_properties.prepare(entry,config,tree,root,owned_types,comment,dtype)
+        body,label=forward_properties.prepare(entry,config,tree,root,owned_types,comment,dtype,
+                                             integer_imports=integer_imports)
         if entry['name'] in names:raise ValueError('property names must be distinct from forwarded procedures')
         names.add(entry['name']);used_types.add(label);bodies+=body
     for entry in constructors:
         body,label=forward_value_constructors.prepare(entry,config,tree,root,owned_types,comment,dtype,
-                                                     completion_imports=completion_imports)
+                                                     completion_imports=completion_imports,
+                                                     integer_imports=integer_imports)
         if entry['name'] in names:raise ValueError('constructor names must be distinct')
         names.add(entry['name']);used_types.add(label);bodies+=body
     completion_providers={}

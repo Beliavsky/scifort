@@ -7,6 +7,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_objects
 
 
 def prepare(policies,args,node,tree,config,root):
@@ -19,7 +20,9 @@ def prepare(policies,args,node,tree,config,root):
     imports=dict(discover.imports(module),**discover.imports(node))
     result={}
     for name,policy in policies.items():
-        if not isinstance(policy,dict) or set(policy)!={'source','module','type'}:
+        plain={'source','module','type'}
+        copied=plain|{'copy_policy','allocation_status','component_types'}
+        if not isinstance(policy,dict) or set(policy) not in (plain,copied):
             raise ValueError('value arguments require source/module/type')
         for field in ('module','type'):generate.identifier(policy[field])
         if not isinstance(policy['source'],str) or not policy['source']:
@@ -48,7 +51,30 @@ def prepare(policies,args,node,tree,config,root):
         if policy['type'].startswith('fb_'):
             raise ValueError('value type name uses a reserved generated prefix')
         info['_value_type']=policy['type']
+        if set(policy)==copied:
+            review=dict(policy,create='value_copy_'+name+'_create',destroy='value_copy_'+name+'_destroy')
+            forward_objects.prepare({'value_copy_'+name:review},config,root)
+            info['_value_copy_allocation_status']=policy['allocation_status']
         if policy['type'] in result and result[policy['type']]!=identity:
             raise ValueError('value type imports collide')
         result[policy['type']]=identity
     return result
+
+
+def snapshots(args,config,objects):
+    """Stage explicitly reviewed values and copy back only after successful completion."""
+    actuals=objects.setdefault('value_actuals',{})
+    for arg in args:
+        if '_value_copy_allocation_status' not in arg:continue
+        name=arg['name'];work='fb_value_copy_'+name;allocation='fb_value_allocation_'+name
+        objects['declarations']+=['        type('+arg['_value_type']+'), allocatable :: '+work,
+                                  '        integer :: '+allocation]
+        lines=['        '+config['status_argument']+'='+str(arg['_value_copy_allocation_status']),
+               '        allocate('+work+',source='+name+',stat='+allocation+')',
+               '        if ('+allocation+'/=0) return']
+        commit=['        '+name+'='+work]
+        if arg['optional']:
+            lines=['        if (present('+name+')) then',*['    '+s for s in lines],'        end if']
+            commit=['        if (present('+name+')) '+name+'='+work]
+        objects['prepare']+=lines;objects['commit']+=commit;objects['mutable']=True
+        actuals[name]=work;arg['_value_transactional']=True

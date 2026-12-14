@@ -1,3 +1,13 @@
+## Record kinds and copied value states (2026-12-13)
+
+The component-kind review, scalar-logical record copying, transactional value
+snapshot policies and independent compiled fixtures are original MIT code.
+They reuse existing integer-width assertions, C flag conversion, deep value
+review, state codecs and commit gates. No numerical algorithm, third-party code
+or dependency is imported. Provider identities, serialized state layouts and
+numerical completion meanings remain consumer policies; the tool embeds no
+SciFort-specific type or RNG representation.
+
 ## COO and ND sparse foreign interfaces (2026-12-13)
 
 The consuming policies, generated ownership/forwarding/C/Python adapters,

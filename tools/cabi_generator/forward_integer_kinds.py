@@ -51,3 +51,20 @@ def prepare_result(rule,result,node,tree,config,imports):
             raise ValueError('function result integer kind conflicts with argument imports')
         imports[name]=identity
     result['_integer_kind']=info['_integer_kind']
+
+
+def prepare_component(rule,native_type,tree,module_name,imports):
+    """Review a component kind in its defining module, then share checked imports."""
+    if imports is None:
+        raise ValueError('component integer kinds require module-level import collection')
+    module=next(m for m in walk(tree,F.Module)
+                if str(m.content[0].items[1]).lower()==module_name)
+    info=dict(name='fb_component_value',type=native_type,rank=0,shape='',optional=False,
+              attributes=['intent(in)'])
+    used=prepare({'fb_component_value':rule},[info],module,tree,
+                 dict(native_module=module_name,status_argument='fb_component_status'))
+    for name,identity in used.items():
+        if name in imports and imports[name]!=identity:
+            raise ValueError('component integer kind imports collide')
+        imports[name]=identity
+    return 'integer('+info['_integer_kind']+')'

@@ -1,3 +1,13 @@
+## 2026-12-13 - Reviewed record kinds and transactional value states
+
+- Generate exact-width integer component getters/constructors and scalar
+  logical record copies with explicit native-kind and C flag policies.
+- Share checked module imports and preserve full int64 endpoints and values
+  beyond binary64's exact-integer range without narrowing conversions.
+- Add reviewed value-state snapshots that commit together with owned results
+  after native status, predicate and capacity checks, including optional absence.
+- Exercise C/C++/Python and direct Fortran callers in checked and optimized builds.
+
 ## 2026-12-13 - COO and multidimensional sparse foreign interfaces
 
 - Add 94 generated entries for real COO matrices, real/complex ND coordinate

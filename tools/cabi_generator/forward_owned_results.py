@@ -161,6 +161,7 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
                                  and not a.get('_owned_side_output')
                                  and not a.get('_capacity_output')
                                  and not a.get('_native_completion_output')
+                                 and not a.get('_value_transactional')
                                  for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
     if policy['completion'] is None:

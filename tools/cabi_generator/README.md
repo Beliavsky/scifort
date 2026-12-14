@@ -1081,6 +1081,36 @@ It checks cross-module results, rollback, private deep-copy storage, concurrent
 independent objects, type/lifetime errors, registry checks, release-policy/source
 cache invalidation and ownership-adapter inclusion without a Python owner group.
 
+## Transactional serialized value states
+
+`value_arguments` can opt into the existing allocatable-value ownership review
+without exposing a handle or changing the C state-codec representation:
+
+```json
+"value_arguments": {
+  "state": {
+    "source": "src/state.f90", "module": "example_state", "type": "state_type",
+    "copy_policy": "allocatable_value", "allocation_status": 8, "component_types": []
+  }
+}
+```
+
+The extra fields are a complete explicit review: partial policies are rejected.
+The original provider and all nested types are inspected with the same pointer,
+procedure-component, inheritance and resource restrictions as owned boxes. The
+forwarder allocates a call-local copy and sends that copy to the native procedure.
+It copies back only after native completion, result validation and all output
+capacities succeed. Optional states retain absence and are copied only when
+present. C still uses the consumer's ordinary `state_codecs` load/store mapping;
+no native type or compiler descriptor crosses the boundary.
+
+When combined with an owned function result, explicitly set
+`owned_result.commit_inputs: true`. The state and destination then share the
+same completion gate. Existing value policies containing only source/module/type
+retain their previous behavior. `test_owned_value_states.py` checks required and
+optional state, absence, native/predicate/capacity failures, destination/state
+rollback, threads and C11/C++11/Python/direct-Fortran clients in checked/O3 builds.
+
 ## Owned native function results
 
 An entry can assign a returned native value to a live caller-owned destination:
@@ -1493,6 +1523,24 @@ arrays: an absent component then returns zero extents and zero-padded output.
 Private data, pointer components, allocated scalars and nested record values
 cannot be exposed with this protocol. Existing owner copy/provider review still
 applies; accessibility is checked on the exact original type declaration.
+
+Explicitly kinded integer fields require opt-in review. A getter uses
+`integer_kind: {"module": "iso_fortran_env", "kind": "int64", "bits": 64}`;
+a public record constructor uses `integer_kinds` mapping component names to the
+same records. Widths 32 and 64 are supported. Native kind imports are checked in
+the record's defining module, collected once per forwarding module, and asserted
+against the matching ISO C kind at compile time. Configure matching
+`integer_kinds` rules on the C adapter's input/output arguments. No real conversion
+or default-integer narrowing occurs. Missing reviews, inconsistent imports and
+arguments shadowing their kind are rejected.
+
+Public record constructors also accept ordinary logical scalar fields, using the
+existing C `logical_inputs` flag mapping. Logical array components remain outside
+this constructor protocol. Numeric component accessibility, exact shape review,
+allocation, completion predicates and destination commit rules are unchanged.
+`test_forward_record_integer_kinds.py` checks full signed endpoints, values above
+2**53, copied/endian/empty arrays, capacity metadata, logical flags, rollback and
+concurrent owners through checked/O3 C11/C++11/Python clients.
 
 Fixed-length default-character scalars require explicit `choices` mapping
 printable native literals to distinct C integer codes. Getters match the trimmed

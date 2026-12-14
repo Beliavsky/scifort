@@ -8,12 +8,14 @@ import forward_methods
 import forward_owned_results
 import fortran_lines
 import generate
+import forward_integer_kinds
 
 
-def prepare(entry, config, tree, root, types, comment, dtype, *, completion_imports=None):
+def prepare(entry, config, tree, root, types, comment, dtype, *, completion_imports=None,
+            integer_imports=None):
     required = {'name', 'type', 'destination', 'components', 'completion',
                 'description', 'argument_docs'}
-    if not isinstance(entry, dict) or set(entry) != required:
+    if not isinstance(entry, dict) or set(entry)-{'integer_kinds'} != required:
         raise ValueError('value constructor requires reviewed components and completion')
     for key in ('name', 'type', 'destination'):
         generate.identifier(entry[key])
@@ -34,6 +36,10 @@ def prepare(entry, config, tree, root, types, comment, dtype, *, completion_impo
     if not isinstance(components, dict) or not components:
         raise ValueError('value constructor components must be a nonempty shape mapping')
     declared = {}
+    kinds=entry.get('integer_kinds',{})
+    if (not isinstance(kinds,dict) or 'integer_kinds' in entry and not kinds
+            or set(kinds)-set(components)):
+        raise ValueError('constructor integer_kinds must review known integer components')
     kind = re.escape(config['kind_name'])
     for declaration in walk(typ, F.Data_Component_Def_Stmt):
         native_type, attributes, entities = declaration.items
@@ -43,7 +49,8 @@ def prepare(entry, config, tree, root, types, comment, dtype, *, completion_impo
             shape = entity.items[1]
             if (name in declared or name not in components or entity.items[2] is not None
                     or attrs-{'public', 'allocatable'}
-                    or not re.fullmatch(r'integer|(?:real|complex)\((?:kind=)?'+kind+r'\)',
+                    or not re.fullmatch(r'integer(?:\((?:kind=)?[a-z][a-z0-9_]*\))?|logical|'
+                                        r'(?:real|complex)\((?:kind=)?'+kind+r'\)',
                                         str(native_type).lower().replace(' ', ''))):
                 raise ValueError('value constructors require all public numeric value components')
             rank = len(shape.items) if shape else 0
@@ -51,14 +58,22 @@ def prepare(entry, config, tree, root, types, comment, dtype, *, completion_impo
                     or str(shape).replace(' ', '') != ','.join(':' for _ in range(rank))))
                     or not rank and 'allocatable' in attrs):
                 raise ValueError('record components must be scalars or deferred-shape allocated arrays')
+            if str(native_type).lower().strip()=='logical' and rank:
+                raise ValueError('logical record components currently require scalars')
             dimensions = components[name]
             if not isinstance(dimensions, list) or len(dimensions) != rank:
                 raise ValueError('constructor shape review must match each component rank')
-            declared[name] = (dtype(dict(type=str(native_type).lower()), config['kind_name']), dimensions)
+            native_type=str(native_type).lower().replace(' ','')
+            result_type=(forward_integer_kinds.prepare_component(kinds[name],native_type,
+                         tree,policy['module'],integer_imports) if name in kinds
+                         else dtype(dict(type=native_type),config['kind_name']))
+            declared[name] = (result_type, dimensions)
     if set(declared) != set(components):
         raise ValueError('constructor components must exactly cover the native record')
     status, destination = config['status_argument'], entry['destination']
     names = [*components, destination, status]
+    if {rule['kind'] for rule in kinds.values()} & set(names):
+        raise ValueError('constructor arguments must not shadow their integer kinds')
     reserved = {'size', 'allocated', 'move_alloc', 'c_associated', 'c_f_pointer',
                 config['kind_name'], entry['name']}
     if len(names) != len(set(names)):
