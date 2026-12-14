@@ -25,17 +25,23 @@ module scifort_sparse_linalg_complex_funm
     public :: complex_funm_dense_function, complex_funm_matvec
 
     abstract interface
-        subroutine complex_funm_dense_function(matrix, value, info)
+        recursive subroutine complex_funm_dense_function(matrix, value, info)
+            !! Evaluate the requested analytic matrix function on a small square complex projection.
+            !! q = size(matrix,1) = size(matrix,2), q >= 1.
             import dp
-            complex(dp), intent(in) :: matrix(:,:) !! Small square projected matrix.
-            complex(dp), intent(out) :: value(:,:) !! f(matrix), same square shape.
+            implicit none
+            complex(dp), intent(in) :: matrix(:,:) !! shape (q,q); Small square projected matrix.
+            complex(dp), intent(out) :: value(:,:) !! shape (q,q); f(matrix), same square shape.
             integer, intent(out) :: info !! Zero on success; nonzero otherwise.
         end subroutine complex_funm_dense_function
 
-        subroutine complex_funm_matvec(x, y, info)
+        recursive subroutine complex_funm_matvec(x, y, info)
+            !! Apply the fixed square complex operator to one vector and report callback status.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
             import dp
-            complex(dp), intent(in) :: x(:) !! Input vector, length n.
-            complex(dp), intent(out) :: y(:) !! A*x, length n.
+            implicit none
+            complex(dp), intent(in) :: x(:) !! shape (n); Input vector, length n.
+            complex(dp), intent(out) :: y(:) !! shape (n); A*x, length n.
             integer, intent(out) :: info !! Zero on success; nonzero otherwise.
         end subroutine complex_funm_matvec
     end interface
@@ -52,12 +58,14 @@ module scifort_sparse_linalg_complex_funm
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both parts of a complex value are finite.
         complex(dp), intent(in) :: z !! Candidate complex value.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
     ! Scaled Euclidean norm, avoiding overflow in abs(z)**2.
-    pure real(dp) function complex_norm(x) result(value)
+    recursive pure real(dp) function complex_norm(x) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: x(:) !! Input complex vector.
         real(dp) :: scale, ssq, component
         integer :: k, part
@@ -85,7 +93,8 @@ contains
 
     ! Validate options shared by vector and block entry points, including
     ! zero-column blocks, where no vector solver would otherwise be called.
-    pure logical function valid_options(t,rtol,atol,restart_every_m,max_restarts) result(ok)
+    recursive pure logical function valid_options(t,rtol,atol,restart_every_m,max_restarts) result(ok)
+        !! Validate finite time/tolerances and positive Krylov restart controls.
         complex(dp), intent(in), optional :: t !! Complex time scale.
         real(dp), intent(in), optional :: rtol !! Relative stopping tolerance.
         real(dp), intent(in), optional :: atol !! Absolute stopping tolerance.
@@ -112,13 +121,16 @@ contains
         ok = .true.
     end function valid_options
 
-    subroutine funm_csr_vector(a, b, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_csr_vector(a, b, f, y, info, t, rtol, atol, &
                                restart_every_m, max_restarts, assume_hermitian, &
                                cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through bounded Arnoldi/Lanczos projections.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Canonical complex CSR matrix.
-        complex(dp), intent(in) :: b(:) !! Right hand vector, length a%n_rows.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right hand vector, length a%n_rows.
         procedure(complex_funm_dense_function) :: f !! Projected matrix function.
-        complex(dp), allocatable, intent(out) :: y(:) !! Approximation to f(t*A)*b.
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (n); Approximation to f(t*A)*b.
         integer, intent(out) :: info !! Zero success, positive unconverged, negative error.
         complex(dp), intent(in), optional :: t !! Complex scalar multiplier, default 1.
         real(dp), intent(in), optional :: rtol !! Relative update tolerance, default 1e-6.
@@ -148,9 +160,11 @@ contains
         call funm_operator_vector(a%n_rows,b,csr_action,f,y,info,t,rtol,atol, &
             restart_every_m,max_restarts,assume_hermitian,cycles,products,update_norm)
     contains
-        subroutine csr_action(x, ax, status)
-            complex(dp), intent(in) :: x(:) !! Vector to multiply.
-            complex(dp), intent(out) :: ax(:) !! A*x.
+        recursive subroutine csr_action(x, ax, status)
+            !! Apply the fixed square complex operator to one vector and report callback status.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
+            complex(dp), intent(in) :: x(:) !! shape (n); Vector to multiply.
+            complex(dp), intent(out) :: ax(:) !! shape (n); A*x.
             integer, intent(out) :: status !! Zero for success.
             integer :: row, k
             status = 0
@@ -163,13 +177,16 @@ contains
         end subroutine csr_action
     end subroutine funm_csr_vector
 
-    subroutine funm_csc_vector(a, b, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_csc_vector(a, b, f, y, info, t, rtol, atol, &
                                restart_every_m, max_restarts, assume_hermitian, &
                                cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through bounded Arnoldi/Lanczos projections.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Right hand vector.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right hand vector.
         procedure(complex_funm_dense_function) :: f !! Matrix-function callback.
-        complex(dp), allocatable, intent(out) :: y(:) !! f(t*A)*b approximation.
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (n); f(t*A)*b approximation.
         integer, intent(out) :: info !! Solver status.
         complex(dp), intent(in), optional :: t !! Complex multiplier, default 1.
         real(dp), intent(in), optional :: rtol !! Relative update tolerance.
@@ -204,13 +221,17 @@ contains
             restart_every_m,max_restarts,assume_hermitian,cycles,products,update_norm)
     end subroutine funm_csc_vector
 
-    subroutine funm_csr_block(a, b, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_csr_block(a, b, f, y, info, t, rtol, atol, &
                               restart_every_m, max_restarts, assume_hermitian, &
                               cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through bounded Arnoldi/Lanczos projections.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square CSR input.
-        complex(dp), intent(in) :: b(:,:) !! Dense RHS block, (n,nrhs).
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Dense RHS block, (n,nrhs).
         procedure(complex_funm_dense_function) :: f !! Dense function evaluator.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! f(t*A)*b.
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); f(t*A)*b.
         integer, intent(out) :: info !! Status of whole block solve.
         complex(dp), intent(in), optional :: t !! Complex multiplier.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
@@ -258,13 +279,17 @@ contains
         if (present(update_norm)) update_norm = largest_update
     end subroutine funm_csr_block
 
-    subroutine funm_csc_block(a, b, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_csc_block(a, b, f, y, info, t, rtol, atol, &
                               restart_every_m, max_restarts, assume_hermitian, &
                               cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through bounded Arnoldi/Lanczos projections.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square CSC input.
-        complex(dp), intent(in) :: b(:,:) !! RHS block.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); RHS block.
         procedure(complex_funm_dense_function) :: f !! Dense function evaluator.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! Result block.
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); Result block.
         integer, intent(out) :: info !! Solver status.
         complex(dp), intent(in), optional :: t !! Complex multiplier.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
@@ -290,14 +315,18 @@ contains
             restart_every_m,max_restarts,assume_hermitian,cycles,products,update_norm)
     end subroutine funm_csc_block
 
-    subroutine funm_operator_block(n, b, matvec, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_operator_block(n, b, matvec, f, y, info, t, rtol, atol, &
                                    restart_every_m, max_restarts, assume_hermitian, &
                                    cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through bounded Arnoldi/Lanczos projections.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Matrix-free operator order.
-        complex(dp), intent(in) :: b(:,:) !! Input RHS block, shape (n,nrhs).
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Input RHS block, shape (n,nrhs).
         procedure(complex_funm_matvec) :: matvec !! Callback for A*x.
         procedure(complex_funm_dense_function) :: f !! Dense projected matrix function.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! Computed f(t*A)*b.
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); Computed f(t*A)*b.
         integer, intent(out) :: info !! Solver status.
         complex(dp), intent(in), optional :: t !! Complex argument scale.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
@@ -344,14 +373,17 @@ contains
         if (present(update_norm)) update_norm = largest_update
     end subroutine funm_operator_block
 
-    subroutine funm_operator_vector(n, b, matvec, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_operator_vector(n, b, matvec, f, y, info, t, rtol, atol, &
                                     restart_every_m, max_restarts, assume_hermitian, &
                                     cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through bounded Arnoldi/Lanczos projections.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Nonnegative matrix order.
-        complex(dp), intent(in) :: b(:) !! Finite vector with n entries.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite vector with n entries.
         procedure(complex_funm_matvec) :: matvec !! A*x; status=0 on success.
         procedure(complex_funm_dense_function) :: f !! f(H) evaluator for small H.
-        complex(dp), allocatable, intent(out) :: y(:) !! f(t*A)*b approximation.
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (n); f(t*A)*b approximation.
         integer, intent(out) :: info !! 0 success, 1 exhausted, <0 invalid or callback error.
         complex(dp), intent(in), optional :: t !! Complex scale, default (1,0).
         real(dp), intent(in), optional :: rtol !! Relative update tolerance, default 1e-6.
@@ -487,11 +519,14 @@ contains
         if (present(update_norm)) update_norm = change
     end subroutine funm_operator_vector
 
-    subroutine funm_krylov_cycle(matvec,seed,v,h,base,m,hermitian,used,happy,products,info)
+    recursive subroutine funm_krylov_cycle(matvec,seed,v,h,base,m,hermitian,used,happy,products,info)
+        !! Extend one Arnoldi/Lanczos block and record its Hessenberg coefficients and breakdown.
+        !! n = size(seed) >= 1; 1 <= m <= n; base >= 0.
+        !! p = size(v,2) >= m+1; r = size(h,1) >= base+m+1; c = size(h,2) >= base+m.
         procedure(complex_funm_matvec) :: matvec !! Matrix-vector callback.
-        complex(dp), intent(in) :: seed(:) !! Nonzero normalized start direction.
-        complex(dp), intent(out) :: v(:,:) !! Local (n,m+1) basis.
-        complex(dp), intent(inout) :: h(:,:) !! Extended Hessenberg matrix.
+        complex(dp), intent(in) :: seed(:) !! shape (n); Nonzero normalized start direction.
+        complex(dp), intent(out) :: v(:,:) !! shape (n,p); Local (n,m+1) basis.
+        complex(dp), intent(inout) :: h(:,:) !! shape (r,c); Extended Hessenberg matrix.
         integer, intent(in) :: base !! Columns in previously built blocks.
         integer, intent(in) :: m !! Maximum Krylov dimension this cycle.
         logical, intent(in) :: hermitian !! Use Lanczos three-term recurrence.

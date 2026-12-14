@@ -26,16 +26,19 @@ module scifort_sparse_linalg_complex_eigen
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both parts of a complex value are finite.
         complex(dp), intent(in) :: z !! Candidate complex scalar.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    pure real(dp) function complex_norm(z) result(value)
+    recursive pure real(dp) function complex_norm(z) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: z(:) !! Vector to measure with scaled real norm.
         value = norm2(abs(z))
     end function complex_norm
 
-    pure integer function find_col(a, row, column) result(pos)
+    recursive pure integer function find_col(a, row, column) result(pos)
+        !! Locate a stored column in a canonical sparse row by binary search.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: row !! One-based row.
         integer, intent(in) :: column !! One-based column to find.
@@ -57,7 +60,8 @@ contains
         end do
     end function find_col
 
-    pure logical function is_hermitian(a) result(ok)
+    recursive pure logical function is_hermitian(a) result(ok)
+        !! Check sparse conjugate symmetry with a scaled entrywise tolerance.
         type(csr_complex_matrix), intent(in) :: a !! Valid square CSR matrix.
         integer :: i, j, p, q
         complex(dp) :: reflected
@@ -78,10 +82,12 @@ contains
         ok = .true.
     end function is_hermitian
 
-    subroutine jacobi_symmetric(matrix, eigenvalues, eigenvectors, info)
-        real(dp), intent(in) :: matrix(:,:) !! Real symmetric projected matrix (m,m).
-        real(dp), intent(out) :: eigenvalues(:) !! Eigenvalues (m).
-        real(dp), intent(out) :: eigenvectors(:,:) !! Orthonormal columns (m,m).
+    recursive subroutine jacobi_symmetric(matrix, eigenvalues, eigenvectors, info)
+        !! Diagonalize a small real symmetric projection with Jacobi rotations.
+        !! m = size(matrix,1) = size(matrix,2), m >= 0.
+        real(dp), intent(in) :: matrix(:,:) !! shape (m,m); Real symmetric projected matrix (m,m).
+        real(dp), intent(out) :: eigenvalues(:) !! shape (m); Eigenvalues (m).
+        real(dp), intent(out) :: eigenvectors(:,:) !! shape (m,m); Orthonormal columns (m,m).
         integer, intent(out) :: info !! 0 for convergence, -2 on numerical failure.
         real(dp), allocatable :: work(:,:)
         real(dp) :: app, aqq, apq, tau, t, c, s, arp, arq, wrp, wrq, threshold, largest
@@ -149,19 +155,22 @@ contains
         end do
     end subroutine jacobi_symmetric
 
-    subroutine eigsh_complex_csc(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigsh_complex_csc(a, k, eigenvalues, eigenvectors, info, which, tol, &
             ncv, v0, iterations, residual_norms, check_hermitian)
+        !! Compute selected Hermitian Lanczos eigenpairs and true residuals.
+        !! n = a%n_rows = a%n_cols; n >= 2; 1 <= k < n.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical complex CSC input.
         integer, intent(in) :: k !! Requested eigenpair count, 1 <= k < n.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! Real Hermitian Ritz values.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Complex Ritz vectors (n,k).
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Real Hermitian Ritz values.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Complex Ritz vectors (n,k).
         integer, intent(out) :: info !! 0 converged, 1 insufficient Lanczos basis, negative input/error.
         character(len=*), intent(in), optional :: which !! LA, SA, LM, SM (default LM).
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance, default 1e-8.
         integer, intent(in), optional :: ncv !! Maximum Lanczos basis, k+1..n; default min(n,max(2*k+8,24)).
-        complex(dp), intent(in), optional :: v0(:) !! Starting vector of length n.
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Starting vector of length n.
         integer, intent(out), optional :: iterations !! Sparse matvec count.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True Euclidean residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True Euclidean residuals.
         logical, intent(in), optional :: check_hermitian !! Verify matrix Hermitian, default true.
         type(csr_complex_matrix) :: csr
         integer :: status
@@ -179,19 +188,22 @@ contains
             ncv,v0,iterations,residual_norms,check_hermitian)
     end subroutine eigsh_complex_csc
 
-    subroutine eigsh_complex_csr(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigsh_complex_csr(a, k, eigenvalues, eigenvectors, info, which, tol, &
             ncv, v0, iterations, residual_norms, check_hermitian)
+        !! Compute selected Hermitian Lanczos eigenpairs and true residuals.
+        !! n = a%n_rows = a%n_cols; n >= 2; 1 <= k < n.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical complex CSR input.
         integer, intent(in) :: k !! Requested eigenpair count, 1 <= k < n.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! Real Hermitian Ritz values.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Complex Ritz vectors (n,k).
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Real Hermitian Ritz values.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Complex Ritz vectors (n,k).
         integer, intent(out) :: info !! 0 converged, 1 insufficient Lanczos basis, negative input/error.
         character(len=*), intent(in), optional :: which !! LA, SA, LM, SM (default LM).
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance, default 1e-8.
         integer, intent(in), optional :: ncv !! Maximum Lanczos basis, k+1..n; default min(n,max(2*k+8,24)).
-        complex(dp), intent(in), optional :: v0(:) !! Starting vector of length n.
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Starting vector of length n.
         integer, intent(out), optional :: iterations !! Sparse matvec count.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True Euclidean residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True Euclidean residuals.
         logical, intent(in), optional :: check_hermitian !! Verify matrix Hermitian, default true.
         complex(dp), allocatable :: basis(:,:), z(:), y(:), ay(:), seed(:), seed_best(:)
         real(dp), allocatable :: alpha(:), beta(:), small(:,:), values(:), vecs(:,:), residuals(:)

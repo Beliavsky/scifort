@@ -25,29 +25,34 @@ module scifort_sparse_linalg_complex_svds
     end interface svds_complex
 contains
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both parts of a complex value are finite.
         complex(dp), intent(in) :: z !! Candidate complex value.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    pure real(dp) function complex_norm(z) result(value)
+    recursive pure real(dp) function complex_norm(z) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: z(:) !! Complex vector.
         value = norm2(abs(z))
     end function complex_norm
 
-    subroutine svds_complex_csc(a,k,u,s,vh,info,which,tol,ncv,maxiter,v0,iterations,residual_norms)
+    recursive subroutine svds_complex_csc(a,k,u,s,vh,info,which,tol,ncv,maxiter,v0,iterations,residual_norms)
+        !! Compute selected complex singular triplets with bounded Golub-Kahan trial spaces.
+        !! m = a%n_rows, n = a%n_cols, q = min(m,n); m,n >= 1; 1 <= k <= q.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC input (m,n).
         integer, intent(in) :: k !! Requested number of singular triplets, 1..min(m,n).
-        complex(dp), allocatable, intent(out) :: u(:,:) !! Left singular vectors (m,k).
-        real(dp), allocatable, intent(out) :: s(:) !! Singular values, ascending (k).
-        complex(dp), allocatable, intent(out) :: vh(:,:) !! Conjugate-transposed right vectors (k,n).
+        complex(dp), allocatable, intent(out) :: u(:,:) !! shape (m,k); Left singular vectors (m,k).
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); Singular values, ascending (k).
+        complex(dp), allocatable, intent(out) :: vh(:,:) !! shape (k,n); Conjugate-transposed right vectors (k,n).
         integer, intent(out) :: info !! 0 success, 1 nonconvergence, negative invalid/breakdown.
         character(len=*), intent(in), optional :: which !! 'LM' (default) or 'SM'.
         real(dp), intent(in), optional :: tol !! True two-sided residual tolerance, default 1e-8.
         integer, intent(in), optional :: ncv !! Trial subspace width; 1..min(m,n).
         integer, intent(in), optional :: maxiter !! Maximum Lanczos steps, <= ncv.
-        complex(dp), intent(in), optional :: v0(:) !! Starting vector on shorter side.
+        complex(dp), intent(in), optional :: v0(:) !! shape (q); Starting vector on shorter side.
         integer, intent(out), optional :: iterations !! Number of Golub--Kahan steps.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True combined residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True combined residuals.
         type(csr_complex_matrix) :: csr
         integer :: status
 
@@ -63,20 +68,23 @@ contains
         call svds_complex_csr(csr,k,u,s,vh,info,which,tol,ncv,maxiter,v0,iterations,residual_norms)
     end subroutine svds_complex_csc
 
-    subroutine svds_complex_csr(a,k,u,s,vh,info,which,tol,ncv,maxiter,v0,iterations,residual_norms)
+    recursive subroutine svds_complex_csr(a,k,u,s,vh,info,which,tol,ncv,maxiter,v0,iterations,residual_norms)
+        !! Compute selected complex singular triplets with bounded Golub-Kahan trial spaces.
+        !! m = a%n_rows, n = a%n_cols, q = min(m,n); m,n >= 1; 1 <= k <= q.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Canonical complex CSR input (m,n).
         integer, intent(in) :: k !! Requested singular triplets; 1..min(m,n).
-        complex(dp), allocatable, intent(out) :: u(:,:) !! Left singular vectors, (m,k).
-        real(dp), allocatable, intent(out) :: s(:) !! Singular values, ascending.
-        complex(dp), allocatable, intent(out) :: vh(:,:) !! Conjugate-transposed right vectors (k,n).
+        complex(dp), allocatable, intent(out) :: u(:,:) !! shape (m,k); Left singular vectors, (m,k).
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); Singular values, ascending.
+        complex(dp), allocatable, intent(out) :: vh(:,:) !! shape (k,n); Conjugate-transposed right vectors (k,n).
         integer, intent(out) :: info !! 0 success, 1 nonconvergence, negative invalid/breakdown.
         character(len=*), intent(in), optional :: which !! 'LM' (default) or 'SM'.
         real(dp), intent(in), optional :: tol !! Relative two-sided residual tolerance, default 1e-8.
         integer, intent(in), optional :: ncv !! Maximum basis width, default min(q,max(40,8*k+16)).
         integer, intent(in), optional :: maxiter !! Maximum basis steps; default ncv.
-        complex(dp), intent(in), optional :: v0(:) !! Starting vector on shorter side, length q.
+        complex(dp), intent(in), optional :: v0(:) !! shape (q); Starting vector on shorter side, length q.
         integer, intent(out), optional :: iterations !! Steps performed.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True combined residual norms.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True combined residual norms.
         type(csr_complex_matrix) :: op, oph
         complex(dp), allocatable :: vbasis(:,:), ubasis(:,:), work(:), nextv(:), &
             left(:,:), right(:,:)
@@ -256,9 +264,11 @@ contains
         if (present(iterations)) iterations = min(j,steps)
     end subroutine svds_complex_csr
 
-    subroutine independent_seed(q,v,ok)
-        complex(dp), intent(in) :: q(:,:) !! Previously orthonormal directions (n,j).
-        complex(dp), intent(out) :: v(:) !! New unit direction outside their span.
+    recursive subroutine independent_seed(q,v,ok)
+        !! Choose a deterministic unit direction outside a previously accepted orthonormal span.
+        !! n = size(q,1), j = size(q,2); n,j >= 0.
+        complex(dp), intent(in) :: q(:,:) !! shape (n,j); Previously orthonormal directions (n,j).
+        complex(dp), intent(out) :: v(:) !! shape (n); New unit direction outside their span.
         logical, intent(out) :: ok !! Whether an independent direction exists.
         real(dp) :: available, largest, length
         integer :: i, best, j, pass
@@ -287,17 +297,21 @@ contains
         ok = .true.
     end subroutine independent_seed
 
-    subroutine projected_svds(a,ah,basis,k,target,tolerance,left,singular,right,residuals,converged,valid)
+    recursive subroutine projected_svds(a,ah,basis,k,target,tolerance,left,singular,right,residuals,converged,valid)
+        !! Resolve and validate singular triplets in the trial space without forming normal equations.
+        !! p = a%n_rows, q = a%n_cols, t = size(basis,2); p >= q >= t >= k >= 1.
+        !! ah is the conjugate transpose of a, with shape (q,p).
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Tall p-by-q sparse operator.
         type(csr_complex_matrix), intent(in) :: ah !! Conjugate transpose of a.
-        complex(dp), intent(in) :: basis(:,:) !! Orthonormal right trial basis, (q,t).
+        complex(dp), intent(in) :: basis(:,:) !! shape (q,t); Orthonormal right trial basis, (q,t).
         integer, intent(in) :: k !! Requested number of triplets.
         character(len=2), intent(in) :: target !! LM or SM.
         real(dp), intent(in) :: tolerance !! Two-sided true-residual tolerance.
-        complex(dp), allocatable, intent(out) :: left(:,:) !! Complex left vectors, (p,k).
-        real(dp), allocatable, intent(out) :: singular(:) !! Singular values, (k), ascending.
-        complex(dp), allocatable, intent(out) :: right(:,:) !! Complex right vectors, (q,k).
-        real(dp), allocatable, intent(out) :: residuals(:) !! Combined true residuals.
+        complex(dp), allocatable, intent(out) :: left(:,:) !! shape (p,k); Complex left vectors, (p,k).
+        real(dp), allocatable, intent(out) :: singular(:) !! shape (k); Singular values, (k), ascending.
+        complex(dp), allocatable, intent(out) :: right(:,:) !! shape (q,k); Complex right vectors, (q,k).
+        real(dp), allocatable, intent(out) :: residuals(:) !! shape (k); Combined true residuals.
         logical, intent(out) :: converged !! True iff every requested triplet converged.
         logical, intent(out) :: valid !! Projected SVD converged and is finite.
         complex(dp), allocatable :: w(:,:), rotation(:,:), ul(:,:), &

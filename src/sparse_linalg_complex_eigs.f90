@@ -26,10 +26,13 @@ module scifort_sparse_linalg_complex_eigs
     public :: eigs_complex, eigs_complex_operator, eigs_complex_prepare_shift
 
     abstract interface
-        subroutine complex_eigs_apply(x,y,info)
+        recursive subroutine complex_eigs_apply(x,y,info)
+            !! Apply the fixed square complex operator to one vector and report callback status.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
             import dp
-            complex(dp), intent(in) :: x(:) !! Complex input vector, length n.
-            complex(dp), intent(out) :: y(:) !! Output of A*x, length n.
+            implicit none
+            complex(dp), intent(in) :: x(:) !! shape (n); Complex input vector, length n.
+            complex(dp), intent(out) :: y(:) !! shape (n); Output of A*x, length n.
             integer, intent(out) :: info !! Zero on success, nonzero for callback failure.
         end subroutine complex_eigs_apply
     end interface
@@ -52,16 +55,19 @@ module scifort_sparse_linalg_complex_eigs
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both parts of a complex value are finite.
         complex(dp), intent(in) :: z !! Candidate scalar.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    pure real(dp) function cnorm(x) result(value)
+    recursive pure real(dp) function cnorm(x) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: x(:) !! Input vector.
         value = norm2(abs(x))
     end function cnorm
 
-    pure real(dp) function eigen_priority(z, target) result(priority)
+    recursive pure real(dp) function eigen_priority(z, target) result(priority)
+        !! Rank a complex Ritz value for the requested magnitude or real/imaginary target.
         complex(dp), intent(in) :: z !! Eigenvalue to rank.
         character(len=2), intent(in) :: target !! LM, SM, LR, SR, LI, or SI.
         priority = -huge(1.0_dp)
@@ -81,9 +87,11 @@ contains
         end select
     end function eigen_priority
 
-    subroutine reorthogonalize(x, basis, count, magnitude)
-        complex(dp), intent(inout) :: x(:) !! Vector, replaced by its normalized orthogonal part.
-        complex(dp), intent(in) :: basis(:,:) !! Orthonormal basis vectors (n,count).
+    recursive subroutine reorthogonalize(x, basis, count, magnitude)
+        !! Remove accepted basis components in two passes and normalize the remainder.
+        !! n = size(x), p = size(basis,2); n,p >= 0; 0 <= count <= p.
+        complex(dp), intent(inout) :: x(:) !! shape (n); Vector, replaced by its normalized orthogonal part.
+        complex(dp), intent(in) :: basis(:,:) !! shape (n,p); Orthonormal basis vectors (n,count).
         integer, intent(in) :: count !! Number of preceding basis vectors.
         real(dp), intent(out) :: magnitude !! Norm before normalization, zero for failure.
         integer :: i, pass
@@ -100,9 +108,11 @@ contains
         end if
     end subroutine reorthogonalize
 
-    subroutine complete_direction(x,basis,count,seed,status)
-        complex(dp), intent(inout) :: x(:) !! Candidate direction; normalized on return.
-        complex(dp), intent(in) :: basis(:,:) !! Existing orthonormal columns.
+    recursive subroutine complete_direction(x,basis,count,seed,status)
+        !! Find a deterministic unit direction outside the accepted trial subspace.
+        !! n = size(x), p = size(basis,2); n,p >= 0; 0 <= count <= p.
+        complex(dp), intent(inout) :: x(:) !! shape (n); Candidate direction; normalized on return.
+        complex(dp), intent(in) :: basis(:,:) !! shape (n,p); Existing orthonormal columns.
         integer, intent(in) :: count !! Number of columns already accepted.
         integer, intent(in) :: seed !! Deterministic starting index for complement search.
         integer, intent(out) :: status !! Zero on success, -2 if no complement exists.
@@ -130,7 +140,8 @@ contains
         status = complex_eigs_breakdown
     end subroutine complete_direction
 
-    subroutine factor_shifted_matrix(a,sigma,factor,info)
+    recursive subroutine factor_shifted_matrix(a,sigma,factor,info)
+        !! Factor a sparse shifted operator while retaining its diagonal sparsity entries.
         type(csr_complex_matrix), intent(in) :: a !! Square, validated complex CSR matrix.
         complex(dp), intent(in) :: sigma !! Complex shift in (A-sigma*I).
         type(splu_complex_factor), intent(out) :: factor !! Reusable pivoted LU factors.
@@ -167,21 +178,24 @@ contains
         end if
     end subroutine factor_shifted_matrix
 
-    subroutine eigs_complex_csc(a,k,eigenvalues,eigenvectors,info,which,tol,ncv, &
+    recursive subroutine eigs_complex_csc(a,k,eigenvalues,eigenvectors,info,which,tol,ncv, &
             maxiter,v0,iterations,matvecs,residual_norms,sigma,shift_cache)
+        !! Compute selected restarted Arnoldi eigenpairs and true residuals.
+        !! n = a%n_rows = a%n_cols; n >= 2; 1 <= k < n.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Canonical, square complex CSC matrix.
         integer, intent(in) :: k !! Number of requested eigenpairs, 1 <= k < n.
-        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! Complex eigenvalues, length k.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Right eigenvectors (n,k).
+        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Complex eigenvalues, length k.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Right eigenvectors (n,k).
         integer, intent(out) :: info !! 0 converged, 1 exhausted, negative invalid/breakdown.
         character(len=*), intent(in), optional :: which !! LM(default),SM,LR,SR,LI,SI.
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance, >=0.
         integer, intent(in), optional :: ncv !! Search-space width, k+1 .. n.
         integer, intent(in), optional :: maxiter !! Maximum explicit restart cycles, >=1.
-        complex(dp), intent(in), optional :: v0(:) !! Finite nonzero initial direction (n).
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Finite nonzero initial direction (n).
         integer, intent(out), optional :: iterations !! Number of restart cycles.
         integer, intent(out), optional :: matvecs !! Number of sparse matrix-vector products.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True residuals, length k.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True residuals, length k.
         complex(dp), intent(in), optional :: sigma !! Shift; eigenvalues near sigma via LU.
         type(complex_eigs_shift_cache), intent(in), optional :: shift_cache !! Cached shifted LU.
         type(csr_complex_matrix) :: csr
@@ -201,7 +215,8 @@ contains
             ncv,maxiter,v0,iterations,matvecs,residual_norms,sigma,shift_cache)
     end subroutine eigs_complex_csc
 
-    pure logical function matches_shift_cache(a,sigma,cache) result(ok)
+    recursive pure logical function matches_shift_cache(a,sigma,cache) result(ok)
+        !! Check that a prepared shift cache matches the full operator snapshot and shift.
         type(csr_complex_matrix), intent(in) :: a !! Matrix to match.
         complex(dp), intent(in) :: sigma !! Requested shift.
         type(complex_eigs_shift_cache), intent(in) :: cache !! Cached matrix and LU factors.
@@ -218,7 +233,8 @@ contains
         ok = .true.
     end function matches_shift_cache
 
-    subroutine prepare_shift_csr(a,sigma,cache,info)
+    recursive subroutine prepare_shift_csr(a,sigma,cache,info)
+        !! Prepare reusable pivoted LU factors and a source snapshot for shift-invert solves.
         type(csr_complex_matrix), intent(in) :: a !! Canonical square complex CSR matrix.
         complex(dp), intent(in) :: sigma !! Complex spectral shift.
         type(complex_eigs_shift_cache), intent(out) :: cache !! Reusable shifted LU and matrix snapshot.
@@ -234,7 +250,8 @@ contains
         cache%ready = .true.
     end subroutine prepare_shift_csr
 
-    subroutine prepare_shift_csc(a,sigma,cache,info)
+    recursive subroutine prepare_shift_csc(a,sigma,cache,info)
+        !! Prepare reusable pivoted LU factors and a source snapshot for shift-invert solves.
         type(csc_complex_matrix), intent(in) :: a !! Canonical square complex CSC matrix.
         complex(dp), intent(in) :: sigma !! Complex spectral shift.
         type(complex_eigs_shift_cache), intent(out) :: cache !! Reusable shifted LU and matrix snapshot.
@@ -248,21 +265,24 @@ contains
         call prepare_shift_csr(csr,sigma,cache,info)
     end subroutine prepare_shift_csc
 
-    subroutine eigs_complex_csr(a,k,eigenvalues,eigenvectors,info,which,tol,ncv, &
+    recursive subroutine eigs_complex_csr(a,k,eigenvalues,eigenvectors,info,which,tol,ncv, &
             maxiter,v0,iterations,matvecs,residual_norms,sigma,shift_cache)
+        !! Compute selected restarted Arnoldi eigenpairs and true residuals.
+        !! n = a%n_rows = a%n_cols; n >= 2; 1 <= k < n.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Canonical square complex CSR matrix.
         integer, intent(in) :: k !! Number of eigenpairs, 1 <= k < n.
-        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! Eigenvalues.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Right eigenvectors.
+        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Eigenvalues.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Right eigenvectors.
         integer, intent(out) :: info !! 0 success, 1 nonconvergence, negative error.
         character(len=*), intent(in), optional :: which !! LM,SM,LR,SR,LI,SI.
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance.
         integer, intent(in), optional :: ncv !! Search-space width.
         integer, intent(in), optional :: maxiter !! Maximum explicit restart cycles.
-        complex(dp), intent(in), optional :: v0(:) !! Initial Arnoldi vector.
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Initial Arnoldi vector.
         integer, intent(out), optional :: iterations !! Number of restart cycles.
         integer, intent(out), optional :: matvecs !! Arnoldi operator applications.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True original-system residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True original-system residuals.
         complex(dp), intent(in), optional :: sigma !! Shift in (A-sigma*I)^(-1).
         type(complex_eigs_shift_cache), intent(in), optional, target :: shift_cache !! Prepared reusable LU.
         type(splu_complex_factor), target :: local_factor
@@ -313,9 +333,11 @@ contains
                 norm_estimate=anorm)
         end if
     contains
-        subroutine apply_original(x,y,status)
-            complex(dp), intent(in) :: x(:) !! Input vector.
-            complex(dp), intent(out) :: y(:) !! A times input.
+        recursive subroutine apply_original(x,y,status)
+            !! Apply the fixed square complex operator to one vector and report callback status.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
+            complex(dp), intent(in) :: x(:) !! shape (n); Input vector.
+            complex(dp), intent(out) :: y(:) !! shape (n); A times input.
             integer, intent(out) :: status !! Zero on success.
             result = csr_complex_matvec(a,x,status)
             if (status == 0) then
@@ -327,9 +349,11 @@ contains
             end if
         end subroutine apply_original
 
-        subroutine apply_shift(x,y,status)
-            complex(dp), intent(in) :: x(:) !! Input vector.
-            complex(dp), intent(out) :: y(:) !! (A-sigma*I)^(-1) times input.
+        recursive subroutine apply_shift(x,y,status)
+            !! Apply cached shifted inverse factors to an Arnoldi direction.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
+            complex(dp), intent(in) :: x(:) !! shape (n); Input vector.
+            complex(dp), intent(out) :: y(:) !! shape (n); (A-sigma*I)^(-1) times input.
             integer, intent(out) :: status !! Zero on success.
             call splu_complex_solve(factor,x,result,status)
             if (status == 0) then
@@ -344,23 +368,26 @@ contains
 
     ! Matrix-free complex Arnoldi.  Callback outputs must have the same size
     ! as their inputs, be finite, and represent a fixed linear operator.
-    subroutine eigs_complex_operator(n,k,matvec,eigenvalues,eigenvectors,info, &
+    recursive subroutine eigs_complex_operator(n,k,matvec,eigenvalues,eigenvectors,info, &
             which,tol,ncv,maxiter,v0,iterations,matvecs,residual_norms, &
             sigma,inverse_matvec,norm_estimate)
+        !! Compute selected restarted Arnoldi eigenpairs and true residuals.
+        !! n >= 2; 1 <= k < n.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Dimension of the square operator, at least 2.
         integer, intent(in) :: k !! Requested eigenpairs, 1 <= k < n.
         procedure(complex_eigs_apply) :: matvec !! Applies original A (x,y,info).
-        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! Eigenvalues, length k on valid input.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Right eigenvectors (n,k).
+        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Eigenvalues, length k on valid input.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Right eigenvectors (n,k).
         integer, intent(out) :: info !! Convergence status; negative means invalid/breakdown.
         character(len=*), intent(in), optional :: which !! LM,SM,LR,SR,LI,SI.
         real(dp), intent(in), optional :: tol !! Scaled true-residual tolerance, >=0.
         integer, intent(in), optional :: ncv !! Arnoldi basis width, k+1..n.
         integer, intent(in), optional :: maxiter !! Maximum restart cycles.
-        complex(dp), intent(in), optional :: v0(:) !! Finite nonzero initial direction.
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Finite nonzero initial direction.
         integer, intent(out), optional :: iterations !! Number of Arnoldi cycles.
         integer, intent(out), optional :: matvecs !! Count of Arnoldi operator calls.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! Original-system residual norms.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); Original-system residual norms.
         complex(dp), intent(in), optional :: sigma !! Original eigenvalues are sigma + 1/mu.
         procedure(complex_eigs_apply), optional :: inverse_matvec !! Applies (A-sigma*I)^(-1).
         real(dp), intent(in), optional :: norm_estimate !! Known estimate/bound on ||A||, default 1.
@@ -583,9 +610,11 @@ contains
         if (present(matvecs)) matvecs = products
     end subroutine eigs_complex_operator
 
-    subroutine reflector(x,v)
-        complex(dp), intent(in) :: x(:) !! Column segment to eliminate.
-        complex(dp), intent(out) :: v(:) !! Unit Householder vector.
+    recursive subroutine reflector(x,v)
+        !! Build a normalized complex Householder direction for one column segment.
+        !! m = size(x), m >= 0; an empty or zero segment returns a zero direction.
+        complex(dp), intent(in) :: x(:) !! shape (m); Column segment to eliminate.
+        complex(dp), intent(out) :: v(:) !! shape (m); Unit Householder vector.
         complex(dp) :: phase
         real(dp) :: magnitude, denominator
         v = cmplx(0.0_dp,0.0_dp,dp)
@@ -599,10 +628,12 @@ contains
         if (denominator > 0.0_dp) v = v/denominator
     end subroutine reflector
 
-    subroutine complex_qr(b,u,r)
-        complex(dp), intent(in) :: b(:,:) !! Square input matrix.
-        complex(dp), intent(out) :: u(:,:) !! Unitary Q factor.
-        complex(dp), intent(out) :: r(:,:) !! Upper triangular R factor.
+    recursive subroutine complex_qr(b,u,r)
+        !! Factor a square complex projection into unitary and upper-triangular factors.
+        !! n = size(b,1) = size(b,2), n >= 0.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,n); Square input matrix.
+        complex(dp), intent(out) :: u(:,:) !! shape (n,n); Unitary Q factor.
+        complex(dp), intent(out) :: r(:,:) !! shape (n,n); Upper triangular R factor.
         complex(dp) :: v(size(b,1)), scalar
         integer :: n, j, col, row
         n = size(b,1)
@@ -626,10 +657,12 @@ contains
     end subroutine complex_qr
 
     ! Reused/adapted from SciFort's own MIT-licensed dense projected Schur code.
-    subroutine schur_eigensystem(h, values, vectors, info)
-        complex(dp), intent(in) :: h(:,:) !! Small projected Rayleigh--Ritz matrix.
-        complex(dp), intent(out) :: values(:) !! Eigenvalues, length n.
-        complex(dp), intent(out) :: vectors(:,:) !! Right eigenvectors (n,n).
+    recursive subroutine schur_eigensystem(h, values, vectors, info)
+        !! Compute right eigenpairs through projected Hessenberg reduction and shifted complex QR.
+        !! n = size(h,1) = size(h,2), n >= 0.
+        complex(dp), intent(in) :: h(:,:) !! shape (n,n); Small projected Rayleigh--Ritz matrix.
+        complex(dp), intent(out) :: values(:) !! shape (n); Eigenvalues, length n.
+        complex(dp), intent(out) :: vectors(:,:) !! shape (n,n); Right eigenvectors (n,n).
         integer, intent(out) :: info !! Zero for success, -2 for failure.
         complex(dp), allocatable :: t(:,:),z(:,:),u(:,:),r(:,:),block(:,:), &
             updated(:,:),col(:),v(:),y(:),tmp(:,:)

@@ -1,3 +1,10 @@
+## 2026-12-14 - Complex sparse spectral and action contracts
+
+- Document purpose, shapes and capacity relationships for 66 procedures and
+  callback interfaces across five complex sparse spectral/action providers.
+- Make local call chains reentrant and explicitly declare implicit typing rules
+  in callback interface bodies, retaining numerical statements and public signatures.
+
 ## 2026-12-14 - Generated persistent sparse solver bases
 
 - Add eight LGMRES/GCROT numerical entries with optional ILU and persistent

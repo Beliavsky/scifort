@@ -24,10 +24,13 @@ module scifort_sparse_linalg_complex_expm
     public :: complex_expm_matvec
 
     abstract interface
-        subroutine complex_expm_matvec(x, y, info)
+        recursive subroutine complex_expm_matvec(x, y, info)
+            !! Apply the fixed square complex operator to one vector and report callback status.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
             import dp
-            complex(dp), intent(in) :: x(:) !! Input vector, length n.
-            complex(dp), intent(out) :: y(:) !! A*x, length n.
+            implicit none
+            complex(dp), intent(in) :: x(:) !! shape (n); Input vector, length n.
+            complex(dp), intent(out) :: y(:) !! shape (n); A*x, length n.
             integer, intent(out) :: info !! Zero on success; nonzero otherwise.
         end subroutine complex_expm_matvec
     end interface
@@ -57,11 +60,16 @@ module scifort_sparse_linalg_complex_expm
     end interface expm_multiply_complex_operator_interval
 
     abstract interface
-        subroutine complex_expm_step(time, b, y, info, products)
+        recursive subroutine complex_expm_step(time, b, y, info, products)
+            !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+            !! n = size(b,1), n >= 0; empty systems are permitted.
+            !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+            !! Shapes describe usable completion; failure exits may return empty allocated arrays.
             import dp
+            implicit none
             real(dp), intent(in) :: time !! Requested time increment.
-            complex(dp), intent(in) :: b(:,:) !! Dense input block.
-            complex(dp), allocatable, intent(out) :: y(:,:) !! Propagated block.
+            complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Dense input block.
+            complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); Propagated block.
             integer, intent(out) :: info !! Zero on success.
             integer, intent(out) :: products !! Number of operator actions.
         end subroutine complex_expm_step
@@ -70,11 +78,13 @@ module scifort_sparse_linalg_complex_expm
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both parts of a complex value are finite.
         complex(dp), intent(in) :: z !! Candidate number.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    subroutine shifted_norm(a, tracea, mu, bound, info)
+    recursive subroutine shifted_norm(a, tracea, mu, bound, info)
+        !! Choose a finite diagonal shift that reduces the exact sparse infinity-norm bound.
         type(csr_complex_matrix), intent(in) :: a !! Valid square canonical CSR matrix.
         complex(dp), intent(in), optional :: tracea !! Optional trace-shift hint.
         complex(dp), intent(out) :: mu !! Chosen diagonal shift.
@@ -114,7 +124,8 @@ contains
         end if
     end subroutine shifted_norm
 
-    subroutine norm_with_shift(a, mu, bound, info)
+    recursive subroutine norm_with_shift(a, mu, bound, info)
+        !! Compute the maximum absolute row sum after a complex diagonal shift.
         type(csr_complex_matrix), intent(in) :: a !! Valid square CSR input.
         complex(dp), intent(in) :: mu !! Diagonal shift of A.
         real(dp), intent(out) :: bound !! Maximum absolute row sum.
@@ -146,10 +157,14 @@ contains
         end do
     end subroutine norm_with_shift
 
-    subroutine expm_csr_block(a, b, y, info, t, tracea, tol, scaling_steps, products)
+    recursive subroutine expm_csr_block(a, b, y, info, t, tracea, tol, scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR matrix.
-        complex(dp), intent(in) :: b(:,:) !! Finite RHS block (n,nrhs).
-        complex(dp), allocatable, intent(out) :: y(:,:) !! exp(t*A)*b, same shape as b.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS block (n,nrhs).
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); exp(t*A)*b, same shape as b.
         integer, intent(out) :: info !! 0 success, 1 Taylor exhaustion, negative error.
         real(dp), intent(in), optional :: t !! Real time, default 1.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -178,9 +193,11 @@ contains
         call expm_core(a%n_rows,b,csr_action,mu,bound,y,info,t,tol,scaling_steps,products)
 
     contains
-        subroutine csr_action(x, result, ierr)
-            complex(dp), intent(in) :: x(:) !! Input vector.
-            complex(dp), intent(out) :: result(:) !! CSR times x.
+        recursive subroutine csr_action(x, result, ierr)
+            !! Apply the fixed square complex operator to one vector and report callback status.
+            !! n = size(x), n >= 0; the captured or caller-specified square operator has order n.
+            complex(dp), intent(in) :: x(:) !! shape (n); Input vector.
+            complex(dp), intent(out) :: result(:) !! shape (n); CSR times x.
             integer, intent(out) :: ierr !! Zero on success.
             integer :: i, k
 
@@ -194,10 +211,13 @@ contains
         end subroutine csr_action
     end subroutine expm_csr_block
 
-    subroutine expm_csr_vector(a, b, y, info, t, tracea, tol, scaling_steps, products)
+    recursive subroutine expm_csr_vector(a, b, y, info, t, tracea, tol, scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR matrix.
-        complex(dp), intent(in) :: b(:) !! Finite vector of length n.
-        complex(dp), allocatable, intent(out) :: y(:) !! exp(t*A)*b.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite vector of length n.
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (n); exp(t*A)*b.
         integer, intent(out) :: info !! Status code.
         real(dp), intent(in), optional :: t !! Real time, default 1.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -216,10 +236,14 @@ contains
         end if
     end subroutine expm_csr_vector
 
-    subroutine expm_csc_block(a, b, y, info, t, tracea, tol, scaling_steps, products)
+    recursive subroutine expm_csc_block(a, b, y, info, t, tracea, tol, scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        complex(dp), intent(in) :: b(:,:) !! Finite RHS block (n,nrhs).
-        complex(dp), allocatable, intent(out) :: y(:,:) !! exp(t*A)*b.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS block (n,nrhs).
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); exp(t*A)*b.
         integer, intent(out) :: info !! Status code.
         real(dp), intent(in), optional :: t !! Real time, default 1.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -241,10 +265,13 @@ contains
         call expm_csr_block(csr,b,y,info,t,tracea,tol,scaling_steps,products)
     end subroutine expm_csc_block
 
-    subroutine expm_csc_vector(a, b, y, info, t, tracea, tol, scaling_steps, products)
+    recursive subroutine expm_csc_vector(a, b, y, info, t, tracea, tol, scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Finite vector of length n.
-        complex(dp), allocatable, intent(out) :: y(:) !! exp(t*A)*b.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite vector of length n.
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (n); exp(t*A)*b.
         integer, intent(out) :: info !! Status code.
         real(dp), intent(in), optional :: t !! Real time, default 1.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -263,13 +290,17 @@ contains
         end if
     end subroutine expm_csc_vector
 
-    subroutine expm_operator_block(n, b, matvec, norm_bound, y, info, t, tracea, tol, &
+    recursive subroutine expm_operator_block(n, b, matvec, norm_bound, y, info, t, tracea, tol, &
                                     scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Operator dimension, nonnegative.
-        complex(dp), intent(in) :: b(:,:) !! Dense input block (n,nrhs).
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Dense input block (n,nrhs).
         procedure(complex_expm_matvec) :: matvec !! Callback computing A*x.
         real(dp), intent(in) :: norm_bound !! Conservative bound >= infinity norm of A.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! exp(t*A)*b.
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); exp(t*A)*b.
         integer, intent(out) :: info !! Status code.
         real(dp), intent(in), optional :: t !! Real time, default 1.
         complex(dp), intent(in), optional :: tracea !! Optional supplied trace.
@@ -297,13 +328,16 @@ contains
         call expm_core(n,b,matvec,mu,bound,y,info,t,tol,scaling_steps,products)
     end subroutine expm_operator_block
 
-    subroutine expm_operator_vector(n, b, matvec, norm_bound, y, info, t, tracea, tol, &
+    recursive subroutine expm_operator_vector(n, b, matvec, norm_bound, y, info, t, tracea, tol, &
                                      scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Operator dimension.
-        complex(dp), intent(in) :: b(:) !! Input vector.
+        complex(dp), intent(in) :: b(:) !! shape (n); Input vector.
         procedure(complex_expm_matvec) :: matvec !! Callback A*x.
         real(dp), intent(in) :: norm_bound !! Conservative bound on infinity norm of A.
-        complex(dp), allocatable, intent(out) :: y(:) !! exp(t*A)*b.
+        complex(dp), allocatable, intent(out) :: y(:) !! shape (n); exp(t*A)*b.
         integer, intent(out) :: info !! Status code.
         real(dp), intent(in), optional :: t !! Real time, default 1.
         complex(dp), intent(in), optional :: tracea !! Optional trace of A.
@@ -323,13 +357,17 @@ contains
         end if
     end subroutine expm_operator_vector
 
-    subroutine expm_core(n, b, matvec, mu, norm_bound, y, info, t, tol, scaling_steps, products)
+    recursive subroutine expm_core(n, b, matvec, mu, norm_bound, y, info, t, tol, scaling_steps, products)
+        !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Operator dimension.
-        complex(dp), intent(in) :: b(:,:) !! Dense RHS block (n,nrhs).
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Dense RHS block (n,nrhs).
         procedure(complex_expm_matvec) :: matvec !! Callback A*x, status zero if successful.
         complex(dp), intent(in) :: mu !! Scalar diagonal shift.
         real(dp), intent(in) :: norm_bound !! Upper bound on norm_infinity(A-mu*I).
-        complex(dp), allocatable, intent(out) :: y(:,:) !! Result block (n,nrhs).
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); Result block (n,nrhs).
         integer, intent(out) :: info !! Success, exhaustion, invalid, breakdown, callback error.
         real(dp), intent(in), optional :: t !! Scalar real time.
         real(dp), intent(in), optional :: tol !! Relative Taylor remainder threshold.
@@ -448,14 +486,19 @@ contains
 
     ! Propagate from the requested time closest to zero. This avoids losing
     ! information by propagating forward from a strongly decayed first point.
-    subroutine interval_core(n, b, start, stop, num, step, y, info, endpoint, products)
+    recursive subroutine interval_core(n, b, start, stop, num, step, y, info, endpoint, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Square operator dimension.
-        complex(dp), intent(in) :: b(:,:) !! Input RHS block (n,nrhs).
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Input RHS block (n,nrhs).
         real(dp), intent(in) :: start !! First requested time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples, at least one.
         procedure(complex_expm_step) :: step !! Apply exponential at one scalar time.
-        complex(dp), allocatable, intent(out) :: y(:,:,:) !! (n,nrhs,num) result.
+        complex(dp), allocatable, intent(out) :: y(:,:,:) !! shape (n,nrhs,num); (n,nrhs,num) result.
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop, default true.
         integer, intent(out), optional :: products !! Total matrix-vector actions.
@@ -516,13 +559,18 @@ contains
         if (present(products)) products = total_products
     end subroutine interval_core
 
-    subroutine interval_csr_block(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+    recursive subroutine interval_csr_block(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR input.
-        complex(dp), intent(in) :: b(:,:) !! Finite input block.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite input block.
         real(dp), intent(in) :: start !! First time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples.
-        complex(dp), allocatable, intent(out) :: y(:,:,:) !! Output (n,nrhs,num).
+        complex(dp), allocatable, intent(out) :: y(:,:,:) !! shape (n,nrhs,num); Output (n,nrhs,num).
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -540,23 +588,31 @@ contains
         deallocate(y)
         call interval_core(a%n_rows,b,start,stop,num,step,y,info,endpoint,products)
     contains
-        subroutine step(time,x,z,status,nprod)
+        recursive subroutine step(time,x,z,status,nprod)
+            !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+            !! n = size(x,1), n >= 0; empty systems are permitted.
+            !! nrhs = size(x,2), nrhs >= 0; empty RHS blocks are permitted.
+            !! Shapes describe usable completion; failure exits may return empty allocated arrays.
             real(dp), intent(in) :: time !! Requested time.
-            complex(dp), intent(in) :: x(:,:) !! Input block.
-            complex(dp), allocatable, intent(out) :: z(:,:) !! Output block.
+            complex(dp), intent(in) :: x(:,:) !! shape (n,nrhs); Input block.
+            complex(dp), allocatable, intent(out) :: z(:,:) !! shape (n,nrhs); Output block.
             integer, intent(out) :: status !! Computation status.
             integer, intent(out) :: nprod !! Matrix-vector action count.
             call expm_csr_block(a,x,z,status,t=time,tracea=tracea,tol=tol,products=nprod)
         end subroutine step
     end subroutine interval_csr_block
 
-    subroutine interval_csr_vector(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+    recursive subroutine interval_csr_vector(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR input.
-        complex(dp), intent(in) :: b(:) !! Finite input vector.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite input vector.
         real(dp), intent(in) :: start !! First time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! Output (n,num).
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,num); Output (n,num).
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -574,13 +630,18 @@ contains
         end if
     end subroutine interval_csr_vector
 
-    subroutine interval_csc_block(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+    recursive subroutine interval_csc_block(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC input.
-        complex(dp), intent(in) :: b(:,:) !! Finite input block.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite input block.
         real(dp), intent(in) :: start !! First time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples.
-        complex(dp), allocatable, intent(out) :: y(:,:,:) !! Output (n,nrhs,num).
+        complex(dp), allocatable, intent(out) :: y(:,:,:) !! shape (n,nrhs,num); Output (n,nrhs,num).
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -600,13 +661,17 @@ contains
         call interval_csr_block(csr,b,start,stop,num,y,info,endpoint,tracea,tol,products)
     end subroutine interval_csc_block
 
-    subroutine interval_csc_vector(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+    recursive subroutine interval_csc_vector(a, b, start, stop, num, y, info, endpoint, tracea, tol, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC input.
-        complex(dp), intent(in) :: b(:) !! Finite input vector.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite input vector.
         real(dp), intent(in) :: start !! First time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! Output (n,num).
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,num); Output (n,num).
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop.
         complex(dp), intent(in), optional :: tracea !! Optional trace hint.
@@ -624,16 +689,21 @@ contains
         end if
     end subroutine interval_csc_vector
 
-    subroutine interval_operator_block(n, b, matvec, norm_bound, start, stop, num, y, info, &
+    recursive subroutine interval_operator_block(n, b, matvec, norm_bound, start, stop, num, y, info, &
                                         endpoint, tracea, tol, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Operator dimension.
-        complex(dp), intent(in) :: b(:,:) !! Finite input block (n,nrhs).
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite input block (n,nrhs).
         procedure(complex_expm_matvec) :: matvec !! Callback A*x.
         real(dp), intent(in) :: norm_bound !! Upper bound on infinity norm of A.
         real(dp), intent(in) :: start !! First time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples.
-        complex(dp), allocatable, intent(out) :: y(:,:,:) !! Output (n,nrhs,num).
+        complex(dp), allocatable, intent(out) :: y(:,:,:) !! shape (n,nrhs,num); Output (n,nrhs,num).
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop.
         complex(dp), intent(in), optional :: tracea !! Optional trace of A.
@@ -651,10 +721,14 @@ contains
         deallocate(y)
         call interval_core(n,b,start,stop,num,step,y,info,endpoint,products)
     contains
-        subroutine step(time,x,z,status,nprod)
+        recursive subroutine step(time,x,z,status,nprod)
+            !! Evaluate a complex exponential action with a bounded Taylor expansion and optional trace shift.
+            !! n = size(x,1), n >= 0; empty systems are permitted.
+            !! nrhs = size(x,2), nrhs >= 0; empty RHS blocks are permitted.
+            !! Shapes describe usable completion; failure exits may return empty allocated arrays.
             real(dp), intent(in) :: time !! Requested time.
-            complex(dp), intent(in) :: x(:,:) !! Input block.
-            complex(dp), allocatable, intent(out) :: z(:,:) !! Output block.
+            complex(dp), intent(in) :: x(:,:) !! shape (n,nrhs); Input block.
+            complex(dp), allocatable, intent(out) :: z(:,:) !! shape (n,nrhs); Output block.
             integer, intent(out) :: status !! Computation status.
             integer, intent(out) :: nprod !! Callback count.
             call expm_operator_block(n,x,matvec,norm_bound,z,status,t=time, &
@@ -662,16 +736,20 @@ contains
         end subroutine step
     end subroutine interval_operator_block
 
-    subroutine interval_operator_vector(n, b, matvec, norm_bound, start, stop, num, y, info, &
+    recursive subroutine interval_operator_vector(n, b, matvec, norm_bound, start, stop, num, y, info, &
                                          endpoint, tracea, tol, products)
+        !! Evaluate exponential actions on an evenly spaced time grid using successive bounded steps.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Operator dimension.
-        complex(dp), intent(in) :: b(:) !! Finite input vector.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite input vector.
         procedure(complex_expm_matvec) :: matvec !! Callback A*x.
         real(dp), intent(in) :: norm_bound !! Upper bound on infinity norm of A.
         real(dp), intent(in) :: start !! First time.
         real(dp), intent(in) :: stop !! Last time bound.
         integer, intent(in) :: num !! Number of samples.
-        complex(dp), allocatable, intent(out) :: y(:,:) !! Output (n,num).
+        complex(dp), allocatable, intent(out) :: y(:,:) !! shape (n,num); Output (n,num).
         integer, intent(out) :: info !! Status code.
         logical, intent(in), optional :: endpoint !! Include stop.
         complex(dp), intent(in), optional :: tracea !! Optional trace of A.
