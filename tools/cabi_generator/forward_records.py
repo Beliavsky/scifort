@@ -13,13 +13,17 @@ import forward_record_encodings
 
 def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types=None,objects=None):
     required={'source','module','type','status','fields'}
-    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings','status_output'}!=required:
+    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings','status_output','transport_status'}!=required:
         raise ValueError('result_record requires source/module/type/status/fields')
     if not isinstance(policy['source'],str) or not policy['source']:
         raise ValueError('record source must name a plain Fortran source file')
     for key in ('module','type'):generate.identifier(policy[key])
     external_status=policy['status'] is None
     if not external_status:generate.identifier(policy['status'])
+    transport_status=policy.get('transport_status',False)
+    if 'transport_status' in policy and (transport_status is not True or not external_status
+            or not policy.get('array_size') or config['status_argument'] in names):
+        raise ValueError('transport_status requires a record array without a native status argument')
     detached_status=policy.get('status_output')
     if 'status_output' in policy:
         generate.identifier(detached_status)
@@ -33,7 +37,7 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             or array_size and (not external_status or result['rank']!=1
                 or result['attributes']!=['allocatable'] or result['shape'].replace(' ','')!=':')):
         raise ValueError('record results require a scalar value or reviewed allocated rank-one array')
-    if external_status and config['status_argument'] not in names:
+    if external_status and config['status_argument'] not in names and not transport_status:
         raise ValueError('status-null record results require a native status argument')
     native_module=next(m for m in walk(native_tree,F.Module)
                        if str(m.content[0].items[1]).lower()==config['native_module'])
@@ -148,10 +152,14 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             initial.append('        '+size+'=0')
         member='fb_result%'+field
         if field in conversions:
-            encoded_checks,encoded_copies=forward_record_encodings.render(conversions[field],member,name)
-            checks.extend(encoded_checks)
+            output=name
             if array_size:
-                raise ValueError('encoded record fields currently require a scalar record result')
+                if conversions[field]['category']!='logical':
+                    raise ValueError('encoded record arrays require scalar logical fields')
+                checks.append('        if (size('+name+',kind=fb_record_size_kind)<'+array_size+') return')
+                output=name+'(1:'+array_size+')'
+            encoded_checks,encoded_copies=forward_record_encodings.render(conversions[field],member,output)
+            checks.extend(encoded_checks)
             copies.extend(encoded_copies)
             continue
         if array_size:

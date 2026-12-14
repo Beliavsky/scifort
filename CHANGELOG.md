@@ -1,3 +1,10 @@
+## 2026-12-14 - Per-lane result record transport
+
+- Support reviewed allocated record arrays with independent numerical status
+  fields and no aggregate native completion argument.
+- Project scalar logical components into integer vectors and validate every
+  capacity before publishing numeric or logical record data.
+
 ## 2026-12-14 - Generated scalar function forwarding
 
 - Forward reviewed scalar-real callbacks, including imported interface aliases

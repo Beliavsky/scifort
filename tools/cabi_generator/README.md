@@ -1,5 +1,48 @@
 # C ABI generator prototype
 
+## Record arrays with per-lane status and logical fields
+
+A native function returning an allocated rank-one array of public value records
+can expose its individual numerical statuses without an aggregate native status
+argument. Review `"status": null`, `"transport_status": true`, and an
+`array_size` output in `result_record`. Every record component, including its
+per-lane status, must still have a `fields` mapping. For example:
+
+```json
+"status": null,
+"transport_status": true,
+"array_size": "used",
+"field_encodings": {
+  "success": {"false": 0, "true": 1}
+}
+```
+
+This opt-in requires an allocated rank-one record-array result and no native
+argument matching the configured adapter status. It cannot suppress an existing
+native completion argument or replace a record's scalar `status_output` policy.
+The adapter status reports transport/projection errors. It is zero when the
+allocated result and all caller capacities are valid, even when some or all
+per-lane numerical status values indicate failure. The generator does not
+interpret or aggregate those numerical codes.
+
+Scalar default-logical components can be projected into integer output vectors
+using reviewed distinct signed 32-bit false/true codes. Every numeric and
+logical vector has its own checked capacity. All capacities are validated before
+any record data is published; a short capacity returns the configured adapter
+error and the required `used` count. Forwarding data outputs are initialized;
+the existing C adapter's staged complex buffers remain unchanged on failure.
+Allocated empty results are valid. The native provider must return an allocated,
+defined function result, including on paths that represent an empty result;
+an unallocated function result violates the language contract and is outside
+the adapter's portable error guarantees. See the
+[NAG allocatable function-result documentation](https://support.nag.com/nagware/np/r71_doc/nag_f2003.html).
+Non-unit native record-array lower bounds do not change output order.
+
+Record arrays remain restricted to scalar numeric components and explicitly
+encoded scalar logical components. Text encodings, allocated components and
+owned nested records inside a record array require separate reviewed support.
+Native record layouts and Fortran logical representations never cross the C ABI.
+
 ## Scalar function callback forwarding
 
 For a native `procedure(interface)` taking one working-kind real scalar and
