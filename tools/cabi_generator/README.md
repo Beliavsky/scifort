@@ -1,5 +1,35 @@
 # C ABI generator prototype
 
+## Logical and text fields in scalar record results
+
+A reviewed `result_record` can encode scalar default-logical and fixed-length
+character components as default-integer outputs. Every non-status component
+still needs a `fields` entry. Add a `field_encodings` mapping alongside it:
+
+```json
+"field_encodings": {
+  "converged": {"false": 0, "true": 1},
+  "method": {"choices": {"bisect": 1, "brentq": 2}}
+}
+```
+
+Logical codes must be distinct signed 32-bit integers. Text choices must be
+distinct, nonempty printable ASCII strings without trailing blanks, fit the
+native fixed length, and map to distinct signed 32-bit integers. Comparison
+uses `trim` and preserves case. These rules are consuming-project policies;
+the generator does not infer solver names, success states or numerical codes.
+
+The bridge validates every selected text value and every result capacity before
+publishing field data. An unknown text value returns the configured invalid
+status with initialized outputs; it is never mapped to a guessed code. Native
+record storage and logical representation stay inside Fortran. Numeric fields
+keep their existing contracts. Encodings currently support scalar fields of
+scalar record results; record arrays and allocated logical/text fields require
+separate reviewed support. Omitting an encoding does not silently drop a field.
+
+Compiled regression fixtures exercise C11, C++11 and generated Python in checked
+and optimized profiles, including unknown-label rollback and concurrent calls.
+
 ## Owned allocatable array components
 
 A native allocatable array can use a public component of an existing reviewed

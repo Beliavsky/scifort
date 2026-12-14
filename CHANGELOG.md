@@ -1,3 +1,10 @@
+## 2026-12-14 - Reviewed record field encodings
+
+- Generate integer transport for reviewed scalar logical and fixed-text record
+  fields without exposing native logical or character representations.
+- Reject unknown labels before publishing result data and preserve existing
+  numeric record policies.
+
 ## 2026-12-14 - Bounded generator parser cache
 
 - Limit retained parser trees with least-recently-used eviction during large runs.

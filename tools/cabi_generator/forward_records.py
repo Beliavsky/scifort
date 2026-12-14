@@ -8,11 +8,12 @@ import discover
 import generate
 import generation_cache
 import forward_record_objects
+import forward_record_encodings
 
 
 def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types=None,objects=None):
     required={'source','module','type','status','fields'}
-    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size'}!=required:
+    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings'}!=required:
         raise ValueError('result_record requires source/module/type/status/fields')
     if not isinstance(policy['source'],str) or not policy['source']:
         raise ValueError('record source must name a plain Fortran source file')
@@ -49,6 +50,10 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
     if walk(record,F.Private_Components_Stmt) or walk(record,F.Type_Bound_Procedure_Part):
         raise ValueError('record fields must be public data without type-bound procedures')
     components={}
+    encodings=policy.get('field_encodings',{})
+    if 'field_encodings' in policy and (not isinstance(encodings,dict) or not encodings):
+        raise ValueError('field_encodings requires a nonempty reviewed field mapping')
+    conversions={}
     owned_fields=policy.get('owned_fields',{})
     if 'owned_fields' in policy and (not isinstance(owned_fields,dict) or not owned_fields):
         raise ValueError('owned_fields must be a nonempty reviewed field mapping')
@@ -67,6 +72,10 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             if field in owned_fields:
                 components[field]=info
                 continue
+            if field in encodings:
+                conversions[field]=forward_record_encodings.prepare(encodings[field],info)
+                components[field]=info
+                continue
             dtype(info,config['kind_name'])
             if not info['type'].startswith(('integer','real','complex')):
                 raise ValueError('record fields require numeric values')
@@ -81,6 +90,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
     fields=policy['fields']
     if not isinstance(fields,dict) or set(fields)!=set(components)-{native_status}-set(owned_fields) or (not fields and not owned_fields):
         raise ValueError('result_record must review every non-status field exactly')
+    if set(encodings)-set(fields):
+        raise ValueError('field_encodings must name reviewed non-status result fields')
     reserved=set(names)|{status};args=[];initial=[];checks=[];copies=[];metadata=[]
     if array_size:
         if array_size in reserved or array_size.startswith('fb_'):
@@ -115,7 +126,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             generate.identifier(value)
             if value in reserved or value.startswith('fb_'):raise ValueError('record outputs must have unique new names')
             reserved.add(value)
-        args.append(dict(info,name=name,rank=1 if array_size else info['rank'],
+        transport=dict(info,type='integer') if field in conversions else info
+        args.append(dict(transport,name=name,rank=1 if array_size else info['rank'],
                          intent='out',attributes=['intent(out)']))
         initial.append('        '+name+'=0')
         for size in sizes:
@@ -123,6 +135,13 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
                              attributes=['intent(out)'],optional=False))
             initial.append('        '+size+'=0')
         member='fb_result%'+field
+        if field in conversions:
+            encoded_checks,encoded_copies=forward_record_encodings.render(conversions[field],member,name)
+            checks.extend(encoded_checks)
+            if array_size:
+                raise ValueError('encoded record fields currently require a scalar record result')
+            copies.extend(encoded_copies)
+            continue
         if array_size:
             checks.append('        if (size('+name+',kind=fb_record_size_kind)<'+array_size+') return')
             copies.append('        '+name+'(1:'+array_size+')='+member)
