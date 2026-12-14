@@ -7,6 +7,7 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_owned_components
 
 
 def prepare(policies,config,root):
@@ -92,7 +93,7 @@ def prepare(policies,config,root):
     return result
 
 
-def bind(mapping,args,node,tree,config,types):
+def bind(mapping,args,node,tree,config,types,*,root=None):
     model=dict(declarations=[],prepare=[],commit=[],actuals={},used=set(),mutable=False,
                output_completions={})
     if not isinstance(mapping,dict):
@@ -104,7 +105,7 @@ def bind(mapping,args,node,tree,config,types):
     imports=dict(discover.imports(module),**discover.imports(node));handles=[]
     status=config['status_argument']
     for name,rule in mapping.items():
-        if (not isinstance(rule,dict) or set(rule)-{'promote_optional','completion'}!={'type','access'}
+        if (not isinstance(rule,dict) or set(rule)-{'promote_optional','completion','component'}!={'type','access'}
                 or not isinstance(rule['type'],str) or rule['type'] not in types):
             raise ValueError('owned argument requires a known type and access policy')
         access=rule['access']
@@ -121,11 +122,17 @@ def bind(mapping,args,node,tree,config,types):
             raise ValueError('promote_optional must explicitly require an optional native object')
         match=re.fullmatch(r'(?:type|class)\(([a-z][a-z0-9_]*)\)',(info['type'] or '').replace(' ',''))
         entry=types[rule['type']];policy=entry['policy']
-        if (not match or info['rank']!=0 or info['optional']!=promoted
-                or attrs!={expected}|({'optional'} if promoted else set())):
-            raise ValueError('owned arguments require a required scalar of the reviewed native intent')
-        if imports.get(match[1],(config['native_module'],match[1]))!=(policy['module'],policy['type']):
-            raise ValueError('owned argument identity disagrees with its native provider')
+        component=None
+        if 'component' in rule:
+            if info['optional']!=promoted:
+                raise ValueError('optional owned components require explicit promotion')
+            component=forward_owned_components.review(rule['component'],info,access,node,tree,config,entry,root)
+        else:
+            if (not match or info['rank']!=0 or info['optional']!=promoted
+                    or attrs!={expected}|({'optional'} if promoted else set())):
+                raise ValueError('owned arguments require a required scalar of the reviewed native intent')
+            if imports.get(match[1],(config['native_module'],match[1]))!=(policy['module'],policy['type']):
+                raise ValueError('owned argument identity disagrees with its native provider')
         pointer='fb_object_'+name;work='fb_work_'+name
         generate.identifier(pointer);generate.identifier(work)
         model['used'].add(rule['type']);handles.append(name)
@@ -147,8 +154,8 @@ def bind(mapping,args,node,tree,config,types):
                 model['commit']+=['        call move_alloc('+work+','+pointer+'%value)']
             if access=='output':
                 model['output_completions'][name]=dict(type=rule['type'],completion=rule['completion'])
-        model['actuals'][name]=actual
-        info.update(type='type(c_ptr)',intent='in',attributes=['intent(in)'],optional=False,_owned=True)
+        model['actuals'][name]=actual+('%'+component if component else '')
+        info.update(type='type(c_ptr)',rank=0,shape=None,intent='in',attributes=['intent(in)'],optional=False,_owned=True)
     if len(handles)>1:
         checks=['        '+status+'='+str(config['invalid_status'])]
         for i,a in enumerate(handles):

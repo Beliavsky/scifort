@@ -8,6 +8,15 @@
 - Retain full native argument comments and readable dimension relationships in
   generated documentation, with unchanged C declarations and numerical ASTs.
 
+## 2026-12-14 - Owned allocatable component forwarding
+
+- Allow reviewed native allocatable input/inout arrays to use a public component
+  of a caller-owned opaque value, preserving allocation and optional-presence semantics.
+- Stage mutable parent values and commit only after native completion and output
+  capacity checks; preserve unrelated private fields and prior state on failure.
+- Review component accessibility, rank and exact kind providers without exposing
+  descriptors or adding project-specific generator logic.
+
 ## 2026-12-14 - Sparse solver contracts and native re-entry
 
 - Document purpose, required shapes, dimension relationships and empty extents

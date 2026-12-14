@@ -7,6 +7,15 @@ algorithms and applicable MIT/BSD notices. No third-party implementation is
 imported or reimplemented by this interface batch. SciPy/NumPy are used for
 development-time reference comparisons; their implementation code is not copied.
 
+## Owned allocatable component forwarding (2026-12-14)
+
+The component/provider review, owned argument/omission extension and independent
+persistent-counter fixture are original MIT code. This generic interface
+mechanism does not implement or adapt a numerical algorithm. It reuses the
+existing reviewed intrinsic value-copy and transaction machinery. Consuming
+projects retain their own state types, names and numerical contracts; no new
+dependency or other-project integration is introduced.
+
 ## Open-ended native completion codes (2026-12-14)
 
 The generic nonnegative-completion selector and its independent compiled

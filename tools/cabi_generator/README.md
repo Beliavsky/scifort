@@ -1,5 +1,70 @@
 # C ABI generator prototype
 
+## Owned allocatable array components
+
+A native allocatable array can use a public component of an existing reviewed
+owned value, preserving allocation state without exporting a Fortran descriptor:
+
+```json
+"owned_arguments": {
+  "history": {
+    "type": "workspace",
+    "component": "basis",
+    "access": "transactional",
+    "promote_optional": true
+  }
+}
+```
+
+The native `history` dummy must be an allocatable, deferred-shape array of rank
+one through fifteen. `transactional` requires native `intent(inout)`; `read` and
+`snapshot` require native `intent(in)`. Its rank, intrinsic category and exact
+named-kind provider must match the public allocatable `basis` component of the
+configured workspace type. Import aliases of the same kind are accepted. Kind
+expressions and procedure-local kind declarations are not evaluated. The existing
+value-copy review still excludes pointers, coarrays, finalizers, defined
+assignment and unreviewed nested types. Other record components may remain
+private. A component name is a single identifier, not a Fortran expression.
+
+The C argument is a required live opaque workspace handle. `promote_optional`
+must be explicitly true for an optional native array and omitted for a required
+array. An unallocated component remains unallocated on entry to the native call,
+and a promoted optional allocatable dummy is present even in that state. This
+preserves the distinction between absent, present/unallocated and allocated
+empty arrays. No fixed-size allocation is invented by the generator.
+
+Transactional calls stage a deep copy of the whole value and pass its selected
+component to the native procedure. Native failures, rejected completions and
+short output capacities preserve the original owner, including unrelated private
+components. Accepted native completion codes and every result/capacity check
+must pass before commit. `read` borrows the component; `snapshot` passes a private
+read-only value copy. Existing alias and callback restrictions remain in force.
+
+An entry selecting an absent optional inout array must review that omission:
+
+```json
+"omit_optional": {
+  "history": {
+    "type": "workspace",
+    "component": "basis",
+    "reason": "This entry selects absent native history."
+  }
+}
+```
+
+The omission reviews the same component/type/rank/kind contract without adding
+a C handle. Native `intent(out)` components, ordinary assumed-shape dummies,
+fixed-size components and nested component paths are outside this protocol.
+The consuming project owns the workspace type, numerical shape constraints,
+native completion policy and language-specific facade.
+
+`test_owned_components.py` uses an independent counter with private nested
+storage and a public persistent matrix. It checks required/promoted arrays,
+unallocated/empty states, resizing, kind aliases and mismatches, privacy,
+native-error/capacity rollback, unchanged private fields, read/snapshot access,
+explicit absence, null handles and independent concurrent calls through
+checked/optimized Fortran and strict C11/C++11/Python clients.
+
 ## Array-only Python packages
 
 Python policy `groups` may be an empty object when `array_groups` contains at

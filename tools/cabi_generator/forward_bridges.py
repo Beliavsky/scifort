@@ -177,16 +177,17 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if arg['name'] not in omitted:continue
         omission=omitted[arg['name']]
         if isinstance(omission,dict):
-            if set(omission)!={'type','reason'}:
+            if set(omission)-{'component'}!={'type','reason'}:
                 raise ValueError('omitted optional objects require a reviewed type and reason')
             comment(omission['reason'])
             if not arg['optional'] or 'intent(inout)' not in arg['attributes']:
                 raise ValueError('reviewed object omission requires optional intent(inout)')
             # Reuse the ordinary owned-input identity/attribute review on a
             # scratch inventory. The omitted object has no C handle or copy.
-            forward_objects.bind({arg['name']:dict(type=omission['type'],
-                access='transactional',promote_optional=True)},[dict(arg)],node,
-                tree,config,owned_types or {})
+            review=dict(type=omission['type'],access='transactional',promote_optional=True)
+            if 'component' in omission:review['component']=omission['component']
+            forward_objects.bind({arg['name']:review},[dict(arg)],node,
+                tree,config,owned_types or {},root=root)
             continue
         comment(omission)
         side_output=(any(k in entry for k in ('owned_array_output','owned_result',
@@ -204,7 +205,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     owned=entry.get('owned_arguments',{})
     if 'owned_arguments' in entry and not owned:
         raise ValueError('owned_arguments must review native scalar objects')
-    objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
+    objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {},root=root)
     objects['integer_imports']=(forward_integer_kinds.prepare(entry['integer_kinds'],args,node,tree,config)
                                 if 'integer_kinds' in entry else {})
     if 'owned_array_arguments' in entry:
