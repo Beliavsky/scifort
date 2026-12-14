@@ -1,3 +1,12 @@
+## 2026-12-14 - Sparse solver contracts and native re-entry
+
+- Document purpose, required shapes, dimension relationships and empty extents
+  for 44 sparse solver procedures and helpers, plus the shared LSMR entry point.
+- Mark sparse solver call chains and shared LSMR helpers explicitly recursive
+  for independent foreign calls; retain the numerical statements and licenses.
+- Validate 24 native solver programs with GNU Fortran 16.2.0 and 17.0.0,
+  in checked and optimized builds.
+
 ## 2026-12-14 - Open-ended native completion codes
 
 - Allow reviewed forwarding entries to accept all nonnegative native completion

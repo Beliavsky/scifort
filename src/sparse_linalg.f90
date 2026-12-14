@@ -109,14 +109,14 @@ module scifort_sparse_linalg
     ! A dense matrix-function callback receives a small projected matrix and
     ! must fill its same-shaped result.  status=0 indicates success.
     abstract interface
-        subroutine dense_matrix_function(matrix, value, status)
+        recursive subroutine dense_matrix_function(matrix, value, status)
             import dp
             real(dp), intent(in) :: matrix(:,:) !! Dense square argument to f.
             real(dp), intent(out) :: value(:,:) !! f(matrix), same square shape.
             integer, intent(out) :: status !! Zero on success, nonzero on failure.
         end subroutine dense_matrix_function
 
-        subroutine real_matvec_operator(x, y)
+        recursive subroutine real_matvec_operator(x, y)
             import dp
             real(dp), intent(in) :: x(:) !! Vector to which A is applied, length n.
             real(dp), intent(out) :: y(:) !! A*x, length n.
@@ -158,10 +158,12 @@ contains
 
     ! All solver kernels call this only on a previously validated CSR input.
     ! Do not allocate a temporary vector or rescan the matrix on each iteration.
-    pure subroutine csr_product(a, x, y)
+    recursive pure subroutine csr_product(a, x, y)
+        !! Apply an already validated CSR operator without allocating workspace.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0.
         type(csr_matrix), intent(in) :: a !! Canonical CSR operator, prevalidated.
-        real(dp), intent(in) :: x(:) !! Vector with a%n_cols entries.
-        real(dp), intent(out) :: y(:) !! Output vector with a%n_rows entries.
+        real(dp), intent(in) :: x(:) !! shape (n); Vector with a%n_cols entries.
+        real(dp), intent(out) :: y(:) !! shape (m); Output vector with a%n_rows entries.
         integer :: i, k
 
         y = 0.0_dp
@@ -174,17 +176,20 @@ contains
 
     ! Shared validation for square systems.  An optional boolean requests
     ! Jacobi left preconditioning; a missing/zero diagonal is a distinct error.
-    subroutine prepare(a, b, x, info, rtol, atol, maxiter, x0, jacobi, invdiag, threshold, cap, ilu)
+    recursive subroutine prepare(a, b, x, info, rtol, atol, maxiter, x0, jacobi, invdiag, threshold, cap, ilu)
+        !! Validate a square system and allocate its initial iterate and preconditioner.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Candidate square CSR coefficient matrix.
-        real(dp), intent(in) :: b(:) !! RHS of length n with finite entries.
-        real(dp), allocatable, intent(out) :: x(:) !! Initial iterate; zero if no x0.
+        real(dp), intent(in) :: b(:) !! shape (n); RHS of length n with finite entries.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Initial iterate; zero if no x0.
         integer, intent(out) :: info !! Zero when valid; negative on invalid input.
         real(dp), intent(in), optional :: rtol !! Relative tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Iteration or restart-cycle cap.
-        real(dp), intent(in), optional :: x0(:) !! Optional finite starting guess.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Optional finite starting guess.
         logical, intent(in), optional :: jacobi !! Apply inverse diagonal, default false.
-        real(dp), allocatable, intent(out) :: invdiag(:) !! Multiplicative preconditioner.
+        real(dp), allocatable, intent(out) :: invdiag(:) !! shape (n); Multiplicative preconditioner.
         real(dp), intent(out) :: threshold !! Max of absolute and relative residual targets.
         integer, intent(out) :: cap !! Iteration cap, default max(1,10*n).
         type(ilu0_factor), intent(in), optional :: ilu !! Validated ILU(0) factor, exclusive with Jacobi.
@@ -251,15 +256,18 @@ contains
         info = sparse_linalg_success
     end subroutine prepare
 
-    subroutine cg(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+    recursive subroutine cg(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real symmetric positive definite CSR matrix.
-        real(dp), intent(in) :: b(:) !! RHS vector of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Approximate solution, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); RHS vector of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution, length n.
         integer, intent(out) :: info !! 0 success, positive nonconvergence, negative invalid/breakdown.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Iteration cap, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Starting guess, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess, default zero.
         logical, intent(in), optional :: jacobi !! Enable diagonal inverse preconditioner.
         integer, intent(out), optional :: iterations !! Number of performed CG steps.
         real(dp), intent(out), optional :: residual_norm !! Norm of actual final residual.
@@ -345,15 +353,18 @@ contains
     ! the transpose inverse of the diagonal Jacobi preconditioner.
     ! Reference: Barrett et al., Templates for the Solution of Linear Systems,
     ! SIAM (1994), sections on BiCG and left preconditioning.
-    subroutine bicg(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+    recursive subroutine bicg(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real, canonical square CSR coefficient matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Last iterate, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Last iterate, length n.
         integer, intent(out) :: info !! 0 converged, positive nonconvergence, negative failure.
         real(dp), intent(in), optional :: rtol !! Relative true residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true residual tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Maximum iterations, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Finite starting guess, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Finite starting guess, default zero.
         logical, intent(in), optional :: jacobi !! Enable diagonal preconditioning, default false.
         integer, intent(out), optional :: iterations !! Number of performed BiCG iterations.
         real(dp), intent(out), optional :: residual_norm !! Euclidean norm of the true residual.
@@ -469,15 +480,18 @@ contains
     ! It can have irregular residual behavior; only a checked true residual
     ! (not its squared Krylov polynomial recurrence) establishes convergence.
     ! Reference: P. Sonneveld (1989); Barrett et al., Templates (1994).
-    subroutine cgs(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine cgs(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real, canonical square CSR coefficient matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Last iterate, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Last iterate, length n.
         integer, intent(out) :: info !! 0 converged, positive nonconvergence, negative failure.
         real(dp), intent(in), optional :: rtol !! Relative true residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true residual tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Maximum iterations, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Finite starting guess, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Finite starting guess, default zero.
         logical, intent(in), optional :: jacobi !! Enable diagonal preconditioning, default false.
         integer, intent(out), optional :: iterations !! Number of performed CGS iterations.
         real(dp), intent(out), optional :: residual_norm !! Euclidean norm of the true residual.
@@ -593,15 +607,18 @@ contains
     ! acting on the shadow space. Algorithm adapted from SciPy 1.17 qmr,
     ! scipy/sparse/linalg/_isolve/iterative.py (BSD-3-Clause): see
     ! LICENSES/scipy-qmr-BSD-3-Clause.txt and CODE_PROVENANCE.md.
-    subroutine qmr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+    recursive subroutine qmr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real, canonical square CSR matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side vector, length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Last approximation, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side vector, length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Last approximation, length n.
         integer, intent(out) :: info !! 0 converged; positive cap reached; negative failure.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default zero.
         integer, intent(in), optional :: maxiter !! Maximum QMR iterations, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Initial approximation, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Initial approximation, default zero.
         logical, intent(in), optional :: jacobi !! Right Jacobi inverse, default false.
         integer, intent(out), optional :: iterations !! Number of executed QMR steps.
         real(dp), intent(out), optional :: residual_norm !! Norm of true final residual ||b-A*x||.
@@ -748,15 +765,18 @@ contains
     ! src/optimize/krylov_iterative.f90. The A*M right-preconditioned variant
     ! is mathematically consistent. One iteration means a half-step.
     ! See LICENSES/scipy-tfqmr-BSD-3-Clause.txt.
-    subroutine tfqmr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine tfqmr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real, canonical square CSR coefficient matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side, length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Last approximation, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side, length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Last approximation, length n.
         integer, intent(out) :: info !! 0 converged; positive cap reached; negative failure.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default zero.
         integer, intent(in), optional :: maxiter !! Maximum half-iterations, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Initial approximation, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Initial approximation, default zero.
         logical, intent(in), optional :: jacobi !! Right Jacobi inverse, default false.
         integer, intent(out), optional :: iterations !! Number of executed TFQMR half-steps.
         real(dp), intent(out), optional :: residual_norm !! Norm of true final residual ||b-A*x||.
@@ -896,15 +916,18 @@ contains
         end if
     end subroutine tfqmr
 
-    subroutine bicgstab(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine bicgstab(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real square CSR matrix (not necessarily symmetric).
-        real(dp), intent(in) :: b(:) !! RHS vector of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Approximate solution, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); RHS vector of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution, length n.
         integer, intent(out) :: info !! 0 success, positive nonconvergence, negative invalid/breakdown.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Iteration cap, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Starting guess, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess, default zero.
         logical, intent(in), optional :: jacobi !! Enable diagonal inverse preconditioner.
         integer, intent(out), optional :: iterations !! Number of BiCGSTAB steps.
         real(dp), intent(out), optional :: residual_norm !! Norm of actual final residual.
@@ -1033,17 +1056,20 @@ contains
         if (info >= 0 .and. err <= threshold) info = 0
     end subroutine bicgstab
 
-    subroutine gmres(a, b, x, info, rtol, atol, maxiter, restart, x0, jacobi, &
+    recursive subroutine gmres(a, b, x, info, rtol, atol, maxiter, restart, x0, jacobi, &
             iterations, residual_norm, ilu)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real square CSR matrix.
-        real(dp), intent(in) :: b(:) !! RHS vector of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Approximate solution, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); RHS vector of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution, length n.
         integer, intent(out) :: info !! 0 success, positive cycles without convergence, negative error.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Restart-cycle cap, default max(1,10*n).
         integer, intent(in), optional :: restart !! Arnoldi dimension, default min(20,n).
-        real(dp), intent(in), optional :: x0(:) !! Starting guess, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess, default zero.
         logical, intent(in), optional :: jacobi !! Apply left diagonal preconditioning.
         integer, intent(out), optional :: iterations !! Total Arnoldi iterations.
         real(dp), intent(out), optional :: residual_norm !! Norm of actual final residual.
@@ -1195,7 +1221,7 @@ contains
     ! directions are M^{-1} v_j; the remaining directions are retained LGMRES
     ! corrections. Unlike left-preconditioned GMRES, all estimates here refer
     ! to the original Euclidean residual. Two MGS passes stabilize Arnoldi.
-    subroutine recycled_arnoldi_cycle(a, r, invdiag, inner_m, outer_v, recycle_c, &
+    recursive subroutine recycled_arnoldi_cycle(a, r, invdiag, inner_m, outer_v, recycle_c, &
             target, dx, projections, steps, info, ilu)
         type(csr_matrix), intent(in) :: a !! Prevalidated canonical square CSR operator.
         real(dp), intent(in) :: r(:) !! Starting residual orthogonal to recycle_c, length n.
@@ -1313,23 +1339,28 @@ contains
     ! flexible-GMRES cycle with normalized corrections from previous cycles.
     ! If supplied, outer_v transports corrections across related systems;
     ! image products are always recomputed, so changing A is supported.
-    subroutine lgmres(a, b, x, info, rtol, atol, maxiter, inner_m, outer_k, &
+    recursive subroutine lgmres(a, b, x, info, rtol, atol, maxiter, inner_m, outer_k, &
             x0, jacobi, iterations, residual_norm, ilu, outer_v)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted. If allocated, outer_v has r columns; r >= 0.
+        !! The solver retains at most min(outer_k,max(0,n-1)) columns on return;
+        !! the optional capacity uses its documented default when absent.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Square canonical CSR matrix, n by n.
-        real(dp), intent(in) :: b(:) !! Finite RHS vector of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Approximate solution, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution, length n.
         integer, intent(out) :: info !! 0 converged, >0 cycle cap, <0 invalid/breakdown.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default zero.
         integer, intent(in), optional :: maxiter !! Maximum outer cycles, default max(1,10*n).
         integer, intent(in), optional :: inner_m !! Krylov columns per cycle, default min(30,n).
         integer, intent(in), optional :: outer_k !! Maximum retained corrections, default three.
-        real(dp), intent(in), optional :: x0(:) !! Optional starting solution, length n.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Optional starting solution, length n.
         logical, intent(in), optional :: jacobi !! Right diagonal preconditioner, default false.
         integer, intent(out), optional :: iterations !! Total Arnoldi column evaluations.
         real(dp), intent(out), optional :: residual_norm !! Norm2(b-A*x), unpreconditioned.
         type(ilu0_factor), intent(in), optional :: ilu !! Optional right ILU(0), exclusive with Jacobi.
-        real(dp), allocatable, intent(inout), optional :: outer_v(:,:) !! Reused corrections, n by <=outer_k.
+        real(dp), allocatable, intent(inout), optional :: outer_v(:,:) !! shape (n,r); Reused corrections, n by <=outer_k.
         real(dp), allocatable :: invdiag(:), previous(:,:), empty(:,:), empty_coeff(:)
         real(dp), allocatable :: r(:), ax(:), dx(:), test_ax(:)
         real(dp) :: threshold, err, step_norm, corr
@@ -1439,23 +1470,28 @@ contains
     ! recycled (C,U) space: C = A*U, C**T C = I. We expose U rather than
     ! cached C because its images must be rebuilt for a changed operator.
     ! GCROT uses a projected right-preconditioned flexible Arnoldi cycle.
-    subroutine gcrotmk(a, b, x, info, rtol, atol, maxiter, m, k, x0, jacobi, &
+    recursive subroutine gcrotmk(a, b, x, info, rtol, atol, maxiter, m, k, x0, jacobi, &
             iterations, residual_norm, ilu, recycle_u)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted. If allocated, recycle_u has r columns; r >= 0.
+        !! The solver retains at most min(k,max(0,n-1)) columns on return;
+        !! the optional capacity uses its documented default when absent.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Square canonical CSR matrix, n by n.
-        real(dp), intent(in) :: b(:) !! Finite RHS vector of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Approximate solution, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution, length n.
         integer, intent(out) :: info !! 0 converged, >0 cycle cap, <0 invalid/breakdown.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance, default zero.
         integer, intent(in), optional :: maxiter !! Maximum outer cycles, default max(1,10*n).
         integer, intent(in), optional :: m !! GMRES columns per cycle, default min(20,n).
         integer, intent(in), optional :: k !! Maximum recycled directions, default min(m,n-1).
-        real(dp), intent(in), optional :: x0(:) !! Optional starting solution, length n.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Optional starting solution, length n.
         logical, intent(in), optional :: jacobi !! Right diagonal preconditioner, default false.
         integer, intent(out), optional :: iterations !! Total Arnoldi column evaluations.
         real(dp), intent(out), optional :: residual_norm !! Norm2(b-A*x), unpreconditioned.
         type(ilu0_factor), intent(in), optional :: ilu !! Optional right ILU(0), exclusive with Jacobi.
-        real(dp), allocatable, intent(inout), optional :: recycle_u(:,:) !! Recycled U basis, n by <=k.
+        real(dp), allocatable, intent(inout), optional :: recycle_u(:,:) !! shape (n,r); Recycled U basis, n by <=k.
         real(dp), allocatable :: invdiag(:), u(:,:), c(:,:), empty(:,:), r(:), ax(:)
         real(dp), allocatable :: dx(:), du(:), dc(:), projection(:)
         real(dp) :: threshold, err, gamma, delta, original_norm, image_norm
@@ -1616,16 +1652,19 @@ contains
     ! Reference: C. C. Paige and M. A. Saunders (1975), SIAM J. Numer. Anal.
     ! SciPy's BSD-3-Clause minres.py serves as the procedural reference;
     ! this version adds true shifted-residual checks and explicit CSR storage.
-    subroutine minres(a, b, x, info, rtol, atol, maxiter, x0, shift, jacobi, &
+    recursive subroutine minres(a, b, x, info, rtol, atol, maxiter, x0, shift, jacobi, &
             check_symmetry, iterations, residual_norm)
+        !! Solve a square sparse system while retaining the final approximate iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real symmetric one-based CSR matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side, length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Solution or last iterate, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side, length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution or last iterate, length n.
         integer, intent(out) :: info !! 0 converged; >0 iteration cap; <0 invalid/breakdown.
         real(dp), intent(in), optional :: rtol !! True-residual relative tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! True-residual absolute tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Iteration cap, default max(1,10*n).
-        real(dp), intent(in), optional :: x0(:) !! Optional finite starting guess.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Optional finite starting guess.
         real(dp), intent(in), optional :: shift !! Solve (A-shift*I)x=b; default 0.
         logical, intent(in), optional :: jacobi !! Inverse-diagonal SPD preconditioner, default false.
         logical, intent(in), optional :: check_symmetry !! Validate A=A**T, default false.
@@ -1778,21 +1817,24 @@ contains
     ! Symmetric sparse Ritz pairs via block orthogonal subspace iteration.
     ! A dependency-free real eigsh subset; not a substitute for implicitly
     ! restarted ARPACK on difficult clustered/large-scale spectral problems.
-    subroutine eigsh(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigsh(a, k, eigenvalues, eigenvectors, info, which, tol, &
             maxiter, ncv, v0, iterations, residual_norms, check_symmetry, &
             sigma, inner_rtol, inner_maxiter, method)
+        !! Approximate selected sparse eigenpairs and report their true residual norms.
+        !! n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Symmetric, finite real n-by-n CSR matrix.
         integer, intent(in) :: k !! Number of eigenpairs, 1 <= k < n.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! Ritz values, length k.
-        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Unit eigenvectors, n by k.
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Ritz values, length k.
+        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Unit eigenvectors, n by k.
         integer, intent(out) :: info !! 0 if every true residual converged; >0 cap; -1 invalid.
         character(len=*), intent(in), optional :: which !! LA, SA, LM, or SM; default LM; shifted modes use inverse spectrum.
         real(dp), intent(in), optional :: tol !! Relative residual bound, default 1e-8.
         integer, intent(in), optional :: maxiter !! Maximum block updates, default max(300,20*n).
         integer, intent(in), optional :: ncv !! Block subspace dimension, k+1 through n.
-        real(dp), intent(in), optional :: v0(:) !! Optional initial direction of length n.
+        real(dp), intent(in), optional :: v0(:) !! shape (n); Optional initial direction of length n.
         integer, intent(out), optional :: iterations !! Number of block iterations.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True ||A*v-lambda*v||.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True ||A*v-lambda*v||.
         logical, intent(in), optional :: check_symmetry !! Validate symmetry; default true.
         real(dp), intent(in), optional :: sigma !! Shift for (A-sigma*I)**(-1); shifted SM needs ncv=n.
         real(dp), intent(in), optional :: inner_rtol !! MINRES shifted-solve tolerance, default 1e-12.
@@ -2041,22 +2083,25 @@ contains
     ! nearly multiple eigenvalues and costs O(n*ncv) auxiliary storage.
     ! Convergence uses *true* original-operator residuals.  The selected
     ! vectors are soft-locked, not exactly deflated as in ARPACK.
-    subroutine eigsh_lanczos(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigsh_lanczos(a, k, eigenvalues, eigenvectors, info, which, tol, &
             maxiter, ncv, v0, iterations, residual_norms, locked_count, &
             matvecs, check_symmetry, sigma, inner_rtol, inner_maxiter, &
             hard_locking, block_size)
+        !! Approximate selected sparse eigenpairs and report their true residual norms.
+        !! n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real symmetric canonical CSR matrix.
         integer, intent(in) :: k !! Requested eigenpairs, 1 <= k < n.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! Eigenvalues in ascending order.
-        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Normalized vectors, n by k.
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Eigenvalues in ascending order.
+        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Normalized vectors, n by k.
         integer, intent(out) :: info !! 0 converged; >0 cycles exhausted; <0 invalid/breakdown.
         character(len=*), intent(in), optional :: which !! LM, LA, SA; SM requires ncv=n; shifted ranks inverse eigenvalues.
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance, default 1e-8.
         integer, intent(in), optional :: maxiter !! Maximum restarts, default 150.
         integer, intent(in), optional :: ncv !! Krylov subspace width k+1 .. n.
-        real(dp), intent(in), optional :: v0(:) !! Optional nonzero real starting vector.
+        real(dp), intent(in), optional :: v0(:) !! shape (n); Optional nonzero real starting vector.
         integer, intent(out), optional :: iterations !! Completed Krylov cycles.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True residuals.
         integer, intent(out), optional :: locked_count !! Converged selected Ritz pairs.
         integer, intent(out), optional :: matvecs !! Outer products or inverse solves; excludes inner Krylov steps.
         logical, intent(in), optional :: check_symmetry !! Default true.
@@ -2330,21 +2375,24 @@ contains
     ! This method is valid for *symmetric* A.  Orthogonally projecting out
     ! right eigenvectors alone does not give safe deflation for a general
     ! nonsymmetric operator; the Arnoldi routine keeps its existing behavior.
-    subroutine eigsh_lanczos_deflated(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigsh_lanczos_deflated(a, k, eigenvalues, eigenvectors, info, which, tol, &
             maxiter, ncv, v0, iterations, residual_norms, locked_count, &
             matvecs, check_symmetry, sigma, inner_rtol, inner_maxiter, block_size)
+        !! Approximate selected sparse eigenpairs and report their true residual norms.
+        !! n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Canonical real symmetric sparse operator.
         integer, intent(in) :: k !! Number of eigenpairs requested, between 1 and n-1.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! Selected eigenvalues, ascending.
-        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Unit vectors, n by k.
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Selected eigenvalues, ascending.
+        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Unit vectors, n by k.
         integer, intent(out) :: info !! 0 converged, >0 exhausted, <0 invalid/breakdown.
         character(len=*), intent(in), optional :: which !! LM, LA, SA, or SM; default LM.
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance, default 1e-8.
         integer, intent(in), optional :: maxiter !! Restart-cycle limit, default 150.
         integer, intent(in), optional :: ncv !! Active subspace width, k+1 through n.
-        real(dp), intent(in), optional :: v0(:) !! Optional nonzero starting direction.
+        real(dp), intent(in), optional :: v0(:) !! shape (n); Optional nonzero starting direction.
         integer, intent(out), optional :: iterations !! Completed search cycles.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True residual norms.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True residual norms.
         integer, intent(out), optional :: locked_count !! Persistently converged eigenpairs.
         integer, intent(out), optional :: matvecs !! Outer products and shifted solves.
         logical, intent(in), optional :: check_symmetry !! Verify symmetry, default true.
@@ -2664,7 +2712,7 @@ contains
     ! Fully reorthogonalize one active basis direction against all locked
     ! symmetric modes and the preceding active directions.  Deterministic
     ! coordinate complements handle invariant-subspace breakdown without RNG.
-    subroutine orthogonalize_deflated(q, j, frozen, nlocked, ok)
+    recursive subroutine orthogonalize_deflated(q, j, frozen, nlocked, ok)
         real(dp), intent(inout) :: q(:,:) !! Active basis, with candidate in column j.
         integer, intent(in) :: j !! One-based candidate column index.
         real(dp), intent(in) :: frozen(:,:) !! Orthogonal hard-locked eigenvectors.
@@ -2699,7 +2747,7 @@ contains
     ! Two-pass modified Gram--Schmidt for a Lanczos expansion direction.
     ! Fallback to a deterministic orthogonal complement on exact breakdown,
     ! allowing a basis to span invariant subspaces and zero matrices.
-    subroutine lanczos_orthogonalize(q,j)
+    recursive subroutine lanczos_orthogonalize(q,j)
         real(dp), intent(inout) :: q(:,:) !! Existing orthonormal columns; normalize column j.
         integer, intent(in) :: j !! One-based candidate column, j >= 2.
         integer :: pass, i, trial, n
@@ -2722,21 +2770,24 @@ contains
         q(:,j) = 0.0_dp
     end subroutine lanczos_orthogonalize
 
-    subroutine eigs(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigs(a, k, eigenvalues, eigenvectors, info, which, tol, &
             maxiter, ncv, v0, iterations, residual_norms, sigma, &
             inner_rtol, inner_maxiter, inner_restart, method, block_size)
+        !! Approximate selected sparse eigenpairs and report their true residual norms.
+        !! n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Finite real n-by-n canonical CSR matrix.
         integer, intent(in) :: k !! Number of eigenpairs; 1 <= k < n.
-        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! Complex Ritz values, length k.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Complex unit vectors, n by k.
+        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Complex Ritz values, length k.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Complex unit vectors, n by k.
         integer, intent(out) :: info !! 0 success, >0 nonconvergence, -1 invalid, -2 breakdown.
         character(len=*), intent(in), optional :: which !! LM, SM, LR, SR, LI, SI; reduced SM uses zero-shift inverse.
         real(dp), intent(in), optional :: tol !! Relative true-residual bound; default 1e-8.
         integer, intent(in), optional :: maxiter !! Maximum subspace updates, default 600.
         integer, intent(in), optional :: ncv !! Subspace size, k+1 .. n; default max(20,2*k+8).
-        complex(dp), intent(in), optional :: v0(:) !! Nonzero finite initial search direction, length n.
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Nonzero finite initial search direction, length n.
         integer, intent(out), optional :: iterations !! Number of subspace updates.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True eigenpair residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True eigenpair residuals.
         complex(dp), intent(in), optional :: sigma !! Optional complex shift; use which='LM' for nearest eigenvalues.
         real(dp), intent(in), optional :: inner_rtol !! Relative shifted-GMRES residual target, default 1e-11.
         integer, intent(in), optional :: inner_maxiter !! Total inner Arnoldi iterations, default max(200,10*n).
@@ -2961,22 +3012,25 @@ contains
     ! block_size > 1 advances independent Krylov search directions and
     ! restarts from separate Ritz residuals to capture repeated eigenspaces.
     ! The original block-iteration eigs remains available.
-    subroutine eigs_arnoldi(a, k, eigenvalues, eigenvectors, info, which, tol, &
+    recursive subroutine eigs_arnoldi(a, k, eigenvalues, eigenvectors, info, which, tol, &
             maxiter, ncv, v0, iterations, residual_norms, locked_count, &
             matvecs, sigma, inner_rtol, inner_maxiter, inner_restart, &
             schur_locking, schur_locked_count, block_size)
+        !! Approximate selected sparse eigenpairs and report their true residual norms.
+        !! n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Square real canonical CSR matrix.
         integer, intent(in) :: k !! Number of eigenpairs, 1 <= k < n.
-        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! Complex Ritz values, length k.
-        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Complex Ritz vectors, n by k.
+        complex(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); Complex Ritz values, length k.
+        complex(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); Complex Ritz vectors, n by k.
         integer, intent(out) :: info !! 0 true residuals pass; positive exhaustion; negative error.
         character(len=*), intent(in), optional :: which !! LM, LR, SR, LI, SI; SM needs ncv=n; shifted ranks inverse Ritz values.
         real(dp), intent(in), optional :: tol !! Relative true residual target; default 1e-8.
         integer, intent(in), optional :: maxiter !! Max restart cycles, default 150.
         integer, intent(in), optional :: ncv !! Subspace dimension, k+1 through n.
-        complex(dp), intent(in), optional :: v0(:) !! Optional finite nonzero initial vector.
+        complex(dp), intent(in), optional :: v0(:) !! shape (n); Optional finite nonzero initial vector.
         integer, intent(out), optional :: iterations !! Number of restart cycles performed.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! True residual norms.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); True residual norms.
         integer, intent(out), optional :: locked_count !! Wanted Ritz pairs passing tolerance.
         integer, intent(out), optional :: matvecs !! Outer products or inverse solves, excluding inner Krylov steps.
         complex(dp), intent(in), optional :: sigma !! Complex normal-mode shift for inverse (A-sigma*I)**(-1).
@@ -3389,7 +3443,7 @@ contains
     ! Two-pass modified Gram--Schmidt with deterministic complement fallback
     ! when an Arnoldi direction breaks down.  The fallback never relies on a
     ! global random-number generator.
-    subroutine arnoldi_orthogonalize(q, j)
+    recursive subroutine arnoldi_orthogonalize(q, j)
         complex(dp), intent(inout) :: q(:,:) !! Basis; normalize column j against 1..j-1.
         integer, intent(in) :: j !! One-based column to orthogonalize.
         integer :: i, pass, trial, n
@@ -3416,7 +3470,7 @@ contains
     ! a real CSR input but accepts complex shifts, right-hand sides and
     ! solutions, without constructing a shifted CSR matrix or dense inverse.
     ! The inner iteration count is the total Arnoldi-step budget.
-    subroutine complex_shift_gmres(a, sigma, b, x, info, rtol, maxiter, restart)
+    recursive subroutine complex_shift_gmres(a, sigma, b, x, info, rtol, maxiter, restart)
         type(csr_matrix), intent(in) :: a !! Real square canonical CSR operator.
         complex(dp), intent(in) :: sigma !! Complex shift for the linear system.
         complex(dp), intent(in) :: b(:) !! Complex right-hand side of length n.
@@ -3526,7 +3580,7 @@ contains
         end do
     end subroutine complex_shift_gmres
 
-    pure subroutine csr_complex_product(a, x, y)
+    recursive pure subroutine csr_complex_product(a, x, y)
         type(csr_matrix), intent(in) :: a !! Validated real CSR matrix.
         complex(dp), intent(in) :: x(:) !! Complex input vector.
         complex(dp), intent(out) :: y(:) !! Complex product vector.
@@ -3539,7 +3593,7 @@ contains
         end do
     end subroutine csr_complex_product
 
-    subroutine orthonormal_complex(q)
+    recursive subroutine orthonormal_complex(q)
         complex(dp), intent(inout) :: q(:,:) !! Complex n-by-p basis, orthonormalized in place.
         real(dp) :: magnitude
         integer :: i,j,attempt,pass,n
@@ -3564,7 +3618,7 @@ contains
         end do
     end subroutine orthonormal_complex
 
-    pure real(dp) function nonsymmetric_priority(value, target) result(priority)
+    recursive pure real(dp) function nonsymmetric_priority(value, target) result(priority)
         complex(dp), intent(in) :: value !! Complex eigenvalue.
         character(len=2), intent(in) :: target !! Mode LM, SM, LR, SR, LI, SI.
         select case(target)
@@ -3584,7 +3638,7 @@ contains
     end function nonsymmetric_priority
 
     ! Unit Householder reflector I-2*v*v^H that maps x to an e_1 multiple.
-    subroutine complex_reflector(x, v)
+    recursive subroutine complex_reflector(x, v)
         complex(dp), intent(in) :: x(:) !! Column segment to be eliminated.
         complex(dp), intent(out) :: v(:) !! Unit Householder direction, zero when no operation.
         complex(dp) :: phase
@@ -3601,7 +3655,7 @@ contains
     end subroutine complex_reflector
 
     ! Form U (unitary), R (upper triangular) with B=U*R, from Householder QR.
-    subroutine complex_qr(b, u, r)
+    recursive subroutine complex_qr(b, u, r)
         complex(dp), intent(in) :: b(:,:) !! Square matrix to factorize.
         complex(dp), intent(out) :: u(:,:) !! Unitary Q factor.
         complex(dp), intent(out) :: r(:,:) !! Upper triangular R factor.
@@ -3630,7 +3684,7 @@ contains
     ! Complex Schur triangularization with Wilkinson-shift QR; eigenvectors
     ! are recovered from triangular back-substitution.  p is intentionally
     ! small (the subspace dimension), and no external LAPACK is required.
-    subroutine complex_schur_eigensystem(h, values, vectors, info, schur_vectors)
+    recursive subroutine complex_schur_eigensystem(h, values, vectors, info, schur_vectors)
         complex(dp), intent(in) :: h(:,:) !! Small complex square Rayleigh--Ritz matrix.
         complex(dp), intent(out) :: values(:) !! Eigenvalues (unsorted).
         complex(dp), intent(out) :: vectors(:,:) !! Right complex unit eigenvectors.
@@ -3728,7 +3782,7 @@ contains
         info=sparse_linalg_success
     end subroutine complex_schur_eigensystem
 
-    pure real(dp) function complex_norm(x) result(magnitude)
+    recursive pure real(dp) function complex_norm(x) result(magnitude)
         complex(dp), intent(in) :: x(:) !! Complex vector whose Euclidean norm is needed.
         real(dp) :: scale
         scale = maxval(abs(x))
@@ -3736,7 +3790,7 @@ contains
         if (scale > 0.0_dp) magnitude = scale*sqrt(sum((abs(x)/scale)**2))
     end function complex_norm
 
-    pure real(dp) function symmetric_shift_priority(value, sigma, target) result(priority)
+    recursive pure real(dp) function symmetric_shift_priority(value, sigma, target) result(priority)
         real(dp), intent(in) :: value !! Rayleigh--Ritz value of original A.
         real(dp), intent(in) :: sigma !! Real shift of inverse operator.
         character(len=2), intent(in) :: target !! LM, SM, LA, or SA, applied to inverse eigenvalues.
@@ -3762,7 +3816,7 @@ contains
         end select
     end function symmetric_shift_priority
 
-    pure real(dp) function spectral_priority(value, target) result(priority)
+    recursive pure real(dp) function spectral_priority(value, target) result(priority)
         real(dp), intent(in) :: value !! Eigenvalue of original symmetric operator.
         character(len=2), intent(in) :: target !! One of LA, SA, LM, SM.
         select case(target)
@@ -3777,7 +3831,7 @@ contains
         end select
     end function spectral_priority
 
-    subroutine orthonormal_columns(q)
+    recursive subroutine orthonormal_columns(q)
         real(dp), intent(inout) :: q(:,:) !! n-by-p columns replaced by orthonormal vectors.
         real(dp) :: mag
         integer :: i, j, attempt, pass, n
@@ -3802,7 +3856,7 @@ contains
         end do
     end subroutine orthonormal_columns
 
-    subroutine symmetric_jacobi_small(a, eigenvalues, eigenvectors, info)
+    recursive subroutine symmetric_jacobi_small(a, eigenvalues, eigenvectors, info)
         real(dp), intent(inout) :: a(:,:) !! Small dense symmetric matrix, overwritten.
         real(dp), intent(out) :: eigenvalues(:) !! Eigenvalues of original matrix.
         real(dp), intent(out) :: eigenvectors(:,:) !! Orthonormal eigenvector columns.
@@ -3873,23 +3927,29 @@ contains
     ! conjugate search directions.  Columns are explicitly B-orthogonalized
     ! (B=I when omitted); only the at-most-3*k projected eigenproblem is dense.
     ! Independent implementation of the Knyazev (2001) method. No BLAS.
-    subroutine lobpcg(a, x0, eigenvalues, eigenvectors, info, largest, tol, &
+    recursive subroutine lobpcg(a, x0, eigenvalues, eigenvectors, info, largest, tol, &
             maxiter, b, m, y, jacobi, iterations, residual_norms, &
             check_symmetry)
+        !! Compute constrained, optionally generalized symmetric sparse eigenpairs.
+        !! n = a%n_rows = a%n_cols, k = size(x0,2), c = size(y,2) when y is present.
+        !! n >= 1, k >= 1, c >= 0 and k+c <= n; absent y means c = 0.
+        !! Optional b and m are square n-by-n sparse operators.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real symmetric n-by-n CSR operator.
-        real(dp), intent(in) :: x0(:,:) !! Initial n-by-k linearly independent vectors.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! k Ritz values, descending if largest.
-        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! n-by-k B-orthonormal eigenvectors.
+        real(dp), intent(in) :: x0(:,:) !! shape (n,k); Initial n-by-k linearly independent vectors.
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k); k Ritz values, descending if largest.
+        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k); n-by-k B-orthonormal eigenvectors.
         integer, intent(out) :: info !! 0 converged; positive iteration cap; negative invalid/breakdown.
         logical, intent(in), optional :: largest !! Largest eigenvalues by default; false selects smallest.
         real(dp), intent(in), optional :: tol !! Absolute eigen-residual tolerance; default n*sqrt(epsilon).
         integer, intent(in), optional :: maxiter !! Block iterations, default 20.
         type(csr_matrix), intent(in), optional :: b !! Optional symmetric positive-definite B (A*x=lambda*B*x).
         type(csr_matrix), intent(in), optional :: m !! Optional symmetric positive-definite preconditioner action.
-        real(dp), intent(in), optional :: y(:,:) !! Constraint directions, B-orthogonal complement.
+        real(dp), intent(in), optional :: y(:,:) !! shape (n,c); Constraint directions, B-orthogonal complement.
         logical, intent(in), optional :: jacobi !! Positive diagonal preconditioner; exclusive with m.
         integer, intent(out), optional :: iterations !! Number of completed block iterations.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! ||A*x-lambda*B*x||; projected when Y is supplied.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); ||A*x-lambda*B*x||; projected when Y is
+        !! supplied.
         logical, intent(in), optional :: check_symmetry !! Validate A and B symmetry, default true.
         real(dp), allocatable :: x(:,:), p(:,:), w(:,:), r(:,:), ax(:,:), bx(:,:), &
             s(:,:), bs(:,:), as(:,:), qy(:,:), bqy(:,:), empty(:,:), &
@@ -4076,7 +4136,7 @@ contains
 
     contains
 
-        subroutine apply_b(v,bv)
+        recursive subroutine apply_b(v,bv)
             real(dp), intent(in) :: v(:) !! Input length n.
             real(dp), intent(out) :: bv(:) !! Output B*v, or v if B absent.
             if (present(b)) then
@@ -4086,7 +4146,7 @@ contains
             end if
         end subroutine apply_b
 
-        logical function symmetric_csr(mat) result(ok)
+        recursive logical function symmetric_csr(mat) result(ok)
             type(csr_matrix), intent(in) :: mat !! Canonical square CSR matrix.
             integer :: row, entry, column, other
             real(dp) :: opposite
@@ -4104,7 +4164,7 @@ contains
             ok = .true.
         end function symmetric_csr
 
-        subroutine append_direction(vin, basis, bbasis, used, guard, bguard, ng, ok)
+        recursive subroutine append_direction(vin, basis, bbasis, used, guard, bguard, ng, ok)
             real(dp), intent(in) :: vin(:) !! Candidate length n.
             real(dp), intent(inout) :: basis(:,:) !! Accumulating B-orthonormal directions.
             real(dp), intent(inout) :: bbasis(:,:) !! Matching B*basis products.
@@ -4145,7 +4205,7 @@ contains
             ok = .true.
         end subroutine append_direction
 
-        subroutine update_ritz(ns, retain_p, error_code)
+        recursive subroutine update_ritz(ns, retain_p, error_code)
             integer, intent(in) :: ns !! Current B-orthonormal subspace dimension.
             logical, intent(in) :: retain_p !! Preserve W/P search corrections.
             integer, intent(out) :: error_code !! Zero on success.
@@ -4191,7 +4251,7 @@ contains
             error_code=sparse_linalg_success
         end subroutine update_ritz
 
-        subroutine compute_residuals()
+        recursive subroutine compute_residuals()
             integer :: j
             do j=1,k
                 call csr_product(a,x(:,j),ax(:,j))
@@ -4217,21 +4277,24 @@ contains
     ! ncv is a strict upper bound on the basis size.  If the requested triplets
     ! do not converge within this space, return a positive info code.
     ! Smallest singular values require a full right Krylov basis; see docs.
-    subroutine svds(a, k, u, s, vt, info, which, tol, ncv, maxiter, v0, &
+    recursive subroutine svds(a, k, u, s, vt, info, which, tol, ncv, maxiter, v0, &
             iterations, residual_norms)
+        !! Approximate sparse singular triplets and report their true residual norms.
+        !! m = a%n_rows, n = a%n_cols, q = min(m,n); 1 <= k <= q.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Canonical finite m-by-n CSR matrix.
         integer, intent(in) :: k !! Requested singular triplets, 1 <= k <= min(m,n).
-        real(dp), allocatable, intent(out) :: u(:,:) !! Left vectors, shape (m,k).
-        real(dp), allocatable, intent(out) :: s(:) !! Singular values, length k, ascending.
-        real(dp), allocatable, intent(out) :: vt(:,:) !! Transposed right vectors, (k,n).
+        real(dp), allocatable, intent(out) :: u(:,:) !! shape (m,k); Left vectors, shape (m,k).
+        real(dp), allocatable, intent(out) :: s(:) !! shape (k); Singular values, length k, ascending.
+        real(dp), allocatable, intent(out) :: vt(:,:) !! shape (k,n); Transposed right vectors, (k,n).
         integer, intent(out) :: info !! 0 success; positive steps on nonconvergence; negative on invalid input/breakdown.
         character(len=*), intent(in), optional :: which !! 'LM' (default) or 'SM'.
         real(dp), intent(in), optional :: tol !! Relative true-residual tolerance, default 1e-8; 0 means machine precision.
         integer, intent(in), optional :: ncv !! Max Golub--Kahan basis width, default min(q,max(40,8*k+16)).
         integer, intent(in), optional :: maxiter !! Maximum bidiagonalization steps; default ncv.
-        real(dp), intent(in), optional :: v0(:) !! Initial vector on shorter side, length q=min(m,n).
+        real(dp), intent(in), optional :: v0(:) !! shape (q); Initial vector on shorter side, length q=min(m,n).
         integer, intent(out), optional :: iterations !! Number of Golub--Kahan steps used.
-        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! Combined true left/right singular residuals.
+        real(dp), allocatable, intent(out), optional :: residual_norms(:) !! shape (k); Combined true left/right singular residuals.
         type(csr_matrix) :: op, opt
         real(dp), allocatable :: vbasis(:,:), ubasis(:,:), work(:), nextv(:), &
             left(:,:), right(:,:), singular(:), residuals(:)
@@ -4395,7 +4458,7 @@ contains
 
     ! Find a deterministic coordinate direction outside the current right
     ! Krylov space.  This permits new chains after an exact beta breakdown.
-    subroutine independent_seed(q, v, ok)
+    recursive subroutine independent_seed(q, v, ok)
         real(dp), intent(in) :: q(:,:) !! Previously orthonormal directions, n by j.
         real(dp), intent(out) :: v(:) !! New unit direction, length n.
         logical, intent(out) :: ok !! True if an orthogonal complement exists.
@@ -4429,7 +4492,7 @@ contains
     ! One-sided Jacobi SVD of the small projected operator A*V.  Although
     ! this is a tall p-by-j array, j is at most the user-selected ncv; we
     ! never form A**T*A, which would square the conditioning of A.
-    subroutine projected_svds(a,at,basis,k,target,tolerance,left,singular,right,residuals,converged,valid)
+    recursive subroutine projected_svds(a,at,basis,k,target,tolerance,left,singular,right,residuals,converged,valid)
         type(csr_matrix), intent(in) :: a !! Tall p-by-q sparse operator.
         type(csr_matrix), intent(in) :: at !! Transposed q-by-p CSR operator.
         real(dp), intent(in) :: basis(:,:) !! Orthonormal q-by-t trial right basis.
@@ -4599,10 +4662,13 @@ contains
         valid = .true.
     end subroutine projected_svds
 
-    subroutine lsmr(a, b, x, istop, itn, normr, damp, atol, btol, conlim, maxiter)
+    recursive subroutine lsmr(a, b, x, istop, itn, normr, damp, atol, btol, conlim, maxiter)
+        !! Solve a rectangular damped least-squares system and report its stopping code.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0. Empty matrix extents are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Real m-by-n canonical CSR matrix.
-        real(dp), intent(in) :: b(:) !! RHS vector of length m.
-        real(dp), allocatable, intent(out) :: x(:) !! Least-squares vector of length n.
+        real(dp), intent(in) :: b(:) !! shape (m); RHS vector of length m.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Least-squares vector of length n.
         integer, intent(out) :: istop !! SciPy LSMR stop code; -1 invalid input.
         integer, intent(out), optional :: itn !! Number of Golub-Kahan steps.
         real(dp), intent(out), optional :: normr !! Estimated residual norm.
@@ -4651,19 +4717,19 @@ contains
         if (present(itn)) itn = steps
         if (present(normr)) normr = normr_true()
     contains
-        subroutine matvec(v, product)
+        recursive subroutine matvec(v, product)
             real(dp), intent(in) :: v(:) !! Vector for A multiplication.
             real(dp), intent(out) :: product(:) !! Resulting product A*v.
             call csr_product(a,v,product)
         end subroutine matvec
 
-        subroutine rmatvec(v, product)
+        recursive subroutine rmatvec(v, product)
             real(dp), intent(in) :: v(:) !! Vector for transpose(A) multiplication.
             real(dp), intent(out) :: product(:) !! Resulting A^T*v.
             call csr_product(at,v,product)
         end subroutine rmatvec
 
-        real(dp) function normr_true() result(rnorm)
+        recursive real(dp) function normr_true() result(rnorm)
             real(dp) :: product(a%n_rows)
             call csr_product(a,x,product)
             rnorm = norm2(b-product)
@@ -4672,7 +4738,8 @@ contains
     ! Zero-fill incomplete LU factorization.  All entries are retained on the
     ! canonical CSR sparsity pattern, with strict lower/upper factors stored
     ! together.  This is ILU(0), not a wrapper around SuperLU's spilu (ILUTP).
-    pure logical function valid_ilu0(factor) result(ok)
+    recursive pure logical function valid_ilu0(factor) result(ok)
+        !! Validate a sparse triangular factor representation.
         type(ilu0_factor), intent(in) :: factor !! Factorization to inspect.
         integer :: i, p
 
@@ -4691,7 +4758,7 @@ contains
     end function valid_ilu0
 
     ! Find a column's stored index in an already-sorted CSR row.
-    pure integer function row_position(a, row, column) result(position)
+    recursive pure integer function row_position(a, row, column) result(position)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: row !! One-based row number.
         integer, intent(in) :: column !! One-based column number.
@@ -4713,7 +4780,8 @@ contains
         end do
     end function row_position
 
-    subroutine ilu0(a, factor, info, diagonal_shift)
+    recursive subroutine ilu0(a, factor, info, diagonal_shift)
+        !! Construct sparse triangular factors with a native integer completion status.
         type(csr_matrix), intent(in) :: a !! Square canonical CSR input, finite entries.
         type(ilu0_factor), intent(out) :: factor !! L (unit diagonal) and U in CSR pattern.
         integer, intent(out) :: info !! Zero success; -1 invalid, -3 zero or unstable pivot.
@@ -4782,10 +4850,12 @@ contains
 
     ! Internal solve for a previously validated ILU(0) factor; avoids an
     ! allocation and a full validation scan on each Krylov iteration.
-    pure subroutine ilu0_apply(factor, b, x)
+    recursive pure subroutine ilu0_apply(factor, b, x)
+        !! Apply validated sparse triangular factors to one or more right-hand sides.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0. Empty systems are permitted.
         type(ilu0_factor), intent(in) :: factor !! Previously validated factors.
-        real(dp), intent(in) :: b(:) !! Right-hand side, length n.
-        real(dp), intent(out) :: x(:) !! M^{-1} b, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Right-hand side, length n.
+        real(dp), intent(out) :: x(:) !! shape (n); M^{-1} b, length n.
         integer :: i, k, n
 
         n = size(b)
@@ -4803,10 +4873,13 @@ contains
         end do
     end subroutine ilu0_apply
 
-    subroutine ilu0_solve(factor, b, x, info)
+    recursive subroutine ilu0_solve(factor, b, x, info)
+        !! Apply validated sparse triangular factors to one or more right-hand sides.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(ilu0_factor), intent(in) :: factor !! Previously factorized square matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side, length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Preconditioned result.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side, length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Preconditioned result.
         integer, intent(out) :: info !! Zero success; negative validation/breakdown.
 
         allocate(x(0))
@@ -4824,10 +4897,12 @@ contains
         end if
     end subroutine ilu0_solve
 
-    pure subroutine apply_square_preconditioner(invdiag, r, z, ilu)
-        real(dp), intent(in) :: invdiag(:) !! Jacobi inverse (all ones if disabled).
-        real(dp), intent(in) :: r(:) !! Vector to precondition.
-        real(dp), intent(out) :: z(:) !! Preconditioned vector.
+    recursive pure subroutine apply_square_preconditioner(invdiag, r, z, ilu)
+        !! Apply an inverse diagonal or a validated ILU preconditioner.
+        !! n = size(r), n >= 0; an optional ilu factor has n rows and columns.
+        real(dp), intent(in) :: invdiag(:) !! shape (n); Jacobi inverse (all ones if disabled).
+        real(dp), intent(in) :: r(:) !! shape (n); Vector to precondition.
+        real(dp), intent(out) :: z(:) !! shape (n); Preconditioned vector.
         type(ilu0_factor), intent(in), optional :: ilu !! Optional ILU(0) factor.
 
         if (present(ilu)) then
@@ -4852,7 +4927,8 @@ contains
     ! entries separately (capped by n), chosen by magnitude.  The diagonal
     ! is never dropped.  These are per-row budgets, not SuperLU's global
     ! storage accounting, so the sparsity patterns need not match SciPy.
-    subroutine spilu_csr(a, factor, info, drop_tol, fill_factor, diagonal_shift)
+    recursive subroutine spilu_csr(a, factor, info, drop_tol, fill_factor, diagonal_shift)
+        !! Construct sparse triangular factors with a native integer completion status.
         type(csr_matrix), intent(in) :: a !! Canonical square one-based real CSR matrix.
         type(ilu0_factor), intent(out) :: factor !! Combined ILUT factors compatible with ilu0_solve.
         integer, intent(out) :: info !! 0 success; -1 invalid; -3 failed pivot; -2 numerical failure.
@@ -4970,7 +5046,8 @@ contains
     end subroutine spilu_csr
 
     ! Conversion adapter: preserves the one-based canonical CSC interface.
-    subroutine spilu_csc(a, factor, info, drop_tol, fill_factor, diagonal_shift)
+    recursive subroutine spilu_csc(a, factor, info, drop_tol, fill_factor, diagonal_shift)
+        !! Construct sparse triangular factors with a native integer completion status.
         type(csc_matrix), intent(in) :: a !! Square canonical one-based CSC matrix.
         type(ilu0_factor), intent(out) :: factor !! Resulting ILUT factors.
         integer, intent(out) :: info !! Factorization status.
@@ -4983,7 +5060,7 @@ contains
         call spilu_csr(a_csr,factor,info,drop_tol,fill_factor,diagonal_shift)
     end subroutine spilu_csc
 
-    pure integer function spilu_budget(fill, originals, n) result(budget)
+    recursive pure integer function spilu_budget(fill, originals, n) result(budget)
         real(dp), intent(in) :: fill !! Finite fill multiplier >= 1.
         integer, intent(in) :: originals !! Number of off-diagonal entries in the original row.
         integer, intent(in) :: n !! Matrix dimension.
@@ -4995,7 +5072,7 @@ contains
         end if
     end function spilu_budget
 
-    subroutine spilu_prune_row(row, diagonal, threshold, max_lower, max_upper)
+    recursive subroutine spilu_prune_row(row, diagonal, threshold, max_lower, max_upper)
         type(sparse_lu_row), intent(inout) :: row !! Completed ILU row, sorted by column.
         integer, intent(in) :: diagonal !! Diagonal column, never dropped.
         real(dp), intent(in) :: threshold !! Absolute drop threshold for off-diagonal entries.
@@ -5047,19 +5124,25 @@ contains
         row%used = selected
     end subroutine spilu_prune_row
 
-    subroutine spilu_solve_vector(factor, b, x, info)
+    recursive subroutine spilu_solve_vector(factor, b, x, info)
+        !! Apply validated sparse triangular factors to one or more right-hand sides.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(ilu0_factor), intent(in) :: factor !! Valid ILUT or ILU(0) factors.
-        real(dp), intent(in) :: b(:) !! Finite RHS vector of length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Preconditioned vector.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector of length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Preconditioned vector.
         integer, intent(out) :: info !! 0 success, -1 invalid, -2 numerical failure.
 
         call ilu0_solve(factor,b,x,info)
     end subroutine spilu_solve_vector
 
-    subroutine spilu_solve_matrix(factor, b, x, info)
+    recursive subroutine spilu_solve_matrix(factor, b, x, info)
+        !! Apply validated sparse triangular factors to one or more right-hand sides.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0. nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(ilu0_factor), intent(in) :: factor !! Valid ILUT or ILU(0) factors.
-        real(dp), intent(in) :: b(:,:) !! Finite RHS array, shape (n,nrhs).
-        real(dp), allocatable, intent(out) :: x(:,:) !! Preconditioned block.
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS array, shape (n,nrhs).
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Preconditioned block.
         integer, intent(out) :: info !! 0 success, -1 invalid, -2 numerical failure.
         integer :: n, j
 
@@ -5081,11 +5164,14 @@ contains
     ! Golub--Kahan bidiagonalization with Paige--Saunders LSQR recurrences.
     ! Method implemented directly, without copying external LSQR source code.
     ! Optional x0 is the center of the Tikhonov penalty, as in SciPy.
-    subroutine lsqr(a, b, x, istop, itn, r1norm, r2norm, damp, atol, btol, &
+    recursive subroutine lsqr(a, b, x, istop, itn, r1norm, r2norm, damp, atol, btol, &
             conlim, iter_lim, x0, anorm, acond, arnorm, xnorm, var, calc_var)
+        !! Solve a rectangular damped least-squares system and report its stopping code.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0. Empty matrix extents are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Canonical rectangular real CSR operator.
-        real(dp), intent(in) :: b(:) !! Right-hand side of length m.
-        real(dp), allocatable, intent(out) :: x(:) !! Approximate least-squares solution, length n.
+        real(dp), intent(in) :: b(:) !! shape (m); Right-hand side of length m.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate least-squares solution, length n.
         integer, intent(out) :: istop !! SciPy LSQR codes 0..3, 7; negative on invalid/breakdown.
         integer, intent(out), optional :: itn !! Number of bidiagonalization steps.
         real(dp), intent(out), optional :: r1norm !! True norm of b-A*x.
@@ -5095,12 +5181,12 @@ contains
         real(dp), intent(in), optional :: btol !! RHS-error stopping tolerance, default 1e-6.
         real(dp), intent(in), optional :: conlim !! Condition-number bound, default 1e8 (0 disables).
         integer, intent(in), optional :: iter_lim !! Iteration cap, default 2*min(m,n).
-        real(dp), intent(in), optional :: x0(:) !! Initial estimate and damping center, default zero.
+        real(dp), intent(in), optional :: x0(:) !! shape (n); Initial estimate and damping center, default zero.
         real(dp), intent(out), optional :: anorm !! Estimated Frobenius norm of [A; damp*I].
         real(dp), intent(out), optional :: acond !! Estimated condition number of augmented operator.
         real(dp), intent(out), optional :: arnorm !! True normal-equation residual norm.
         real(dp), intent(out), optional :: xnorm !! Norm of final solution.
-        real(dp), allocatable, intent(out), optional :: var(:) !! Optional variance-diagonal estimate.
+        real(dp), allocatable, intent(out), optional :: var(:) !! shape (n); Optional variance-diagonal estimate.
         logical, intent(in), optional :: calc_var !! Calculate variance-diagonal estimate.
         type(csr_matrix) :: at
         real(dp), allocatable :: base(:), dx(:), u(:), v(:), w(:), work_m(:), work_n(:), gradient(:)
@@ -5271,10 +5357,12 @@ contains
     ! operator; an induced infinity-norm bound controls the omitted tail.
     ! This is an independently written, conservative variant of the
     ! scaling/Taylor action approach of Al-Mohy and Higham (2011).
-    pure subroutine csr_block_product(a, x, y)
+    recursive pure subroutine csr_block_product(a, x, y)
+        !! Apply an already validated CSR operator to a dense block.
+        !! m = a%n_rows, n = a%n_cols, r = size(x,2); m,n,r >= 0.
         type(csr_matrix), intent(in) :: a !! Prevalidated n-by-n CSR matrix.
-        real(dp), intent(in) :: x(:,:) !! Dense block of RHS vectors, shape (n,nrhs).
-        real(dp), intent(out) :: y(:,:) !! Matrix-block product of shape (n,nrhs).
+        real(dp), intent(in) :: x(:,:) !! shape (n,r); Dense block of RHS vectors, shape (n,nrhs).
+        real(dp), intent(out) :: y(:,:) !! shape (m,r); Matrix-block product of shape (n,nrhs).
         integer :: i, k
 
         y = 0.0_dp
@@ -5285,7 +5373,7 @@ contains
         end do
     end subroutine csr_block_product
 
-    pure subroutine csr_shift_infinity_norm(a, mu, operator_norm, info)
+    recursive pure subroutine csr_shift_infinity_norm(a, mu, operator_norm, info)
         type(csr_matrix), intent(in) :: a !! Prevalidated real CSR input.
         real(dp), intent(in) :: mu !! Scalar diagonal shift.
         real(dp), intent(out) :: operator_norm !! Infinity norm of A - mu*I.
@@ -5319,7 +5407,7 @@ contains
     !! This overload accepts a real, canonical, one-based CSR matrix.  It
     !! delegates to the matrix-free version, with the same options and status.
     !! A full cycle may be approximate; info>0 signals an unverified truncation.
-    subroutine funm_multiply_krylov_csr(a, b, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_multiply_krylov_csr(a, b, f, y, info, t, rtol, atol, &
                                        restart_every_m, max_restarts, assume_hermitian, &
                                        cycles, products, update_norm)
         type(csr_matrix), intent(in) :: a !! Finite square, canonical CSR matrix.
@@ -5357,7 +5445,7 @@ contains
             t, rtol, atol, restart_every_m, max_restarts, assume_hermitian, &
             cycles, products, update_norm)
     contains
-        subroutine csr_apply(x, result)
+        recursive subroutine csr_apply(x, result)
             real(dp), intent(in) :: x(:) !! Candidate Krylov vector.
             real(dp), intent(out) :: result(:) !! Sparse matrix-vector result.
             call csr_product(a, x, result)
@@ -5373,7 +5461,7 @@ contains
     !! a-posteriori error estimate for arbitrary functions.
     !! Positive info means the cycle budget was exhausted without satisfying
     !! that test.  Negative info denotes invalid data or failed callbacks.
-    subroutine funm_multiply_krylov_operator(n, b, matvec, f, y, info, t, rtol, atol, &
+    recursive subroutine funm_multiply_krylov_operator(n, b, matvec, f, y, info, t, rtol, atol, &
                                             restart_every_m, max_restarts, assume_hermitian, &
                                             cycles, products, update_norm)
         integer, intent(in) :: n !! Square operator order, >=0.
@@ -5529,7 +5617,7 @@ contains
     ! Construct one block of the extended block-lower-Hessenberg matrix.
     ! Each new basis starts from the previous block's last Arnoldi vector;
     ! the preceding coupling h(base+1,base) is retained in the global H.
-    subroutine funm_krylov_cycle(n, matvec, seed, v, h, base, m, symmetric, &
+    recursive subroutine funm_krylov_cycle(n, matvec, seed, v, h, base, m, symmetric, &
                                 used, happy, nproducts, info)
         integer, intent(in) :: n !! Number of rows of the operator.
         procedure(real_matvec_operator) :: matvec !! Sparse or matrix-free operator.
@@ -5590,7 +5678,7 @@ contains
         end do
     end subroutine funm_krylov_cycle
 
-    subroutine expm_shift_norm(a, tracea, mu, operator_norm, info)
+    recursive subroutine expm_shift_norm(a, tracea, mu, operator_norm, info)
         type(csr_matrix), intent(in) :: a !! Prevalidated square CSR input.
         real(dp), intent(in), optional :: tracea !! Optional candidate trace shift.
         real(dp), intent(out) :: mu !! Selected shift, usually trace(A)/n.
@@ -5644,7 +5732,7 @@ contains
         end if
     end subroutine expm_shift_norm
 
-    subroutine expm_multiply_matrix(a, b, y, info, t, tracea, tol, &
+    recursive subroutine expm_multiply_matrix(a, b, y, info, t, tracea, tol, &
                                     scaling_steps, products)
         type(csr_matrix), intent(in) :: a !! Square, real, canonical CSR matrix.
         real(dp), intent(in) :: b(:,:) !! Finite RHS block, shape (n,nrhs).
@@ -5764,7 +5852,7 @@ contains
         if (present(products)) products = nprod
     end subroutine expm_multiply_matrix
 
-    subroutine expm_multiply_vector(a, b, y, info, t, tracea, tol, &
+    recursive subroutine expm_multiply_vector(a, b, y, info, t, tracea, tol, &
                                     scaling_steps, products)
         type(csr_matrix), intent(in) :: a !! Square, real, canonical CSR matrix.
         real(dp), intent(in) :: b(:) !! Finite input vector of length n.
@@ -5787,7 +5875,7 @@ contains
         end if
     end subroutine expm_multiply_vector
 
-    subroutine expm_multiply_interval_matrix(a, b, start, stop, num, y, info, &
+    recursive subroutine expm_multiply_interval_matrix(a, b, start, stop, num, y, info, &
                                               endpoint, tracea, tol, products)
         type(csr_matrix), intent(in) :: a !! Square real CSR coefficient matrix.
         real(dp), intent(in) :: b(:,:) !! RHS block (n,nrhs).
@@ -5865,7 +5953,7 @@ contains
         if (present(products)) products = count_products
     end subroutine expm_multiply_interval_matrix
 
-    subroutine expm_multiply_interval_vector(a, b, start, stop, num, y, info, &
+    recursive subroutine expm_multiply_interval_vector(a, b, start, stop, num, y, info, &
                                               endpoint, tracea, tol, products)
         type(csr_matrix), intent(in) :: a !! Square real CSR coefficient matrix.
         real(dp), intent(in) :: b(:) !! RHS vector of length n.
@@ -5897,7 +5985,7 @@ contains
     ! This uses the sign/adjoint-direction principle of Higham--Tisseur (2000).
     ! For a materialized CSR input the exact norm can also be found in O(nnz),
     ! but this estimator is groundwork for future matrix-free operators.
-    function onenormest(a, t, itmax, v, w, info) result(estimate)
+    recursive function onenormest(a, t, itmax, v, w, info) result(estimate)
         type(csr_matrix), intent(in) :: a !! Square, real, canonical one-based CSR matrix.
         integer, intent(in), optional :: t !! Number of probe vectors, default 2, >= 1.
         integer, intent(in), optional :: itmax !! Sign/adjoint iterations, default 5, >= 1.
@@ -6042,7 +6130,7 @@ contains
     ! exponential action to blocks of identity columns.  Unlike SciPy's
     ! sparse expm this is not a rational Pade method; the result may have
     ! significant fill-in and cost O(n) exponential actions.
-    function expm(a, info, drop_tol, block_size, tol) result(result)
+    recursive function expm(a, info, drop_tol, block_size, tol) result(result)
         type(csr_matrix), intent(in) :: a !! Square one-based real CSR operator.
         integer, intent(out), optional :: info !! 0 success; -1 invalid; -2 overflow; 1 no convergence.
         real(dp), intent(in), optional :: drop_tol !! Absolute sparsification cutoff, default 0.
@@ -6176,10 +6264,13 @@ contains
     
     ! CSC inputs are converted to canonical CSR once, so the same triangular
     ! and pivoted direct kernels serve both sparse storage formats.
-    subroutine spsolve_triangular_csc_vector(a, b, x, info, lower, unit_diagonal)
+    recursive subroutine spsolve_triangular_csc_vector(a, b, x, info, lower, unit_diagonal)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csc_matrix), intent(in) :: a !! Canonical CSC triangular operator.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side vector.
-        real(dp), allocatable, intent(out) :: x(:) !! Computed solution.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side vector.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Computed solution.
         integer, intent(out) :: info !! Zero success; negative error status.
         logical, intent(in), optional :: lower !! Select lower vs upper triangle.
         logical, intent(in), optional :: unit_diagonal !! Treat diagonal as all ones.
@@ -6195,10 +6286,13 @@ contains
         call spsolve_triangular_vector(csr,b,x,info,lower,unit_diagonal)
     end subroutine spsolve_triangular_csc_vector
 
-    subroutine spsolve_triangular_csc_matrix(a, b, x, info, lower, unit_diagonal)
+    recursive subroutine spsolve_triangular_csc_matrix(a, b, x, info, lower, unit_diagonal)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csc_matrix), intent(in) :: a !! Canonical CSC triangular operator.
-        real(dp), intent(in) :: b(:,:) !! Finite block right-hand side.
-        real(dp), allocatable, intent(out) :: x(:,:) !! Computed solution block.
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite block right-hand side.
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Computed solution block.
         integer, intent(out) :: info !! Zero success; negative error status.
         logical, intent(in), optional :: lower !! Select lower vs upper triangle.
         logical, intent(in), optional :: unit_diagonal !! Treat diagonal as all ones.
@@ -6214,7 +6308,8 @@ contains
         call spsolve_triangular_matrix(csr,b,x,info,lower,unit_diagonal)
     end subroutine spsolve_triangular_csc_matrix
 
-    subroutine splu_csc(a, factor, info, pivot_tol)
+    recursive subroutine splu_csc(a, factor, info, pivot_tol)
+        !! Construct sparse triangular factors with a native integer completion status.
         type(csc_matrix), intent(in) :: a !! Square canonical CSC matrix.
         type(splu_factor), intent(out) :: factor !! Sparse pivoted factors.
         integer, intent(out) :: info !! Zero success; negative error status.
@@ -6230,10 +6325,13 @@ contains
         call splu_csr(csr,factor,info,pivot_tol)
     end subroutine splu_csc
 
-    subroutine spsolve_csc_vector(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_csc_vector(a, b, x, info, pivot_tol)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csc_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        real(dp), intent(in) :: b(:) !! Finite right-hand side vector.
-        real(dp), allocatable, intent(out) :: x(:) !! Computed solution.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand side vector.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Computed solution.
         integer, intent(out) :: info !! Zero success; negative error status.
         real(dp), intent(in), optional :: pivot_tol !! Minimum absolute pivot.
         type(splu_factor) :: factor
@@ -6246,10 +6344,13 @@ contains
         call splu_solve_vector(factor,b,x,info)
     end subroutine spsolve_csc_vector
 
-    subroutine spsolve_csc_matrix(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_csc_matrix(a, b, x, info, pivot_tol)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csc_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        real(dp), intent(in) :: b(:,:) !! Finite right-hand side matrix.
-        real(dp), allocatable, intent(out) :: x(:,:) !! Computed solution block.
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite right-hand side matrix.
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Computed solution block.
         integer, intent(out) :: info !! Zero success; negative error status.
         real(dp), intent(in), optional :: pivot_tol !! Minimum absolute pivot.
         type(splu_factor) :: factor
@@ -6263,10 +6364,13 @@ contains
     end subroutine spsolve_csc_matrix
 
     ! Solve triangular CSR matrices, vector and multi-RHS overloads.
-    subroutine spsolve_triangular_vector(a, b, x, info, lower, unit_diagonal)
+    recursive subroutine spsolve_triangular_vector(a, b, x, info, lower, unit_diagonal)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Canonical square CSR matrix.
-        real(dp), intent(in) :: b(:) !! Finite RHS vector, length n.
-        real(dp), allocatable, intent(out) :: x(:) !! Solution, length n on success.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector, length n.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution, length n on success.
         integer, intent(out) :: info !! 0 success, -1 invalid, -3 zero/missing pivot, -2 overflow.
         logical, intent(in), optional :: lower !! Solve lower triangle (default true).
         logical, intent(in), optional :: unit_diagonal !! Assume all diagonal entries are 1.
@@ -6283,10 +6387,13 @@ contains
         end if
     end subroutine spsolve_triangular_vector
 
-    subroutine spsolve_triangular_matrix(a, b, x, info, lower, unit_diagonal)
+    recursive subroutine spsolve_triangular_matrix(a, b, x, info, lower, unit_diagonal)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Canonical square CSR matrix.
-        real(dp), intent(in) :: b(:,:) !! Finite RHS matrix with n rows.
-        real(dp), allocatable, intent(out) :: x(:,:) !! Solution with shape b on success.
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS matrix with n rows.
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Solution with shape b on success.
         integer, intent(out) :: info !! 0 success, -1 invalid, -3 zero/missing pivot, -2 overflow.
         logical, intent(in), optional :: lower !! Use lower triangle, default true.
         logical, intent(in), optional :: unit_diagonal !! Assume unit diagonal, default false.
@@ -6344,7 +6451,7 @@ contains
 
     ! Binary search within a mutable row.  The negative return value is the
     ! insertion position, with 1-based columns sorted strictly increasing.
-    pure integer function sparse_row_position(row, column) result(pos)
+    recursive pure integer function sparse_row_position(row, column) result(pos)
         type(sparse_lu_row), intent(in) :: row !! Sorted mutable sparse row.
         integer, intent(in) :: column !! One-based desired column.
         integer :: left, right, mid
@@ -6365,7 +6472,7 @@ contains
         pos = -left
     end function sparse_row_position
 
-    pure real(dp) function sparse_row_value(row, column) result(value)
+    recursive pure real(dp) function sparse_row_value(row, column) result(value)
         type(sparse_lu_row), intent(in) :: row !! Row to search.
         integer, intent(in) :: column !! One-based column to read.
         integer :: pos
@@ -6375,7 +6482,7 @@ contains
         if (pos > 0) value = row%values(pos)
     end function sparse_row_value
 
-    subroutine sparse_row_set(row, column, value)
+    recursive subroutine sparse_row_set(row, column, value)
         type(sparse_lu_row), intent(inout) :: row !! Row updated in place.
         integer, intent(in) :: column !! Column to replace or insert.
         real(dp), intent(in) :: value !! Finite value to store; exact zero deletes.
@@ -6417,7 +6524,8 @@ contains
     ! rows.  This is a direct factorization, not ILU(0): necessary fill-in is
     ! retained.  Complexity depends on pivot fill; pathological cases can be
     ! expensive, just as for other non-multifrontal sparse LU algorithms.
-    subroutine splu_csr(a, factor, info, pivot_tol)
+    recursive subroutine splu_csr(a, factor, info, pivot_tol)
+        !! Construct sparse triangular factors with a native integer completion status.
         type(csr_matrix), intent(in) :: a !! Square canonical real CSR matrix.
         type(splu_factor), intent(out) :: factor !! LU factors and row permutation.
         integer, intent(out) :: info !! 0 success; -1 invalid; -4 singular; -2 overflow.
@@ -6512,7 +6620,8 @@ contains
         info = sparse_linalg_success
     end subroutine splu_csr
 
-    pure logical function valid_splu(factor) result(ok)
+    recursive pure logical function valid_splu(factor) result(ok)
+        !! Validate a sparse triangular factor representation.
         type(splu_factor), intent(in) :: factor !! Candidate pivoted LU factor.
         integer :: i, k, n
         logical, allocatable :: seen(:)
@@ -6539,10 +6648,13 @@ contains
         ok = .true.
     end function valid_splu
 
-    subroutine splu_solve_vector(factor, b, x, info)
+    recursive subroutine splu_solve_vector(factor, b, x, info)
+        !! Apply validated sparse triangular factors to one or more right-hand sides.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(splu_factor), intent(in) :: factor !! Valid pivoted sparse LU.
-        real(dp), intent(in) :: b(:) !! Finite RHS vector.
-        real(dp), allocatable, intent(out) :: x(:) !! Solution on success.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution on success.
         integer, intent(out) :: info !! 0 success; -1 invalid; -2 overflow.
         real(dp), allocatable :: rhs(:,:), block(:,:)
 
@@ -6556,10 +6668,13 @@ contains
         end if
     end subroutine splu_solve_vector
 
-    subroutine splu_solve_matrix(factor, b, x, info)
+    recursive subroutine splu_solve_matrix(factor, b, x, info)
+        !! Apply validated sparse triangular factors to one or more right-hand sides.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0. nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(splu_factor), intent(in) :: factor !! Valid pivoted sparse LU.
-        real(dp), intent(in) :: b(:,:) !! Finite RHS block (n,nrhs).
-        real(dp), allocatable, intent(out) :: x(:,:) !! Solution block.
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS block (n,nrhs).
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Solution block.
         integer, intent(out) :: info !! 0 success; -1 invalid; -2 overflow.
         integer :: n, i, j, k
         real(dp) :: diagonal
@@ -6600,10 +6715,13 @@ contains
         info = sparse_linalg_success
     end subroutine splu_solve_matrix
 
-    subroutine spsolve_vector(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_vector(a, b, x, info, pivot_tol)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. Empty systems are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Square CSR coefficient matrix.
-        real(dp), intent(in) :: b(:) !! RHS vector.
-        real(dp), allocatable, intent(out) :: x(:) !! Pivoted direct solution.
+        real(dp), intent(in) :: b(:) !! shape (n); RHS vector.
+        real(dp), allocatable, intent(out) :: x(:) !! shape (n); Pivoted direct solution.
         integer, intent(out) :: info !! 0 success; -1 invalid; -4 singular; -2 overflow.
         real(dp), intent(in), optional :: pivot_tol !! Optional minimum absolute pivot, default 0.
         type(splu_factor) :: factor
@@ -6616,10 +6734,13 @@ contains
         call splu_solve(factor,b,x,info)
     end subroutine spsolve_vector
 
-    subroutine spsolve_matrix(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_matrix(a, b, x, info, pivot_tol)
+        !! Solve a sparse system for one or more right-hand sides.
+        !! n = a%n_rows = a%n_cols, n >= 0. nrhs = size(b,2), nrhs >= 0; empty RHS blocks are permitted.
+        !! Allocated output shapes below describe usable results; error exits may return empty arrays.
         type(csr_matrix), intent(in) :: a !! Square CSR coefficient matrix.
-        real(dp), intent(in) :: b(:,:) !! Multiple RHS, shape (n,nrhs).
-        real(dp), allocatable, intent(out) :: x(:,:) !! Pivoted direct solution.
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Multiple RHS, shape (n,nrhs).
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Pivoted direct solution.
         integer, intent(out) :: info !! 0 success; -1 invalid; -4 singular; -2 overflow.
         real(dp), intent(in), optional :: pivot_tol !! Optional minimum absolute pivot, default 0.
         type(splu_factor) :: factor
@@ -6635,7 +6756,7 @@ contains
 
     ! Repeated squaring uses O(log(power)) CSR products.  Negative powers are
     ! not defined for sparse matrices in SciPy's matrix_power interface.
-    function matrix_power_csr(a, power, info) result(out)
+    recursive function matrix_power_csr(a, power, info) result(out)
         type(csr_matrix), intent(in) :: a !! Square, canonical one-based CSR input.
         integer, intent(in) :: power !! Integer exponent, >= 0.
         integer, intent(out), optional :: info !! 0 success; -1 invalid; -2 overflow.
@@ -6683,7 +6804,7 @@ contains
         if (present(info)) info = sparse_linalg_success
     end function matrix_power_csr
 
-    function matrix_power_csc(a, power, info) result(out)
+    recursive function matrix_power_csc(a, power, info) result(out)
         type(csc_matrix), intent(in) :: a !! Square, canonical one-based CSC input.
         integer, intent(in) :: power !! Integer exponent, >= 0.
         integer, intent(out), optional :: info !! 0 success; -1 invalid; -2 overflow.
@@ -6711,7 +6832,7 @@ contains
 
     ! Sparse inverse uses one sparse LU factorization with multiple identity
     ! right-hand sides.  The inverse itself may be mathematically dense.
-    function inv_csr(a, info, drop_tol, block_size, pivot_tol) result(out)
+    recursive function inv_csr(a, info, drop_tol, block_size, pivot_tol) result(out)
         type(csr_matrix), intent(in) :: a !! Nonsingular square CSR matrix.
         integer, intent(out), optional :: info !! 0 success; -1 invalid; -4 singular; -2 breakdown.
         real(dp), intent(in), optional :: drop_tol !! Absolute cutoff for inverse entries, default 0.
@@ -6844,7 +6965,7 @@ contains
         end if
     end function inv_csr
 
-    function inv_csc(a, info, drop_tol, block_size, pivot_tol) result(out)
+    recursive function inv_csc(a, info, drop_tol, block_size, pivot_tol) result(out)
         type(csc_matrix), intent(in) :: a !! Nonsingular square CSC matrix.
         integer, intent(out), optional :: info !! 0 success; -1 invalid; -4 singular; -2 breakdown.
         real(dp), intent(in), optional :: drop_tol !! Absolute cutoff for inverse entries, default 0.
@@ -6875,7 +6996,7 @@ contains
     ! Scalar matrix norms for scipy.sparse.linalg.norm compatibility.
     ! Numeric ord supports +/-1, +/-infinity and spectral 2; omission means
     ! Frobenius.  A character ord='fro' is accepted by a separate overload.
-    function sparse_norm_csr(a, ord, info) result(value)
+    recursive function sparse_norm_csr(a, ord, info) result(value)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         real(dp), intent(in), optional :: ord !! Numeric order, +/-1, +/-infinity or 2.
         integer, intent(out), optional :: info !! 0 on success; negative on invalid/nonconvergent calculation.
@@ -6944,7 +7065,7 @@ contains
         if (present(info)) info = sparse_linalg_success
     end function sparse_norm_csr
 
-    function sparse_norm_csc(a, ord, info) result(value)
+    recursive function sparse_norm_csc(a, ord, info) result(value)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         real(dp), intent(in), optional :: ord !! Numeric order, see CSR overload.
         integer, intent(out), optional :: info !! 0 on success.
@@ -6958,7 +7079,7 @@ contains
         value = sparse_norm_csr(csr,ord,info)
     end function sparse_norm_csc
 
-    function sparse_norm_csr_int(a,ord,info) result(value)
+    recursive function sparse_norm_csr_int(a,ord,info) result(value)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: ord !! One of -1,1,2.
         integer, intent(out), optional :: info !! 0 on success.
@@ -6967,7 +7088,7 @@ contains
         value = sparse_norm_csr(a,real(ord,dp),info)
     end function sparse_norm_csr_int
 
-    function sparse_norm_csc_int(a,ord,info) result(value)
+    recursive function sparse_norm_csc_int(a,ord,info) result(value)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(in) :: ord !! One of -1,1,2.
         integer, intent(out), optional :: info !! 0 on success.
@@ -6976,7 +7097,7 @@ contains
         value = sparse_norm_csc(a,real(ord,dp),info)
     end function sparse_norm_csc_int
 
-    function sparse_norm_csr_named(a,ord,info) result(value)
+    recursive function sparse_norm_csr_named(a,ord,info) result(value)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         character(len=*), intent(in) :: ord !! Frobenius norm: 'fro'.
         integer, intent(out), optional :: info !! 0 on success.
@@ -6988,7 +7109,7 @@ contains
         value = sparse_norm_csr(a,info=info)
     end function sparse_norm_csr_named
 
-    function sparse_norm_csc_named(a,ord,info) result(value)
+    recursive function sparse_norm_csc_named(a,ord,info) result(value)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         character(len=*), intent(in) :: ord !! Frobenius norm: 'fro'.
         integer, intent(out), optional :: info !! 0 on success.
@@ -7002,7 +7123,7 @@ contains
 
     ! Fortran axes 1=columns (reduce rows), 2=rows (reduce columns).
     ! Unlike the scalar matrix-norm interface, ord=0 counts nonzero entries.
-    function sparse_norm_axis_csr(a,axis,ord,info) result(values)
+    recursive function sparse_norm_axis_csr(a,axis,ord,info) result(values)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: axis !! One-based axis to reduce, 1 (rows) or 2 (columns).
         real(dp), intent(in), optional :: ord !! Vector norm order; default 2.
@@ -7072,7 +7193,7 @@ contains
         if (present(info)) info = sparse_linalg_success
     end function sparse_norm_axis_csr
 
-    function sparse_norm_axis_csc(a,axis,ord,info) result(values)
+    recursive function sparse_norm_axis_csc(a,axis,ord,info) result(values)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(in) :: axis !! One-based reduction axis, 1 or 2.
         real(dp), intent(in), optional :: ord !! Vector norm order.
@@ -7087,7 +7208,7 @@ contains
         values = sparse_norm_axis_csr(csr,axis,ord,info)
     end function sparse_norm_axis_csc
 
-    function sparse_norm_axis_csr_int(a,axis,ord,info) result(values)
+    recursive function sparse_norm_axis_csr_int(a,axis,ord,info) result(values)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: axis !! One-based reduction axis 1 or 2.
         integer, intent(in) :: ord !! Integer vector order.
@@ -7097,7 +7218,7 @@ contains
         values = sparse_norm_axis_csr(a,axis,real(ord,dp),info)
     end function sparse_norm_axis_csr_int
 
-    function sparse_norm_axis_csc_int(a,axis,ord,info) result(values)
+    recursive function sparse_norm_axis_csc_int(a,axis,ord,info) result(values)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(in) :: axis !! One-based reduction axis 1 or 2.
         integer, intent(in) :: ord !! Integer vector order.
@@ -7109,7 +7230,7 @@ contains
 
     ! Structural bandwidth; explicitly stored zeros count as entries, as
     ! in scipy.sparse.linalg.spbandwidth. Rectangular matrices are accepted.
-    subroutine spbandwidth_csr(a, below, above, info)
+    recursive subroutine spbandwidth_csr(a, below, above, info)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out) :: below !! Maximum offset below the main diagonal.
         integer, intent(out) :: above !! Maximum offset above the main diagonal.
@@ -7130,7 +7251,7 @@ contains
         if (present(info)) info = sparse_linalg_success
     end subroutine spbandwidth_csr
 
-    subroutine spbandwidth_csc(a, below, above, info)
+    recursive subroutine spbandwidth_csc(a, below, above, info)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out) :: below !! Maximum offset below the main diagonal.
         integer, intent(out) :: above !! Maximum offset above the main diagonal.
@@ -7153,7 +7274,7 @@ contains
 
     ! Structural triangularity (not numerical triangularity). SciPy ignores
     ! explicit values and tests only whether entries lie above or below.
-    subroutine is_sptriangular_csr(a, lower, upper, info)
+    recursive subroutine is_sptriangular_csr(a, lower, upper, info)
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         logical, intent(out) :: lower !! No structurally stored entry above diagonal.
         logical, intent(out) :: upper !! No structurally stored entry below diagonal.
@@ -7169,7 +7290,7 @@ contains
         upper = below == 0
     end subroutine is_sptriangular_csr
 
-    subroutine is_sptriangular_csc(a, lower, upper, info)
+    recursive subroutine is_sptriangular_csc(a, lower, upper, info)
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
         logical, intent(out) :: lower !! No structurally stored entry above diagonal.
         logical, intent(out) :: upper !! No structurally stored entry below diagonal.

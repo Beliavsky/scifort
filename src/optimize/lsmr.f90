@@ -27,14 +27,17 @@ module scifort_optimize_lsmr
 
 contains
 
-    subroutine lsmr_solve(matvec, rmatvec, m, n, b, x, damp, atol, btol, conlim, &
+    recursive subroutine lsmr_solve(matvec, rmatvec, m, n, b, x, damp, atol, btol, conlim, &
             maxiter, istop, itn, normr, normar, norma, conda, normx)
+        !! Solve a rectangular damped least-squares problem using paired operators.
+        !! m,n >= 0; b has m entries and x has n entries. matvec maps (n) to (m),
+        !! and rmatvec maps (m) to (n). Empty vector extents are permitted.
         procedure(lsmr_matvec_function) :: matvec !! compute A*x
         procedure(lsmr_matvec_function) :: rmatvec !! compute transpose(A)*x
         integer, intent(in) :: m !! row count
         integer, intent(in) :: n !! column count
-        real(dp), intent(in) :: b(:) !! right-hand side
-        real(dp), intent(out) :: x(:) !! least-squares solution
+        real(dp), intent(in) :: b(:) !! shape (m); right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); least-squares solution
         real(dp), intent(in), optional :: damp !! Tikhonov damping; default zero
         real(dp), intent(in), optional :: atol !! matrix backward-error tolerance
         real(dp), intent(in), optional :: btol !! rhs backward-error tolerance
@@ -220,7 +223,7 @@ contains
 
     contains
 
-        subroutine copy_outputs()
+        recursive subroutine copy_outputs()
             if (present(istop)) istop = istop_use
             if (present(itn)) itn = itn_use
             if (present(normr)) normr = normr_use
@@ -232,7 +235,7 @@ contains
 
     end subroutine lsmr_solve
 
-    subroutine sym_ortho(a, b, c, s, r)
+    recursive subroutine sym_ortho(a, b, c, s, r)
         real(dp), intent(in) :: a !! first rotation element
         real(dp), intent(in) :: b !! second rotation element
         real(dp), intent(out) :: c !! cosine
@@ -262,12 +265,12 @@ contains
         end if
     end subroutine sym_ortho
 
-    pure logical function same_real(a, b) result(equal)
+    recursive pure logical function same_real(a, b) result(equal)
         real(dp), intent(in) :: a, b
         equal = a <= b .and. a >= b
     end function same_real
 
-    pure real(dp) function vector_norm2(x) result(value)
+    recursive pure real(dp) function vector_norm2(x) result(value)
         real(dp), intent(in) :: x(:) !! vector
         value = sqrt(max(0.0_dp, dot_product(x, x)))
     end function vector_norm2
