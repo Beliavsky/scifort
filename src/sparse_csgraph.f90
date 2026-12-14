@@ -75,8 +75,10 @@ module scifort_sparse_csgraph
 
 contains
 
-    function csgraph_from_dense(a, status) result(graph)
-        real(dp), intent(in) :: a(:,:) !! Square finite adjacency matrix; zero means no arc.
+    recursive function csgraph_from_dense(a, status) result(graph)
+        !! Construct square CSR adjacency from finite dense nonzeros; zeros denote absent arcs.
+        !! n=size(a,1)>=0; size(a,2)=n; successful construction requires n<huge(0).
+        real(dp), intent(in) :: a(:,:) !! shape (n,n); finite adjacency; zero entries are absent arcs
         integer, intent(out), optional :: status !! Zero on success, invalid input otherwise.
         type(csr_graph) :: graph
         integer :: n, m, i, j, k
@@ -103,11 +105,13 @@ contains
         if (present(status)) status = csgraph_success
     end function csgraph_from_dense
 
-    function csgraph_from_edges(n, source, target, weight, status) result(graph)
+    recursive function csgraph_from_edges(n, source, target, weight, status) result(graph)
+        !! Construct square CSR adjacency while retaining explicit zero-weight and parallel arcs.
+        !! m=size(source)>=0; size(target)=size(weight)=m; 0<=n<huge(0).
         integer, intent(in) :: n !! Number of vertices; 0 <= n < huge(n) leaves room for n+1 offsets.
-        integer, intent(in) :: source(:) !! One-based source vertices.
-        integer, intent(in) :: target(:) !! One-based destination vertices.
-        real(dp), intent(in) :: weight(:) !! Finite edge weights; zeros allowed.
+        integer, intent(in) :: source(:) !! shape (m); one-based source vertices in 1:n
+        integer, intent(in) :: target(:) !! shape (m); paired destination vertices in 1:n
+        real(dp), intent(in) :: weight(:) !! shape (m); finite weights, including explicit zeros
         integer, intent(out), optional :: status !! Zero on success, invalid input otherwise.
         type(csr_graph) :: graph
         integer, allocatable :: cursor(:)
@@ -141,7 +145,8 @@ contains
         if (present(status)) status = csgraph_success
     end function csgraph_from_edges
 
-    pure logical function valid_csgraph(graph) result(ok)
+    recursive pure logical function valid_csgraph(graph) result(ok)
+        !! Validate square CSR allocation, offsets, endpoint ranges and finite arc weights.
         type(csr_graph), intent(in) :: graph !! CSR with one-based indices and offsets.
         integer :: n, m
 
@@ -161,10 +166,12 @@ contains
         ok = .true.
     end function valid_csgraph
 
-    function csgraph_to_dense(graph, status) result(a)
+    recursive function csgraph_to_dense(graph, status) result(a)
+        !! Expand square adjacency, retaining the final stored arc at each repeated coordinate.
+        !! n=graph%n>=0 for a valid graph; the allocated result has shape (n,n).
         type(csr_graph), intent(in) :: graph !! Valid compressed-sparse-row graph.
         integer, intent(out), optional :: status !! Zero on success.
-        real(dp), allocatable :: a(:,:)
+        real(dp), allocatable :: a(:,:)!! shape (n,n) on success; dense adjacency with final parallel arc retained
         integer :: i, k
 
         if (present(status)) status = csgraph_invalid_input
@@ -182,7 +189,8 @@ contains
     end function csgraph_to_dense
 
     ! Construct the arc-reversed CSR in O(n + m) time and storage.
-    subroutine reverse_graph(graph, reverse)
+    recursive subroutine reverse_graph(graph, reverse)
+        !! Construct CSR adjacency with every stored arc reversed and its original weight retained.
         type(csr_graph), intent(in) :: graph !! Valid directed CSR graph.
         type(csr_graph), intent(out) :: reverse !! Edge-reversed graph.
         integer, allocatable :: cursor(:)
@@ -213,10 +221,12 @@ contains
         end do
     end subroutine reverse_graph
 
-    subroutine connected_components(graph, n_components, labels, status, directed, connection)
+    recursive subroutine connected_components(graph, n_components, labels, status, directed, connection)
+        !! Label weak or strong components using iterative graph searches.
+        !! n=graph%n>=0 for valid input; allocated labels have length n on success.
         type(csr_graph), intent(in) :: graph !! Valid directed or undirected CSR graph.
         integer, intent(out) :: n_components !! Number of weak/strong components.
-        integer, allocatable, intent(out) :: labels(:) !! One-based component labels.
+        integer, allocatable, intent(out) :: labels(:) !! shape (n) on success; one-based component IDs
         integer, intent(out) :: status !! Zero on success.
         logical, intent(in), optional :: directed !! Default true.
         character(len=*), intent(in), optional :: connection !! 'weak' (default) or 'strong'.
@@ -328,11 +338,14 @@ contains
         status = csgraph_success
     end subroutine connected_components
 
-    subroutine breadth_first_order(graph, start, order, predecessors, status, directed)
+    recursive subroutine breadth_first_order(graph, start, order, predecessors, status, directed)
+        !! Traverse reachable vertices in breadth-first discovery order and record their parents.
+        !! n=graph%n>=1 and 1<=start<=n; r is the number of reached vertices, 1<=r<=n.
         type(csr_graph), intent(in) :: graph !! Valid graph in one-based CSR format.
         integer, intent(in) :: start !! One-based start node.
-        integer, allocatable, intent(out) :: order(:) !! Visited nodes in BFS order.
-        integer, allocatable, intent(out) :: predecessors(:) !! One-based predecessor; zero for root/unvisited.
+        integer, allocatable, intent(out) :: order(:) !! shape (r) on success; visited vertices in discovery order
+        integer, allocatable, intent(out) :: predecessors(:) !! shape (n) on success; one-based parents; zero denotes a root or
+        !! unvisited vertex
         integer, intent(out) :: status !! Zero on success.
         logical, intent(in), optional :: directed !! Default true; false follows reverse arcs too.
         type(csr_graph) :: reverse
@@ -390,16 +403,19 @@ contains
 
     ! Binary min-heap. Duplicate records are deliberately allowed, with
     ! stale records ignored after extraction. Ties choose the lower vertex.
-    pure logical function heap_less(key_a, vertex_a, key_b, vertex_b) result(ok)
+    recursive pure logical function heap_less(key_a, vertex_a, key_b, vertex_b) result(ok)
+        !! Order queued vertices by distance, breaking equal-distance ties by vertex identifier.
         real(dp), intent(in) :: key_a, key_b !! Distances.
         integer, intent(in) :: vertex_a, vertex_b !! One-based vertices.
         ok = key_a < key_b
         if (key_a == key_b) ok = vertex_a < vertex_b
     end function heap_less
 
-    pure subroutine heap_push(keys, vertices, heap_size, key, vertex)
-        real(dp), intent(inout) :: keys(:) !! Heap distance keys.
-        integer, intent(inout) :: vertices(:) !! Heap vertex IDs.
+    recursive pure subroutine heap_push(keys, vertices, heap_size, key, vertex)
+        !! Insert one distance and vertex into preallocated binary min-heap buffers.
+        !! c=size(keys), v=size(vertices); h=heap_size on entry; 0<=h<min(c,v).
+        real(dp), intent(inout) :: keys(:) !! shape (c); distance-key buffer for active heap entries
+        integer, intent(inout) :: vertices(:) !! shape (v); paired vertex buffer for active heap entries
         integer, intent(inout) :: heap_size !! Current number of heap entries.
         real(dp), intent(in) :: key !! New tentative distance.
         integer, intent(in) :: vertex !! One-based vertex to enqueue.
@@ -418,9 +434,11 @@ contains
         vertices(i) = vertex
     end subroutine heap_push
 
-    pure subroutine heap_pop(keys, vertices, heap_size, key, vertex)
-        real(dp), intent(inout) :: keys(:) !! Heap distance keys.
-        integer, intent(inout) :: vertices(:) !! Heap vertex IDs.
+    recursive pure subroutine heap_pop(keys, vertices, heap_size, key, vertex)
+        !! Remove the minimum distance and vertex while restoring the remaining binary min heap.
+        !! c=size(keys), v=size(vertices); h=heap_size on entry; 1<=h<=min(c,v).
+        real(dp), intent(inout) :: keys(:) !! shape (c); distance-key buffer for active heap entries
+        integer, intent(inout) :: vertices(:) !! shape (v); paired vertex buffer for active heap entries
         integer, intent(inout) :: heap_size !! Current number of heap entries.
         real(dp), intent(out) :: key !! Minimum tentative distance.
         integer, intent(out) :: vertex !! Minimum vertex.
@@ -449,16 +467,19 @@ contains
         vertices(i) = last_vertex
     end subroutine heap_pop
 
-    subroutine relax_row(graph, u, current, bound, distances, predecessors, &
+    recursive subroutine relax_row(graph, u, current, bound, distances, predecessors, &
         heap_keys, heap_vertices, heap_size)
+        !! Relax outgoing nonnegative shortest-path arcs and queue improved tentative distances.
+        !! n=graph%n>=1; 1<=u<=n; nd=size(distances)>=n, np=size(predecessors)>=n.
+        !! c=size(heap_keys), v=size(heap_vertices); 0<=heap_size<=min(c,v); both buffers must fit every newly queued improvement.
         type(csr_graph), intent(in) :: graph !! CSR graph in traversal orientation.
         integer, intent(in) :: u !! Current source node.
         real(dp), intent(in) :: current !! Finalized source distance.
         real(dp), intent(in) :: bound !! Maximum permitted path cost.
-        real(dp), intent(inout) :: distances(:) !! Tentative best distances.
-        integer, intent(inout) :: predecessors(:) !! Previous node on best path.
-        real(dp), intent(inout) :: heap_keys(:) !! Min-heap distance storage.
-        integer, intent(inout) :: heap_vertices(:) !! Min-heap vertex storage.
+        real(dp), intent(inout) :: distances(:) !! shape (nd); best distances in the first n entries
+        integer, intent(inout) :: predecessors(:) !! shape (np); paired parents in the first n entries
+        real(dp), intent(inout) :: heap_keys(:) !! shape (c); heap-key capacity for all queued improvements
+        integer, intent(inout) :: heap_vertices(:) !! shape (v); paired heap-vertex capacity
         integer, intent(inout) :: heap_size !! Min-heap entry count.
         integer :: k, v
         real(dp) :: trial
@@ -474,11 +495,14 @@ contains
         end do
     end subroutine relax_row
 
-    subroutine dijkstra(graph, source, distances, predecessors, status, directed, limit)
+    recursive subroutine dijkstra(graph, source, distances, predecessors, status, directed, limit)
+        !! Find bounded single-source shortest paths over nonnegative arc weights with a binary heap.
+        !! n=graph%n>=1; 1<=source<=n; allocated result vectors have length n on success.
         type(csr_graph), intent(in) :: graph !! Nonnegative-weight CSR graph.
         integer, intent(in) :: source !! One-based source vertex.
-        real(dp), allocatable, intent(out) :: distances(:) !! Infinity for unreachable vertices.
-        integer, allocatable, intent(out) :: predecessors(:) !! One-based; zero for source/unreachable.
+        real(dp), allocatable, intent(out) :: distances(:) !! shape (n) on success; shortest distances, infinity when unreachable
+        integer, allocatable, intent(out) :: predecessors(:) !! shape (n) on success; parents; zero for source or unreachable
+        !! vertices
         integer, intent(out) :: status !! Zero on success.
         logical, intent(in), optional :: directed !! Default true; false uses arcs both directions.
         real(dp), intent(in), optional :: limit !! Maximum path length, default infinity.
@@ -531,11 +555,14 @@ contains
         status = csgraph_success
     end subroutine dijkstra
 
-    subroutine bellman_ford(graph, source, distances, predecessors, status, directed)
+    recursive subroutine bellman_ford(graph, source, distances, predecessors, status, directed)
+        !! Find single-source signed-weight shortest paths and detect reachable negative cycles.
+        !! n=graph%n>=1; 1<=source<=n; allocated result vectors have length n on success.
         type(csr_graph), intent(in) :: graph !! Finite-weight CSR graph; negative edges allowed.
         integer, intent(in) :: source !! One-based starting vertex.
-        real(dp), allocatable, intent(out) :: distances(:) !! Infinity for unreachable vertices.
-        integer, allocatable, intent(out) :: predecessors(:) !! One-based; zero for root/unreachable.
+        real(dp), allocatable, intent(out) :: distances(:) !! shape (n) on success; shortest distances, infinity when unreachable
+        integer, allocatable, intent(out) :: predecessors(:) !! shape (n) on success; parents; zero for source or unreachable
+        !! vertices
         integer, intent(out) :: status !! Success, invalid input, or reachable negative cycle.
         logical, intent(in), optional :: directed !! Default true; false follows arcs in both directions.
         type(csr_graph) :: reverse
@@ -575,10 +602,12 @@ contains
         status = csgraph_success
     end subroutine bellman_ford
 
-    subroutine relax_bellman_ford(graph, distances, predecessors, changed, update)
+    recursive subroutine relax_bellman_ford(graph, distances, predecessors, changed, update)
+        !! Perform one signed-arc relaxation pass or check whether further improvement is possible.
+        !! n=graph%n>=0; nd=size(distances)>=n and np=size(predecessors)>=n.
         type(csr_graph), intent(in) :: graph !! Directed CSR adjacency for one relaxation pass.
-        real(dp), intent(inout) :: distances(:) !! Current best distances.
-        integer, intent(inout) :: predecessors(:) !! Current best predecessors.
+        real(dp), intent(inout) :: distances(:) !! shape (nd); current distances in the first n entries
+        integer, intent(inout) :: predecessors(:) !! shape (np); current parents in the first n entries
         logical, intent(inout) :: changed !! True if any arc improves a shortest path.
         logical, intent(in) :: update !! If false, only check for negative cycles.
         integer :: u, v, k
@@ -599,7 +628,8 @@ contains
         end do
     end subroutine relax_bellman_ford
 
-    pure logical function edge_less(a,b) result(ok)
+    recursive pure logical function edge_less(a,b) result(ok)
+        !! Order spanning-forest edge candidates by weight and deterministic endpoint ties.
         type(graph_edge), intent(in) :: a, b !! Edges compared by weight and end points.
         ok = a%weight < b%weight
         if (a%weight == b%weight) then
@@ -608,7 +638,8 @@ contains
         end if
     end function edge_less
 
-    subroutine sort_edges(edges)
+    recursive subroutine sort_edges(edges)
+        !! Merge-sort spanning-forest candidates by weight and endpoint ordering.
         type(graph_edge), intent(inout) :: edges(:) !! Edges sorted ascending by weight.
         type(graph_edge), allocatable :: temp(:)
         integer :: n, width, left, middle, right, i, j, k
@@ -646,8 +677,10 @@ contains
         end do
     end subroutine sort_edges
 
-    pure integer function disjoint_root(parent, v) result(root)
-        integer, intent(in) :: parent(:) !! Union-find parent links.
+    recursive pure integer function disjoint_root(parent, v) result(root)
+        !! Follow union-find parent links to the representative of one vertex set.
+        !! n=size(parent)>=1; 1<=v<=n; parent links form a valid one-based union-find forest.
+        integer, intent(in) :: parent(:) !! shape (n); in-range union-find parent links
         integer, intent(in) :: v !! Vertex to query.
 
         root = v
@@ -656,7 +689,8 @@ contains
         end do
     end function disjoint_root
 
-    function minimum_spanning_tree(graph, status) result(forest)
+    recursive function minimum_spanning_tree(graph, status) result(forest)
+        !! Construct a minimum spanning forest using ordered edges and disjoint vertex sets.
         type(csr_graph), intent(in) :: graph !! Finite-weight directed or undirected graph.
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_graph) :: forest
@@ -711,10 +745,13 @@ contains
 
     ! Floyd-Warshall computes all-pairs paths in O(n**3) time and O(n**2)
     ! storage. Stored zero-weight arcs are respected (unlike dense zero gaps).
-    subroutine floyd_warshall(graph, distances, predecessors, status, directed, unweighted)
+    recursive subroutine floyd_warshall(graph, distances, predecessors, status, directed, unweighted)
+        !! Compute all-pairs shortest paths and predecessor chains, detecting negative cycles.
+        !! n=graph%n>=0; both allocated results have shape (n,n) on success.
         type(csr_graph), intent(in) :: graph !! Valid one-based CSR graph.
-        real(dp), allocatable, intent(out) :: distances(:,:) !! n by n shortest-path distances.
-        integer, allocatable, intent(out) :: predecessors(:,:) !! One-based previous nodes; zero if absent.
+        real(dp), allocatable, intent(out) :: distances(:,:) !! shape (n,n) on success; all-pairs distances
+        integer, allocatable, intent(out) :: predecessors(:,:) !! shape (n,n) on success; one-based parents, with zero for absent
+        !! links
         integer, intent(out) :: status !! Success, invalid input, or negative cycle.
         logical, intent(in), optional :: directed !! Default true; false allows both arc directions.
         logical, intent(in), optional :: unweighted !! Default false; true gives every arc unit cost.
@@ -781,9 +818,11 @@ contains
 
     ! Potential relaxation for Johnson: all vertices initially have potential
     ! zero, as if they were connected to a synthetic source by zero arcs.
-    subroutine relax_potentials(graph, potentials, changed, update)
+    recursive subroutine relax_potentials(graph, potentials, changed, update)
+        !! Relax graph-wide Bellman-Ford potentials or test for a negative cycle.
+        !! n=graph%n>=0, q=size(potentials)>=n; only the first n potentials are read or updated.
         type(csr_graph), intent(in) :: graph !! Directed CSR edge list.
-        real(dp), intent(inout) :: potentials(:) !! Current Bellman-Ford potentials.
+        real(dp), intent(inout) :: potentials(:) !! shape (q); graph-wide tentative vertex potentials
         logical, intent(inout) :: changed !! Whether any edge can be relaxed.
         logical, intent(in) :: update !! True to update the potentials.
         integer :: u, v, k
@@ -803,17 +842,21 @@ contains
     end subroutine relax_potentials
 
     ! Relax the edges in the reweighted graph for one Dijkstra queue item.
-    subroutine relax_johnson_row(graph, u, current, potentials, unweighted, &
+    recursive subroutine relax_johnson_row(graph, u, current, potentials, unweighted, &
         distances, predecessors, heap_keys, heap_vertices, heap_size)
+        !! Relax reweighted arcs using feasible potentials and queue improved path estimates.
+        !! n=graph%n>=1; 1<=u<=n; nd=size(distances)>=n, np=size(predecessors)>=n.
+        !! c=size(heap_keys), v=size(heap_vertices); 0<=heap_size<=min(c,v); both buffers must fit every newly queued improvement.
+        !! q=size(potentials)>=n; only the first n vertex potentials are used.
         type(csr_graph), intent(in) :: graph !! CSR edges in traversal direction.
         integer, intent(in) :: u !! Node being expanded.
         real(dp), intent(in) :: current !! Reweighted distance to u.
-        real(dp), intent(in) :: potentials(:) !! Johnson vertex potentials.
+        real(dp), intent(in) :: potentials(:) !! shape (q); feasible Johnson potentials
         logical, intent(in) :: unweighted !! All edges cost one when true.
-        real(dp), intent(inout) :: distances(:) !! Tentative reweighted distances.
-        integer, intent(inout) :: predecessors(:) !! Previous vertex on each path.
-        real(dp), intent(inout) :: heap_keys(:) !! Binary min-heap keys.
-        integer, intent(inout) :: heap_vertices(:) !! Binary min-heap vertices.
+        real(dp), intent(inout) :: distances(:) !! shape (nd); best distances in the first n entries
+        integer, intent(inout) :: predecessors(:) !! shape (np); paired parents in the first n entries
+        real(dp), intent(inout) :: heap_keys(:) !! shape (c); heap-key capacity for all queued improvements
+        integer, intent(inout) :: heap_vertices(:) !! shape (v); paired heap-vertex capacity
         integer, intent(inout) :: heap_size !! Number of heap entries.
         real(dp) :: weight, trial
         integer :: k, v
@@ -838,14 +881,18 @@ contains
 
     ! Johnson's algorithm supports negative arcs but not negative cycles.
     ! Optional source indices select an arbitrary ordered subset of rows.
-    subroutine johnson(graph, distances, predecessors, status, directed, unweighted, indices)
+    recursive subroutine johnson(graph, distances, predecessors, status, directed, unweighted, indices)
+        !! Compute all-source or selected-source shortest paths using graph-wide reweighting.
+        !! n=graph%n>=0; p=size(indices) when present, otherwise n; p may be zero.
         type(csr_graph), intent(in) :: graph !! Valid one-based CSR graph.
-        real(dp), allocatable, intent(out) :: distances(:,:) !! Selected-source by n path costs.
-        integer, allocatable, intent(out) :: predecessors(:,:) !! One-based parents; zero if absent.
+        real(dp), allocatable, intent(out) :: distances(:,:) !! shape (p,n) on success; selected-source path costs
+        integer, allocatable, intent(out) :: predecessors(:,:) !! shape (p,n) on success; parents; zero denotes a root or absent
+        !! path
         integer, intent(out) :: status !! Success, invalid input, or negative cycle.
         logical, intent(in), optional :: directed !! Default true; false uses arcs in either direction.
         logical, intent(in), optional :: unweighted !! Default false; true makes each arc unit weight.
-        integer, intent(in), optional :: indices(:) !! Selected one-based source nodes, default all.
+        integer, intent(in), optional :: indices(:) !! shape (p); ordered one-based sources in 1:n; repeats and empty selections
+        !! are permitted
         type(csr_graph) :: reverse
         real(dp), allocatable :: potential(:), reweighted(:), heap_keys(:)
         integer, allocatable :: sources(:), parent(:), heap_vertices(:)
@@ -927,10 +974,12 @@ contains
 
     ! Return a dense real(dp) graph Laplacian, including isolated vertices.
     ! In-degree (column sum) matches scipy.sparse.csgraph.laplacian's default.
-    subroutine laplacian(graph, lap, diagonal, status, normed, use_out_degree, symmetrized)
+    recursive subroutine laplacian(graph, lap, diagonal, status, normed, use_out_degree, symmetrized)
+        !! Build a dense degree or normalized graph Laplacian with optional arc symmetrization.
+        !! n=graph%n>=0; allocated outputs have shapes (n,n) and (n) on success.
         type(csr_graph), intent(in) :: graph !! Finite CSR edge weights.
-        real(dp), allocatable, intent(out) :: lap(:,:) !! Dense n-by-n Laplacian.
-        real(dp), allocatable, intent(out) :: diagonal(:) !! Degrees or normalized scaling factors.
+        real(dp), allocatable, intent(out) :: lap(:,:) !! shape (n,n) on success; dense graph Laplacian
+        real(dp), allocatable, intent(out) :: diagonal(:) !! shape (n) on success; degrees or normalization scales
         integer, intent(out) :: status !! Invalid on negative normalized degree or overflow.
         logical, intent(in), optional :: normed !! Default false; symmetric normalization if true.
         logical, intent(in), optional :: use_out_degree !! Default false uses incoming degrees.
@@ -1002,11 +1051,14 @@ contains
 
     ! Iterative depth-first traversal: no recursion or stack-size dependency.
     ! In undirected mode, outgoing arcs are explored before incoming arcs.
-    subroutine depth_first_order(graph, start, order, predecessors, status, directed)
+    recursive subroutine depth_first_order(graph, start, order, predecessors, status, directed)
+        !! Traverse reachable vertices in iterative depth-first discovery order and record their parents.
+        !! n=graph%n>=1 and 1<=start<=n; r is the number of reached vertices, 1<=r<=n.
         type(csr_graph), intent(in) :: graph !! Valid one-based CSR graph.
         integer, intent(in) :: start !! One-based initial vertex.
-        integer, allocatable, intent(out) :: order(:) !! Visited nodes, DFS discovery order.
-        integer, allocatable, intent(out) :: predecessors(:) !! Parent IDs, zero for root/unvisited.
+        integer, allocatable, intent(out) :: order(:) !! shape (r) on success; visited vertices in discovery order
+        integer, allocatable, intent(out) :: predecessors(:) !! shape (n) on success; one-based parents; zero denotes a root or
+        !! unvisited vertex
         integer, intent(out) :: status !! Zero on success.
         logical, intent(in), optional :: directed !! Default true; false follows incoming arcs too.
         type(csr_graph) :: reverse
@@ -1073,11 +1125,14 @@ contains
 
     ! Return the one-based vertex sequence from a source to a target using
     ! either a single-source predecessor vector or one selected APSP row.
-    subroutine path_from_predecessors(source, target, predecessors, path, status)
+    recursive subroutine path_from_predecessors(source, target, predecessors, path, status)
+        !! Recover a source-to-target vertex chain, returning an empty path when unreachable.
+        !! n=size(predecessors)>=1; source and target lie in 1:n; parent values lie in 0:n.
         integer, intent(in) :: source !! One-based source vertex.
         integer, intent(in) :: target !! One-based target vertex.
-        integer, intent(in) :: predecessors(:) !! One-based predecessor vector; zero for absent.
-        integer, allocatable, intent(out) :: path(:) !! Source-to-target nodes, empty if unreachable.
+        integer, intent(in) :: predecessors(:) !! shape (n); one-based parent vector; zero denotes absence
+        integer, allocatable, intent(out) :: path(:) !! shape (r) on success, 0<=r<=n; source-to-target vertices or empty if
+        !! unreachable
         integer, intent(out) :: status !! Zero on a valid vector and indices.
         integer, allocatable :: reverse_order(:)
         logical, allocatable :: seen(:)
@@ -1115,15 +1170,19 @@ contains
     ! All-pairs or selected-source shortest path interface. This exposes the
     ! same algorithms as scipy.sparse.csgraph.shortest_path; source IDs and
     ! predecessor IDs are one-based, with zero for unavailable parents.
-    subroutine shortest_path(graph, distances, predecessors, status, method, directed, unweighted, indices)
+    recursive subroutine shortest_path(graph, distances, predecessors, status, method, directed, unweighted, indices)
+        !! Dispatch all-pairs or selected-source queries to the requested shortest-path algorithm.
+        !! n=graph%n>=0; p=size(indices) when present, otherwise n; p may be zero.
         type(csr_graph), intent(in) :: graph !! Valid one-based CSR graph.
-        real(dp), allocatable, intent(out) :: distances(:,:) !! Selected source by n shortest distances.
-        integer, allocatable, intent(out) :: predecessors(:,:) !! One-based predecessor matrix.
+        real(dp), allocatable, intent(out) :: distances(:,:) !! shape (p,n) on success; selected-source path costs
+        integer, allocatable, intent(out) :: predecessors(:,:) !! shape (p,n) on success; parents; zero denotes a root or absent
+        !! path
         integer, intent(out) :: status !! Success, invalid input, or negative cycle.
         character(len=*), intent(in), optional :: method !! 'auto', 'FW', 'D', 'BF', 'J'.
         logical, intent(in), optional :: directed !! Default true; false allows reverse arcs.
         logical, intent(in), optional :: unweighted !! Default false; each arc costs one if true.
-        integer, intent(in), optional :: indices(:) !! Ordered one-based source IDs, default all.
+        integer, intent(in), optional :: indices(:) !! shape (p); ordered one-based sources in 1:n; repeats and empty selections
+        !! are permitted
         type(csr_graph) :: working
         real(dp), allocatable :: all_distances(:,:), vector_distances(:)
         integer, allocatable :: all_predecessors(:,:), vector_predecessors(:), sources(:)
@@ -1208,9 +1267,11 @@ contains
     ! In undirected mode, a reverse edge supplies the weight if needed.
     ! Reconstruct the oriented CSR tree represented by a predecessor vector,
     ! matching scipy.sparse.csgraph.reconstruct_path (with one-based indices).
-    function reconstruct_path(graph, predecessors, status, directed) result(tree)
+    recursive function reconstruct_path(graph, predecessors, status, directed) result(tree)
+        !! Build a weighted predecessor forest using available arcs of the original graph.
+        !! n=graph%n>=0; size(predecessors)=n; parent values lie in 0:n and describe an acyclic forest.
         type(csr_graph), intent(in) :: graph !! Valid original weighted CSR graph.
-        integer, intent(in) :: predecessors(:) !! One-based predecessor per vertex; zero for roots.
+        integer, intent(in) :: predecessors(:) !! shape (n); parents; zero marks a root
         integer, intent(out) :: status !! Zero on success, invalid if path or CSR is malformed.
         logical, intent(in), optional :: directed !! Default true; false allows reverse arcs.
         type(csr_graph) :: tree
@@ -1270,7 +1331,8 @@ contains
         tree = csgraph_from_edges(n,sources,targets,weights,status)
     end function reconstruct_path
 
-    function traversal_tree(graph, start, status, depth_first, directed) result(tree)
+    recursive function traversal_tree(graph, start, status, depth_first, directed) result(tree)
+        !! Construct a weighted breadth-first or depth-first predecessor tree from one root.
         type(csr_graph), intent(in) :: graph !! Valid CSR graph.
         integer, intent(in) :: start !! One-based root vertex.
         integer, intent(out) :: status !! Zero on success.
@@ -1288,7 +1350,8 @@ contains
         tree = reconstruct_path(graph,parents,status,directed)
     end function traversal_tree
 
-    function breadth_first_tree(graph, start, status, directed) result(tree)
+    recursive function breadth_first_tree(graph, start, status, directed) result(tree)
+        !! Construct the weighted tree of a breadth-first traversal from one root.
         type(csr_graph), intent(in) :: graph !! Valid one-based CSR graph.
         integer, intent(in) :: start !! One-based root.
         integer, intent(out) :: status !! Zero on success.
@@ -1298,7 +1361,8 @@ contains
         tree = traversal_tree(graph,start,status,.false.,directed)
     end function breadth_first_tree
 
-    function depth_first_tree(graph, start, status, directed) result(tree)
+    recursive function depth_first_tree(graph, start, status, directed) result(tree)
+        !! Construct the weighted tree of a depth-first traversal from one root.
         type(csr_graph), intent(in) :: graph !! Valid one-based CSR graph.
         integer, intent(in) :: start !! One-based root.
         integer, intent(out) :: status !! Zero on success.
@@ -1312,9 +1376,11 @@ contains
     ! Sparse graph orderings, flow, and rectangular structural matching
     ! ---------------------------------------------------------------
 
-    subroutine reverse_cuthill_mckee(graph, permutation, status, symmetric_mode)
+    recursive subroutine reverse_cuthill_mckee(graph, permutation, status, symmetric_mode)
+        !! Order structural graph vertices by reversed degree-guided breadth-first traversal.
+        !! n=graph%n>=0; the allocated permutation has length n on success.
         type(csr_graph), intent(in) :: graph !! Valid square CSR; only structural entries count.
-        integer, allocatable, intent(out) :: permutation(:) !! One-based new-to-old vertex order.
+        integer, allocatable, intent(out) :: permutation(:) !! shape (n) on success; one-based new-to-old vertex order
         integer, intent(out) :: status !! csgraph_success or csgraph_invalid_input.
         logical, intent(in), optional :: symmetric_mode !! True: input already structurally symmetric.
         type(csr_graph) :: reversed
@@ -1417,12 +1483,15 @@ contains
         status = csgraph_success
     end subroutine reverse_cuthill_mckee
 
-    subroutine rcm_farthest(root, offsets, neighbors, degree, assigned, maxlevel, candidate)
+    recursive subroutine rcm_farthest(root, offsets, neighbors, degree, assigned, maxlevel, candidate)
+        !! Find a low-degree vertex in the final unassigned BFS level for root refinement.
+        !! n=size(assigned)>=1, d=size(degree)>=n, p=size(offsets)>=n+1; 1<=root<=n.
+        !! q=size(neighbors)>=offsets(n+1)-1; only the referenced neighbor prefix is used.
         integer, intent(in) :: root !! BFS starting vertex.
-        integer, intent(in) :: offsets(:) !! CSR adjacency offsets.
-        integer, intent(in) :: neighbors(:) !! CSR adjacency vertices.
-        integer, intent(in) :: degree(:) !! Distinct-neighbor structural degree.
-        logical, intent(in) :: assigned(:) !! Already ordered vertices.
+        integer, intent(in) :: offsets(:) !! shape (p); one-based CSR adjacency offsets
+        integer, intent(in) :: neighbors(:) !! shape (q); valid neighbor prefix selected by the offsets
+        integer, intent(in) :: degree(:) !! shape (d); structural degrees in the first n entries
+        logical, intent(in) :: assigned(:) !! shape (n); flags for already ordered vertices
         integer, intent(out) :: maxlevel !! Last BFS level.
         integer, intent(out) :: candidate !! Minimum-degree last-level vertex.
         integer, allocatable :: queue(:), dist(:)
@@ -1456,11 +1525,13 @@ contains
         end do
     end subroutine rcm_farthest
 
-    function bipartite_from_edges(n_rows, n_cols, rows, columns, status) result(graph)
+    recursive function bipartite_from_edges(n_rows, n_cols, rows, columns, status) result(graph)
+        !! Construct rectangular CSR structure, retaining explicitly listed and repeated connections.
+        !! r=n_rows and c=n_cols satisfy 0<=r,c<huge(0); m=size(rows)>=0; size(columns)=m.
         integer, intent(in) :: n_rows !! Number of left vertices; >= 0.
         integer, intent(in) :: n_cols !! Number of right vertices; >= 0.
-        integer, intent(in) :: rows(:) !! One-based left endpoints (duplicates allowed).
-        integer, intent(in) :: columns(:) !! One-based right endpoints.
+        integer, intent(in) :: rows(:) !! shape (m); one-based left endpoints in 1:r
+        integer, intent(in) :: columns(:) !! shape (m); paired right endpoints in 1:c
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_bipartite_graph) :: graph
         integer, allocatable :: cursor(:)
@@ -1492,8 +1563,10 @@ contains
         if (present(status)) status = csgraph_success
     end function bipartite_from_edges
 
-    function bipartite_from_dense(a, status) result(graph)
-        real(dp), intent(in) :: a(:,:) !! Rectangular matrix; nonzero entries become edges.
+    recursive function bipartite_from_dense(a, status) result(graph)
+        !! Construct rectangular CSR structure from finite dense nonzero entries.
+        !! r=size(a,1), c=size(a,2); successful construction requires 0<=r,c<huge(0); empty axes are permitted.
+        real(dp), intent(in) :: a(:,:) !! shape (r,c); finite rectangular values; zero denotes an absent edge
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_bipartite_graph) :: graph
         integer, allocatable :: rows(:), cols(:)
@@ -1515,7 +1588,8 @@ contains
         graph = bipartite_from_edges(size(a,1),size(a,2),rows,cols,status)
     end function bipartite_from_dense
 
-    function bipartite_from_csgraph(square, status) result(graph)
+    recursive function bipartite_from_csgraph(square, status) result(graph)
+        !! Copy square CSR structure into a bipartite pattern, retaining stored zero-weight arcs.
         type(csr_graph), intent(in) :: square !! Square CSR graph; stored zeros remain edges.
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_bipartite_graph) :: graph
@@ -1528,7 +1602,8 @@ contains
         if (present(status)) status = csgraph_success
     end function bipartite_from_csgraph
 
-    pure logical function valid_bipartite_graph(graph) result(ok)
+    recursive pure logical function valid_bipartite_graph(graph) result(ok)
+        !! Validate rectangular CSR allocation, row offsets and column endpoint ranges.
         type(csr_bipartite_graph), intent(in) :: graph !! Rectangular one-based CSR pattern.
         integer :: n, m
         ok = .false.
@@ -1546,9 +1621,11 @@ contains
         ok = .true.
     end function valid_bipartite_graph
 
-    subroutine maximum_bipartite_matching(graph, matching, status, perm_type)
+    recursive subroutine maximum_bipartite_matching(graph, matching, status, perm_type)
+        !! Find a maximum-cardinality bipartite matching by layered augmenting paths.
+        !! r=graph%n_rows>=0, c=graph%n_cols>=0; q=c for perm_type=row, otherwise q=r.
         type(csr_bipartite_graph), intent(in) :: graph !! Bipartite CSR pattern, rows vs columns.
-        integer, allocatable, intent(out) :: matching(:) !! 1-based partner, zero for unmatched.
+        integer, allocatable, intent(out) :: matching(:) !! shape (q) on success; one-based partners, zero for unmatched vertices
         integer, intent(out) :: status !! Zero on success.
         character(len=*), intent(in), optional :: perm_type !! 'row' (default) or 'column'.
         integer, allocatable :: row_match(:), col_match(:), level(:), queue(:), cursor(:), &
@@ -1612,17 +1689,21 @@ contains
         status = csgraph_success
     end subroutine maximum_bipartite_matching
 
-    logical function hk_augment(start, graph, row_match, col_match, level, cursor, &
+    recursive logical function hk_augment(start, graph, row_match, col_match, level, cursor, &
         shortest, stack_row, stack_col) result(found)
+        !! Search a shortest alternating path from one free row and update the matching if found.
+        !! nr=graph%n_rows>=1, nc=graph%n_cols>=0; 1<=start<=nr.
+        !! rm,cm,l,c,sr,sc denote the corresponding buffer sizes.
+        !! For maximum visited depth d<=nr, sr>=d and sc>=max(0,d-1); nr entries cover every valid pattern.
         integer, intent(in) :: start !! Free starting row.
         type(csr_bipartite_graph), intent(in) :: graph !! Valid pattern.
-        integer, intent(inout) :: row_match(:) !! Row-to-column matches.
-        integer, intent(inout) :: col_match(:) !! Column-to-row matches.
-        integer, intent(inout) :: level(:) !! Hopcroft--Karp BFS levels (pruned in DFS).
-        integer, intent(inout) :: cursor(:) !! Current outgoing edge for each row.
+        integer, intent(inout) :: row_match(:) !! shape (rm); row-to-column matches, rm>=nr
+        integer, intent(inout) :: col_match(:) !! shape (cm); column-to-row matches, cm>=nc
+        integer, intent(inout) :: level(:) !! shape (l); layered-search levels, l>=nr
+        integer, intent(inout) :: cursor(:) !! shape (c); next edge per row, c>=nr
         integer, intent(in) :: shortest !! Shortest augmenting path depth.
-        integer, intent(inout) :: stack_row(:) !! Preallocated DFS stack.
-        integer, intent(inout) :: stack_col(:) !! Chosen alternating edges.
+        integer, intent(inout) :: stack_row(:) !! shape (sr); row stack capacity at least the visited search depth
+        integer, intent(inout) :: stack_col(:) !! shape (sc); alternating-edge capacity at least the visited search depth minus one
         integer :: top, u, v, mate, k, t
         logical :: descend
         found = .false.
@@ -1662,7 +1743,8 @@ contains
         end do
     end function hk_augment
 
-    subroutine structural_rank(graph, rank, status)
+    recursive subroutine structural_rank(graph, rank, status)
+        !! Compute structural rank as the maximum bipartite matching cardinality.
         type(csr_bipartite_graph), intent(in) :: graph !! Rectangular structural CSR pattern.
         integer, intent(out) :: rank !! Maximum transversal cardinality.
         integer, intent(out) :: status !! Zero on success.
@@ -1672,7 +1754,8 @@ contains
         if (status == csgraph_success) rank = count(matching /= 0)
     end subroutine structural_rank
 
-    subroutine maximum_flow(graph, source, sink, flow_value, flow, status)
+    recursive subroutine maximum_flow(graph, source, sink, flow_value, flow, status)
+        !! Compute integral maximum flow and return its antisymmetric net-flow CSR graph.
         type(csr_graph), intent(in) :: graph !! Directed CSR with nonnegative integral capacities.
         integer, intent(in) :: source !! One-based source, distinct from sink.
         integer, intent(in) :: sink !! One-based sink.
@@ -1843,10 +1926,12 @@ contains
     ! Sparse Laplacian with O(n + m) extra space, including normalization and
     ! A + transpose(A). Every row contains distinct column indices; repeated
     ! edges are summed, and off-diagonal cancellations are omitted.
-    subroutine laplacian_sparse(graph, lap, diagonal, status, normed, use_out_degree, symmetrized)
+    recursive subroutine laplacian_sparse(graph, lap, diagonal, status, normed, use_out_degree, symmetrized)
+        !! Build a sparse degree or normalized graph Laplacian and its diagonal scaling vector.
+        !! n=graph%n>=0; allocated diagonal has length n on success.
         type(csr_graph), intent(in) :: graph !! Valid one-based weighted square CSR graph.
         type(csr_graph), intent(out) :: lap !! Sparse Laplacian, with explicit nonzero diagonal.
-        real(dp), allocatable, intent(out) :: diagonal(:) !! Degrees or normalization scales.
+        real(dp), allocatable, intent(out) :: diagonal(:) !! shape (n) on success; degrees or normalization scales
         integer, intent(out) :: status !! Success or invalid input/overflow.
         logical, intent(in), optional :: normed !! If true, normalize by degree square roots.
         logical, intent(in), optional :: use_out_degree !! If true, sum row degrees (default columns).
@@ -1970,12 +2055,15 @@ contains
     ! Construct weighted rectangular biadjacency without losing explicit
     ! zero-weight edges. Duplicate edges are retained; the assignment solver
     ! naturally chooses the least expensive duplicate.
-    function weighted_bipartite_from_edges(n_rows, n_cols, rows, columns, weights, status) result(graph)
+    recursive function weighted_bipartite_from_edges(n_rows, n_cols, rows, columns, weights, status) result(graph)
+        !! Construct finite weighted rectangular CSR while retaining zero-cost and repeated edges.
+        !! r=n_rows and c=n_cols satisfy 0<=r,c<huge(0); m=size(rows)>=0; size(columns)=m.
+        !! size(weights)=m; stored costs are finite, including zero and negative values.
         integer, intent(in) :: n_rows !! Number of left vertices (>= 0).
         integer, intent(in) :: n_cols !! Number of right vertices (>= 0).
-        integer, intent(in) :: rows(:) !! One-based row indices.
-        integer, intent(in) :: columns(:) !! One-based column indices.
-        real(dp), intent(in) :: weights(:) !! Finite costs; zeros and negative values allowed.
+        integer, intent(in) :: rows(:) !! shape (m); one-based left endpoints in 1:r
+        integer, intent(in) :: columns(:) !! shape (m); paired right endpoints in 1:c
+        real(dp), intent(in) :: weights(:) !! shape (m); costs for the paired edges
         integer, intent(out), optional :: status !! Success or invalid input.
         type(csr_weighted_bipartite_graph) :: graph
         integer, allocatable :: cursor(:)
@@ -2010,8 +2098,10 @@ contains
         if (present(status)) status = csgraph_success
     end function weighted_bipartite_from_edges
 
-    function weighted_bipartite_from_dense(a, status) result(graph)
-        real(dp), intent(in) :: a(:,:) !! Finite rectangular costs; zero denotes no edge.
+    recursive function weighted_bipartite_from_dense(a, status) result(graph)
+        !! Construct weighted rectangular CSR from finite dense nonzeros; zero denotes absence.
+        !! r=size(a,1), c=size(a,2); successful construction requires 0<=r,c<huge(0); empty axes are permitted.
+        real(dp), intent(in) :: a(:,:) !! shape (r,c); finite rectangular values; zero denotes an absent edge
         integer, intent(out), optional :: status !! Success or invalid input.
         type(csr_weighted_bipartite_graph) :: graph
         integer, allocatable :: rows(:), cols(:)
@@ -2035,7 +2125,8 @@ contains
         graph = weighted_bipartite_from_edges(size(a,1),size(a,2),rows,cols,weights,status)
     end function weighted_bipartite_from_dense
 
-    function weighted_bipartite_from_csgraph(square, status) result(graph)
+    recursive function weighted_bipartite_from_csgraph(square, status) result(graph)
+        !! Copy square adjacency into weighted bipartite CSR, retaining all stored costs.
         type(csr_graph), intent(in) :: square !! Valid CSR graph, including explicit zero arcs.
         integer, intent(out), optional :: status !! Success or invalid input.
         type(csr_weighted_bipartite_graph) :: graph
@@ -2049,7 +2140,8 @@ contains
         if (present(status)) status = csgraph_success
     end function weighted_bipartite_from_csgraph
 
-    pure logical function valid_weighted_bipartite_graph(graph) result(ok)
+    recursive pure logical function valid_weighted_bipartite_graph(graph) result(ok)
+        !! Validate rectangular CSR structure and finite stored assignment costs.
         type(csr_weighted_bipartite_graph), intent(in) :: graph !! Weighted rectangular CSR graph.
         integer :: n, m
         ok = .false.
@@ -2070,7 +2162,8 @@ contains
 
     ! Transpose to run the augmenting-path solver with its smaller partition
     ! always on the left. This is an O(n + m) CSR conversion.
-    subroutine transpose_weighted_bipartite(original, transposed)
+    recursive subroutine transpose_weighted_bipartite(original, transposed)
+        !! Transpose weighted bipartite CSR without discarding stored zero-cost connections.
         type(csr_weighted_bipartite_graph), intent(in) :: original !! Valid weighted CSR.
         type(csr_weighted_bipartite_graph), intent(out) :: transposed !! CSR of its transpose.
         integer, allocatable :: cursor(:)
@@ -2103,11 +2196,12 @@ contains
 
     ! SciPy-compatible name using the existing native sparse solver. Keep the
     ! original entry point and argument ordering for backward compatibility.
-    subroutine min_weight_full_bipartite_matching(graph, row_ind, col_ind, status, maximize, total_weight)
-        implicit none
+    recursive subroutine min_weight_full_bipartite_matching(graph, row_ind, col_ind, status, maximize, total_weight)
+        !! Expose full minimum- or maximum-weight matching with an optional total cost.
+        !! k=min(graph%n_rows,graph%n_cols)>=0; a feasible full matching returns k pairs.
         type(csr_weighted_bipartite_graph), intent(in) :: graph !! Finite weighted rectangular CSR.
-        integer, allocatable, intent(out) :: row_ind(:) !! Ascending one-based matched rows.
-        integer, allocatable, intent(out) :: col_ind(:) !! Corresponding one-based matched columns.
+        integer, allocatable, intent(out) :: row_ind(:) !! shape (k) on success; ascending one-based matched rows
+        integer, allocatable, intent(out) :: col_ind(:) !! shape (k) on success; paired one-based matched columns
         integer, intent(out) :: status !! Success (0), invalid (1), or no full matching (3).
         logical, intent(in), optional :: maximize !! Maximize total weight; default false.
         real(dp), intent(out), optional :: total_weight !! Sum of selected original costs; 0 on failure.
@@ -2120,10 +2214,12 @@ contains
     ! Successive shortest augmenting paths with feasible dual potentials and a
     ! binary heap. Sparse memory O(n_rows + n_cols + m), rather than building
     ! an n_rows-by-n_cols dense cost array. Ties may differ from SciPy LAPJVsp.
-    subroutine minimum_weight_full_bipartite_matching(graph, row_ind, col_ind, total_weight, status, maximize)
+    recursive subroutine minimum_weight_full_bipartite_matching(graph, row_ind, col_ind, total_weight, status, maximize)
+        !! Find a full min/max-cost matching using sparse primal-dual augmenting paths.
+        !! k=min(graph%n_rows,graph%n_cols)>=0; a feasible full matching returns k pairs.
         type(csr_weighted_bipartite_graph), intent(in) :: graph !! Finite weighted rectangular CSR.
-        integer, allocatable, intent(out) :: row_ind(:) !! Ascending one-based original row IDs.
-        integer, allocatable, intent(out) :: col_ind(:) !! Corresponding one-based original columns.
+        integer, allocatable, intent(out) :: row_ind(:) !! shape (k) on success; ascending one-based matched rows
+        integer, allocatable, intent(out) :: col_ind(:) !! shape (k) on success; paired one-based matched columns
         real(dp), intent(out) :: total_weight !! Sum of original selected edge costs.
         integer, intent(out) :: status !! Zero, invalid, or no full matching.
         logical, intent(in), optional :: maximize !! If true, find maximum-weight full matching.
@@ -2264,7 +2360,8 @@ contains
         end if
         status = csgraph_success
     contains
-        subroutine relax_assignment_row(row, distance)
+        recursive subroutine relax_assignment_row(row, distance)
+            !! Relax reduced costs leaving one matched row into the assignment-search heap.
             integer, intent(in) :: row !! Expanded one-based row.
             real(dp), intent(in) :: distance !! Path length to this row.
             integer :: edge, column
@@ -2296,13 +2393,16 @@ contains
     ! Yen's K shortest *simple* source-to-target paths.  Rows of predecessors
     ! describe only vertices on each path; all other entries are zero.
     ! The output may contain fewer than k paths when routes are exhausted.
-    subroutine yen(graph, source, sink, k, distances, predecessors, status, directed, unweighted)
+    recursive subroutine yen(graph, source, sink, k, distances, predecessors, status, directed, unweighted)
+        !! Enumerate up to k distinct simple source-to-sink paths in nondecreasing cost order.
+        !! n=graph%n>=1; source,sink lie in 1:n; k>=0; q is the returned path count, 0<=q<=k.
         type(csr_graph), intent(in) :: graph !! Finite, one-based CSR graph.
         integer, intent(in) :: source !! One-based starting vertex.
         integer, intent(in) :: sink !! One-based ending vertex.
         integer, intent(in) :: k !! Maximum number of simple paths; may be zero.
-        real(dp), allocatable, intent(out) :: distances(:) !! Ascending path costs (size <= k).
-        integer, allocatable, intent(out) :: predecessors(:,:) !! (number of paths, graph%n), zero if absent.
+        real(dp), allocatable, intent(out) :: distances(:) !! shape (q) on success; nondecreasing simple-path costs
+        integer, allocatable, intent(out) :: predecessors(:,:) !! shape (q,n) on success; per-path parents; zero for source or
+        !! off-path vertices
         integer, intent(out) :: status !! 0 success, 1 invalid input, 2 negative cycle.
         logical, intent(in), optional :: directed !! Default true; false follows either arc orientation.
         logical, intent(in), optional :: unweighted !! Default false; true assigns every edge unit cost.
@@ -2440,17 +2540,19 @@ contains
 
     ! A shortest allowed spur, using a binary heap with reweighted arcs.
     ! The supplied banned_next mask applies only to outgoing arcs of source.
-    subroutine yen_spur_path(graph,reverse,is_directed,is_unweighted,potentials, &
+    recursive subroutine yen_spur_path(graph,reverse,is_directed,is_unweighted,potentials, &
         source,sink,blocked,banned_next,path,status)
+        !! Find a shortest admissible spur while excluding selected prefix vertices and next arcs.
+        !! n=graph%n>=1; 1<=source,sink<=n; q=size(potentials), b=size(blocked), t=size(banned_next) are each >=n.
         type(csr_graph), target, intent(in) :: graph !! Forward adjacency.
         type(csr_graph), target, intent(in) :: reverse !! Reversed adjacency if needed.
         logical, intent(in) :: is_directed !! Whether to ignore reversed arcs.
         logical, intent(in) :: is_unweighted !! Treat each traversed arc as cost one.
-        real(dp), intent(in) :: potentials(:) !! Johnson feasible potentials.
+        real(dp), intent(in) :: potentials(:) !! shape (q); feasible vertex potentials in the first n entries
         integer, intent(in) :: source !! Spur vertex.
         integer, intent(in) :: sink !! Destination vertex.
-        logical, intent(in) :: blocked(:) !! Excluded root-prefix vertices.
-        logical, intent(in) :: banned_next(:) !! Excluded next vertices at spur.
+        logical, intent(in) :: blocked(:) !! shape (b); excluded prefix vertices in the first n entries
+        logical, intent(in) :: banned_next(:) !! shape (t); excluded next vertices at the spur in the first n entries
         type(yen_path), intent(out) :: path !! Empty when there is no route.
         integer, intent(out) :: status !! Success or invalid numerical input.
         type(csr_graph), pointer :: adjacency
@@ -2550,7 +2652,8 @@ contains
         if (.not. ieee_is_finite(path%cost)) status = csgraph_invalid_input
     end subroutine yen_spur_path
 
-    pure logical function yen_same_path(a,b) result(same)
+    recursive pure logical function yen_same_path(a,b) result(same)
+        !! Test equality of allocated vertex sequences for duplicate simple-path detection.
         type(yen_path), intent(in) :: a !! Candidate path.
         type(yen_path), intent(in) :: b !! Candidate or accepted path.
         same = .false.
@@ -2560,7 +2663,8 @@ contains
     end function yen_same_path
 
     ! Deterministic lexicographic vertex ordering for equal-cost alternatives.
-    pure logical function yen_path_less(a,b) result(less)
+    recursive pure logical function yen_path_less(a,b) result(less)
+        !! Order simple-path candidates by cost and then lexicographic vertex sequence.
         type(yen_path), intent(in) :: a !! First simple path.
         type(yen_path), intent(in) :: b !! Second simple path.
         integer :: i
@@ -2574,8 +2678,10 @@ contains
         less = size(a%vertices) < size(b%vertices)
     end function yen_path_less
 
-    subroutine yen_candidate_push(heap,count,item)
-        type(yen_path), allocatable, intent(inout) :: heap(:) !! Candidate binary min heap.
+    recursive subroutine yen_candidate_push(heap,count,item)
+        !! Insert a simple-path candidate, growing its owning heap when capacity is exhausted.
+        !! On entry heap is allocated, c=size(heap)>=0, and 0<=count<=c; insertion grows capacity when necessary.
+        type(yen_path), allocatable, intent(inout) :: heap(:) !! shape (c) on entry; owning candidate min heap; may be reallocated
         integer, intent(inout) :: count !! Number of active candidate paths.
         type(yen_path), intent(in) :: item !! Newly discovered path.
         type(yen_path), allocatable :: grown(:)
@@ -2598,8 +2704,10 @@ contains
         heap(i) = item
     end subroutine yen_candidate_push
 
-    subroutine yen_candidate_pop(heap,count,item)
-        type(yen_path), intent(inout) :: heap(:) !! Candidate binary min heap.
+    recursive subroutine yen_candidate_pop(heap,count,item)
+        !! Remove the cheapest simple-path candidate and restore the active heap.
+        !! c=size(heap)>=1; 1<=count<=c on entry; only the active prefix is read or updated.
+        type(yen_path), intent(inout) :: heap(:) !! shape (c); candidate min-heap capacity
         integer, intent(inout) :: count !! Number of active candidate paths.
         type(yen_path), intent(out) :: item !! Cheapest candidate.
         type(yen_path) :: last

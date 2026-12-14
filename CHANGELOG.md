@@ -1,3 +1,10 @@
+## 2026-12-14 - Graph procedure contracts and native re-entry
+
+- Document purpose and constrained-array relationships for 55 graph procedures,
+  including heap, layered-search, path and assignment helpers.
+- Make graph call chains explicitly recursive and omit one redundant contained
+  `implicit none`; numerical statements and argument contracts are unchanged.
+
 ## 2026-12-14 - Safe square-graph offset extents
 
 - Reject square-graph vertex counts that cannot represent the `n+1` CSR offset

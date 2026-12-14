@@ -16363,6 +16363,16 @@ inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
 
+## Graph procedure documentation and re-entry (2026-12-14)
+
+Original MIT maintenance adds purpose and constrained-array comments to the
+55 procedures in `src/sparse_csgraph.f90`, including private heap, layered
+search, path and assignment helpers. Procedures receive explicit `recursive`
+qualifiers, and a contained redundant `implicit none` is omitted. Relative to
+the preceding offset-guard fix, parsed numerical code and signatures are
+unchanged after normalizing those declaration changes. Existing numerical
+provenance and license notices remain intact; no external code is imported.
+
 ## Square-graph offset extent guards (2026-12-14)
 
 Original MIT maintenance adds explicit default-integer upper-bound guards to
