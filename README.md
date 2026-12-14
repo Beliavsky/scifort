@@ -226,6 +226,8 @@ real/complex rectilinear models, channels, partial derivatives and `interpn`.
 real/complex construction, evaluation, spectra, cleanup and retained diagnostics.
 [Bivariate and spherical spline interfaces](docs/interpolate_bivariate_c_api.md)
 add owned tuples, fitting, calculus, pole controls and rank diagnostics.
+[Core sparse interfaces](docs/sparse_core_c_api.md) add owned real CSR/CSC/DIA/BSR
+and complex CSR/CSC matrices, copied fields, construction, conversion and native operations.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

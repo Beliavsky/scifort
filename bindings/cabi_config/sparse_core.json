@@ -1,0 +1,2095 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_core_bridge.f90",
+  "module": "scifort_sparse_core_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_core",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_CORE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid_csr": {
+      "symbol": "scifort_sparse_core_valid_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_csr with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Candidate one-based, canonical CSR matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "csr_from_coo": {
+      "symbol": "scifort_sparse_core_csr_from_coo",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_from_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "n_rows": "Number of matrix rows, >= 0.",
+        "n_cols": "Number of matrix columns, >= 0.",
+        "rows": "One-based row indices of stored entries.",
+        "columns": "One-based column indices of stored entries.",
+        "values": "Finite values; duplicates are added together.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_from_dense": {
+      "symbol": "scifort_sparse_core_csr_from_dense",
+      "dimensions": [
+        {
+          "name": "n_dense1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dense2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dense": [
+          "n_dense1",
+          "n_dense2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_from_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dense": "Finite matrix; implicit zeros not stored.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_to_coo": {
+      "symbol": "scifort_sparse_core_csr_to_coo",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_to_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical CSR input.",
+        "rows": "One-based stored row coordinates.",
+        "used_rows1": "required native output extent",
+        "columns": "One-based stored columns.",
+        "used_columns1": "required native output extent",
+        "values": "Stored values, including explicit zeros.",
+        "used_values1": "required native output extent",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_to_dense": {
+      "symbol": "scifort_sparse_core_csr_to_dense",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_to_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical CSR input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_eye": {
+      "symbol": "scifort_sparse_core_csr_eye",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_eye with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "n_rows": "Number of rows, >= 0.",
+        "n_cols": "Number of columns, default n_rows.",
+        "offset": "Diagonal above main (negative below), default 0.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure",
+        "has_n_cols": "zero absent; one present",
+        "has_offset": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "n_cols": "has_n_cols",
+        "offset": "has_offset"
+      }
+    },
+    "csr_transpose": {
+      "symbol": "scifort_sparse_core_csr_transpose",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_transpose with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical CSR input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_matvec": {
+      "symbol": "scifort_sparse_core_csr_matvec",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_matvec with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid CSR left factor.",
+        "x": "Finite vector of length n_cols.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_scale": {
+      "symbol": "scifort_sparse_core_csr_scale",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_scale with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid CSR input.",
+        "factor": "Finite scalar multiplier.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_eliminate_zeros": {
+      "symbol": "scifort_sparse_core_csr_eliminate_zeros",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_eliminate_zeros with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid CSR, modified only if valid.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_add": {
+      "symbol": "scifort_sparse_core_csr_add",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_add with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid CSR left addend.",
+        "b": "Valid CSR right addend of same shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "alpha": "Scale of a, default 1.",
+        "beta": "Scale of b, default 1.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_alpha": "zero absent; one present",
+        "has_beta": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "b": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "beta": "has_beta"
+      }
+    },
+    "csr_elementwise_multiply": {
+      "symbol": "scifort_sparse_core_csr_elementwise_multiply",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_elementwise_multiply with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid CSR left factor.",
+        "b": "Valid CSR right factor with same shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "b": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_matmul": {
+      "symbol": "scifort_sparse_core_csr_matmul",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_matmul with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid CSR left matrix, m-by-k.",
+        "b": "Valid CSR right matrix, k-by-n.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "b": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_bmat": {
+      "symbol": "scifort_sparse_core_csr_bmat",
+      "dimensions": [
+        {
+          "name": "n_blocks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_blocks_shape1",
+          "minimum": 0
+        },
+        {
+          "name": "n_row_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_col_sizes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "blocks": [
+          "n_blocks1"
+        ],
+        "blocks_shape": [
+          "n_blocks_shape1"
+        ],
+        "row_sizes": [
+          "n_row_sizes1"
+        ],
+        "col_sizes": [
+          "n_col_sizes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_bmat with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "blocks": "Block grid; csr_matrix() means an omitted zero block.",
+        "blocks_shape": "native block-grid extents in column-major order",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "row_sizes": "Explicit block-row dimensions, nonnegative.",
+        "col_sizes": "Explicit block-column dimensions, nonnegative.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_row_sizes": "zero absent; one present",
+        "has_col_sizes": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "blocks": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_arrays": {
+        "row_sizes": "has_row_sizes",
+        "col_sizes": "has_col_sizes"
+      }
+    },
+    "csr_assign_coo": {
+      "symbol": "scifort_sparse_core_csr_assign_coo",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_assign_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "CSR matrix updated in-place on success only.",
+        "rows": "One-based row numbers for replacements.",
+        "columns": "One-based column numbers for replacements.",
+        "values": "Finite replacement values; explicit zeros stored.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_set": {
+      "symbol": "scifort_sparse_core_csr_set",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_set with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "CSR matrix modified only on success.",
+        "row": "One-based row to change.",
+        "column": "One-based column to change.",
+        "value": "Finite replacement, zero kept explicitly.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_delete_entries": {
+      "symbol": "scifort_sparse_core_csr_delete_entries",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_delete_entries with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Modified only after successful validation.",
+        "rows": "One-based row coordinates, pairwise with columns.",
+        "columns": "One-based column coordinates.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_delete_rows": {
+      "symbol": "scifort_sparse_core_csr_delete_rows",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_delete_rows with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "CSR matrix to resize.",
+        "rows": "One-based rows to remove, duplicates accepted.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_delete_columns": {
+      "symbol": "scifort_sparse_core_csr_delete_columns",
+      "dimensions": [
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "columns": [
+          "n_columns1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_delete_columns with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "CSR matrix to resize.",
+        "columns": "One-based columns to remove, duplicates accepted.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_reshape": {
+      "symbol": "scifort_sparse_core_csr_reshape",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_reshape with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical CSR source.",
+        "n_rows": "New number of rows, nonnegative.",
+        "n_cols": "New number of columns, nonnegative.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_hstack": {
+      "symbol": "scifort_sparse_core_csr_hstack",
+      "dimensions": [
+        {
+          "name": "n_blocks1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "blocks": [
+          "n_blocks1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_hstack with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "blocks": "Nonempty array of CSR matrices sharing n_rows.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "blocks": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_vstack": {
+      "symbol": "scifort_sparse_core_csr_vstack",
+      "dimensions": [
+        {
+          "name": "n_blocks1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "blocks": [
+          "n_blocks1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_vstack with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "blocks": "Nonempty array of CSR matrices sharing n_cols.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "blocks": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_block_diag": {
+      "symbol": "scifort_sparse_core_csr_block_diag",
+      "dimensions": [
+        {
+          "name": "n_blocks1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "blocks": [
+          "n_blocks1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_block_diag with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "blocks": "CSR matrices placed along a block diagonal; may be empty.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "blocks": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_kron": {
+      "symbol": "scifort_sparse_core_csr_kron",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_kron with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "First Kronecker factor, m-by-n.",
+        "b": "Second Kronecker factor, p-by-q.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "b": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_kronsum": {
+      "symbol": "scifort_sparse_core_csr_kronsum",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_kronsum with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "First square CSR operand, order m.",
+        "b": "Second square CSR operand, order n.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "b": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_get": {
+      "symbol": "scifort_sparse_core_csr_get",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_get with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "row": "One-based row, in [1,n_rows].",
+        "column": "One-based column, in [1,n_cols].",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_select": {
+      "symbol": "scifort_sparse_core_csr_select",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_select with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR input matrix.",
+        "rows": "One-based row indices, reorderings/repetitions allowed.",
+        "columns": "One-based column indices, reorderings/repetitions allowed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_slice": {
+      "symbol": "scifort_sparse_core_csr_slice",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_slice with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR input.",
+        "row_first": "Inclusive Fortran row start, one-based.",
+        "row_last": "Inclusive Fortran row end (may denote empty slice).",
+        "col_first": "Inclusive Fortran column start, one-based.",
+        "col_last": "Inclusive Fortran column end (may denote empty slice).",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "row_step": "Nonzero stride, default 1; negative reverses.",
+        "col_step": "Nonzero stride, default 1; negative reverses.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_row_step": "zero absent; one present",
+        "has_col_step": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "row_step": "has_row_step",
+        "col_step": "has_col_step"
+      }
+    },
+    "valid_csc": {
+      "symbol": "scifort_sparse_core_valid_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_csc with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Candidate canonical CSC matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "csr_to_csc": {
+      "symbol": "scifort_sparse_core_csr_to_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_to_csc with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix, m-by-n.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csc_to_csr": {
+      "symbol": "scifort_sparse_core_csc_to_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csc_to_csr with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix, m-by-n.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csc_from_coo": {
+      "symbol": "scifort_sparse_core_csc_from_coo",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csc_from_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "n_rows": "Number of rows, >= 0.",
+        "n_cols": "Number of columns, >= 0.",
+        "rows": "One-based row coordinates.",
+        "columns": "One-based column coordinates.",
+        "values": "Finite elements; duplicates summed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      }
+    },
+    "csc_from_dense": {
+      "symbol": "scifort_sparse_core_csc_from_dense",
+      "dimensions": [
+        {
+          "name": "n_dense1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dense2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dense": [
+          "n_dense1",
+          "n_dense2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csc_from_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dense": "Dense input, no implicit zero storage.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      }
+    },
+    "csc_to_dense": {
+      "symbol": "scifort_sparse_core_csc_to_dense",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csc_to_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      }
+    },
+    "csc_matvec": {
+      "symbol": "scifort_sparse_core_csc_matvec",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csc_matvec with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "x": "Dense vector of length n_cols.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      }
+    },
+    "csc_transpose": {
+      "symbol": "scifort_sparse_core_csc_transpose",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csc_transpose with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        },
+        "destination": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_diagonal": {
+      "symbol": "scifort_sparse_core_csr_diagonal",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_diagonal with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "offset": "Column minus row, default zero.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "has_offset": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "offset": "has_offset"
+      }
+    },
+    "csr_diags": {
+      "symbol": "scifort_sparse_core_csr_diags",
+      "dimensions": [
+        {
+          "name": "n_offsets1",
+          "minimum": 0
+        },
+        {
+          "name": "n_diag_ptr1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "offsets": [
+          "n_offsets1"
+        ],
+        "diag_ptr": [
+          "n_diag_ptr1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_diags with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "n_rows": "Number of rows, >= 0.",
+        "n_cols": "Number of columns, >= 0.",
+        "offsets": "Unique column-minus-row offsets, any order.",
+        "diag_ptr": "One-based start of each packed diagonal.",
+        "values": "Diagonal entries, row-wise within each diagonal.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_setdiag": {
+      "symbol": "scifort_sparse_core_csr_setdiag",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_setdiag with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Matrix updated only on success.",
+        "values": "Entire target diagonal in increasing row order.",
+        "offset": "Column-minus-row, default zero.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "has_offset": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "offset": "has_offset"
+      }
+    },
+    "csr_triu": {
+      "symbol": "scifort_sparse_core_csr_triu",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_triu with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "offset": "Keep column minus row >= offset.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure",
+        "has_offset": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "offset": "has_offset"
+      }
+    },
+    "csr_tril": {
+      "symbol": "scifort_sparse_core_csr_tril",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_tril with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "offset": "Keep column minus row <= offset.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure",
+        "has_offset": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "offset": "has_offset"
+      }
+    },
+    "valid_dia": {
+      "symbol": "scifort_sparse_core_valid_dia",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_dia with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Candidate one-based DIA matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dia_from_data": {
+      "symbol": "scifort_sparse_core_dia_from_data",
+      "dimensions": [
+        {
+          "name": "n_offsets1",
+          "minimum": 0
+        },
+        {
+          "name": "n_data1",
+          "minimum": 0
+        },
+        {
+          "name": "n_data2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "offsets": [
+          "n_offsets1"
+        ],
+        "data": [
+          "n_data1",
+          "n_data2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native dia_from_data with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "n_rows": "Matrix row count, nonnegative.",
+        "n_cols": "Matrix column count, nonnegative.",
+        "offsets": "Unique column-minus-row offsets, any order.",
+        "data": "Values aligned by column, shape (number of diagonals,n_cols).",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        }
+      }
+    },
+    "csr_to_dia": {
+      "symbol": "scifort_sparse_core_csr_to_dia",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_to_dia with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical one-based CSR input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "dia_to_csr": {
+      "symbol": "scifort_sparse_core_dia_to_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native dia_to_csr with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical DIA input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "dia_from_dense": {
+      "symbol": "scifort_sparse_core_dia_from_dense",
+      "dimensions": [
+        {
+          "name": "n_dense1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dense2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dense": [
+          "n_dense1",
+          "n_dense2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native dia_from_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dense": "Finite dense matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        }
+      }
+    },
+    "dia_to_dense": {
+      "symbol": "scifort_sparse_core_dia_to_dense",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native dia_to_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical DIA input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        }
+      }
+    },
+    "dia_matvec": {
+      "symbol": "scifort_sparse_core_dia_matvec",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native dia_matvec with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical DIA input.",
+        "x": "Vector of length n_cols.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_dia",
+          "release_symbol": "scifort_sparse_dia_destroy"
+        }
+      }
+    },
+    "valid_bsr": {
+      "symbol": "scifort_sparse_core_valid_bsr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_bsr with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Candidate BSR matrix with fixed-size dense blocks.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bsr",
+          "release_symbol": "scifort_sparse_bsr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "csr_to_bsr": {
+      "symbol": "scifort_sparse_core_csr_to_bsr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_to_bsr with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Valid canonical CSR matrix.",
+        "block_rows": "Number of rows per block, >0.",
+        "block_cols": "Number of columns per block, >0.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_bsr",
+          "release_symbol": "scifort_sparse_bsr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "bsr_to_csr": {
+      "symbol": "scifort_sparse_core_bsr_to_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bsr_to_csr with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical BSR input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bsr",
+          "release_symbol": "scifort_sparse_bsr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "bsr_from_dense": {
+      "symbol": "scifort_sparse_core_bsr_from_dense",
+      "dimensions": [
+        {
+          "name": "n_dense1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dense2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dense": [
+          "n_dense1",
+          "n_dense2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bsr_from_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dense": "Finite dense matrix.",
+        "block_rows": "Rows in each block, >0.",
+        "block_cols": "Columns in each block, >0.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_bsr",
+          "release_symbol": "scifort_sparse_bsr_destroy"
+        }
+      }
+    },
+    "bsr_to_dense": {
+      "symbol": "scifort_sparse_core_bsr_to_dense",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bsr_to_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical BSR matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bsr",
+          "release_symbol": "scifort_sparse_bsr_destroy"
+        }
+      }
+    },
+    "bsr_matvec": {
+      "symbol": "scifort_sparse_core_bsr_matvec",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bsr_matvec with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical BSR matrix.",
+        "x": "RHS vector, n_cols elements.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bsr",
+          "release_symbol": "scifort_sparse_bsr_destroy"
+        }
+      }
+    },
+    "csr_block": {
+      "symbol": "scifort_sparse_core_csr_block",
+      "dimensions": [
+        {
+          "name": "n_blocks1",
+          "minimum": 0
+        },
+        {
+          "name": "n_blocks_shape1",
+          "minimum": 0
+        },
+        {
+          "name": "n_row_sizes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_col_sizes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "blocks": [
+          "n_blocks1"
+        ],
+        "blocks_shape": [
+          "n_blocks_shape1"
+        ],
+        "row_sizes": [
+          "n_row_sizes1"
+        ],
+        "col_sizes": [
+          "n_col_sizes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_bmat with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "blocks": "Block grid; csr_matrix() means an omitted zero block.",
+        "blocks_shape": "native block-grid extents in column-major order",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "row_sizes": "Explicit block-row dimensions, nonnegative.",
+        "col_sizes": "Explicit block-column dimensions, nonnegative.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_row_sizes": "zero absent; one present",
+        "has_col_sizes": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "blocks": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_arrays": {
+        "row_sizes": "has_row_sizes",
+        "col_sizes": "has_col_sizes"
+      }
+    },
+    "csr_assign_dense": {
+      "symbol": "scifort_sparse_core_csr_assign_dense",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_assign_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "CSR input/output, transactional on errors.",
+        "rows": "Selected one-based row indices, repetitions allowed.",
+        "columns": "Selected one-based column indices, repetitions allowed.",
+        "values": "Replacement shape (size(rows),size(columns)).",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_assign_scalar": {
+      "symbol": "scifort_sparse_core_csr_assign_scalar",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_assign_scalar with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "CSR input/output, transactional on errors.",
+        "rows": "Selected one-based rows.",
+        "columns": "Selected one-based columns.",
+        "value": "Scalar replacement, broadcast to selected entries.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "csr_assign_sparse": {
+      "symbol": "scifort_sparse_core_csr_assign_sparse",
+      "dimensions": [
+        {
+          "name": "n_rows1",
+          "minimum": 0
+        },
+        {
+          "name": "n_columns1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native csr_assign_sparse with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Target CSR, unchanged on failure.",
+        "rows": "One-based destination rows, repetitions allowed.",
+        "columns": "One-based destination columns, repetitions allowed.",
+        "values": "CSR source of selected shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "values": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_rows1": "explicit buffer extent",
+    "n_columns1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_dense1": "explicit buffer extent",
+    "n_dense2": "explicit buffer extent",
+    "n_values_out1": "explicit buffer extent",
+    "n_values_out2": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_blocks1": "explicit buffer extent",
+    "n_blocks_shape1": "explicit buffer extent",
+    "n_row_sizes1": "explicit buffer extent",
+    "n_col_sizes1": "explicit buffer extent",
+    "n_offsets1": "explicit buffer extent",
+    "n_diag_ptr1": "explicit buffer extent",
+    "n_data1": "explicit buffer extent",
+    "n_data2": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_core_generated.f90",
+    "header": "include/scifort_generated_sparse_core.h",
+    "coverage": "bindings/cabi_config/sparse_core_coverage.json",
+    "shape_documentation": "docs/sparse_core_shapes.md"
+  }
+}

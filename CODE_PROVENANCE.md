@@ -1,3 +1,15 @@
+## Core sparse foreign interfaces (2026-12-13)
+
+The sparse ownership/forwarding/C/Python policies, generated adapters, Python
+facade and integration tests are original MIT code. They call the existing
+native numerical implementations; their provenance and notices remain unchanged.
+Edits to `src/sparse.f90` and `src/sparse_complex.f90` add procedure and shape
+documentation and fold lines, with identical comment-free syntax trees. No
+numerical implementation, third-party code or dependency is imported. Installed
+SciPy 1.15.3 supplies black-box test references and optional copied-storage
+interchange; its implementation is not copied. Project-specific formats,
+index-base conversions and validity/status meanings remain outside the tool.
+
 ## Optional exact-width forwarding scalars (2026-12-13)
 
 The optional read-only scalar kind review and standalone compiled fixture are

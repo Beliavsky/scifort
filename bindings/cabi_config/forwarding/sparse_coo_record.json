@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo_nd_complex.f90",
+  "native_module": "scifort_sparse_coo_nd_complex",
+  "module": "scifort_sparse_coo_record_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid_coo_nd_complex",
+      "target": "valid_coo_nd_complex",
+      "description": "Apply native valid_coo_nd_complex with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Candidate N-dimensional COO array.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    }
+  ],
+  "output": "src/c_api/generated/sparse_coo_record_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

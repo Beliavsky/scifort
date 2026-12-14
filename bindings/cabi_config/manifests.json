@@ -735,5 +735,10 @@
   "interpolate_grid_axis.json",
   "interpolate_regular_grid_real.json",
   "interpolate_regular_grid_complex.json",
-  "interpolate_interpn.json"
+  "interpolate_interpn.json",
+  "sparse_ownership.json",
+  "sparse_core.json",
+  "sparse_complex.json",
+  "sparse_coo_record.json",
+  "sparse_fields.json"
 ]

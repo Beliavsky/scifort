@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_coo_record_bridge.f90",
+  "module": "scifort_sparse_coo_record_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_coo_record",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COO_RECORD_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid_coo_nd_complex": {
+      "symbol": "scifort_sparse_coo_record_valid_coo_nd_complex",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_coo_nd_complex with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Candidate N-dimensional COO array.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd_complex",
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {},
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_coo_record_generated.f90",
+    "header": "include/scifort_generated_sparse_coo_record.h",
+    "coverage": "bindings/cabi_config/sparse_coo_record_coverage.json",
+    "shape_documentation": "docs/sparse_coo_record_shapes.md"
+  }
+}

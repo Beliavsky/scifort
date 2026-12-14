@@ -44,11 +44,13 @@ module scifort_sparse_complex
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both components of a complex value are finite.
         complex(dp), intent(in) :: z !! Complex number to check.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
     pure logical function valid_csr_complex(a) result(ok)
+        !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(csr_complex_matrix), intent(in) :: a !! Candidate canonical CSR matrix.
         integer :: i, k, nnz
 
@@ -72,6 +74,7 @@ contains
     end function valid_csr_complex
 
     pure logical function valid_csc_complex(a) result(ok)
+        !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(csc_complex_matrix), intent(in) :: a !! Candidate canonical CSC matrix.
         integer :: i, k, nnz
 
@@ -95,11 +98,13 @@ contains
     end function valid_csc_complex
 
     function csr_complex_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
+        !! Construct canonical compressed storage, sorting and summing duplicate triplets.
+        !! n=size(values)>=0; size(rows)=size(columns)=n. Coordinates are one-based and within the matrix.
         integer, intent(in) :: n_rows !! Nonnegative number of rows.
         integer, intent(in) :: n_cols !! Nonnegative number of columns.
-        integer, intent(in) :: rows(:) !! One-based COO row coordinates.
-        integer, intent(in) :: columns(:) !! One-based COO column coordinates.
-        complex(dp), intent(in) :: values(:) !! COO data; duplicate coordinates summed.
+        integer, intent(in) :: rows(:) !! shape (n); one-based row coordinates
+        integer, intent(in) :: columns(:) !! shape (n); one-based column coordinates
+        complex(dp), intent(in) :: values(:) !! shape (n); finite paired entries; duplicates are summed
         integer, intent(out), optional :: status !! 0 on success, 1 on bad input or overflow.
         type(csr_complex_matrix) :: a
         type(coo_nd_complex_array) :: tmp
@@ -136,6 +141,7 @@ contains
     end function csr_complex_from_coo
 
     function csr_complex_from_coo_nd(a, status) result(b)
+        !! Convert a validated two-dimensional complex COO record to canonical CSR.
         type(coo_nd_complex_array), intent(in) :: a !! Rank-two complex COO input.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: b
@@ -147,6 +153,7 @@ contains
     end function csr_complex_from_coo_nd
 
     function csr_complex_to_coo_nd(a, status) result(b)
+        !! Copy CSR entries into a two-dimensional complex COO record.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR input.
         integer, intent(out), optional :: status !! 0 on success.
         type(coo_nd_complex_array) :: b
@@ -166,6 +173,8 @@ contains
     end function csr_complex_to_coo_nd
 
     function csr_complex_from_dense(dense, status) result(a)
+        !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
+        !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         complex(dp), intent(in) :: dense(:,:) !! Finite complex dense matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: a
@@ -196,6 +205,7 @@ contains
     end function csr_complex_from_dense
 
     function csr_complex_to_dense(a, status, max_elements) result(dense)
+        !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(csr_complex_matrix), intent(in) :: a !! Valid canonical CSR input.
         integer, intent(out), optional :: status !! 0 on success.
         integer(int64), intent(in), optional :: max_elements !! Optional dense allocation limit.
@@ -221,6 +231,7 @@ contains
     end function csr_complex_to_dense
 
     function csr_complex_to_csc(a, status) result(b)
+        !! Convert between validated native sparse storage formats.
         type(csr_complex_matrix), intent(in) :: a !! Canonical complex CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csc_complex_matrix) :: b
@@ -257,6 +268,7 @@ contains
     end function csr_complex_to_csc
 
     function csc_complex_to_csr(a, status) result(b)
+        !! Convert between validated native sparse storage formats.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: b
@@ -293,11 +305,13 @@ contains
     end function csc_complex_to_csr
 
     function csc_complex_from_coo(n_rows, n_cols, rows, columns, values, status) result(b)
+        !! Construct canonical compressed storage, sorting and summing duplicate triplets.
+        !! n=size(values)>=0; size(rows)=size(columns)=n. Coordinates are one-based and within the matrix.
         integer, intent(in) :: n_rows !! Number of rows.
         integer, intent(in) :: n_cols !! Number of columns.
-        integer, intent(in) :: rows(:) !! One-based row coordinates.
-        integer, intent(in) :: columns(:) !! One-based column coordinates.
-        complex(dp), intent(in) :: values(:) !! Values; duplicates summed.
+        integer, intent(in) :: rows(:) !! shape (n); one-based row coordinates
+        integer, intent(in) :: columns(:) !! shape (n); one-based column coordinates
+        complex(dp), intent(in) :: values(:) !! shape (n); finite paired entries; duplicates are summed
         integer, intent(out), optional :: status !! 0 on success.
         type(csc_complex_matrix) :: b
         type(csr_complex_matrix) :: a
@@ -310,6 +324,8 @@ contains
     end function csc_complex_from_coo
 
     function csc_complex_from_dense(dense, status) result(b)
+        !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
+        !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         complex(dp), intent(in) :: dense(:,:) !! Finite dense matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csc_complex_matrix) :: b
@@ -323,6 +339,7 @@ contains
     end function csc_complex_from_dense
 
     function csc_complex_to_dense(a, status, max_elements) result(dense)
+        !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
         integer(int64), intent(in), optional :: max_elements !! Optional allocation cap.
@@ -348,6 +365,7 @@ contains
     end function csc_complex_to_dense
 
     function csr_complex_transpose(a, status) result(t)
+        !! Construct a transposed sparse matrix without changing its input.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: t
@@ -366,6 +384,7 @@ contains
     end function csr_complex_transpose
 
     function csr_complex_hermitian(a, status) result(t)
+        !! Construct a conjugate transpose without changing the input.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: t
@@ -377,6 +396,7 @@ contains
     end function csr_complex_hermitian
 
     function csr_complex_conjugate(a, status) result(t)
+        !! Copy sparse storage and conjugate its numerical entries.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: t
@@ -389,6 +409,7 @@ contains
     end function csr_complex_conjugate
 
     function csc_complex_transpose(a, status) result(t)
+        !! Construct a transposed sparse matrix without changing its input.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csc_complex_matrix) :: t
@@ -407,6 +428,7 @@ contains
     end function csc_complex_transpose
 
     function csc_complex_hermitian(a, status) result(t)
+        !! Construct a conjugate transpose without changing the input.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csc_complex_matrix) :: t
@@ -418,8 +440,10 @@ contains
     end function csc_complex_hermitian
 
     function csr_complex_matvec(a, x, status) result(y)
+        !! Multiply validated sparse storage by a finite dense vector.
+        !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR coefficient matrix.
-        complex(dp), intent(in) :: x(:) !! Finite vector of length n_cols.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite dense right-hand vector
         integer, intent(out), optional :: status !! 0 on success.
         complex(dp), allocatable :: y(:)
         complex(dp) :: acc
@@ -449,8 +473,10 @@ contains
     end function csr_complex_matvec
 
     function csc_complex_matvec(a, x, status) result(y)
+        !! Multiply validated sparse storage by a finite dense vector.
+        !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
-        complex(dp), intent(in) :: x(:) !! Vector of length n_cols.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite dense right-hand vector
         integer, intent(out), optional :: status !! 0 on success.
         complex(dp), allocatable :: y(:)
         integer :: j, k, i
@@ -478,8 +504,10 @@ contains
     end function csc_complex_matvec
 
     function csr_complex_matmat(a, x, status) result(y)
+        !! Multiply complex CSR storage by each column of a finite dense matrix.
+        !! n=a%n_cols>=0; k=size(x,2)>=0; the result has shape (a%n_rows,k).
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
-        complex(dp), intent(in) :: x(:,:) !! Dense right factor (n_cols,k).
+        complex(dp), intent(in) :: x(:,:) !! shape (n,k); finite dense right factor
         integer, intent(out), optional :: status !! 0 on success.
         complex(dp), allocatable :: y(:,:)
         complex(dp), allocatable :: col(:)
@@ -505,6 +533,7 @@ contains
     end function csr_complex_matmat
 
     function csr_complex_from_real(a, status) result(b)
+        !! Copy a real CSR matrix into complex storage with zero imaginary components.
         type(csr_matrix), intent(in) :: a !! Canonical real CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
         type(csr_complex_matrix) :: b

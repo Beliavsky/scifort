@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "module": "scifort_sparse_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "csr": {
+      "source": "src/sparse.f90",
+      "module": "scifort_sparse",
+      "type": "csr_matrix",
+      "create": "csr_create",
+      "destroy": "csr_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "csc": {
+      "source": "src/sparse.f90",
+      "module": "scifort_sparse",
+      "type": "csc_matrix",
+      "create": "csc_create",
+      "destroy": "csc_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "dia": {
+      "source": "src/sparse.f90",
+      "module": "scifort_sparse",
+      "type": "dia_matrix",
+      "create": "dia_create",
+      "destroy": "dia_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "bsr": {
+      "source": "src/sparse.f90",
+      "module": "scifort_sparse",
+      "type": "bsr_matrix",
+      "create": "bsr_create",
+      "destroy": "bsr_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "csr_complex": {
+      "source": "src/sparse_complex.f90",
+      "module": "scifort_sparse_complex",
+      "type": "csr_complex_matrix",
+      "create": "csr_complex_create",
+      "destroy": "csr_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "csc_complex": {
+      "source": "src/sparse_complex.f90",
+      "module": "scifort_sparse_complex",
+      "type": "csc_complex_matrix",
+      "create": "csc_complex_create",
+      "destroy": "csc_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "coo_nd_complex": {
+      "source": "src/sparse_coo_nd_complex.f90",
+      "module": "scifort_sparse_coo_nd_complex",
+      "type": "coo_nd_complex_array",
+      "create": "coo_nd_complex_create",
+      "destroy": "coo_nd_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/sparse_ownership.f90"
+}

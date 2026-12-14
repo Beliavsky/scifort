@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6452 |
+| exports | 6601 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5048 |
+| array_adapters | 5183 |
 | elementwise | 1192 |
-| python | 6240 |
+| python | 6375 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5797,6 +5797,155 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_skewnorm_probability_bridge | skewnorm_pdf | scifort_skewnorm_pdf_f64 | scifort_skewnorm_pdf_vec_f64 |  | scifort_skewnorm_pdf_elementwise_f64 | skewnorm.pdf |
 | scifort_skewnorm_probability_bridge | skewnorm_ppf | scifort_skewnorm_ppf_f64 | scifort_skewnorm_ppf_vec_f64 |  | scifort_skewnorm_ppf_elementwise_f64 | skewnorm.ppf |
 | scifort_skewnorm_probability_bridge | skewnorm_sf | scifort_skewnorm_sf_f64 | scifort_skewnorm_sf_vec_f64 |  | scifort_skewnorm_sf_elementwise_f64 | skewnorm.sf |
+| scifort_sparse_complex_bridge | csc_complex_from_coo |  |  | scifort_sparse_complex_csc_complex_from_coo |  | sparse_complex.csc_complex_from_coo |
+| scifort_sparse_complex_bridge | csc_complex_from_dense |  |  | scifort_sparse_complex_csc_complex_from_dense |  | sparse_complex.csc_complex_from_dense |
+| scifort_sparse_complex_bridge | csc_complex_hermitian |  |  | scifort_sparse_complex_csc_complex_hermitian |  | sparse_complex.csc_complex_hermitian |
+| scifort_sparse_complex_bridge | csc_complex_matvec |  |  | scifort_sparse_complex_csc_complex_matvec |  | sparse_complex.csc_complex_matvec |
+| scifort_sparse_complex_bridge | csc_complex_to_csr |  |  | scifort_sparse_complex_csc_complex_to_csr |  | sparse_complex.csc_complex_to_csr |
+| scifort_sparse_complex_bridge | csc_complex_to_dense |  |  | scifort_sparse_complex_csc_complex_to_dense |  | sparse_complex.csc_complex_to_dense |
+| scifort_sparse_complex_bridge | csc_complex_transpose |  |  | scifort_sparse_complex_csc_complex_transpose |  | sparse_complex.csc_complex_transpose |
+| scifort_sparse_complex_bridge | csr_complex_conjugate |  |  | scifort_sparse_complex_csr_complex_conjugate |  | sparse_complex.csr_complex_conjugate |
+| scifort_sparse_complex_bridge | csr_complex_from_coo |  |  | scifort_sparse_complex_csr_complex_from_coo |  | sparse_complex.csr_complex_from_coo |
+| scifort_sparse_complex_bridge | csr_complex_from_coo_nd |  |  | scifort_sparse_complex_csr_complex_from_coo_nd |  | sparse_complex.csr_complex_from_coo_nd |
+| scifort_sparse_complex_bridge | csr_complex_from_dense |  |  | scifort_sparse_complex_csr_complex_from_dense |  | sparse_complex.csr_complex_from_dense |
+| scifort_sparse_complex_bridge | csr_complex_from_real |  |  | scifort_sparse_complex_csr_complex_from_real |  | sparse_complex.csr_complex_from_real |
+| scifort_sparse_complex_bridge | csr_complex_hermitian |  |  | scifort_sparse_complex_csr_complex_hermitian |  | sparse_complex.csr_complex_hermitian |
+| scifort_sparse_complex_bridge | csr_complex_matmat |  |  | scifort_sparse_complex_csr_complex_matmat |  | sparse_complex.csr_complex_matmat |
+| scifort_sparse_complex_bridge | csr_complex_matvec |  |  | scifort_sparse_complex_csr_complex_matvec |  | sparse_complex.csr_complex_matvec |
+| scifort_sparse_complex_bridge | csr_complex_to_coo_nd |  |  | scifort_sparse_complex_csr_complex_to_coo_nd |  | sparse_complex.csr_complex_to_coo_nd |
+| scifort_sparse_complex_bridge | csr_complex_to_csc |  |  | scifort_sparse_complex_csr_complex_to_csc |  | sparse_complex.csr_complex_to_csc |
+| scifort_sparse_complex_bridge | csr_complex_to_dense |  |  | scifort_sparse_complex_csr_complex_to_dense |  | sparse_complex.csr_complex_to_dense |
+| scifort_sparse_complex_bridge | csr_complex_transpose |  |  | scifort_sparse_complex_csr_complex_transpose |  | sparse_complex.csr_complex_transpose |
+| scifort_sparse_complex_bridge | valid_csc_complex |  |  | scifort_sparse_complex_valid_csc_complex |  | sparse_complex.valid_csc_complex |
+| scifort_sparse_complex_bridge | valid_csr_complex |  |  | scifort_sparse_complex_valid_csr_complex |  | sparse_complex.valid_csr_complex |
+| scifort_sparse_coo_record_bridge | valid_coo_nd_complex |  |  | scifort_sparse_coo_record_valid_coo_nd_complex |  | sparse_coo_record.valid_coo_nd_complex |
+| scifort_sparse_core_bridge | bsr_from_dense |  |  | scifort_sparse_core_bsr_from_dense |  | sparse_core.bsr_from_dense |
+| scifort_sparse_core_bridge | bsr_matvec |  |  | scifort_sparse_core_bsr_matvec |  | sparse_core.bsr_matvec |
+| scifort_sparse_core_bridge | bsr_to_csr |  |  | scifort_sparse_core_bsr_to_csr |  | sparse_core.bsr_to_csr |
+| scifort_sparse_core_bridge | bsr_to_dense |  |  | scifort_sparse_core_bsr_to_dense |  | sparse_core.bsr_to_dense |
+| scifort_sparse_core_bridge | csc_from_coo |  |  | scifort_sparse_core_csc_from_coo |  | sparse_core.csc_from_coo |
+| scifort_sparse_core_bridge | csc_from_dense |  |  | scifort_sparse_core_csc_from_dense |  | sparse_core.csc_from_dense |
+| scifort_sparse_core_bridge | csc_matvec |  |  | scifort_sparse_core_csc_matvec |  | sparse_core.csc_matvec |
+| scifort_sparse_core_bridge | csc_to_csr |  |  | scifort_sparse_core_csc_to_csr |  | sparse_core.csc_to_csr |
+| scifort_sparse_core_bridge | csc_to_dense |  |  | scifort_sparse_core_csc_to_dense |  | sparse_core.csc_to_dense |
+| scifort_sparse_core_bridge | csc_transpose |  |  | scifort_sparse_core_csc_transpose |  | sparse_core.csc_transpose |
+| scifort_sparse_core_bridge | csr_add |  |  | scifort_sparse_core_csr_add |  | sparse_core.csr_add |
+| scifort_sparse_core_bridge | csr_assign_coo |  |  | scifort_sparse_core_csr_assign_coo |  | sparse_core.csr_assign_coo |
+| scifort_sparse_core_bridge | csr_assign_dense |  |  | scifort_sparse_core_csr_assign_dense |  | sparse_core.csr_assign_dense |
+| scifort_sparse_core_bridge | csr_assign_scalar |  |  | scifort_sparse_core_csr_assign_scalar |  | sparse_core.csr_assign_scalar |
+| scifort_sparse_core_bridge | csr_assign_sparse |  |  | scifort_sparse_core_csr_assign_sparse |  | sparse_core.csr_assign_sparse |
+| scifort_sparse_core_bridge | csr_block |  |  | scifort_sparse_core_csr_block |  | sparse_core.csr_block |
+| scifort_sparse_core_bridge | csr_block_diag |  |  | scifort_sparse_core_csr_block_diag |  | sparse_core.csr_block_diag |
+| scifort_sparse_core_bridge | csr_bmat |  |  | scifort_sparse_core_csr_bmat |  | sparse_core.csr_bmat |
+| scifort_sparse_core_bridge | csr_delete_columns |  |  | scifort_sparse_core_csr_delete_columns |  | sparse_core.csr_delete_columns |
+| scifort_sparse_core_bridge | csr_delete_entries |  |  | scifort_sparse_core_csr_delete_entries |  | sparse_core.csr_delete_entries |
+| scifort_sparse_core_bridge | csr_delete_rows |  |  | scifort_sparse_core_csr_delete_rows |  | sparse_core.csr_delete_rows |
+| scifort_sparse_core_bridge | csr_diagonal |  |  | scifort_sparse_core_csr_diagonal |  | sparse_core.csr_diagonal |
+| scifort_sparse_core_bridge | csr_diags |  |  | scifort_sparse_core_csr_diags |  | sparse_core.csr_diags |
+| scifort_sparse_core_bridge | csr_elementwise_multiply |  |  | scifort_sparse_core_csr_elementwise_multiply |  | sparse_core.csr_elementwise_multiply |
+| scifort_sparse_core_bridge | csr_eliminate_zeros |  |  | scifort_sparse_core_csr_eliminate_zeros |  | sparse_core.csr_eliminate_zeros |
+| scifort_sparse_core_bridge | csr_eye |  |  | scifort_sparse_core_csr_eye |  | sparse_core.csr_eye |
+| scifort_sparse_core_bridge | csr_from_coo |  |  | scifort_sparse_core_csr_from_coo |  | sparse_core.csr_from_coo |
+| scifort_sparse_core_bridge | csr_from_dense |  |  | scifort_sparse_core_csr_from_dense |  | sparse_core.csr_from_dense |
+| scifort_sparse_core_bridge | csr_get |  |  | scifort_sparse_core_csr_get |  | sparse_core.csr_get |
+| scifort_sparse_core_bridge | csr_hstack |  |  | scifort_sparse_core_csr_hstack |  | sparse_core.csr_hstack |
+| scifort_sparse_core_bridge | csr_kron |  |  | scifort_sparse_core_csr_kron |  | sparse_core.csr_kron |
+| scifort_sparse_core_bridge | csr_kronsum |  |  | scifort_sparse_core_csr_kronsum |  | sparse_core.csr_kronsum |
+| scifort_sparse_core_bridge | csr_matmul |  |  | scifort_sparse_core_csr_matmul |  | sparse_core.csr_matmul |
+| scifort_sparse_core_bridge | csr_matvec |  |  | scifort_sparse_core_csr_matvec |  | sparse_core.csr_matvec |
+| scifort_sparse_core_bridge | csr_reshape |  |  | scifort_sparse_core_csr_reshape |  | sparse_core.csr_reshape |
+| scifort_sparse_core_bridge | csr_scale |  |  | scifort_sparse_core_csr_scale |  | sparse_core.csr_scale |
+| scifort_sparse_core_bridge | csr_select |  |  | scifort_sparse_core_csr_select |  | sparse_core.csr_select |
+| scifort_sparse_core_bridge | csr_set |  |  | scifort_sparse_core_csr_set |  | sparse_core.csr_set |
+| scifort_sparse_core_bridge | csr_setdiag |  |  | scifort_sparse_core_csr_setdiag |  | sparse_core.csr_setdiag |
+| scifort_sparse_core_bridge | csr_slice |  |  | scifort_sparse_core_csr_slice |  | sparse_core.csr_slice |
+| scifort_sparse_core_bridge | csr_to_bsr |  |  | scifort_sparse_core_csr_to_bsr |  | sparse_core.csr_to_bsr |
+| scifort_sparse_core_bridge | csr_to_coo |  |  | scifort_sparse_core_csr_to_coo |  | sparse_core.csr_to_coo |
+| scifort_sparse_core_bridge | csr_to_csc |  |  | scifort_sparse_core_csr_to_csc |  | sparse_core.csr_to_csc |
+| scifort_sparse_core_bridge | csr_to_dense |  |  | scifort_sparse_core_csr_to_dense |  | sparse_core.csr_to_dense |
+| scifort_sparse_core_bridge | csr_to_dia |  |  | scifort_sparse_core_csr_to_dia |  | sparse_core.csr_to_dia |
+| scifort_sparse_core_bridge | csr_transpose |  |  | scifort_sparse_core_csr_transpose |  | sparse_core.csr_transpose |
+| scifort_sparse_core_bridge | csr_tril |  |  | scifort_sparse_core_csr_tril |  | sparse_core.csr_tril |
+| scifort_sparse_core_bridge | csr_triu |  |  | scifort_sparse_core_csr_triu |  | sparse_core.csr_triu |
+| scifort_sparse_core_bridge | csr_vstack |  |  | scifort_sparse_core_csr_vstack |  | sparse_core.csr_vstack |
+| scifort_sparse_core_bridge | dia_from_data |  |  | scifort_sparse_core_dia_from_data |  | sparse_core.dia_from_data |
+| scifort_sparse_core_bridge | dia_from_dense |  |  | scifort_sparse_core_dia_from_dense |  | sparse_core.dia_from_dense |
+| scifort_sparse_core_bridge | dia_matvec |  |  | scifort_sparse_core_dia_matvec |  | sparse_core.dia_matvec |
+| scifort_sparse_core_bridge | dia_to_csr |  |  | scifort_sparse_core_dia_to_csr |  | sparse_core.dia_to_csr |
+| scifort_sparse_core_bridge | dia_to_dense |  |  | scifort_sparse_core_dia_to_dense |  | sparse_core.dia_to_dense |
+| scifort_sparse_core_bridge | valid_bsr |  |  | scifort_sparse_core_valid_bsr |  | sparse_core.valid_bsr |
+| scifort_sparse_core_bridge | valid_csc |  |  | scifort_sparse_core_valid_csc |  | sparse_core.valid_csc |
+| scifort_sparse_core_bridge | valid_csr |  |  | scifort_sparse_core_valid_csr |  | sparse_core.valid_csr |
+| scifort_sparse_core_bridge | valid_dia |  |  | scifort_sparse_core_valid_dia |  | sparse_core.valid_dia |
+| scifort_sparse_fields_bridge | bsr_block_cols |  |  | scifort_sparse_fields_bsr_block_cols |  | sparse_fields.bsr_block_cols |
+| scifort_sparse_fields_bridge | bsr_block_rows |  |  | scifort_sparse_fields_bsr_block_rows |  | sparse_fields.bsr_block_rows |
+| scifort_sparse_fields_bridge | bsr_data |  |  | scifort_sparse_fields_bsr_data |  | sparse_fields.bsr_data |
+| scifort_sparse_fields_bridge | bsr_from_fields |  |  | scifort_sparse_fields_bsr_from_fields |  | sparse_fields.bsr_from_fields |
+| scifort_sparse_fields_bridge | bsr_indices |  |  | scifort_sparse_fields_bsr_indices |  | sparse_fields.bsr_indices |
+| scifort_sparse_fields_bridge | bsr_indptr |  |  | scifort_sparse_fields_bsr_indptr |  | sparse_fields.bsr_indptr |
+| scifort_sparse_fields_bridge | bsr_n_cols |  |  | scifort_sparse_fields_bsr_n_cols |  | sparse_fields.bsr_n_cols |
+| scifort_sparse_fields_bridge | bsr_n_rows |  |  | scifort_sparse_fields_bsr_n_rows |  | sparse_fields.bsr_n_rows |
+| scifort_sparse_fields_bridge | coo_nd_complex_coords |  |  | scifort_sparse_fields_coo_nd_complex_coords |  | sparse_fields.coo_nd_complex_coords |
+| scifort_sparse_fields_bridge | coo_nd_complex_data |  |  | scifort_sparse_fields_coo_nd_complex_data |  | sparse_fields.coo_nd_complex_data |
+| scifort_sparse_fields_bridge | coo_nd_complex_from_fields |  |  | scifort_sparse_fields_coo_nd_complex_from_fields |  | sparse_fields.coo_nd_complex_from_fields |
+| scifort_sparse_fields_bridge | coo_nd_complex_shape |  |  | scifort_sparse_fields_coo_nd_complex_shape |  | sparse_fields.coo_nd_complex_shape |
+| scifort_sparse_fields_bridge | csc_complex_data |  |  | scifort_sparse_fields_csc_complex_data |  | sparse_fields.csc_complex_data |
+| scifort_sparse_fields_bridge | csc_complex_from_fields |  |  | scifort_sparse_fields_csc_complex_from_fields |  | sparse_fields.csc_complex_from_fields |
+| scifort_sparse_fields_bridge | csc_complex_indices |  |  | scifort_sparse_fields_csc_complex_indices |  | sparse_fields.csc_complex_indices |
+| scifort_sparse_fields_bridge | csc_complex_indptr |  |  | scifort_sparse_fields_csc_complex_indptr |  | sparse_fields.csc_complex_indptr |
+| scifort_sparse_fields_bridge | csc_complex_n_cols |  |  | scifort_sparse_fields_csc_complex_n_cols |  | sparse_fields.csc_complex_n_cols |
+| scifort_sparse_fields_bridge | csc_complex_n_rows |  |  | scifort_sparse_fields_csc_complex_n_rows |  | sparse_fields.csc_complex_n_rows |
+| scifort_sparse_fields_bridge | csc_data |  |  | scifort_sparse_fields_csc_data |  | sparse_fields.csc_data |
+| scifort_sparse_fields_bridge | csc_from_fields |  |  | scifort_sparse_fields_csc_from_fields |  | sparse_fields.csc_from_fields |
+| scifort_sparse_fields_bridge | csc_indices |  |  | scifort_sparse_fields_csc_indices |  | sparse_fields.csc_indices |
+| scifort_sparse_fields_bridge | csc_indptr |  |  | scifort_sparse_fields_csc_indptr |  | sparse_fields.csc_indptr |
+| scifort_sparse_fields_bridge | csc_n_cols |  |  | scifort_sparse_fields_csc_n_cols |  | sparse_fields.csc_n_cols |
+| scifort_sparse_fields_bridge | csc_n_rows |  |  | scifort_sparse_fields_csc_n_rows |  | sparse_fields.csc_n_rows |
+| scifort_sparse_fields_bridge | csr_complex_data |  |  | scifort_sparse_fields_csr_complex_data |  | sparse_fields.csr_complex_data |
+| scifort_sparse_fields_bridge | csr_complex_from_fields |  |  | scifort_sparse_fields_csr_complex_from_fields |  | sparse_fields.csr_complex_from_fields |
+| scifort_sparse_fields_bridge | csr_complex_indices |  |  | scifort_sparse_fields_csr_complex_indices |  | sparse_fields.csr_complex_indices |
+| scifort_sparse_fields_bridge | csr_complex_indptr |  |  | scifort_sparse_fields_csr_complex_indptr |  | sparse_fields.csr_complex_indptr |
+| scifort_sparse_fields_bridge | csr_complex_n_cols |  |  | scifort_sparse_fields_csr_complex_n_cols |  | sparse_fields.csr_complex_n_cols |
+| scifort_sparse_fields_bridge | csr_complex_n_rows |  |  | scifort_sparse_fields_csr_complex_n_rows |  | sparse_fields.csr_complex_n_rows |
+| scifort_sparse_fields_bridge | csr_data |  |  | scifort_sparse_fields_csr_data |  | sparse_fields.csr_data |
+| scifort_sparse_fields_bridge | csr_from_fields |  |  | scifort_sparse_fields_csr_from_fields |  | sparse_fields.csr_from_fields |
+| scifort_sparse_fields_bridge | csr_indices |  |  | scifort_sparse_fields_csr_indices |  | sparse_fields.csr_indices |
+| scifort_sparse_fields_bridge | csr_indptr |  |  | scifort_sparse_fields_csr_indptr |  | sparse_fields.csr_indptr |
+| scifort_sparse_fields_bridge | csr_n_cols |  |  | scifort_sparse_fields_csr_n_cols |  | sparse_fields.csr_n_cols |
+| scifort_sparse_fields_bridge | csr_n_rows |  |  | scifort_sparse_fields_csr_n_rows |  | sparse_fields.csr_n_rows |
+| scifort_sparse_fields_bridge | dia_data |  |  | scifort_sparse_fields_dia_data |  | sparse_fields.dia_data |
+| scifort_sparse_fields_bridge | dia_from_fields |  |  | scifort_sparse_fields_dia_from_fields |  | sparse_fields.dia_from_fields |
+| scifort_sparse_fields_bridge | dia_n_cols |  |  | scifort_sparse_fields_dia_n_cols |  | sparse_fields.dia_n_cols |
+| scifort_sparse_fields_bridge | dia_n_rows |  |  | scifort_sparse_fields_dia_n_rows |  | sparse_fields.dia_n_rows |
+| scifort_sparse_fields_bridge | dia_offsets |  |  | scifort_sparse_fields_dia_offsets |  | sparse_fields.dia_offsets |
+| scifort_sparse_ownership | bsr_create |  |  | scifort_sparse_bsr_create |  | sparse_ownership.bsr_create |
+| scifort_sparse_ownership | bsr_destroy |  |  | scifort_sparse_bsr_destroy |  | sparse_ownership.bsr_destroy |
+| scifort_sparse_ownership | coo_nd_complex_create |  |  | scifort_sparse_coo_nd_complex_create |  | sparse_ownership.coo_nd_complex_create |
+| scifort_sparse_ownership | coo_nd_complex_destroy |  |  | scifort_sparse_coo_nd_complex_destroy |  | sparse_ownership.coo_nd_complex_destroy |
+| scifort_sparse_ownership | csc_complex_create |  |  | scifort_sparse_csc_complex_create |  | sparse_ownership.csc_complex_create |
+| scifort_sparse_ownership | csc_complex_destroy |  |  | scifort_sparse_csc_complex_destroy |  | sparse_ownership.csc_complex_destroy |
+| scifort_sparse_ownership | csc_create |  |  | scifort_sparse_csc_create |  | sparse_ownership.csc_create |
+| scifort_sparse_ownership | csc_destroy |  |  | scifort_sparse_csc_destroy |  | sparse_ownership.csc_destroy |
+| scifort_sparse_ownership | csr_complex_create |  |  | scifort_sparse_csr_complex_create |  | sparse_ownership.csr_complex_create |
+| scifort_sparse_ownership | csr_complex_destroy |  |  | scifort_sparse_csr_complex_destroy |  | sparse_ownership.csr_complex_destroy |
+| scifort_sparse_ownership | csr_create |  |  | scifort_sparse_csr_create |  | sparse_ownership.csr_create |
+| scifort_sparse_ownership | csr_destroy |  |  | scifort_sparse_csr_destroy |  | sparse_ownership.csr_destroy |
+| scifort_sparse_ownership | dia_create |  |  | scifort_sparse_dia_create |  | sparse_ownership.dia_create |
+| scifort_sparse_ownership | dia_destroy |  |  | scifort_sparse_dia_destroy |  | sparse_ownership.dia_destroy |
+| scifort_sparse_ownership | fb_owned_box_bsr |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_coo_nd_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_csc |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_csc_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_csr |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_csr_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_dia |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_bsr |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_coo_nd_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_csc |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_csc_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_csr |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_csr_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_dia |  |  |  |  |  |
 | scifort_spatial_distance_bridge | cdist |  |  | scifort_spatial_distance_cdist |  | spatial_distance.cdist |
 | scifort_spatial_distance_bridge | pdist |  |  | scifort_spatial_distance_pdist |  | spatial_distance.pdist |
 | scifort_spatial_distance_bridge | point_distance |  |  | scifort_spatial_distance_point_distance |  | spatial_distance.point_distance |

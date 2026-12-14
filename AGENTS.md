@@ -256,6 +256,8 @@ Never trade away correctness or provenance merely to add more functions.
   and cleanup bridges also opt into the prototype.
   Reviewed grid-axis record, real/complex regular-grid construction/evaluation
   and interpn bridges also opt into the prototype.
+  Reviewed real CSR/CSC/DIA/BSR, complex CSR/CSC, complex COO-ND record and
+  copied sparse-field constructor/getter bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

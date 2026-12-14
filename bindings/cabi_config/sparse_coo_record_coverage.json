@@ -1,0 +1,46 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "values_out",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid_coo_nd_complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_record_valid_coo_nd_complex"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/sparse_coo_record_bridge.f90",
+  "source_sha256": "3e2131ab1cd4df226c260bc02cb9684644f3e0dd0bb6cd926de77a06306606f1"
+}

@@ -1,3 +1,14 @@
+## 2026-12-13 - Core sparse foreign interfaces
+
+- Add 135 generated C/Python entries for seven owned sparse records, all public
+  real core and complex CSR/CSC procedures, validated field copies and getters.
+- Add `api.sparse` with zero-based indices, copied storage, native conversions,
+  arithmetic, selection, transactional updates and missing-block assembly.
+- Document procedure purposes and constrained arrays in both native providers
+  without changing executable syntax; retain native finite/canonical contracts.
+- Check capacities, rollback, exact int64 limits, lifetime, C/C++ clients,
+  SciPy agreement and six native programs in focused checked/optimized builds.
+
 ## 2026-12-13 - Optional exact-width forwarding scalars
 
 - Preserve presence and exact signed 32/64-bit values for optional read-only

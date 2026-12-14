@@ -6031,3 +6031,9 @@ and row-oriented facets. Neighbor counts retain exact int64 transport; periodic
 searches, weighted counts, disjoint bins and native visit metadata are available.
 See the guide for native dimensional limits, single-point query scope, sparse
 output conventions, self-comparison cloning and C capacity/error contracts.
+
+[Core sparse interfaces](../../docs/sparse_core_c_api.md) add `api.sparse` with
+owned real CSR/CSC/DIA/BSR and complex CSR/CSC matrices, copied fields, native
+construction, conversions, arithmetic, selection, updates and block assembly.
+Python uses zero-based indices and context-managed owners; raw generated groups
+retain native one-based indices, explicit capacities and transactional updates.

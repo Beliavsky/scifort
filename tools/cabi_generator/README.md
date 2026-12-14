@@ -81,7 +81,9 @@ types, `valid_csr`/`valid_csc`, dense constructors and dense conversions. Checke
 and optimized C11/C++11/Python clients validate copied inputs, capacity counts,
 empty matrices, invalid replacements and concurrent independent owners. It uses
 the existing native numerical code unchanged. This fixture validates generator
-capabilities; the complete production sparse API is a separate integration batch.
+capabilities. The consuming [production sparse core integration](../../docs/sparse_core_c_api.md)
+uses these facilities for seven owned record types and 135 C/Python entries;
+additional sparse numerical modules remain separate integration work.
 
 The local integration checks used both compiler directories above, with system
 Python (NumPy installed) and the optional generator dependencies available:

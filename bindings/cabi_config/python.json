@@ -39471,6 +39471,178 @@
       },
       "dimension_defaults": {},
       "input_names": {}
+    },
+    "sparse_ownership": {
+      "manifests": [
+        "bindings/cabi_config/sparse_ownership.json"
+      ],
+      "defaults": {}
+    },
+    "sparse_core": {
+      "manifests": [
+        "bindings/cabi_config/sparse_core.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "csr_to_coo": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        },
+        "csr_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "csr_matvec": {
+          "n_values_out1": 0
+        },
+        "csc_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "csc_matvec": {
+          "n_values_out1": 0
+        },
+        "csr_diagonal": {
+          "n_values_out1": 0
+        },
+        "dia_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "dia_matvec": {
+          "n_values_out1": 0
+        },
+        "bsr_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "bsr_matvec": {
+          "n_values_out1": 0
+        }
+      },
+      "dimension_defaults": {
+        "csr_bmat": {
+          "n_row_sizes1": 0,
+          "n_col_sizes1": 0
+        },
+        "csr_block": {
+          "n_row_sizes1": 0,
+          "n_col_sizes1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "sparse_complex": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "csr_complex_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "csc_complex_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "csr_complex_matvec": {
+          "n_values_out1": 0
+        },
+        "csc_complex_matvec": {
+          "n_values_out1": 0
+        },
+        "csr_complex_matmat": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_record": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_record.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_fields": {
+      "manifests": [
+        "bindings/cabi_config/sparse_fields.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "csr_indptr": {
+          "n_values1": 0
+        },
+        "csr_indices": {
+          "n_values1": 0
+        },
+        "csr_data": {
+          "n_values1": 0
+        },
+        "csc_indptr": {
+          "n_values1": 0
+        },
+        "csc_indices": {
+          "n_values1": 0
+        },
+        "csc_data": {
+          "n_values1": 0
+        },
+        "dia_offsets": {
+          "n_values1": 0
+        },
+        "dia_data": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "bsr_indptr": {
+          "n_values1": 0
+        },
+        "bsr_indices": {
+          "n_values1": 0
+        },
+        "bsr_data": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_values3": 0
+        },
+        "csr_complex_indptr": {
+          "n_values1": 0
+        },
+        "csr_complex_indices": {
+          "n_values1": 0
+        },
+        "csr_complex_data": {
+          "n_values1": 0
+        },
+        "csc_complex_indptr": {
+          "n_values1": 0
+        },
+        "csc_complex_indices": {
+          "n_values1": 0
+        },
+        "csc_complex_data": {
+          "n_values1": 0
+        },
+        "coo_nd_complex_shape": {
+          "n_values1": 0
+        },
+        "coo_nd_complex_coords": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "coo_nd_complex_data": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
     }
   },
   "reduction_facades": {
