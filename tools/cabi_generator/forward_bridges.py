@@ -132,20 +132,24 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if (not isinstance(argument_names,dict) or ('argument_names' in entry and not argument_names)
             or set(argument_names)-{a['name'] for a in args}):
         raise ValueError('argument_names must rename known native arguments')
-    if argument_names and any(k in entry for k in ('method_receiver','owned_arguments','callback_adapters',
-            'rank_dispatch','polymorphic_inputs','output_record','output_capacity','allocatable_outputs')):
-        raise ValueError('argument aliases currently require plain fixed-rank input forwarding')
+    if argument_names and any(k in entry for k in ('callback_adapters',
+            'rank_dispatch','polymorphic_inputs','output_record','allocatable_outputs')):
+        raise ValueError('argument aliases require fixed-rank numeric forwarding without callbacks/records')
     original_names={}
     original_set={a['name'] for a in args}
     for a in args:
         if a['name'] not in argument_names:continue
         old=a['name'];new=generate.identifier(argument_names[old])
+        attrs=set(a['attributes'])
+        ordinary=attrs in ({'intent(in)'},{'intent(out)'})
+        allocated_output=(attrs=={'intent(out)','allocatable'}
+                          and new in entry.get('output_capacity',{}))
         if (old==config['status_argument'] or new==config['status_argument']
                 or new in original_set or new.startswith('fb_')
                 or a['optional'] or a.get('assumed_rank')
-                or set(a['attributes'])!={'intent(in)'}
+                or not (ordinary or allocated_output)
                 or not a['type'].startswith(('real','complex','integer'))):
-            raise ValueError('argument aliases require new nonreserved names for required numeric inputs')
+            raise ValueError('argument aliases require required numeric inputs/outputs with reviewed capacities')
         original_names[new]=old;a['name']=new
     if len(args)!=len({a['name'] for a in args}):
         raise ValueError('argument aliases must be distinct')

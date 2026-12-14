@@ -1,3 +1,12 @@
+## 2026-12-13 - Intrinsic-safe allocated output aliases
+
+- Extend reviewed numeric argument aliases to required outputs and capacity
+  buffers, including procedures with unrenamed owned inputs.
+- Reject names hiding the capacity/property helper intrinsics before emission;
+  avoid array indexing being mistaken for Fortran's `shape()` intrinsic.
+- Check native keyword preservation, empty/short/padded buffers and strict
+  C/C++/Python clients in checked and optimized builds.
+
 ## 2026-12-13 - Reviewed record kinds and transactional value states
 
 - Generate exact-width integer component getters/constructors and scalar

@@ -1,3 +1,12 @@
+## Intrinsic-safe output aliases (2026-12-13)
+
+The numeric output-alias review, intrinsic-name guards and standalone compiled
+fixtures are original MIT code. They extend existing argument mapping without
+altering native numerical implementations or importing third-party code. The
+consuming Laplacian shape query uses a configured boundary alias while retaining
+its native procedure and keyword names. No dependency or numerical algorithm is
+added; interface naming policies remain in the consumer configuration.
+
 ## Record kinds and copied value states (2026-12-13)
 
 The component-kind review, scalar-logical record copying, transactional value

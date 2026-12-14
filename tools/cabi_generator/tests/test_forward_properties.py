@@ -73,6 +73,12 @@ recursive subroutine push""")
         self.assertIn('subroutine get_samples',self.source.read_text())
         self.bridge=baseline;self.emit()
 
+    def test_reject_intrinsic_shadowing_output(self):
+        entry=self.bridge['properties'][-1]
+        entry['output']='shape'
+        entry['argument_docs']['shape']=entry['argument_docs'].pop('value')
+        with self.assertRaisesRegex(ValueError,'shadow helper intrinsics'):self.emit()
+
     @unittest.skipUnless(shutil.which('gfortran'),'GNU Fortran required')
     def test_checked_optimized_properties(self):
         outputs=self.python_outputs();outputs.update(generate.generate(self.config,self.root))

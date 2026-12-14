@@ -66,6 +66,8 @@ def prepare(entry,config,tree,root,types,comment,dtype,*,integer_imports=None):
         if rank and not native_type.startswith(('real','complex','integer')):
             raise ValueError('array properties require numeric components')
     names=[entry['argument'],entry['output'],*entry['sizes'],config['status_argument']]
+    if set(names)&{'allocated','shape','size','any','c_associated','c_f_pointer','trim'}:
+        raise ValueError('property arguments shadow helper intrinsics; choose different names')
     for name in [*names,*entry['shape']]:generate.identifier(name)
     if 'integer_kind' in entry and entry['integer_kind']['kind'] in names:
         raise ValueError('property arguments must not shadow their integer kind')

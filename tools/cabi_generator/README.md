@@ -972,22 +972,32 @@ providers with checked/optimized Fortran, strict C11/C++11 and Python clients.
 It covers fractional/zero/invalid extents, optional absence, callback errors,
 protected outputs, exception identity, wrong shapes, reentry and concurrency.
 
-## Required input argument aliases
+## Required numeric argument aliases
 
 A forwarding entry may review `"argument_names": {"shape": "extents"}` to
-rename a required numeric input in its generated Fortran bridge. This avoids
+rename a required numeric input or output in its generated Fortran bridge. This avoids
 shadowing an intrinsic used by generated checks. The native procedure and its
 keyword name stay unchanged: the bridge calls `shape=extents`. Use the bridge
 name in its shape/documentation and C policies, and the Python `input_names`
 policy to retain the consuming project's public name when desired.
 
-Aliases must be distinct new nonreserved identifiers. This initial protocol
-supports required scalar or fixed-rank numeric inputs, without owned inputs,
-callbacks, runtime dispatch, polymorphic specialization or allocated/output-record
-argument protocols. It does not rewrite numerical source. Existing entries
+Aliases must be distinct new nonreserved identifiers. Required scalar and
+fixed-rank numeric inputs/outputs are supported, including allocated outputs
+with an explicit `output_capacity` review under their new bridge name. Unrenamed
+owned inputs and method receivers can accompany them. Callbacks, runtime
+dispatch, polymorphic specialization, output records and `allocatable_outputs`
+remain outside this alias protocol. It does not rewrite numerical source. Existing entries
 retain their argument names. `test_forward_argument_names.py` compiles an
 intrinsic-shadowing native provider with checked/optimized C11/C++11/Python
 clients, preserving optional-array presence and public Python names.
+
+Capacity forwarding rejects argument/metadata names hiding `allocated`, `shape`,
+`size` or `any`, rather than emitting an ambiguous intrinsic call. Property
+getters similarly reject names hiding their helper intrinsics; choose a different
+getter argument/output name. `test_forward_output_aliases.py` checks allocated
+output aliases, native keyword preservation, empty/short/padded buffers and
+strict checked/O3 C11/C++11/Python clients. The native argument may still be named
+`shape`; the generated adapter uses its reviewed alias.
 
 ## Many independent optional input arrays
 

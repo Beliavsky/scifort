@@ -7,8 +7,11 @@ def prepare(policy,args,config,dtype):
     if not isinstance(policy,dict) or not policy:
         raise ValueError('output_capacity requires a nonempty output policy')
     original={a['name']:a for a in args}
+    intrinsics={'allocated','shape','size','any'}
+    if (set(original)|{config['status_argument']}) & intrinsics:
+        raise ValueError('capacity forwarding arguments shadow intrinsics; use argument_names')
     if set(policy)-set(original):raise ValueError('capacity outputs must be native arguments')
-    reserved=set(original)|{config['status_argument']}
+    reserved=set(original)|{config['status_argument']}|intrinsics
     added=[];declarations=[];initial=[];metadata=[];checks=[];copies=[];actuals={}
     for name,options in policy.items():
         info=original[name]
