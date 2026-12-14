@@ -1,0 +1,8851 @@
+{
+  "generated_symbol_count": 151,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "alpha_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_alpha_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "anglit_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_anglit_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "arcsine_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_arcsine_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "chi",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "argus_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_argus_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "bernoulli_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_bernoulli_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "bernoulli_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_bernoulli_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "beta_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_beta_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "betabinom_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_betabinom_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "betabinom_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_betabinom_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "betanbinom_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_betanbinom_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "betanbinom_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_betanbinom_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "betaprime_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_betaprime_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "binomial_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_binomial_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "binomial_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_binomial_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda",
+        "n",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "boltzmann_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_boltzmann_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda",
+        "n",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "boltzmann_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_boltzmann_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "bradford_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_bradford_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "d",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "burr12_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_burr12_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "d",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "burr_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_burr_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "cauchy_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_cauchy_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "df",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "chi2_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_chi2_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "df",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "chi_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_chi_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "cosine_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_cosine_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "beta",
+        "m",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "crystalball_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_crystalball_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "dgamma_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_dgamma_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "dlaplace_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_dlaplace_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "dlaplace_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_dlaplace_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "u",
+        "s",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "dpareto_lognorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_dpareto_lognorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "dweibull_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_dweibull_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "erlang_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_erlang_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "exponential_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_exponential_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "k",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "exponnorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_exponnorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "exponpow_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_exponpow_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "exponweib_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_exponweib_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "dfn",
+        "dfd",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "f_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_f_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "fatiguelife_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_fatiguelife_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "fisk_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_fisk_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "foldcauchy_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_foldcauchy_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "foldnorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_foldnorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gamma_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gamma_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "c",
+        "zshape",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gausshyper_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gausshyper_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "genexpon_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_genexpon_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "genextreme_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_genextreme_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gengamma_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gengamma_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "genhalflogistic_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_genhalflogistic_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "genhyperbolic_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_genhyperbolic_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "geninvgauss_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_geninvgauss_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "genlogistic_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_genlogistic_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "beta",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gennorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gennorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "genpareto_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_genpareto_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "geometric_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_geometric_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "geometric_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_geometric_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gibrat_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gibrat_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gompertz_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gompertz_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gumbel_l_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gumbel_l_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "gumbel_r_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_gumbel_r_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "halfcauchy_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_halfcauchy_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "beta",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "halfgennorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_halfgennorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "halflogistic_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_halflogistic_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "halfnorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_halfnorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "hypergeom_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_hypergeom_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "hypergeom_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_hypergeom_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "hypsecant_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_hypsecant_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "invgamma_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_invgamma_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu_shape",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "invgauss_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_invgauss_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "invweibull_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_invweibull_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "irwinhall_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_irwinhall_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "jf_skew_t_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_jf_skew_t_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "johnsonsb_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_johnsonsb_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "johnsonsu_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_johnsonsu_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "kappa3_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_kappa3_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "h",
+        "k",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "kappa4_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_kappa4_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "ksone_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_ksone_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "kstwo_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_kstwo_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "kstwobign_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_kstwobign_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "landau_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_landau_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "kappa",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "laplace_asymmetric_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_laplace_asymmetric_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "laplace_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_laplace_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "levy_l_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_levy_l_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "levy_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_levy_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "beta",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "levy_stable_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_levy_stable_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "loggamma_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_loggamma_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "logistic_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_logistic_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "loglaplace_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_loglaplace_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "s",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "lognormal_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_lognormal_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "logser_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_logser_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "logser_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_logser_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "loguniform_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_loguniform_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "lomax_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_lomax_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "maxwell_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_maxwell_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "k",
+        "s",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "mielke_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_mielke_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "moyal_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_moyal_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "nu",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "nakagami_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nakagami_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "dfn",
+        "dfd",
+        "nc",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "ncf_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_ncf_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "nchypergeom_fisher_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nchypergeom_fisher_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "nchypergeom_fisher_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nchypergeom_fisher_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "nchypergeom_wallenius_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nchypergeom_wallenius_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "nchypergeom_wallenius_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nchypergeom_wallenius_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "df",
+        "nc",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "nct_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nct_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "df",
+        "nc",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "ncx2_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_ncx2_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "negative_binomial_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_negative_binomial_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "negative_binomial_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_negative_binomial_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "r",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "nhypergeom_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nhypergeom_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "r",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "nhypergeom_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_nhypergeom_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "normal_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_normal_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "norminvgauss_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_norminvgauss_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "pareto_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_pareto_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "skew",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "pearson3_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_pearson3_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "planck_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_planck_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "planck_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_planck_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nprob"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nprob": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "poisson_binom_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nprob": {
+            "argument": "p",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nprob": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nprob"
+        ],
+        "p": [
+          "nprob"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_poisson_binom_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nprob"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nprob": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "poisson_binom_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nprob": {
+            "argument": "p",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nprob": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nprob"
+        ],
+        "p": [
+          "nprob"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_poisson_binom_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "poisson_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_poisson_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "poisson_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_poisson_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "powerlaw_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_powerlaw_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "s",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "powerlognorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_powerlognorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "powernorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_powernorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "low",
+        "high",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "randint_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_randint_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "low",
+        "high",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "randint_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_randint_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "rayleigh_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_rayleigh_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "rdist_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_rdist_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu_shape",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "recipinvgauss_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_recipinvgauss_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "rho",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "rel_breitwigner_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_rel_breitwigner_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "rice_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_rice_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "semicircular_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_semicircular_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu1",
+        "mu2",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "skellam_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_skellam_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu1",
+        "mu2",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "skellam_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_skellam_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "skewcauchy_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_skewcauchy_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "skewnorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_skewnorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "k",
+        "df",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "studentized_range_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_studentized_range_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "df",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "t_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_t_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "d",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "trapezoid_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_trapezoid_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "triang_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_triang_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "truncexpon_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_truncexpon_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "truncnorm_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_truncnorm_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "b",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "truncpareto_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_truncpareto_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "a",
+        "b",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "truncweibull_min_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_truncweibull_min_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lam",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "tukeylambda_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_tukeylambda_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "uniform_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_uniform_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "kappa",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "vonmises_line_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_vonmises_line_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "kappa",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "vonmises_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_vonmises_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "wald_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_wald_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "weibull_max_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_weibull_max_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "weibull_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_weibull_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "c",
+        "has_loc",
+        "loc",
+        "has_scale",
+        "scale",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      },
+      "procedure": "wrapcauchy_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_wrapcauchy_score_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "yulesimon_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_yulesimon_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "yulesimon_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_yulesimon_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "zipf_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_zipf_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "zipf_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_zipf_score_real_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "n",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "zipfian_score_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_zipfian_score_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "n",
+        "has_loc",
+        "loc",
+        "gradient",
+        "status"
+      ],
+      "dimension_order": [
+        "ndata",
+        "nscore"
+      ],
+      "dimensions": {
+        "ndata": 0,
+        "nscore": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "loc": "has_loc"
+      },
+      "procedure": "zipfian_score_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ndata": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nscore": {
+            "argument": "gradient",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "ndata": 0,
+          "nscore": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_aggregate_zipfian_score_real_f64"
+      ]
+    }
+  ],
+  "public_api_count": 151,
+  "source": "src/c_api/generated/aggregate_scores_bridge.f90",
+  "source_sha256": "50fd0152810b8e1d300d88784c5fce6ec8582dd7de3e54accb3b9b1fd85ef75a"
+}

@@ -11,14 +11,16 @@ This is broader than the historical stats/special-only
 callable from Python. C reachability can be an internal implementation call,
 with no direct argument-level C contract or usable Python method.
 
-The December 11 snapshot after commit `c76bc92` has 9,455 export records:
-335 configured, 2,352 with observed C reachability, 1,663 candidates without
-either, and 5,105 unresolved.
+The December 14 snapshot, including the aggregate distribution-score batch,
+inspects 1,824 native and adapter source files with zero source-inspection errors.
+It has 9,635 export records: 335 configured, 3,396 with observed C reachability,
+695 candidates without either, and 5,209 unresolved.
 Records include reexports, types and constants, so these counts are not counts
-of distinct numerical procedures. Nineteen source-inspection errors also
-remain. They are parser/projection limitations, not compiler failures, and are
-listed in the report. Wildcard reexports, type-bound methods, callbacks,
-external procedures and options/overloads need additional manual review.
+of distinct numerical procedures. The previously recorded SELECT RANK and
+recursive-elemental parser/projection errors have been resolved. Wildcard
+reexports, type-bound methods, callbacks, external procedures and options/overloads
+still need additional review; zero inspection errors does not establish interface
+completeness.
 
 These counts describe the saved snapshot. Regenerate and check it before using
 the counts to assess later interface batches or the current working tree.
@@ -42,7 +44,7 @@ The command returns exit code one while inspection is incomplete, even when
 the saved files match; a stale report produces an additional explicit message.
 Do not suppress that status as evidence of complete coverage.
 
-Local validation on 2026-12-10 inspected all 1,032 native/adapter source files,
-then refreshed the changed source and checked the saved outputs. No numerical
-code is changed by this read-only inventory. Numerical suites are not required
-for this separate reporting change.
+Local validation on 2026-12-14 inspected all 1,824 selected source files and
+verified the saved source hashes against the generation worktree. The standalone
+inventory changes no numerical code. The separate aggregate-score bindings have
+their own compiled C/Python and native-suite validation.

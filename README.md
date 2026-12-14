@@ -247,6 +247,9 @@ selected eigenpairs/SVD, shift caches and callback-driven matrix actions.
 
 [Real sparse actions](docs/sparse_real_actions_c_api.md) add exponential and
 analytic Krylov actions, norm witnesses and owned sparse exponentials.
+
+[Aggregate distribution scores](docs/aggregate_scores_c_api.md) expose native
+log-likelihood gradients for all 130 families, with named component order.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

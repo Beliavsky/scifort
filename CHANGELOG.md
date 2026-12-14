@@ -3,6 +3,17 @@
 - Limit retained parser trees with least-recently-used eviction during large runs.
 - Preserve generated artifacts and persistent cache validation across tree limits.
 
+## 2026-12-14 - Generated aggregate distribution scores
+
+- Add 151 generated C/Python entries for all 130 native aggregate score APIs,
+  including integer-observation overloads and probability-vector gradients.
+- Add `api.score.aggregate`, native component labels, exact-size output buffers
+  and metadata-based integer dispatch; preserve pointwise score methods.
+- Cover every entry against native calls in six regimes, plus independent
+  derivative references, memory contracts, concurrency and C11/C++11 clients.
+- Refresh the full-tree candidate inventory after all 1,824 selected source files
+  are inspected without source errors; retain explicit coverage limitations.
+
 ## 2026-12-14 - Reentrant GNU shared-library builds
 
 - Compile development shared libraries and focused interoperability tests with

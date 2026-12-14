@@ -2,16 +2,16 @@
 
 All module-level public exports inventoried from native src/**/*.f90, excluding src/c_api; src/c_api supplies observed C entry points/call paths.
 
-Incomplete: true
+Incomplete: false
 
 | Classification | Count |
 | --- | ---: |
+| candidate | 695 |
 | configured | 335 |
-| reachable_from_c | 2352 |
-| candidate | 1663 |
-| unresolved_export | 5105 |
-| source_errors | 19 |
-| public_exports | 9455 |
+| public_exports | 9635 |
+| reachable_from_c | 3396 |
+| source_errors | 0 |
+| unresolved_export | 5209 |
 
 ## Interpretation
 
@@ -36,45 +36,6 @@ Incomplete: true
 | [src/special/bessel_jy.f90](../src/special/bessel_jy.f90) | scifort_bessel_jy | jn | function |  |
 | [src/special/bessel_jy.f90](../src/special/bessel_jy.f90) | scifort_bessel_jy | jve | function |  |
 | [src/special/bessel_jy.f90](../src/special/bessel_jy.f90) | scifort_bessel_jy | yve | function |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | average | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | centroid | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | complete | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | cophenetic_correlation | function | z: :, :, y: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | cophenetic_distances | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | correspond | function | z: :, :, y: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | cut_tree | function | z: :, :, n_clusters: :, height: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | dendrogram | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fcluster | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fcluster_distance | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fcluster_inconsistent | function | z: :, :, r: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fcluster_maxclust | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fcluster_maxclust_monocrit | function | z: :, :, criterion: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fcluster_monocrit | function | z: :, :, criterion: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | fclusterdata | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | from_mlab_linkage | function | mlab: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | inconsistent | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | is_isomorphic | function | labels1: :, labels2: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | is_monotonic | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | is_valid_im | function | r: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | is_valid_linkage | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | leaders | function | z: :, :, labels: : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | leaves_list | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | linkage | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | maxdists | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | maxinconsts | function | z: :, :, r: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | maxrstat | function | z: :, :, r: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | median | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | num_obs_linkage | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | optimal_leaf_ordering | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | single | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | to_mlab_linkage | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | to_tree | function | z: :, : |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | ward | generic |  |
-| [src/cluster_hierarchy.f90](../src/cluster_hierarchy.f90) | scifort_cluster_hierarchy | weighted | generic |  |
-| [src/cluster_vq.f90](../src/cluster_vq.f90) | scifort_cluster_vq | kmeans | generic |  |
-| [src/cluster_vq.f90](../src/cluster_vq.f90) | scifort_cluster_vq | kmeans2 | generic |  |
-| [src/cluster_vq.f90](../src/cluster_vq.f90) | scifort_cluster_vq | vq | generic |  |
-| [src/cluster_vq.f90](../src/cluster_vq.f90) | scifort_cluster_vq | whiten | generic |  |
 | [src/descriptive_circular_1_8.f90](../src/descriptive_circular_1_8.f90) | scifort_descriptive_circular_1_8 | circmean | generic |  |
 | [src/descriptive_circular_1_8.f90](../src/descriptive_circular_1_8.f90) | scifort_descriptive_circular_1_8 | circmean_all | generic |  |
 | [src/descriptive_circular_1_8.f90](../src/descriptive_circular_1_8.f90) | scifort_descriptive_circular_1_8 | circmean_keepdims | generic |  |
@@ -113,12 +74,28 @@ Incomplete: true
 | [src/descriptive_entropy_engine.f90](../src/descriptive_entropy_engine.f90) | scifort_descriptive_entropy_engine | entropy_all_assumed_rank | function | pk: .., qk: .. |
 | [src/descriptive_entropy_engine.f90](../src/descriptive_entropy_engine.f90) | scifort_descriptive_entropy_engine | entropy_reduce_assumed_rank | subroutine | pk: .., qk: .., reduced: :, out_shape: : |
 | [src/descriptive_entropy_engine.f90](../src/descriptive_entropy_engine.f90) | scifort_descriptive_entropy_engine | entropy_vector | function | pk: :, qk: : |
+| [src/descriptive_expectile_sigmaclip.f90](../src/descriptive_expectile_sigmaclip.f90) | scifort_descriptive_expectile_sigmaclip | expectile | function | a: .., weights: .. |
+| [src/descriptive_expectile_sigmaclip.f90](../src/descriptive_expectile_sigmaclip.f90) | scifort_descriptive_expectile_sigmaclip | sigmaclip | subroutine | a: .., clipped: : |
 | [src/descriptive_frequency_1_8.f90](../src/descriptive_frequency_1_8.f90) | scifort_descriptive_frequency_1_8 | percentileofscore | generic |  |
 | [src/descriptive_frequency_1_8.f90](../src/descriptive_frequency_1_8.f90) | scifort_descriptive_frequency_1_8 | scoreatpercentile | generic |  |
 | [src/descriptive_frequency_1_8.f90](../src/descriptive_frequency_1_8.f90) | scifort_descriptive_frequency_1_8 | scoreatpercentile_all | generic |  |
 | [src/descriptive_frequency_9_15.f90](../src/descriptive_frequency_9_15.f90) | scifort_descriptive_frequency_9_15 | percentileofscore | generic |  |
 | [src/descriptive_frequency_9_15.f90](../src/descriptive_frequency_9_15.f90) | scifort_descriptive_frequency_9_15 | scoreatpercentile | generic |  |
 | [src/descriptive_frequency_9_15.f90](../src/descriptive_frequency_9_15.f90) | scifort_descriptive_frequency_9_15 | scoreatpercentile_all | generic |  |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | cumfreq | function | a: .., defaultreallimits: 2, weights: .. |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | percentileofscore_scalar | function | a: : |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | percentileofscore_vector | function | a: :, score: : |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | relfreq | function | a: .., defaultreallimits: 2, weights: .. |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | scoreatpercentile_all_assumed_rank | function | x: .., per: :, limit: 2 |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | scoreatpercentile_reduce_assumed_rank | subroutine | x: .., per: :, reduced: :, out_shape: :, limit: 2 |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | scoreatpercentile_vector | function | x: :, limit: 2 |
+| [src/descriptive_frequency_engine.f90](../src/descriptive_frequency_engine.f90) | scifort_descriptive_frequency_engine | scoreatpercentile_vector_many | function | x: :, per: :, limit: 2 |
+| [src/descriptive_highrank_means.f90](../src/descriptive_highrank_means.f90) | scifort_descriptive_highrank_means | gmean | generic |  |
+| [src/descriptive_highrank_means.f90](../src/descriptive_highrank_means.f90) | scifort_descriptive_highrank_means | gmean_keepdims | generic |  |
+| [src/descriptive_highrank_means.f90](../src/descriptive_highrank_means.f90) | scifort_descriptive_highrank_means | hmean | generic |  |
+| [src/descriptive_highrank_means.f90](../src/descriptive_highrank_means.f90) | scifort_descriptive_highrank_means | hmean_keepdims | generic |  |
+| [src/descriptive_highrank_means.f90](../src/descriptive_highrank_means.f90) | scifort_descriptive_highrank_means | pmean | generic |  |
+| [src/descriptive_highrank_means.f90](../src/descriptive_highrank_means.f90) | scifort_descriptive_highrank_means | pmean_keepdims | generic |  |
 | [src/descriptive_highrank_stats_10_15.f90](../src/descriptive_highrank_stats_10_15.f90) | scifort_descriptive_highrank_stats_10_15 | iqr | generic |  |
 | [src/descriptive_highrank_stats_10_15.f90](../src/descriptive_highrank_stats_10_15.f90) | scifort_descriptive_highrank_stats_10_15 | iqr_keepdims | generic |  |
 | [src/descriptive_highrank_stats_10_15.f90](../src/descriptive_highrank_stats_10_15.f90) | scifort_descriptive_highrank_stats_10_15 | kurtosis | generic |  |
@@ -147,6 +124,8 @@ Incomplete: true
 | [src/descriptive_highrank_stats_5_9.f90](../src/descriptive_highrank_stats_5_9.f90) | scifort_descriptive_highrank_stats_5_9 | skew_keepdims | generic |  |
 | [src/descriptive_highrank_stats_5_9.f90](../src/descriptive_highrank_stats_5_9.f90) | scifort_descriptive_highrank_stats_5_9 | variation | generic |  |
 | [src/descriptive_highrank_stats_5_9.f90](../src/descriptive_highrank_stats_5_9.f90) | scifort_descriptive_highrank_stats_5_9 | variation_keepdims | generic |  |
+| [src/descriptive_highrank_stats_engine.f90](../src/descriptive_highrank_stats_engine.f90) | scifort_descriptive_highrank_stats_engine | iqr_assumed_rank_all | function | x: .., rng: 2 |
+| [src/descriptive_highrank_stats_engine.f90](../src/descriptive_highrank_stats_engine.f90) | scifort_descriptive_highrank_stats_engine | reduce_assumed_rank_stat | subroutine | x: .., reduced: :, out_shape: :, rng: 2 |
 | [src/descriptive_highrank_weights_10_15.f90](../src/descriptive_highrank_weights_10_15.f90) | scifort_descriptive_highrank_weights_10_15 | gmean | generic |  |
 | [src/descriptive_highrank_weights_10_15.f90](../src/descriptive_highrank_weights_10_15.f90) | scifort_descriptive_highrank_weights_10_15 | gmean_keepdims | generic |  |
 | [src/descriptive_highrank_weights_10_15.f90](../src/descriptive_highrank_weights_10_15.f90) | scifort_descriptive_highrank_weights_10_15 | hmean | generic |  |
@@ -171,12 +150,20 @@ Incomplete: true
 | [src/descriptive_kstat_9_15.f90](../src/descriptive_kstat_9_15.f90) | scifort_descriptive_kstat_9_15 | kstatvar | generic |  |
 | [src/descriptive_kstat_9_15.f90](../src/descriptive_kstat_9_15.f90) | scifort_descriptive_kstat_9_15 | kstatvar_all | generic |  |
 | [src/descriptive_kstat_9_15.f90](../src/descriptive_kstat_9_15.f90) | scifort_descriptive_kstat_9_15 | kstatvar_keepdims | generic |  |
+| [src/descriptive_kstat_engine.f90](../src/descriptive_kstat_engine.f90) | scifort_descriptive_kstat_engine | kstat_all_assumed_rank | function | x: .. |
+| [src/descriptive_kstat_engine.f90](../src/descriptive_kstat_engine.f90) | scifort_descriptive_kstat_engine | kstat_reduce_assumed_rank | subroutine | x: .., reduced: :, out_shape: : |
 | [src/descriptive_lmoment_1_8.f90](../src/descriptive_lmoment_1_8.f90) | scifort_descriptive_lmoment_1_8 | lmoment | generic |  |
 | [src/descriptive_lmoment_1_8.f90](../src/descriptive_lmoment_1_8.f90) | scifort_descriptive_lmoment_1_8 | lmoment_all | generic |  |
 | [src/descriptive_lmoment_1_8.f90](../src/descriptive_lmoment_1_8.f90) | scifort_descriptive_lmoment_1_8 | lmoment_keepdims | generic |  |
 | [src/descriptive_lmoment_9_15.f90](../src/descriptive_lmoment_9_15.f90) | scifort_descriptive_lmoment_9_15 | lmoment | generic |  |
 | [src/descriptive_lmoment_9_15.f90](../src/descriptive_lmoment_9_15.f90) | scifort_descriptive_lmoment_9_15 | lmoment_all | generic |  |
 | [src/descriptive_lmoment_9_15.f90](../src/descriptive_lmoment_9_15.f90) | scifort_descriptive_lmoment_9_15 | lmoment_keepdims | generic |  |
+| [src/descriptive_lmoment_engine.f90](../src/descriptive_lmoment_engine.f90) | scifort_descriptive_lmoment_engine | lmoment_all_orders_assumed_rank | subroutine | x: .., orders: :, values: : |
+| [src/descriptive_lmoment_engine.f90](../src/descriptive_lmoment_engine.f90) | scifort_descriptive_lmoment_engine | lmoment_all_scalar_assumed_rank | function | x: .. |
+| [src/descriptive_lmoment_engine.f90](../src/descriptive_lmoment_engine.f90) | scifort_descriptive_lmoment_engine | lmoment_reduce_orders_assumed_rank | subroutine | x: .., orders: :, reduced: :, out_shape: : |
+| [src/descriptive_lmoment_engine.f90](../src/descriptive_lmoment_engine.f90) | scifort_descriptive_lmoment_engine | lmoment_reduce_scalar_assumed_rank | subroutine | x: .., reduced: :, out_shape: : |
+| [src/descriptive_lmoment_engine.f90](../src/descriptive_lmoment_engine.f90) | scifort_descriptive_lmoment_engine | lmoment_vector_orders | subroutine | x: :, orders: :, values: : |
+| [src/descriptive_lmoment_engine.f90](../src/descriptive_lmoment_engine.f90) | scifort_descriptive_lmoment_engine | lmoment_vector_scalar | function | x: : |
 | [src/descriptive_lowrank.f90](../src/descriptive_lowrank.f90) | scifort_descriptive_lowrank | covariance | function | x: :, y: : |
 | [src/descriptive_lowrank.f90](../src/descriptive_lowrank.f90) | scifort_descriptive_lowrank | gmean_keepdims | generic |  |
 | [src/descriptive_lowrank.f90](../src/descriptive_lowrank.f90) | scifort_descriptive_lowrank | hmean_keepdims | generic |  |
@@ -212,6 +199,10 @@ Incomplete: true
 | [src/descriptive_proportion_trim_9_15.f90](../src/descriptive_proportion_trim_9_15.f90) | scifort_descriptive_proportion_trim_9_15 | trim_mean_keepdims | generic |  |
 | [src/descriptive_proportion_trim_9_15.f90](../src/descriptive_proportion_trim_9_15.f90) | scifort_descriptive_proportion_trim_9_15 | trimboth | generic |  |
 | [src/descriptive_proportion_trim_9_15.f90](../src/descriptive_proportion_trim_9_15.f90) | scifort_descriptive_proportion_trim_9_15 | trimboth_all | generic |  |
+| [src/descriptive_proportion_trim_engine.f90](../src/descriptive_proportion_trim_engine.f90) | scifort_descriptive_proportion_trim_engine | proportion_trim_assumed_rank | subroutine | x: .., trimmed: :, out_shape: : |
+| [src/descriptive_proportion_trim_engine.f90](../src/descriptive_proportion_trim_engine.f90) | scifort_descriptive_proportion_trim_engine | trim_mean_all_assumed_rank | function | x: .. |
+| [src/descriptive_proportion_trim_engine.f90](../src/descriptive_proportion_trim_engine.f90) | scifort_descriptive_proportion_trim_engine | trim_mean_reduce_assumed_rank | subroutine | x: .., reduced: :, out_shape: : |
+| [src/descriptive_proportion_trim_engine.f90](../src/descriptive_proportion_trim_engine.f90) | scifort_descriptive_proportion_trim_engine | trim_mode_from_tail | function |  |
 | [src/descriptive_rank_1_8.f90](../src/descriptive_rank_1_8.f90) | scifort_descriptive_rank_1_8 | rankdata | generic |  |
 | [src/descriptive_rank_9_15.f90](../src/descriptive_rank_9_15.f90) | scifort_descriptive_rank_9_15 | rankdata | generic |  |
 | [src/descriptive_rank_engine.f90](../src/descriptive_rank_engine.f90) | scifort_descriptive_rank_engine | rankdata_all_assumed_rank | function | x: .. |
@@ -234,6 +225,15 @@ Incomplete: true
 | [src/descriptive_standardize_1_9.f90](../src/descriptive_standardize_1_9.f90) | scifort_descriptive_standardize_1_9 | zmap_all | generic |  |
 | [src/descriptive_standardize_1_9.f90](../src/descriptive_standardize_1_9.f90) | scifort_descriptive_standardize_1_9 | zscore | generic |  |
 | [src/descriptive_standardize_1_9.f90](../src/descriptive_standardize_1_9.f90) | scifort_descriptive_standardize_1_9 | zscore_all | generic |  |
+| [src/descriptive_standardize_engine.f90](../src/descriptive_standardize_engine.f90) | scifort_descriptive_standardize_engine | gstd_all_assumed_rank | subroutine | x: .. |
+| [src/descriptive_standardize_engine.f90](../src/descriptive_standardize_engine.f90) | scifort_descriptive_standardize_engine | gstd_reduce_assumed_rank | subroutine | x: .., reduced: :, out_shape: : |
+| [src/descriptive_standardize_engine.f90](../src/descriptive_standardize_engine.f90) | scifort_descriptive_standardize_engine | gstd_reduce_dims_keepdims_assumed_rank | subroutine | x: .., axes: :, reduced: :, out_shape: : |
+| [src/descriptive_standardize_engine.f90](../src/descriptive_standardize_engine.f90) | scifort_descriptive_standardize_engine | gzscore_assumed_rank | subroutine | x: .., values: :, dims: : |
+| [src/descriptive_standardize_engine.f90](../src/descriptive_standardize_engine.f90) | scifort_descriptive_standardize_engine | zmap_assumed_rank | subroutine | scores: .., compare: .., values: :, dims: : |
+| [src/descriptive_standardize_engine.f90](../src/descriptive_standardize_engine.f90) | scifort_descriptive_standardize_engine | zscore_assumed_rank | subroutine | x: .., values: :, dims: : |
+| [src/descriptive_summary_engine.f90](../src/descriptive_summary_engine.f90) | scifort_descriptive_summary_engine | describe_all | subroutine | x: .. |
+| [src/descriptive_summary_engine.f90](../src/descriptive_summary_engine.f90) | scifort_descriptive_summary_engine | mode_all | subroutine | x: .. |
+| [src/descriptive_summary_engine.f90](../src/descriptive_summary_engine.f90) | scifort_descriptive_summary_engine | mode_keepdims | subroutine | x: .., mode_value: .., count_value: .. |
 | [src/descriptive_trimmed_1_8.f90](../src/descriptive_trimmed_1_8.f90) | scifort_descriptive_trimmed_1_8 | tmax | generic |  |
 | [src/descriptive_trimmed_1_8.f90](../src/descriptive_trimmed_1_8.f90) | scifort_descriptive_trimmed_1_8 | tmax_all | generic |  |
 | [src/descriptive_trimmed_1_8.f90](../src/descriptive_trimmed_1_8.f90) | scifort_descriptive_trimmed_1_8 | tmax_keepdims | generic |  |
@@ -270,6 +270,9 @@ Incomplete: true
 | [src/descriptive_trimmed_9_15.f90](../src/descriptive_trimmed_9_15.f90) | scifort_descriptive_trimmed_9_15 | tvar | generic |  |
 | [src/descriptive_trimmed_9_15.f90](../src/descriptive_trimmed_9_15.f90) | scifort_descriptive_trimmed_9_15 | tvar_all | generic |  |
 | [src/descriptive_trimmed_9_15.f90](../src/descriptive_trimmed_9_15.f90) | scifort_descriptive_trimmed_9_15 | tvar_keepdims | generic |  |
+| [src/descriptive_trimmed_engine.f90](../src/descriptive_trimmed_engine.f90) | scifort_descriptive_trimmed_engine | trimmed_reduce_assumed_rank | subroutine | x: .., reduced: :, out_shape: :, inclusive: 2 |
+| [src/descriptive_trimmed_engine.f90](../src/descriptive_trimmed_engine.f90) | scifort_descriptive_trimmed_engine | trimmed_stat_all_assumed_rank | function | x: .., inclusive: 2 |
+| [src/descriptive_weighted_engine.f90](../src/descriptive_weighted_engine.f90) | scifort_descriptive_weighted_engine | reduce_assumed_rank_weighted_mean | subroutine | x: .., weights: .., reduced: :, out_shape: :, broadcast_shape: : |
 | [src/differentiate.f90](../src/differentiate.f90) | scifort_differentiate | complex_step_derivative | function |  |
 | [src/differentiate.f90](../src/differentiate.f90) | scifort_differentiate | complex_step_gradient | function | x: : |
 | [src/differentiate.f90](../src/differentiate.f90) | scifort_differentiate | complex_step_jacobian | function | x: : |
@@ -286,74 +289,6 @@ Incomplete: true
 | [src/hypothesis_extended.f90](../src/hypothesis_extended.f90) | scifort_hypothesis_extended | make_sample_group | function | values: : |
 | [src/hypothesis_extended.f90](../src/hypothesis_extended.f90) | scifort_hypothesis_extended | power_divergence_named | function | f_obs: :, f_exp: : |
 | [src/integrate.f90](../src/integrate.f90) | scifort_integrate | solve_ivp | generic |  |
-| [src/integrate/dop853_complex.f90](../src/integrate/dop853_complex.f90) | scifort_integrate_dop853_complex | dop853_dense_coefficients | subroutine | y: :, ynew: :, fnew: :, kstore: :, :, coeff: :, : |
-| [src/integrate/dop853_complex.f90](../src/integrate/dop853_complex.f90) | scifort_integrate_dop853_complex | dop853_dense_state | subroutine | y0: :, coeff: :, :, yq: : |
-| [src/integrate/dop853_complex.f90](../src/integrate/dop853_complex.f90) | scifort_integrate_dop853_complex | dop853_step | subroutine | y: :, f0: :, ynew: :, fnew: :, err5: :, err3: :, kstore: :, : |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | akima1d_interpolator | function | x: :, y: : |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | cubic_hermite_spline | function | x: :, y: :, dydx: : |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | cubic_spline | generic |  |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | griddata | generic |  |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | pchip_interpolate | generic |  |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | pchip_interpolator | function | x: :, y: : |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | ppoly_from_cubic | generic |  |
-| [src/interpolate.f90](../src/interpolate.f90) | scifort_interpolate | ppoly_from_spline | generic |  |
-| [src/interpolate_aaa.f90](../src/interpolate_aaa.f90) | scifort_interpolate_aaa | aaa | generic |  |
-| [src/interpolate_aaa_spectrum.f90](../src/interpolate_aaa_spectrum.f90) | scifort_interpolate_aaa_spectrum | aaa_arrowhead_eigenvalues | subroutine | s: :, u: :, alpha: :, beta: : |
-| [src/interpolate_barycentric.f90](../src/interpolate_barycentric.f90) | scifort_interpolate_barycentric | barycentric_interpolate | generic |  |
-| [src/interpolate_barycentric.f90](../src/interpolate_barycentric.f90) | scifort_interpolate_barycentric | barycentric_interpolator | generic |  |
-| [src/interpolate_bspline.f90](../src/interpolate_bspline.f90) | scifort_interpolate_bspline | bspline | generic |  |
-| [src/interpolate_bspline.f90](../src/interpolate_bspline.f90) | scifort_interpolate_bspline | bspline_design_matrix | function | x: :, t: : |
-| [src/interpolate_bspline.f90](../src/interpolate_bspline.f90) | scifort_interpolate_bspline | interpolated_univariate_spline | generic |  |
-| [src/interpolate_bspline.f90](../src/interpolate_bspline.f90) | scifort_interpolate_bspline | lsq_univariate_spline | generic |  |
-| [src/interpolate_bspline.f90](../src/interpolate_bspline.f90) | scifort_interpolate_bspline | make_interp_spline | generic |  |
-| [src/interpolate_bspline.f90](../src/interpolate_bspline.f90) | scifort_interpolate_bspline | make_lsq_spline | generic |  |
-| [src/interpolate_curfit_core.f90](../src/interpolate_curfit_core.f90) | scifort_interpolate_curfit_core | fitpack_periodic_curve | subroutine | x: :, y: :, w: :, knots: :, coeff: :, full_knots: : |
-| [src/interpolate_curfit_core.f90](../src/interpolate_curfit_core.f90) | scifort_interpolate_curfit_core | fitpack_periodic_lsq | subroutine | u: :, x: :, :, w: :, t: :, coeff: :, : |
-| [src/interpolate_curfit_core.f90](../src/interpolate_curfit_core.f90) | scifort_interpolate_curfit_core | fitpack_periodic_parametric | subroutine | u: :, x: :, :, w: :, knots: :, coeff: :, :, full_knots: : |
-| [src/interpolate_curfit_core.f90](../src/interpolate_curfit_core.f90) | scifort_interpolate_curfit_core | fitpack_smooth_curve | subroutine | x: :, y: :, w: :, bounds: 2, knots: :, coeff: :, full_knots: : |
-| [src/interpolate_curfit_core.f90](../src/interpolate_curfit_core.f90) | scifort_interpolate_curfit_core | fitpack_smooth_parametric | subroutine | u: :, x: :, :, w: :, bounds: 2, knots: :, coeff: :, :, full_knots: : |
-| [src/interpolate_fitpack_bivariate.f90](../src/interpolate_fitpack_bivariate.f90) | scifort_interpolate_fitpack_bivariate | bisplev | generic |  |
-| [src/interpolate_fitpack_bivariate.f90](../src/interpolate_fitpack_bivariate.f90) | scifort_interpolate_fitpack_bivariate | bisplev_points | function | x: :, y: : |
-| [src/interpolate_fitpack_bivariate.f90](../src/interpolate_fitpack_bivariate.f90) | scifort_interpolate_fitpack_bivariate | bispline_insert_knot | function |  |
-| [src/interpolate_fitpack_bivariate.f90](../src/interpolate_fitpack_bivariate.f90) | scifort_interpolate_fitpack_bivariate | bispline_integral | function |  |
-| [src/interpolate_fitpack_bivariate.f90](../src/interpolate_fitpack_bivariate.f90) | scifort_interpolate_fitpack_bivariate | bispline_partial_derivative | function |  |
-| [src/interpolate_fitpack_bivariate.f90](../src/interpolate_fitpack_bivariate.f90) | scifort_interpolate_fitpack_bivariate | rect_bivariate_spline | function | x: :, y: :, z: :, : |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | make_splprep | function | x: :, :, w: :, u: :, t: :, parameters: : |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | make_splrep | function | x: :, y: :, w: :, t: : |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | spalde | function |  |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | splantider | function |  |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | splder | function |  |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | splev | generic |  |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | splint | function |  |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | splprep | function | x: :, :, u: :, w: :, t: : |
-| [src/interpolate_fitpack_compat.f90](../src/interpolate_fitpack_compat.f90) | scifort_interpolate_fitpack_compat | splrep | function | x: :, y: :, w: :, t: :, bbox: : |
-| [src/interpolate_fixed_smoothing.f90](../src/interpolate_fixed_smoothing.f90) | scifort_interpolate_fixed_smoothing | fixed_knots_valid | function | t: :, bounds: 2 |
-| [src/interpolate_fixed_smoothing.f90](../src/interpolate_fixed_smoothing.f90) | scifort_interpolate_fixed_smoothing | fixed_smoothing | subroutine | u: :, x: :, :, w: :, t: :, bounds: 2, coeff: :, : |
-| [src/interpolate_generate_knots.f90](../src/interpolate_generate_knots.f90) | scifort_interpolate_generate_knots | generate_knots | generic |  |
-| [src/interpolate_global.f90](../src/interpolate_global.f90) | scifort_interpolate_global | floater_hormann_interpolator | generic |  |
-| [src/interpolate_global.f90](../src/interpolate_global.f90) | scifort_interpolate_global | krogh_interpolate | generic |  |
-| [src/interpolate_global.f90](../src/interpolate_global.f90) | scifort_interpolate_global | krogh_interpolator | generic |  |
-| [src/interpolate_kdtree.f90](../src/interpolate_kdtree.f90) | scifort_interpolate_kdtree | kd_tree | generic |  |
-| [src/interpolate_periodic_lsq.f90](../src/interpolate_periodic_lsq.f90) | scifort_interpolate_periodic_lsq | periodic_lsq | subroutine | u: :, x: :, :, w: :, interior: :, knots: :, coeff: :, : |
-| [src/interpolate_regular_grid.f90](../src/interpolate_regular_grid.f90) | scifort_interpolate_regular_grid | complex_interpn | generic |  |
-| [src/interpolate_regular_grid.f90](../src/interpolate_regular_grid.f90) | scifort_interpolate_regular_grid | complex_regular_grid_interpolator | function | axes: :, values: .. |
-| [src/interpolate_regular_grid.f90](../src/interpolate_regular_grid.f90) | scifort_interpolate_regular_grid | interpn | generic |  |
-| [src/interpolate_regular_grid.f90](../src/interpolate_regular_grid.f90) | scifort_interpolate_regular_grid | regular_grid_interpolator | function | axes: :, values: .. |
-| [src/interpolate_smoothing.f90](../src/interpolate_smoothing.f90) | scifort_interpolate_smoothing | make_smoothing_spline | generic |  |
-| [src/interpolate_sphere.f90](../src/interpolate_sphere.f90) | scifort_interpolate_sphere | lsq_sphere_bivariate_spline | function | theta: :, phi: :, r: :, tt: :, tp: :, w: : |
-| [src/interpolate_sphere.f90](../src/interpolate_sphere.f90) | scifort_interpolate_sphere | rect_sphere_bivariate_spline | function | u: :, v: :, r: :, :, pole_continuity: :, pole_values: :, pole_exact: :, pole_flat: : |
-| [src/interpolate_sphere.f90](../src/interpolate_sphere.f90) | scifort_interpolate_sphere | smooth_sphere_bivariate_spline | function | theta: :, phi: :, r: :, w: : |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | equal | function |  |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fitpack_sphere_grid | subroutine | u: :, v: :, r: :, :, continuity: 2, poles: 2, given: 2, exact: 2, flat: 2, tu: :, tv: :, c: : |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fp_knot_interval | function | t: : |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fpback | function | a: nest, k, z: n |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fpbspl | function | t: n |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fpdisc | subroutine | t: n, b: nest, k2 |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fpgivs | subroutine |  |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | fprota | subroutine |  |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | not_equal | function |  |
-| [src/interpolate_sphere_grid_core.f90](../src/interpolate_sphere_grid_core.f90) | scifort_interpolate_sphere_grid_core | root_finding_iterate | subroutine |  |
-| [src/interpolate_sphere_scattered_core.f90](../src/interpolate_sphere_scattered_core.f90) | scifort_interpolate_sphere_scattered_core | fitpack_sphere_scattered | subroutine | theta: :, phi: :, r: :, w: :, tt: :, tp: :, c: : |
 | [src/linalg_clarkson_woodruff.f90](../src/linalg_clarkson_woodruff.f90) | scifort_linalg_clarkson_woodruff | clarkson_woodruff_csr | generic |  |
 | [src/linalg_clarkson_woodruff.f90](../src/linalg_clarkson_woodruff.f90) | scifort_linalg_clarkson_woodruff | clarkson_woodruff_transform | generic |  |
 | [src/linalg_clarkson_woodruff.f90](../src/linalg_clarkson_woodruff.f90) | scifort_linalg_clarkson_woodruff | make_countsketch_plan | subroutine |  |
@@ -362,75 +297,6 @@ Incomplete: true
 | [src/linalg_pascal.f90](../src/linalg_pascal.f90) | scifort_linalg_pascal | invpascal_exact_decimal | subroutine | p: :, : |
 | [src/linalg_pascal.f90](../src/linalg_pascal.f90) | scifort_linalg_pascal | pascal_exact_decimal | subroutine | p: :, : |
 | [src/multiscale_graphcorr.f90](../src/multiscale_graphcorr.f90) | scifort_multiscale_graphcorr | multiscale_graphcorr | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | black_tophat_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | convolve1d_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | convolve_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | correlate1d_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | correlate_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | fourier_ellipsoid_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | fourier_gaussian_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | fourier_shift_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | fourier_uniform_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | gaussian_filter1d_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | gaussian_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | gaussian_gradient_magnitude_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | gaussian_laplace_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | generic_filter1d_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | generic_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | generic_gradient_magnitude_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | generic_laplace_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | grey_closing_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | grey_dilation_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | grey_erosion_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | grey_opening_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | laplace_nd | subroutine | x: .., y: .. |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | maximum_filter1d_nd | subroutine | x: .., y: .. |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | maximum_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | median_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | minimum_filter1d_nd | subroutine | x: .., y: .. |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | minimum_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | morphological_gradient_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | morphological_laplace_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | percentile_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | prewitt_nd | subroutine | x: .., y: .. |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | rank_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | sobel_nd | subroutine | x: .., y: .. |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | uniform_filter1d_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | uniform_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | vectorized_filter_multi_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | vectorized_filter_nd | generic |  |
-| [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | white_tophat_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
-| [src/ndimage_chamfer.f90](../src/ndimage_chamfer.f90) | scifort_ndimage_chamfer | distance_transform_cdt_nd | subroutine | x: .., y: .., feature_indices: :, :, axis_weights: : |
-| [src/ndimage_chamfer.f90](../src/ndimage_chamfer.f90) | scifort_ndimage_chamfer | distance_transform_weighted_cdt_nd | subroutine | x: .., weights: .., y: .., feature_indices: :, : |
-| [src/ndimage_distance.f90](../src/ndimage_distance.f90) | scifort_ndimage_distance | distance_transform_bf_nd | subroutine | x: .., y: .., sampling: :, feature_indices: :, : |
-| [src/ndimage_distance.f90](../src/ndimage_distance.f90) | scifort_ndimage_distance | distance_transform_edt_nd | subroutine | x: .., y: .., sampling: :, feature_indices: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | bounding_boxes_nd | subroutine | labels: .., index: :, lower: :, :, upper: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | center_of_mass_nd | subroutine | x: .., labels: .., index: :, centers: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | count_labels_nd | subroutine | labels: .., index: :, counts: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | extrema_labels_nd | subroutine | x: .., labels: .., index: :, minimums: :, maximums: :, min_positions: :, :, max_positions: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | find_objects_nd | subroutine | labels: .., lower: :, :, upper: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | histogram_labels_nd | subroutine | x: .., labels: .., index: :, histograms: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | labeled_comprehension_nd | subroutine | x: .., labels: .., index: :, values: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | maximum_labels_nd | subroutine | x: .., labels: .., index: :, values: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | maximum_position_nd | subroutine | x: .., labels: .., index: :, positions: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | mean_labels_nd | subroutine | x: .., labels: .., index: :, values: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | minimum_labels_nd | subroutine | x: .., labels: .., index: :, values: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | minimum_position_nd | subroutine | x: .., labels: .., index: :, positions: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | standard_deviation_labels_nd | subroutine | x: .., labels: .., index: :, values: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | sum_labels_nd | subroutine | x: .., labels: .., index: :, totals: : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | value_indices_nd | subroutine | x: .., values: :, starts: :, coordinates: :, : |
-| [src/ndimage_measurements.f90](../src/ndimage_measurements.f90) | scifort_ndimage_measurements | variance_labels_nd | subroutine | x: .., labels: .., index: :, values: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_closing_nd | subroutine | x: .., y: .., structure: .., origin: :, mask: .., axes: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_dilation_nd | subroutine | x: .., y: .., structure: .., origin: :, mask: .., axes: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_erosion_nd | subroutine | x: .., y: .., structure: .., origin: :, mask: .., axes: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_fill_holes_nd | subroutine | x: .., y: .., structure: .., axes: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_hit_or_miss_nd | subroutine | x: .., y: .., structure1: .., structure2: .., origin1: :, origin2: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_opening_nd | subroutine | x: .., y: .., structure: .., origin: :, mask: .., axes: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | binary_propagation_nd | subroutine | x: .., mask: .., y: .., structure: .., axes: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | generate_binary_structure_nd | subroutine | structure: .. |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | iterate_structure_nd | subroutine | structure: .., expanded: .., origin: :, new_origin: : |
-| [src/ndimage_morphology.f90](../src/ndimage_morphology.f90) | scifort_ndimage_morphology | label_nd | generic |  |
-| [src/ndimage_watershed.f90](../src/ndimage_watershed.f90) | scifort_ndimage_watershed | watershed_ift_nd | subroutine | x: .., markers: .., y: .., structure: .. |
 | [src/nonparametric_extended.f90](../src/nonparametric_extended.f90) | scifort_nonparametric_extended | anderson_ksamp | function | groups: : |
 | [src/nonparametric_extended.f90](../src/nonparametric_extended.f90) | scifort_nonparametric_extended | ansari | function | x: :, y: : |
 | [src/nonparametric_extended.f90](../src/nonparametric_extended.f90) | scifort_nonparametric_extended | bws_test | function | x: :, y: : |
@@ -477,7 +343,6 @@ Incomplete: true
 | [src/optimize/linear_least_squares_slsqp.f90](../src/optimize/linear_least_squares_slsqp.f90) | scifort_optimize_linear_least_squares_slsqp | lsq_linear_slsqp | function | a: :, :, b: :, lower: :, upper: : |
 | [src/optimize/linear_least_squares_slsqp.f90](../src/optimize/linear_least_squares_slsqp.f90) | scifort_optimize_linear_least_squares_slsqp | nnls_slsqp | subroutine | a: :, :, b: :, x: : |
 | [src/optimize/linprog.f90](../src/optimize/linprog.f90) | scifort_optimize_linprog | linprog | function | c: :, a_ub: :, :, b_ub: :, a_eq: :, :, b_eq: :, lower: :, upper: : |
-| [src/optimize/lsmr.f90](../src/optimize/lsmr.f90) | scifort_optimize_lsmr | lsmr_solve | subroutine | b: :, x: : |
 | [src/optimize/milp.f90](../src/optimize/milp.f90) | scifort_optimize_milp | milp | function | c: :, integrality: :, a: :, :, b_l: :, b_u: :, lower: :, upper: : |
 | [src/optimize/minimize.f90](../src/optimize/minimize.f90) | scifort_optimize_minimize | bfgs | function | x0: :, hess_inv0: :, : |
 | [src/optimize/minimize.f90](../src/optimize/minimize.f90) | scifort_optimize_minimize | cg | function | x0: : |
@@ -704,140 +569,9 @@ Incomplete: true
 | [src/random_variates.f90](../src/random_variates.f90) | scifort_random_variates | yulesimon_rvs | function |  |
 | [src/random_variates.f90](../src/random_variates.f90) | scifort_random_variates | zipf_rvs | function |  |
 | [src/random_variates.f90](../src/random_variates.f90) | scifort_random_variates | zipfian_rvs | function |  |
-| [src/stats/rice.f90](../src/stats/rice.f90) | scifort_rice | rice_i1_i0_ratio | function |  |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | energy_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | wasserstein_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | wasserstein_distance_nd | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | alpha_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | anglit_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | arcsine_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | argus_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | bernoulli_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | beta_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | betabinom_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | betanbinom_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | betaprime_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | binomial_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | boltzmann_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | bradford_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | burr12_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | burr_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | cauchy_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | chi2_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | chi_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | cosine_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | crystalball_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | dgamma_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | dlaplace_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | dpareto_lognorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | dweibull_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | erlang_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | exponential_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | exponnorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | exponpow_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | exponweib_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | f_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | fatiguelife_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | fisk_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | foldcauchy_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | foldnorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gamma_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gausshyper_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | genexpon_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | genextreme_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gengamma_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | genhalflogistic_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | genhyperbolic_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | geninvgauss_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | genlogistic_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gennorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | genpareto_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | geometric_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | gibrat_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gompertz_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gumbel_l_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | gumbel_r_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | halfcauchy_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | halfgennorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | halflogistic_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | halfnorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | hypergeom_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | hypsecant_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | invgamma_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | invgauss_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | invweibull_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | irwinhall_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | jf_skew_t_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | johnsonsb_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | johnsonsu_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | kappa3_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | kappa4_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | ksone_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | kstwo_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | kstwobign_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | landau_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | laplace_asymmetric_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | laplace_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | levy_l_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | levy_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | levy_stable_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | loggamma_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | logistic_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | loglaplace_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | lognormal_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | logser_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | loguniform_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | lomax_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | maxwell_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | mielke_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | moyal_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | nakagami_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | ncf_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | nchypergeom_fisher_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | nchypergeom_wallenius_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | nct_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | ncx2_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | negative_binomial_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | nhypergeom_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | normal_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | norminvgauss_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | pareto_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | pearson3_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | planck_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | poisson_binom_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | poisson_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | powerlaw_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | powerlognorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | powernorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | randint_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | rayleigh_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | rdist_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | recipinvgauss_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | rel_breitwigner_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | rice_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | semicircular_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | skellam_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | skewcauchy_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | skewnorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | studentized_range_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | t_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | trapezoid_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | triang_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | truncexpon_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | truncnorm_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | truncpareto_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | truncweibull_min_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | tukeylambda_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | uniform_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | vonmises_line_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | vonmises_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | wald_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | weibull_max_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | weibull_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | wrapcauchy_score | function | data: : |
-| [src/score.f90](../src/score.f90) | scifort_score | yulesimon_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | zipf_score | generic |  |
-| [src/score.f90](../src/score.f90) | scifort_score | zipfian_score | generic |  |
 | [src/stats/sensitivity_analysis.f90](../src/stats/sensitivity_analysis.f90) | scifort_sensitivity_analysis | sobol_indices | generic |  |
 | [src/stats/sensitivity_analysis.f90](../src/stats/sensitivity_analysis.f90) | scifort_sensitivity_analysis | sobol_uniform_distribution | function |  |
 | [src/signal.f90](../src/signal.f90) | scifort_signal | coherence | generic |  |
@@ -846,20 +580,6 @@ Incomplete: true
 | [src/signal.f90](../src/signal.f90) | scifort_signal | spectrogram | generic |  |
 | [src/signal.f90](../src/signal.f90) | scifort_signal | stft | generic |  |
 | [src/signal.f90](../src/signal.f90) | scifort_signal | welch | generic |  |
-| [src/signal_abcd_normalize.f90](../src/signal_abcd_normalize.f90) | scifort_signal_abcd_normalize | abcd_normalize | function | a: :, :, b: :, :, c: :, :, d: :, : |
-| [src/signal_analog.f90](../src/signal_analog.f90) | scifort_signal_analog | findfreqs | generic |  |
-| [src/signal_analog.f90](../src/signal_analog.f90) | scifort_signal_analog | freqs | generic |  |
-| [src/signal_analog.f90](../src/signal_analog.f90) | scifort_signal_analog | freqs_zpk | generic |  |
-| [src/signal_analog.f90](../src/signal_analog.f90) | scifort_signal_analog | polynomial_roots | subroutine | c: :, roots: : |
-| [src/signal_analog_design.f90](../src/signal_analog_design.f90) | scifort_signal_analog_design | analog_iir | function | cutoff: : |
-| [src/signal_analog_prototypes.f90](../src/signal_analog_prototypes.f90) | scifort_signal_analog_prototypes | besselap | function |  |
-| [src/signal_analog_prototypes.f90](../src/signal_analog_prototypes.f90) | scifort_signal_analog_prototypes | buttap | function |  |
-| [src/signal_analog_prototypes.f90](../src/signal_analog_prototypes.f90) | scifort_signal_analog_prototypes | cheb1ap | function |  |
-| [src/signal_analog_prototypes.f90](../src/signal_analog_prototypes.f90) | scifort_signal_analog_prototypes | cheb2ap | function |  |
-| [src/signal_analog_sos.f90](../src/signal_analog_sos.f90) | scifort_signal_analog_sos | iirfilter_sos | generic |  |
-| [src/signal_analog_sos.f90](../src/signal_analog_sos.f90) | scifort_signal_analog_sos | iirfilter_zpk | generic |  |
-| [src/signal_analog_sos.f90](../src/signal_analog_sos.f90) | scifort_signal_analog_sos | sosfreqs | function | sos: :, :, w: : |
-| [src/signal_analog_sos.f90](../src/signal_analog_sos.f90) | scifort_signal_analog_sos | zpk2sos_analog | function | z: :, p: : |
 | [src/signal_band_coherence.f90](../src/signal_band_coherence.f90) | scifort_signal_band_coherence | band_multiple_coherence_matrix | function | bands: :, : |
 | [src/signal_band_coherence.f90](../src/signal_band_coherence.f90) | scifort_signal_band_coherence | band_multiple_coherence_tf_matrix | function | bands: :, : |
 | [src/signal_band_coherence.f90](../src/signal_band_coherence.f90) | scifort_signal_band_coherence | band_partial_coherence_matrix | function | bands: :, : |
@@ -871,9 +591,6 @@ Incomplete: true
 | [src/signal_band_coherence.f90](../src/signal_band_coherence.f90) | scifort_signal_band_coherence | multitaper_tf_band_multiple_coherence | generic |  |
 | [src/signal_band_coherence.f90](../src/signal_band_coherence.f90) | scifort_signal_band_coherence | multitaper_tf_band_partial_coherence | generic |  |
 | [src/signal_band_stop_obj.f90](../src/signal_band_stop_obj.f90) | scifort_signal_band_stop_obj | band_stop_obj | function | passb: 2, stopb: 2 |
-| [src/signal_bessel_design.f90](../src/signal_bessel_design.f90) | scifort_signal_bessel_design | bessel | generic |  |
-| [src/signal_bilinear.f90](../src/signal_bilinear.f90) | scifort_signal_bilinear | bilinear | generic |  |
-| [src/signal_bilinear.f90](../src/signal_bilinear.f90) | scifort_signal_bilinear | bilinear_zpk | generic |  |
 | [src/signal_canonical_block_selection.f90](../src/signal_canonical_block_selection.f90) | scifort_signal_canonical_block_selection | select_canonical_block_length | function |  |
 | [src/signal_canonical_block_selection.f90](../src/signal_canonical_block_selection.f90) | scifort_signal_canonical_block_selection | select_canonical_influence_block_length | function | group_a: :, group_b: :, conditioned_on: :, bands: :, : |
 | [src/signal_canonical_bootstrap.f90](../src/signal_canonical_bootstrap.f90) | scifort_signal_canonical_bootstrap | canonical_moving_block_bootstrap | function | group_a: :, group_b: :, conditioned_on: :, bands: :, : |
@@ -893,110 +610,23 @@ Incomplete: true
 | [src/signal_canonical_subspace_tracking.f90](../src/signal_canonical_subspace_tracking.f90) | scifort_signal_canonical_subspace_tracking | track_canonical_subspaces | generic |  |
 | [src/signal_canonical_tracking.f90](../src/signal_canonical_tracking.f90) | scifort_signal_canonical_tracking | track_canonical_modes | generic |  |
 | [src/signal_clti.f90](../src/signal_clti.f90) | scifort_signal_clti | clti | generic |  |
-| [src/signal_clti.f90](../src/signal_clti.f90) | scifort_signal_clti | clti_ss | generic |  |
-| [src/signal_clti.f90](../src/signal_clti.f90) | scifort_signal_clti | clti_tf | generic |  |
-| [src/signal_clti.f90](../src/signal_clti.f90) | scifort_signal_clti | clti_zpk | generic |  |
-| [src/signal_cont2discrete.f90](../src/signal_cont2discrete.f90) | scifort_signal_cont2discrete | cont2discrete | generic |  |
-| [src/signal_cont2discrete.f90](../src/signal_cont2discrete.f90) | scifort_signal_cont2discrete | cont2discrete_zpk | generic |  |
-| [src/signal_cont2discrete.f90](../src/signal_cont2discrete.f90) | scifort_signal_cont2discrete | matrix_exp_pade | subroutine | matrix: :, :, exp_matrix: :, : |
-| [src/signal_continuous_simulation.f90](../src/signal_continuous_simulation.f90) | scifort_signal_continuous_simulation | impulse | generic |  |
-| [src/signal_continuous_simulation.f90](../src/signal_continuous_simulation.f90) | scifort_signal_continuous_simulation | impulse_zpk | generic |  |
-| [src/signal_continuous_simulation.f90](../src/signal_continuous_simulation.f90) | scifort_signal_continuous_simulation | lsim | generic |  |
-| [src/signal_continuous_simulation.f90](../src/signal_continuous_simulation.f90) | scifort_signal_continuous_simulation | lsim_zpk | generic |  |
-| [src/signal_continuous_simulation.f90](../src/signal_continuous_simulation.f90) | scifort_signal_continuous_simulation | step | generic |  |
-| [src/signal_continuous_simulation.f90](../src/signal_continuous_simulation.f90) | scifort_signal_continuous_simulation | step_zpk | generic |  |
-| [src/signal_convolve.f90](../src/signal_convolve.f90) | scifort_signal_convolve | choose_conv_method | generic |  |
-| [src/signal_convolve.f90](../src/signal_convolve.f90) | scifort_signal_convolve | convolve | generic |  |
-| [src/signal_convolve.f90](../src/signal_convolve.f90) | scifort_signal_convolve | correlate | generic |  |
-| [src/signal_convolve.f90](../src/signal_convolve.f90) | scifort_signal_convolve | correlation_lags | function |  |
-| [src/signal_convolve2d.f90](../src/signal_convolve2d.f90) | scifort_signal_convolve2d | convolve2d | generic |  |
-| [src/signal_convolve2d.f90](../src/signal_convolve2d.f90) | scifort_signal_convolve2d | correlate2d | generic |  |
-| [src/signal_convolve_nd.f90](../src/signal_convolve_nd.f90) | scifort_signal_convolve_nd | convolution_shape_nd | function | n: :, m: :, axes: : |
-| [src/signal_convolve_nd.f90](../src/signal_convolve_nd.f90) | scifort_signal_convolve_nd | convolve_nd | generic |  |
-| [src/signal_convolve_nd.f90](../src/signal_convolve_nd.f90) | scifort_signal_convolve_nd | correlate_nd | generic |  |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | cwt_complex_wavelet | generic |  |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | cwt_morlet2 | generic |  |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | cwt_ricker | function | x: :, widths: : |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | cwt_wavelet | function | x: :, widths: : |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | find_peaks_cwt | function | x: :, widths: :, max_distances: : |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | find_peaks_cwt_complex | generic |  |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | find_peaks_cwt_magnitude | function | coefficients: :, :, widths: :, max_distances: : |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | morlet2_wavelet | function |  |
-| [src/signal_cwt_peaks.f90](../src/signal_cwt_peaks.f90) | scifort_signal_cwt_peaks | ricker_wavelet | function |  |
-| [src/signal_czt.f90](../src/signal_czt.f90) | scifort_signal_czt | czt | generic |  |
-| [src/signal_czt.f90](../src/signal_czt.f90) | scifort_signal_czt | czt_points | function |  |
-| [src/signal_czt.f90](../src/signal_czt.f90) | scifort_signal_czt | zoom_fft | generic |  |
-| [src/signal_czt_nd.f90](../src/signal_czt_nd.f90) | scifort_signal_czt_nd | czt_into | generic |  |
-| [src/signal_czt_nd.f90](../src/signal_czt_nd.f90) | scifort_signal_czt_nd | czt_plan_into | generic |  |
-| [src/signal_czt_nd.f90](../src/signal_czt_nd.f90) | scifort_signal_czt_nd | zoom_fft_into | generic |  |
-| [src/signal_czt_nd.f90](../src/signal_czt_nd.f90) | scifort_signal_czt_nd | zoom_fft_plan_into | generic |  |
 | [src/signal_deconvolve.f90](../src/signal_deconvolve.f90) | scifort_signal_deconvolve | deconvolve | generic |  |
 | [src/signal_denoise.f90](../src/signal_denoise.f90) | scifort_signal_denoise | medfilt | generic |  |
 | [src/signal_denoise.f90](../src/signal_denoise.f90) | scifort_signal_denoise | medfilt2d | generic |  |
 | [src/signal_denoise.f90](../src/signal_denoise.f90) | scifort_signal_denoise | wiener | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | butter | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | cheby1 | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | firwin | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | freqz | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | freqz_zpk | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | group_delay | generic |  |
 | [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | group_delay_sos | generic |  |
 | [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | group_delay_zpk | generic |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | kaiser_atten | function |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | kaiser_beta | function |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | kaiserord | function |  |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | sos2tf | function | sos: :, : |
-| [src/signal_design.f90](../src/signal_design.f90) | scifort_signal_design | sosfreqz | generic |  |
-| [src/signal_detrend.f90](../src/signal_detrend.f90) | scifort_signal_detrend | detrend | generic |  |
-| [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dimpulse | generic |  |
 | [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dimpulse_sos | generic |  |
-| [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dimpulse_zpk | generic |  |
-| [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dlsim | generic |  |
 | [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dlsim_sos | generic |  |
 | [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dlsim_sos_bank | generic |  |
-| [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dlsim_zpk | generic |  |
-| [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dstep | generic |  |
 | [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dstep_sos | generic |  |
-| [src/signal_discrete_simulation.f90](../src/signal_discrete_simulation.f90) | scifort_signal_discrete_simulation | dstep_zpk | generic |  |
 | [src/signal_dlti.f90](../src/signal_dlti.f90) | scifort_signal_dlti | dlti | generic |  |
-| [src/signal_dlti.f90](../src/signal_dlti.f90) | scifort_signal_dlti | dlti_ss | generic |  |
-| [src/signal_dlti.f90](../src/signal_dlti.f90) | scifort_signal_dlti | dlti_tf | generic |  |
-| [src/signal_dlti.f90](../src/signal_dlti.f90) | scifort_signal_dlti | dlti_zpk | generic |  |
-| [src/signal_ellipap.f90](../src/signal_ellipap.f90) | scifort_signal_ellipap | ellipap | function |  |
-| [src/signal_elliptic.f90](../src/signal_elliptic.f90) | scifort_signal_elliptic | elliptic_analog_zpk | function | cutoff: : |
-| [src/signal_elliptic.f90](../src/signal_elliptic.f90) | scifort_signal_elliptic | elliptic_k | function |  |
-| [src/signal_elliptic.f90](../src/signal_elliptic.f90) | scifort_signal_elliptic | elliptic_k_complement | function |  |
 | [src/signal_envelope.f90](../src/signal_envelope.f90) | scifort_signal_envelope | envelope | generic |  |
 | [src/signal_envelope.f90](../src/signal_envelope.f90) | scifort_signal_envelope | envelope_into | generic |  |
-| [src/signal_fftconvolve.f90](../src/signal_fftconvolve.f90) | scifort_signal_fftconvolve | fftconvolve | generic |  |
-| [src/signal_fftconvolve.f90](../src/signal_fftconvolve.f90) | scifort_signal_fftconvolve | fftconvolve_flat | subroutine | a: :, b: :, n: :, m: :, out_dims: :, result: :, axes: : |
-| [src/signal_fftconvolve.f90](../src/signal_fftconvolve.f90) | scifort_signal_fftconvolve | fftconvolve_nd | generic |  |
-| [src/signal_fftconvolve.f90](../src/signal_fftconvolve.f90) | scifort_signal_fftconvolve | oaconvolve | generic |  |
-| [src/signal_fftconvolve.f90](../src/signal_fftconvolve.f90) | scifort_signal_fftconvolve | oaconvolve_nd | generic |  |
-| [src/signal_filtfilt.f90](../src/signal_filtfilt.f90) | scifort_signal_filtfilt | filtfilt | generic |  |
-| [src/signal_filtfilt.f90](../src/signal_filtfilt.f90) | scifort_signal_filtfilt | sosfiltfilt | generic |  |
-| [src/signal_filtfilt.f90](../src/signal_filtfilt.f90) | scifort_signal_filtfilt | valid_sos_gust_complex | function | sos: :, : |
-| [src/signal_filtfilt.f90](../src/signal_filtfilt.f90) | scifort_signal_filtfilt | valid_sos_gust_real | function | sos: :, : |
-| [src/signal_filtfilt_gust.f90](../src/signal_filtfilt_gust.f90) | scifort_signal_filtfilt_gust | filtfilt_gust | generic |  |
-| [src/signal_filtfilt_gust.f90](../src/signal_filtfilt_gust.f90) | scifort_signal_filtfilt_gust | sosfiltfilt_gust | generic |  |
-| [src/signal_filtfilt_nd.f90](../src/signal_filtfilt_nd.f90) | scifort_signal_filtfilt_nd | filtfilt_nd | generic |  |
-| [src/signal_filtfilt_nd.f90](../src/signal_filtfilt_nd.f90) | scifort_signal_filtfilt_nd | sosfiltfilt_nd | generic |  |
-| [src/signal_fir2d.f90](../src/signal_fir2d.f90) | scifort_signal_fir2d | firwin_2d | generic |  |
 | [src/signal_fir_advanced.f90](../src/signal_fir_advanced.f90) | scifort_signal_fir_advanced | firls | function | bands: :, desired: :, weight: : |
 | [src/signal_fir_advanced.f90](../src/signal_fir_advanced.f90) | scifort_signal_fir_advanced | firwin2 | function | freq: :, gain: :, window_coefficients: :, window_values: : |
 | [src/signal_fir_advanced.f90](../src/signal_fir_advanced.f90) | scifort_signal_fir_advanced | minimum_phase | function | h: : |
 | [src/signal_fixed_taper_spectrogram.f90](../src/signal_fixed_taper_spectrogram.f90) | scifort_signal_fixed_taper_spectrogram | fixed_taper_spectral_matrix_spectrogram | generic |  |
-| [src/signal_fourier_resample.f90](../src/signal_fourier_resample.f90) | scifort_signal_fourier_resample | evaluate_complex_frequency_window | subroutine | weights: : |
-| [src/signal_fourier_resample.f90](../src/signal_fourier_resample.f90) | scifort_signal_fourier_resample | evaluate_real_frequency_window | subroutine | weights: : |
-| [src/signal_fourier_resample.f90](../src/signal_fourier_resample.f90) | scifort_signal_fourier_resample | resample | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2bp | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2bp_zpk | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2bs | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2bs_zpk | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2hp | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2hp_zpk | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2lp | generic |  |
-| [src/signal_frequency_transforms.f90](../src/signal_frequency_transforms.f90) | scifort_signal_frequency_transforms | lp2lp_zpk | generic |  |
 | [src/signal_group_coherence.f90](../src/signal_group_coherence.f90) | scifort_signal_group_coherence | band_group_coherence_matrix | function | bands: :, :, group_a: :, group_b: :, conditioned_on: : |
 | [src/signal_group_coherence.f90](../src/signal_group_coherence.f90) | scifort_signal_group_coherence | band_group_coherence_tf_matrix | function | bands: :, :, group_a: :, group_b: :, conditioned_on: : |
 | [src/signal_group_coherence.f90](../src/signal_group_coherence.f90) | scifort_signal_group_coherence | group_coherence_matrix | function | group_a: :, group_b: :, conditioned_on: : |
@@ -1005,22 +635,6 @@ Incomplete: true
 | [src/signal_group_coherence.f90](../src/signal_group_coherence.f90) | scifort_signal_group_coherence | multitaper_group_coherence | generic |  |
 | [src/signal_group_coherence.f90](../src/signal_group_coherence.f90) | scifort_signal_group_coherence | multitaper_tf_band_group_coherence | generic |  |
 | [src/signal_group_coherence.f90](../src/signal_group_coherence.f90) | scifort_signal_group_coherence | multitaper_tf_group_coherence | generic |  |
-| [src/signal_hilbert.f90](../src/signal_hilbert.f90) | scifort_signal_hilbert | hilbert | function | x: : |
-| [src/signal_hilbert.f90](../src/signal_hilbert.f90) | scifort_signal_hilbert | hilbert2 | generic |  |
-| [src/signal_hilbert_nd.f90](../src/signal_hilbert_nd.f90) | scifort_signal_hilbert_nd | hilbert2_into | subroutine | x: .., y: .., axes: :, n: : |
-| [src/signal_hilbert_nd.f90](../src/signal_hilbert_nd.f90) | scifort_signal_hilbert_nd | hilbert_into | subroutine | x: .., y: .. |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | buttord | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | cheb1ord | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | cheb2ord | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | cheby2 | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | ellip | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | ellipord | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | gammatone | function |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | iircomb | function |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | iirdesign | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | iirfilter | generic |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | iirnotch | function |  |
-| [src/signal_iir_extra.f90](../src/signal_iir_extra.f90) | scifort_signal_iir_extra | iirpeak | function |  |
 | [src/signal_irregular.f90](../src/signal_irregular.f90) | scifort_signal_irregular | lombscargle | function | x: :, y: :, freqs: :, weights: : |
 | [src/signal_irregular.f90](../src/signal_irregular.f90) | scifort_signal_irregular | lombscargle_amplitude | function | x: :, y: :, freqs: :, weights: : |
 | [src/signal_irregular.f90](../src/signal_irregular.f90) | scifort_signal_irregular | lombscargle_harmonic_fit | function | x: :, y: :, freqs: :, weights: : |
@@ -1035,38 +649,10 @@ Incomplete: true
 | [src/signal_irregular_nd.f90](../src/signal_irregular_nd.f90) | scifort_signal_irregular_nd | lombscargle_into | subroutine | x: :, y: .., freqs: :, result: .., weights: :, weights_nd: .. |
 | [src/signal_irregular_nd.f90](../src/signal_irregular_nd.f90) | scifort_signal_irregular_nd | lombscargle_plan_amplitude_into | subroutine | y: .., result: .. |
 | [src/signal_irregular_nd.f90](../src/signal_irregular_nd.f90) | scifort_signal_irregular_nd | lombscargle_plan_into | subroutine | y: .., result: .. |
-| [src/signal_istft.f90](../src/signal_istft.f90) | scifort_signal_istft | check_cola | generic |  |
-| [src/signal_istft.f90](../src/signal_istft.f90) | scifort_signal_istft | check_nola | generic |  |
-| [src/signal_istft.f90](../src/signal_istft.f90) | scifort_signal_istft | istft | generic |  |
-| [src/signal_istft_nd.f90](../src/signal_istft_nd.f90) | scifort_signal_istft_nd | istft_into | generic |  |
-| [src/signal_istft_stream.f90](../src/signal_istft_stream.f90) | scifort_signal_istft_stream | istft_stream_finish | generic |  |
-| [src/signal_istft_stream.f90](../src/signal_istft_stream.f90) | scifort_signal_istft_stream | istft_stream_init | subroutine | window_values: : |
-| [src/signal_istft_stream.f90](../src/signal_istft_stream.f90) | scifort_signal_istft_stream | istft_stream_push | generic |  |
-| [src/signal_lfilter.f90](../src/signal_lfilter.f90) | scifort_signal_lfilter | lfilter | generic |  |
-| [src/signal_lfilter.f90](../src/signal_lfilter.f90) | scifort_signal_lfilter | lfilter_nd | generic |  |
-| [src/signal_lfilter.f90](../src/signal_lfilter.f90) | scifort_signal_lfilter | lfilter_zi | generic |  |
-| [src/signal_lfilter.f90](../src/signal_lfilter.f90) | scifort_signal_lfilter | lfiltic | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | bode | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | bode_mimo | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | bode_zpk | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | dbode | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | dbode_mimo | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | dbode_zpk | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | dfreqresp | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | dfreqresp_mimo | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | dfreqresp_zpk | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | freqresp | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | freqresp_mimo | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | freqresp_zpk | generic |  |
-| [src/signal_lti_frequency.f90](../src/signal_lti_frequency.f90) | scifort_signal_lti_frequency | prepare_mimo_frequency | generic |  |
 | [src/signal_multiple_coherence.f90](../src/signal_multiple_coherence.f90) | scifort_signal_multiple_coherence | multiple_coherence_matrix | function |  |
 | [src/signal_multiple_coherence.f90](../src/signal_multiple_coherence.f90) | scifort_signal_multiple_coherence | multiple_coherence_tf_matrix | function |  |
 | [src/signal_multiple_coherence.f90](../src/signal_multiple_coherence.f90) | scifort_signal_multiple_coherence | multitaper_multiple_coherence | generic |  |
 | [src/signal_multiple_coherence.f90](../src/signal_multiple_coherence.f90) | scifort_signal_multiple_coherence | multitaper_tf_multiple_coherence | generic |  |
-| [src/signal_multirate_nd_into.f90](../src/signal_multirate_nd_into.f90) | scifort_signal_multirate_nd_into | decimate_into | generic |  |
-| [src/signal_multirate_nd_into.f90](../src/signal_multirate_nd_into.f90) | scifort_signal_multirate_nd_into | resample_into | generic |  |
-| [src/signal_multirate_nd_into.f90](../src/signal_multirate_nd_into.f90) | scifort_signal_multirate_nd_into | resample_poly_into | generic |  |
-| [src/signal_multirate_nd_into.f90](../src/signal_multirate_nd_into.f90) | scifort_signal_multirate_nd_into | upfirdn_into | generic |  |
 | [src/signal_multitaper.f90](../src/signal_multitaper.f90) | scifort_signal_multitaper | multitaper_coherence | generic |  |
 | [src/signal_multitaper.f90](../src/signal_multitaper.f90) | scifort_signal_multitaper | multitaper_cross_spectrogram | generic |  |
 | [src/signal_multitaper.f90](../src/signal_multitaper.f90) | scifort_signal_multitaper | multitaper_csd | generic |  |
@@ -1085,145 +671,10 @@ Incomplete: true
 | [src/signal_partial_coherence.f90](../src/signal_partial_coherence.f90) | scifort_signal_partial_coherence | multitaper_tf_partial_coherence | generic |  |
 | [src/signal_partial_coherence.f90](../src/signal_partial_coherence.f90) | scifort_signal_partial_coherence | partial_coherence_matrix | function |  |
 | [src/signal_partial_coherence.f90](../src/signal_partial_coherence.f90) | scifort_signal_partial_coherence | partial_coherence_tf_matrix | function |  |
-| [src/signal_partial_fraction.f90](../src/signal_partial_fraction.f90) | scifort_signal_partial_fraction | invres | generic |  |
-| [src/signal_partial_fraction.f90](../src/signal_partial_fraction.f90) | scifort_signal_partial_fraction | invresz | generic |  |
-| [src/signal_partial_fraction.f90](../src/signal_partial_fraction.f90) | scifort_signal_partial_fraction | residue | generic |  |
-| [src/signal_partial_fraction.f90](../src/signal_partial_fraction.f90) | scifort_signal_partial_fraction | residuez | generic |  |
 | [src/signal_peak_excursion.f90](../src/signal_peak_excursion.f90) | scifort_signal_peak_excursion | peak_detect | subroutine | x: :, imx: :, mx: :, imn: :, mn: : |
-| [src/signal_peaks.f90](../src/signal_peaks.f90) | scifort_signal_peaks | find_peaks | function | x: :, height_min_samples: :, height_max_samples: :, threshold_min_samples: :, threshold_max_samples: :, prominence_min_samples: :, prominence_max_samples: :, width_min_samples: :, width_max_samples: :, plateau_size_min_samples: :, plateau_size_max_samples: : |
-| [src/signal_peaks.f90](../src/signal_peaks.f90) | scifort_signal_peaks | peak_prominences | subroutine | x: :, peaks: :, prominences: :, left_bases: :, right_bases: : |
-| [src/signal_peaks.f90](../src/signal_peaks.f90) | scifort_signal_peaks | peak_widths | subroutine | x: :, peaks: :, widths: :, width_heights: :, left_ips: :, right_ips: :, prominences: :, left_bases: :, right_bases: : |
-| [src/signal_periodic.f90](../src/signal_periodic.f90) | scifort_signal_periodic | sawtooth | generic |  |
-| [src/signal_periodic.f90](../src/signal_periodic.f90) | scifort_signal_periodic | square | generic |  |
-| [src/signal_periodic.f90](../src/signal_periodic.f90) | scifort_signal_periodic | unit_impulse | generic |  |
-| [src/signal_place_poles.f90](../src/signal_place_poles.f90) | scifort_signal_place_poles | place_poles | generic |  |
-| [src/signal_place_poles_mimo.f90](../src/signal_place_poles_mimo.f90) | scifort_signal_place_poles_mimo | place_poles_mimo_nullspace | subroutine | a: :, :, b: :, :, poles: :, gain: :, : |
-| [src/signal_relative_extrema.f90](../src/signal_relative_extrema.f90) | scifort_signal_relative_extrema | argrelextrema | function | x: : |
-| [src/signal_relative_extrema.f90](../src/signal_relative_extrema.f90) | scifort_signal_relative_extrema | argrelextrema_mask_into | subroutine | x: .., mask: .. |
-| [src/signal_relative_extrema.f90](../src/signal_relative_extrema.f90) | scifort_signal_relative_extrema | argrelmax | function | x: : |
-| [src/signal_relative_extrema.f90](../src/signal_relative_extrema.f90) | scifort_signal_relative_extrema | argrelmax_mask_into | subroutine | x: .., mask: .. |
-| [src/signal_relative_extrema.f90](../src/signal_relative_extrema.f90) | scifort_signal_relative_extrema | argrelmin | function | x: : |
-| [src/signal_relative_extrema.f90](../src/signal_relative_extrema.f90) | scifort_signal_relative_extrema | argrelmin_mask_into | subroutine | x: .., mask: .. |
-| [src/signal_remez.f90](../src/signal_remez.f90) | scifort_signal_remez | remez | function | bands: :, desired: :, weight: : |
-| [src/signal_resample.f90](../src/signal_resample.f90) | scifort_signal_resample | decimate | generic |  |
-| [src/signal_resample.f90](../src/signal_resample.f90) | scifort_signal_resample | resample_poly | generic |  |
-| [src/signal_resample.f90](../src/signal_resample.f90) | scifort_signal_resample | upfirdn | generic |  |
-| [src/signal_savgol.f90](../src/signal_savgol.f90) | scifort_signal_savgol | savgol_coeffs | function |  |
-| [src/signal_savgol.f90](../src/signal_savgol.f90) | scifort_signal_savgol | savgol_filter | generic |  |
-| [src/signal_savgol.f90](../src/signal_savgol.f90) | scifort_signal_savgol | savgol_filter_nd | generic |  |
-| [src/signal_savgol.f90](../src/signal_savgol.f90) | scifort_signal_savgol | savgol_irregular | generic |  |
 | [src/signal_sequences.f90](../src/signal_sequences.f90) | scifort_signal_sequences | max_len_seq | function | state: :, taps: : |
-| [src/signal_sos.f90](../src/signal_sos.f90) | scifort_signal_sos | sosfilt | generic |  |
-| [src/signal_sos.f90](../src/signal_sos.f90) | scifort_signal_sos | sosfilt_nd | generic |  |
-| [src/signal_sos.f90](../src/signal_sos.f90) | scifort_signal_sos | sosfilt_zi | generic |  |
-| [src/signal_spatial.f90](../src/signal_spatial.f90) | scifort_signal_spatial | order_filter | generic |  |
-| [src/signal_spatial.f90](../src/signal_spatial.f90) | scifort_signal_spatial | sepfir2d | generic |  |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | array_median | function | values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | coherence | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | csd | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | fill_stft_edges | generic |  |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | forward_fft | subroutine | values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | forward_fft_planned | subroutine | values: : |
 | [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | gauss_spline | function |  |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | median_bias | function |  |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | periodogram | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | spectral_setup | subroutine | w: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | spectral_unwrap_phase | subroutine | phase: :, : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | spectrogram | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | stft | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | stft_edge_mode_valid | function |  |
-| [src/signal_spectral.f90](../src/signal_spectral.f90) | scifort_signal_spectral | welch | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | coherence_complex | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | coherence_complex_real | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | coherence_real_complex | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | csd_complex | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | csd_complex_real | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | csd_real_complex | function | x: :, y: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | periodogram_complex | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | spectrogram_complex | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | stft_complex | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_complex.f90](../src/signal_spectral_complex.f90) | scifort_signal_spectral_complex | welch_complex | function | x: :, window_coefficients: :, window_values: : |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | coherence_into | generic |  |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | csd_into | generic |  |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | flatten_complex | subroutine | x: .., flat: : |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | flatten_real | subroutine | x: .., flat: : |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | periodogram_into | generic |  |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | scatter_complex | subroutine | y: .., flat: : |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | scatter_real | subroutine | y: .., flat: : |
-| [src/signal_spectral_nd.f90](../src/signal_spectral_nd.f90) | scifort_signal_spectral_nd | welch_into | generic |  |
-| [src/signal_spline.f90](../src/signal_spline.f90) | scifort_signal_spline | cspline1d | generic |  |
-| [src/signal_spline.f90](../src/signal_spline.f90) | scifort_signal_spline | cspline1d_eval | generic |  |
-| [src/signal_spline.f90](../src/signal_spline.f90) | scifort_signal_spline | qspline1d | generic |  |
-| [src/signal_spline.f90](../src/signal_spline.f90) | scifort_signal_spline | qspline1d_eval | generic |  |
-| [src/signal_spline2d.f90](../src/signal_spline2d.f90) | scifort_signal_spline2d | cspline2d | generic |  |
-| [src/signal_spline2d.f90](../src/signal_spline2d.f90) | scifort_signal_spline2d | qspline2d | generic |  |
-| [src/signal_spline2d.f90](../src/signal_spline2d.f90) | scifort_signal_spline2d | spline_filter | generic |  |
-| [src/signal_spline2d.f90](../src/signal_spline2d.f90) | scifort_signal_spline2d | symmetric_iir1 | function | signal: : |
-| [src/signal_spline2d.f90](../src/signal_spline2d.f90) | scifort_signal_spline2d | symmetric_iir2 | function | signal: : |
-| [src/signal_spline2d_eval.f90](../src/signal_spline2d_eval.f90) | scifort_signal_spline2d_eval | cspline2d_eval | generic |  |
-| [src/signal_spline2d_eval.f90](../src/signal_spline2d_eval.f90) | scifort_signal_spline2d_eval | cspline2d_grid | generic |  |
-| [src/signal_spline2d_eval.f90](../src/signal_spline2d_eval.f90) | scifort_signal_spline2d_eval | qspline2d_eval | generic |  |
-| [src/signal_spline2d_eval.f90](../src/signal_spline2d_eval.f90) | scifort_signal_spline2d_eval | qspline2d_grid | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | affine_transform_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | cspline_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_affine_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_affine_with_gradient_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_affine_with_hessian_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_displacement_grid_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_displacement_grid_with_gradient_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_displacement_grid_with_hessian_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_displacement_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_displacement_with_gradient_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_displacement_with_hessian_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_geometric_batch_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_geometric_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_grid_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_grid_with_gradient_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_grid_with_hessian_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_tensor_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_with_gradient_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | evaluate_spline_plan_with_hessian_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | geometric_transform_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | map_coordinates_grid_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | map_coordinates_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | prepare_spline_plan_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | qspline_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | rotate_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | rotate_shape_nd | function | input_shape: :, axes: : |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | shift_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | spline_filter1d | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | spline_filter_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | zoom_nd | generic |  |
-| [src/signal_spline_nd.f90](../src/signal_spline_nd.f90) | scifort_signal_spline_nd | zoom_shape_nd | generic |  |
-| [src/signal_state_space.f90](../src/signal_state_space.f90) | scifort_signal_state_space | ss2tf | generic |  |
-| [src/signal_state_space.f90](../src/signal_state_space.f90) | scifort_signal_state_space | ss2zpk | generic |  |
-| [src/signal_state_space.f90](../src/signal_state_space.f90) | scifort_signal_state_space | tf2ss | generic |  |
-| [src/signal_state_space.f90](../src/signal_state_space.f90) | scifort_signal_state_space | zpk2ss | generic |  |
 | [src/signal_stft_dual.f90](../src/signal_stft_dual.f90) | scifort_signal_stft_dual | closest_stft_dual_window | generic |  |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | spectrogram_stream_finish | subroutine | power: :, :, times: : |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | spectrogram_stream_init | subroutine | window_values: : |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | spectrogram_stream_push | generic |  |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | stft_stream_finish | subroutine | values: :, :, times: : |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | stft_stream_frequencies | subroutine | frequencies: : |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | stft_stream_init | subroutine | window_values: : |
-| [src/signal_stft_stream.f90](../src/signal_stft_stream.f90) | scifort_signal_stft_stream | stft_stream_push | generic |  |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | istft_stream_multi_finish | generic |  |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | istft_stream_multi_init | subroutine | window_values: : |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | istft_stream_multi_push | generic |  |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | spectrogram_stream_multi_finish | subroutine | power: :, :, :, times: : |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | spectrogram_stream_multi_init | subroutine | window_values: : |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | spectrogram_stream_multi_push | generic |  |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | stft_stream_multi_finish | subroutine | values: :, :, :, times: : |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | stft_stream_multi_frequencies | subroutine | frequencies: : |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | stft_stream_multi_init | subroutine | window_values: : |
-| [src/signal_stream_multi.f90](../src/signal_stream_multi.f90) | scifort_signal_stream_multi | stft_stream_multi_push | generic |  |
-| [src/signal_symiir.f90](../src/signal_symiir.f90) | scifort_signal_symiir | symiirorder1 | generic |  |
-| [src/signal_symiir.f90](../src/signal_symiir.f90) | scifort_signal_symiir | symiirorder2 | generic |  |
-| [src/signal_tf_normalize.f90](../src/signal_tf_normalize.f90) | scifort_signal_tf_normalize | normalize | generic |  |
-| [src/signal_timefreq_nd.f90](../src/signal_timefreq_nd.f90) | scifort_signal_timefreq_nd | spectrogram_into | generic |  |
-| [src/signal_timefreq_nd.f90](../src/signal_timefreq_nd.f90) | scifort_signal_timefreq_nd | stft_into | generic |  |
-| [src/signal_unique_roots.f90](../src/signal_unique_roots.f90) | scifort_signal_unique_roots | unique_roots | generic |  |
 | [src/signal_var1_taper_spectrum.f90](../src/signal_var1_taper_spectrum.f90) | scifort_signal_var1_taper_spectrum | var1_expected_taper_spectrum | function | a: :, :, innovation_covariance: :, :, taper: :, frequencies: : |
 | [src/signal_varp_canonical_target.f90](../src/signal_varp_canonical_target.f90) | scifort_signal_varp_canonical_target | varp_expected_band_canonical_coherence | function | a: :, :, :, innovation_covariance: :, :, taper: :, bands: :, :, group_a: :, group_b: :, conditioned_on: : |
 | [src/signal_varp_canonical_target.f90](../src/signal_varp_canonical_target.f90) | scifort_signal_varp_canonical_target | varp_expected_canonical_coherence | function | a: :, :, :, innovation_covariance: :, :, taper: :, frequencies: :, group_a: :, group_b: :, conditioned_on: : |
@@ -1233,424 +684,6 @@ Incomplete: true
 | [src/signal_varp_multitaper_target.f90](../src/signal_varp_multitaper_target.f90) | scifort_signal_varp_multitaper_target | varp_expected_multitaper_spectrum | function | a: :, :, :, innovation_covariance: :, :, tapers: :, :, frequencies: :, taper_weights: : |
 | [src/signal_varp_taper_spectrum.f90](../src/signal_varp_taper_spectrum.f90) | scifort_signal_varp_taper_spectrum | varp_expected_band_taper_spectrum | function | a: :, :, :, innovation_covariance: :, :, taper: :, bands: :, : |
 | [src/signal_varp_taper_spectrum.f90](../src/signal_varp_taper_spectrum.f90) | scifort_signal_varp_taper_spectrum | varp_expected_taper_spectrum | function | a: :, :, :, innovation_covariance: :, :, taper: :, frequencies: : |
-| [src/signal_waveforms.f90](../src/signal_waveforms.f90) | scifort_signal_waveforms | chirp | function | t: : |
-| [src/signal_waveforms.f90](../src/signal_waveforms.f90) | scifort_signal_waveforms | chirp_complex | function | t: : |
-| [src/signal_waveforms.f90](../src/signal_waveforms.f90) | scifort_signal_waveforms | gausspulse | function | t: :, quadrature: :, envelope: : |
-| [src/signal_waveforms.f90](../src/signal_waveforms.f90) | scifort_signal_waveforms | gausspulse_cutoff | function |  |
-| [src/signal_waveforms.f90](../src/signal_waveforms.f90) | scifort_signal_waveforms | sweep_poly | function | t: :, poly: : |
-| [src/signal_whittaker.f90](../src/signal_whittaker.f90) | scifort_signal_whittaker | whittaker_henderson | function | signal: :, weights: : |
-| [src/signal_zpk_conversion.f90](../src/signal_zpk_conversion.f90) | scifort_signal_zpk_conversion | sos2zpk | generic |  |
-| [src/signal_zpk_conversion.f90](../src/signal_zpk_conversion.f90) | scifort_signal_zpk_conversion | tf2sos | generic |  |
-| [src/signal_zpk_conversion.f90](../src/signal_zpk_conversion.f90) | scifort_signal_zpk_conversion | tf2zpk | generic |  |
-| [src/signal_zpk_conversion.f90](../src/signal_zpk_conversion.f90) | scifort_signal_zpk_conversion | zpk2sos | generic |  |
-| [src/signal_zpk_conversion.f90](../src/signal_zpk_conversion.f90) | scifort_signal_zpk_conversion | zpk2tf | generic |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | bsr_from_dense | function | dense: :, : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | bsr_matvec | function | x: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | bsr_to_csr | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | bsr_to_dense | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csc_from_coo | function | rows: :, columns: :, values: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csc_from_dense | function | dense: :, : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csc_matvec | function | x: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csc_to_csr | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csc_to_dense | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csc_transpose | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_add | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_assign | generic |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_assign_coo | subroutine | rows: :, columns: :, values: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_block | generic |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_block_diag | function | blocks: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_bmat | function | blocks: :, :, row_sizes: :, col_sizes: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_delete_columns | subroutine | columns: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_delete_entries | subroutine | rows: :, columns: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_delete_rows | subroutine | rows: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_diagonal | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_diags | function | offsets: :, diag_ptr: :, values: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_elementwise_multiply | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_eliminate_zeros | subroutine |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_eye | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_from_coo | function | rows: :, columns: :, values: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_from_dense | function | dense: :, : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_get | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_hstack | function | blocks: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_kron | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_kronsum | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_matmul | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_matvec | function | x: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_reshape | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_scale | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_select | function | rows: :, columns: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_set | subroutine |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_setdiag | subroutine | values: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_slice | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_to_bsr | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_to_coo | subroutine | rows: :, columns: :, values: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_to_csc | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_to_dense | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_to_dia | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_transpose | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_tril | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_triu | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | csr_vstack | function | blocks: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | dia_from_data | function | offsets: :, data: :, : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | dia_from_dense | function | dense: :, : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | dia_matvec | function | x: : |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | dia_to_csr | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | dia_to_dense | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | valid_bsr | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | valid_csc | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | valid_csr | function |  |
-| [src/sparse.f90](../src/sparse.f90) | scifort_sparse | valid_dia | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_from_coo | function | rows: :, columns: :, values: : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_from_dense | function | dense: :, : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_hermitian | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_matvec | function | x: : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_to_csr | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_to_dense | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csc_complex_transpose | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_conjugate | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_from_coo | function | rows: :, columns: :, values: : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_from_coo_nd | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_from_dense | function | dense: :, : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_from_real | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_hermitian | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_matmat | function | x: :, : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_matvec | function | x: : |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_to_coo_nd | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_to_csc | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_to_dense | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | csr_complex_transpose | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | valid_csc_complex | function |  |
-| [src/sparse_complex.f90](../src/sparse_complex.f90) | scifort_sparse_complex | valid_csr_complex | function |  |
-| [src/sparse_complex_ilu.f90](../src/sparse_complex_ilu.f90) | scifort_sparse_complex_ilu | ilu0_complex | subroutine |  |
-| [src/sparse_complex_ilu.f90](../src/sparse_complex_ilu.f90) | scifort_sparse_complex_ilu | ilu0_complex_apply | subroutine | b: :, x: : |
-| [src/sparse_complex_ilu.f90](../src/sparse_complex_ilu.f90) | scifort_sparse_complex_ilu | ilu0_complex_solve | subroutine | b: :, x: : |
-| [src/sparse_complex_ilu.f90](../src/sparse_complex_ilu.f90) | scifort_sparse_complex_ilu | valid_ilu0_complex | function |  |
-| [src/sparse_constructors.f90](../src/sparse_constructors.f90) | scifort_sparse_constructors | csr_diags_array | function | diagonals: :, offsets: : |
-| [src/sparse_constructors.f90](../src/sparse_constructors.f90) | scifort_sparse_constructors | csr_rand | function |  |
-| [src/sparse_constructors.f90](../src/sparse_constructors.f90) | scifort_sparse_constructors | csr_random | function | data_values: : |
-| [src/sparse_constructors.f90](../src/sparse_constructors.f90) | scifort_sparse_constructors | csr_random_array | generic |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_eliminate_zeros | subroutine |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_find | subroutine | rows: :, columns: :, values: : |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_from_csc | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_from_csr | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_from_dense | function | dense: :, : |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_from_triplets | function | rows: :, columns: :, values: : |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_get | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_matvec | function | x: : |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_sum_duplicates | subroutine |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_to_csc | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_to_csr | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_to_dense | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | coo_transpose | function |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | csc_find | subroutine | rows: :, columns: :, values: : |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | csr_find | subroutine | rows: :, columns: :, values: : |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | sparse_find | generic |  |
-| [src/sparse_coo.f90](../src/sparse_coo.f90) | scifort_sparse_coo | valid_coo | function |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_eliminate_zeros | subroutine |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_from_coo | function |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_from_dense | function | dense: .. |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_from_dense_flat | function | dims: :, flat: : |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_from_triplets | function | dims: :, coordinates: :, :, values: : |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_get | function | indices: : |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_is_canonical | function |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_reshape | function | new_shape: : |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_sum_duplicates | subroutine |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_to_coo | function |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_to_dense | subroutine | dense: .. |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_to_dense_flat | function |  |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | coo_nd_transpose | function | axes: : |
-| [src/sparse_coo_nd.f90](../src/sparse_coo_nd.f90) | scifort_sparse_coo_nd | valid_coo_nd | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_and | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_compare_scalar | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_count_true | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_difference | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_filter | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_from_coo | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_from_points | function | dims: :, points: :, : |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_get | function | point: : |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_not | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_or | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_to_coo | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | coo_nd_bool_xor | function |  |
-| [src/sparse_coo_nd_bool.f90](../src/sparse_coo_nd_bool.f90) | scifort_sparse_coo_nd_bool | valid_coo_nd_bool_mask | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_all | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_all_axis | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_and_broadcast | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_any | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_any_axis | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_broadcast_to | function | target_shape: : |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_count_axis | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_count_get | function | point: : |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_difference_broadcast | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_or_broadcast | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | coo_nd_bool_xor_broadcast | function |  |
-| [src/sparse_coo_nd_bool_reduce.f90](../src/sparse_coo_nd_bool_reduce.f90) | scifort_sparse_coo_nd_bool_reduce | valid_coo_nd_bool_count_array | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_conjugate | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_eliminate_zeros | subroutine |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_from_dense | function | dense: .. |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_from_dense_flat | function | dims: :, flat: : |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_from_real | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_from_triplets | function | dims: :, coordinates: :, :, values: : |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_get | function | indices: : |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_hermitian | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_is_canonical | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_reshape | function | new_shape: : |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_sum_duplicates | subroutine |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_to_dense | subroutine | dense: .. |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_to_dense_flat | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_to_real | function |  |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | coo_nd_complex_transpose | function | axes: : |
-| [src/sparse_coo_nd_complex.f90](../src/sparse_coo_nd_complex.f90) | scifort_sparse_coo_nd_complex | valid_coo_nd_complex | function |  |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_add | function |  |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_broadcast_to | function | new_shape: : |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_multiply | function |  |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_sum_all | function |  |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_sum_axes | function | axes: : |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_sum_axis | function |  |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_tensordot | function | axes_a: :, axes_b: : |
-| [src/sparse_coo_nd_complex_ops.f90](../src/sparse_coo_nd_complex_ops.f90) | scifort_sparse_coo_nd_complex_ops | coo_nd_complex_vdot | function |  |
-| [src/sparse_coo_nd_edit.f90](../src/sparse_coo_nd_edit.f90) | scifort_sparse_coo_nd_edit | coo_nd_mask_assign | subroutine | mask: : |
-| [src/sparse_coo_nd_edit.f90](../src/sparse_coo_nd_edit.f90) | scifort_sparse_coo_nd_edit | coo_nd_mask_axis | function | mask: : |
-| [src/sparse_coo_nd_edit.f90](../src/sparse_coo_nd_edit.f90) | scifort_sparse_coo_nd_edit | coo_nd_mask_select | function | mask: : |
-| [src/sparse_coo_nd_edit.f90](../src/sparse_coo_nd_edit.f90) | scifort_sparse_coo_nd_edit | coo_nd_scatter | subroutine | points: :, :, values: : |
-| [src/sparse_coo_nd_filter.f90](../src/sparse_coo_nd_filter.f90) | scifort_sparse_coo_nd_filter | coo_nd_compare_scalar | function |  |
-| [src/sparse_coo_nd_filter.f90](../src/sparse_coo_nd_filter.f90) | scifort_sparse_coo_nd_filter | coo_nd_count_nonzero | function |  |
-| [src/sparse_coo_nd_filter.f90](../src/sparse_coo_nd_filter.f90) | scifort_sparse_coo_nd_filter | coo_nd_filter_points | function | points: :, : |
-| [src/sparse_coo_nd_filter.f90](../src/sparse_coo_nd_filter.f90) | scifort_sparse_coo_nd_filter | coo_nd_filter_sparse | function |  |
-| [src/sparse_coo_nd_filter.f90](../src/sparse_coo_nd_filter.f90) | scifort_sparse_coo_nd_filter | coo_nd_filter_value | function |  |
-| [src/sparse_coo_nd_index.f90](../src/sparse_coo_nd_index.f90) | scifort_sparse_coo_nd_index | coo_nd_all | function |  |
-| [src/sparse_coo_nd_index.f90](../src/sparse_coo_nd_index.f90) | scifort_sparse_coo_nd_index | coo_nd_at | function |  |
-| [src/sparse_coo_nd_index.f90](../src/sparse_coo_nd_index.f90) | scifort_sparse_coo_nd_index | coo_nd_gather | function | points: :, : |
-| [src/sparse_coo_nd_index.f90](../src/sparse_coo_nd_index.f90) | scifort_sparse_coo_nd_index | coo_nd_indices | function | indices: : |
-| [src/sparse_coo_nd_index.f90](../src/sparse_coo_nd_index.f90) | scifort_sparse_coo_nd_index | coo_nd_select | function | selectors: : |
-| [src/sparse_coo_nd_index.f90](../src/sparse_coo_nd_index.f90) | scifort_sparse_coo_nd_index | coo_nd_slice | function |  |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_add | function |  |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_broadcast_to | function | new_shape: : |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_multiply | function |  |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_sum_all | function |  |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_sum_axes | function | axes: : |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_sum_axis | function |  |
-| [src/sparse_coo_nd_ops.f90](../src/sparse_coo_nd_ops.f90) | scifort_sparse_coo_nd_ops | coo_nd_tensordot | function | axes_a: :, axes_b: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | bellman_ford | subroutine | distances: :, predecessors: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | bipartite_from_csgraph | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | bipartite_from_dense | function | a: :, : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | bipartite_from_edges | function | rows: :, columns: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | breadth_first_order | subroutine | order: :, predecessors: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | breadth_first_tree | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | connected_components | subroutine | labels: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | csgraph_from_dense | function | a: :, : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | csgraph_from_edges | function | source: :, target: :, weight: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | csgraph_to_dense | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | depth_first_order | subroutine | order: :, predecessors: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | depth_first_tree | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | dijkstra | subroutine | distances: :, predecessors: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | floyd_warshall | subroutine | distances: :, :, predecessors: :, : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | johnson | subroutine | distances: :, :, predecessors: :, :, indices: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | laplacian | subroutine | lap: :, :, diagonal: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | laplacian_sparse | subroutine | diagonal: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | maximum_bipartite_matching | subroutine | matching: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | maximum_flow | subroutine |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | min_weight_full_bipartite_matching | subroutine | row_ind: :, col_ind: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | minimum_spanning_tree | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | minimum_weight_full_bipartite_matching | subroutine | row_ind: :, col_ind: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | path_from_predecessors | subroutine | predecessors: :, path: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | reconstruct_path | function | predecessors: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | reverse_cuthill_mckee | subroutine | permutation: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | shortest_path | subroutine | distances: :, :, predecessors: :, :, indices: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | structural_rank | subroutine |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | valid_bipartite_graph | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | valid_csgraph | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | valid_weighted_bipartite_graph | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | weighted_bipartite_from_csgraph | function |  |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | weighted_bipartite_from_dense | function | a: :, : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | weighted_bipartite_from_edges | function | rows: :, columns: :, weights: : |
-| [src/sparse_csgraph.f90](../src/sparse_csgraph.f90) | scifort_sparse_csgraph | yen | subroutine | distances: :, predecessors: :, : |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_add | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_clear | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_delete | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_eliminate_zeros | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_empty | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_from_coo | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_from_csc | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_from_csr | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_from_dense | function | dense: :, : |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_from_lil | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_get | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_matvec | function | x: : |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_nnz | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_set | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_to_coo | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_to_csc | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_to_csr | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_to_dense | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | dok_transpose | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_add | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_clear | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_delete | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_eliminate_zeros | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_empty | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_from_coo | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_from_csc | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_from_csr | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_from_dense | function | dense: :, : |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_from_dok | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_get | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_matvec | function | x: : |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_nnz | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_set | subroutine |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_to_coo | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_to_csc | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_to_csr | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_to_dense | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | lil_transpose | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | valid_dok | function |  |
-| [src/sparse_dok_lil.f90](../src/sparse_dok_lil.f90) | scifort_sparse_dok_lil | valid_lil | function |  |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd | function | grid_shape: : |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd_eigenvalues | subroutine | eigenvalues: : |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd_eigenvectors | subroutine | eigenvectors: :, : |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd_matmat | subroutine | x: :, :, y: :, : |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd_matvec | subroutine | x: :, y: : |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd_shape | subroutine | shape: : |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | laplacian_nd_tocsr | function |  |
-| [src/sparse_laplacian_nd.f90](../src/sparse_laplacian_nd.f90) | scifort_sparse_laplacian_nd | valid_laplacian_nd | function |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | bicg | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | bicgstab | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | cg | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | cgs | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | eigs | subroutine | eigenvalues: :, eigenvectors: :, :, v0: :, residual_norms: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | eigs_arnoldi | subroutine | eigenvalues: :, eigenvectors: :, :, v0: :, residual_norms: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | eigsh | subroutine | eigenvalues: :, eigenvectors: :, :, v0: :, residual_norms: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | eigsh_lanczos | subroutine | eigenvalues: :, eigenvectors: :, :, v0: :, residual_norms: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | expm | function |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | expm_multiply | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | expm_multiply_interval | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | funm_multiply_krylov | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | gcrotmk | subroutine | b: :, x: :, x0: :, recycle_u: :, : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | gmres | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | ilu0 | subroutine |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | ilu0_solve | subroutine | b: :, x: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | inv | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | is_sptriangular | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | lgmres | subroutine | b: :, x: :, x0: :, outer_v: :, : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | lobpcg | subroutine | x0: :, :, eigenvalues: :, eigenvectors: :, :, y: :, :, residual_norms: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | lsmr | subroutine | b: :, x: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | lsqr | subroutine | b: :, x: :, x0: :, var: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | matrix_power | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | minres | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | norm | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | norm_axis | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | onenormest | function | v: :, w: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | qmr | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | spbandwidth | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | spilu | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | spilu_solve | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | splu | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | splu_solve | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | spsolve | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | spsolve_triangular | generic |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | svds | subroutine | u: :, :, s: :, vt: :, :, v0: :, residual_norms: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | tfqmr | subroutine | b: :, x: :, x0: : |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | valid_ilu0 | function |  |
-| [src/sparse_linalg.f90](../src/sparse_linalg.f90) | scifort_sparse_linalg | valid_splu | function |  |
-| [src/sparse_linalg_complex.f90](../src/sparse_linalg_complex.f90) | scifort_sparse_linalg_complex | bicg_complex | generic |  |
-| [src/sparse_linalg_complex.f90](../src/sparse_linalg_complex.f90) | scifort_sparse_linalg_complex | bicgstab_complex | generic |  |
-| [src/sparse_linalg_complex.f90](../src/sparse_linalg_complex.f90) | scifort_sparse_linalg_complex | cg_complex | generic |  |
-| [src/sparse_linalg_complex.f90](../src/sparse_linalg_complex.f90) | scifort_sparse_linalg_complex | gmres_complex | generic |  |
-| [src/sparse_linalg_complex.f90](../src/sparse_linalg_complex.f90) | scifort_sparse_linalg_complex | qmr_complex | generic |  |
-| [src/sparse_linalg_complex_direct.f90](../src/sparse_linalg_complex_direct.f90) | scifort_sparse_linalg_complex_direct | splu_complex | generic |  |
-| [src/sparse_linalg_complex_direct.f90](../src/sparse_linalg_complex_direct.f90) | scifort_sparse_linalg_complex_direct | splu_complex_solve | generic |  |
-| [src/sparse_linalg_complex_direct.f90](../src/sparse_linalg_complex_direct.f90) | scifort_sparse_linalg_complex_direct | spsolve_complex | generic |  |
-| [src/sparse_linalg_complex_direct.f90](../src/sparse_linalg_complex_direct.f90) | scifort_sparse_linalg_complex_direct | valid_splu_complex | function |  |
-| [src/sparse_linalg_complex_eigen.f90](../src/sparse_linalg_complex_eigen.f90) | scifort_sparse_linalg_complex_eigen | eigsh_complex | generic |  |
-| [src/sparse_linalg_complex_eigs.f90](../src/sparse_linalg_complex_eigs.f90) | scifort_sparse_linalg_complex_eigs | eigs_complex | generic |  |
-| [src/sparse_linalg_complex_eigs.f90](../src/sparse_linalg_complex_eigs.f90) | scifort_sparse_linalg_complex_eigs | eigs_complex_operator | subroutine | eigenvalues: :, eigenvectors: :, :, v0: :, residual_norms: : |
-| [src/sparse_linalg_complex_eigs.f90](../src/sparse_linalg_complex_eigs.f90) | scifort_sparse_linalg_complex_eigs | eigs_complex_prepare_shift | generic |  |
-| [src/sparse_linalg_complex_expm.f90](../src/sparse_linalg_complex_expm.f90) | scifort_sparse_linalg_complex_expm | expm_multiply_complex | generic |  |
-| [src/sparse_linalg_complex_expm.f90](../src/sparse_linalg_complex_expm.f90) | scifort_sparse_linalg_complex_expm | expm_multiply_complex_interval | generic |  |
-| [src/sparse_linalg_complex_expm.f90](../src/sparse_linalg_complex_expm.f90) | scifort_sparse_linalg_complex_expm | expm_multiply_complex_operator | generic |  |
-| [src/sparse_linalg_complex_expm.f90](../src/sparse_linalg_complex_expm.f90) | scifort_sparse_linalg_complex_expm | expm_multiply_complex_operator_interval | generic |  |
-| [src/sparse_linalg_complex_funm.f90](../src/sparse_linalg_complex_funm.f90) | scifort_sparse_linalg_complex_funm | funm_multiply_krylov_complex | generic |  |
-| [src/sparse_linalg_complex_funm.f90](../src/sparse_linalg_complex_funm.f90) | scifort_sparse_linalg_complex_funm | funm_multiply_krylov_complex_operator | generic |  |
-| [src/sparse_linalg_complex_lsmr.f90](../src/sparse_linalg_complex_lsmr.f90) | scifort_sparse_linalg_complex_lsmr | lsmr_complex | generic |  |
-| [src/sparse_linalg_complex_lsqr.f90](../src/sparse_linalg_complex_lsqr.f90) | scifort_sparse_linalg_complex_lsqr | lsqr_complex | generic |  |
-| [src/sparse_linalg_complex_svds.f90](../src/sparse_linalg_complex_svds.f90) | scifort_sparse_linalg_complex_svds | svds_complex | generic |  |
-| [src/sparse_linalg_complex_triangular.f90](../src/sparse_linalg_complex_triangular.f90) | scifort_sparse_linalg_complex_triangular | spsolve_triangular_complex | generic |  |
-| [src/spatial_convex_hull.f90](../src/spatial_convex_hull.f90) | scifort_spatial_convex_hull | convex_hull | function | points: :, : |
-| [src/spatial_distance.f90](../src/spatial_distance.f90) | scifort_spatial_distance | cdist | function | xa: :, :, xb: :, :, w: :, variance: :, inv_cov: :, : |
-| [src/spatial_distance.f90](../src/spatial_distance.f90) | scifort_spatial_distance | pdist | function | x: :, :, w: :, variance: :, inv_cov: :, : |
-| [src/spatial_distance.f90](../src/spatial_distance.f90) | scifort_spatial_distance | point_distance | function | u: :, v: :, w: :, variance: :, inv_cov: :, : |
-| [src/spatial_distance.f90](../src/spatial_distance.f90) | scifort_spatial_distance | squareform | generic |  |
-| [src/spatial_halfspace.f90](../src/spatial_halfspace.f90) | scifort_spatial_halfspace | halfspace_intersection | function | halfspaces: :, :, interior_point: : |
-| [src/spatial_hausdorff.f90](../src/spatial_hausdorff.f90) | scifort_spatial_hausdorff | directed_hausdorff | function | u: :, :, v: :, : |
-| [src/spatial_hausdorff.f90](../src/spatial_hausdorff.f90) | scifort_spatial_hausdorff | hausdorff_distance | function | u: :, :, v: :, : |
-| [src/spatial_procrustes.f90](../src/spatial_procrustes.f90) | scifort_spatial_procrustes | orthogonal_procrustes | subroutine | a: :, :, b: :, :, rotation: :, : |
-| [src/spatial_procrustes.f90](../src/spatial_procrustes.f90) | scifort_spatial_procrustes | procrustes | subroutine | data1: :, :, data2: :, :, mtx1: :, :, mtx2: :, : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_from_components | function | translation: : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_from_dual_quat | function | dual_quat: : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_from_exp_coords | function | exp_coords: : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_from_matrix | function | matrix: :, : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_from_rotation | function |  |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_from_translation | function | translation: : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_identity | function |  |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_stack_from_components | function | translations: :, :, rotations: : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_stack_from_dual_quat | function | dqs: :, : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_stack_from_exp_coords | function | coords: :, : |
-| [src/spatial_rigid_transform.f90](../src/spatial_rigid_transform.f90) | scifort_spatial_rigid_transform | rigid_stack_from_matrix | function | matrices: :, :, : |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_components | generic |  |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_dual_quat | function | duals: :, :, : |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_exp_coords | function | coords: :, :, : |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_matrix | function | matrices: :, :, :, : |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_rotation | function |  |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_transforms | function | transforms: :, : |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_from_translation | function | translations: :, :, : |
-| [src/spatial_rigid_transform_grid.f90](../src/spatial_rigid_transform_grid.f90) | scifort_spatial_rigid_transform_grid | rigid_grid_identity | function | dims: 2 |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_davenport | function | axes: :, :, angles: :, :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_euler | function | angles: :, :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_matrix | function | matrices: :, :, :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_mrp | function | mrps: :, :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_quat | function | quats: :, :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_rotations | function | rotations: :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_from_rotvec | function | rotvecs: :, :, : |
-| [src/spatial_rotation_grid.f90](../src/spatial_rotation_grid.f90) | scifort_spatial_rotation_grid | rotation_grid_random | function | dims: 2 |
-| [src/spatial_rotation_group.f90](../src/spatial_rotation_group.f90) | scifort_spatial_rotation_group | rotation_create_group | function |  |
-| [src/spatial_rotation_group.f90](../src/spatial_rotation_group.f90) | scifort_spatial_rotation_group | rotation_reduce | generic |  |
-| [src/spatial_rotation_spline.f90](../src/spatial_rotation_spline.f90) | scifort_spatial_rotation_spline | rotation_spline | function | times: :, rotations: : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_random | function |  |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_rng | function |  |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_concatenate | function | stacks: : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_davenport | function | axes: :, :, angles: :, : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_euler | function | angles: :, : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_matrix | function | matrices: :, :, : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_mrp | function | mrps: :, : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_quat | function | quats: :, : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_rotations | function | rotations: : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_from_rotvec | function | rotvecs: :, : |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_identity | function |  |
-| [src/spatial_rotation_stack.f90](../src/spatial_rotation_stack.f90) | scifort_spatial_rotation_stack | rotation_stack_random | function |  |
-| [src/spatial_slerp.f90](../src/spatial_slerp.f90) | scifort_spatial_slerp | geometric_slerp | generic |  |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_align_vectors | function | a: :, :, b: :, :, weights: :, sensitivity: 3, 3 |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_from_davenport | generic |  |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_from_euler | function | angles: : |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_from_matrix | function | matrix: :, : |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_from_mrp | function | mrp: : |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_from_quat | function | quat: : |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_from_rotvec | function | rotvec: : |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_identity | function |  |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_mean | function | rotations: :, weights: : |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_slerp | function |  |
-| [src/spatial_transform.f90](../src/spatial_transform.f90) | scifort_spatial_transform | rotation_slerp_path | subroutine | times: :, rotations: :, query_times: :, values: : |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rigid_nd_from_components | function | translations: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rigid_nd_from_dual_quat | function | dual_quats: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rigid_nd_from_exp_coords | function | coords: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rigid_nd_from_matrix | function | matrices: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rigid_nd_from_transforms | function | transforms: :, batch_shape: : |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rigid_nd_identity | function | batch_shape: : |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rotation_nd_from_matrix | function | matrices: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rotation_nd_from_quat | function | quats: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rotation_nd_from_rotations | function | rotations: :, batch_shape: : |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rotation_nd_from_rotvec | function | rotvecs: .. |
-| [src/spatial_transform_nd.f90](../src/spatial_transform_nd.f90) | scifort_spatial_transform_nd | rotation_nd_identity | function | batch_shape: : |
-| [src/spatial_voronoi.f90](../src/spatial_voronoi.f90) | scifort_spatial_voronoi | spherical_voronoi | function | points: :, :, center: : |
 | [src/special.f90](../src/special.f90) | scifort_special | dawsn | generic |  |
 | [src/special.f90](../src/special.f90) | scifort_special | digamma | generic |  |
 | [src/special.f90](../src/special.f90) | scifort_special | erf | generic |  |
@@ -1693,24 +726,49 @@ Incomplete: true
 | [src/special/reductions_high_rank_weighted_6_10.f90](../src/special/reductions_high_rank_weighted_6_10.f90) | scifort_special_reductions_high_rank_weighted_6_10 | logsumexp | generic |  |
 | [src/special/reductions_high_rank_weighted_6_10.f90](../src/special/reductions_high_rank_weighted_6_10.f90) | scifort_special_reductions_high_rank_weighted_6_10 | logsumexp_signed | generic |  |
 | [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | drop_dimension_shape | subroutine | xshape: :, outshape: size(xshape) - 1 |
-| [src/stats/vonmises.f90](../src/stats/vonmises.f90) | scifort_vonmises | vonmises_i1_i0_ratio | function |  |
 
 ## Audit-only syntax projections
 
 - `src/bayes_mvs.f90`: assumed_rank, select_rank_all_branches
+- `src/c_api/generated/ndimage_generic_bridge.f90`: assumed_rank, select_rank_all_branches
+- `src/c_api/generated/ndimage_grey_bridge.f90`: assumed_rank
+- `src/c_api/generated/ndimage_morphology_bridge.f90`: assumed_rank
+- `src/c_api/generated/ndimage_order_bridge.f90`: assumed_rank
+- `src/c_api/generated/ndimage_vectorized_bridge.f90`: assumed_rank
+- `src/c_api/generated/spline_nd_bridge.f90`: assumed_rank
+- `src/c_api/spline_nd_tensor_transport.f90`: assumed_rank
 - `src/descriptive_circular_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches
 - `src/descriptive_entropy_1_8.f90`: assumed_rank
 - `src/descriptive_entropy_9_15.f90`: assumed_rank
 - `src/descriptive_entropy_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches
+- `src/descriptive_expectile_sigmaclip.f90`: assumed_rank, select_rank_all_branches, select_rank_association
+- `src/descriptive_frequency_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
+- `src/descriptive_highrank_means.f90`: assumed_rank, select_rank_all_branches, select_rank_association
+- `src/descriptive_highrank_stats_engine.f90`: assumed_rank, select_rank_all_branches, select_rank_association
 - `src/descriptive_highrank_weights_10_15.f90`: assumed_rank
 - `src/descriptive_highrank_weights_4_9.f90`: assumed_rank
+- `src/descriptive_kstat_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
+- `src/descriptive_lmoment_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
 - `src/descriptive_lowrank.f90`: quiet_error_stop
+- `src/descriptive_proportion_trim_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
 - `src/descriptive_rank_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches
+- `src/descriptive_standardize_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
+- `src/descriptive_summary_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
+- `src/descriptive_trimmed_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches, select_rank_association
+- `src/descriptive_weighted_engine.f90`: assumed_rank, select_rank_all_branches, select_rank_association
 - `src/fft.f90`: assumed_rank
 - `src/fftlog.f90`: assumed_rank
+- `src/integrate/bdf_complex.f90`: recursive_elemental_prefix
 - `src/integrate/ivp.f90`: assumed_rank, select_rank_all_branches
+- `src/integrate/ivp_complex.f90`: assumed_rank, recursive_elemental_prefix, select_rank_all_branches
 - `src/integrate/odeint.f90`: assumed_rank, select_rank_all_branches
+- `src/interpolate_clough_tocher.f90`: multiple_type_bound_bindings
+- `src/interpolate_legacy.f90`: multiple_type_bound_bindings
+- `src/interpolate_piecewise.f90`: multiple_type_bound_bindings
+- `src/interpolate_rbf.f90`: multiple_type_bound_bindings
 - `src/interpolate_regular_grid.f90`: assumed_rank, select_rank_all_branches
+- `src/interpolate_scattered.f90`: multiple_type_bound_bindings
+- `src/math.f90`: recursive_elemental_prefix
 - `src/ndimage.f90`: assumed_rank, select_rank_all_branches
 - `src/ndimage_chamfer.f90`: assumed_rank, select_rank_all_branches
 - `src/ndimage_distance.f90`: assumed_rank, select_rank_all_branches
@@ -1732,6 +790,7 @@ Incomplete: true
 - `src/signal_multirate_nd_into.f90`: assumed_rank, select_rank_all_branches
 - `src/signal_relative_extrema.f90`: assumed_rank, select_rank_all_branches
 - `src/signal_savgol.f90`: assumed_rank
+- `src/signal_short_time_fft.f90`: multiple_type_bound_bindings
 - `src/signal_sos.f90`: assumed_rank
 - `src/signal_spectral_nd.f90`: assumed_rank, select_rank_all_branches
 - `src/signal_spline_nd.f90`: assumed_rank, select_rank_all_branches
@@ -1739,7 +798,11 @@ Incomplete: true
 - `src/sparse_coo_nd.f90`: assumed_rank, select_rank_all_branches
 - `src/sparse_coo_nd_complex.f90`: assumed_rank, select_rank_all_branches
 - `src/spatial_transform_nd.f90`: assumed_rank, select_rank_all_branches
-- `src/special/hankel.f90`: two_argument_atan
+- `src/special/bessel_complex.f90`: recursive_elemental_prefix
+- `src/special/bessel_jy.f90`: recursive_elemental_prefix
+- `src/special/bessel_k.f90`: recursive_elemental_prefix
+- `src/special/bessel_order.f90`: recursive_elemental_prefix
+- `src/special/hankel.f90`: recursive_elemental_prefix, two_argument_atan
 - `src/special/reductions_high_rank_weighted_11_15.f90`: assumed_rank
 - `src/special/reductions_high_rank_weighted_6_10.f90`: assumed_rank
 - `src/special/reductions_high_rank_weighted_support.f90`: assumed_rank, select_rank_all_branches
@@ -1753,24 +816,6 @@ Incomplete: true
 
 ## Inspection errors
 
-- `src/descriptive_expectile_sigmaclip.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_frequency_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_highrank_means.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_highrank_stats_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_kstat_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_lmoment_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_proportion_trim_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_standardize_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_summary_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_trimmed_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/descriptive_weighted_engine.f90`: SELECT RANK requires a simple named selector for audit projection
-- `src/integrate/bdf_complex.f90`: at line 871 >>>elemental recursive logical function complex_is_finite(z) result(is_finite)
-- `src/integrate/ivp_complex.f90`: at line 1448 >>>pure elemental recursive logical function complex_is_finite(z) result(finite)
-- `src/interpolate_clough_tocher.f90`: at line 40 >>>procedure, private :: real_one, real_many
-- `src/interpolate_legacy.f90`: at line 26 >>>procedure, private :: real_one,real_many
-- `src/interpolate_piecewise.f90`: at line 29 >>>procedure, private :: pp_extend_scalar, pp_extend_channels
-- `src/interpolate_rbf.f90`: at line 31 >>>procedure, private :: evaluate_one_real, evaluate_many_real
-- `src/interpolate_scattered.f90`: at line 54 >>>procedure, private :: nearest_real_one, nearest_real_many
-- `src/signal_short_time_fft.f90`: at line 230 >>>procedure, private :: initialize_real, initialize_complex
+None.
 
 The JSON companion contains every inspected export, observed symbols and source hashes.

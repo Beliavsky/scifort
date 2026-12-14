@@ -1,0 +1,5997 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/aggregate_scores_bridge.f90",
+  "module": "scifort_aggregate_scores_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_aggregate_scores",
+  "header_guard": "SCIFORT_GENERATED_AGGREGATE_SCORES_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "normal_score": {
+      "symbol": "scifort_aggregate_normal_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate normal log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "uniform_score": {
+      "symbol": "scifort_aggregate_uniform_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate uniform log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "support width, > 0 (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "exponential_score": {
+      "symbol": "scifort_aggregate_exponential_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate exponential log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "inverse rate, > 0 (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "laplace_score": {
+      "symbol": "scifort_aggregate_laplace_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate laplace log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "center (default 0)",
+        "scale": "mean absolute deviation, > 0 (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "logistic_score": {
+      "symbol": "scifort_aggregate_logistic_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate logistic log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "center (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "cauchy_score": {
+      "symbol": "scifort_aggregate_cauchy_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate cauchy log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "center (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "rayleigh_score": {
+      "symbol": "scifort_aggregate_rayleigh_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate rayleigh log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gamma_score": {
+      "symbol": "scifort_aggregate_gamma_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gamma log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "shape parameter, > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "chi2_score": {
+      "symbol": "scifort_aggregate_chi2_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate chi2 log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "df": "degrees of freedom, > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "t_score": {
+      "symbol": "scifort_aggregate_t_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate t log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "df": "degrees of freedom, > 0",
+        "loc": "center (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "lognormal_score": {
+      "symbol": "scifort_aggregate_lognormal_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate lognormal log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "s": "log-space shape, > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "weibull_score": {
+      "symbol": "scifort_aggregate_weibull_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate weibull log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "shape parameter, > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "pareto_score": {
+      "symbol": "scifort_aggregate_pareto_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate pareto log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "b": "shape parameter, > 0",
+        "loc": "location shift (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "beta_score": {
+      "symbol": "scifort_aggregate_beta_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate beta log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "first shape parameter, > 0",
+        "b": "second shape parameter, > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "support width, > 0 (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "f_score": {
+      "symbol": "scifort_aggregate_f_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate f log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "dfn": "numerator degrees of freedom, > 0",
+        "dfd": "denominator degrees of freedom, > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gumbel_r_score": {
+      "symbol": "scifort_aggregate_gumbel_r_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gumbel_r log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gumbel_l_score": {
+      "symbol": "scifort_aggregate_gumbel_l_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gumbel_l log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "powerlaw_score": {
+      "symbol": "scifort_aggregate_powerlaw_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate powerlaw log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "finite positive shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive support width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "triang_score": {
+      "symbol": "scifort_aggregate_triang_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate triang log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "standardized mode, strictly between 0 and 1",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive support width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "genpareto_score": {
+      "symbol": "scifort_aggregate_genpareto_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate genpareto log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "finite shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "arcsine_score": {
+      "symbol": "scifort_aggregate_arcsine_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate arcsine log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive support width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "halfnorm_score": {
+      "symbol": "scifort_aggregate_halfnorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate halfnorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "halfcauchy_score": {
+      "symbol": "scifort_aggregate_halfcauchy_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate halfcauchy log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "lomax_score": {
+      "symbol": "scifort_aggregate_lomax_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate lomax log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "chi_score": {
+      "symbol": "scifort_aggregate_chi_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate chi log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "df": "degrees of freedom, finite and > 0",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "maxwell_score": {
+      "symbol": "scifort_aggregate_maxwell_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate maxwell log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "cosine_score": {
+      "symbol": "scifort_aggregate_cosine_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate cosine log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "semicircular_score": {
+      "symbol": "scifort_aggregate_semicircular_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate semicircular log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "anglit_score": {
+      "symbol": "scifort_aggregate_anglit_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate anglit log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "moyal_score": {
+      "symbol": "scifort_aggregate_moyal_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate moyal log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "landau_score": {
+      "symbol": "scifort_aggregate_landau_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate landau log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "hypsecant_score": {
+      "symbol": "scifort_aggregate_hypsecant_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate hypsecant log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "halflogistic_score": {
+      "symbol": "scifort_aggregate_halflogistic_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate halflogistic log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "bernoulli_score_real": {
+      "symbol": "scifort_aggregate_bernoulli_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate bernoulli log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "bernoulli_score_int": {
+      "symbol": "scifort_aggregate_bernoulli_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate bernoulli log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "poisson_score_real": {
+      "symbol": "scifort_aggregate_poisson_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate poisson log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "mu": "mean, strictly positive for a finite score",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "poisson_score_int": {
+      "symbol": "scifort_aggregate_poisson_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate poisson log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "mu": "mean, strictly positive for a finite score",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "geometric_score_real": {
+      "symbol": "scifort_aggregate_geometric_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate geometric log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "geometric_score_int": {
+      "symbol": "scifort_aggregate_geometric_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate geometric log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "binomial_score_real": {
+      "symbol": "scifort_aggregate_binomial_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate binomial log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "n": "number of trials, a nonnegative integer value",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "binomial_score_int": {
+      "symbol": "scifort_aggregate_binomial_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate binomial log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "n": "number of trials, >= 0",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "negative_binomial_score_real": {
+      "symbol": "scifort_aggregate_negative_binomial_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate negative_binomial log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "n": "required successes, > 0",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "negative_binomial_score_int": {
+      "symbol": "scifort_aggregate_negative_binomial_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate negative_binomial log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent count observations",
+        "n": "required successes, > 0",
+        "p": "success probability, strictly between 0 and 1",
+        "loc": "integer support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "invgamma_score": {
+      "symbol": "scifort_aggregate_invgamma_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate invgamma log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive inverse-gamma shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "invgauss_score": {
+      "symbol": "scifort_aggregate_invgauss_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate invgauss log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "mu_shape": "positive inverse-Gaussian shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "levy_score": {
+      "symbol": "scifort_aggregate_levy_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate levy log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "loglaplace_score": {
+      "symbol": "scifort_aggregate_loglaplace_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate loglaplace log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive log-Laplace shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "bradford_score": {
+      "symbol": "scifort_aggregate_bradford_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate bradford log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive Bradford shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive support width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "truncexpon_score": {
+      "symbol": "scifort_aggregate_truncexpon_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate truncexpon log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "b": "positive standardized upper endpoint",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "fisk_score": {
+      "symbol": "scifort_aggregate_fisk_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate fisk log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive Fisk shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "dweibull_score": {
+      "symbol": "scifort_aggregate_dweibull_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate dweibull log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive double-Weibull shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "alpha_score": {
+      "symbol": "scifort_aggregate_alpha_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate alpha log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive alpha shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "fatiguelife_score": {
+      "symbol": "scifort_aggregate_fatiguelife_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate fatiguelife log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive fatigue-life shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "genlogistic_score": {
+      "symbol": "scifort_aggregate_genlogistic_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate genlogistic log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive generalized-logistic shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gennorm_score": {
+      "symbol": "scifort_aggregate_gennorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gennorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "beta": "positive generalized-normal shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "nakagami_score": {
+      "symbol": "scifort_aggregate_nakagami_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nakagami log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "nu": "positive Nakagami shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "powernorm_score": {
+      "symbol": "scifort_aggregate_powernorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate powernorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive power-normal shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "loggamma_score": {
+      "symbol": "scifort_aggregate_loggamma_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate loggamma log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive log-gamma shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "wald_score": {
+      "symbol": "scifort_aggregate_wald_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate wald log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gompertz_score": {
+      "symbol": "scifort_aggregate_gompertz_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gompertz log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive Gompertz shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "invweibull_score": {
+      "symbol": "scifort_aggregate_invweibull_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate invweibull log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive inverse-Weibull shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "betaprime_score": {
+      "symbol": "scifort_aggregate_betaprime_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate betaprime log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive first beta-prime shape parameter",
+        "b": "positive second beta-prime shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "burr12_score": {
+      "symbol": "scifort_aggregate_burr12_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate burr12 log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive first Burr-XII shape parameter",
+        "d": "positive second Burr-XII shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "genhalflogistic_score": {
+      "symbol": "scifort_aggregate_genhalflogistic_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate genhalflogistic log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive generalized half-logistic shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "exponpow_score": {
+      "symbol": "scifort_aggregate_exponpow_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate exponpow log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "b": "positive exponential-power shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "exponweib_score": {
+      "symbol": "scifort_aggregate_exponweib_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate exponweib log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive exponentiation shape parameter",
+        "c": "positive Weibull shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "powerlognorm_score": {
+      "symbol": "scifort_aggregate_powerlognorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate powerlognorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive power shape parameter",
+        "s": "positive lognormal shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "levy_l_score": {
+      "symbol": "scifort_aggregate_levy_l_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate levy_l log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "upper support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "weibull_max_score": {
+      "symbol": "scifort_aggregate_weibull_max_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate weibull_max log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive Weibull-maximum shape parameter",
+        "loc": "upper support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "rdist_score": {
+      "symbol": "scifort_aggregate_rdist_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate rdist log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive R-distribution shape parameter",
+        "loc": "center of support (default 0)",
+        "scale": "positive half-width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "skewcauchy_score": {
+      "symbol": "scifort_aggregate_skewcauchy_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate skewcauchy log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "skewness parameter strictly between -1 and 1",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "dgamma_score": {
+      "symbol": "scifort_aggregate_dgamma_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate dgamma log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive finite shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "laplace_asymmetric_score": {
+      "symbol": "scifort_aggregate_laplace_asymmetric_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate laplace_asymmetric log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "kappa": "positive finite asymmetry parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "truncnorm_score": {
+      "symbol": "scifort_aggregate_truncnorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate truncnorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "finite standardized lower truncation point",
+        "b": "finite standardized upper truncation point greater than a",
+        "loc": "parent-normal location (default 0)",
+        "scale": "parent-normal standard deviation (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "loguniform_score": {
+      "symbol": "scifort_aggregate_loguniform_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate loguniform log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive finite standardized lower endpoint",
+        "b": "finite standardized upper endpoint greater than a",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "foldnorm_score": {
+      "symbol": "scifort_aggregate_foldnorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate foldnorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "nonnegative finite folding offset",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "foldcauchy_score": {
+      "symbol": "scifort_aggregate_foldcauchy_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate foldcauchy log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "nonnegative finite folding offset",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "recipinvgauss_score": {
+      "symbol": "scifort_aggregate_recipinvgauss_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate recipinvgauss log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "mu_shape": "positive reciprocal inverse-Gaussian shape",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "truncpareto_score": {
+      "symbol": "scifort_aggregate_truncpareto_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate truncpareto log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "b": "finite nonzero Pareto exponent",
+        "c": "standardized upper endpoint greater than one",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "exponnorm_score": {
+      "symbol": "scifort_aggregate_exponnorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate exponnorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "k": "positive exponential-to-normal scale ratio",
+        "loc": "normal-component location (default 0)",
+        "scale": "normal-component scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "johnsonsb_score": {
+      "symbol": "scifort_aggregate_johnsonsb_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate johnsonsb log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "finite first Johnson SB shape parameter",
+        "b": "positive second Johnson SB shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive support width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "johnsonsu_score": {
+      "symbol": "scifort_aggregate_johnsonsu_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate johnsonsu log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "finite first Johnson SU shape parameter",
+        "b": "positive second Johnson SU shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "trapezoid_score": {
+      "symbol": "scifort_aggregate_trapezoid_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate trapezoid log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "standardized left plateau edge in [0,1]",
+        "d": "standardized right plateau edge in [c,1]",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive support width (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "burr_score": {
+      "symbol": "scifort_aggregate_burr_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate burr log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive finite first Burr shape parameter",
+        "d": "positive finite second Burr shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "mielke_score": {
+      "symbol": "scifort_aggregate_mielke_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate mielke log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "k": "positive finite beta-kappa first shape parameter",
+        "s": "positive finite beta-kappa second shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gibrat_score": {
+      "symbol": "scifort_aggregate_gibrat_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gibrat log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "wrapcauchy_score": {
+      "symbol": "scifort_aggregate_wrapcauchy_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate wrapcauchy log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "wrapped-Cauchy concentration parameter in (0,1)",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive angular scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "genextreme_score": {
+      "symbol": "scifort_aggregate_genextreme_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate genextreme log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "finite generalized-extreme-value shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "kappa3_score": {
+      "symbol": "scifort_aggregate_kappa3_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate kappa3 log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive finite kappa shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "kappa4_score": {
+      "symbol": "scifort_aggregate_kappa4_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate kappa4 log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "h": "finite first kappa shape parameter",
+        "k": "finite second kappa shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "truncweibull_min_score": {
+      "symbol": "scifort_aggregate_truncweibull_min_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate truncweibull_min log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "c": "positive finite Weibull shape parameter",
+        "a": "standardized lower truncation point, >= 0",
+        "b": "standardized upper truncation point, > a",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gengamma_score": {
+      "symbol": "scifort_aggregate_gengamma_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gengamma log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive finite gamma-shape parameter",
+        "c": "finite nonzero power parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "halfgennorm_score": {
+      "symbol": "scifort_aggregate_halfgennorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate halfgennorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "beta": "positive finite generalized-normal shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "argus_score": {
+      "symbol": "scifort_aggregate_argus_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate argus log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "chi": "positive finite ARGUS shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "support width, > 0 (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "erlang_score": {
+      "symbol": "scifort_aggregate_erlang_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate erlang log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive shape; conventionally integer-valued",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "crystalball_score": {
+      "symbol": "scifort_aggregate_crystalball_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate crystalball log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "beta": "positive tail-transition magnitude",
+        "m": "power-law exponent, > 1",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "jf_skew_t_score": {
+      "symbol": "scifort_aggregate_jf_skew_t_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate jf_skew_t log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive left-shape parameter",
+        "b": "positive right-shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "pearson3_score": {
+      "symbol": "scifort_aggregate_pearson3_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate pearson3 log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "skew": "finite Pearson III skewness parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "rel_breitwigner_score": {
+      "symbol": "scifort_aggregate_rel_breitwigner_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate rel_breitwigner log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "rho": "positive resonance-to-width ratio",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "genexpon_score": {
+      "symbol": "scifort_aggregate_genexpon_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate genexpon log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive first rate parameter",
+        "b": "positive second rate parameter",
+        "c": "positive decay parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "skewnorm_score": {
+      "symbol": "scifort_aggregate_skewnorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate skewnorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "finite skewness parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "tukeylambda_score": {
+      "symbol": "scifort_aggregate_tukeylambda_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate tukeylambda log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "lam": "finite Tukey lambda shape parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "rice_score": {
+      "symbol": "scifort_aggregate_rice_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate rice log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "b": "nonnegative finite Rice shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "dpareto_lognorm_score": {
+      "symbol": "scifort_aggregate_dpareto_lognorm_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate dpareto_lognorm log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent positive observations",
+        "u": "finite lognormal location shape parameter",
+        "s": "positive lognormal scale shape parameter",
+        "a": "positive upper-Pareto shape parameter",
+        "b": "positive lower-Pareto shape parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive outer scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "vonmises_score": {
+      "symbol": "scifort_aggregate_vonmises_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate vonmises log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent angular observations",
+        "kappa": "nonnegative concentration parameter",
+        "loc": "circular location parameter (default 0)",
+        "scale": "positive angular scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "vonmises_line_score": {
+      "symbol": "scifort_aggregate_vonmises_line_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate vonmises_line log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent bounded angular observations",
+        "kappa": "nonnegative concentration parameter",
+        "loc": "support center (default 0)",
+        "scale": "positive angular scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "kstwobign_score": {
+      "symbol": "scifort_aggregate_kstwobign_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate kstwobign log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent positive observations",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "irwinhall_score": {
+      "symbol": "scifort_aggregate_irwinhall_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate irwinhall log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "n": "positive integer number of summed uniforms",
+        "loc": "support location (default 0)",
+        "scale": "positive scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "ksone_score": {
+      "symbol": "scifort_aggregate_ksone_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate ksone log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "n": "positive integer sample size",
+        "loc": "lower support location (default 0)",
+        "scale": "positive support scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "kstwo_score": {
+      "symbol": "scifort_aggregate_kstwo_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate kstwo log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent finite-sample two-sided KS observations",
+        "n": "positive integer sample size",
+        "loc": "lower support location (default 0)",
+        "scale": "positive support scale (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "ncx2_score": {
+      "symbol": "scifort_aggregate_ncx2_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate ncx2 log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "df": "positive degrees of freedom",
+        "nc": "nonnegative noncentrality parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "ncf_score": {
+      "symbol": "scifort_aggregate_ncf_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate ncf log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "dfn": "positive numerator degrees of freedom",
+        "dfd": "positive denominator degrees of freedom",
+        "nc": "nonnegative noncentrality parameter",
+        "loc": "lower support endpoint (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "randint_score_real": {
+      "symbol": "scifort_aggregate_randint_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate randint log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "low": "integer lower shape bound, inclusive",
+        "high": "integer upper shape bound, exclusive",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "randint_score_int": {
+      "symbol": "scifort_aggregate_randint_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate randint log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "low": "integer lower shape bound, inclusive",
+        "high": "integer upper shape bound, exclusive",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "planck_score_real": {
+      "symbol": "scifort_aggregate_planck_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate planck log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "lambda": "positive exponential rate",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "planck_score_int": {
+      "symbol": "scifort_aggregate_planck_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate planck log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "lambda": "positive exponential rate",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "dlaplace_score_real": {
+      "symbol": "scifort_aggregate_dlaplace_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate dlaplace log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "a": "positive discrete-Laplace rate",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "dlaplace_score_int": {
+      "symbol": "scifort_aggregate_dlaplace_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate dlaplace log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "a": "positive discrete-Laplace rate",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "logser_score_real": {
+      "symbol": "scifort_aggregate_logser_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate logser log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "p": "probability parameter strictly between 0 and 1",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "logser_score_int": {
+      "symbol": "scifort_aggregate_logser_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate logser log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "p": "probability parameter strictly between 0 and 1",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "betabinom_score_real": {
+      "symbol": "scifort_aggregate_betabinom_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate betabinom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "n": "nonnegative integer number of trials",
+        "a": "positive first beta shape",
+        "b": "positive second beta shape",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "betabinom_score_int": {
+      "symbol": "scifort_aggregate_betabinom_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate betabinom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "n": "nonnegative number of trials",
+        "a": "positive first beta shape",
+        "b": "positive second beta shape",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "hypergeom_score_real": {
+      "symbol": "scifort_aggregate_hypergeom_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate hypergeom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "m": "positive integer population size",
+        "n": "integer Type-I count",
+        "draws": "integer sample size",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "hypergeom_score_int": {
+      "symbol": "scifort_aggregate_hypergeom_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate hypergeom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "m": "positive population size",
+        "n": "Type-I count",
+        "draws": "sample size",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "nhypergeom_score_real": {
+      "symbol": "scifort_aggregate_nhypergeom_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nhypergeom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "m": "nonnegative integer population size",
+        "n": "integer success count",
+        "r": "integer failures required",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "nhypergeom_score_int": {
+      "symbol": "scifort_aggregate_nhypergeom_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nhypergeom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "m": "population size",
+        "n": "success count",
+        "r": "failures required",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "boltzmann_score_real": {
+      "symbol": "scifort_aggregate_boltzmann_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate boltzmann log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "lambda": "positive exponential rate",
+        "n": "positive integer support size",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "boltzmann_score_int": {
+      "symbol": "scifort_aggregate_boltzmann_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate boltzmann log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "lambda": "positive exponential rate",
+        "n": "positive support size",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "betanbinom_score_real": {
+      "symbol": "scifort_aggregate_betanbinom_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate betanbinom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "n": "positive integer success count",
+        "a": "positive first beta shape",
+        "b": "positive second beta shape",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "betanbinom_score_int": {
+      "symbol": "scifort_aggregate_betanbinom_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate betanbinom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "n": "positive integer success count",
+        "a": "positive first beta shape",
+        "b": "positive second beta shape",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "yulesimon_score_real": {
+      "symbol": "scifort_aggregate_yulesimon_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate yulesimon log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "alpha": "positive Yule-Simon shape",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "yulesimon_score_int": {
+      "symbol": "scifort_aggregate_yulesimon_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate yulesimon log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "alpha": "positive Yule-Simon shape",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "zipf_score_real": {
+      "symbol": "scifort_aggregate_zipf_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate zipf log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "a": "power exponent, strictly greater than one",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "zipf_score_int": {
+      "symbol": "scifort_aggregate_zipf_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate zipf log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "a": "power exponent, strictly greater than one",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "zipfian_score_real": {
+      "symbol": "scifort_aggregate_zipfian_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate zipfian log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "a": "nonnegative power exponent",
+        "n": "positive integer upper support bound",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "zipfian_score_int": {
+      "symbol": "scifort_aggregate_zipfian_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate zipfian log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "a": "nonnegative power exponent",
+        "n": "positive integer upper support bound",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "geninvgauss_score": {
+      "symbol": "scifort_aggregate_geninvgauss_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate geninvgauss log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "p": "real generalized-inverse-Gaussian shape",
+        "b": "strictly positive generalized-inverse-Gaussian shape",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "norminvgauss_score": {
+      "symbol": "scifort_aggregate_norminvgauss_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate norminvgauss log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive normal-inverse-Gaussian tail shape",
+        "b": "skew shape satisfying abs(b) < a",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "skellam_score_real": {
+      "symbol": "scifort_aggregate_skellam_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate skellam log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "mu1": "positive first Poisson mean",
+        "mu2": "positive second Poisson mean",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "skellam_score_int": {
+      "symbol": "scifort_aggregate_skellam_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate skellam log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "mu1": "positive first Poisson mean",
+        "mu2": "positive second Poisson mean",
+        "loc": "lattice shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "genhyperbolic_score": {
+      "symbol": "scifort_aggregate_genhyperbolic_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate genhyperbolic log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "p": "real generalized-hyperbolic tail shape",
+        "a": "positive generalized-hyperbolic shape",
+        "b": "generalized-hyperbolic skew shape",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "nchypergeom_fisher_score_real": {
+      "symbol": "scifort_aggregate_nchypergeom_fisher_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nchypergeom_fisher log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "m": "positive integer population size",
+        "n": "integer number of Type-I objects",
+        "draws": "integer sample size",
+        "odds": "strictly positive Type-I odds ratio",
+        "loc": "support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "nchypergeom_fisher_score_int": {
+      "symbol": "scifort_aggregate_nchypergeom_fisher_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nchypergeom_fisher log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "m": "positive population size",
+        "n": "number of Type-I objects",
+        "draws": "sample size",
+        "odds": "strictly positive Type-I odds ratio",
+        "loc": "support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "nct_score": {
+      "symbol": "scifort_aggregate_nct_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nct log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "df": "positive noncentral-t degrees of freedom",
+        "nc": "finite noncentrality parameter",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "gausshyper_score": {
+      "symbol": "scifort_aggregate_gausshyper_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate gausshyper log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent observations",
+        "a": "positive first beta-shape parameter",
+        "b": "positive second beta-shape parameter",
+        "c": "finite hypergeometric tilt exponent",
+        "zshape": "finite tilt parameter greater than -1",
+        "loc": "location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "nchypergeom_wallenius_score_real": {
+      "symbol": "scifort_aggregate_nchypergeom_wallenius_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nchypergeom_wallenius log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "m": "positive integer population size",
+        "n": "integer number of Type-I objects",
+        "draws": "integer sample size",
+        "odds": "strictly positive Type-I odds ratio",
+        "loc": "support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "nchypergeom_wallenius_score_int": {
+      "symbol": "scifort_aggregate_nchypergeom_wallenius_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate nchypergeom_wallenius log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "m": "positive population size",
+        "n": "number of Type-I objects",
+        "draws": "sample size",
+        "odds": "strictly positive Type-I odds ratio",
+        "loc": "support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "poisson_binom_score_real": {
+      "symbol": "scifort_aggregate_poisson_binom_score_real_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nprob",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "p": [
+          "nprob"
+        ],
+        "gradient": [
+          "nprob"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate poisson_binom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent lattice observations",
+        "p": "Bernoulli success probabilities",
+        "loc": "support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "poisson_binom_score_int": {
+      "symbol": "scifort_aggregate_poisson_binom_score_int_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nprob",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "p": [
+          "nprob"
+        ],
+        "gradient": [
+          "nprob"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate poisson_binom log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent integer observations",
+        "p": "Bernoulli success probabilities",
+        "loc": "support shift (default 0)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc"
+      }
+    },
+    "levy_stable_score": {
+      "symbol": "scifort_aggregate_levy_stable_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate levy_stable log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent Levy-stable observations",
+        "alpha": "stability shape parameter in (0,2]",
+        "beta": "skewness shape parameter in [-1,1]",
+        "loc": "S1 location parameter (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    },
+    "studentized_range_score": {
+      "symbol": "scifort_aggregate_studentized_range_score_f64",
+      "dimensions": [
+        {
+          "name": "ndata",
+          "minimum": 0
+        },
+        {
+          "name": "nscore",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "ndata"
+        ],
+        "gradient": [
+          "nscore"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "SciFort extension: aggregate studentized_range log-likelihood gradient.",
+      "argument_docs": {
+        "data": "independent studentized-range observations",
+        "k": "number-of-means shape parameter, > 1",
+        "df": "degrees of freedom, > 0",
+        "loc": "lower support location (default 0)",
+        "scale": "positive scale parameter (default 1)",
+        "gradient": "summed native log-likelihood gradient in native component order",
+        "status": "zero transport success; 9 invalid buffer shape; native NaNs retained",
+        "has_loc": "zero absent; one present",
+        "has_scale": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "loc": "has_loc",
+        "scale": "has_scale"
+      }
+    }
+  },
+  "argument_docs": {
+    "ndata": "observation count, >= 0",
+    "nprob": "probability count, >= 0",
+    "nscore": "exact native score component count, including zero"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/aggregate_scores_generated.f90",
+    "header": "include/scifort_generated_aggregate_scores.h",
+    "coverage": "bindings/cabi_config/aggregate_scores_coverage.json",
+    "shape_documentation": "docs/aggregate_scores_shapes.md"
+  }
+}

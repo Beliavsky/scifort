@@ -275,6 +275,8 @@ Never trade away correctness or provenance merely to add more functions.
 
   Reviewed real sparse exponential, analytic-action and norm-estimator bridges
   also opt into the prototype.
+
+  Reviewed aggregate distribution-score bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

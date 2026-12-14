@@ -42,6 +42,7 @@ from .probability import Probabilities
 from .multivariate_parameters import MultivariateParameters
 from .distribution_batch import PoissonBinomialBatch, NormalInverseGammaBatch
 from .score import Scores
+from .aggregate_scores import AggregateScores
 from .power_transform import PowerTransforms
 from .random import RandomState
 from .cluster import CLUSTER_GROUPS, Clustering, ClusterNode
@@ -196,7 +197,7 @@ class Scifort(API):
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
-           'Scores', 'PowerTransforms', 'BinnedStatisticResult', 'ArrayResult', 'MultipleComparisonResult',
+           'Scores', 'AggregateScores', 'PowerTransforms', 'BinnedStatisticResult', 'ArrayResult', 'MultipleComparisonResult',
            'PolePlacementResult', 'WhittakerResult', 'CZTPlan', 'ZoomFFTPlan', 'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult',
