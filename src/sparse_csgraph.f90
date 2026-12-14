@@ -83,6 +83,7 @@ contains
 
         if (present(status)) status = csgraph_invalid_input
         n = size(a,1)
+        if (n == huge(n)) return
         if (size(a,2) /= n .or. .not. all(ieee_is_finite(a))) return
         if (count(a /= 0.0_dp, kind=int64) > int(huge(m)-1,int64)) return
         m = count(a /= 0.0_dp)
@@ -103,7 +104,7 @@ contains
     end function csgraph_from_dense
 
     function csgraph_from_edges(n, source, target, weight, status) result(graph)
-        integer, intent(in) :: n !! Number of vertices, may be zero.
+        integer, intent(in) :: n !! Number of vertices; 0 <= n < huge(n) leaves room for n+1 offsets.
         integer, intent(in) :: source(:) !! One-based source vertices.
         integer, intent(in) :: target(:) !! One-based destination vertices.
         real(dp), intent(in) :: weight(:) !! Finite edge weights; zeros allowed.
@@ -113,7 +114,7 @@ contains
         integer :: m, k, i, p
 
         if (present(status)) status = csgraph_invalid_input
-        if (n < 0) return
+        if (n < 0 .or. n == huge(n)) return
         m = size(source)
         if (size(target) /= m .or. size(weight) /= m) return
         if (m == huge(m)) return
@@ -146,7 +147,7 @@ contains
 
         ok = .false.
         n = graph%n
-        if (n < 0) return
+        if (n < 0 .or. n == huge(n)) return
         if (.not. allocated(graph%indptr) .or. .not. allocated(graph%indices) .or. &
             .not. allocated(graph%data)) return
         m = size(graph%indices)

@@ -106,6 +106,11 @@ program test_sparse_csgraph
     call require(.not. valid_csgraph(graph), 'bad offsets rejected')
     call connected_components(graph,n_components,labels,status)
     call require(status == csgraph_invalid_input .and. size(labels) == 0, 'bad graph rejected')
+    graph%n = huge(0)
+    call require(.not. valid_csgraph(graph), 'reject overflowing graph row-pointer extent')
+    other = csgraph_from_edges(huge(0),[1],[1],[0.0_dp],status)
+    call require(status == csgraph_invalid_input, 'reject overflowing constructor row-pointer extent')
+    call require(.not. valid_csgraph(other), 'overflowing constructor leaves invalid result')
 
     print *, 'sparse csgraph regression PASS'
 contains

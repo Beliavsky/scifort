@@ -16363,6 +16363,15 @@ inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
 
+## Square-graph offset extent guards (2026-12-14)
+
+Original MIT maintenance adds explicit default-integer upper-bound guards to
+the square-graph constructors and validator in `src/sparse_csgraph.f90`.
+The guards reject `n == huge(n)` before evaluating the CSR `n+1` offset extent.
+The native regression constructs malformed records and constructor calls with
+that boundary value. No external implementation or new graph algorithm is
+imported; the existing graph provenance and notices are retained.
+
 ## Transactional subroutine owned outputs (2026-12-14)
 
 The `access: "output"` ownership policy, staged-output completion checks and

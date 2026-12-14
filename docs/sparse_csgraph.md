@@ -42,6 +42,9 @@ call laplacian(graph, lap, diagonal, status, use_out_degree=.true.)
 Vertices and CSR offsets are **one-based**: `indptr(1)=1` and
 `indptr(n+1)=size(indices)+1`. All edge weights must be finite `real(dp)`.
 The zero-vertex graph is supported.
+Square-graph vertex counts must leave room for `n+1` in default-integer CSR
+indexing. The largest default-integer value is rejected before allocation or
+offset validation; it cannot describe a representable row-pointer extent.
 
 - `csgraph_from_edges(n, source, target, weight, status)` creates a CSR graph
   from parallel arrays (stored zero-weight and duplicate edges allowed).

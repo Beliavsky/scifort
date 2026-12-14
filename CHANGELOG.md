@@ -1,3 +1,10 @@
+## 2026-12-14 - Safe square-graph offset extents
+
+- Reject square-graph vertex counts that cannot represent the `n+1` CSR offset
+  extent in constructors and validation, before integer overflow or allocation.
+- Check malformed maximum-integer graph records and edge-constructor inputs
+  under integer-overflow traps, alongside all six native graph regression programs.
+
 ## 2026-12-14 - Generated transactional subroutine object outputs
 
 - Support reviewed scalar native record outputs through existing caller-owned
