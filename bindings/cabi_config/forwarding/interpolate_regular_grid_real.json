@@ -1,0 +1,345 @@
+{
+  "entries": [
+    {
+      "name": "construct",
+      "target": "regular_grid_interpolator",
+      "description": "Expose native regular_grid_interpolator through reviewed value transport.",
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ]
+      },
+      "argument_docs": {
+        "axes": "one allocated coordinate vector per grid dimension",
+        "values": "paired grid data in Fortran axis order",
+        "values_shape": "native value extents, rank one through seven",
+        "method": "'linear', 'nearest', 'pchip', 'slinear', 'cubic', 'quintic'",
+        "bounds_error": "flag out-of-range queries (default true)",
+        "fill_value": "out-of-domain value (default quiet NaN)",
+        "extrapolate": "if true, use edge cells outside instead of a fill value",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "destination": "distinct live destination; unchanged on failure"
+      },
+      "owned_array_arguments": {
+        "axes": {
+          "type": "grid_axis",
+          "access": "snapshot"
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "values": "values_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 7
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "regular_grid_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "notes": [
+        "d=size(axes); valid grids have 1<=d<=6 with finite strictly monotone allocated axis vectors.",
+        "values_shape has rank d or d+1 and matching axis lengths; the optional final channel extent is positive.",
+        "The default-integer grid cell product must be representable; native validation remains authoritative.",
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results.",
+        "Invalid construction preserves the destination; native_code is also readable for rejected-model protocol 1."
+      ]
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Expose native valid_grid through reviewed value transport.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "grid to test",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "dimensions",
+      "target": "dimensions",
+      "description": "Expose native grid_dimensions through reviewed value transport.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "interpolation object",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "channels",
+      "target": "channels",
+      "description": "Expose native grid_channels through reviewed value transport.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "interpolation object",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values"
+    },
+    {
+      "name": "evaluate_one",
+      "target": "evaluate",
+      "description": "Expose native evaluate_one through reviewed value transport.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "nu": [
+          "n_nu1"
+        ]
+      },
+      "argument_docs": {
+        "self": "configured grid",
+        "x": "query coordinates",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "override nearest, linear or B-spline",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "evaluate_one",
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "result_argument": "values",
+      "notes": [
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results."
+      ]
+    },
+    {
+      "name": "evaluate_many",
+      "target": "evaluate",
+      "description": "Expose native evaluate_many through reviewed value transport.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1",
+          "n_result2"
+        ]
+      },
+      "argument_docs": {
+        "self": "configured grid",
+        "x": "query points by row, with q >= 0",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "override interpolation method",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "used_result2": "required native result extent"
+      },
+      "specific": "evaluate_many",
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_result1",
+          "used_result2"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results.",
+        "Required result extents are published on capacity status 9; numerical outputs require completed transfer."
+      ]
+    },
+    {
+      "name": "evaluate_values",
+      "target": "evaluate_values",
+      "description": "Expose native evaluate_scalar_batch through reviewed value transport.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1"
+        ]
+      },
+      "argument_docs": {
+        "self": "configured single-channel grid",
+        "x": "query points by row, with q >= 0",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_result1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results.",
+        "Required result extents are published on capacity status 9; numerical outputs require completed transfer."
+      ]
+    },
+    {
+      "name": "evaluate_channels",
+      "target": "evaluate_channels",
+      "description": "Expose native evaluate_all_channels through reviewed value transport.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1"
+        ]
+      },
+      "argument_docs": {
+        "self": "configured grid",
+        "x": "query coordinates",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "interpolation method override",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "regular_grid_real",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_result1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results.",
+        "Required result extents are published on capacity status 9; numerical outputs require completed transfer."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source": "src/interpolate_regular_grid.f90",
+  "native_module": "scifort_interpolate_regular_grid",
+  "module": "scifort_interpolate_regular_grid_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/interpolate_regular_grid_real_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

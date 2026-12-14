@@ -74,8 +74,13 @@ module scifort_interpolate_regular_grid
 contains
 
     function regular_grid_interpolator(axes, values, method, bounds_error, fill_value, extrapolate, status) result(grid)
-        type(grid_axis), intent(in) :: axes(:) !! N strictly increasing or decreasing coordinate axes
-        real(dp), intent(in) :: values(..) !! rank N grid data, or rank N+1 with trailing channels
+        !! Copy real grid samples and prepare the selected rectilinear interpolation method.
+        !! d=size(axes); valid grids have 1<=d<=6, allocated finite strictly monotone axis vectors.
+        !! n_k=size(axes(k)%points)>=1; product(n_k)<=huge(0).
+        !! values has rank d or d+1: grid extents n_1,...,n_d and optional channel count c>=1.
+        !! Spline degrees 1,3,5 require n_k>=degree+1; real PCHIP requires n_k>=4.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); one allocated coordinate vector per grid dimension
+        real(dp), intent(in) :: values(..) !! shape (n_1,...,n_d[,c]); paired grid data in Fortran axis order
         character(len=*), intent(in), optional :: method !! 'linear', 'nearest', 'pchip', 'slinear', 'cubic', 'quintic'
         logical, intent(in), optional :: bounds_error !! flag out-of-range queries (default true)
         real(dp), intent(in), optional :: fill_value !! out-of-domain value (default quiet NaN)
@@ -125,8 +130,13 @@ contains
 
     function complex_regular_grid_interpolator(axes, values, method, bounds_error, fill_value, extrapolate, &
         status) result(grid)
-        type(grid_axis), intent(in) :: axes(:) !! N strictly monotone coordinate vectors
-        complex(dp), intent(in) :: values(..) !! complex rank N data or rank N+1 channels
+        !! Prepare independent real/imaginary grid plans while preserving complex fill values.
+        !! d=size(axes); valid grids have 1<=d<=6, allocated finite strictly monotone axis vectors.
+        !! n_k=size(axes(k)%points)>=1; product(n_k)<=huge(0).
+        !! values has rank d or d+1: grid extents n_1,...,n_d and optional channel count c>=1.
+        !! Spline degrees 1,3,5 require n_k>=degree+1; real PCHIP requires n_k>=4.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); one allocated coordinate vector per grid dimension
+        complex(dp), intent(in) :: values(..) !! shape (n_1,...,n_d[,c]); paired grid data in Fortran axis order
         character(len=*), intent(in), optional :: method !! 'linear', 'nearest' or B-spline; PCHIP rejects complex data
         logical, intent(in), optional :: bounds_error !! whether out-of-range queries report failure
         complex(dp), intent(in), optional :: fill_value !! complex out-of-domain fill value
@@ -191,11 +201,13 @@ contains
     end function complex_regular_grid_interpolator
 
     pure logical function is_spline_method(method) result(ok)
+        !! Recognize the supported tensor-product B-spline method names.
         character(len=*), intent(in) :: method !! interpolation method name
         ok = method == 'slinear' .or. method == 'cubic' .or. method == 'quintic'
     end function is_spline_method
 
     pure logical function supported_grid_method(method) result(ok)
+        !! Recognize every supported rectilinear interpolation method name.
         character(len=*), intent(in) :: method !! interpolation method name
         ok = method == 'nearest' .or. method == 'linear' .or. method == 'pchip' .or. is_spline_method(method)
     end function supported_grid_method
@@ -209,8 +221,11 @@ contains
     ! positive; a small-pivot check catches ill-conditioned input rather
     ! than quietly producing an inaccurate answer.
     subroutine initialize_tensor_spline(grid, values, status)
+        !! Fit tensor-product coefficients by successive banded axis collocation solves.
+        !! d=size(grid%axes), 1<=d<=6; n=product(grid%lengths); c=size(values,2)>=1.
+        !! The selected spline degree is in {1,3,5}; every grid-axis length is at least degree+1.
         type(regular_grid_interpolator_type), intent(inout) :: grid !! validated grid and axis strides
-        real(dp), intent(in) :: values(:,:) !! original grid samples, cells x channels
+        real(dp), intent(in) :: values(:,:) !! shape (n,c); finite gridpoint-major channel columns
         integer, intent(out) :: status !! success or singular/invalid input
         real(dp), allocatable :: coords(:), knots(:), band(:,:), rhs(:)
         real(dp) :: basis(0:5)
@@ -272,8 +287,11 @@ contains
     end subroutine initialize_tensor_spline
 
     subroutine factor_grid_banded(a, degree, status)
+        !! Factor a banded collocation matrix in place with singular-pivot detection.
+        !! 0<=degree<=5; w>=2*degree+1; the first band dimension has lower bound -degree.
+        !! n=size(a,2)>=0; an empty or singular matrix returns singular status.
         integer, intent(in) :: degree !! half-bandwidth of the collocation matrix, <= 5
-        real(dp), intent(inout) :: a(-degree:,:) !! a(i-j,j), overwritten by band LU factors
+        real(dp), intent(inout) :: a(-degree:,:) !! shape (w,n); a(i-j,j), overwritten by band LU factors
         integer, intent(out) :: status !! zero on success, singular otherwise
         real(dp) :: threshold, factor, pivot
         integer :: n, i, row, col
@@ -298,9 +316,12 @@ contains
     end subroutine factor_grid_banded
 
     subroutine solve_grid_banded(a, degree, rhs)
+        !! Apply the stored banded LU factors to one right-hand side in place.
+        !! 0<=degree<=5; w>=2*degree+1; the first band dimension has lower bound -degree.
+        !! n=size(rhs)>=0; m=size(a,2)>=n; supplied LU pivots are finite and nonzero.
         integer, intent(in) :: degree !! half-bandwidth
-        real(dp), intent(in) :: a(-degree:,:) !! factored band matrix
-        real(dp), intent(inout) :: rhs(:) !! RHS overwritten by solution
+        real(dp), intent(in) :: a(-degree:,:) !! shape (w,m); factored band matrix with m>=n
+        real(dp), intent(inout) :: rhs(:) !! shape (n); right-hand side overwritten by solution
         integer :: i, j, n
 
         n = size(rhs)
@@ -322,9 +343,11 @@ contains
     ! reversing this order changes the answer. The current stage is laid out
     ! in Fortran order, with the axis being eliminated as its slowest index.
     subroutine evaluate_tensor_pchip(grid, x, y)
+        !! Collapse PCHIP fibers from the last grid axis to the first for every channel.
+        !! d=size(grid%axes), 1<=d<=6; c=size(grid%values,2)>=1; the grid is initialized.
         class(regular_grid_interpolator_type), intent(in) :: grid !! initialized PCHIP plan
-        real(dp), intent(in) :: x(:) !! query coordinates, one per axis
-        real(dp), intent(out) :: y(:) !! computed output channels
+        real(dp), intent(in) :: x(:) !! shape (d); physical query coordinates
+        real(dp), intent(out) :: y(:) !! shape (c); computed output channels
         real(dp), allocatable :: stage(:,:), folded(:,:), knots(:), samples(:)
         real(dp) :: query
         integer :: d, stride, n, ch, i, j
@@ -355,6 +378,7 @@ contains
     end subroutine evaluate_tensor_pchip
 
     pure real(dp) function pchip_endpoint(h1,h2,s1,s2) result(d)
+        !! Select a shape-preserving one-sided PCHIP endpoint slope.
         real(dp), intent(in) :: h1 !! distance of adjacent endpoint interval
         real(dp), intent(in) :: h2 !! distance of following interval
         real(dp), intent(in) :: s1 !! endpoint secant slope
@@ -371,8 +395,10 @@ contains
     ! Fritsch-Butland harmonic interior slopes and shape-preserving Hermite
     ! evaluation. The same formulas are used by SciFort's 1D PCHIP code.
     pure real(dp) function evaluate_pchip_fiber(knots, samples, query) result(val)
-        real(dp), intent(in) :: knots(:) !! finite, ascending coordinates; length >= 4
-        real(dp), intent(in) :: samples(:) !! finite ordinates, same size
+        !! Evaluate shape-preserving cubic Hermite interpolation along one ascending fiber.
+        !! n=size(knots)>=4; size(samples)=n; knots are finite and strictly increasing.
+        real(dp), intent(in) :: knots(:) !! shape (n); ascending fiber coordinates
+        real(dp), intent(in) :: samples(:) !! shape (n); finite paired ordinates
         real(dp), intent(in) :: query !! interpolation or extrapolation point
         real(dp) :: h(size(knots)-1), delta(size(knots)-1), slope(size(knots))
         real(dp) :: dx, hi, d, u, s, weight1, weight2
@@ -424,7 +450,9 @@ contains
     ! In particular, the endpoint span also applies to polynomial
     ! extrapolation outside the grid without a separate special-case fit.
     subroutine grid_basis(t, degree, x, first, basis, derivative_order, left_limit)
-        real(dp), intent(in) :: t(:) !! nondecreasing knot vector
+        !! Evaluate local B-spline basis weights or derivatives, including endpoint extrapolation.
+        !! n=size(t)-degree-1>=degree+1; degree is in {1,3,5}.
+        real(dp), intent(in) :: t(:) !! shape (n+degree+1); nondecreasing knot vector
         integer, intent(in) :: degree !! spline polynomial degree, in {1,3,5}
         real(dp), intent(in) :: x !! finite coordinate in transformed axis
         integer, intent(out) :: first !! first nonzero coefficient index
@@ -512,10 +540,12 @@ contains
     end subroutine grid_basis
 
     subroutine evaluate_tensor_spline(grid, x, y, nu)
+        !! Accumulate tensor-product basis values or mixed partials across all channels.
+        !! d=size(grid%axes), 1<=d<=6; c=size(grid%values,2)>=1; the grid is initialized.
         class(regular_grid_interpolator_type), intent(in) :: grid !! initialized spline plan
-        real(dp), intent(in) :: x(:) !! one physical point, ndim coordinates
-        real(dp), intent(out) :: y(:) !! interpolated output channels
-        integer, intent(in), optional :: nu(:) !! nonnegative per-axis derivative orders
+        real(dp), intent(in) :: x(:) !! shape (d); physical query coordinates
+        real(dp), intent(out) :: y(:) !! shape (c); computed output channels
+        integer, intent(in), optional :: nu(:) !! shape (d); nonnegative derivative order per axis
         real(dp) :: basis(0:5,max_grid_dim), coord, weight
         integer :: first(max_grid_dim), deg, nd, k, j, digit, offset, index, combos
 
@@ -555,9 +585,12 @@ contains
     end subroutine evaluate_tensor_spline
 
     subroutine initialize_grid(grid, axes, values, method, bounds_error, fill_value, extrapolate, status)
+        !! Validate copied grid data and initialize strides, controls and optional spline factors.
+        !! d=size(axes), 1<=d<=6; n=product(axis_sizes(axes)); c=size(values,2)>=1.
+        !! Every axis is allocated, finite and strictly monotone; its length is at least one.
         type(regular_grid_interpolator_type), intent(out) :: grid !! initialized output grid
-        type(grid_axis), intent(in) :: axes(:) !! validated monotone grid axes
-        real(dp), intent(in) :: values(:,:) !! gridpoint-major columns, Fortran order
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); one coordinate vector per dimension
+        real(dp), intent(in) :: values(:,:) !! shape (n,c); gridpoint-major channel columns
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
         logical, intent(in), optional :: bounds_error !! whether to reject out-of-domain queries
         real(dp), intent(in), optional :: fill_value !! value for out-of-bounds queries
@@ -598,7 +631,9 @@ contains
     end subroutine initialize_grid
 
     logical function valid_axes(axes) result(ok)
-        type(grid_axis), intent(in) :: axes(:) !! axes to validate
+        !! Check axis allocation, monotonicity, finiteness and a safe default-integer cell product.
+        !! d=size(axes)>=0; validity requires 1<=d<=6 and a safe cell product; invalid inputs return false.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); axis records to validate
         integer :: i, n
         real(dp), allocatable :: deltas(:)
         integer(int64) :: cells
@@ -623,7 +658,9 @@ contains
     end function valid_axes
 
     function axis_sizes(axes) result(lengths)
-        type(grid_axis), intent(in) :: axes(:) !! initialized axis array
+        !! Collect the lengths of allocated axis-coordinate vectors.
+        !! d=size(axes)>=0; every points component is allocated, with possibly zero length.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); allocated axis-coordinate records
         integer :: lengths(size(axes))
         integer :: k
         do k = 1, size(axes)
@@ -632,29 +669,38 @@ contains
     end function axis_sizes
 
     integer function grid_cell_count(axes) result(count)
-        type(grid_axis), intent(in) :: axes(:) !! validated axis collection
+        !! Return the safe cell product for previously validated grid axes.
+        !! d=size(axes)>=0; every points component is allocated.
+        !! grid_cell_count is called only after valid_axes confirms a representable default-integer product.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); allocated axis-coordinate records
         count = product(axis_sizes(axes))
     end function grid_cell_count
 
-    logical function valid_grid(self)
+    logical function valid_grid(self) result(value)
+        !! Report whether the real grid owns initialized axes and sampled values.
         class(regular_grid_interpolator_type), intent(in) :: self !! grid to test
-        valid_grid = allocated(self%values) .and. allocated(self%axes)
+        value = allocated(self%values) .and. allocated(self%axes)
     end function valid_grid
 
-    integer function grid_dimensions(self)
+    integer function grid_dimensions(self) result(value)
+        !! Return the dimension count, or zero for an uninitialized real grid.
         class(regular_grid_interpolator_type), intent(in) :: self !! interpolation object
-        grid_dimensions = 0
-        if (self%valid()) grid_dimensions = size(self%axes)
+        value = 0
+        if (self%valid()) value = size(self%axes)
     end function grid_dimensions
 
-    integer function grid_channels(self)
+    integer function grid_channels(self) result(value)
+        !! Return the channel count, or zero for an uninitialized real grid.
         class(regular_grid_interpolator_type), intent(in) :: self !! interpolation object
-        grid_channels = 0
-        if (self%valid()) grid_channels = size(self%values,2)
+        value = 0
+        if (self%valid()) value = size(self%values,2)
     end function grid_channels
 
     function evaluate_one(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Evaluate one point from a single-channel real grid.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured grid
         real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! success, invalid, or out of bounds
@@ -676,7 +722,10 @@ contains
     end function evaluate_one
 
     recursive function evaluate_many(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Evaluate a matrix of points, retaining successful rows and the first failure status.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured grid
         real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! first failure code, or zero
@@ -718,7 +767,10 @@ contains
     end function evaluate_many
 
     function evaluate_scalar_batch(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Evaluate a point matrix from a single-channel grid as a vector.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured single-channel grid
         real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! zero if all requests succeed
@@ -743,7 +795,10 @@ contains
     end function evaluate_scalar_batch
 
     recursive function evaluate_all_channels(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Evaluate one real query across all channels with bounds and method handling.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(regular_grid_interpolator_type), intent(in) :: self !! configured grid
         real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! zero on success
@@ -880,7 +935,9 @@ contains
     end function evaluate_all_channels
 
     integer function axis_lower_cell(axis, x) result(idx)
-        real(dp), intent(in) :: axis(:) !! increasing or decreasing coordinate vector
+        !! Locate a bracketing edge cell in an ascending or descending coordinate vector.
+        !! n=size(axis)>=0; an empty or singleton vector returns cell index one.
+        real(dp), intent(in) :: axis(:) !! shape (n); finite strictly monotone coordinates when n>1
         real(dp), intent(in) :: x !! query coordinate
         integer :: n, lo, hi, mid
         logical :: ascending
@@ -914,23 +971,29 @@ contains
         idx = lo
     end function axis_lower_cell
 
-    logical function valid_complex_grid(self)
+    logical function valid_complex_grid(self) result(value)
+        !! Report whether both real and imaginary grid plans are initialized.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! grid to validate
-        valid_complex_grid = self%real_part%valid() .and. self%imag_part%valid()
+        value = self%real_part%valid() .and. self%imag_part%valid()
     end function valid_complex_grid
 
-    integer function complex_grid_dimensions(self)
+    integer function complex_grid_dimensions(self) result(value)
+        !! Return the dimension count from the real component plan.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! grid object
-        complex_grid_dimensions = self%real_part%dimensions()
+        value = self%real_part%dimensions()
     end function complex_grid_dimensions
 
-    integer function complex_grid_channels(self)
+    integer function complex_grid_channels(self) result(value)
+        !! Return the channel count from the real component plan.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! grid object
-        complex_grid_channels = self%real_part%channels()
+        value = self%real_part%channels()
     end function complex_grid_channels
 
     function evaluate_complex_channels(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Combine real and imaginary channel evaluations for one query.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex-valued interpolator
         real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! zero on success
@@ -966,7 +1029,10 @@ contains
     end function evaluate_complex_channels
 
     function evaluate_complex_one(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Evaluate one point from a single-channel complex grid.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex-valued interpolator
         real(dp), intent(in) :: x(:) !! shape (d); query coordinates
         integer, intent(out), optional :: status !! zero on success
@@ -989,7 +1055,10 @@ contains
     end function evaluate_complex_one
 
     function evaluate_complex_many(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Combine real and imaginary point-matrix results and first failure diagnostics.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex grid
         real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! first nonzero query status
@@ -1026,7 +1095,10 @@ contains
     end function evaluate_complex_many
 
     function evaluate_complex_values(self, x, status, method, nu) result(y)
-        !! d = self%dimensions() for a valid grid; q = size(x,1) for query matrices.
+        !! Evaluate single-channel complex data as a vector with native diagnostics.
+        !! d=self%dimensions(), c=self%channels(); valid grids have 1<=d<=6 and c>=1.
+        !! Vector queries have shape (d), matrix queries (q,d), q>=0; optional nu has shape (d).
+        !! Derivative orders are nonnegative and apply only to the tensor-product spline methods.
         class(complex_regular_grid_interpolator_type), intent(in) :: self !! complex grid
         real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row, with q >= 0
         integer, intent(out), optional :: status !! zero on success
@@ -1052,9 +1124,14 @@ contains
     end function evaluate_complex_values
 
     function interpn_real(axes, values, x, method, bounds_error, fill_value, extrapolate, status) result(y)
-        type(grid_axis), intent(in) :: axes(:) !! monotone coordinates for each dimension
-        real(dp), intent(in) :: values(..) !! N-dimensional data or rank N+1 with channels
-        real(dp), intent(in) :: x(:,:) !! interpolation points, shape (nquery,ndim)
+        !! Construct a temporary real grid and evaluate all supplied query points.
+        !! d=size(axes); valid grids have 1<=d<=6, allocated finite strictly monotone axis vectors.
+        !! n_k=size(axes(k)%points)>=1; product(n_k)<=huge(0).
+        !! values has rank d or d+1: grid extents n_1,...,n_d and optional channel count c>=1.
+        !! Spline degrees 1,3,5 require n_k>=degree+1; real PCHIP requires n_k>=4.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); one allocated coordinate vector per grid dimension
+        real(dp), intent(in) :: values(..) !! shape (n_1,...,n_d[,c]); paired grid data in Fortran axis order
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row; q>=0
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
         logical, intent(in), optional :: bounds_error !! flag out-of-domain coordinates
         real(dp), intent(in), optional :: fill_value !! out-of-domain value
@@ -1069,9 +1146,14 @@ contains
     end function interpn_real
 
     function interpn_complex(axes, values, x, method, bounds_error, fill_value, extrapolate, status) result(y)
-        type(grid_axis), intent(in) :: axes(:) !! monotone coordinates for each dimension
-        complex(dp), intent(in) :: values(..) !! N-dimensional complex samples, optional channels
-        real(dp), intent(in) :: x(:,:) !! interpolation points, shape (nquery,ndim)
+        !! Construct a temporary complex grid and evaluate all supplied query points.
+        !! d=size(axes); valid grids have 1<=d<=6, allocated finite strictly monotone axis vectors.
+        !! n_k=size(axes(k)%points)>=1; product(n_k)<=huge(0).
+        !! values has rank d or d+1: grid extents n_1,...,n_d and optional channel count c>=1.
+        !! Spline degrees 1,3,5 require n_k>=degree+1; real PCHIP requires n_k>=4.
+        type(grid_axis), intent(in) :: axes(:) !! shape (d); one allocated coordinate vector per grid dimension
+        complex(dp), intent(in) :: values(..) !! shape (n_1,...,n_d[,c]); paired grid data in Fortran axis order
+        real(dp), intent(in) :: x(:,:) !! shape (q,d); query points by row; q>=0
         character(len=*), intent(in), optional :: method !! nearest, linear, pchip, slinear, cubic or quintic
         logical, intent(in), optional :: bounds_error !! flag out-of-domain queries
         complex(dp), intent(in), optional :: fill_value !! out-of-domain value

@@ -206,6 +206,12 @@ class Interpolation:
     def aaa(self, x, y, **options):
         return AAA(self._groups, x, y, **options)
 
+    def regular_grid_interpolator(self, axes, values, **options):
+        return RegularGridInterpolator(self._groups, axes, values, **options)
+
+    def interpn(self, axes, values, x, **options):
+        return regular_interpn(self._groups, axes, values, x, **options)
+
     def rect_bivariate_spline(self, x, y, z, **options):
         """Native exact rectangular-grid fit; no smoothing parameter is accepted."""
         return BivariateTCK.from_grid(self._groups, x, y, z, **options)
@@ -343,3 +349,5 @@ from ._bivariate import BIVARIATE_GROUPS, BivariateTCK, SphereSpline
 INTERPOLATE_GROUPS += BIVARIATE_GROUPS
 from ._aaa import AAA_GROUPS, AAA
 INTERPOLATE_GROUPS += AAA_GROUPS
+from ._regular_grid import REGULAR_GRID_GROUPS, RegularGridInterpolator, interpn as regular_interpn
+INTERPOLATE_GROUPS += REGULAR_GRID_GROUPS

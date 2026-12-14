@@ -1,0 +1,312 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "values_shape",
+        "axes",
+        "values",
+        "x",
+        "has_method",
+        "method",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_extrapolate",
+        "extrapolate",
+        "status",
+        "native_code",
+        "used_result1",
+        "used_result2",
+        "result"
+      ],
+      "borrowed_handle_arrays": {
+        "axes": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "complex_arrays": {
+        "result": "interleaved_f64",
+        "values": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "fill_value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_axes1",
+        "n_values1",
+        "n_shape1",
+        "n_x1",
+        "n_x2",
+        "n_result1",
+        "n_result2"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_result1": 0,
+        "n_result2": 0,
+        "n_shape1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_value": "has_fill_value",
+        "method": "has_method"
+      },
+      "procedure": "complex",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_result1": {
+            "argument": "result",
+            "axis": 1
+          },
+          "n_result2": {
+            "argument": "result",
+            "axis": 2
+          },
+          "n_shape1": {
+            "argument": "values_shape",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_result1": 0,
+          "n_result2": 0,
+          "n_shape1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "result": [
+          "n_result1",
+          "n_result2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_interpn_complex"
+      ]
+    },
+    {
+      "arguments": [
+        "values_shape",
+        "axes",
+        "values",
+        "x",
+        "has_method",
+        "method",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_extrapolate",
+        "extrapolate",
+        "status",
+        "native_code",
+        "used_result1",
+        "used_result2",
+        "result"
+      ],
+      "borrowed_handle_arrays": {
+        "axes": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "dimension_order": [
+        "n_axes1",
+        "n_values1",
+        "n_shape1",
+        "n_x1",
+        "n_x2",
+        "n_result1",
+        "n_result2"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_result1": 0,
+        "n_result2": 0,
+        "n_shape1": 0,
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_value": "has_fill_value",
+        "method": "has_method"
+      },
+      "procedure": "real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_result1": {
+            "argument": "result",
+            "axis": 1
+          },
+          "n_result2": {
+            "argument": "result",
+            "axis": 2
+          },
+          "n_shape1": {
+            "argument": "values_shape",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_result1": 0,
+          "n_result2": 0,
+          "n_shape1": 0,
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "result": [
+          "n_result1",
+          "n_result2"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_interpn_real"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/interpolate_interpn_bridge.f90",
+  "source_sha256": "f3a84df826315f179c7705235418e55f0ff727ba9269872aa86ab1873c3ef044"
+}

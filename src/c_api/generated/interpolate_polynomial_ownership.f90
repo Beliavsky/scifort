@@ -19,6 +19,9 @@ module scifort_interpolate_polynomial_ownership
     use scifort_interpolate_sphere, only: fb_owned_type_sphere => sphere_bivariate_spline_type
     use scifort_interpolate_aaa, only: fb_owned_type_aaa_real => aaa_type
     use scifort_interpolate_aaa, only: fb_owned_type_aaa_complex => complex_aaa_type
+    use scifort_interpolate_regular_grid, only: fb_owned_type_grid_axis => grid_axis
+    use scifort_interpolate_regular_grid, only: fb_owned_type_regular_grid_real => regular_grid_interpolator_type
+    use scifort_interpolate_regular_grid, only: fb_owned_type_regular_grid_complex => complex_regular_grid_interpolator_type
     implicit none
     private
     public :: aaa_complex_create
@@ -45,10 +48,13 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_box_bspline_scalar
     public :: fb_owned_box_cubic_channels
     public :: fb_owned_box_cubic_scalar
+    public :: fb_owned_box_grid_axis
     public :: fb_owned_box_legacy_complex
     public :: fb_owned_box_legacy_real
     public :: fb_owned_box_ppoly_complex
     public :: fb_owned_box_ppoly_real
+    public :: fb_owned_box_regular_grid_complex
+    public :: fb_owned_box_regular_grid_real
     public :: fb_owned_box_sphere
     public :: fb_owned_box_tck_bivariate
     public :: fb_owned_box_tck_parametric
@@ -62,15 +68,20 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_type_bspline_scalar
     public :: fb_owned_type_cubic_channels
     public :: fb_owned_type_cubic_scalar
+    public :: fb_owned_type_grid_axis
     public :: fb_owned_type_legacy_complex
     public :: fb_owned_type_legacy_real
     public :: fb_owned_type_ppoly_complex
     public :: fb_owned_type_ppoly_real
+    public :: fb_owned_type_regular_grid_complex
+    public :: fb_owned_type_regular_grid_real
     public :: fb_owned_type_sphere
     public :: fb_owned_type_tck_bivariate
     public :: fb_owned_type_tck_parametric
     public :: fb_owned_type_tck_scalar
     public :: fb_owned_type_tck_state
+    public :: grid_axis_create
+    public :: grid_axis_destroy
     public :: legacy_complex_create
     public :: legacy_complex_destroy
     public :: legacy_real_create
@@ -79,6 +90,10 @@ module scifort_interpolate_polynomial_ownership
     public :: ppoly_complex_destroy
     public :: ppoly_real_create
     public :: ppoly_real_destroy
+    public :: regular_grid_complex_create
+    public :: regular_grid_complex_destroy
+    public :: regular_grid_real_create
+    public :: regular_grid_real_destroy
     public :: sphere_create
     public :: sphere_destroy
     public :: tck_bivariate_create
@@ -140,6 +155,15 @@ module scifort_interpolate_polynomial_ownership
     type :: fb_owned_box_aaa_complex
         type(fb_owned_type_aaa_complex), allocatable :: value
     end type fb_owned_box_aaa_complex
+    type :: fb_owned_box_grid_axis
+        type(fb_owned_type_grid_axis), allocatable :: value
+    end type fb_owned_box_grid_axis
+    type :: fb_owned_box_regular_grid_real
+        type(fb_owned_type_regular_grid_real), allocatable :: value
+    end type fb_owned_box_regular_grid_real
+    type :: fb_owned_box_regular_grid_complex
+        type(fb_owned_type_regular_grid_complex), allocatable :: value
+    end type fb_owned_box_regular_grid_complex
 contains
     recursive subroutine cubic_scalar_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -651,4 +675,94 @@ contains
         end if
         status=0
     end subroutine aaa_complex_destroy
+    recursive subroutine grid_axis_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_grid_axis), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine grid_axis_create
+    recursive subroutine grid_axis_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_grid_axis), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine grid_axis_destroy
+    recursive subroutine regular_grid_real_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_regular_grid_real), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine regular_grid_real_create
+    recursive subroutine regular_grid_real_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_regular_grid_real), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine regular_grid_real_destroy
+    recursive subroutine regular_grid_complex_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_regular_grid_complex), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine regular_grid_complex_create
+    recursive subroutine regular_grid_complex_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_regular_grid_complex), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine regular_grid_complex_destroy
 end module scifort_interpolate_polynomial_ownership

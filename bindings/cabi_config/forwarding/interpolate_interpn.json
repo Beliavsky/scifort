@@ -1,0 +1,168 @@
+{
+  "entries": [
+    {
+      "name": "real",
+      "target": "interpn",
+      "description": "Expose native interpn_real through reviewed value transport.",
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "result": [
+          "n_result1",
+          "n_result2"
+        ]
+      },
+      "argument_docs": {
+        "axes": "one allocated coordinate vector per grid dimension",
+        "values": "paired grid data in Fortran axis order",
+        "values_shape": "native value extents, rank one through seven",
+        "x": "query points by row; q>=0",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "bounds_error": "flag out-of-domain coordinates",
+        "fill_value": "out-of-domain value",
+        "extrapolate": "permit extrapolation instead of fill",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "result": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "used_result2": "required native result extent"
+      },
+      "specific": "interpn_real",
+      "owned_array_arguments": {
+        "axes": {
+          "type": "grid_axis",
+          "access": "snapshot"
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "values": "values_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 7
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "result_argument": "result",
+      "result_capacity": {
+        "sizes": [
+          "used_result1",
+          "used_result2"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "d=size(axes); valid grids have 1<=d<=6 with finite strictly monotone allocated axis vectors.",
+        "values_shape has rank d or d+1 and matching axis lengths; the optional final channel extent is positive.",
+        "The default-integer grid cell product must be representable; native validation remains authoritative.",
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results.",
+        "Required result extents are published on capacity status 9; numerical outputs require completed transfer."
+      ]
+    },
+    {
+      "name": "complex",
+      "target": "complex_interpn",
+      "description": "Expose native interpn_complex through reviewed value transport.",
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "result": [
+          "n_result1",
+          "n_result2"
+        ]
+      },
+      "argument_docs": {
+        "axes": "one allocated coordinate vector per grid dimension",
+        "values": "paired grid data in Fortran axis order",
+        "values_shape": "native value extents, rank one through seven",
+        "x": "query points by row; q>=0",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "bounds_error": "flag out-of-domain queries",
+        "fill_value": "out-of-domain value",
+        "extrapolate": "extrapolate from edge cells if true",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "result": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "used_result2": "required native result extent"
+      },
+      "specific": "interpn_complex",
+      "owned_array_arguments": {
+        "axes": {
+          "type": "grid_axis",
+          "access": "snapshot"
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "values": "values_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 7
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "result_argument": "result",
+      "result_capacity": {
+        "sizes": [
+          "used_result1",
+          "used_result2"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "d=size(axes); valid grids have 1<=d<=6 with finite strictly monotone allocated axis vectors.",
+        "values_shape has rank d or d+1 and matching axis lengths; the optional final channel extent is positive.",
+        "The default-integer grid cell product must be representable; native validation remains authoritative.",
+        "Protocol zero means completed transfer; inspect native_code, including for partial query results.",
+        "Required result extents are published on capacity status 9; numerical outputs require completed transfer."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source": "src/interpolate_regular_grid.f90",
+  "native_module": "scifort_interpolate_regular_grid",
+  "module": "scifort_interpolate_interpn_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/interpolate_interpn_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

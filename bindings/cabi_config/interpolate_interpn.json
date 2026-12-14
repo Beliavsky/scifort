@@ -1,0 +1,259 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_interpn_bridge.f90",
+  "module": "scifort_interpolate_interpn_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_interpn",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_INTERPN_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "real": {
+      "symbol": "scifort_interpolate_interpn_real",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_shape1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_result1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "result": [
+          "n_result1",
+          "n_result2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native interpn_real through reviewed value transport.",
+      "argument_docs": {
+        "axes": "one allocated coordinate vector per grid dimension",
+        "values": "paired grid data in Fortran axis order",
+        "values_shape": "native value extents, rank one through seven",
+        "x": "query points by row; q>=0",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "bounds_error": "flag out-of-domain coordinates",
+        "fill_value": "out-of-domain value",
+        "extrapolate": "permit extrapolation instead of fill",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "result": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "used_result2": "required native result extent",
+        "has_method": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "borrowed_handle_arrays": {
+        "axes": {
+          "type": "interpolate_grid_axis",
+          "release_symbol": "scifort_interpolate_grid_axis_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "complex": {
+      "symbol": "scifort_interpolate_interpn_complex",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_shape1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_result1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "result": [
+          "n_result1",
+          "n_result2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native interpn_complex through reviewed value transport.",
+      "argument_docs": {
+        "axes": "one allocated coordinate vector per grid dimension",
+        "values": "paired grid data in Fortran axis order",
+        "values_shape": "native value extents, rank one through seven",
+        "x": "query points by row; q>=0",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "bounds_error": "flag out-of-domain queries",
+        "fill_value": "out-of-domain value",
+        "extrapolate": "extrapolate from edge cells if true",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "result": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "used_result2": "required native result extent",
+        "has_method": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "borrowed_handle_arrays": {
+        "axes": {
+          "type": "interpolate_grid_axis",
+          "release_symbol": "scifort_interpolate_grid_axis_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "n_axes1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_shape1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_result1": "explicit buffer extent",
+    "n_result2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_interpn_generated.f90",
+    "header": "include/scifort_generated_interpolate_interpn.h",
+    "coverage": "bindings/cabi_config/interpolate_interpn_coverage.json",
+    "shape_documentation": "docs/interpolate_interpn_shapes.md"
+  }
+}

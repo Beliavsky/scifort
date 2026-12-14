@@ -731,5 +731,9 @@
   "interpolate_sphere.json",
   "interpolate_aaa.json",
   "interpolate_aaa_real.json",
-  "interpolate_aaa_complex.json"
+  "interpolate_aaa_complex.json",
+  "interpolate_grid_axis.json",
+  "interpolate_regular_grid_real.json",
+  "interpolate_regular_grid_complex.json",
+  "interpolate_interpn.json"
 ]

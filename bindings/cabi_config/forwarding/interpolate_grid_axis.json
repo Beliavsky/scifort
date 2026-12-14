@@ -1,0 +1,55 @@
+{
+  "entries": [],
+  "value_constructors": [
+    {
+      "name": "from_values",
+      "type": "grid_axis",
+      "destination": "destination",
+      "components": {
+        "points": [
+          "n"
+        ]
+      },
+      "completion": null,
+      "description": "Copy a public axis-coordinate record; native grid construction validates it.",
+      "argument_docs": {
+        "points": "coordinate data copied without numerical validation",
+        "destination": "live owning axis box; preserved on error",
+        "status": "zero successful copy; allocation 8; invalid owner/shape 9"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "points",
+      "type": "grid_axis",
+      "component": "points",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "p"
+      ],
+      "sizes": [
+        "used"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy the allocated axis coordinates, or an empty vector.",
+      "argument_docs": {
+        "state": "live axis owner",
+        "values": "copied coordinate vector",
+        "used": "required vector length",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source": "src/interpolate_regular_grid.f90",
+  "native_module": "scifort_interpolate_regular_grid",
+  "module": "scifort_interpolate_grid_axis_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/interpolate_grid_axis_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

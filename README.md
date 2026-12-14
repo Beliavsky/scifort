@@ -220,6 +220,8 @@ add cubic attitude interpolation and arbitrary-rank rotation/rigid arrays.
 groups and reduction, Hausdorff distances, Procrustes fits and great-circle paths.
 [Owned spatial objects](docs/spatial_objects_c_api.md) add KD-tree queries and
 copied hull, halfspace and spherical-Voronoi geometry with native C/Python owners.
+[Regular-grid interpolation interfaces](docs/interpolate_regular_grid_c_api.md) add
+real/complex rectilinear models, channels, partial derivatives and `interpn`.
 [AAA rational approximation interfaces](docs/interpolate_aaa_c_api.md) add
 real/complex construction, evaluation, spectra, cleanup and retained diagnostics.
 [Bivariate and spherical spline interfaces](docs/interpolate_bivariate_c_api.md)

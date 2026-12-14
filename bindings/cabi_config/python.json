@@ -39330,6 +39330,147 @@
           "self": "approximation"
         }
       }
+    },
+    "interpolate_grid_axis": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_grid_axis.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "points": {
+          "p": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_regular_grid_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_regular_grid_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_many": {
+          "n_result1": 0,
+          "n_result2": 0
+        },
+        "evaluate_values": {
+          "n_result1": 0
+        },
+        "evaluate_channels": {
+          "n_result1": 0
+        }
+      },
+      "dimension_defaults": {
+        "evaluate_one": {
+          "n_nu1": 0
+        },
+        "evaluate_many": {
+          "n_nu1": 0
+        },
+        "evaluate_values": {
+          "n_nu1": 0
+        },
+        "evaluate_channels": {
+          "n_nu1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "grid"
+        },
+        "dimensions": {
+          "self": "grid"
+        },
+        "channels": {
+          "self": "grid"
+        },
+        "evaluate_one": {
+          "self": "grid"
+        },
+        "evaluate_many": {
+          "self": "grid"
+        },
+        "evaluate_values": {
+          "self": "grid"
+        },
+        "evaluate_channels": {
+          "self": "grid"
+        }
+      }
+    },
+    "interpolate_regular_grid_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_regular_grid_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_many": {
+          "n_result1": 0,
+          "n_result2": 0
+        },
+        "evaluate_values": {
+          "n_result1": 0
+        },
+        "evaluate_channels": {
+          "n_result1": 0
+        }
+      },
+      "dimension_defaults": {
+        "evaluate_one": {
+          "n_nu1": 0
+        },
+        "evaluate_many": {
+          "n_nu1": 0
+        },
+        "evaluate_values": {
+          "n_nu1": 0
+        },
+        "evaluate_channels": {
+          "n_nu1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "grid"
+        },
+        "dimensions": {
+          "self": "grid"
+        },
+        "channels": {
+          "self": "grid"
+        },
+        "evaluate_one": {
+          "self": "grid"
+        },
+        "evaluate_many": {
+          "self": "grid"
+        },
+        "evaluate_values": {
+          "self": "grid"
+        },
+        "evaluate_channels": {
+          "self": "grid"
+        }
+      }
+    },
+    "interpolate_interpn": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_interpn.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "real": {
+          "n_result1": 0,
+          "n_result2": 0
+        },
+        "complex": {
+          "n_result1": 0,
+          "n_result2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
     }
   },
   "reduction_facades": {

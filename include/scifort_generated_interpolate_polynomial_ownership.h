@@ -144,6 +144,22 @@ void scifort_interpolate_cubic_scalar_create(void ** arg_handle, int *arg_status
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_interpolate_cubic_scalar_destroy(void ** arg_handle, int *arg_status);
 
+/* Manage caller-owned native grid_axis values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_grid_axis_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native grid_axis values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_grid_axis_destroy(void ** arg_handle, int *arg_status);
+
 /* Manage caller-owned native legacy_complex values.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
@@ -207,6 +223,38 @@ void scifort_interpolate_ppoly_real_create(void ** arg_handle, int *arg_status);
  * Handle outputs are owning; release exactly once with the configured destructor.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_interpolate_ppoly_real_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native regular_grid_complex values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_regular_grid_complex_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native regular_grid_complex values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_regular_grid_complex_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native regular_grid_real values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_regular_grid_real_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native regular_grid_real values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_regular_grid_real_destroy(void ** arg_handle, int *arg_status);
 
 /* Manage caller-owned native sphere values.
  * All scalar output pointers must also be valid and non-NULL.

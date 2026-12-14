@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_grid_axis_bridge.f90",
+  "module": "scifort_interpolate_grid_axis_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_grid_axis",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_GRID_AXIS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_values": {
+      "symbol": "scifort_interpolate_grid_axis_from_values",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy a public axis-coordinate record; native grid construction validates it.",
+      "argument_docs": {
+        "points": "coordinate data copied without numerical validation",
+        "destination": "live owning axis box; preserved on error",
+        "status": "zero successful copy; allocation 8; invalid owner/shape 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_grid_axis",
+          "release_symbol": "scifort_interpolate_grid_axis_destroy"
+        }
+      }
+    },
+    "points": {
+      "symbol": "scifort_interpolate_grid_axis_points",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy the allocated axis coordinates, or an empty vector.",
+      "argument_docs": {
+        "state": "live axis owner",
+        "values": "copied coordinate vector",
+        "used": "required vector length",
+        "status": "zero success; invalid owner/capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "interpolate_grid_axis",
+          "release_symbol": "scifort_interpolate_grid_axis_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "explicit buffer extent",
+    "p": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_grid_axis_generated.f90",
+    "header": "include/scifort_generated_interpolate_grid_axis.h",
+    "coverage": "bindings/cabi_config/interpolate_grid_axis_coverage.json",
+    "shape_documentation": "docs/interpolate_grid_axis_shapes.md"
+  }
+}

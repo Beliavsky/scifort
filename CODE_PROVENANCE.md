@@ -1,3 +1,16 @@
+## Regular-grid interpolation foreign interfaces (2026-12-13)
+
+The consuming ownership/forwarding/C/Python policies, generated adapters,
+Python facade and integration tests are original MIT code. Existing native
+interpolation formulas and their mathematical provenance are unchanged. Native
+changes add procedure/argument/shape documentation and explicitly name six getter
+results; executable expressions match the preceding version after that local
+result-variable renaming. No numerical implementation or external dependency is
+imported. Installed SciPy 1.15.3 supplies black-box reference evaluations; its
+implementation source is not copied. The generic prerequisite changes are
+recorded separately below; project-specific method/status policies stay outside
+the tool implementation.
+
 ## Generic record-copy and owned-array rank transport (2026-12-13)
 
 The generator extensions and standalone compiled regression fixtures are original

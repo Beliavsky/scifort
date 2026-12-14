@@ -183,6 +183,28 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_interpolate_cubic_scalar_destroy`; copied aliases become invalid.
 
+## grid_axis_create
+
+Manage caller-owned native grid_axis values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_grid_axis` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_grid_axis_destroy`; copied aliases become invalid.
+
+## grid_axis_destroy
+
+Manage caller-owned native grid_axis values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_grid_axis` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_grid_axis_destroy`; copied aliases become invalid.
+
 ## legacy_complex_create
 
 Manage caller-owned native legacy_complex values.
@@ -270,6 +292,50 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `interpolate_ppoly_real` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_interpolate_ppoly_real_destroy`; copied aliases become invalid.
+
+## regular_grid_complex_create
+
+Manage caller-owned native regular_grid_complex values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_regular_grid_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_regular_grid_complex_destroy`; copied aliases become invalid.
+
+## regular_grid_complex_destroy
+
+Manage caller-owned native regular_grid_complex values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_regular_grid_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_regular_grid_complex_destroy`; copied aliases become invalid.
+
+## regular_grid_real_create
+
+Manage caller-owned native regular_grid_real values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_regular_grid_real` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_regular_grid_real_destroy`; copied aliases become invalid.
+
+## regular_grid_real_destroy
+
+Manage caller-owned native regular_grid_real values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_regular_grid_real` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_regular_grid_real_destroy`; copied aliases become invalid.
 
 ## sphere_create
 

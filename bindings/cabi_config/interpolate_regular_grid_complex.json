@@ -1,0 +1,473 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_regular_grid_complex_bridge.f90",
+  "module": "scifort_interpolate_regular_grid_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_regular_grid_complex",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_REGULAR_GRID_COMPLEX_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "construct": {
+      "symbol": "scifort_interpolate_regular_grid_complex_construct",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native complex_regular_grid_interpolator through reviewed value transport.",
+      "argument_docs": {
+        "axes": "one allocated coordinate vector per grid dimension",
+        "values": "paired grid data in Fortran axis order",
+        "values_shape": "native value extents, rank one through seven",
+        "method": "'linear', 'nearest' or B-spline; PCHIP rejects complex data",
+        "bounds_error": "whether out-of-range queries report failure",
+        "fill_value": "complex out-of-domain fill value",
+        "extrapolate": "edge-cell extrapolation if true",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "destination": "distinct live destination; unchanged on failure",
+        "has_method": "zero absent; one present",
+        "has_bounds_error": "zero absent; one present",
+        "has_fill_value": "zero absent; one present",
+        "has_extrapolate": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "borrowed_handle_arrays": {
+        "axes": {
+          "type": "interpolate_grid_axis",
+          "release_symbol": "scifort_interpolate_grid_axis_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "bounds_error": "has_bounds_error",
+        "fill_value": "has_fill_value",
+        "extrapolate": "has_extrapolate"
+      },
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_regular_grid_complex_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native valid_complex_grid through reviewed value transport.",
+      "argument_docs": {
+        "self": "grid to validate",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "dimensions": {
+      "symbol": "scifort_interpolate_regular_grid_complex_dimensions",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native complex_grid_dimensions through reviewed value transport.",
+      "argument_docs": {
+        "self": "grid object",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "channels": {
+      "symbol": "scifort_interpolate_regular_grid_complex_channels",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native complex_grid_channels through reviewed value transport.",
+      "argument_docs": {
+        "self": "grid object",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "evaluate_one": {
+      "symbol": "scifort_interpolate_regular_grid_complex_evaluate_one",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_nu1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "nu": [
+          "n_nu1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native evaluate_complex_one through reviewed value transport.",
+      "argument_docs": {
+        "self": "complex-valued interpolator",
+        "x": "query coordinates",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "has_method": "zero absent; one present",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      }
+    },
+    "evaluate_many": {
+      "symbol": "scifort_interpolate_regular_grid_complex_evaluate_many",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_nu1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1",
+          "n_result2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native evaluate_complex_many through reviewed value transport.",
+      "argument_docs": {
+        "self": "complex grid",
+        "x": "query points by row, with q >= 0",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "used_result2": "required native result extent",
+        "has_method": "zero absent; one present",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      }
+    },
+    "evaluate_values": {
+      "symbol": "scifort_interpolate_regular_grid_complex_evaluate_values",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        },
+        {
+          "name": "n_nu1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native evaluate_complex_values through reviewed value transport.",
+      "argument_docs": {
+        "self": "complex grid",
+        "x": "query points by row, with q >= 0",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "has_method": "zero absent; one present",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      }
+    },
+    "evaluate_channels": {
+      "symbol": "scifort_interpolate_regular_grid_complex_evaluate_channels",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_nu1",
+          "minimum": 0
+        },
+        {
+          "name": "n_result1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Expose native evaluate_complex_channels through reviewed value transport.",
+      "argument_docs": {
+        "self": "complex-valued interpolator",
+        "x": "query coordinates",
+        "status": "zero completed transfer; transport allocation 8; invalid owner/capacity 9; inspect native_code; unusable constructor returns 1",
+        "method": "nearest, linear, pchip, slinear, cubic or quintic",
+        "nu": "partial derivative order per grid axis",
+        "native_code": "native outcome: success 0, invalid 1, out of bounds 2, singular spline 3",
+        "values": "native result copied into caller-owned storage",
+        "used_result1": "required native result extent",
+        "has_method": "zero absent; one present",
+        "has_nu": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_regular_grid_complex",
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "character_inputs": {
+        "method": {
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "slinear": 3,
+          "cubic": 4,
+          "quintic": 5
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_axes1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_shape1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_nu1": "explicit buffer extent",
+    "n_x2": "explicit buffer extent",
+    "n_result1": "explicit buffer extent",
+    "n_result2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_regular_grid_complex_generated.f90",
+    "header": "include/scifort_generated_interpolate_regular_grid_complex.h",
+    "coverage": "bindings/cabi_config/interpolate_regular_grid_complex_coverage.json",
+    "shape_documentation": "docs/interpolate_regular_grid_complex_shapes.md"
+  }
+}

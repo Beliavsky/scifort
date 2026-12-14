@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5022,
+    "array_adapters": 5048,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6420,
-    "python": 6214,
+    "exports": 6452,
+    "python": 6240,
     "scalar": 1192
   },
   "procedures": [
@@ -20424,6 +20424,18 @@
       "python": "interpolate_global_ownership.krogh_real_destroy"
     },
     {
+      "array_adapter": "scifort_interpolate_grid_axis_from_values",
+      "module": "scifort_interpolate_grid_axis_bridge",
+      "procedure": "from_values",
+      "python": "interpolate_grid_axis.from_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_grid_axis_points",
+      "module": "scifort_interpolate_grid_axis_bridge",
+      "procedure": "points",
+      "python": "interpolate_grid_axis.points"
+    },
+    {
       "array_adapter": "scifort_interpolate_griddata_complex_matrix",
       "module": "scifort_interpolate_griddata_bridge",
       "procedure": "complex_matrix",
@@ -20470,6 +20482,18 @@
       "module": "scifort_interpolate_griddata_cubic_bridge",
       "procedure": "real_vector",
       "python": "interpolate_griddata_cubic.real_vector"
+    },
+    {
+      "array_adapter": "scifort_interpolate_interpn_complex",
+      "module": "scifort_interpolate_interpn_bridge",
+      "procedure": "complex",
+      "python": "interpolate_interpn.complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_interpn_real",
+      "module": "scifort_interpolate_interpn_bridge",
+      "procedure": "real",
+      "python": "interpolate_interpn.real"
     },
     {
       "array_adapter": "scifort_interpolate_krogh_complex_channels",
@@ -21009,6 +21033,13 @@
     },
     {
       "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_grid_axis",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_box_legacy_complex",
@@ -21033,6 +21064,20 @@
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_box_ppoly_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_regular_grid_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_regular_grid_real",
       "scalar_generated": false
     },
     {
@@ -21128,6 +21173,13 @@
     },
     {
       "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_grid_axis",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_type_legacy_complex",
@@ -21152,6 +21204,20 @@
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_type_ppoly_real",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_regular_grid_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_regular_grid_real",
       "scalar_generated": false
     },
     {
@@ -21188,6 +21254,18 @@
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_type_tck_state",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_interpolate_grid_axis_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "grid_axis_create",
+      "python": "interpolate_polynomial_ownership.grid_axis_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_grid_axis_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "grid_axis_destroy",
+      "python": "interpolate_polynomial_ownership.grid_axis_destroy"
     },
     {
       "array_adapter": "scifort_interpolate_legacy_complex_create",
@@ -21236,6 +21314,30 @@
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "ppoly_real_destroy",
       "python": "interpolate_polynomial_ownership.ppoly_real_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "regular_grid_complex_create",
+      "python": "interpolate_polynomial_ownership.regular_grid_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "regular_grid_complex_destroy",
+      "python": "interpolate_polynomial_ownership.regular_grid_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "regular_grid_real_create",
+      "python": "interpolate_polynomial_ownership.regular_grid_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "regular_grid_real_destroy",
+      "python": "interpolate_polynomial_ownership.regular_grid_real_destroy"
     },
     {
       "array_adapter": "scifort_interpolate_sphere_create",
@@ -21614,6 +21716,102 @@
       "module": "scifort_interpolate_rbf_real_bridge",
       "procedure": "value",
       "python": "interpolate_rbf_real.value"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_channels",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "channels",
+      "python": "interpolate_regular_grid_complex.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_construct",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "construct",
+      "python": "interpolate_regular_grid_complex.construct"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_dimensions",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "dimensions",
+      "python": "interpolate_regular_grid_complex.dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_evaluate_channels",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "evaluate_channels",
+      "python": "interpolate_regular_grid_complex.evaluate_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_evaluate_many",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_regular_grid_complex.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_evaluate_one",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_regular_grid_complex.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_evaluate_values",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "evaluate_values",
+      "python": "interpolate_regular_grid_complex.evaluate_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_complex_valid",
+      "module": "scifort_interpolate_regular_grid_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_regular_grid_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_channels",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "channels",
+      "python": "interpolate_regular_grid_real.channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_construct",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "construct",
+      "python": "interpolate_regular_grid_real.construct"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_dimensions",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "dimensions",
+      "python": "interpolate_regular_grid_real.dimensions"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_evaluate_channels",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "evaluate_channels",
+      "python": "interpolate_regular_grid_real.evaluate_channels"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_evaluate_many",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "evaluate_many",
+      "python": "interpolate_regular_grid_real.evaluate_many"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_evaluate_one",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "evaluate_one",
+      "python": "interpolate_regular_grid_real.evaluate_one"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_evaluate_values",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "evaluate_values",
+      "python": "interpolate_regular_grid_real.evaluate_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_regular_grid_real_valid",
+      "module": "scifort_interpolate_regular_grid_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_regular_grid_real.valid"
     },
     {
       "array_adapter": "scifort_interpolate_clough_complex_create",

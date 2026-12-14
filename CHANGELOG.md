@@ -1,3 +1,12 @@
+## 2026-12-13 - Regular-grid interpolation foreign interfaces
+
+- Add 26 generated C/Python entries for axis records, real/complex regular-grid
+  models, all native evaluation forms, partial derivatives and interpn.
+- Preserve optional controls, input copies, partial query matrices, native
+  diagnostics, invalid-construction rollback and explicit channel extents.
+- Document constrained array shapes and procedure purposes throughout the native
+  provider; name six existing getter results without changing numerical formulas.
+
 ## 2026-12-13 - Generic record copies and runtime-rank owned-array inputs
 
 - Permit explicitly reviewed data-only public record constructors with

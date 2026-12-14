@@ -240,6 +240,53 @@
           "type": "aaa_core"
         }
       ]
+    },
+    "grid_axis": {
+      "source": "src/interpolate_regular_grid.f90",
+      "module": "scifort_interpolate_regular_grid",
+      "type": "grid_axis",
+      "create": "grid_axis_create",
+      "destroy": "grid_axis_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "regular_grid_real": {
+      "source": "src/interpolate_regular_grid.f90",
+      "module": "scifort_interpolate_regular_grid",
+      "type": "regular_grid_interpolator_type",
+      "create": "regular_grid_real_create",
+      "destroy": "regular_grid_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_regular_grid.f90",
+          "module": "scifort_interpolate_regular_grid",
+          "type": "grid_axis"
+        }
+      ]
+    },
+    "regular_grid_complex": {
+      "source": "src/interpolate_regular_grid.f90",
+      "module": "scifort_interpolate_regular_grid",
+      "type": "complex_regular_grid_interpolator_type",
+      "create": "regular_grid_complex_create",
+      "destroy": "regular_grid_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_regular_grid.f90",
+          "module": "scifort_interpolate_regular_grid",
+          "type": "regular_grid_interpolator_type"
+        },
+        {
+          "source": "src/interpolate_regular_grid.f90",
+          "module": "scifort_interpolate_regular_grid",
+          "type": "grid_axis"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/interpolate_polynomial_ownership.f90"

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6420 |
+| exports | 6452 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5022 |
+| array_adapters | 5048 |
 | elementwise | 1192 |
-| python | 6214 |
+| python | 6240 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3014,6 +3014,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_global_ownership | krogh_complex_destroy |  |  | scifort_interpolate_krogh_complex_destroy |  | interpolate_global_ownership.krogh_complex_destroy |
 | scifort_interpolate_global_ownership | krogh_real_create |  |  | scifort_interpolate_krogh_real_create |  | interpolate_global_ownership.krogh_real_create |
 | scifort_interpolate_global_ownership | krogh_real_destroy |  |  | scifort_interpolate_krogh_real_destroy |  | interpolate_global_ownership.krogh_real_destroy |
+| scifort_interpolate_grid_axis_bridge | from_values |  |  | scifort_interpolate_grid_axis_from_values |  | interpolate_grid_axis.from_values |
+| scifort_interpolate_grid_axis_bridge | points |  |  | scifort_interpolate_grid_axis_points |  | interpolate_grid_axis.points |
 | scifort_interpolate_griddata_bridge | complex_matrix |  |  | scifort_interpolate_griddata_complex_matrix |  | interpolate_griddata.complex_matrix |
 | scifort_interpolate_griddata_bridge | complex_vector |  |  | scifort_interpolate_griddata_complex_vector |  | interpolate_griddata.complex_vector |
 | scifort_interpolate_griddata_bridge | real_matrix |  |  | scifort_interpolate_griddata_real_matrix |  | interpolate_griddata.real_matrix |
@@ -3022,6 +3024,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_griddata_cubic_bridge | complex_vector |  |  | scifort_interpolate_griddata_cubic_complex_vector |  | interpolate_griddata_cubic.complex_vector |
 | scifort_interpolate_griddata_cubic_bridge | real_matrix |  |  | scifort_interpolate_griddata_cubic_real_matrix |  | interpolate_griddata_cubic.real_matrix |
 | scifort_interpolate_griddata_cubic_bridge | real_vector |  |  | scifort_interpolate_griddata_cubic_real_vector |  | interpolate_griddata_cubic.real_vector |
+| scifort_interpolate_interpn_bridge | complex |  |  | scifort_interpolate_interpn_complex |  | interpolate_interpn.complex |
+| scifort_interpolate_interpn_bridge | real |  |  | scifort_interpolate_interpn_real |  | interpolate_interpn.real |
 | scifort_interpolate_krogh_complex_bridge | channels |  |  | scifort_interpolate_krogh_complex_channels |  | interpolate_krogh_complex.channels |
 | scifort_interpolate_krogh_complex_bridge | derivative |  |  | scifort_interpolate_krogh_complex_derivative |  | interpolate_krogh_complex.derivative |
 | scifort_interpolate_krogh_complex_bridge | derivatives |  |  | scifort_interpolate_krogh_complex_derivatives |  | interpolate_krogh_complex.derivatives |
@@ -3110,10 +3114,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bspline_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_channels |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_cubic_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_grid_axis |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_legacy_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_regular_grid_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_regular_grid_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_sphere |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_bivariate |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_parametric |  |  |  |  |  |
@@ -3127,15 +3134,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bspline_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_channels |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_cubic_scalar |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_grid_axis |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_legacy_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_regular_grid_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_regular_grid_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_sphere |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_bivariate |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_parametric |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_state |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | grid_axis_create |  |  | scifort_interpolate_grid_axis_create |  | interpolate_polynomial_ownership.grid_axis_create |
+| scifort_interpolate_polynomial_ownership | grid_axis_destroy |  |  | scifort_interpolate_grid_axis_destroy |  | interpolate_polynomial_ownership.grid_axis_destroy |
 | scifort_interpolate_polynomial_ownership | legacy_complex_create |  |  | scifort_interpolate_legacy_complex_create |  | interpolate_polynomial_ownership.legacy_complex_create |
 | scifort_interpolate_polynomial_ownership | legacy_complex_destroy |  |  | scifort_interpolate_legacy_complex_destroy |  | interpolate_polynomial_ownership.legacy_complex_destroy |
 | scifort_interpolate_polynomial_ownership | legacy_real_create |  |  | scifort_interpolate_legacy_real_create |  | interpolate_polynomial_ownership.legacy_real_create |
@@ -3144,6 +3156,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | ppoly_complex_destroy |  |  | scifort_interpolate_ppoly_complex_destroy |  | interpolate_polynomial_ownership.ppoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | ppoly_real_create |  |  | scifort_interpolate_ppoly_real_create |  | interpolate_polynomial_ownership.ppoly_real_create |
 | scifort_interpolate_polynomial_ownership | ppoly_real_destroy |  |  | scifort_interpolate_ppoly_real_destroy |  | interpolate_polynomial_ownership.ppoly_real_destroy |
+| scifort_interpolate_polynomial_ownership | regular_grid_complex_create |  |  | scifort_interpolate_regular_grid_complex_create |  | interpolate_polynomial_ownership.regular_grid_complex_create |
+| scifort_interpolate_polynomial_ownership | regular_grid_complex_destroy |  |  | scifort_interpolate_regular_grid_complex_destroy |  | interpolate_polynomial_ownership.regular_grid_complex_destroy |
+| scifort_interpolate_polynomial_ownership | regular_grid_real_create |  |  | scifort_interpolate_regular_grid_real_create |  | interpolate_polynomial_ownership.regular_grid_real_create |
+| scifort_interpolate_polynomial_ownership | regular_grid_real_destroy |  |  | scifort_interpolate_regular_grid_real_destroy |  | interpolate_polynomial_ownership.regular_grid_real_destroy |
 | scifort_interpolate_polynomial_ownership | sphere_create |  |  | scifort_interpolate_sphere_create |  | interpolate_polynomial_ownership.sphere_create |
 | scifort_interpolate_polynomial_ownership | sphere_destroy |  |  | scifort_interpolate_sphere_destroy |  | interpolate_polynomial_ownership.sphere_destroy |
 | scifort_interpolate_polynomial_ownership | tck_bivariate_create |  |  | scifort_interpolate_tck_bivariate_create |  | interpolate_polynomial_ownership.tck_bivariate_create |
@@ -3207,6 +3223,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_rbf_real_bridge | get_dimensions |  |  | scifort_interpolate_rbf_real_get_dimensions |  | interpolate_rbf_real.get_dimensions |
 | scifort_interpolate_rbf_real_bridge | valid |  |  | scifort_interpolate_rbf_real_valid |  | interpolate_rbf_real.valid |
 | scifort_interpolate_rbf_real_bridge | value |  |  | scifort_interpolate_rbf_real_value |  | interpolate_rbf_real.value |
+| scifort_interpolate_regular_grid_complex_bridge | channels |  |  | scifort_interpolate_regular_grid_complex_channels |  | interpolate_regular_grid_complex.channels |
+| scifort_interpolate_regular_grid_complex_bridge | construct |  |  | scifort_interpolate_regular_grid_complex_construct |  | interpolate_regular_grid_complex.construct |
+| scifort_interpolate_regular_grid_complex_bridge | dimensions |  |  | scifort_interpolate_regular_grid_complex_dimensions |  | interpolate_regular_grid_complex.dimensions |
+| scifort_interpolate_regular_grid_complex_bridge | evaluate_channels |  |  | scifort_interpolate_regular_grid_complex_evaluate_channels |  | interpolate_regular_grid_complex.evaluate_channels |
+| scifort_interpolate_regular_grid_complex_bridge | evaluate_many |  |  | scifort_interpolate_regular_grid_complex_evaluate_many |  | interpolate_regular_grid_complex.evaluate_many |
+| scifort_interpolate_regular_grid_complex_bridge | evaluate_one |  |  | scifort_interpolate_regular_grid_complex_evaluate_one |  | interpolate_regular_grid_complex.evaluate_one |
+| scifort_interpolate_regular_grid_complex_bridge | evaluate_values |  |  | scifort_interpolate_regular_grid_complex_evaluate_values |  | interpolate_regular_grid_complex.evaluate_values |
+| scifort_interpolate_regular_grid_complex_bridge | valid |  |  | scifort_interpolate_regular_grid_complex_valid |  | interpolate_regular_grid_complex.valid |
+| scifort_interpolate_regular_grid_real_bridge | channels |  |  | scifort_interpolate_regular_grid_real_channels |  | interpolate_regular_grid_real.channels |
+| scifort_interpolate_regular_grid_real_bridge | construct |  |  | scifort_interpolate_regular_grid_real_construct |  | interpolate_regular_grid_real.construct |
+| scifort_interpolate_regular_grid_real_bridge | dimensions |  |  | scifort_interpolate_regular_grid_real_dimensions |  | interpolate_regular_grid_real.dimensions |
+| scifort_interpolate_regular_grid_real_bridge | evaluate_channels |  |  | scifort_interpolate_regular_grid_real_evaluate_channels |  | interpolate_regular_grid_real.evaluate_channels |
+| scifort_interpolate_regular_grid_real_bridge | evaluate_many |  |  | scifort_interpolate_regular_grid_real_evaluate_many |  | interpolate_regular_grid_real.evaluate_many |
+| scifort_interpolate_regular_grid_real_bridge | evaluate_one |  |  | scifort_interpolate_regular_grid_real_evaluate_one |  | interpolate_regular_grid_real.evaluate_one |
+| scifort_interpolate_regular_grid_real_bridge | evaluate_values |  |  | scifort_interpolate_regular_grid_real_evaluate_values |  | interpolate_regular_grid_real.evaluate_values |
+| scifort_interpolate_regular_grid_real_bridge | valid |  |  | scifort_interpolate_regular_grid_real_valid |  | interpolate_regular_grid_real.valid |
 | scifort_interpolate_scattered_ownership | clough_complex_create |  |  | scifort_interpolate_clough_complex_create |  | interpolate_scattered_ownership.clough_complex_create |
 | scifort_interpolate_scattered_ownership | clough_complex_destroy |  |  | scifort_interpolate_clough_complex_destroy |  | interpolate_scattered_ownership.clough_complex_destroy |
 | scifort_interpolate_scattered_ownership | clough_real_create |  |  | scifort_interpolate_clough_real_create |  | interpolate_scattered_ownership.clough_real_create |

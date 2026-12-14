@@ -1,0 +1,102 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "points",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_values",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "points",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "points": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_grid_axis_from_values"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used",
+        "status"
+      ],
+      "dimension_order": [
+        "p"
+      ],
+      "dimensions": {
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "p": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "p"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_grid_axis_points"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/interpolate_grid_axis_bridge.f90",
+  "source_sha256": "c40f78927882dc1183060b40f5ebca254ef21e7a3a99060fc660e6a3bcf49274"
+}

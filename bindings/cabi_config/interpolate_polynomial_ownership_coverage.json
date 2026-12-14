@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 34,
+  "generated_symbol_count": 40,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -523,6 +523,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "fb_owned_box_grid_axis",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_box_legacy_complex",
       "reason": "Internal owner; C uses opaque handles.",
       "state": "excluded"
@@ -540,6 +545,16 @@
     {
       "procedure": "fb_owned_box_ppoly_real",
       "reason": "Internal owner; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_regular_grid_complex",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_regular_grid_real",
+      "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
     },
     {
@@ -608,6 +623,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "fb_owned_type_grid_axis",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_type_legacy_complex",
       "reason": "Internal owner; C uses opaque handles.",
       "state": "excluded"
@@ -625,6 +645,16 @@
     {
       "procedure": "fb_owned_type_ppoly_real",
       "reason": "Internal owner; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_regular_grid_complex",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_regular_grid_real",
+      "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
     },
     {
@@ -651,6 +681,66 @@
       "procedure": "fb_owned_type_tck_state",
       "reason": "Internal owner; C uses opaque handles.",
       "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_axis_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_grid_axis_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "grid_axis_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_grid_axis_destroy"
+      ]
     },
     {
       "arguments": [
@@ -890,6 +980,126 @@
       "status_argument": "status",
       "symbols": [
         "scifort_interpolate_ppoly_real_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy",
+          "type": "interpolate_regular_grid_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "regular_grid_complex_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_complex_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_regular_grid_complex_destroy",
+          "type": "interpolate_regular_grid_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "regular_grid_complex_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_complex_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "regular_grid_real_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "regular_grid_real_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_destroy"
       ]
     },
     {
@@ -1193,7 +1403,7 @@
       ]
     }
   ],
-  "public_api_count": 68,
+  "public_api_count": 80,
   "source": "src/c_api/generated/interpolate_polynomial_ownership.f90",
-  "source_sha256": "c16f95a8f4522a86f5f6ddccec324a62b52f477ada59523f48514f5b9f1490c1"
+  "source_sha256": "9a7ae8b26213eebba07a1f7a43fb9382be99343d3954523e742d858dd284f807"
 }

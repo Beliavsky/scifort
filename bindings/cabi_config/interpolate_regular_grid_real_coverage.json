@@ -1,0 +1,593 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "values_shape",
+        "axes",
+        "values",
+        "has_method",
+        "method",
+        "has_bounds_error",
+        "bounds_error",
+        "has_fill_value",
+        "fill_value",
+        "has_extrapolate",
+        "extrapolate",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "borrowed_handle_arrays": {
+        "axes": {
+          "release_symbol": "scifort_interpolate_grid_axis_destroy",
+          "type": "interpolate_grid_axis"
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "dimension_order": [
+        "n_axes1",
+        "n_values1",
+        "n_shape1"
+      ],
+      "dimensions": {
+        "n_axes1": 0,
+        "n_shape1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "bounds_error": {
+          "false": 0,
+          "true": 1
+        },
+        "extrapolate": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "bounds_error": "has_bounds_error",
+        "extrapolate": "has_extrapolate",
+        "fill_value": "has_fill_value",
+        "method": "has_method"
+      },
+      "procedure": "construct",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          },
+          "n_shape1": {
+            "argument": "values_shape",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0,
+          "n_shape1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ],
+        "values": [
+          "n_values1"
+        ],
+        "values_shape": [
+          "n_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_construct"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dimensions",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_dimensions"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "has_method",
+        "method",
+        "has_nu",
+        "nu",
+        "native_code",
+        "used_result1",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_nu1",
+        "n_result1"
+      ],
+      "dimensions": {
+        "n_nu1": 0,
+        "n_result1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "procedure": "evaluate_channels",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_nu1": {
+            "argument": "nu",
+            "axis": 1
+          },
+          "n_result1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_nu1": 0,
+          "n_result1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_evaluate_channels"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "has_method",
+        "method",
+        "has_nu",
+        "nu",
+        "native_code",
+        "used_result1",
+        "used_result2",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_nu1",
+        "n_result1",
+        "n_result2"
+      ],
+      "dimensions": {
+        "n_nu1": 0,
+        "n_result1": 0,
+        "n_result2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "procedure": "evaluate_many",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_nu1": {
+            "argument": "nu",
+            "axis": 1
+          },
+          "n_result1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_result2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_nu1": 0,
+          "n_result1": 0,
+          "n_result2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1",
+          "n_result2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_evaluate_many"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "has_method",
+        "method",
+        "has_nu",
+        "nu",
+        "native_code",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_nu1"
+      ],
+      "dimensions": {
+        "n_nu1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "procedure": "evaluate_one",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_nu1": {
+            "argument": "nu",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_nu1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nu": [
+          "n_nu1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_evaluate_one"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "x",
+        "status",
+        "has_method",
+        "method",
+        "has_nu",
+        "nu",
+        "native_code",
+        "used_result1",
+        "values"
+      ],
+      "character_inputs": {
+        "method": {
+          "cubic": 4,
+          "linear": 0,
+          "nearest": 1,
+          "pchip": 2,
+          "quintic": 5,
+          "slinear": 3
+        }
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_nu1",
+        "n_result1"
+      ],
+      "dimensions": {
+        "n_nu1": 0,
+        "n_result1": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_arrays": {
+        "nu": "has_nu"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "method": "has_method"
+      },
+      "procedure": "evaluate_values",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_nu1": {
+            "argument": "nu",
+            "axis": 1
+          },
+          "n_result1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_nu1": 0,
+          "n_result1": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nu": [
+          "n_nu1"
+        ],
+        "values": [
+          "n_result1"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_evaluate_values"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_regular_grid_real_destroy",
+          "type": "interpolate_regular_grid_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_regular_grid_real_valid"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/interpolate_regular_grid_real_bridge.f90",
+  "source_sha256": "710b5bf587b35368cd58a5c975de82137f0e54ad1d297c8255631ef5983232bb"
+}

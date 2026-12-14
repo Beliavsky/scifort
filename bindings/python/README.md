@@ -1,5 +1,8 @@
 # SciFort Python interface
 
+Owned [regular-grid interfaces](../../docs/interpolate_regular_grid_c_api.md) cover
+real/complex models, scalar/channel queries, derivatives, bounds and `interpn`.
+
 Owned [AAA rational approximation interfaces](../../docs/interpolate_aaa_c_api.md)
 cover real/complex construction, queries, spectra, cleanup and native diagnostics.
 

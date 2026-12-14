@@ -50,7 +50,7 @@ from .interpolate import (INTERPOLATE_GROUPS, Interpolation, RBFInterpolator,
                           NearestNDInterpolator, LinearNDInterpolator, CloughTocher2DInterpolator,
                           PPoly, BPoly, CubicInterpolator, BSpline, Interp1D, BarycentricInterpolator,
                           KroghInterpolator, FloaterHormannInterpolator, FitpackTCK, FitpackContinuation,
-                          BivariateTCK, SphereSpline, AAA)
+                          BivariateTCK, SphereSpline, AAA, RegularGridInterpolator)
 from ._spatial_transforms import (
     SPATIAL_TRANSFORM_GROUPS, Rotation, RotationRNG, RotationSlerp, RigidTransform)
 from ._spatial_extended import EXTENDED_TRANSFORM_GROUPS, RotationSpline, TransformArray
@@ -194,4 +194,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'SphericalVoronoi', 'KDTree', 'RBFInterpolator', 'NearestNDInterpolator',
            'LinearNDInterpolator', 'CloughTocher2DInterpolator', 'PPoly', 'BPoly', 'CubicInterpolator',
            'BSpline', 'Interp1D', 'BarycentricInterpolator', 'KroghInterpolator', 'FloaterHormannInterpolator',
-           'FitpackTCK', 'FitpackContinuation', 'BivariateTCK', 'SphereSpline', 'AAA']
+           'FitpackTCK', 'FitpackContinuation', 'BivariateTCK', 'SphereSpline', 'AAA',
+           'RegularGridInterpolator']

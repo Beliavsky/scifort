@@ -254,6 +254,8 @@ Never trade away correctness or provenance merely to add more functions.
   calculus and explicit-continuation bridges also opt into the prototype.
   Reviewed real/complex AAA construction, evaluation, copied-field, spectrum
   and cleanup bridges also opt into the prototype.
+  Reviewed grid-axis record, real/complex regular-grid construction/evaluation
+  and interpn bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.
