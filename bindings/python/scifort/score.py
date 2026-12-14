@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """SciFort extension: native standardized distribution scores with NumPy broadcasting."""
 from ._batch import apply_batch
+from .aggregate_scores import AggregateScores
 
 
 class Scores:
@@ -8,6 +9,15 @@ class Scores:
 
     def __init__(self, api):
         self._bridge = api.score_batch
+        bridge = getattr(api, 'aggregate_scores', None)
+        self._aggregate = None if bridge is None else AggregateScores(bridge)
+
+    @property
+    def aggregate(self):
+        """Native summed log-likelihood gradients for all implemented families."""
+        if self._aggregate is None:
+            raise AttributeError('This library has no aggregate-score interface')
+        return self._aggregate
 
     def ncf(self, x, dfn, dfd, nc, *, out=None):
         """Standardized noncentral F log density and dfn/dfd/nc/x derivatives."""

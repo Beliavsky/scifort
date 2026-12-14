@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5600,
+    "array_adapters": 5751,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7054,
-    "python": 6792,
+    "exports": 7205,
+    "python": 6943,
     "scalar": 1192
   },
   "procedures": [
@@ -19,6 +19,912 @@
       "module": "scifort_adaptive_quadrature_bridge",
       "procedure": "adaptive_quad_vec",
       "python": "adaptive_quadrature.quad_vec"
+    },
+    {
+      "array_adapter": "scifort_aggregate_alpha_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "alpha_score",
+      "python": "aggregate_scores.alpha_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_anglit_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "anglit_score",
+      "python": "aggregate_scores.anglit_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_arcsine_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "arcsine_score",
+      "python": "aggregate_scores.arcsine_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_argus_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "argus_score",
+      "python": "aggregate_scores.argus_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_bernoulli_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "bernoulli_score_int",
+      "python": "aggregate_scores.bernoulli_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_bernoulli_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "bernoulli_score_real",
+      "python": "aggregate_scores.bernoulli_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_beta_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "beta_score",
+      "python": "aggregate_scores.beta_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_betabinom_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "betabinom_score_int",
+      "python": "aggregate_scores.betabinom_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_betabinom_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "betabinom_score_real",
+      "python": "aggregate_scores.betabinom_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_betanbinom_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "betanbinom_score_int",
+      "python": "aggregate_scores.betanbinom_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_betanbinom_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "betanbinom_score_real",
+      "python": "aggregate_scores.betanbinom_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_betaprime_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "betaprime_score",
+      "python": "aggregate_scores.betaprime_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_binomial_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "binomial_score_int",
+      "python": "aggregate_scores.binomial_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_binomial_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "binomial_score_real",
+      "python": "aggregate_scores.binomial_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_boltzmann_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "boltzmann_score_int",
+      "python": "aggregate_scores.boltzmann_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_boltzmann_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "boltzmann_score_real",
+      "python": "aggregate_scores.boltzmann_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_bradford_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "bradford_score",
+      "python": "aggregate_scores.bradford_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_burr12_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "burr12_score",
+      "python": "aggregate_scores.burr12_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_burr_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "burr_score",
+      "python": "aggregate_scores.burr_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_cauchy_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "cauchy_score",
+      "python": "aggregate_scores.cauchy_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_chi2_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "chi2_score",
+      "python": "aggregate_scores.chi2_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_chi_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "chi_score",
+      "python": "aggregate_scores.chi_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_cosine_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "cosine_score",
+      "python": "aggregate_scores.cosine_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_crystalball_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "crystalball_score",
+      "python": "aggregate_scores.crystalball_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_dgamma_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "dgamma_score",
+      "python": "aggregate_scores.dgamma_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_dlaplace_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "dlaplace_score_int",
+      "python": "aggregate_scores.dlaplace_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_dlaplace_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "dlaplace_score_real",
+      "python": "aggregate_scores.dlaplace_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_dpareto_lognorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "dpareto_lognorm_score",
+      "python": "aggregate_scores.dpareto_lognorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_dweibull_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "dweibull_score",
+      "python": "aggregate_scores.dweibull_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_erlang_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "erlang_score",
+      "python": "aggregate_scores.erlang_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_exponential_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "exponential_score",
+      "python": "aggregate_scores.exponential_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_exponnorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "exponnorm_score",
+      "python": "aggregate_scores.exponnorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_exponpow_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "exponpow_score",
+      "python": "aggregate_scores.exponpow_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_exponweib_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "exponweib_score",
+      "python": "aggregate_scores.exponweib_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_f_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "f_score",
+      "python": "aggregate_scores.f_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_fatiguelife_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "fatiguelife_score",
+      "python": "aggregate_scores.fatiguelife_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_fisk_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "fisk_score",
+      "python": "aggregate_scores.fisk_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_foldcauchy_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "foldcauchy_score",
+      "python": "aggregate_scores.foldcauchy_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_foldnorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "foldnorm_score",
+      "python": "aggregate_scores.foldnorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gamma_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gamma_score",
+      "python": "aggregate_scores.gamma_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gausshyper_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gausshyper_score",
+      "python": "aggregate_scores.gausshyper_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_genexpon_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "genexpon_score",
+      "python": "aggregate_scores.genexpon_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_genextreme_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "genextreme_score",
+      "python": "aggregate_scores.genextreme_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gengamma_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gengamma_score",
+      "python": "aggregate_scores.gengamma_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_genhalflogistic_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "genhalflogistic_score",
+      "python": "aggregate_scores.genhalflogistic_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_genhyperbolic_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "genhyperbolic_score",
+      "python": "aggregate_scores.genhyperbolic_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_geninvgauss_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "geninvgauss_score",
+      "python": "aggregate_scores.geninvgauss_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_genlogistic_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "genlogistic_score",
+      "python": "aggregate_scores.genlogistic_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gennorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gennorm_score",
+      "python": "aggregate_scores.gennorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_genpareto_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "genpareto_score",
+      "python": "aggregate_scores.genpareto_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_geometric_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "geometric_score_int",
+      "python": "aggregate_scores.geometric_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_geometric_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "geometric_score_real",
+      "python": "aggregate_scores.geometric_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gibrat_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gibrat_score",
+      "python": "aggregate_scores.gibrat_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gompertz_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gompertz_score",
+      "python": "aggregate_scores.gompertz_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gumbel_l_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gumbel_l_score",
+      "python": "aggregate_scores.gumbel_l_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_gumbel_r_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "gumbel_r_score",
+      "python": "aggregate_scores.gumbel_r_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_halfcauchy_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "halfcauchy_score",
+      "python": "aggregate_scores.halfcauchy_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_halfgennorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "halfgennorm_score",
+      "python": "aggregate_scores.halfgennorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_halflogistic_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "halflogistic_score",
+      "python": "aggregate_scores.halflogistic_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_halfnorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "halfnorm_score",
+      "python": "aggregate_scores.halfnorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_hypergeom_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "hypergeom_score_int",
+      "python": "aggregate_scores.hypergeom_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_hypergeom_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "hypergeom_score_real",
+      "python": "aggregate_scores.hypergeom_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_hypsecant_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "hypsecant_score",
+      "python": "aggregate_scores.hypsecant_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_invgamma_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "invgamma_score",
+      "python": "aggregate_scores.invgamma_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_invgauss_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "invgauss_score",
+      "python": "aggregate_scores.invgauss_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_invweibull_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "invweibull_score",
+      "python": "aggregate_scores.invweibull_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_irwinhall_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "irwinhall_score",
+      "python": "aggregate_scores.irwinhall_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_jf_skew_t_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "jf_skew_t_score",
+      "python": "aggregate_scores.jf_skew_t_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_johnsonsb_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "johnsonsb_score",
+      "python": "aggregate_scores.johnsonsb_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_johnsonsu_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "johnsonsu_score",
+      "python": "aggregate_scores.johnsonsu_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_kappa3_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "kappa3_score",
+      "python": "aggregate_scores.kappa3_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_kappa4_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "kappa4_score",
+      "python": "aggregate_scores.kappa4_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_ksone_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "ksone_score",
+      "python": "aggregate_scores.ksone_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_kstwo_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "kstwo_score",
+      "python": "aggregate_scores.kstwo_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_kstwobign_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "kstwobign_score",
+      "python": "aggregate_scores.kstwobign_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_landau_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "landau_score",
+      "python": "aggregate_scores.landau_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_laplace_asymmetric_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "laplace_asymmetric_score",
+      "python": "aggregate_scores.laplace_asymmetric_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_laplace_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "laplace_score",
+      "python": "aggregate_scores.laplace_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_levy_l_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "levy_l_score",
+      "python": "aggregate_scores.levy_l_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_levy_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "levy_score",
+      "python": "aggregate_scores.levy_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_levy_stable_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "levy_stable_score",
+      "python": "aggregate_scores.levy_stable_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_loggamma_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "loggamma_score",
+      "python": "aggregate_scores.loggamma_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_logistic_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "logistic_score",
+      "python": "aggregate_scores.logistic_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_loglaplace_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "loglaplace_score",
+      "python": "aggregate_scores.loglaplace_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_lognormal_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "lognormal_score",
+      "python": "aggregate_scores.lognormal_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_logser_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "logser_score_int",
+      "python": "aggregate_scores.logser_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_logser_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "logser_score_real",
+      "python": "aggregate_scores.logser_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_loguniform_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "loguniform_score",
+      "python": "aggregate_scores.loguniform_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_lomax_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "lomax_score",
+      "python": "aggregate_scores.lomax_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_maxwell_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "maxwell_score",
+      "python": "aggregate_scores.maxwell_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_mielke_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "mielke_score",
+      "python": "aggregate_scores.mielke_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_moyal_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "moyal_score",
+      "python": "aggregate_scores.moyal_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nakagami_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nakagami_score",
+      "python": "aggregate_scores.nakagami_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_ncf_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "ncf_score",
+      "python": "aggregate_scores.ncf_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nchypergeom_fisher_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nchypergeom_fisher_score_int",
+      "python": "aggregate_scores.nchypergeom_fisher_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nchypergeom_fisher_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nchypergeom_fisher_score_real",
+      "python": "aggregate_scores.nchypergeom_fisher_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nchypergeom_wallenius_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nchypergeom_wallenius_score_int",
+      "python": "aggregate_scores.nchypergeom_wallenius_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nchypergeom_wallenius_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nchypergeom_wallenius_score_real",
+      "python": "aggregate_scores.nchypergeom_wallenius_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nct_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nct_score",
+      "python": "aggregate_scores.nct_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_ncx2_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "ncx2_score",
+      "python": "aggregate_scores.ncx2_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_negative_binomial_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "negative_binomial_score_int",
+      "python": "aggregate_scores.negative_binomial_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_negative_binomial_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "negative_binomial_score_real",
+      "python": "aggregate_scores.negative_binomial_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nhypergeom_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nhypergeom_score_int",
+      "python": "aggregate_scores.nhypergeom_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_nhypergeom_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "nhypergeom_score_real",
+      "python": "aggregate_scores.nhypergeom_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_normal_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "normal_score",
+      "python": "aggregate_scores.normal_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_norminvgauss_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "norminvgauss_score",
+      "python": "aggregate_scores.norminvgauss_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_pareto_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "pareto_score",
+      "python": "aggregate_scores.pareto_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_pearson3_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "pearson3_score",
+      "python": "aggregate_scores.pearson3_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_planck_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "planck_score_int",
+      "python": "aggregate_scores.planck_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_planck_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "planck_score_real",
+      "python": "aggregate_scores.planck_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_poisson_binom_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "poisson_binom_score_int",
+      "python": "aggregate_scores.poisson_binom_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_poisson_binom_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "poisson_binom_score_real",
+      "python": "aggregate_scores.poisson_binom_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_poisson_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "poisson_score_int",
+      "python": "aggregate_scores.poisson_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_poisson_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "poisson_score_real",
+      "python": "aggregate_scores.poisson_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_powerlaw_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "powerlaw_score",
+      "python": "aggregate_scores.powerlaw_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_powerlognorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "powerlognorm_score",
+      "python": "aggregate_scores.powerlognorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_powernorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "powernorm_score",
+      "python": "aggregate_scores.powernorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_randint_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "randint_score_int",
+      "python": "aggregate_scores.randint_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_randint_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "randint_score_real",
+      "python": "aggregate_scores.randint_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_rayleigh_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "rayleigh_score",
+      "python": "aggregate_scores.rayleigh_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_rdist_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "rdist_score",
+      "python": "aggregate_scores.rdist_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_recipinvgauss_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "recipinvgauss_score",
+      "python": "aggregate_scores.recipinvgauss_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_rel_breitwigner_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "rel_breitwigner_score",
+      "python": "aggregate_scores.rel_breitwigner_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_rice_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "rice_score",
+      "python": "aggregate_scores.rice_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_semicircular_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "semicircular_score",
+      "python": "aggregate_scores.semicircular_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_skellam_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "skellam_score_int",
+      "python": "aggregate_scores.skellam_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_skellam_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "skellam_score_real",
+      "python": "aggregate_scores.skellam_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_skewcauchy_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "skewcauchy_score",
+      "python": "aggregate_scores.skewcauchy_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_skewnorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "skewnorm_score",
+      "python": "aggregate_scores.skewnorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_studentized_range_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "studentized_range_score",
+      "python": "aggregate_scores.studentized_range_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_t_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "t_score",
+      "python": "aggregate_scores.t_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_trapezoid_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "trapezoid_score",
+      "python": "aggregate_scores.trapezoid_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_triang_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "triang_score",
+      "python": "aggregate_scores.triang_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_truncexpon_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "truncexpon_score",
+      "python": "aggregate_scores.truncexpon_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_truncnorm_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "truncnorm_score",
+      "python": "aggregate_scores.truncnorm_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_truncpareto_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "truncpareto_score",
+      "python": "aggregate_scores.truncpareto_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_truncweibull_min_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "truncweibull_min_score",
+      "python": "aggregate_scores.truncweibull_min_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_tukeylambda_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "tukeylambda_score",
+      "python": "aggregate_scores.tukeylambda_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_uniform_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "uniform_score",
+      "python": "aggregate_scores.uniform_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_vonmises_line_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "vonmises_line_score",
+      "python": "aggregate_scores.vonmises_line_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_vonmises_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "vonmises_score",
+      "python": "aggregate_scores.vonmises_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_wald_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "wald_score",
+      "python": "aggregate_scores.wald_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_weibull_max_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "weibull_max_score",
+      "python": "aggregate_scores.weibull_max_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_weibull_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "weibull_score",
+      "python": "aggregate_scores.weibull_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_wrapcauchy_score_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "wrapcauchy_score",
+      "python": "aggregate_scores.wrapcauchy_score"
+    },
+    {
+      "array_adapter": "scifort_aggregate_yulesimon_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "yulesimon_score_int",
+      "python": "aggregate_scores.yulesimon_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_yulesimon_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "yulesimon_score_real",
+      "python": "aggregate_scores.yulesimon_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_zipf_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "zipf_score_int",
+      "python": "aggregate_scores.zipf_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_zipf_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "zipf_score_real",
+      "python": "aggregate_scores.zipf_score_real"
+    },
+    {
+      "array_adapter": "scifort_aggregate_zipfian_score_int_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "zipfian_score_int",
+      "python": "aggregate_scores.zipfian_score_int"
+    },
+    {
+      "array_adapter": "scifort_aggregate_zipfian_score_real_f64",
+      "module": "scifort_aggregate_scores_bridge",
+      "procedure": "zipfian_score_real",
+      "python": "aggregate_scores.zipfian_score_real"
     },
     {
       "array_adapter": "scifort_ai_zeros_f64",

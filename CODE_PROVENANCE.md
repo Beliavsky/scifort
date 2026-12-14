@@ -1,3 +1,13 @@
+## Aggregate distribution-score foreign interfaces (2026-12-14)
+
+The aggregate-score forwarding/C policies, Python facade, component metadata
+and integration tests are original MIT interface code. They call existing
+`scifort_score` procedures without importing or altering their numerical
+implementations. Applicable native notices and provenance remain in force.
+Tests reuse SciFort's reviewed sampling fixtures and call NumPy/SciPy for
+development-time references and interior observations; their implementation
+code is not copied and no runtime dependency is added to the Fortran library.
+
 ## Coverage audit syntax projections (2026-12-14)
 
 The named SELECT RANK association projection, scoped-alias call filtering and

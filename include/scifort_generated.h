@@ -3,6 +3,7 @@
 #ifndef SCIFORT_GENERATED_H
 #define SCIFORT_GENERATED_H
 #include "scifort_generated_adaptive_quadrature.h"
+#include "scifort_generated_aggregate_scores.h"
 #include "scifort_generated_airy_values.h"
 #include "scifort_generated_airy_zeros.h"
 #include "scifort_generated_alpha.h"

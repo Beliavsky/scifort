@@ -40946,6 +40946,475 @@
       "defaults": {},
       "output_dimensions": {},
       "dimension_defaults": {}
+    },
+    "aggregate_scores": {
+      "manifests": [
+        "bindings/cabi_config/aggregate_scores.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "normal_score": {
+          "nscore": 2
+        },
+        "uniform_score": {
+          "nscore": 2
+        },
+        "exponential_score": {
+          "nscore": 2
+        },
+        "laplace_score": {
+          "nscore": 2
+        },
+        "logistic_score": {
+          "nscore": 2
+        },
+        "cauchy_score": {
+          "nscore": 2
+        },
+        "rayleigh_score": {
+          "nscore": 2
+        },
+        "gamma_score": {
+          "nscore": 3
+        },
+        "chi2_score": {
+          "nscore": 3
+        },
+        "t_score": {
+          "nscore": 3
+        },
+        "lognormal_score": {
+          "nscore": 3
+        },
+        "weibull_score": {
+          "nscore": 3
+        },
+        "pareto_score": {
+          "nscore": 3
+        },
+        "beta_score": {
+          "nscore": 4
+        },
+        "f_score": {
+          "nscore": 4
+        },
+        "gumbel_r_score": {
+          "nscore": 2
+        },
+        "gumbel_l_score": {
+          "nscore": 2
+        },
+        "powerlaw_score": {
+          "nscore": 3
+        },
+        "triang_score": {
+          "nscore": 3
+        },
+        "genpareto_score": {
+          "nscore": 3
+        },
+        "arcsine_score": {
+          "nscore": 2
+        },
+        "halfnorm_score": {
+          "nscore": 2
+        },
+        "halfcauchy_score": {
+          "nscore": 2
+        },
+        "lomax_score": {
+          "nscore": 3
+        },
+        "chi_score": {
+          "nscore": 3
+        },
+        "maxwell_score": {
+          "nscore": 2
+        },
+        "cosine_score": {
+          "nscore": 2
+        },
+        "semicircular_score": {
+          "nscore": 2
+        },
+        "anglit_score": {
+          "nscore": 2
+        },
+        "moyal_score": {
+          "nscore": 2
+        },
+        "landau_score": {
+          "nscore": 2
+        },
+        "hypsecant_score": {
+          "nscore": 2
+        },
+        "halflogistic_score": {
+          "nscore": 2
+        },
+        "bernoulli_score_real": {
+          "nscore": 1
+        },
+        "bernoulli_score_int": {
+          "nscore": 1
+        },
+        "poisson_score_real": {
+          "nscore": 1
+        },
+        "poisson_score_int": {
+          "nscore": 1
+        },
+        "geometric_score_real": {
+          "nscore": 1
+        },
+        "geometric_score_int": {
+          "nscore": 1
+        },
+        "binomial_score_real": {
+          "nscore": 1
+        },
+        "binomial_score_int": {
+          "nscore": 1
+        },
+        "negative_binomial_score_real": {
+          "nscore": 2
+        },
+        "negative_binomial_score_int": {
+          "nscore": 2
+        },
+        "invgamma_score": {
+          "nscore": 3
+        },
+        "invgauss_score": {
+          "nscore": 3
+        },
+        "levy_score": {
+          "nscore": 2
+        },
+        "loglaplace_score": {
+          "nscore": 3
+        },
+        "bradford_score": {
+          "nscore": 3
+        },
+        "truncexpon_score": {
+          "nscore": 3
+        },
+        "fisk_score": {
+          "nscore": 3
+        },
+        "dweibull_score": {
+          "nscore": 3
+        },
+        "alpha_score": {
+          "nscore": 3
+        },
+        "fatiguelife_score": {
+          "nscore": 3
+        },
+        "genlogistic_score": {
+          "nscore": 3
+        },
+        "gennorm_score": {
+          "nscore": 3
+        },
+        "nakagami_score": {
+          "nscore": 3
+        },
+        "powernorm_score": {
+          "nscore": 3
+        },
+        "loggamma_score": {
+          "nscore": 3
+        },
+        "wald_score": {
+          "nscore": 2
+        },
+        "gompertz_score": {
+          "nscore": 3
+        },
+        "invweibull_score": {
+          "nscore": 3
+        },
+        "betaprime_score": {
+          "nscore": 4
+        },
+        "burr12_score": {
+          "nscore": 4
+        },
+        "genhalflogistic_score": {
+          "nscore": 3
+        },
+        "exponpow_score": {
+          "nscore": 3
+        },
+        "exponweib_score": {
+          "nscore": 4
+        },
+        "powerlognorm_score": {
+          "nscore": 4
+        },
+        "levy_l_score": {
+          "nscore": 2
+        },
+        "weibull_max_score": {
+          "nscore": 3
+        },
+        "rdist_score": {
+          "nscore": 3
+        },
+        "skewcauchy_score": {
+          "nscore": 3
+        },
+        "dgamma_score": {
+          "nscore": 3
+        },
+        "laplace_asymmetric_score": {
+          "nscore": 3
+        },
+        "truncnorm_score": {
+          "nscore": 4
+        },
+        "loguniform_score": {
+          "nscore": 4
+        },
+        "foldnorm_score": {
+          "nscore": 3
+        },
+        "foldcauchy_score": {
+          "nscore": 3
+        },
+        "recipinvgauss_score": {
+          "nscore": 3
+        },
+        "truncpareto_score": {
+          "nscore": 4
+        },
+        "exponnorm_score": {
+          "nscore": 3
+        },
+        "johnsonsb_score": {
+          "nscore": 4
+        },
+        "johnsonsu_score": {
+          "nscore": 4
+        },
+        "trapezoid_score": {
+          "nscore": 4
+        },
+        "burr_score": {
+          "nscore": 4
+        },
+        "mielke_score": {
+          "nscore": 4
+        },
+        "gibrat_score": {
+          "nscore": 2
+        },
+        "wrapcauchy_score": {
+          "nscore": 3
+        },
+        "genextreme_score": {
+          "nscore": 3
+        },
+        "kappa3_score": {
+          "nscore": 3
+        },
+        "kappa4_score": {
+          "nscore": 4
+        },
+        "truncweibull_min_score": {
+          "nscore": 5
+        },
+        "gengamma_score": {
+          "nscore": 4
+        },
+        "halfgennorm_score": {
+          "nscore": 3
+        },
+        "argus_score": {
+          "nscore": 3
+        },
+        "erlang_score": {
+          "nscore": 3
+        },
+        "crystalball_score": {
+          "nscore": 4
+        },
+        "jf_skew_t_score": {
+          "nscore": 4
+        },
+        "pearson3_score": {
+          "nscore": 3
+        },
+        "rel_breitwigner_score": {
+          "nscore": 3
+        },
+        "genexpon_score": {
+          "nscore": 5
+        },
+        "skewnorm_score": {
+          "nscore": 3
+        },
+        "tukeylambda_score": {
+          "nscore": 3
+        },
+        "rice_score": {
+          "nscore": 3
+        },
+        "dpareto_lognorm_score": {
+          "nscore": 6
+        },
+        "vonmises_score": {
+          "nscore": 3
+        },
+        "vonmises_line_score": {
+          "nscore": 3
+        },
+        "kstwobign_score": {
+          "nscore": 2
+        },
+        "irwinhall_score": {
+          "nscore": 2
+        },
+        "ksone_score": {
+          "nscore": 2
+        },
+        "kstwo_score": {
+          "nscore": 2
+        },
+        "ncx2_score": {
+          "nscore": 4
+        },
+        "ncf_score": {
+          "nscore": 5
+        },
+        "randint_score_real": {
+          "nscore": 0
+        },
+        "randint_score_int": {
+          "nscore": 0
+        },
+        "planck_score_real": {
+          "nscore": 1
+        },
+        "planck_score_int": {
+          "nscore": 1
+        },
+        "dlaplace_score_real": {
+          "nscore": 1
+        },
+        "dlaplace_score_int": {
+          "nscore": 1
+        },
+        "logser_score_real": {
+          "nscore": 1
+        },
+        "logser_score_int": {
+          "nscore": 1
+        },
+        "betabinom_score_real": {
+          "nscore": 2
+        },
+        "betabinom_score_int": {
+          "nscore": 2
+        },
+        "hypergeom_score_real": {
+          "nscore": 0
+        },
+        "hypergeom_score_int": {
+          "nscore": 0
+        },
+        "nhypergeom_score_real": {
+          "nscore": 0
+        },
+        "nhypergeom_score_int": {
+          "nscore": 0
+        },
+        "boltzmann_score_real": {
+          "nscore": 1
+        },
+        "boltzmann_score_int": {
+          "nscore": 1
+        },
+        "betanbinom_score_real": {
+          "nscore": 2
+        },
+        "betanbinom_score_int": {
+          "nscore": 2
+        },
+        "yulesimon_score_real": {
+          "nscore": 1
+        },
+        "yulesimon_score_int": {
+          "nscore": 1
+        },
+        "zipf_score_real": {
+          "nscore": 1
+        },
+        "zipf_score_int": {
+          "nscore": 1
+        },
+        "zipfian_score_real": {
+          "nscore": 1
+        },
+        "zipfian_score_int": {
+          "nscore": 1
+        },
+        "geninvgauss_score": {
+          "nscore": 4
+        },
+        "norminvgauss_score": {
+          "nscore": 4
+        },
+        "skellam_score_real": {
+          "nscore": 2
+        },
+        "skellam_score_int": {
+          "nscore": 2
+        },
+        "genhyperbolic_score": {
+          "nscore": 5
+        },
+        "nchypergeom_fisher_score_real": {
+          "nscore": 1
+        },
+        "nchypergeom_fisher_score_int": {
+          "nscore": 1
+        },
+        "nct_score": {
+          "nscore": 4
+        },
+        "gausshyper_score": {
+          "nscore": 6
+        },
+        "nchypergeom_wallenius_score_real": {
+          "nscore": 1
+        },
+        "nchypergeom_wallenius_score_int": {
+          "nscore": 1
+        },
+        "levy_stable_score": {
+          "nscore": 4
+        },
+        "studentized_range_score": {
+          "nscore": 4
+        }
+      },
+      "input_names": {
+        "planck_score_real": {
+          "lambda": "lambda_"
+        },
+        "planck_score_int": {
+          "lambda": "lambda_"
+        },
+        "boltzmann_score_real": {
+          "lambda": "lambda_"
+        },
+        "boltzmann_score_int": {
+          "lambda": "lambda_"
+        }
+      }
     }
   },
   "reduction_facades": {

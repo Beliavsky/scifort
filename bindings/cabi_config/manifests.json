@@ -786,5 +786,6 @@
   "sparse_real_expm_actions.json",
   "sparse_real_funm.json",
   "sparse_real_norm_estimator.json",
-  "sparse_real_exponential.json"
+  "sparse_real_exponential.json",
+  "aggregate_scores.json"
 ]

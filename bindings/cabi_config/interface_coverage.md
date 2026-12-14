@@ -4,17 +4,168 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7054 |
+| exports | 7205 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5600 |
+| array_adapters | 5751 |
 | elementwise | 1192 |
-| python | 6792 |
+| python | 6943 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
 | scifort_adaptive_quadrature_bridge | adaptive_quad |  |  | scifort_quad_f64 |  | adaptive_quadrature.quad |
 | scifort_adaptive_quadrature_bridge | adaptive_quad_vec |  |  | scifort_quad_vec_f64 |  | adaptive_quadrature.quad_vec |
+| scifort_aggregate_scores_bridge | alpha_score |  |  | scifort_aggregate_alpha_score_f64 |  | aggregate_scores.alpha_score |
+| scifort_aggregate_scores_bridge | anglit_score |  |  | scifort_aggregate_anglit_score_f64 |  | aggregate_scores.anglit_score |
+| scifort_aggregate_scores_bridge | arcsine_score |  |  | scifort_aggregate_arcsine_score_f64 |  | aggregate_scores.arcsine_score |
+| scifort_aggregate_scores_bridge | argus_score |  |  | scifort_aggregate_argus_score_f64 |  | aggregate_scores.argus_score |
+| scifort_aggregate_scores_bridge | bernoulli_score_int |  |  | scifort_aggregate_bernoulli_score_int_f64 |  | aggregate_scores.bernoulli_score_int |
+| scifort_aggregate_scores_bridge | bernoulli_score_real |  |  | scifort_aggregate_bernoulli_score_real_f64 |  | aggregate_scores.bernoulli_score_real |
+| scifort_aggregate_scores_bridge | beta_score |  |  | scifort_aggregate_beta_score_f64 |  | aggregate_scores.beta_score |
+| scifort_aggregate_scores_bridge | betabinom_score_int |  |  | scifort_aggregate_betabinom_score_int_f64 |  | aggregate_scores.betabinom_score_int |
+| scifort_aggregate_scores_bridge | betabinom_score_real |  |  | scifort_aggregate_betabinom_score_real_f64 |  | aggregate_scores.betabinom_score_real |
+| scifort_aggregate_scores_bridge | betanbinom_score_int |  |  | scifort_aggregate_betanbinom_score_int_f64 |  | aggregate_scores.betanbinom_score_int |
+| scifort_aggregate_scores_bridge | betanbinom_score_real |  |  | scifort_aggregate_betanbinom_score_real_f64 |  | aggregate_scores.betanbinom_score_real |
+| scifort_aggregate_scores_bridge | betaprime_score |  |  | scifort_aggregate_betaprime_score_f64 |  | aggregate_scores.betaprime_score |
+| scifort_aggregate_scores_bridge | binomial_score_int |  |  | scifort_aggregate_binomial_score_int_f64 |  | aggregate_scores.binomial_score_int |
+| scifort_aggregate_scores_bridge | binomial_score_real |  |  | scifort_aggregate_binomial_score_real_f64 |  | aggregate_scores.binomial_score_real |
+| scifort_aggregate_scores_bridge | boltzmann_score_int |  |  | scifort_aggregate_boltzmann_score_int_f64 |  | aggregate_scores.boltzmann_score_int |
+| scifort_aggregate_scores_bridge | boltzmann_score_real |  |  | scifort_aggregate_boltzmann_score_real_f64 |  | aggregate_scores.boltzmann_score_real |
+| scifort_aggregate_scores_bridge | bradford_score |  |  | scifort_aggregate_bradford_score_f64 |  | aggregate_scores.bradford_score |
+| scifort_aggregate_scores_bridge | burr12_score |  |  | scifort_aggregate_burr12_score_f64 |  | aggregate_scores.burr12_score |
+| scifort_aggregate_scores_bridge | burr_score |  |  | scifort_aggregate_burr_score_f64 |  | aggregate_scores.burr_score |
+| scifort_aggregate_scores_bridge | cauchy_score |  |  | scifort_aggregate_cauchy_score_f64 |  | aggregate_scores.cauchy_score |
+| scifort_aggregate_scores_bridge | chi2_score |  |  | scifort_aggregate_chi2_score_f64 |  | aggregate_scores.chi2_score |
+| scifort_aggregate_scores_bridge | chi_score |  |  | scifort_aggregate_chi_score_f64 |  | aggregate_scores.chi_score |
+| scifort_aggregate_scores_bridge | cosine_score |  |  | scifort_aggregate_cosine_score_f64 |  | aggregate_scores.cosine_score |
+| scifort_aggregate_scores_bridge | crystalball_score |  |  | scifort_aggregate_crystalball_score_f64 |  | aggregate_scores.crystalball_score |
+| scifort_aggregate_scores_bridge | dgamma_score |  |  | scifort_aggregate_dgamma_score_f64 |  | aggregate_scores.dgamma_score |
+| scifort_aggregate_scores_bridge | dlaplace_score_int |  |  | scifort_aggregate_dlaplace_score_int_f64 |  | aggregate_scores.dlaplace_score_int |
+| scifort_aggregate_scores_bridge | dlaplace_score_real |  |  | scifort_aggregate_dlaplace_score_real_f64 |  | aggregate_scores.dlaplace_score_real |
+| scifort_aggregate_scores_bridge | dpareto_lognorm_score |  |  | scifort_aggregate_dpareto_lognorm_score_f64 |  | aggregate_scores.dpareto_lognorm_score |
+| scifort_aggregate_scores_bridge | dweibull_score |  |  | scifort_aggregate_dweibull_score_f64 |  | aggregate_scores.dweibull_score |
+| scifort_aggregate_scores_bridge | erlang_score |  |  | scifort_aggregate_erlang_score_f64 |  | aggregate_scores.erlang_score |
+| scifort_aggregate_scores_bridge | exponential_score |  |  | scifort_aggregate_exponential_score_f64 |  | aggregate_scores.exponential_score |
+| scifort_aggregate_scores_bridge | exponnorm_score |  |  | scifort_aggregate_exponnorm_score_f64 |  | aggregate_scores.exponnorm_score |
+| scifort_aggregate_scores_bridge | exponpow_score |  |  | scifort_aggregate_exponpow_score_f64 |  | aggregate_scores.exponpow_score |
+| scifort_aggregate_scores_bridge | exponweib_score |  |  | scifort_aggregate_exponweib_score_f64 |  | aggregate_scores.exponweib_score |
+| scifort_aggregate_scores_bridge | f_score |  |  | scifort_aggregate_f_score_f64 |  | aggregate_scores.f_score |
+| scifort_aggregate_scores_bridge | fatiguelife_score |  |  | scifort_aggregate_fatiguelife_score_f64 |  | aggregate_scores.fatiguelife_score |
+| scifort_aggregate_scores_bridge | fisk_score |  |  | scifort_aggregate_fisk_score_f64 |  | aggregate_scores.fisk_score |
+| scifort_aggregate_scores_bridge | foldcauchy_score |  |  | scifort_aggregate_foldcauchy_score_f64 |  | aggregate_scores.foldcauchy_score |
+| scifort_aggregate_scores_bridge | foldnorm_score |  |  | scifort_aggregate_foldnorm_score_f64 |  | aggregate_scores.foldnorm_score |
+| scifort_aggregate_scores_bridge | gamma_score |  |  | scifort_aggregate_gamma_score_f64 |  | aggregate_scores.gamma_score |
+| scifort_aggregate_scores_bridge | gausshyper_score |  |  | scifort_aggregate_gausshyper_score_f64 |  | aggregate_scores.gausshyper_score |
+| scifort_aggregate_scores_bridge | genexpon_score |  |  | scifort_aggregate_genexpon_score_f64 |  | aggregate_scores.genexpon_score |
+| scifort_aggregate_scores_bridge | genextreme_score |  |  | scifort_aggregate_genextreme_score_f64 |  | aggregate_scores.genextreme_score |
+| scifort_aggregate_scores_bridge | gengamma_score |  |  | scifort_aggregate_gengamma_score_f64 |  | aggregate_scores.gengamma_score |
+| scifort_aggregate_scores_bridge | genhalflogistic_score |  |  | scifort_aggregate_genhalflogistic_score_f64 |  | aggregate_scores.genhalflogistic_score |
+| scifort_aggregate_scores_bridge | genhyperbolic_score |  |  | scifort_aggregate_genhyperbolic_score_f64 |  | aggregate_scores.genhyperbolic_score |
+| scifort_aggregate_scores_bridge | geninvgauss_score |  |  | scifort_aggregate_geninvgauss_score_f64 |  | aggregate_scores.geninvgauss_score |
+| scifort_aggregate_scores_bridge | genlogistic_score |  |  | scifort_aggregate_genlogistic_score_f64 |  | aggregate_scores.genlogistic_score |
+| scifort_aggregate_scores_bridge | gennorm_score |  |  | scifort_aggregate_gennorm_score_f64 |  | aggregate_scores.gennorm_score |
+| scifort_aggregate_scores_bridge | genpareto_score |  |  | scifort_aggregate_genpareto_score_f64 |  | aggregate_scores.genpareto_score |
+| scifort_aggregate_scores_bridge | geometric_score_int |  |  | scifort_aggregate_geometric_score_int_f64 |  | aggregate_scores.geometric_score_int |
+| scifort_aggregate_scores_bridge | geometric_score_real |  |  | scifort_aggregate_geometric_score_real_f64 |  | aggregate_scores.geometric_score_real |
+| scifort_aggregate_scores_bridge | gibrat_score |  |  | scifort_aggregate_gibrat_score_f64 |  | aggregate_scores.gibrat_score |
+| scifort_aggregate_scores_bridge | gompertz_score |  |  | scifort_aggregate_gompertz_score_f64 |  | aggregate_scores.gompertz_score |
+| scifort_aggregate_scores_bridge | gumbel_l_score |  |  | scifort_aggregate_gumbel_l_score_f64 |  | aggregate_scores.gumbel_l_score |
+| scifort_aggregate_scores_bridge | gumbel_r_score |  |  | scifort_aggregate_gumbel_r_score_f64 |  | aggregate_scores.gumbel_r_score |
+| scifort_aggregate_scores_bridge | halfcauchy_score |  |  | scifort_aggregate_halfcauchy_score_f64 |  | aggregate_scores.halfcauchy_score |
+| scifort_aggregate_scores_bridge | halfgennorm_score |  |  | scifort_aggregate_halfgennorm_score_f64 |  | aggregate_scores.halfgennorm_score |
+| scifort_aggregate_scores_bridge | halflogistic_score |  |  | scifort_aggregate_halflogistic_score_f64 |  | aggregate_scores.halflogistic_score |
+| scifort_aggregate_scores_bridge | halfnorm_score |  |  | scifort_aggregate_halfnorm_score_f64 |  | aggregate_scores.halfnorm_score |
+| scifort_aggregate_scores_bridge | hypergeom_score_int |  |  | scifort_aggregate_hypergeom_score_int_f64 |  | aggregate_scores.hypergeom_score_int |
+| scifort_aggregate_scores_bridge | hypergeom_score_real |  |  | scifort_aggregate_hypergeom_score_real_f64 |  | aggregate_scores.hypergeom_score_real |
+| scifort_aggregate_scores_bridge | hypsecant_score |  |  | scifort_aggregate_hypsecant_score_f64 |  | aggregate_scores.hypsecant_score |
+| scifort_aggregate_scores_bridge | invgamma_score |  |  | scifort_aggregate_invgamma_score_f64 |  | aggregate_scores.invgamma_score |
+| scifort_aggregate_scores_bridge | invgauss_score |  |  | scifort_aggregate_invgauss_score_f64 |  | aggregate_scores.invgauss_score |
+| scifort_aggregate_scores_bridge | invweibull_score |  |  | scifort_aggregate_invweibull_score_f64 |  | aggregate_scores.invweibull_score |
+| scifort_aggregate_scores_bridge | irwinhall_score |  |  | scifort_aggregate_irwinhall_score_f64 |  | aggregate_scores.irwinhall_score |
+| scifort_aggregate_scores_bridge | jf_skew_t_score |  |  | scifort_aggregate_jf_skew_t_score_f64 |  | aggregate_scores.jf_skew_t_score |
+| scifort_aggregate_scores_bridge | johnsonsb_score |  |  | scifort_aggregate_johnsonsb_score_f64 |  | aggregate_scores.johnsonsb_score |
+| scifort_aggregate_scores_bridge | johnsonsu_score |  |  | scifort_aggregate_johnsonsu_score_f64 |  | aggregate_scores.johnsonsu_score |
+| scifort_aggregate_scores_bridge | kappa3_score |  |  | scifort_aggregate_kappa3_score_f64 |  | aggregate_scores.kappa3_score |
+| scifort_aggregate_scores_bridge | kappa4_score |  |  | scifort_aggregate_kappa4_score_f64 |  | aggregate_scores.kappa4_score |
+| scifort_aggregate_scores_bridge | ksone_score |  |  | scifort_aggregate_ksone_score_f64 |  | aggregate_scores.ksone_score |
+| scifort_aggregate_scores_bridge | kstwo_score |  |  | scifort_aggregate_kstwo_score_f64 |  | aggregate_scores.kstwo_score |
+| scifort_aggregate_scores_bridge | kstwobign_score |  |  | scifort_aggregate_kstwobign_score_f64 |  | aggregate_scores.kstwobign_score |
+| scifort_aggregate_scores_bridge | landau_score |  |  | scifort_aggregate_landau_score_f64 |  | aggregate_scores.landau_score |
+| scifort_aggregate_scores_bridge | laplace_asymmetric_score |  |  | scifort_aggregate_laplace_asymmetric_score_f64 |  | aggregate_scores.laplace_asymmetric_score |
+| scifort_aggregate_scores_bridge | laplace_score |  |  | scifort_aggregate_laplace_score_f64 |  | aggregate_scores.laplace_score |
+| scifort_aggregate_scores_bridge | levy_l_score |  |  | scifort_aggregate_levy_l_score_f64 |  | aggregate_scores.levy_l_score |
+| scifort_aggregate_scores_bridge | levy_score |  |  | scifort_aggregate_levy_score_f64 |  | aggregate_scores.levy_score |
+| scifort_aggregate_scores_bridge | levy_stable_score |  |  | scifort_aggregate_levy_stable_score_f64 |  | aggregate_scores.levy_stable_score |
+| scifort_aggregate_scores_bridge | loggamma_score |  |  | scifort_aggregate_loggamma_score_f64 |  | aggregate_scores.loggamma_score |
+| scifort_aggregate_scores_bridge | logistic_score |  |  | scifort_aggregate_logistic_score_f64 |  | aggregate_scores.logistic_score |
+| scifort_aggregate_scores_bridge | loglaplace_score |  |  | scifort_aggregate_loglaplace_score_f64 |  | aggregate_scores.loglaplace_score |
+| scifort_aggregate_scores_bridge | lognormal_score |  |  | scifort_aggregate_lognormal_score_f64 |  | aggregate_scores.lognormal_score |
+| scifort_aggregate_scores_bridge | logser_score_int |  |  | scifort_aggregate_logser_score_int_f64 |  | aggregate_scores.logser_score_int |
+| scifort_aggregate_scores_bridge | logser_score_real |  |  | scifort_aggregate_logser_score_real_f64 |  | aggregate_scores.logser_score_real |
+| scifort_aggregate_scores_bridge | loguniform_score |  |  | scifort_aggregate_loguniform_score_f64 |  | aggregate_scores.loguniform_score |
+| scifort_aggregate_scores_bridge | lomax_score |  |  | scifort_aggregate_lomax_score_f64 |  | aggregate_scores.lomax_score |
+| scifort_aggregate_scores_bridge | maxwell_score |  |  | scifort_aggregate_maxwell_score_f64 |  | aggregate_scores.maxwell_score |
+| scifort_aggregate_scores_bridge | mielke_score |  |  | scifort_aggregate_mielke_score_f64 |  | aggregate_scores.mielke_score |
+| scifort_aggregate_scores_bridge | moyal_score |  |  | scifort_aggregate_moyal_score_f64 |  | aggregate_scores.moyal_score |
+| scifort_aggregate_scores_bridge | nakagami_score |  |  | scifort_aggregate_nakagami_score_f64 |  | aggregate_scores.nakagami_score |
+| scifort_aggregate_scores_bridge | ncf_score |  |  | scifort_aggregate_ncf_score_f64 |  | aggregate_scores.ncf_score |
+| scifort_aggregate_scores_bridge | nchypergeom_fisher_score_int |  |  | scifort_aggregate_nchypergeom_fisher_score_int_f64 |  | aggregate_scores.nchypergeom_fisher_score_int |
+| scifort_aggregate_scores_bridge | nchypergeom_fisher_score_real |  |  | scifort_aggregate_nchypergeom_fisher_score_real_f64 |  | aggregate_scores.nchypergeom_fisher_score_real |
+| scifort_aggregate_scores_bridge | nchypergeom_wallenius_score_int |  |  | scifort_aggregate_nchypergeom_wallenius_score_int_f64 |  | aggregate_scores.nchypergeom_wallenius_score_int |
+| scifort_aggregate_scores_bridge | nchypergeom_wallenius_score_real |  |  | scifort_aggregate_nchypergeom_wallenius_score_real_f64 |  | aggregate_scores.nchypergeom_wallenius_score_real |
+| scifort_aggregate_scores_bridge | nct_score |  |  | scifort_aggregate_nct_score_f64 |  | aggregate_scores.nct_score |
+| scifort_aggregate_scores_bridge | ncx2_score |  |  | scifort_aggregate_ncx2_score_f64 |  | aggregate_scores.ncx2_score |
+| scifort_aggregate_scores_bridge | negative_binomial_score_int |  |  | scifort_aggregate_negative_binomial_score_int_f64 |  | aggregate_scores.negative_binomial_score_int |
+| scifort_aggregate_scores_bridge | negative_binomial_score_real |  |  | scifort_aggregate_negative_binomial_score_real_f64 |  | aggregate_scores.negative_binomial_score_real |
+| scifort_aggregate_scores_bridge | nhypergeom_score_int |  |  | scifort_aggregate_nhypergeom_score_int_f64 |  | aggregate_scores.nhypergeom_score_int |
+| scifort_aggregate_scores_bridge | nhypergeom_score_real |  |  | scifort_aggregate_nhypergeom_score_real_f64 |  | aggregate_scores.nhypergeom_score_real |
+| scifort_aggregate_scores_bridge | normal_score |  |  | scifort_aggregate_normal_score_f64 |  | aggregate_scores.normal_score |
+| scifort_aggregate_scores_bridge | norminvgauss_score |  |  | scifort_aggregate_norminvgauss_score_f64 |  | aggregate_scores.norminvgauss_score |
+| scifort_aggregate_scores_bridge | pareto_score |  |  | scifort_aggregate_pareto_score_f64 |  | aggregate_scores.pareto_score |
+| scifort_aggregate_scores_bridge | pearson3_score |  |  | scifort_aggregate_pearson3_score_f64 |  | aggregate_scores.pearson3_score |
+| scifort_aggregate_scores_bridge | planck_score_int |  |  | scifort_aggregate_planck_score_int_f64 |  | aggregate_scores.planck_score_int |
+| scifort_aggregate_scores_bridge | planck_score_real |  |  | scifort_aggregate_planck_score_real_f64 |  | aggregate_scores.planck_score_real |
+| scifort_aggregate_scores_bridge | poisson_binom_score_int |  |  | scifort_aggregate_poisson_binom_score_int_f64 |  | aggregate_scores.poisson_binom_score_int |
+| scifort_aggregate_scores_bridge | poisson_binom_score_real |  |  | scifort_aggregate_poisson_binom_score_real_f64 |  | aggregate_scores.poisson_binom_score_real |
+| scifort_aggregate_scores_bridge | poisson_score_int |  |  | scifort_aggregate_poisson_score_int_f64 |  | aggregate_scores.poisson_score_int |
+| scifort_aggregate_scores_bridge | poisson_score_real |  |  | scifort_aggregate_poisson_score_real_f64 |  | aggregate_scores.poisson_score_real |
+| scifort_aggregate_scores_bridge | powerlaw_score |  |  | scifort_aggregate_powerlaw_score_f64 |  | aggregate_scores.powerlaw_score |
+| scifort_aggregate_scores_bridge | powerlognorm_score |  |  | scifort_aggregate_powerlognorm_score_f64 |  | aggregate_scores.powerlognorm_score |
+| scifort_aggregate_scores_bridge | powernorm_score |  |  | scifort_aggregate_powernorm_score_f64 |  | aggregate_scores.powernorm_score |
+| scifort_aggregate_scores_bridge | randint_score_int |  |  | scifort_aggregate_randint_score_int_f64 |  | aggregate_scores.randint_score_int |
+| scifort_aggregate_scores_bridge | randint_score_real |  |  | scifort_aggregate_randint_score_real_f64 |  | aggregate_scores.randint_score_real |
+| scifort_aggregate_scores_bridge | rayleigh_score |  |  | scifort_aggregate_rayleigh_score_f64 |  | aggregate_scores.rayleigh_score |
+| scifort_aggregate_scores_bridge | rdist_score |  |  | scifort_aggregate_rdist_score_f64 |  | aggregate_scores.rdist_score |
+| scifort_aggregate_scores_bridge | recipinvgauss_score |  |  | scifort_aggregate_recipinvgauss_score_f64 |  | aggregate_scores.recipinvgauss_score |
+| scifort_aggregate_scores_bridge | rel_breitwigner_score |  |  | scifort_aggregate_rel_breitwigner_score_f64 |  | aggregate_scores.rel_breitwigner_score |
+| scifort_aggregate_scores_bridge | rice_score |  |  | scifort_aggregate_rice_score_f64 |  | aggregate_scores.rice_score |
+| scifort_aggregate_scores_bridge | semicircular_score |  |  | scifort_aggregate_semicircular_score_f64 |  | aggregate_scores.semicircular_score |
+| scifort_aggregate_scores_bridge | skellam_score_int |  |  | scifort_aggregate_skellam_score_int_f64 |  | aggregate_scores.skellam_score_int |
+| scifort_aggregate_scores_bridge | skellam_score_real |  |  | scifort_aggregate_skellam_score_real_f64 |  | aggregate_scores.skellam_score_real |
+| scifort_aggregate_scores_bridge | skewcauchy_score |  |  | scifort_aggregate_skewcauchy_score_f64 |  | aggregate_scores.skewcauchy_score |
+| scifort_aggregate_scores_bridge | skewnorm_score |  |  | scifort_aggregate_skewnorm_score_f64 |  | aggregate_scores.skewnorm_score |
+| scifort_aggregate_scores_bridge | studentized_range_score |  |  | scifort_aggregate_studentized_range_score_f64 |  | aggregate_scores.studentized_range_score |
+| scifort_aggregate_scores_bridge | t_score |  |  | scifort_aggregate_t_score_f64 |  | aggregate_scores.t_score |
+| scifort_aggregate_scores_bridge | trapezoid_score |  |  | scifort_aggregate_trapezoid_score_f64 |  | aggregate_scores.trapezoid_score |
+| scifort_aggregate_scores_bridge | triang_score |  |  | scifort_aggregate_triang_score_f64 |  | aggregate_scores.triang_score |
+| scifort_aggregate_scores_bridge | truncexpon_score |  |  | scifort_aggregate_truncexpon_score_f64 |  | aggregate_scores.truncexpon_score |
+| scifort_aggregate_scores_bridge | truncnorm_score |  |  | scifort_aggregate_truncnorm_score_f64 |  | aggregate_scores.truncnorm_score |
+| scifort_aggregate_scores_bridge | truncpareto_score |  |  | scifort_aggregate_truncpareto_score_f64 |  | aggregate_scores.truncpareto_score |
+| scifort_aggregate_scores_bridge | truncweibull_min_score |  |  | scifort_aggregate_truncweibull_min_score_f64 |  | aggregate_scores.truncweibull_min_score |
+| scifort_aggregate_scores_bridge | tukeylambda_score |  |  | scifort_aggregate_tukeylambda_score_f64 |  | aggregate_scores.tukeylambda_score |
+| scifort_aggregate_scores_bridge | uniform_score |  |  | scifort_aggregate_uniform_score_f64 |  | aggregate_scores.uniform_score |
+| scifort_aggregate_scores_bridge | vonmises_line_score |  |  | scifort_aggregate_vonmises_line_score_f64 |  | aggregate_scores.vonmises_line_score |
+| scifort_aggregate_scores_bridge | vonmises_score |  |  | scifort_aggregate_vonmises_score_f64 |  | aggregate_scores.vonmises_score |
+| scifort_aggregate_scores_bridge | wald_score |  |  | scifort_aggregate_wald_score_f64 |  | aggregate_scores.wald_score |
+| scifort_aggregate_scores_bridge | weibull_max_score |  |  | scifort_aggregate_weibull_max_score_f64 |  | aggregate_scores.weibull_max_score |
+| scifort_aggregate_scores_bridge | weibull_score |  |  | scifort_aggregate_weibull_score_f64 |  | aggregate_scores.weibull_score |
+| scifort_aggregate_scores_bridge | wrapcauchy_score |  |  | scifort_aggregate_wrapcauchy_score_f64 |  | aggregate_scores.wrapcauchy_score |
+| scifort_aggregate_scores_bridge | yulesimon_score_int |  |  | scifort_aggregate_yulesimon_score_int_f64 |  | aggregate_scores.yulesimon_score_int |
+| scifort_aggregate_scores_bridge | yulesimon_score_real |  |  | scifort_aggregate_yulesimon_score_real_f64 |  | aggregate_scores.yulesimon_score_real |
+| scifort_aggregate_scores_bridge | zipf_score_int |  |  | scifort_aggregate_zipf_score_int_f64 |  | aggregate_scores.zipf_score_int |
+| scifort_aggregate_scores_bridge | zipf_score_real |  |  | scifort_aggregate_zipf_score_real_f64 |  | aggregate_scores.zipf_score_real |
+| scifort_aggregate_scores_bridge | zipfian_score_int |  |  | scifort_aggregate_zipfian_score_int_f64 |  | aggregate_scores.zipfian_score_int |
+| scifort_aggregate_scores_bridge | zipfian_score_real |  |  | scifort_aggregate_zipfian_score_real_f64 |  | aggregate_scores.zipfian_score_real |
 | scifort_airy | ai_zeros |  |  | scifort_ai_zeros_f64 |  | airy_zeros.ai_zeros |
 | scifort_airy | airy |  |  |  |  |  |
 | scifort_airy | airy_status_invalid_argument |  |  |  |  |  |

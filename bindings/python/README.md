@@ -5580,6 +5580,13 @@ standardized/unshifted native coordinates. See the
 [checked shape table](../../docs/score_batch_bridge_shapes.md).
 The raw generated group is `api.score_batch`.
 
+`api.score.aggregate` provides summed log-likelihood gradients for all 130 native
+families. It returns NumPy vectors, preserves optional defaults and supports
+integer observations and caller-supplied `out=` arrays. The
+[aggregate score guide](../../docs/aggregate_scores_c_api.md) lists component
+order, all family methods and C buffer contracts. Its raw generated group is
+`api.aggregate_scores`.
+
 ```bat
 set PYTHONPATH=bindings\python
 python -m unittest discover -s bindings\python\tests -p test*score_batch.py -v
