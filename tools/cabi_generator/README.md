@@ -1302,6 +1302,16 @@ passed to the native routine; absence/fallback behavior is not exposed through
 that entry. Only an actually optional native argument accepts this explicit
 promotion. This is useful when an API requires caller-owned state.
 
+Reviewed scalar owned arguments may have the native `target` attribute, including
+required and explicitly promoted optional inputs, snapshots, transactional inputs
+and staged outputs. The native procedure can associate temporary pointers with
+its argument during the synchronous call. No descriptor or native pointer crosses
+C, and the existing copy/commit rules still apply. Consuming projects must review
+the native implementation to ensure those associations do not escape the call;
+the value review continues to reject pointer components and finalizers. The
+independent `test_owned_target_arguments.py` fixtures compile borrowed/private
+component access and output rollback through C11/C++11/Python in both profiles.
+
 Forwarding entries can also select required ordinary integer scalar inputs or
 outputs through `integer_kinds`, using the same `{module, kind, bits}` records as
 the consuming C policy. The native declaration/import identity must match.
@@ -1950,6 +1960,24 @@ with one assumed-shape `intent(inout)` array of the configured kind. It emits a
 paired input/output callback and an invocation-local adapter which copies the
 paired result back into the original segment. No procedure body is copied.
 Other signatures, ownership attributes and retained callbacks are rejected.
+
+`mode: "array_subroutine"` may additionally name a trailing default-integer
+`intent(out)` status through `native_status_argument`. The bridge interface then
+appends `fb_native_status` to its reviewed array arguments. Its C callback policy
+must select that generated name as its own `native_status_argument`, so foreign
+success/failure is visible to the native algorithm before it returns. The
+generated interface name has a `_status` suffix; `interface_name(rule)` in
+`forward_array_subroutines.py` computes it. Explicitly recursive non-pure native
+array callback interfaces are accepted. Pure callbacks retain their separate
+contracts.
+
+An optional array-subroutine callback can be required at this bridge boundary
+with `promote_optional: true`. It is always passed to the native routine; use
+another reviewed entry to preserve native absence. Promotion is accepted only
+for actually optional callbacks and only with the explicit true value. Native
+status propagation, optional promotion, exception identity, failure staging,
+reentry and independent concurrent callbacks are compiled in
+`test_forward_callback_native_status.py` for checked/optimized C11/C++11/Python.
 
 The paired callback can use the existing `nullable_callbacks` policy: a null C
 function or Python `None` preserves actual optional absence. Per-call pointers,

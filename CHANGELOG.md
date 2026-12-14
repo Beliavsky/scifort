@@ -1,3 +1,11 @@
+## 2026-12-14 - Native target and status callback forwarding
+
+- Review scalar owned `target` arguments without changing C ownership or
+  transactional publication rules, including promoted optional inputs.
+- Forward trailing native array-callback statuses and explicitly promoted
+  optional callbacks, accepting recursive non-pure array callback interfaces.
+- Keep these mechanisms independent of consuming-project names and algorithms.
+
 ## 2026-12-14 - Independent complex shift-invert calls
 
 - Initialize the local factor pointer during each call instead of retaining an

@@ -128,8 +128,14 @@ def bind(mapping,args,node,tree,config,types,*,root=None):
                 raise ValueError('optional owned components require explicit promotion')
             component=forward_owned_components.review(rule['component'],info,access,node,tree,config,entry,root)
         else:
+            # TARGET permits invocation-local pointer association in the native
+            # callee; it does not change the scalar value/ownership contract.
+            # No associated pointer may escape into an exported owned value.
+            expected_attrs={expected}|({'optional'} if promoted else set())
+            if 'target' in attrs:
+                expected_attrs.add('target')
             if (not match or info['rank']!=0 or info['optional']!=promoted
-                    or attrs!={expected}|({'optional'} if promoted else set())):
+                    or attrs!=expected_attrs):
                 raise ValueError('owned arguments require a required scalar of the reviewed native intent')
             if imports.get(match[1],(config['native_module'],match[1]))!=(policy['module'],policy['type']):
                 raise ValueError('owned argument identity disagrees with its native provider')

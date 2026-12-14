@@ -1,3 +1,11 @@
+## Native target and callback-status forwarding (2026-12-14)
+
+The scalar target-argument review, synchronous callback forwarding extension
+and independent compiled counter/array fixtures are original MIT generator code.
+They reuse the existing value-copy, callback transport and failure-staging
+mechanisms. No consuming-project numerical policy or third-party implementation
+is introduced.
+
 ## Complex shift-invert ownership query (2026-12-14)
 
 The pure cache-validity query and invocation-local factor-pointer initialization

@@ -38,7 +38,8 @@ def validate(rule,module,kind):
     prefix,_,args,binding=bodies[0].content[0].items
     native_status=rule.get('native_status_argument')
     extra=1 if 'native_status_argument' in rule else 0
-    if prefix is not None or binding is not None or args is None or len(args.items)!=len(values)+extra:
+    prefixes=[str(p).lower() for p in prefix.items] if prefix is not None else []
+    if prefixes not in ([],['recursive']) or binding is not None or args is None or len(args.items)!=len(values)+extra:
         raise ValueError('array callback requires a non-pure subroutine matching the argument records')
     names=[str(arg).lower() for arg in args.items]
     if extra and (not isinstance(native_status,str) or native_status!=names[-1]):

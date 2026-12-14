@@ -8,12 +8,18 @@ import generation_cache
 import multi_array_callbacks
 
 
+def interface_name(rule):
+    return 'fb_arrays_'+multi_array_callbacks.tag(rule)+('_status' if 'native_status_argument' in rule else '')
+
+
 def prepare(rule,arg,tree,imports,config,root):
     fields={'source','module','interface','mode','arguments','lifetime'}
-    if (not isinstance(rule,dict) or set(rule)!=fields or rule['mode']!='array_subroutine'
-            or rule['lifetime']!='call' or not arg.get('_procedure') or arg['optional']
-            or set(arg['attributes'])-{'intent(in)'}):
-        raise ValueError('array_subroutine requires a required synchronous native procedure')
+    if (not isinstance(rule,dict) or set(rule)-{'native_status_argument','promote_optional'}!=fields
+            or rule['mode']!='array_subroutine' or rule['lifetime']!='call' or not arg.get('_procedure')
+            or set(arg['attributes'])-{'intent(in)','optional'}
+            or ('promote_optional' in rule and (rule['promote_optional'] is not True or not arg['optional']))
+            or arg['optional']!=rule.get('promote_optional',False)):
+        raise ValueError('array_subroutine requires a required or explicitly promoted synchronous native procedure')
     if not isinstance(rule['source'],str) or not rule['source']:
         raise ValueError('callback source must name plain Fortran')
     for k in ('module','interface'):generate.identifier(rule[k])
@@ -28,9 +34,10 @@ def prepare(rule,arg,tree,imports,config,root):
     proxy=dict(rule,error_status=config['invalid_status'])
     values=multi_array_callbacks.arguments(proxy)
     multi_array_callbacks.validate(proxy,modules[0],config['kind_name'])
-    paired='fb_arrays_'+multi_array_callbacks.tag(proxy);generate.identifier(paired)
+    paired=interface_name(proxy);generate.identifier(paired)
     names=['a'+str(i+1) for i in range(len(values))];kind=config['kind_name']
-    lines=['    abstract interface','        subroutine '+paired+'('+','.join(names)+')']
+    status='fb_native_status' if 'native_status_argument' in rule else None
+    lines=['    abstract interface','        subroutine '+paired+'('+','.join(names+([status] if status else []))+')']
     for n,v in zip(names,values):
         for j in range(v['rank']):lines+=['            !! n_'+n+'_'+str(j+1)+'=size('+n+','+str(j+1)+')>=0.']
     lines+=['            import '+kind,'            implicit none']
@@ -38,6 +45,8 @@ def prepare(rule,arg,tree,imports,config,root):
         dims=','.join('n_'+n+'_'+str(j+1) for j in range(v['rank']))
         lines+=['            '+multi_array_callbacks.native_type(v['category'],kind)+', intent('+v['intent']+') :: '+
                 n+'('+','.join(':' for _ in range(v['rank']))+') !! shape ('+dims+'); borrowed callback array']
+    if status:
+        lines+=['            integer, intent(out) :: '+status+' !! native callback outcome; zero on success']
     lines+=['        end subroutine '+paired,'    end interface']
-    arg.update(type='procedure('+paired+')',attributes=['intent(in)'],_paired_procedure=paired)
+    arg.update(type='procedure('+paired+')',attributes=['intent(in)'],optional=False,_paired_procedure=paired)
     return dict(interfaces={paired:lines},adapters=[],declarations=[],initialize=[],actual=arg['name'])
