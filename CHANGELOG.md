@@ -1,3 +1,11 @@
+## 2026-12-14 - Safe integer-count validation
+
+- Reject nonfinite and out-of-range Irwin-Hall/one-sided Kolmogorov counts before
+  conversion, avoiding non-short-circuit logical evaluation around `floor`.
+- Keep count-distribution helpers reentrant and preserve ordinary numerical paths.
+- Test density, probability, inverse and density-derivative methods with NaN,
+  infinities, fractional counts and counts outside the default-integer range.
+
 ## 2026-12-14 - Aggregate score procedure contracts
 
 - Document purpose and observation-vector dimensions for all 151 aggregate

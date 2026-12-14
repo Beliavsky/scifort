@@ -19,7 +19,7 @@ contains
 
     pure elemental function ksone_logsf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of log(P(X > x))
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: y
@@ -53,7 +53,7 @@ contains
 
     pure elemental function ksone_sf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of upper-tail probability P(X > x)
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: y, ly
@@ -69,7 +69,7 @@ contains
 
     pure elemental function ksone_logcdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of log(P(X <= x))
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: y, lq
@@ -105,7 +105,7 @@ contains
 
     pure elemental function ksone_cdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of lower-tail probability P(X <= x)
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: y, ly
@@ -121,7 +121,7 @@ contains
 
     pure elemental function ksone_logpdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point at which the log density is evaluated
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: y
@@ -159,7 +159,7 @@ contains
 
     pure elemental function ksone_pdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point at which the density is evaluated
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: y, ly
@@ -175,7 +175,7 @@ contains
 
     pure elemental function ksone_ppf(p, n, loc, scale) result(x)
         real(dp), intent(in) :: p !! lower-tail probability in [0,1]
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: x
@@ -209,7 +209,7 @@ contains
 
     pure elemental function ksone_isf(p, n, loc, scale) result(x)
         real(dp), intent(in) :: p !! upper-tail probability in [0,1]
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
         real(dp) :: x
@@ -241,7 +241,7 @@ contains
 
     pure elemental function ksone_logpdf_derivative(x, n) result(y)
         real(dp), intent(in) :: x !! standardized interior point
-        real(dp), intent(in) :: n !! positive integer sample size
+        real(dp), intent(in) :: n !! positive integer sample size; n < huge(0)
         real(dp) :: y
         real(dp) :: s0, s1, s2, ls
         integer :: ni
@@ -265,7 +265,7 @@ contains
         end if
     end function ksone_logpdf_derivative
 
-    pure subroutine standard_sums(x, n, s0, s1, s2, log_scale)
+    pure recursive subroutine standard_sums(x, n, s0, s1, s2, log_scale)
         real(dp), intent(in) :: x !! standardized interior point, not a knot
         integer, intent(in) :: n !! positive integer sample size
         real(dp), intent(out) :: s0 !! scaled survival sum
@@ -319,7 +319,7 @@ contains
         log_scale = maxlog
     end subroutine standard_sums
 
-    pure function standard_pdf_knot(x, n) result(f)
+    pure recursive function standard_pdf_knot(x, n) result(f)
         real(dp), intent(in) :: x !! standardized knot
         integer, intent(in) :: n !! positive sample size
         real(dp) :: f
@@ -329,7 +329,7 @@ contains
             standard_pdf_regular(min(1.0_dp, x + epsx), n))
     end function standard_pdf_knot
 
-    pure function standard_pdf_regular(x, n) result(f)
+    pure recursive function standard_pdf_regular(x, n) result(f)
         real(dp), intent(in) :: x !! standardized non-knot point
         integer, intent(in) :: n !! positive sample size
         real(dp) :: f, s0, s1, s2, ls
@@ -357,9 +357,13 @@ contains
     end function at_knot
 
     pure elemental function valid_shape(n) result(ok)
-        real(dp), intent(in) :: n !! candidate sample size
+        real(dp), intent(in) :: n !! candidate integer sample size, 1 <= n < huge(0)
         logical :: ok
-        ok = ieee_is_finite(n) .and. n >= 1.0_dp .and. n == floor(n)
+        ok = .false.
+        ! Logical operands may all be evaluated; reject NaN before narrowing.
+        if (.not. ieee_is_finite(n)) return
+        if (n < 1.0_dp .or. n >= real(huge(0), dp)) return
+        ok = n == aint(n)
     end function valid_shape
 
     pure elemental function log_binomial(n, k) result(y)
@@ -370,7 +374,7 @@ contains
             log_gamma(real(n - k + 1, dp))
     end function log_binomial
 
-    pure subroutine get_loc_scale(loc, scale, mu, sigma)
+    pure recursive subroutine get_loc_scale(loc, scale, mu, sigma)
         real(dp), intent(in), optional :: loc !! requested location, absent for zero
         real(dp), intent(in), optional :: scale !! requested scale, absent for one
         real(dp), intent(out) :: mu !! resolved location

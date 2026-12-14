@@ -2,6 +2,7 @@
 ! Copyright (c) 2026 SciFort contributors
 
 ! Irwin-Hall distribution matching scipy.stats.irwinhall.
+! Shape n must fit a default integer with room for recurrence extent n+1.
 module scifort_irwinhall
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_kinds, only : dp
@@ -17,7 +18,7 @@ contains
 
     pure elemental function irwinhall_pdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point at which the density is evaluated
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: y
@@ -46,7 +47,7 @@ contains
 
     pure elemental function irwinhall_logpdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point at which the log density is evaluated
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: y, p
@@ -62,7 +63,7 @@ contains
 
     pure elemental function irwinhall_cdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of lower-tail probability P(X <= x)
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: y
@@ -94,7 +95,7 @@ contains
 
     pure elemental function irwinhall_sf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of upper-tail probability P(X > x)
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: y
@@ -126,7 +127,7 @@ contains
 
     pure elemental function irwinhall_logcdf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of log(P(X <= x))
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: y, p
@@ -142,7 +143,7 @@ contains
 
     pure elemental function irwinhall_logsf(x, n, loc, scale) result(y)
         real(dp), intent(in) :: x !! point x of log(P(X > x))
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: y, p
@@ -158,7 +159,7 @@ contains
 
     pure elemental function irwinhall_ppf(p, n, loc, scale) result(x)
         real(dp), intent(in) :: p !! lower-tail probability in [0,1]
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: x
@@ -194,7 +195,7 @@ contains
 
     pure elemental function irwinhall_isf(p, n, loc, scale) result(x)
         real(dp), intent(in) :: p !! upper-tail probability in [0,1]
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: x
@@ -228,7 +229,7 @@ contains
 
     pure elemental function irwinhall_logpdf_derivative(x, n) result(y)
         real(dp), intent(in) :: x !! standardized interior point
-        real(dp), intent(in) :: n !! positive integer number of summed uniforms
+        real(dp), intent(in) :: n !! positive integer number of summed uniforms; n < huge(0)
         real(dp) :: y
         real(dp) :: f, fp
         integer :: ni
@@ -253,7 +254,7 @@ contains
         end if
     end function irwinhall_logpdf_derivative
 
-    pure function standard_cdf(x, n) result(p)
+    pure recursive function standard_cdf(x, n) result(p)
         real(dp), intent(in) :: x !! standardized point in (0,n/2]
         integer, intent(in) :: n !! positive integer order
         real(dp) :: p
@@ -266,7 +267,7 @@ contains
         end do
     end function standard_cdf
 
-    pure function cardinal_bspline(order, x) result(y)
+    pure recursive function cardinal_bspline(order, x) result(y)
         integer, intent(in) :: order !! cardinal B-spline order, >= 1
         real(dp), intent(in) :: x !! evaluation point
         real(dp) :: y
@@ -304,12 +305,16 @@ contains
     end function cardinal_bspline
 
     pure elemental function valid_shape(n) result(ok)
-        real(dp), intent(in) :: n !! candidate integer shape
+        real(dp), intent(in) :: n !! candidate integer shape, 1 <= n < huge(0)
         logical :: ok
-        ok = ieee_is_finite(n) .and. n >= 1.0_dp .and. n == floor(n)
+        ok = .false.
+        ! Logical operands may all be evaluated; reject NaN before narrowing.
+        if (.not. ieee_is_finite(n)) return
+        if (n < 1.0_dp .or. n >= real(huge(0), dp)) return
+        ok = n == aint(n)
     end function valid_shape
 
-    pure subroutine get_loc_scale(loc, scale, mu, sigma)
+    pure recursive subroutine get_loc_scale(loc, scale, mu, sigma)
         real(dp), intent(in), optional :: loc !! requested location, absent for zero
         real(dp), intent(in), optional :: scale !! requested scale, absent for one
         real(dp), intent(out) :: mu !! resolved location
