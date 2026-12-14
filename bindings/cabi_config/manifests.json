@@ -760,5 +760,12 @@
   "graph_core.json",
   "graph_paths.json",
   "graph_bipartite.json",
-  "graph_fields.json"
+  "graph_fields.json",
+  "sparse_iterative.json",
+  "sparse_least_squares.json",
+  "sparse_spectral.json",
+  "sparse_direct.json",
+  "sparse_factors.json",
+  "sparse_matrix_functions.json",
+  "sparse_norms.json"
 ]

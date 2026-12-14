@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_direct_bridge.f90",
+  "module": "scifort_sparse_direct_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_direct",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_DIRECT_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "spsolve_triangular_csr_vector": {
+      "symbol": "scifort_sparse_spsolve_triangular_csr_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Canonical square CSR matrix.",
+        "b": "Finite RHS vector, length n.",
+        "x": "Solution, length n on success.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Solve lower triangle (default true).",
+        "unit_diagonal": "Assume all diagonal entries are 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      }
+    },
+    "spsolve_triangular_csr_matrix": {
+      "symbol": "scifort_sparse_spsolve_triangular_csr_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Canonical square CSR matrix.",
+        "b": "Finite RHS matrix with n rows.",
+        "x": "Solution with shape b on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Use lower triangle, default true.",
+        "unit_diagonal": "Assume unit diagonal, default false.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      }
+    },
+    "spsolve_triangular_csc_vector": {
+      "symbol": "scifort_sparse_spsolve_triangular_csc_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Canonical CSC triangular operator.",
+        "b": "Finite right-hand side vector.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Select lower vs upper triangle.",
+        "unit_diagonal": "Treat diagonal as all ones.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      }
+    },
+    "spsolve_triangular_csc_matrix": {
+      "symbol": "scifort_sparse_spsolve_triangular_csc_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Canonical CSC triangular operator.",
+        "b": "Finite block right-hand side.",
+        "x": "Computed solution block.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Select lower vs upper triangle.",
+        "unit_diagonal": "Treat diagonal as all ones.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      }
+    },
+    "spsolve_csr_vector": {
+      "symbol": "scifort_sparse_spsolve_csr_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Square CSR coefficient matrix.",
+        "b": "RHS vector.",
+        "x": "Pivoted direct solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Optional minimum absolute pivot, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "spsolve_csr_matrix": {
+      "symbol": "scifort_sparse_spsolve_csr_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Square CSR coefficient matrix.",
+        "b": "Multiple RHS, shape (n,nrhs).",
+        "x": "Pivoted direct solution.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Optional minimum absolute pivot, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "spsolve_csc_vector": {
+      "symbol": "scifort_sparse_spsolve_csc_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Finite right-hand side vector.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Minimum absolute pivot.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "spsolve_csc_matrix": {
+      "symbol": "scifort_sparse_spsolve_csc_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a sparse system for one or more right-hand sides.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Finite right-hand side matrix.",
+        "x": "Computed solution block.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Minimum absolute pivot.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_x2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_direct_generated.f90",
+    "header": "include/scifort_generated_sparse_direct.h",
+    "coverage": "bindings/cabi_config/sparse_direct_coverage.json",
+    "shape_documentation": "docs/sparse_direct_shapes.md"
+  }
+}

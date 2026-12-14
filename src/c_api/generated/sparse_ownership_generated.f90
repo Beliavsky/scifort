@@ -32,10 +32,14 @@ module scifort_c_api_generated_sparse_ownership
     use scifort_sparse_ownership, only : cg_native_25 => diagonal_destroy
     use scifort_sparse_ownership, only : cg_native_26 => dok_create
     use scifort_sparse_ownership, only : cg_native_27 => dok_destroy
-    use scifort_sparse_ownership, only : cg_native_28 => laplacian_create
-    use scifort_sparse_ownership, only : cg_native_29 => laplacian_destroy
-    use scifort_sparse_ownership, only : cg_native_30 => lil_create
-    use scifort_sparse_ownership, only : cg_native_31 => lil_destroy
+    use scifort_sparse_ownership, only : cg_native_28 => ilu_create
+    use scifort_sparse_ownership, only : cg_native_29 => ilu_destroy
+    use scifort_sparse_ownership, only : cg_native_30 => laplacian_create
+    use scifort_sparse_ownership, only : cg_native_31 => laplacian_destroy
+    use scifort_sparse_ownership, only : cg_native_32 => lil_create
+    use scifort_sparse_ownership, only : cg_native_33 => lil_destroy
+    use scifort_sparse_ownership, only : cg_native_34 => lu_create
+    use scifort_sparse_ownership, only : cg_native_35 => lu_destroy
     implicit none
     private
     public :: scifort_sparse_bool_count_create
@@ -66,10 +70,14 @@ module scifort_c_api_generated_sparse_ownership
     public :: scifort_sparse_diagonal_destroy
     public :: scifort_sparse_dok_create
     public :: scifort_sparse_dok_destroy
+    public :: scifort_sparse_ilu_create
+    public :: scifort_sparse_ilu_destroy
     public :: scifort_sparse_laplacian_create
     public :: scifort_sparse_laplacian_destroy
     public :: scifort_sparse_lil_create
     public :: scifort_sparse_lil_destroy
+    public :: scifort_sparse_lu_create
+    public :: scifort_sparse_lu_destroy
 contains
 
     recursive subroutine scifort_sparse_bool_count_create( &
@@ -548,6 +556,40 @@ contains
             status=status)
     end subroutine scifort_sparse_dok_destroy
 
+    recursive subroutine scifort_sparse_ilu_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_ilu_create")
+        !! Manage caller-owned native ilu0_factor values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_28( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_ilu_create
+
+    recursive subroutine scifort_sparse_ilu_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_ilu_destroy")
+        !! Manage caller-owned native ilu0_factor values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_29( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_ilu_destroy
+
     recursive subroutine scifort_sparse_laplacian_create( &
         handle, status) &
         bind(c, name="scifort_sparse_laplacian_create")
@@ -560,7 +602,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_28( &
+        call cg_native_30( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_laplacian_create
@@ -577,7 +619,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_29( &
+        call cg_native_31( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_laplacian_destroy
@@ -594,7 +636,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_30( &
+        call cg_native_32( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_lil_create
@@ -611,9 +653,43 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_31( &
+        call cg_native_33( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_lil_destroy
+
+    recursive subroutine scifort_sparse_lu_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_lu_create")
+        !! Manage caller-owned native splu_factor values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_34( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_lu_create
+
+    recursive subroutine scifort_sparse_lu_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_lu_destroy")
+        !! Manage caller-owned native splu_factor values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_35( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_lu_destroy
 
 end module scifort_c_api_generated_sparse_ownership

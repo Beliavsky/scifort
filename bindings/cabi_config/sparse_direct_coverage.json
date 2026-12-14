@@ -1,0 +1,641 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_pivot_tol",
+        "pivot_tol",
+        "used_x1",
+        "used_x2",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_x1",
+        "n_x2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      },
+      "procedure": "spsolve_csc_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_csc_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_pivot_tol",
+        "pivot_tol",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      },
+      "procedure": "spsolve_csc_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_csc_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_pivot_tol",
+        "pivot_tol",
+        "used_x1",
+        "used_x2",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_x1",
+        "n_x2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      },
+      "procedure": "spsolve_csr_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_csr_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_pivot_tol",
+        "pivot_tol",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      },
+      "procedure": "spsolve_csr_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_csr_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "used_x1",
+        "used_x2",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_x1",
+        "n_x2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "spsolve_triangular_csc_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_triangular_csc_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "spsolve_triangular_csc_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_triangular_csc_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "used_x1",
+        "used_x2",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_x1",
+        "n_x2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "spsolve_triangular_csr_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_triangular_csr_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "spsolve_triangular_csr_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_spsolve_triangular_csr_vector"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/sparse_direct_bridge.f90",
+  "source_sha256": "2b918ab5f2f13466a87a154bd1f4a8e435f7e17c3f3e0cde516cfd8fa03b5c79"
+}

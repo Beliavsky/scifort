@@ -1,0 +1,272 @@
+# SPDX-License-Identifier: MIT
+"""Sparse solver conventions above the generated C ABI; all arrays are copies."""
+from dataclasses import dataclass
+import numpy as np
+from .sparse import SparseMatrix, _checked, _owner
+
+SOLVER_GROUPS = ('sparse_iterative', 'sparse_least_squares', 'sparse_spectral',
+                 'sparse_direct', 'sparse_factors', 'sparse_matrix_functions', 'sparse_norms')
+
+
+@dataclass(frozen=True)
+class SparseSolveResult:
+    """Usable last iterate and exact native completion code, including nonconvergence."""
+    x: np.ndarray
+    info: int
+    diagnostics: dict
+
+
+@dataclass(frozen=True)
+class SparseEigenResult:
+    """Copied eigenpairs or singular triplets, with native completion diagnostics."""
+    values: np.ndarray
+    vectors: np.ndarray
+    info: int
+    diagnostics: dict
+
+
+@dataclass(frozen=True)
+class SparseSVDResult:
+    """Copied sparse singular triplets and exact native completion diagnostics."""
+    u: np.ndarray
+    s: np.ndarray
+    vt: np.ndarray
+    info: int
+    diagnostics: dict
+
+
+def _real_array(value, rank):
+    if np.ma.isMaskedArray(value):
+        raise TypeError('masked solver arrays are unsupported')
+    array = np.asarray(value)
+    if array.ndim != rank or np.iscomplexobj(array):
+        raise TypeError('expected a real array of rank '+str(rank))
+    return array
+
+
+def _matrix(value, formats=('csr',)):
+    if not isinstance(value, SparseMatrix) or value._label not in formats:
+        raise TypeError('expected a real SciFort '+'/'.join(formats)+' owner')
+    if value.closed:
+        raise ValueError('sparse matrix is closed')
+    return value._handle
+
+
+def _solution(result):
+    out = _checked(result)
+    return SparseSolveResult(out['x'], int(out['native_info']),
+                             {k:v for k,v in out.items()
+                              if k not in ('x', 'native_info') and not k.startswith('used_')})
+
+
+class SparseFactor:
+    """Owned LU/ILU factors with explicit lifetime and independent result buffers."""
+    def __init__(self, groups, label, handle, n):
+        self._groups, self._label, self._handle, self._n = groups, label, handle, n
+    @property
+    def closed(self):
+        return self._handle.closed
+    @property
+    def valid(self):
+        if self.closed:
+            return False
+        name = 'valid_splu' if self._label == 'lu' else 'valid_ilu0'
+        return bool(_checked(getattr(self._groups['sparse_factors'], name)(self._handle))['values_out'])
+    def close(self):
+        self._handle.close()
+    def __enter__(self):
+        if self.closed:
+            raise ValueError('sparse factor is closed')
+        return self
+    def __exit__(self, *args):
+        self.close()
+    def __copy__(self):
+        raise TypeError('sparse factors require explicit construction')
+    def __deepcopy__(self, memo):
+        return self.__copy__()
+    def __reduce_ex__(self, protocol):
+        raise TypeError('native sparse factors cannot be pickled')
+    def solve(self, b):
+        array = np.asarray(b)
+        if array.ndim not in (1, 2):
+            raise TypeError('right-hand side must be a vector or matrix')
+        array = _real_array(b, array.ndim)
+        if array.shape[0] != self._n:
+            raise ValueError('right-hand side row count disagrees with factor')
+        name = ('splu' if self._label == 'lu' else 'spilu')+'_solve_'+(
+            'vector' if array.ndim == 1 else 'matrix')
+        extents = {'n_x1':self._n}
+        if array.ndim == 2:
+            extents['n_x2'] = array.shape[1]
+        return _solution(getattr(self._groups['sparse_factors'], name)(
+            self._handle, array, **extents))
+
+
+class SparseSolvers:
+    """Real sparse systems, factorizations, least squares and selected spectra.
+
+    Approximate numerical results retain their native ``info``. Transport and
+    negative native failures raise ValueError. Native tolerances/defaults remain
+    in force when keyword arguments are omitted.
+    """
+    def __init__(self, groups):
+        self._groups = groups
+
+    def iterative(self, method, a, b, *, ilu=None, **options):
+        if method not in ('cg', 'bicg', 'cgs', 'qmr', 'tfqmr', 'bicgstab', 'gmres', 'minres'):
+            raise ValueError('unsupported iterative solver')
+        h = _matrix(a)
+        b = _real_array(b, 1)
+        if b.shape != (a.shape[0],):
+            raise ValueError('right-hand side length disagrees with matrix')
+        if options.get('x0') is not None:
+            options['x0'] = _real_array(options['x0'], 1)
+        if ilu is not None:
+            if method not in ('cgs', 'tfqmr', 'bicgstab', 'gmres'):
+                raise ValueError('this solver has no native ILU option')
+            if not isinstance(ilu, SparseFactor) or ilu._label != 'ilu':
+                raise TypeError('expected a SciFort ILU factor')
+            method += '_ilu'
+            options['ilu'] = ilu._handle
+        return _solution(getattr(self._groups['sparse_iterative'], method)(
+            h, b, n_x1=a.shape[1], **options))
+
+    def cg(self, a, b, **options):
+        return self.iterative('cg', a, b, **options)
+    def bicg(self, a, b, **options):
+        return self.iterative('bicg', a, b, **options)
+    def cgs(self, a, b, **options):
+        return self.iterative('cgs', a, b, **options)
+    def qmr(self, a, b, **options):
+        return self.iterative('qmr', a, b, **options)
+    def tfqmr(self, a, b, **options):
+        return self.iterative('tfqmr', a, b, **options)
+    def bicgstab(self, a, b, **options):
+        return self.iterative('bicgstab', a, b, **options)
+    def gmres(self, a, b, **options):
+        return self.iterative('gmres', a, b, **options)
+    def minres(self, a, b, **options):
+        return self.iterative('minres', a, b, **options)
+
+    def least_squares(self, method, a, b, **options):
+        if method not in ('lsmr', 'lsqr'):
+            raise ValueError('expected lsmr or lsqr')
+        h = _matrix(a)
+        b = _real_array(b, 1)
+        if b.shape != (a.shape[0],):
+            raise ValueError('right-hand side length disagrees with matrix')
+        if options.get('x0') is not None:
+            options['x0'] = _real_array(options['x0'], 1)
+        extents = dict(n_x1=a.shape[1])
+        if method == 'lsqr':
+            extents['n_var1'] = a.shape[1]
+        return _solution(getattr(self._groups['sparse_least_squares'], method)(h, b, **extents, **options))
+    def lsmr(self, a, b, **options):
+        return self.least_squares('lsmr', a, b, **options)
+    def lsqr(self, a, b, **options):
+        return self.least_squares('lsqr', a, b, **options)
+
+    def factorize(self, a, *, method='splu', **options):
+        if method not in ('splu', 'spilu', 'ilu0'):
+            raise ValueError('expected splu, spilu or ilu0')
+        h = _matrix(a, ('csr',) if method == 'ilu0' else ('csr', 'csc'))
+        n = a.shape[0]
+        label = 'lu' if method == 'splu' else 'ilu'
+        dest = _owner(self._groups, label)
+        name = method if method == 'ilu0' else method+'_'+a._label
+        try:
+            _checked(getattr(self._groups['sparse_factors'], name)(h, factor=dest, **options))
+        except BaseException:
+            dest.close()
+            raise
+        return SparseFactor(self._groups, label, dest, n)
+
+    def spsolve(self, a, b, *, triangular=False, **options):
+        h = _matrix(a, ('csr', 'csc'))
+        array = np.asarray(b)
+        if array.ndim not in (1, 2):
+            raise TypeError('right-hand side must be a vector or matrix')
+        array = _real_array(b, array.ndim)
+        if array.shape[0] != a.shape[0]:
+            raise ValueError('right-hand side row count disagrees with matrix')
+        name = ('spsolve_triangular' if triangular else 'spsolve')+'_'+a._label+('_vector' if array.ndim == 1 else '_matrix')
+        extents = dict(n_x1=a.shape[1])
+        if array.ndim == 2:
+            extents['n_x2'] = array.shape[1]
+        return _solution(getattr(self._groups['sparse_direct'], name)(h, array, **extents, **options))
+
+    def eigen(self, method, a, k, **options):
+        if method not in ('eigsh', 'eigsh_lanczos', 'eigs', 'eigs_arnoldi'):
+            raise ValueError('unsupported eigenvalue solver')
+        h = _matrix(a)
+        if isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)) or not 1 <= k < a.shape[0]:
+            raise ValueError('eigenpair count must satisfy 1 <= k < matrix order')
+        if options.get('v0') is not None and method in ('eigsh', 'eigsh_lanczos'):
+            options['v0'] = _real_array(options['v0'], 1)
+        out = _checked(getattr(self._groups['sparse_spectral'], method)(
+            h, int(k), n_eigenvalues1=k, n_eigenvectors1=a.shape[0],
+            n_eigenvectors2=k, n_residual_norms1=k, **options))
+        return SparseEigenResult(out['eigenvalues'], out['eigenvectors'], int(out['native_info']),
+                                 {n:v for n,v in out.items() if n not in
+                                  ('eigenvalues', 'eigenvectors', 'native_info') and not n.startswith('used_')})
+
+    def svds(self, a, k, **options):
+        h = _matrix(a)
+        if isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)) or not 1 <= k <= min(a.shape):
+            raise ValueError('triplet count must satisfy 1 <= k <= min(matrix shape)')
+        if options.get('v0') is not None:
+            options['v0'] = _real_array(options['v0'], 1)
+        out = _checked(self._groups['sparse_spectral'].svds(h, int(k),
+            n_u1=a.shape[0], n_u2=k, n_s1=k, n_vt1=k, n_vt2=a.shape[1],
+            n_residual_norms1=k, **options))
+        return SparseSVDResult(out['u'], out['s'], out['vt'], int(out['native_info']),
+                               {n:v for n,v in out.items() if n not in
+                                ('u', 's', 'vt', 'native_info') and not n.startswith('used_')})
+
+    def lobpcg(self, a, x0, *, b=None, m=None, **options):
+        h = _matrix(a)
+        x0 = _real_array(x0, 2)
+        if x0.shape[0] != a.shape[0]:
+            raise ValueError('initial vector row count disagrees with matrix')
+        name = 'lobpcg'
+        if b is not None:
+            name += '_generalized'; options['b'] = _matrix(b)
+        if m is not None:
+            name += '_preconditioned'; options['m'] = _matrix(m)
+        if 'y' in options:
+            options['y'] = _real_array(options['y'], 2)
+        k = x0.shape[1]
+        out = _checked(getattr(self._groups['sparse_spectral'], name)(h, x0,
+            n_eigenvalues1=k, n_eigenvectors1=a.shape[0], n_eigenvectors2=k,
+            n_residual_norms1=k, **options))
+        return SparseEigenResult(out['eigenvalues'], out['eigenvectors'], int(out['native_info']),
+                                 {n:v for n,v in out.items() if n not in
+                                  ('eigenvalues', 'eigenvectors', 'native_info') and not n.startswith('used_')})
+
+    def norm(self, a, ord=None, axis=None):
+        h = _matrix(a, ('csr', 'csc'))
+        name = 'norm' if axis is None else 'norm_axis'
+        name += '_'+a._label
+        options = {} if ord is None else dict(ord=ord)
+        if isinstance(ord, str):
+            if axis is not None:
+                raise ValueError('named norm orders require axis=None')
+            name += '_named'
+        if axis is None:
+            return _checked(getattr(self._groups['sparse_norms'], name)(h, **options))['values_out']
+        if isinstance(axis, (bool, np.bool_)) or not isinstance(axis, (int, np.integer)) or axis not in (0, 1):
+            raise ValueError('axis must be 0 or 1')
+        return _checked(getattr(self._groups['sparse_norms'], name)(h, axis+1,
+            n_values_out1=a.shape[1-axis], **options))['values_out']
+
+    def matrix_power(self, a, power):
+        _matrix(a, ('csr', 'csc'))
+        from .sparse import Sparse
+        return Sparse(self._groups)._owned('matrix_power_'+a._label, a._label,
+            a._handle, power, group='sparse_matrix_functions')
+
+    def inv(self, a, **options):
+        _matrix(a, ('csr', 'csc'))
+        from .sparse import Sparse
+        return Sparse(self._groups)._owned('inv_'+a._label, a._label,
+            a._handle, group='sparse_matrix_functions', **options)

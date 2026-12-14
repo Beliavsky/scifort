@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6879 |
+| exports | 6948 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5437 |
+| array_adapters | 5502 |
 | elementwise | 1192 |
-| python | 6629 |
+| python | 6694 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -6056,6 +6056,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_core_bridge | valid_csc |  |  | scifort_sparse_core_valid_csc |  | sparse_core.valid_csc |
 | scifort_sparse_core_bridge | valid_csr |  |  | scifort_sparse_core_valid_csr |  | sparse_core.valid_csr |
 | scifort_sparse_core_bridge | valid_dia |  |  | scifort_sparse_core_valid_dia |  | sparse_core.valid_dia |
+| scifort_sparse_direct_bridge | spsolve_csc_matrix |  |  | scifort_sparse_spsolve_csc_matrix |  | sparse_direct.spsolve_csc_matrix |
+| scifort_sparse_direct_bridge | spsolve_csc_vector |  |  | scifort_sparse_spsolve_csc_vector |  | sparse_direct.spsolve_csc_vector |
+| scifort_sparse_direct_bridge | spsolve_csr_matrix |  |  | scifort_sparse_spsolve_csr_matrix |  | sparse_direct.spsolve_csr_matrix |
+| scifort_sparse_direct_bridge | spsolve_csr_vector |  |  | scifort_sparse_spsolve_csr_vector |  | sparse_direct.spsolve_csr_vector |
+| scifort_sparse_direct_bridge | spsolve_triangular_csc_matrix |  |  | scifort_sparse_spsolve_triangular_csc_matrix |  | sparse_direct.spsolve_triangular_csc_matrix |
+| scifort_sparse_direct_bridge | spsolve_triangular_csc_vector |  |  | scifort_sparse_spsolve_triangular_csc_vector |  | sparse_direct.spsolve_triangular_csc_vector |
+| scifort_sparse_direct_bridge | spsolve_triangular_csr_matrix |  |  | scifort_sparse_spsolve_triangular_csr_matrix |  | sparse_direct.spsolve_triangular_csr_matrix |
+| scifort_sparse_direct_bridge | spsolve_triangular_csr_vector |  |  | scifort_sparse_spsolve_triangular_csr_vector |  | sparse_direct.spsolve_triangular_csr_vector |
 | scifort_sparse_dok_lil_bridge | dok_add |  |  | scifort_sparse_dok_lil_dok_add |  | sparse_dok_lil.dok_add |
 | scifort_sparse_dok_lil_bridge | dok_clear |  |  | scifort_sparse_dok_lil_dok_clear |  | sparse_dok_lil.dok_clear |
 | scifort_sparse_dok_lil_bridge | dok_delete |  |  | scifort_sparse_dok_lil_dok_delete |  | sparse_dok_lil.dok_delete |
@@ -6096,6 +6104,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_dok_lil_bridge | lil_transpose |  |  | scifort_sparse_dok_lil_lil_transpose |  | sparse_dok_lil.lil_transpose |
 | scifort_sparse_dok_lil_bridge | valid_dok |  |  | scifort_sparse_dok_lil_valid_dok |  | sparse_dok_lil.valid_dok |
 | scifort_sparse_dok_lil_bridge | valid_lil |  |  | scifort_sparse_dok_lil_valid_lil |  | sparse_dok_lil.valid_lil |
+| scifort_sparse_factors_bridge | ilu0 |  |  | scifort_sparse_ilu0 |  | sparse_factors.ilu0 |
+| scifort_sparse_factors_bridge | ilu0_solve |  |  | scifort_sparse_ilu0_solve |  | sparse_factors.ilu0_solve |
+| scifort_sparse_factors_bridge | spilu_csc |  |  | scifort_sparse_spilu_csc |  | sparse_factors.spilu_csc |
+| scifort_sparse_factors_bridge | spilu_csr |  |  | scifort_sparse_spilu_csr |  | sparse_factors.spilu_csr |
+| scifort_sparse_factors_bridge | spilu_solve_matrix |  |  | scifort_sparse_spilu_solve_matrix |  | sparse_factors.spilu_solve_matrix |
+| scifort_sparse_factors_bridge | spilu_solve_vector |  |  | scifort_sparse_spilu_solve_vector |  | sparse_factors.spilu_solve_vector |
+| scifort_sparse_factors_bridge | splu_csc |  |  | scifort_sparse_splu_csc |  | sparse_factors.splu_csc |
+| scifort_sparse_factors_bridge | splu_csr |  |  | scifort_sparse_splu_csr |  | sparse_factors.splu_csr |
+| scifort_sparse_factors_bridge | splu_solve_matrix |  |  | scifort_sparse_splu_solve_matrix |  | sparse_factors.splu_solve_matrix |
+| scifort_sparse_factors_bridge | splu_solve_vector |  |  | scifort_sparse_splu_solve_vector |  | sparse_factors.splu_solve_vector |
+| scifort_sparse_factors_bridge | valid_ilu0 |  |  | scifort_sparse_valid_ilu0 |  | sparse_factors.valid_ilu0 |
+| scifort_sparse_factors_bridge | valid_splu |  |  | scifort_sparse_valid_splu |  | sparse_factors.valid_splu |
 | scifort_sparse_fields_bridge | bsr_block_cols |  |  | scifort_sparse_fields_bsr_block_cols |  | sparse_fields.bsr_block_cols |
 | scifort_sparse_fields_bridge | bsr_block_rows |  |  | scifort_sparse_fields_bsr_block_rows |  | sparse_fields.bsr_block_rows |
 | scifort_sparse_fields_bridge | bsr_data |  |  | scifort_sparse_fields_bsr_data |  | sparse_fields.bsr_data |
@@ -6137,6 +6157,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_fields_bridge | dia_n_cols |  |  | scifort_sparse_fields_dia_n_cols |  | sparse_fields.dia_n_cols |
 | scifort_sparse_fields_bridge | dia_n_rows |  |  | scifort_sparse_fields_dia_n_rows |  | sparse_fields.dia_n_rows |
 | scifort_sparse_fields_bridge | dia_offsets |  |  | scifort_sparse_fields_dia_offsets |  | sparse_fields.dia_offsets |
+| scifort_sparse_iterative_bridge | bicg |  |  | scifort_sparse_bicg |  | sparse_iterative.bicg |
+| scifort_sparse_iterative_bridge | bicgstab |  |  | scifort_sparse_bicgstab |  | sparse_iterative.bicgstab |
+| scifort_sparse_iterative_bridge | bicgstab_ilu |  |  | scifort_sparse_bicgstab_ilu |  | sparse_iterative.bicgstab_ilu |
+| scifort_sparse_iterative_bridge | cg |  |  | scifort_sparse_cg |  | sparse_iterative.cg |
+| scifort_sparse_iterative_bridge | cgs |  |  | scifort_sparse_cgs |  | sparse_iterative.cgs |
+| scifort_sparse_iterative_bridge | cgs_ilu |  |  | scifort_sparse_cgs_ilu |  | sparse_iterative.cgs_ilu |
+| scifort_sparse_iterative_bridge | gmres |  |  | scifort_sparse_gmres |  | sparse_iterative.gmres |
+| scifort_sparse_iterative_bridge | gmres_ilu |  |  | scifort_sparse_gmres_ilu |  | sparse_iterative.gmres_ilu |
+| scifort_sparse_iterative_bridge | minres |  |  | scifort_sparse_minres |  | sparse_iterative.minres |
+| scifort_sparse_iterative_bridge | qmr |  |  | scifort_sparse_qmr |  | sparse_iterative.qmr |
+| scifort_sparse_iterative_bridge | tfqmr |  |  | scifort_sparse_tfqmr |  | sparse_iterative.tfqmr |
+| scifort_sparse_iterative_bridge | tfqmr_ilu |  |  | scifort_sparse_tfqmr_ilu |  | sparse_iterative.tfqmr_ilu |
 | scifort_sparse_laplacian_nd_bridge | laplacian_nd |  |  | scifort_sparse_laplacian_nd_laplacian_nd |  | sparse_laplacian_nd.laplacian_nd |
 | scifort_sparse_laplacian_nd_bridge | laplacian_nd_eigenvalues |  |  | scifort_sparse_laplacian_nd_laplacian_nd_eigenvalues |  | sparse_laplacian_nd.laplacian_nd_eigenvalues |
 | scifort_sparse_laplacian_nd_bridge | laplacian_nd_eigenvectors |  |  | scifort_sparse_laplacian_nd_laplacian_nd_eigenvectors |  | sparse_laplacian_nd.laplacian_nd_eigenvectors |
@@ -6145,6 +6177,26 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_laplacian_nd_bridge | laplacian_nd_shape |  |  | scifort_sparse_laplacian_nd_laplacian_nd_shape |  | sparse_laplacian_nd.laplacian_nd_shape |
 | scifort_sparse_laplacian_nd_bridge | laplacian_nd_tocsr |  |  | scifort_sparse_laplacian_nd_laplacian_nd_tocsr |  | sparse_laplacian_nd.laplacian_nd_tocsr |
 | scifort_sparse_laplacian_nd_bridge | valid_laplacian_nd |  |  | scifort_sparse_laplacian_nd_valid_laplacian_nd |  | sparse_laplacian_nd.valid_laplacian_nd |
+| scifort_sparse_least_squares_bridge | lsmr |  |  | scifort_sparse_lsmr |  | sparse_least_squares.lsmr |
+| scifort_sparse_least_squares_bridge | lsqr |  |  | scifort_sparse_lsqr |  | sparse_least_squares.lsqr |
+| scifort_sparse_matrix_functions_bridge | inv_csc |  |  | scifort_sparse_inv_csc |  | sparse_matrix_functions.inv_csc |
+| scifort_sparse_matrix_functions_bridge | inv_csr |  |  | scifort_sparse_inv_csr |  | sparse_matrix_functions.inv_csr |
+| scifort_sparse_matrix_functions_bridge | matrix_power_csc |  |  | scifort_sparse_matrix_power_csc |  | sparse_matrix_functions.matrix_power_csc |
+| scifort_sparse_matrix_functions_bridge | matrix_power_csr |  |  | scifort_sparse_matrix_power_csr |  | sparse_matrix_functions.matrix_power_csr |
+| scifort_sparse_norms_bridge | is_sptriangular_csc |  |  | scifort_sparse_is_sptriangular_csc |  | sparse_norms.is_sptriangular_csc |
+| scifort_sparse_norms_bridge | is_sptriangular_csr |  |  | scifort_sparse_is_sptriangular_csr |  | sparse_norms.is_sptriangular_csr |
+| scifort_sparse_norms_bridge | norm_axis_csc |  |  | scifort_sparse_norm_axis_csc |  | sparse_norms.norm_axis_csc |
+| scifort_sparse_norms_bridge | norm_axis_csc_int |  |  | scifort_sparse_norm_axis_csc_int |  | sparse_norms.norm_axis_csc_int |
+| scifort_sparse_norms_bridge | norm_axis_csr |  |  | scifort_sparse_norm_axis_csr |  | sparse_norms.norm_axis_csr |
+| scifort_sparse_norms_bridge | norm_axis_csr_int |  |  | scifort_sparse_norm_axis_csr_int |  | sparse_norms.norm_axis_csr_int |
+| scifort_sparse_norms_bridge | norm_csc |  |  | scifort_sparse_norm_csc |  | sparse_norms.norm_csc |
+| scifort_sparse_norms_bridge | norm_csc_int |  |  | scifort_sparse_norm_csc_int |  | sparse_norms.norm_csc_int |
+| scifort_sparse_norms_bridge | norm_csc_named |  |  | scifort_sparse_norm_csc_named |  | sparse_norms.norm_csc_named |
+| scifort_sparse_norms_bridge | norm_csr |  |  | scifort_sparse_norm_csr |  | sparse_norms.norm_csr |
+| scifort_sparse_norms_bridge | norm_csr_int |  |  | scifort_sparse_norm_csr_int |  | sparse_norms.norm_csr_int |
+| scifort_sparse_norms_bridge | norm_csr_named |  |  | scifort_sparse_norm_csr_named |  | sparse_norms.norm_csr_named |
+| scifort_sparse_norms_bridge | spbandwidth_csc |  |  | scifort_sparse_spbandwidth_csc |  | sparse_norms.spbandwidth_csc |
+| scifort_sparse_norms_bridge | spbandwidth_csr |  |  | scifort_sparse_spbandwidth_csr |  | sparse_norms.spbandwidth_csr |
 | scifort_sparse_ownership | bool_count_create |  |  | scifort_sparse_bool_count_create |  | sparse_ownership.bool_count_create |
 | scifort_sparse_ownership | bool_count_destroy |  |  | scifort_sparse_bool_count_destroy |  | sparse_ownership.bool_count_destroy |
 | scifort_sparse_ownership | bool_mask_create |  |  | scifort_sparse_bool_mask_create |  | sparse_ownership.bool_mask_create |
@@ -6187,8 +6239,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_box_dia |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_diagonal |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_dok |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_ilu |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_laplacian |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_lil |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_lu |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_count |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_mask |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bsr |  |  |  |  |  |
@@ -6203,12 +6257,27 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_type_dia |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_diagonal |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_dok |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_ilu |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_laplacian |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_lil |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_lu |  |  |  |  |  |
+| scifort_sparse_ownership | ilu_create |  |  | scifort_sparse_ilu_create |  | sparse_ownership.ilu_create |
+| scifort_sparse_ownership | ilu_destroy |  |  | scifort_sparse_ilu_destroy |  | sparse_ownership.ilu_destroy |
 | scifort_sparse_ownership | laplacian_create |  |  | scifort_sparse_laplacian_create |  | sparse_ownership.laplacian_create |
 | scifort_sparse_ownership | laplacian_destroy |  |  | scifort_sparse_laplacian_destroy |  | sparse_ownership.laplacian_destroy |
 | scifort_sparse_ownership | lil_create |  |  | scifort_sparse_lil_create |  | sparse_ownership.lil_create |
 | scifort_sparse_ownership | lil_destroy |  |  | scifort_sparse_lil_destroy |  | sparse_ownership.lil_destroy |
+| scifort_sparse_ownership | lu_create |  |  | scifort_sparse_lu_create |  | sparse_ownership.lu_create |
+| scifort_sparse_ownership | lu_destroy |  |  | scifort_sparse_lu_destroy |  | sparse_ownership.lu_destroy |
+| scifort_sparse_spectral_bridge | eigs |  |  | scifort_sparse_eigs |  | sparse_spectral.eigs |
+| scifort_sparse_spectral_bridge | eigs_arnoldi |  |  | scifort_sparse_eigs_arnoldi |  | sparse_spectral.eigs_arnoldi |
+| scifort_sparse_spectral_bridge | eigsh |  |  | scifort_sparse_eigsh |  | sparse_spectral.eigsh |
+| scifort_sparse_spectral_bridge | eigsh_lanczos |  |  | scifort_sparse_eigsh_lanczos |  | sparse_spectral.eigsh_lanczos |
+| scifort_sparse_spectral_bridge | lobpcg |  |  | scifort_sparse_lobpcg |  | sparse_spectral.lobpcg |
+| scifort_sparse_spectral_bridge | lobpcg_generalized |  |  | scifort_sparse_lobpcg_generalized |  | sparse_spectral.lobpcg_generalized |
+| scifort_sparse_spectral_bridge | lobpcg_generalized_preconditioned |  |  | scifort_sparse_lobpcg_generalized_preconditioned |  | sparse_spectral.lobpcg_generalized_preconditioned |
+| scifort_sparse_spectral_bridge | lobpcg_preconditioned |  |  | scifort_sparse_lobpcg_preconditioned |  | sparse_spectral.lobpcg_preconditioned |
+| scifort_sparse_spectral_bridge | svds |  |  | scifort_sparse_svds |  | sparse_spectral.svds |
 | scifort_sparse_storage_fields_bridge | bool_count_coords |  |  | scifort_sparse_storage_fields_bool_count_coords |  | sparse_storage_fields.bool_count_coords |
 | scifort_sparse_storage_fields_bridge | bool_count_default_count |  |  | scifort_sparse_storage_fields_bool_count_default_count |  | sparse_storage_fields.bool_count_default_count |
 | scifort_sparse_storage_fields_bridge | bool_count_from_fields |  |  | scifort_sparse_storage_fields_bool_count_from_fields |  | sparse_storage_fields.bool_count_from_fields |

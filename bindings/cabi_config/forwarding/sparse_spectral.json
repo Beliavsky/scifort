@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg.f90",
+  "native_module": "scifort_sparse_linalg",
+  "module": "scifort_sparse_spectral_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "eigsh",
+      "target": "eigsh",
+      "description": "Approximate selected sparse eigenpairs and report their true residual norms.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Symmetric, finite real n-by-n CSR matrix.",
+        "k": "Number of eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Ritz values, length k.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Unit eigenvectors, n by k.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LA, SA, LM, or SM; default LM; shifted modes use inverse spectrum.",
+        "tol": "Relative residual bound, default 1e-8.",
+        "maxiter": "Maximum block updates, default max(300,20*n).",
+        "ncv": "Block subspace dimension, k+1 through n.",
+        "v0": "Optional initial direction of length n.",
+        "iterations": "Number of block iterations.",
+        "residual_norms": "True ||A*v-lambda*v||.",
+        "used_residual_norms1": "required native output extent",
+        "check_symmetry": "Validate symmetry; default true.",
+        "sigma": "Shift for (A-sigma*I)**(-1); shifted SM needs ncv=n.",
+        "inner_rtol": "MINRES shifted-solve tolerance, default 1e-12.",
+        "inner_maxiter": "MINRES inner iteration cap, default 10*n.",
+        "method": "'subspace' (default) or 'lanczos' (supports shift).",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "eigsh_lanczos",
+      "target": "eigsh_lanczos",
+      "description": "Approximate selected sparse eigenpairs and report their true residual norms.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Real symmetric canonical CSR matrix.",
+        "k": "Requested eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Eigenvalues in ascending order.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Normalized vectors, n by k.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM, LA, SA; SM requires ncv=n; shifted ranks inverse eigenvalues.",
+        "tol": "Relative true-residual tolerance, default 1e-8.",
+        "maxiter": "Maximum restarts, default 150.",
+        "ncv": "Krylov subspace width k+1 .. n.",
+        "v0": "Optional nonzero real starting vector.",
+        "iterations": "Completed Krylov cycles.",
+        "residual_norms": "True residuals.",
+        "used_residual_norms1": "required native output extent",
+        "locked_count": "Converged selected Ritz pairs.",
+        "matvecs": "Outer products or inverse solves; excludes inner Krylov steps.",
+        "check_symmetry": "Default true.",
+        "sigma": "Shift for normal-mode inverse (A-sigma*I)**(-1).",
+        "inner_rtol": "Shifted MINRES relative tolerance, default 1e-12.",
+        "inner_maxiter": "Shifted MINRES iteration limit, default 10*n.",
+        "hard_locking": "Deflate converged symmetric Ritz vectors, default false.",
+        "block_size": "Number of deterministic Krylov seeds for hard locking, default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "eigs",
+      "target": "eigs",
+      "description": "Approximate selected sparse eigenpairs and report their true residual norms.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Finite real n-by-n canonical CSR matrix.",
+        "k": "Number of eigenpairs; 1 <= k < n.",
+        "eigenvalues": "Complex Ritz values, length k.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Complex unit vectors, n by k.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM, SM, LR, SR, LI, SI; reduced SM uses zero-shift inverse.",
+        "tol": "Relative true-residual bound; default 1e-8.",
+        "maxiter": "Maximum subspace updates, default 600.",
+        "ncv": "Subspace size, k+1 .. n; default max(20,2*k+8).",
+        "v0": "Nonzero finite initial search direction, length n.",
+        "iterations": "Number of subspace updates.",
+        "residual_norms": "True eigenpair residuals.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Optional complex shift; use which='LM' for nearest eigenvalues.",
+        "inner_rtol": "Relative shifted-GMRES residual target, default 1e-11.",
+        "inner_maxiter": "Total inner Arnoldi iterations, default max(200,10*n).",
+        "inner_restart": "Restart dimension of inner complex GMRES, default min(40,n).",
+        "method": "'subspace', 'arnoldi', or 'arnoldi_schur'.",
+        "block_size": "Independent Arnoldi search directions; default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "eigs_arnoldi",
+      "target": "eigs_arnoldi",
+      "description": "Approximate selected sparse eigenpairs and report their true residual norms.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square real canonical CSR matrix.",
+        "k": "Number of eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Complex Ritz values, length k.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Complex Ritz vectors, n by k.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM, LR, SR, LI, SI; SM needs ncv=n; shifted ranks inverse Ritz values.",
+        "tol": "Relative true residual target; default 1e-8.",
+        "maxiter": "Max restart cycles, default 150.",
+        "ncv": "Subspace dimension, k+1 through n.",
+        "v0": "Optional finite nonzero initial vector.",
+        "iterations": "Number of restart cycles performed.",
+        "residual_norms": "True residual norms.",
+        "used_residual_norms1": "required native output extent",
+        "locked_count": "Wanted Ritz pairs passing tolerance.",
+        "matvecs": "Outer products or inverse solves, excluding inner Krylov steps.",
+        "sigma": "Complex normal-mode shift for inverse (A-sigma*I)**(-1).",
+        "inner_rtol": "Complex GMRES relative tolerance, default 1e-11.",
+        "inner_maxiter": "Complex GMRES iteration limit, default max(200,10*n).",
+        "inner_restart": "Complex GMRES restart dimension, default min(40,n).",
+        "schur_locking": "Freeze certified invariant Schur subspace, default false.",
+        "schur_locked_count": "Dimension of frozen Schur subspace.",
+        "block_size": "Number of independent Arnoldi seeds, 1..k; default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols; n >= 2 and 1 <= k < n.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "svds",
+      "target": "svds",
+      "description": "Approximate sparse singular triplets and report their true residual norms.",
+      "shapes": {
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "s": [
+          "n_s1"
+        ],
+        "vt": [
+          "n_vt1",
+          "n_vt2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Canonical finite m-by-n CSR matrix.",
+        "k": "Requested singular triplets, 1 <= k <= min(m,n).",
+        "u": "Left vectors, shape (m,k).",
+        "used_u1": "required native output extent",
+        "used_u2": "required native output extent",
+        "s": "Singular values, length k, ascending.",
+        "used_s1": "required native output extent",
+        "vt": "Transposed right vectors, (k,n).",
+        "used_vt1": "required native output extent",
+        "used_vt2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "'LM' (default) or 'SM'.",
+        "tol": "Relative true-residual tolerance, default 1e-8; 0 means machine precision.",
+        "ncv": "Max Golub--Kahan basis width, default min(q,max(40,8*k+16)).",
+        "maxiter": "Maximum bidiagonalization steps; default ncv.",
+        "v0": "Initial vector on shorter side, length q=min(m,n).",
+        "iterations": "Number of Golub--Kahan steps used.",
+        "residual_norms": "Combined true left/right singular residuals.",
+        "used_residual_norms1": "required native output extent",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "u": {
+          "sizes": [
+            "used_u1",
+            "used_u2"
+          ],
+          "allow_unallocated": false
+        },
+        "s": {
+          "sizes": [
+            "used_s1"
+          ],
+          "allow_unallocated": false
+        },
+        "vt": {
+          "sizes": [
+            "used_vt1",
+            "used_vt2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "m = a%n_rows, n = a%n_cols, q = min(m,n); 1 <= k <= q.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "lobpcg",
+      "target": "lobpcg",
+      "description": "Compute constrained, optionally generalized symmetric sparse eigenpairs.",
+      "shapes": {
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Real symmetric n-by-n CSR operator.",
+        "x0": "Initial n-by-k linearly independent vectors.",
+        "eigenvalues": "k Ritz values, descending if largest.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "n-by-k B-orthonormal eigenvectors.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "largest": "Largest eigenvalues by default; false selects smallest.",
+        "tol": "Absolute eigen-residual tolerance; default n*sqrt(epsilon).",
+        "maxiter": "Block iterations, default 20.",
+        "y": "Constraint directions, B-orthogonal complement.",
+        "jacobi": "Positive diagonal preconditioner; exclusive with m.",
+        "iterations": "Number of completed block iterations.",
+        "residual_norms": "||A*x-lambda*B*x||; projected when Y is supplied.",
+        "used_residual_norms1": "required native output extent",
+        "check_symmetry": "Validate A and B symmetry, default true.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "omit_optional": {
+        "b": "This entry selects the native default; separate entries promote this optional operator.",
+        "m": "This entry selects the native default; separate entries promote this optional operator."
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols, k = size(x0,2), c = size(y,2) when y is present.",
+        "n >= 1, k >= 1, c >= 0 and k+c <= n; absent y means c = 0.",
+        "Optional b and m are square n-by-n sparse operators.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "lobpcg_generalized",
+      "target": "lobpcg",
+      "description": "Compute constrained, optionally generalized symmetric sparse eigenpairs.",
+      "shapes": {
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Real symmetric n-by-n CSR operator.",
+        "x0": "Initial n-by-k linearly independent vectors.",
+        "eigenvalues": "k Ritz values, descending if largest.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "n-by-k B-orthonormal eigenvectors.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "largest": "Largest eigenvalues by default; false selects smallest.",
+        "tol": "Absolute eigen-residual tolerance; default n*sqrt(epsilon).",
+        "maxiter": "Block iterations, default 20.",
+        "b": "Optional symmetric positive-definite B (A*x=lambda*B*x).",
+        "y": "Constraint directions, B-orthogonal complement.",
+        "jacobi": "Positive diagonal preconditioner; exclusive with m.",
+        "iterations": "Number of completed block iterations.",
+        "residual_norms": "||A*x-lambda*B*x||; projected when Y is supplied.",
+        "used_residual_norms1": "required native output extent",
+        "check_symmetry": "Validate A and B symmetry, default true.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "b": {
+          "type": "csr",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "omit_optional": {
+        "m": "This entry selects the native default; separate entries promote this optional operator."
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols, k = size(x0,2), c = size(y,2) when y is present.",
+        "n >= 1, k >= 1, c >= 0 and k+c <= n; absent y means c = 0.",
+        "Optional b and m are square n-by-n sparse operators.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "lobpcg_preconditioned",
+      "target": "lobpcg",
+      "description": "Compute constrained, optionally generalized symmetric sparse eigenpairs.",
+      "shapes": {
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Real symmetric n-by-n CSR operator.",
+        "x0": "Initial n-by-k linearly independent vectors.",
+        "eigenvalues": "k Ritz values, descending if largest.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "n-by-k B-orthonormal eigenvectors.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "largest": "Largest eigenvalues by default; false selects smallest.",
+        "tol": "Absolute eigen-residual tolerance; default n*sqrt(epsilon).",
+        "maxiter": "Block iterations, default 20.",
+        "m": "Optional symmetric positive-definite preconditioner action.",
+        "y": "Constraint directions, B-orthogonal complement.",
+        "jacobi": "Positive diagonal preconditioner; exclusive with m.",
+        "iterations": "Number of completed block iterations.",
+        "residual_norms": "||A*x-lambda*B*x||; projected when Y is supplied.",
+        "used_residual_norms1": "required native output extent",
+        "check_symmetry": "Validate A and B symmetry, default true.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "m": {
+          "type": "csr",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "omit_optional": {
+        "b": "This entry selects the native default; separate entries promote this optional operator."
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols, k = size(x0,2), c = size(y,2) when y is present.",
+        "n >= 1, k >= 1, c >= 0 and k+c <= n; absent y means c = 0.",
+        "Optional b and m are square n-by-n sparse operators.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    },
+    {
+      "name": "lobpcg_generalized_preconditioned",
+      "target": "lobpcg",
+      "description": "Compute constrained, optionally generalized symmetric sparse eigenpairs.",
+      "shapes": {
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Real symmetric n-by-n CSR operator.",
+        "x0": "Initial n-by-k linearly independent vectors.",
+        "eigenvalues": "k Ritz values, descending if largest.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "n-by-k B-orthonormal eigenvectors.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "largest": "Largest eigenvalues by default; false selects smallest.",
+        "tol": "Absolute eigen-residual tolerance; default n*sqrt(epsilon).",
+        "maxiter": "Block iterations, default 20.",
+        "b": "Optional symmetric positive-definite B (A*x=lambda*B*x).",
+        "m": "Optional symmetric positive-definite preconditioner action.",
+        "y": "Constraint directions, B-orthogonal complement.",
+        "jacobi": "Positive diagonal preconditioner; exclusive with m.",
+        "iterations": "Number of completed block iterations.",
+        "residual_norms": "||A*x-lambda*B*x||; projected when Y is supplied.",
+        "used_residual_norms1": "required native output extent",
+        "check_symmetry": "Validate A and B symmetry, default true.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "b": {
+          "type": "csr",
+          "access": "read",
+          "promote_optional": true
+        },
+        "m": {
+          "type": "csr",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = a%n_rows = a%n_cols, k = size(x0,2), c = size(y,2) when y is present.",
+        "n >= 1, k >= 1, c >= 0 and k+c <= n; absent y means c = 0.",
+        "Optional b and m are square n-by-n sparse operators.",
+        "Allocated output shapes below describe usable results; error exits may return empty arrays."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/sparse_spectral_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

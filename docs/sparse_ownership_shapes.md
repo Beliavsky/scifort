@@ -315,6 +315,28 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_dok_destroy`; copied aliases become invalid.
 
+## ilu_create
+
+Manage caller-owned native ilu0_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_ilu` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_ilu_destroy`; copied aliases become invalid.
+
+## ilu_destroy
+
+Manage caller-owned native ilu0_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_ilu` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_ilu_destroy`; copied aliases become invalid.
+
 ## laplacian_create
 
 Manage caller-owned native cubic_scalar values.
@@ -358,3 +380,25 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `sparse_lil` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_lil_destroy`; copied aliases become invalid.
+
+## lu_create
+
+Manage caller-owned native splu_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_lu` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_lu_destroy`; copied aliases become invalid.
+
+## lu_destroy
+
+Manage caller-owned native splu_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_lu` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_lu_destroy`; copied aliases become invalid.

@@ -264,6 +264,8 @@ Never trade away correctness or provenance merely to add more functions.
   Laplacian forwarding and copied-field bridges also opt in.
   Reviewed graph ownership, traversal/path, Laplacian/flow, bipartite matching
   and copied CSR graph-field bridges also opt in.
+  Reviewed real sparse iterative/least-squares, direct-solve, LU/ILU factor,
+  selected spectral, matrix-function and matrix-norm bridges also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

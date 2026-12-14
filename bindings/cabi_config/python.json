@@ -40065,6 +40065,297 @@
         }
       },
       "dimension_defaults": {}
+    },
+    "sparse_iterative": {
+      "manifests": [
+        "bindings/cabi_config/sparse_iterative.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cg": {
+          "n_x1": 0
+        },
+        "bicg": {
+          "n_x1": 0
+        },
+        "cgs": {
+          "n_x1": 0
+        },
+        "qmr": {
+          "n_x1": 0
+        },
+        "tfqmr": {
+          "n_x1": 0
+        },
+        "bicgstab": {
+          "n_x1": 0
+        },
+        "gmres": {
+          "n_x1": 0
+        },
+        "minres": {
+          "n_x1": 0
+        },
+        "cgs_ilu": {
+          "n_x1": 0
+        },
+        "tfqmr_ilu": {
+          "n_x1": 0
+        },
+        "bicgstab_ilu": {
+          "n_x1": 0
+        },
+        "gmres_ilu": {
+          "n_x1": 0
+        }
+      },
+      "dimension_defaults": {
+        "cg": {
+          "n_x01": 0
+        },
+        "bicg": {
+          "n_x01": 0
+        },
+        "cgs": {
+          "n_x01": 0
+        },
+        "qmr": {
+          "n_x01": 0
+        },
+        "tfqmr": {
+          "n_x01": 0
+        },
+        "bicgstab": {
+          "n_x01": 0
+        },
+        "gmres": {
+          "n_x01": 0
+        },
+        "minres": {
+          "n_x01": 0
+        },
+        "cgs_ilu": {
+          "n_x01": 0
+        },
+        "tfqmr_ilu": {
+          "n_x01": 0
+        },
+        "bicgstab_ilu": {
+          "n_x01": 0
+        },
+        "gmres_ilu": {
+          "n_x01": 0
+        }
+      }
+    },
+    "sparse_least_squares": {
+      "manifests": [
+        "bindings/cabi_config/sparse_least_squares.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lsmr": {
+          "n_x1": 0
+        },
+        "lsqr": {
+          "n_x1": 0,
+          "n_var1": 0
+        }
+      },
+      "dimension_defaults": {
+        "lsqr": {
+          "n_x01": 0
+        }
+      }
+    },
+    "sparse_spectral": {
+      "manifests": [
+        "bindings/cabi_config/sparse_spectral.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "eigsh": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigsh_lanczos": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigs": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigs_arnoldi": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "svds": {
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_s1": 0,
+          "n_vt1": 0,
+          "n_vt2": 0,
+          "n_residual_norms1": 0
+        },
+        "lobpcg": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "lobpcg_generalized": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "lobpcg_preconditioned": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "lobpcg_generalized_preconditioned": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        }
+      },
+      "dimension_defaults": {
+        "eigsh": {
+          "n_v01": 0
+        },
+        "eigsh_lanczos": {
+          "n_v01": 0
+        },
+        "eigs": {
+          "n_v01": 0
+        },
+        "eigs_arnoldi": {
+          "n_v01": 0
+        },
+        "svds": {
+          "n_v01": 0
+        },
+        "lobpcg": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "lobpcg_generalized": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "lobpcg_preconditioned": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "lobpcg_generalized_preconditioned": {
+          "n_y1": 0,
+          "n_y2": 0
+        }
+      }
+    },
+    "sparse_direct": {
+      "manifests": [
+        "bindings/cabi_config/sparse_direct.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "spsolve_triangular_csr_vector": {
+          "n_x1": 0
+        },
+        "spsolve_triangular_csr_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "spsolve_triangular_csc_vector": {
+          "n_x1": 0
+        },
+        "spsolve_triangular_csc_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "spsolve_csr_vector": {
+          "n_x1": 0
+        },
+        "spsolve_csr_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "spsolve_csc_vector": {
+          "n_x1": 0
+        },
+        "spsolve_csc_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_factors": {
+      "manifests": [
+        "bindings/cabi_config/sparse_factors.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "ilu0_solve": {
+          "n_x1": 0
+        },
+        "splu_solve_vector": {
+          "n_x1": 0
+        },
+        "splu_solve_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "spilu_solve_vector": {
+          "n_x1": 0
+        },
+        "spilu_solve_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_matrix_functions": {
+      "manifests": [
+        "bindings/cabi_config/sparse_matrix_functions.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {}
+    },
+    "sparse_norms": {
+      "manifests": [
+        "bindings/cabi_config/sparse_norms.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "norm_axis_csr": {
+          "n_values_out1": 0
+        },
+        "norm_axis_csr_int": {
+          "n_values_out1": 0
+        },
+        "norm_axis_csc": {
+          "n_values_out1": 0
+        },
+        "norm_axis_csc_int": {
+          "n_values_out1": 0
+        }
+      },
+      "dimension_defaults": {}
     }
   },
   "reduction_facades": {

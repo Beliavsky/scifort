@@ -6052,3 +6052,8 @@ retain exact int64 values; complement masks retain their implicit background.
 with square/rectangular owners, zero-based vertices, traversal, shortest paths,
 Laplacians, exact int64 flow totals and structural/weighted matching. Raw generated
 groups retain the native one-based conventions and explicit capacity protocols.
+
+[Sparse solver interfaces](../../docs/sparse_solver_c_api.md) add
+`api.sparse.linalg`: iterative and direct solves, owned LU/ILU factors,
+least squares, selected eigenpairs/singular triplets, matrix powers/inverses and
+norms. Numerical completion codes are retained separately from call-level errors.

@@ -264,6 +264,9 @@ class Sparse:
         if 'graph_core' in groups:
             from .sparse_graph import Graphs
             self.graph=Graphs(groups)
+        if 'sparse_iterative' in groups:
+            from .sparse_solvers import SparseSolvers
+            self.linalg=SparseSolvers(groups)
     def _value(self,label,handle):
         if label in ('bool_mask','bool_count','dok','lil','laplacian'):
             from .sparse_storage import SparseMask,SparseCounts,EditableSparseMatrix,GridLaplacian

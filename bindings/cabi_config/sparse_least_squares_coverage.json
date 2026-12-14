@@ -1,0 +1,230 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "istop",
+        "itn",
+        "normr",
+        "has_damp",
+        "damp",
+        "has_atol",
+        "atol",
+        "has_btol",
+        "btol",
+        "has_conlim",
+        "conlim",
+        "has_maxiter",
+        "maxiter",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [
+        "itn",
+        "normr"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "damp": "has_damp",
+        "maxiter": "has_maxiter"
+      },
+      "procedure": "lsmr",
+      "required_optional_outputs": [
+        "itn",
+        "normr"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "istop",
+      "symbols": [
+        "scifort_sparse_lsmr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "istop",
+        "itn",
+        "r1norm",
+        "r2norm",
+        "has_damp",
+        "damp",
+        "has_atol",
+        "atol",
+        "has_btol",
+        "btol",
+        "has_conlim",
+        "conlim",
+        "has_iter_lim",
+        "iter_lim",
+        "has_x0",
+        "x0",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm",
+        "var",
+        "has_calc_var",
+        "calc_var",
+        "used_x1",
+        "used_var1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01",
+        "n_var1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_var1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "calc_var": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "calc_var": "has_calc_var",
+        "conlim": "has_conlim",
+        "damp": "has_damp",
+        "iter_lim": "has_iter_lim"
+      },
+      "procedure": "lsqr",
+      "required_optional_outputs": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_var1": {
+            "argument": "var",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_var1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "var": [
+          "n_var1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "istop",
+      "symbols": [
+        "scifort_sparse_lsqr"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/sparse_least_squares_bridge.f90",
+  "source_sha256": "b9349c5a4447d2742fc053cd1fb86bf0b9f6f8d47e2263b629c5c1f190fd9138"
+}

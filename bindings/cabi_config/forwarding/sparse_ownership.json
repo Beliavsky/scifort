@@ -168,6 +168,38 @@
       "copy_policy": "allocatable_value",
       "allocation_status": 8,
       "component_types": []
+    },
+    "lu": {
+      "source": "src/sparse_linalg.f90",
+      "module": "scifort_sparse_linalg",
+      "type": "splu_factor",
+      "create": "lu_create",
+      "destroy": "lu_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/sparse.f90",
+          "module": "scifort_sparse",
+          "type": "csr_matrix"
+        }
+      ]
+    },
+    "ilu": {
+      "source": "src/sparse_linalg.f90",
+      "module": "scifort_sparse_linalg",
+      "type": "ilu0_factor",
+      "create": "ilu_create",
+      "destroy": "ilu_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/sparse.f90",
+          "module": "scifort_sparse",
+          "type": "csr_matrix"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/sparse_ownership.f90"

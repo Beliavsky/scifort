@@ -240,6 +240,22 @@ void scifort_sparse_dok_create(void ** arg_handle, int *arg_status);
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_sparse_dok_destroy(void ** arg_handle, int *arg_status);
 
+/* Manage caller-owned native ilu0_factor values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_ilu_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native ilu0_factor values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_ilu_destroy(void ** arg_handle, int *arg_status);
+
 /* Manage caller-owned native cubic_scalar values.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
@@ -271,6 +287,22 @@ void scifort_sparse_lil_create(void ** arg_handle, int *arg_status);
  * Handle outputs are owning; release exactly once with the configured destructor.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_sparse_lil_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native splu_factor values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_lu_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native splu_factor values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_lu_destroy(void ** arg_handle, int *arg_status);
 
 #ifdef __cplusplus
 }

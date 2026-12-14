@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5437,
+    "array_adapters": 5502,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6879,
-    "python": 6629,
+    "exports": 6948,
+    "python": 6694,
     "scalar": 1192
   },
   "procedures": [
@@ -40579,6 +40579,54 @@
       "python": "sparse_core.valid_dia"
     },
     {
+      "array_adapter": "scifort_sparse_spsolve_csc_matrix",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_csc_matrix",
+      "python": "sparse_direct.spsolve_csc_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_csc_vector",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_csc_vector",
+      "python": "sparse_direct.spsolve_csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_csr_matrix",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_csr_matrix",
+      "python": "sparse_direct.spsolve_csr_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_csr_vector",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_csr_vector",
+      "python": "sparse_direct.spsolve_csr_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_triangular_csc_matrix",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_triangular_csc_matrix",
+      "python": "sparse_direct.spsolve_triangular_csc_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_triangular_csc_vector",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_triangular_csc_vector",
+      "python": "sparse_direct.spsolve_triangular_csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_triangular_csr_matrix",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_triangular_csr_matrix",
+      "python": "sparse_direct.spsolve_triangular_csr_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_spsolve_triangular_csr_vector",
+      "module": "scifort_sparse_direct_bridge",
+      "procedure": "spsolve_triangular_csr_vector",
+      "python": "sparse_direct.spsolve_triangular_csr_vector"
+    },
+    {
       "array_adapter": "scifort_sparse_dok_lil_dok_add",
       "module": "scifort_sparse_dok_lil_bridge",
       "procedure": "dok_add",
@@ -40817,6 +40865,78 @@
       "module": "scifort_sparse_dok_lil_bridge",
       "procedure": "valid_lil",
       "python": "sparse_dok_lil.valid_lil"
+    },
+    {
+      "array_adapter": "scifort_sparse_ilu0",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "ilu0",
+      "python": "sparse_factors.ilu0"
+    },
+    {
+      "array_adapter": "scifort_sparse_ilu0_solve",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "ilu0_solve",
+      "python": "sparse_factors.ilu0_solve"
+    },
+    {
+      "array_adapter": "scifort_sparse_spilu_csc",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "spilu_csc",
+      "python": "sparse_factors.spilu_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_spilu_csr",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "spilu_csr",
+      "python": "sparse_factors.spilu_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_spilu_solve_matrix",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "spilu_solve_matrix",
+      "python": "sparse_factors.spilu_solve_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_spilu_solve_vector",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "spilu_solve_vector",
+      "python": "sparse_factors.spilu_solve_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_splu_csc",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "splu_csc",
+      "python": "sparse_factors.splu_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_splu_csr",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "splu_csr",
+      "python": "sparse_factors.splu_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_splu_solve_matrix",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "splu_solve_matrix",
+      "python": "sparse_factors.splu_solve_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_splu_solve_vector",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "splu_solve_vector",
+      "python": "sparse_factors.splu_solve_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_valid_ilu0",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "valid_ilu0",
+      "python": "sparse_factors.valid_ilu0"
+    },
+    {
+      "array_adapter": "scifort_sparse_valid_splu",
+      "module": "scifort_sparse_factors_bridge",
+      "procedure": "valid_splu",
+      "python": "sparse_factors.valid_splu"
     },
     {
       "array_adapter": "scifort_sparse_fields_bsr_block_cols",
@@ -41065,6 +41185,78 @@
       "python": "sparse_fields.dia_offsets"
     },
     {
+      "array_adapter": "scifort_sparse_bicg",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "bicg",
+      "python": "sparse_iterative.bicg"
+    },
+    {
+      "array_adapter": "scifort_sparse_bicgstab",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "bicgstab",
+      "python": "sparse_iterative.bicgstab"
+    },
+    {
+      "array_adapter": "scifort_sparse_bicgstab_ilu",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "bicgstab_ilu",
+      "python": "sparse_iterative.bicgstab_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_cg",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "cg",
+      "python": "sparse_iterative.cg"
+    },
+    {
+      "array_adapter": "scifort_sparse_cgs",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "cgs",
+      "python": "sparse_iterative.cgs"
+    },
+    {
+      "array_adapter": "scifort_sparse_cgs_ilu",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "cgs_ilu",
+      "python": "sparse_iterative.cgs_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_gmres",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "gmres",
+      "python": "sparse_iterative.gmres"
+    },
+    {
+      "array_adapter": "scifort_sparse_gmres_ilu",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "gmres_ilu",
+      "python": "sparse_iterative.gmres_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_minres",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "minres",
+      "python": "sparse_iterative.minres"
+    },
+    {
+      "array_adapter": "scifort_sparse_qmr",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "qmr",
+      "python": "sparse_iterative.qmr"
+    },
+    {
+      "array_adapter": "scifort_sparse_tfqmr",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "tfqmr",
+      "python": "sparse_iterative.tfqmr"
+    },
+    {
+      "array_adapter": "scifort_sparse_tfqmr_ilu",
+      "module": "scifort_sparse_iterative_bridge",
+      "procedure": "tfqmr_ilu",
+      "python": "sparse_iterative.tfqmr_ilu"
+    },
+    {
       "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd",
       "module": "scifort_sparse_laplacian_nd_bridge",
       "procedure": "laplacian_nd",
@@ -41111,6 +41303,126 @@
       "module": "scifort_sparse_laplacian_nd_bridge",
       "procedure": "valid_laplacian_nd",
       "python": "sparse_laplacian_nd.valid_laplacian_nd"
+    },
+    {
+      "array_adapter": "scifort_sparse_lsmr",
+      "module": "scifort_sparse_least_squares_bridge",
+      "procedure": "lsmr",
+      "python": "sparse_least_squares.lsmr"
+    },
+    {
+      "array_adapter": "scifort_sparse_lsqr",
+      "module": "scifort_sparse_least_squares_bridge",
+      "procedure": "lsqr",
+      "python": "sparse_least_squares.lsqr"
+    },
+    {
+      "array_adapter": "scifort_sparse_inv_csc",
+      "module": "scifort_sparse_matrix_functions_bridge",
+      "procedure": "inv_csc",
+      "python": "sparse_matrix_functions.inv_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_inv_csr",
+      "module": "scifort_sparse_matrix_functions_bridge",
+      "procedure": "inv_csr",
+      "python": "sparse_matrix_functions.inv_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_matrix_power_csc",
+      "module": "scifort_sparse_matrix_functions_bridge",
+      "procedure": "matrix_power_csc",
+      "python": "sparse_matrix_functions.matrix_power_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_matrix_power_csr",
+      "module": "scifort_sparse_matrix_functions_bridge",
+      "procedure": "matrix_power_csr",
+      "python": "sparse_matrix_functions.matrix_power_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_is_sptriangular_csc",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "is_sptriangular_csc",
+      "python": "sparse_norms.is_sptriangular_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_is_sptriangular_csr",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "is_sptriangular_csr",
+      "python": "sparse_norms.is_sptriangular_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_axis_csc",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_axis_csc",
+      "python": "sparse_norms.norm_axis_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_axis_csc_int",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_axis_csc_int",
+      "python": "sparse_norms.norm_axis_csc_int"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_axis_csr",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_axis_csr",
+      "python": "sparse_norms.norm_axis_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_axis_csr_int",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_axis_csr_int",
+      "python": "sparse_norms.norm_axis_csr_int"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_csc",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_csc",
+      "python": "sparse_norms.norm_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_csc_int",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_csc_int",
+      "python": "sparse_norms.norm_csc_int"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_csc_named",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_csc_named",
+      "python": "sparse_norms.norm_csc_named"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_csr",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_csr",
+      "python": "sparse_norms.norm_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_csr_int",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_csr_int",
+      "python": "sparse_norms.norm_csr_int"
+    },
+    {
+      "array_adapter": "scifort_sparse_norm_csr_named",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "norm_csr_named",
+      "python": "sparse_norms.norm_csr_named"
+    },
+    {
+      "array_adapter": "scifort_sparse_spbandwidth_csc",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "spbandwidth_csc",
+      "python": "sparse_norms.spbandwidth_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_spbandwidth_csr",
+      "module": "scifort_sparse_norms_bridge",
+      "procedure": "spbandwidth_csr",
+      "python": "sparse_norms.spbandwidth_csr"
     },
     {
       "array_adapter": "scifort_sparse_bool_count_create",
@@ -41382,6 +41694,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_ilu",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_box_laplacian",
       "scalar_generated": false
     },
@@ -41390,6 +41709,13 @@
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_box_lil",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_lu",
       "scalar_generated": false
     },
     {
@@ -41494,6 +41820,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_ilu",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_laplacian",
       "scalar_generated": false
     },
@@ -41503,6 +41836,25 @@
       "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_lil",
       "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_lu",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_sparse_ilu_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "ilu_create",
+      "python": "sparse_ownership.ilu_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_ilu_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "ilu_destroy",
+      "python": "sparse_ownership.ilu_destroy"
     },
     {
       "array_adapter": "scifort_sparse_laplacian_create",
@@ -41527,6 +41879,72 @@
       "module": "scifort_sparse_ownership",
       "procedure": "lil_destroy",
       "python": "sparse_ownership.lil_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_lu_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "lu_create",
+      "python": "sparse_ownership.lu_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_lu_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "lu_destroy",
+      "python": "sparse_ownership.lu_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_eigs",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "eigs",
+      "python": "sparse_spectral.eigs"
+    },
+    {
+      "array_adapter": "scifort_sparse_eigs_arnoldi",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "eigs_arnoldi",
+      "python": "sparse_spectral.eigs_arnoldi"
+    },
+    {
+      "array_adapter": "scifort_sparse_eigsh",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "eigsh",
+      "python": "sparse_spectral.eigsh"
+    },
+    {
+      "array_adapter": "scifort_sparse_eigsh_lanczos",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "eigsh_lanczos",
+      "python": "sparse_spectral.eigsh_lanczos"
+    },
+    {
+      "array_adapter": "scifort_sparse_lobpcg",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "lobpcg",
+      "python": "sparse_spectral.lobpcg"
+    },
+    {
+      "array_adapter": "scifort_sparse_lobpcg_generalized",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "lobpcg_generalized",
+      "python": "sparse_spectral.lobpcg_generalized"
+    },
+    {
+      "array_adapter": "scifort_sparse_lobpcg_generalized_preconditioned",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "lobpcg_generalized_preconditioned",
+      "python": "sparse_spectral.lobpcg_generalized_preconditioned"
+    },
+    {
+      "array_adapter": "scifort_sparse_lobpcg_preconditioned",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "lobpcg_preconditioned",
+      "python": "sparse_spectral.lobpcg_preconditioned"
+    },
+    {
+      "array_adapter": "scifort_sparse_svds",
+      "module": "scifort_sparse_spectral_bridge",
+      "procedure": "svds",
+      "python": "sparse_spectral.svds"
     },
     {
       "array_adapter": "scifort_sparse_storage_fields_bool_count_coords",

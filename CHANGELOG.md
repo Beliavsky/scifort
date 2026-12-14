@@ -1,3 +1,13 @@
+## 2026-12-14 - Generated real sparse solver foreign interfaces
+
+- Add 61 generated solver entries and four shared LU/ILU lifecycle exports.
+- Expose iterative/direct systems, rectangular least squares, selected spectra,
+  owned factors, CSR/CSC matrix powers/inverses, norms and structural queries.
+- Add `api.sparse.linalg`, retaining exact native completion codes independently
+  of transport errors and preserving existing destinations after failed calls.
+- Retain full native argument comments and readable dimension relationships in
+  generated documentation, with unchanged C declarations and numerical ASTs.
+
 ## 2026-12-14 - Sparse solver contracts and native re-entry
 
 - Document purpose, required shapes, dimension relationships and empty extents

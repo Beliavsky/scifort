@@ -1,3 +1,12 @@
+## Real sparse solver foreign interfaces (2026-12-14)
+
+The reviewed forwarding/C policies, opaque LU/ILU lifecycle adapters, Python
+solver facade and foreign-interface tests are original MIT integration code.
+They call the existing native sparse solver providers and preserve their
+algorithms and applicable MIT/BSD notices. No third-party implementation is
+imported or reimplemented by this interface batch. SciPy/NumPy are used for
+development-time reference comparisons; their implementation code is not copied.
+
 ## Open-ended native completion codes (2026-12-14)
 
 The generic nonnegative-completion selector and its independent compiled

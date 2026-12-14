@@ -1,0 +1,478 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_factors_bridge.f90",
+  "module": "scifort_sparse_factors_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_factors",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_FACTORS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "ilu0": {
+      "symbol": "scifort_sparse_ilu0",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct sparse triangular factors with a native integer completion status.",
+      "argument_docs": {
+        "a": "Square canonical CSR input, finite entries.",
+        "factor": "L (unit diagonal) and U in CSR pattern.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "diagonal_shift": "Nonnegative shift added to the diagonal.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_diagonal_shift": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "diagonal_shift": "has_diagonal_shift"
+      }
+    },
+    "valid_ilu0": {
+      "symbol": "scifort_sparse_valid_ilu0",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Validate a sparse triangular factor representation.",
+      "argument_docs": {
+        "factor": "Factorization to inspect.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "valid_splu": {
+      "symbol": "scifort_sparse_valid_splu",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Validate a sparse triangular factor representation.",
+      "argument_docs": {
+        "factor": "Candidate pivoted LU factor.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_lu",
+          "release_symbol": "scifort_sparse_lu_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "ilu0_solve": {
+      "symbol": "scifort_sparse_ilu0_solve",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply validated sparse triangular factors to one or more right-hand sides.",
+      "argument_docs": {
+        "factor": "Previously factorized square matrix.",
+        "b": "Finite right-hand side, length n.",
+        "x": "Preconditioned result.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      }
+    },
+    "splu_csr": {
+      "symbol": "scifort_sparse_splu_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct sparse triangular factors with a native integer completion status.",
+      "argument_docs": {
+        "a": "Square canonical real CSR matrix.",
+        "factor": "LU factors and row permutation.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Nonnegative minimum absolute pivot; default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "factor": {
+          "type": "sparse_lu",
+          "release_symbol": "scifort_sparse_lu_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "splu_csc": {
+      "symbol": "scifort_sparse_splu_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct sparse triangular factors with a native integer completion status.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "factor": "Sparse pivoted factors.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Minimum absolute pivot.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        },
+        "factor": {
+          "type": "sparse_lu",
+          "release_symbol": "scifort_sparse_lu_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "splu_solve_vector": {
+      "symbol": "scifort_sparse_splu_solve_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply validated sparse triangular factors to one or more right-hand sides.",
+      "argument_docs": {
+        "factor": "Valid pivoted sparse LU.",
+        "b": "Finite RHS vector.",
+        "x": "Solution on success.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_lu",
+          "release_symbol": "scifort_sparse_lu_destroy"
+        }
+      }
+    },
+    "splu_solve_matrix": {
+      "symbol": "scifort_sparse_splu_solve_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply validated sparse triangular factors to one or more right-hand sides.",
+      "argument_docs": {
+        "factor": "Valid pivoted sparse LU.",
+        "b": "Finite RHS block (n,nrhs).",
+        "x": "Solution block.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_lu",
+          "release_symbol": "scifort_sparse_lu_destroy"
+        }
+      }
+    },
+    "spilu_csr": {
+      "symbol": "scifort_sparse_spilu_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct sparse triangular factors with a native integer completion status.",
+      "argument_docs": {
+        "a": "Canonical square one-based real CSR matrix.",
+        "factor": "Combined ILUT factors compatible with ilu0_solve.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "drop_tol": "Relative dropping threshold [0,1], default 1e-4.",
+        "fill_factor": "Per-row fill multiplier >=1, default 10.",
+        "diagonal_shift": "Nonnegative diagonal shift, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_drop_tol": "zero absent; one present",
+        "has_fill_factor": "zero absent; one present",
+        "has_diagonal_shift": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "drop_tol": "has_drop_tol",
+        "fill_factor": "has_fill_factor",
+        "diagonal_shift": "has_diagonal_shift"
+      }
+    },
+    "spilu_csc": {
+      "symbol": "scifort_sparse_spilu_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct sparse triangular factors with a native integer completion status.",
+      "argument_docs": {
+        "a": "Square canonical one-based CSC matrix.",
+        "factor": "Resulting ILUT factors.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "drop_tol": "Relative drop tolerance.",
+        "fill_factor": "Per-row fill multiplier.",
+        "diagonal_shift": "Nonnegative diagonal perturbation.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_drop_tol": "zero absent; one present",
+        "has_fill_factor": "zero absent; one present",
+        "has_diagonal_shift": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        },
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "drop_tol": "has_drop_tol",
+        "fill_factor": "has_fill_factor",
+        "diagonal_shift": "has_diagonal_shift"
+      }
+    },
+    "spilu_solve_vector": {
+      "symbol": "scifort_sparse_spilu_solve_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply validated sparse triangular factors to one or more right-hand sides.",
+      "argument_docs": {
+        "factor": "Valid ILUT or ILU(0) factors.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Preconditioned vector.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      }
+    },
+    "spilu_solve_matrix": {
+      "symbol": "scifort_sparse_spilu_solve_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply validated sparse triangular factors to one or more right-hand sides.",
+      "argument_docs": {
+        "factor": "Valid ILUT or ILU(0) factors.",
+        "b": "Finite RHS array, shape (n,nrhs).",
+        "x": "Preconditioned block.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_x2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_factors_generated.f90",
+    "header": "include/scifort_generated_sparse_factors.h",
+    "coverage": "bindings/cabi_config/sparse_factors_coverage.json",
+    "shape_documentation": "docs/sparse_factors_shapes.md"
+  }
+}

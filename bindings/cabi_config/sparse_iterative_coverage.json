@@ -1,0 +1,1281 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "bicg",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_bicg"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "bicgstab",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_bicgstab"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "ilu",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "ilu": {
+          "release_symbol": "scifort_sparse_ilu_destroy",
+          "type": "sparse_ilu"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "bicgstab_ilu",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_bicgstab_ilu"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "cg",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_cg"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "cgs",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_cgs"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "ilu",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "ilu": {
+          "release_symbol": "scifort_sparse_ilu_destroy",
+          "type": "sparse_ilu"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "cgs_ilu",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_cgs_ilu"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_restart",
+        "restart",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "restart": "has_restart",
+        "rtol": "has_rtol"
+      },
+      "procedure": "gmres",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_gmres"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_restart",
+        "restart",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "ilu",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "ilu": {
+          "release_symbol": "scifort_sparse_ilu_destroy",
+          "type": "sparse_ilu"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "restart": "has_restart",
+        "rtol": "has_rtol"
+      },
+      "procedure": "gmres_ilu",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_gmres_ilu"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_shift",
+        "shift",
+        "has_jacobi",
+        "jacobi",
+        "has_check_symmetry",
+        "check_symmetry",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        },
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "check_symmetry": "has_check_symmetry",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol",
+        "shift": "has_shift"
+      },
+      "procedure": "minres",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_minres"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "qmr",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_qmr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "tfqmr",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_tfqmr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_maxiter",
+        "maxiter",
+        "has_x0",
+        "x0",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norm",
+        "ilu",
+        "used_x1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "ilu": {
+          "release_symbol": "scifort_sparse_ilu_destroy",
+          "type": "sparse_ilu"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "residual_norm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "jacobi": "has_jacobi",
+        "maxiter": "has_maxiter",
+        "rtol": "has_rtol"
+      },
+      "procedure": "tfqmr_ilu",
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_tfqmr_ilu"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/sparse_iterative_bridge.f90",
+  "source_sha256": "a7d420871539bd1888d552d3a4d62afbbf8db5336ff54c2265fcc1e2b8d65fb2"
+}

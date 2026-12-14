@@ -1,0 +1,447 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_norms_bridge.f90",
+  "module": "scifort_sparse_norms_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_norms",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_NORMS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "norm_csr": {
+      "symbol": "scifort_sparse_norm_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "ord": "Numeric order, +/-1, +/-infinity or 2.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "has_ord": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "ord": "has_ord"
+      }
+    },
+    "norm_csr_int": {
+      "symbol": "scifort_sparse_norm_csr_int",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "ord": "One of -1,1,2.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "norm_csr_named": {
+      "symbol": "scifort_sparse_norm_csr_named",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "ord": "Frobenius norm: 'fro'.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "character_inputs": {
+        "ord": {
+          "fro": 0
+        }
+      },
+      "scalar_only": true
+    },
+    "norm_axis_csr": {
+      "symbol": "scifort_sparse_norm_axis_csr",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm_axis with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "axis": "One-based axis to reduce, 1 (rows) or 2 (columns).",
+        "ord": "Vector norm order; default 2.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "has_ord": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "ord": "has_ord"
+      }
+    },
+    "norm_axis_csr_int": {
+      "symbol": "scifort_sparse_norm_axis_csr_int",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm_axis with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "axis": "One-based reduction axis 1 or 2.",
+        "ord": "Integer vector order.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      }
+    },
+    "spbandwidth_csr": {
+      "symbol": "scifort_sparse_spbandwidth_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spbandwidth with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "below": "Maximum offset below the main diagonal.",
+        "above": "Maximum offset above the main diagonal.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "is_sptriangular_csr": {
+      "symbol": "scifort_sparse_is_sptriangular_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native is_sptriangular with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSR matrix.",
+        "lower": "No structurally stored entry above diagonal.",
+        "upper": "No structurally stored entry below diagonal.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "logical_outputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "upper": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "norm_csc": {
+      "symbol": "scifort_sparse_norm_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "ord": "Numeric order, see CSR overload.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "has_ord": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "ord": "has_ord"
+      }
+    },
+    "norm_csc_int": {
+      "symbol": "scifort_sparse_norm_csc_int",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "ord": "One of -1,1,2.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "norm_csc_named": {
+      "symbol": "scifort_sparse_norm_csc_named",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "ord": "Frobenius norm: 'fro'.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "character_inputs": {
+        "ord": {
+          "fro": 0
+        }
+      },
+      "scalar_only": true
+    },
+    "norm_axis_csc": {
+      "symbol": "scifort_sparse_norm_axis_csc",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm_axis with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "axis": "One-based reduction axis, 1 or 2.",
+        "ord": "Vector norm order.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "has_ord": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "optional_scalars": {
+        "ord": "has_ord"
+      }
+    },
+    "norm_axis_csc_int": {
+      "symbol": "scifort_sparse_norm_axis_csc_int",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native norm_axis with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "axis": "One-based reduction axis 1 or 2.",
+        "ord": "Integer vector order.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      }
+    },
+    "spbandwidth_csc": {
+      "symbol": "scifort_sparse_spbandwidth_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spbandwidth with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "below": "Maximum offset below the main diagonal.",
+        "above": "Maximum offset above the main diagonal.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "is_sptriangular_csc": {
+      "symbol": "scifort_sparse_is_sptriangular_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native is_sptriangular with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical CSC matrix.",
+        "lower": "No structurally stored entry above diagonal.",
+        "upper": "No structurally stored entry below diagonal.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "logical_outputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "upper": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_values_out1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_norms_generated.f90",
+    "header": "include/scifort_generated_sparse_norms.h",
+    "coverage": "bindings/cabi_config/sparse_norms_coverage.json",
+    "shape_documentation": "docs/sparse_norms_shapes.md"
+  }
+}

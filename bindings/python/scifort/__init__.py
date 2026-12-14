@@ -81,6 +81,8 @@ from .sparse import SPARSE_GROUPS, Sparse, SparseMatrix
 from .sparse_coo import COO_GROUPS, SparseND
 from .sparse_storage import STORAGE_GROUPS, SparseMask, SparseCounts, EditableSparseMatrix, GridLaplacian
 from .sparse_graph import GRAPH_GROUPS, Graphs, Graph, BipartiteGraph
+from .sparse_solvers import (SOLVER_GROUPS, SparseSolvers, SparseFactor, SparseSolveResult,
+                             SparseEigenResult, SparseSVDResult)
 
 
 class Scifort(API):
@@ -97,7 +99,8 @@ class Scifort(API):
         self.ndimage = NDImage({name:getattr(self,name) for name in NDIMAGE_GROUPS})
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
         self.interpolate = Interpolation({name:getattr(self,name) for name in INTERPOLATE_GROUPS})
-        self.sparse = Sparse({name:getattr(self,name) for name in SPARSE_GROUPS+COO_GROUPS+STORAGE_GROUPS+GRAPH_GROUPS})
+        self.sparse = Sparse({name:getattr(self,name) for name in
+                             SPARSE_GROUPS+COO_GROUPS+STORAGE_GROUPS+GRAPH_GROUPS+SOLVER_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
                                {name: getattr(self, name) for name in
                                 SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS+OBJECT_GROUPS})
@@ -203,4 +206,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'BSpline', 'Interp1D', 'BarycentricInterpolator', 'KroghInterpolator', 'FloaterHormannInterpolator',
            'FitpackTCK', 'FitpackContinuation', 'BivariateTCK', 'SphereSpline', 'AAA',
            'RegularGridInterpolator', 'SparseMatrix', 'SparseND', 'SparseMask', 'SparseCounts',
-           'EditableSparseMatrix', 'GridLaplacian', 'Graphs', 'Graph', 'BipartiteGraph']
+           'EditableSparseMatrix', 'GridLaplacian', 'Graphs', 'Graph', 'BipartiteGraph',
+           'SparseSolvers', 'SparseFactor', 'SparseSolveResult', 'SparseEigenResult', 'SparseSVDResult']

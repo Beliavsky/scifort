@@ -1,0 +1,177 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "info",
+        "has_drop_tol",
+        "drop_tol",
+        "has_block_size",
+        "block_size",
+        "has_pivot_tol",
+        "pivot_tol",
+        "native_info",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "block_size": "has_block_size",
+        "drop_tol": "has_drop_tol",
+        "pivot_tol": "has_pivot_tol"
+      },
+      "procedure": "inv_csc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_inv_csc"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "info",
+        "has_drop_tol",
+        "drop_tol",
+        "has_block_size",
+        "block_size",
+        "has_pivot_tol",
+        "pivot_tol",
+        "native_info",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "block_size": "has_block_size",
+        "drop_tol": "has_drop_tol",
+        "pivot_tol": "has_pivot_tol"
+      },
+      "procedure": "inv_csr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_inv_csr"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "power",
+        "info",
+        "native_info",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_csc_destroy",
+          "type": "sparse_csc"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "matrix_power_csc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_matrix_power_csc"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "power",
+        "info",
+        "native_info",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "matrix_power_csr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_matrix_power_csr"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/sparse_matrix_functions_bridge.f90",
+  "source_sha256": "289f4fe9859df7eb57ab038d984085188e94798c53d7adf64020e707f63dc7d0"
+}

@@ -1,0 +1,1449 @@
+{
+  "generated_symbol_count": 9,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "k",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "has_ncv",
+        "ncv",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "has_sigma",
+        "sigma",
+        "has_inner_rtol",
+        "inner_rtol",
+        "has_inner_maxiter",
+        "inner_maxiter",
+        "has_inner_restart",
+        "inner_restart",
+        "has_method",
+        "method",
+        "has_block_size",
+        "block_size",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "method": {
+          "arnoldi": 1,
+          "arnoldi_schur": 2,
+          "subspace": 0
+        },
+        "which": {
+          "LI": 4,
+          "LM": 0,
+          "LR": 2,
+          "SI": 5,
+          "SM": 1,
+          "SR": 3
+        }
+      },
+      "complex_arrays": {
+        "eigenvalues": "interleaved_f64",
+        "eigenvectors": "interleaved_f64",
+        "v0": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "sigma": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "block_size": "has_block_size",
+        "inner_maxiter": "has_inner_maxiter",
+        "inner_restart": "has_inner_restart",
+        "inner_rtol": "has_inner_rtol",
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "ncv": "has_ncv",
+        "sigma": "has_sigma",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigs",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_eigs"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "has_ncv",
+        "ncv",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "locked_count",
+        "matvecs",
+        "has_sigma",
+        "sigma",
+        "has_inner_rtol",
+        "inner_rtol",
+        "has_inner_maxiter",
+        "inner_maxiter",
+        "has_inner_restart",
+        "inner_restart",
+        "has_schur_locking",
+        "schur_locking",
+        "schur_locked_count",
+        "has_block_size",
+        "block_size",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LI": 4,
+          "LM": 0,
+          "LR": 2,
+          "SI": 5,
+          "SM": 1,
+          "SR": 3
+        }
+      },
+      "complex_arrays": {
+        "eigenvalues": "interleaved_f64",
+        "eigenvectors": "interleaved_f64",
+        "v0": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "sigma": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "schur_locking": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "locked_count",
+        "matvecs",
+        "schur_locked_count"
+      ],
+      "optional_scalars": {
+        "block_size": "has_block_size",
+        "inner_maxiter": "has_inner_maxiter",
+        "inner_restart": "has_inner_restart",
+        "inner_rtol": "has_inner_rtol",
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "schur_locking": "has_schur_locking",
+        "sigma": "has_sigma",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigs_arnoldi",
+      "required_optional_outputs": [
+        "iterations",
+        "locked_count",
+        "matvecs",
+        "schur_locked_count"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_eigs_arnoldi"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "has_ncv",
+        "ncv",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "has_check_symmetry",
+        "check_symmetry",
+        "has_sigma",
+        "sigma",
+        "has_inner_rtol",
+        "inner_rtol",
+        "has_inner_maxiter",
+        "inner_maxiter",
+        "has_method",
+        "method",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "method": {
+          "lanczos": 1,
+          "lanczos_locked": 2,
+          "subspace": 0
+        },
+        "which": {
+          "LA": 1,
+          "LM": 0,
+          "SA": 2,
+          "SM": 3
+        }
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_symmetry": "has_check_symmetry",
+        "inner_maxiter": "has_inner_maxiter",
+        "inner_rtol": "has_inner_rtol",
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "ncv": "has_ncv",
+        "sigma": "has_sigma",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigsh",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_eigsh"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "has_ncv",
+        "ncv",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "locked_count",
+        "matvecs",
+        "has_check_symmetry",
+        "check_symmetry",
+        "has_sigma",
+        "sigma",
+        "has_inner_rtol",
+        "inner_rtol",
+        "has_inner_maxiter",
+        "inner_maxiter",
+        "has_hard_locking",
+        "hard_locking",
+        "has_block_size",
+        "block_size",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LA": 1,
+          "LM": 0,
+          "SA": 2,
+          "SM": 3
+        }
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        },
+        "hard_locking": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "locked_count",
+        "matvecs"
+      ],
+      "optional_scalars": {
+        "block_size": "has_block_size",
+        "check_symmetry": "has_check_symmetry",
+        "hard_locking": "has_hard_locking",
+        "inner_maxiter": "has_inner_maxiter",
+        "inner_rtol": "has_inner_rtol",
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "sigma": "has_sigma",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigsh_lanczos",
+      "required_optional_outputs": [
+        "iterations",
+        "locked_count",
+        "matvecs"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_eigsh_lanczos"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x0",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_largest",
+        "largest",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "has_y",
+        "y",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norms",
+        "has_check_symmetry",
+        "check_symmetry",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_x01",
+        "n_x02",
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_y1",
+        "n_y2",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_x01": 0,
+        "n_x02": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        },
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        },
+        "largest": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "y": "has_y"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_symmetry": "has_check_symmetry",
+        "jacobi": "has_jacobi",
+        "largest": "has_largest",
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      },
+      "procedure": "lobpcg",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x02": {
+            "argument": "x0",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_x01": 0,
+          "n_x02": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_lobpcg"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x0",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_largest",
+        "largest",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "b",
+        "has_y",
+        "y",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norms",
+        "has_check_symmetry",
+        "check_symmetry",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_x01",
+        "n_x02",
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_y1",
+        "n_y2",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_x01": 0,
+        "n_x02": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        },
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        },
+        "largest": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "b": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "y": "has_y"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_symmetry": "has_check_symmetry",
+        "jacobi": "has_jacobi",
+        "largest": "has_largest",
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      },
+      "procedure": "lobpcg_generalized",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x02": {
+            "argument": "x0",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_x01": 0,
+          "n_x02": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_lobpcg_generalized"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x0",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_largest",
+        "largest",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "b",
+        "m",
+        "has_y",
+        "y",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norms",
+        "has_check_symmetry",
+        "check_symmetry",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_x01",
+        "n_x02",
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_y1",
+        "n_y2",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_x01": 0,
+        "n_x02": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        },
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        },
+        "largest": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "b": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "m": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "y": "has_y"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_symmetry": "has_check_symmetry",
+        "jacobi": "has_jacobi",
+        "largest": "has_largest",
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      },
+      "procedure": "lobpcg_generalized_preconditioned",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x02": {
+            "argument": "x0",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_x01": 0,
+          "n_x02": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_lobpcg_generalized_preconditioned"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x0",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_largest",
+        "largest",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "m",
+        "has_y",
+        "y",
+        "has_jacobi",
+        "jacobi",
+        "iterations",
+        "residual_norms",
+        "has_check_symmetry",
+        "check_symmetry",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "dimension_order": [
+        "n_x01",
+        "n_x02",
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_y1",
+        "n_y2",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_x01": 0,
+        "n_x02": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_symmetry": {
+          "false": 0,
+          "true": 1
+        },
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        },
+        "largest": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "m": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "y": "has_y"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_symmetry": "has_check_symmetry",
+        "jacobi": "has_jacobi",
+        "largest": "has_largest",
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      },
+      "procedure": "lobpcg_preconditioned",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x02": {
+            "argument": "x0",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_x01": 0,
+          "n_x02": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "x0": [
+          "n_x01",
+          "n_x02"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_lobpcg_preconditioned"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "u",
+        "s",
+        "vt",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_maxiter",
+        "maxiter",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "used_u1",
+        "used_u2",
+        "used_s1",
+        "used_vt1",
+        "used_vt2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LM": 0,
+          "SM": 1
+        }
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_s1",
+        "n_vt1",
+        "n_vt2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_residual_norms1": 0,
+        "n_s1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_v01": 0,
+        "n_vt1": 0,
+        "n_vt2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "svds",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_s1": {
+            "argument": "s",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          },
+          "n_vt1": {
+            "argument": "vt",
+            "axis": 1
+          },
+          "n_vt2": {
+            "argument": "vt",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_residual_norms1": 0,
+          "n_s1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_v01": 0,
+          "n_vt1": 0,
+          "n_vt2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "s": [
+          "n_s1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "vt": [
+          "n_vt1",
+          "n_vt2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_svds"
+      ]
+    }
+  ],
+  "public_api_count": 9,
+  "source": "src/c_api/generated/sparse_spectral_bridge.f90",
+  "source_sha256": "76628f58a96d0bc1a4e2fe96cdce8e6c6543cb2fe255320d3f64f0794f9f0af6"
+}

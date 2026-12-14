@@ -235,6 +235,8 @@ complement-aware masks, exact counts, DOK/LIL editing, random CSR construction
 and grid Laplacians.
 [Sparse graph interfaces](docs/sparse_graph_c_api.md) add owned adjacency,
 traversals, shortest paths, graph Laplacians, exact flow totals and bipartite matching.
+[Sparse solver interfaces](docs/sparse_solver_c_api.md) add iterative and direct
+systems, owned LU/ILU factors, least squares, selected spectra and matrix norms.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

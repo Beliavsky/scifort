@@ -1,0 +1,194 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_least_squares_bridge.f90",
+  "module": "scifort_sparse_least_squares_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_least_squares",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_LEAST_SQUARES_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "lsmr": {
+      "symbol": "scifort_sparse_lsmr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "istop",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a rectangular damped least-squares system and report its stopping code.",
+      "argument_docs": {
+        "a": "Real m-by-n canonical CSR matrix.",
+        "b": "RHS vector of length m.",
+        "x": "Least-squares vector of length n.",
+        "used_x1": "required native output extent",
+        "istop": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "itn": "Number of Golub-Kahan steps.",
+        "normr": "Estimated residual norm.",
+        "damp": "Tikhonov damping, default zero.",
+        "atol": "Matrix backward-error tolerance, default 1e-6.",
+        "btol": "RHS backward-error tolerance, default 1e-6.",
+        "conlim": "Condition-number stopping limit, default 1e8.",
+        "maxiter": "Iteration cap, default min(m,n).",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_damp": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_btol": "zero absent; one present",
+        "has_conlim": "zero absent; one present",
+        "has_maxiter": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "damp": "has_damp",
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "maxiter": "has_maxiter"
+      },
+      "required_optional_outputs": [
+        "itn",
+        "normr"
+      ]
+    },
+    "lsqr": {
+      "symbol": "scifort_sparse_lsqr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_var1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "var": [
+          "n_var1"
+        ]
+      },
+      "status_argument": "istop",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Solve a rectangular damped least-squares system and report its stopping code.",
+      "argument_docs": {
+        "a": "Canonical rectangular real CSR operator.",
+        "b": "Right-hand side of length m.",
+        "x": "Approximate least-squares solution, length n.",
+        "used_x1": "required native output extent",
+        "istop": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "itn": "Number of bidiagonalization steps.",
+        "r1norm": "True norm of b-A*x.",
+        "r2norm": "Norm of augmented residual.",
+        "damp": "Nonnegative Tikhonov penalty, default 0.",
+        "atol": "Matrix-error stopping tolerance, default 1e-6.",
+        "btol": "RHS-error stopping tolerance, default 1e-6.",
+        "conlim": "Condition-number bound, default 1e8 (0 disables).",
+        "iter_lim": "Iteration cap, default 2*min(m,n).",
+        "x0": "Initial estimate and damping center, default zero.",
+        "anorm": "Estimated Frobenius norm of [A; damp*I].",
+        "acond": "Estimated condition number of augmented operator.",
+        "arnorm": "True normal-equation residual norm.",
+        "xnorm": "Norm of final solution.",
+        "var": "Optional variance-diagonal estimate.",
+        "used_var1": "required native output extent",
+        "calc_var": "Calculate variance-diagonal estimate.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_damp": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_btol": "zero absent; one present",
+        "has_conlim": "zero absent; one present",
+        "has_iter_lim": "zero absent; one present",
+        "has_calc_var": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "logical_inputs": {
+        "calc_var": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "damp": "has_damp",
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "iter_lim": "has_iter_lim",
+        "calc_var": "has_calc_var"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ]
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x01": "explicit buffer extent",
+    "n_var1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_least_squares_generated.f90",
+    "header": "include/scifort_generated_sparse_least_squares.h",
+    "coverage": "bindings/cabi_config/sparse_least_squares_coverage.json",
+    "shape_documentation": "docs/sparse_least_squares_shapes.md"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_matrix_functions_bridge.f90",
+  "module": "scifort_sparse_matrix_functions_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_matrix_functions",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_MATRIX_FUNCTIONS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "matrix_power_csr": {
+      "symbol": "scifort_sparse_matrix_power_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native matrix_power with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square, canonical one-based CSR input.",
+        "power": "Integer exponent, >= 0.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "matrix_power_csc": {
+      "symbol": "scifort_sparse_matrix_power_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native matrix_power with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square, canonical one-based CSC input.",
+        "power": "Integer exponent, >= 0.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        },
+        "destination": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "inv_csr": {
+      "symbol": "scifort_sparse_inv_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native inv with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Nonsingular square CSR matrix.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "drop_tol": "Absolute cutoff for inverse entries, default 0.",
+        "block_size": "Number of identity columns per solve, default 8.",
+        "pivot_tol": "Minimum pivot magnitude, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "destination": "distinct live destination; preserved on failure",
+        "has_drop_tol": "zero absent; one present",
+        "has_block_size": "zero absent; one present",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "destination": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "drop_tol": "has_drop_tol",
+        "block_size": "has_block_size",
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "inv_csc": {
+      "symbol": "scifort_sparse_inv_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native inv with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Nonsingular square CSC matrix.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "drop_tol": "Absolute cutoff for inverse entries, default 0.",
+        "block_size": "Identity columns per solve, default 8.",
+        "pivot_tol": "Minimum pivot magnitude, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "destination": "distinct live destination; preserved on failure",
+        "has_drop_tol": "zero absent; one present",
+        "has_block_size": "zero absent; one present",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        },
+        "destination": {
+          "type": "sparse_csc",
+          "release_symbol": "scifort_sparse_csc_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "drop_tol": "has_drop_tol",
+        "block_size": "has_block_size",
+        "pivot_tol": "has_pivot_tol"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_matrix_functions_generated.f90",
+    "header": "include/scifort_generated_sparse_matrix_functions.h",
+    "coverage": "bindings/cabi_config/sparse_matrix_functions_coverage.json",
+    "shape_documentation": "docs/sparse_matrix_functions_shapes.md"
+  }
+}
