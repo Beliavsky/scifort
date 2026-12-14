@@ -262,6 +262,8 @@ Never trade away correctness or provenance merely to add more functions.
   real masks/filtering/editing and copied COO-field bridges also opt in.
   Reviewed Boolean/count COO, DOK/LIL, random/diagonal constructor and grid
   Laplacian forwarding and copied-field bridges also opt in.
+  Reviewed graph ownership, traversal/path, Laplacian/flow, bipartite matching
+  and copied CSR graph-field bridges also opt in.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

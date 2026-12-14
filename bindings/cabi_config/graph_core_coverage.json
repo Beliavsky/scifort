@@ -1,0 +1,837 @@
+{
+  "generated_symbol_count": 14,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "graph",
+        "start",
+        "order",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "used_order1",
+        "used_predecessors1"
+      ],
+      "dimension_order": [
+        "n_order1",
+        "n_predecessors1"
+      ],
+      "dimensions": {
+        "n_order1": 0,
+        "n_predecessors1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed"
+      },
+      "procedure": "breadth_first_order",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_order1": {
+            "argument": "order",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_order1": 0,
+          "n_predecessors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "order": [
+          "n_order1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_breadth_first_order"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "start",
+        "status",
+        "has_directed",
+        "directed",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        },
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed"
+      },
+      "procedure": "breadth_first_tree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_breadth_first_tree"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "n_components",
+        "labels",
+        "status",
+        "has_directed",
+        "directed",
+        "has_connection",
+        "connection",
+        "used_labels1"
+      ],
+      "character_inputs": {
+        "connection": {
+          "strong": 1,
+          "weak": 0
+        }
+      },
+      "dimension_order": [
+        "n_labels1"
+      ],
+      "dimensions": {
+        "n_labels1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "connection": "has_connection",
+        "directed": "has_directed"
+      },
+      "procedure": "connected_components",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_labels1": {
+            "argument": "labels",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_labels1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "labels": [
+          "n_labels1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_connected_components"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_a1",
+        "n_a2"
+      ],
+      "dimensions": {
+        "n_a1": 0,
+        "n_a2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csgraph_from_dense",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a2": {
+            "argument": "a",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a1": 0,
+          "n_a2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csgraph_from_dense"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "source",
+        "target",
+        "weight",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_source1",
+        "n_target1",
+        "n_weight1"
+      ],
+      "dimensions": {
+        "n_source1": 0,
+        "n_target1": 0,
+        "n_weight1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csgraph_from_edges",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_source1": {
+            "argument": "source",
+            "axis": 1
+          },
+          "n_target1": {
+            "argument": "target",
+            "axis": 1
+          },
+          "n_weight1": {
+            "argument": "weight",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_source1": 0,
+          "n_target1": 0,
+          "n_weight1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "source": [
+          "n_source1"
+        ],
+        "target": [
+          "n_target1"
+        ],
+        "weight": [
+          "n_weight1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csgraph_from_edges"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "status",
+        "used_values_out1",
+        "used_values_out2",
+        "values_out"
+      ],
+      "dimension_order": [
+        "n_values_out1",
+        "n_values_out2"
+      ],
+      "dimensions": {
+        "n_values_out1": 0,
+        "n_values_out2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csgraph_to_dense",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values_out1": {
+            "argument": "values_out",
+            "axis": 1
+          },
+          "n_values_out2": {
+            "argument": "values_out",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csgraph_to_dense"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "start",
+        "order",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "used_order1",
+        "used_predecessors1"
+      ],
+      "dimension_order": [
+        "n_order1",
+        "n_predecessors1"
+      ],
+      "dimensions": {
+        "n_order1": 0,
+        "n_predecessors1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed"
+      },
+      "procedure": "depth_first_order",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_order1": {
+            "argument": "order",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_order1": 0,
+          "n_predecessors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "order": [
+          "n_order1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_depth_first_order"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "start",
+        "status",
+        "has_directed",
+        "directed",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        },
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed"
+      },
+      "procedure": "depth_first_tree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_depth_first_tree"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "lap",
+        "diagonal",
+        "status",
+        "has_normed",
+        "normed",
+        "has_use_out_degree",
+        "use_out_degree",
+        "has_symmetrized",
+        "symmetrized",
+        "used_lap1",
+        "used_lap2",
+        "used_diagonal1"
+      ],
+      "dimension_order": [
+        "n_lap1",
+        "n_lap2",
+        "n_diagonal1"
+      ],
+      "dimensions": {
+        "n_diagonal1": 0,
+        "n_lap1": 0,
+        "n_lap2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "normed": {
+          "false": 0,
+          "true": 1
+        },
+        "symmetrized": {
+          "false": 0,
+          "true": 1
+        },
+        "use_out_degree": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "normed": "has_normed",
+        "symmetrized": "has_symmetrized",
+        "use_out_degree": "has_use_out_degree"
+      },
+      "procedure": "laplacian",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_diagonal1": {
+            "argument": "diagonal",
+            "axis": 1
+          },
+          "n_lap1": {
+            "argument": "lap",
+            "axis": 1
+          },
+          "n_lap2": {
+            "argument": "lap",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_diagonal1": 0,
+          "n_lap1": 0,
+          "n_lap2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "diagonal": [
+          "n_diagonal1"
+        ],
+        "lap": [
+          "n_lap1",
+          "n_lap2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_laplacian"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "lap",
+        "diagonal",
+        "status",
+        "has_normed",
+        "normed",
+        "has_use_out_degree",
+        "use_out_degree",
+        "has_symmetrized",
+        "symmetrized",
+        "used_diagonal1"
+      ],
+      "dimension_order": [
+        "n_diagonal1"
+      ],
+      "dimensions": {
+        "n_diagonal1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "normed": {
+          "false": 0,
+          "true": 1
+        },
+        "symmetrized": {
+          "false": 0,
+          "true": 1
+        },
+        "use_out_degree": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        },
+        "lap": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "normed": "has_normed",
+        "symmetrized": "has_symmetrized",
+        "use_out_degree": "has_use_out_degree"
+      },
+      "procedure": "laplacian_sparse",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_diagonal1": {
+            "argument": "diagonal",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_diagonal1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "diagonal": [
+          "n_diagonal1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_laplacian_sparse"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "source",
+        "sink",
+        "flow_value",
+        "flow",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "flow_value": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "flow": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        },
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "maximum_flow",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_maximum_flow"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        },
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "minimum_spanning_tree",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_minimum_spanning_tree"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "permutation",
+        "status",
+        "has_symmetric_mode",
+        "symmetric_mode",
+        "used_permutation1"
+      ],
+      "dimension_order": [
+        "n_permutation1"
+      ],
+      "dimensions": {
+        "n_permutation1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "symmetric_mode": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "symmetric_mode": "has_symmetric_mode"
+      },
+      "procedure": "reverse_cuthill_mckee",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_permutation1": {
+            "argument": "permutation",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_permutation1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "permutation": [
+          "n_permutation1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_reverse_cuthill_mckee"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "values_out",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid_csgraph",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_valid_csgraph"
+      ]
+    }
+  ],
+  "public_api_count": 14,
+  "source": "src/c_api/generated/graph_core_bridge.f90",
+  "source_sha256": "0f4b0d6c2fdd6da39ddadb8986ec48e41a34daf810045236909f7ed833b9270f"
+}

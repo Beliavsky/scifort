@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6817 |
+| exports | 6879 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5381 |
+| array_adapters | 5437 |
 | elementwise | 1192 |
-| python | 6573 |
+| python | 6629 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2670,6 +2670,68 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_gompertz_probability_bridge | gompertz_pdf | scifort_gompertz_pdf_f64 | scifort_gompertz_pdf_vec_f64 |  | scifort_gompertz_pdf_elementwise_f64 | gompertz.pdf |
 | scifort_gompertz_probability_bridge | gompertz_ppf | scifort_gompertz_ppf_f64 | scifort_gompertz_ppf_vec_f64 |  | scifort_gompertz_ppf_elementwise_f64 | gompertz.ppf |
 | scifort_gompertz_probability_bridge | gompertz_sf | scifort_gompertz_sf_f64 | scifort_gompertz_sf_vec_f64 |  | scifort_gompertz_sf_elementwise_f64 | gompertz.sf |
+| scifort_graph_bipartite_bridge | bipartite_from_csgraph |  |  | scifort_graph_bipartite_from_csgraph |  | graph_bipartite.bipartite_from_csgraph |
+| scifort_graph_bipartite_bridge | bipartite_from_dense |  |  | scifort_graph_bipartite_from_dense |  | graph_bipartite.bipartite_from_dense |
+| scifort_graph_bipartite_bridge | bipartite_from_edges |  |  | scifort_graph_bipartite_from_edges |  | graph_bipartite.bipartite_from_edges |
+| scifort_graph_bipartite_bridge | maximum_bipartite_matching |  |  | scifort_graph_maximum_bipartite_matching |  | graph_bipartite.maximum_bipartite_matching |
+| scifort_graph_bipartite_bridge | min_weight_full_bipartite_matching |  |  | scifort_graph_min_weight_full_bipartite_matching |  | graph_bipartite.min_weight_full_bipartite_matching |
+| scifort_graph_bipartite_bridge | minimum_weight_full_bipartite_matching |  |  | scifort_graph_minimum_weight_full_bipartite_matching |  | graph_bipartite.minimum_weight_full_bipartite_matching |
+| scifort_graph_bipartite_bridge | structural_rank |  |  | scifort_graph_structural_rank |  | graph_bipartite.structural_rank |
+| scifort_graph_bipartite_bridge | valid_bipartite_graph |  |  | scifort_graph_valid_bipartite_graph |  | graph_bipartite.valid_bipartite_graph |
+| scifort_graph_bipartite_bridge | valid_weighted_bipartite_graph |  |  | scifort_graph_valid_weighted_bipartite_graph |  | graph_bipartite.valid_weighted_bipartite_graph |
+| scifort_graph_bipartite_bridge | weighted_bipartite_from_csgraph |  |  | scifort_graph_weighted_bipartite_from_csgraph |  | graph_bipartite.weighted_bipartite_from_csgraph |
+| scifort_graph_bipartite_bridge | weighted_bipartite_from_dense |  |  | scifort_graph_weighted_bipartite_from_dense |  | graph_bipartite.weighted_bipartite_from_dense |
+| scifort_graph_bipartite_bridge | weighted_bipartite_from_edges |  |  | scifort_graph_weighted_bipartite_from_edges |  | graph_bipartite.weighted_bipartite_from_edges |
+| scifort_graph_core_bridge | breadth_first_order |  |  | scifort_graph_breadth_first_order |  | graph_core.breadth_first_order |
+| scifort_graph_core_bridge | breadth_first_tree |  |  | scifort_graph_breadth_first_tree |  | graph_core.breadth_first_tree |
+| scifort_graph_core_bridge | connected_components |  |  | scifort_graph_connected_components |  | graph_core.connected_components |
+| scifort_graph_core_bridge | csgraph_from_dense |  |  | scifort_graph_csgraph_from_dense |  | graph_core.csgraph_from_dense |
+| scifort_graph_core_bridge | csgraph_from_edges |  |  | scifort_graph_csgraph_from_edges |  | graph_core.csgraph_from_edges |
+| scifort_graph_core_bridge | csgraph_to_dense |  |  | scifort_graph_csgraph_to_dense |  | graph_core.csgraph_to_dense |
+| scifort_graph_core_bridge | depth_first_order |  |  | scifort_graph_depth_first_order |  | graph_core.depth_first_order |
+| scifort_graph_core_bridge | depth_first_tree |  |  | scifort_graph_depth_first_tree |  | graph_core.depth_first_tree |
+| scifort_graph_core_bridge | laplacian |  |  | scifort_graph_laplacian |  | graph_core.laplacian |
+| scifort_graph_core_bridge | laplacian_sparse |  |  | scifort_graph_laplacian_sparse |  | graph_core.laplacian_sparse |
+| scifort_graph_core_bridge | maximum_flow |  |  | scifort_graph_maximum_flow |  | graph_core.maximum_flow |
+| scifort_graph_core_bridge | minimum_spanning_tree |  |  | scifort_graph_minimum_spanning_tree |  | graph_core.minimum_spanning_tree |
+| scifort_graph_core_bridge | reverse_cuthill_mckee |  |  | scifort_graph_reverse_cuthill_mckee |  | graph_core.reverse_cuthill_mckee |
+| scifort_graph_core_bridge | valid_csgraph |  |  | scifort_graph_valid_csgraph |  | graph_core.valid_csgraph |
+| scifort_graph_fields_bridge | bipartite_from_fields |  |  | scifort_graph_bipartite_from_fields |  | graph_fields.bipartite_from_fields |
+| scifort_graph_fields_bridge | bipartite_indices |  |  | scifort_graph_bipartite_indices |  | graph_fields.bipartite_indices |
+| scifort_graph_fields_bridge | bipartite_indptr |  |  | scifort_graph_bipartite_indptr |  | graph_fields.bipartite_indptr |
+| scifort_graph_fields_bridge | bipartite_n_cols |  |  | scifort_graph_bipartite_n_cols |  | graph_fields.bipartite_n_cols |
+| scifort_graph_fields_bridge | bipartite_n_rows |  |  | scifort_graph_bipartite_n_rows |  | graph_fields.bipartite_n_rows |
+| scifort_graph_fields_bridge | csr_data |  |  | scifort_graph_csr_data |  | graph_fields.csr_data |
+| scifort_graph_fields_bridge | csr_from_fields |  |  | scifort_graph_csr_from_fields |  | graph_fields.csr_from_fields |
+| scifort_graph_fields_bridge | csr_indices |  |  | scifort_graph_csr_indices |  | graph_fields.csr_indices |
+| scifort_graph_fields_bridge | csr_indptr |  |  | scifort_graph_csr_indptr |  | graph_fields.csr_indptr |
+| scifort_graph_fields_bridge | csr_n |  |  | scifort_graph_csr_n |  | graph_fields.csr_n |
+| scifort_graph_fields_bridge | weighted_data |  |  | scifort_graph_weighted_data |  | graph_fields.weighted_data |
+| scifort_graph_fields_bridge | weighted_from_fields |  |  | scifort_graph_weighted_from_fields |  | graph_fields.weighted_from_fields |
+| scifort_graph_fields_bridge | weighted_indices |  |  | scifort_graph_weighted_indices |  | graph_fields.weighted_indices |
+| scifort_graph_fields_bridge | weighted_indptr |  |  | scifort_graph_weighted_indptr |  | graph_fields.weighted_indptr |
+| scifort_graph_fields_bridge | weighted_n_cols |  |  | scifort_graph_weighted_n_cols |  | graph_fields.weighted_n_cols |
+| scifort_graph_fields_bridge | weighted_n_rows |  |  | scifort_graph_weighted_n_rows |  | graph_fields.weighted_n_rows |
+| scifort_graph_ownership | bipartite_create |  |  | scifort_graph_bipartite_create |  | graph_ownership.bipartite_create |
+| scifort_graph_ownership | bipartite_destroy |  |  | scifort_graph_bipartite_destroy |  | graph_ownership.bipartite_destroy |
+| scifort_graph_ownership | csr_create |  |  | scifort_graph_csr_create |  | graph_ownership.csr_create |
+| scifort_graph_ownership | csr_destroy |  |  | scifort_graph_csr_destroy |  | graph_ownership.csr_destroy |
+| scifort_graph_ownership | fb_owned_box_bipartite |  |  |  |  |  |
+| scifort_graph_ownership | fb_owned_box_csr |  |  |  |  |  |
+| scifort_graph_ownership | fb_owned_box_weighted |  |  |  |  |  |
+| scifort_graph_ownership | fb_owned_type_bipartite |  |  |  |  |  |
+| scifort_graph_ownership | fb_owned_type_csr |  |  |  |  |  |
+| scifort_graph_ownership | fb_owned_type_weighted |  |  |  |  |  |
+| scifort_graph_ownership | weighted_create |  |  | scifort_graph_weighted_create |  | graph_ownership.weighted_create |
+| scifort_graph_ownership | weighted_destroy |  |  | scifort_graph_weighted_destroy |  | graph_ownership.weighted_destroy |
+| scifort_graph_paths_bridge | bellman_ford |  |  | scifort_graph_bellman_ford |  | graph_paths.bellman_ford |
+| scifort_graph_paths_bridge | dijkstra |  |  | scifort_graph_dijkstra |  | graph_paths.dijkstra |
+| scifort_graph_paths_bridge | floyd_warshall |  |  | scifort_graph_floyd_warshall |  | graph_paths.floyd_warshall |
+| scifort_graph_paths_bridge | johnson |  |  | scifort_graph_johnson |  | graph_paths.johnson |
+| scifort_graph_paths_bridge | path_from_predecessors |  |  | scifort_graph_path_from_predecessors |  | graph_paths.path_from_predecessors |
+| scifort_graph_paths_bridge | reconstruct_path |  |  | scifort_graph_reconstruct_path |  | graph_paths.reconstruct_path |
+| scifort_graph_paths_bridge | shortest_path |  |  | scifort_graph_shortest_path |  | graph_paths.shortest_path |
+| scifort_graph_paths_bridge | yen |  |  | scifort_graph_yen |  | graph_paths.yen |
 | scifort_gumbel_l_probability_bridge | gumbel_l_cdf | scifort_gumbel_l_cdf_f64 | scifort_gumbel_l_cdf_vec_f64 |  | scifort_gumbel_l_cdf_elementwise_f64 | gumbel_l.cdf |
 | scifort_gumbel_l_probability_bridge | gumbel_l_isf | scifort_gumbel_l_isf_f64 | scifort_gumbel_l_isf_vec_f64 |  | scifort_gumbel_l_isf_elementwise_f64 | gumbel_l.isf |
 | scifort_gumbel_l_probability_bridge | gumbel_l_logcdf | scifort_gumbel_l_logcdf_f64 | scifort_gumbel_l_logcdf_vec_f64 |  | scifort_gumbel_l_logcdf_elementwise_f64 | gumbel_l.logcdf |

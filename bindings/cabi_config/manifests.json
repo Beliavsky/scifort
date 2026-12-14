@@ -755,5 +755,10 @@
   "sparse_dok_lil.json",
   "sparse_constructors.json",
   "sparse_laplacian_nd.json",
-  "sparse_storage_fields.json"
+  "sparse_storage_fields.json",
+  "graph_ownership.json",
+  "graph_core.json",
+  "graph_paths.json",
+  "graph_bipartite.json",
+  "graph_fields.json"
 ]

@@ -1,0 +1,219 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_destroy"
+      ]
+    },
+    {
+      "procedure": "fb_owned_box_bipartite",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_csr",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_weighted",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_bipartite",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_csr",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_weighted",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_destroy"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/graph_ownership.f90",
+  "source_sha256": "be8110c9b89476cefa57e05302465ea3bc699f4d0e17253e003ab5b795534f34"
+}

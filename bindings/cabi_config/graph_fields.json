@@ -1,0 +1,512 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/graph_fields_bridge.f90",
+  "module": "scifort_graph_fields_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_graph_fields",
+  "header_guard": "SCIFORT_GENERATED_GRAPH_FIELDS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "csr_from_fields": {
+      "symbol": "scifort_graph_csr_from_fields",
+      "dimensions": [
+        {
+          "name": "n_pointer",
+          "minimum": 0
+        },
+        {
+          "name": "n_edge",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "indptr": [
+          "n_pointer"
+        ],
+        "indices": [
+          "n_edge"
+        ],
+        "data": [
+          "n_edge"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy and validate all public csr_graph fields.",
+      "argument_docs": {
+        "n": "copied native n component; one-based CSR indexing",
+        "indptr": "copied native indptr component; one-based CSR indexing",
+        "indices": "copied native indices component; one-based CSR indexing",
+        "data": "copied native data component; one-based CSR indexing",
+        "destination": "distinct live destination; preserved on failure",
+        "status": "zero success; invalid representation 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "graph_csr",
+          "release_symbol": "scifort_graph_csr_destroy"
+        }
+      }
+    },
+    "csr_n": {
+      "symbol": "scifort_graph_csr_n",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_graph n.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n component",
+        "status": "zero success; invalid owner/capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_csr",
+          "release_symbol": "scifort_graph_csr_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "csr_indptr": {
+      "symbol": "scifort_graph_csr_indptr",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_graph indptr.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indptr component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_csr",
+          "release_symbol": "scifort_graph_csr_destroy"
+        }
+      }
+    },
+    "csr_indices": {
+      "symbol": "scifort_graph_csr_indices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_graph indices.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indices component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_csr",
+          "release_symbol": "scifort_graph_csr_destroy"
+        }
+      }
+    },
+    "csr_data": {
+      "symbol": "scifort_graph_csr_data",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_graph data.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native data component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_csr",
+          "release_symbol": "scifort_graph_csr_destroy"
+        }
+      }
+    },
+    "bipartite_from_fields": {
+      "symbol": "scifort_graph_bipartite_from_fields",
+      "dimensions": [
+        {
+          "name": "n_pointer",
+          "minimum": 0
+        },
+        {
+          "name": "n_edge",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "indptr": [
+          "n_pointer"
+        ],
+        "indices": [
+          "n_edge"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy and validate all public csr_bipartite_graph fields.",
+      "argument_docs": {
+        "n_rows": "copied native n_rows component; one-based CSR indexing",
+        "n_cols": "copied native n_cols component; one-based CSR indexing",
+        "indptr": "copied native indptr component; one-based CSR indexing",
+        "indices": "copied native indices component; one-based CSR indexing",
+        "destination": "distinct live destination; preserved on failure",
+        "status": "zero success; invalid representation 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "graph_bipartite",
+          "release_symbol": "scifort_graph_bipartite_destroy"
+        }
+      }
+    },
+    "bipartite_n_rows": {
+      "symbol": "scifort_graph_bipartite_n_rows",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_bipartite_graph n_rows.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_rows component",
+        "status": "zero success; invalid owner/capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_bipartite",
+          "release_symbol": "scifort_graph_bipartite_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "bipartite_n_cols": {
+      "symbol": "scifort_graph_bipartite_n_cols",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_bipartite_graph n_cols.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_cols component",
+        "status": "zero success; invalid owner/capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_bipartite",
+          "release_symbol": "scifort_graph_bipartite_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "bipartite_indptr": {
+      "symbol": "scifort_graph_bipartite_indptr",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_bipartite_graph indptr.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indptr component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_bipartite",
+          "release_symbol": "scifort_graph_bipartite_destroy"
+        }
+      }
+    },
+    "bipartite_indices": {
+      "symbol": "scifort_graph_bipartite_indices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_bipartite_graph indices.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indices component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_bipartite",
+          "release_symbol": "scifort_graph_bipartite_destroy"
+        }
+      }
+    },
+    "weighted_from_fields": {
+      "symbol": "scifort_graph_weighted_from_fields",
+      "dimensions": [
+        {
+          "name": "n_pointer",
+          "minimum": 0
+        },
+        {
+          "name": "n_edge",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "indptr": [
+          "n_pointer"
+        ],
+        "indices": [
+          "n_edge"
+        ],
+        "data": [
+          "n_edge"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy and validate all public csr_weighted_bipartite_graph fields.",
+      "argument_docs": {
+        "n_rows": "copied native n_rows component; one-based CSR indexing",
+        "n_cols": "copied native n_cols component; one-based CSR indexing",
+        "indptr": "copied native indptr component; one-based CSR indexing",
+        "indices": "copied native indices component; one-based CSR indexing",
+        "data": "copied native data component; one-based CSR indexing",
+        "destination": "distinct live destination; preserved on failure",
+        "status": "zero success; invalid representation 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "graph_weighted",
+          "release_symbol": "scifort_graph_weighted_destroy"
+        }
+      }
+    },
+    "weighted_n_rows": {
+      "symbol": "scifort_graph_weighted_n_rows",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_weighted_bipartite_graph n_rows.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_rows component",
+        "status": "zero success; invalid owner/capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_weighted",
+          "release_symbol": "scifort_graph_weighted_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "weighted_n_cols": {
+      "symbol": "scifort_graph_weighted_n_cols",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_weighted_bipartite_graph n_cols.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_cols component",
+        "status": "zero success; invalid owner/capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_weighted",
+          "release_symbol": "scifort_graph_weighted_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "weighted_indptr": {
+      "symbol": "scifort_graph_weighted_indptr",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_weighted_bipartite_graph indptr.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indptr component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_weighted",
+          "release_symbol": "scifort_graph_weighted_destroy"
+        }
+      }
+    },
+    "weighted_indices": {
+      "symbol": "scifort_graph_weighted_indices",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_weighted_bipartite_graph indices.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indices component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_weighted",
+          "release_symbol": "scifort_graph_weighted_destroy"
+        }
+      }
+    },
+    "weighted_data": {
+      "symbol": "scifort_graph_weighted_data",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Copy csr_weighted_bipartite_graph data.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native data component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "graph_weighted",
+          "release_symbol": "scifort_graph_weighted_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_pointer": "explicit buffer extent",
+    "n_edge": "explicit buffer extent",
+    "n_values1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/graph_fields_generated.f90",
+    "header": "include/scifort_generated_graph_fields.h",
+    "coverage": "bindings/cabi_config/graph_fields_coverage.json",
+    "shape_documentation": "docs/graph_fields_shapes.md"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/graph_ownership.json"
+  ]
+}

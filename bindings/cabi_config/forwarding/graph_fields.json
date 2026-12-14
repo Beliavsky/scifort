@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_csgraph.f90",
+  "native_module": "scifort_sparse_csgraph",
+  "module": "scifort_graph_fields_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [],
+  "output": "src/c_api/generated/graph_fields_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/graph_ownership.json",
+  "value_constructors": [
+    {
+      "name": "csr_from_fields",
+      "type": "csr",
+      "destination": "destination",
+      "components": {
+        "n": [],
+        "indptr": [
+          "n_pointer"
+        ],
+        "indices": [
+          "n_edge"
+        ],
+        "data": [
+          "n_edge"
+        ]
+      },
+      "completion": {
+        "function": {
+          "source": "src/sparse_csgraph.f90",
+          "module": "scifort_sparse_csgraph",
+          "procedure": "valid_csgraph"
+        },
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Copy and validate all public csr_graph fields.",
+      "argument_docs": {
+        "n": "copied native n component; one-based CSR indexing",
+        "indptr": "copied native indptr component; one-based CSR indexing",
+        "indices": "copied native indices component; one-based CSR indexing",
+        "data": "copied native data component; one-based CSR indexing",
+        "destination": "distinct live destination; preserved on failure",
+        "status": "zero success; invalid representation 1; transport allocation 8; invalid handle/capacity 9"
+      }
+    },
+    {
+      "name": "bipartite_from_fields",
+      "type": "bipartite",
+      "destination": "destination",
+      "components": {
+        "n_rows": [],
+        "n_cols": [],
+        "indptr": [
+          "n_pointer"
+        ],
+        "indices": [
+          "n_edge"
+        ]
+      },
+      "completion": {
+        "function": {
+          "source": "src/sparse_csgraph.f90",
+          "module": "scifort_sparse_csgraph",
+          "procedure": "valid_bipartite_graph"
+        },
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Copy and validate all public csr_bipartite_graph fields.",
+      "argument_docs": {
+        "n_rows": "copied native n_rows component; one-based CSR indexing",
+        "n_cols": "copied native n_cols component; one-based CSR indexing",
+        "indptr": "copied native indptr component; one-based CSR indexing",
+        "indices": "copied native indices component; one-based CSR indexing",
+        "destination": "distinct live destination; preserved on failure",
+        "status": "zero success; invalid representation 1; transport allocation 8; invalid handle/capacity 9"
+      }
+    },
+    {
+      "name": "weighted_from_fields",
+      "type": "weighted",
+      "destination": "destination",
+      "components": {
+        "n_rows": [],
+        "n_cols": [],
+        "indptr": [
+          "n_pointer"
+        ],
+        "indices": [
+          "n_edge"
+        ],
+        "data": [
+          "n_edge"
+        ]
+      },
+      "completion": {
+        "function": {
+          "source": "src/sparse_csgraph.f90",
+          "module": "scifort_sparse_csgraph",
+          "procedure": "valid_weighted_bipartite_graph"
+        },
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Copy and validate all public csr_weighted_bipartite_graph fields.",
+      "argument_docs": {
+        "n_rows": "copied native n_rows component; one-based CSR indexing",
+        "n_cols": "copied native n_cols component; one-based CSR indexing",
+        "indptr": "copied native indptr component; one-based CSR indexing",
+        "indices": "copied native indices component; one-based CSR indexing",
+        "data": "copied native data component; one-based CSR indexing",
+        "destination": "distinct live destination; preserved on failure",
+        "status": "zero success; invalid representation 1; transport allocation 8; invalid handle/capacity 9"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "csr_n",
+      "type": "csr",
+      "component": "n",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy csr_graph n.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "csr_indptr",
+      "type": "csr",
+      "component": "indptr",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_graph indptr.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indptr component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "csr_indices",
+      "type": "csr",
+      "component": "indices",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_graph indices.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indices component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "csr_data",
+      "type": "csr",
+      "component": "data",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_graph data.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native data component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "bipartite_n_rows",
+      "type": "bipartite",
+      "component": "n_rows",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy csr_bipartite_graph n_rows.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_rows component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "bipartite_n_cols",
+      "type": "bipartite",
+      "component": "n_cols",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy csr_bipartite_graph n_cols.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_cols component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "bipartite_indptr",
+      "type": "bipartite",
+      "component": "indptr",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_bipartite_graph indptr.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indptr component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "bipartite_indices",
+      "type": "bipartite",
+      "component": "indices",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_bipartite_graph indices.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indices component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "weighted_n_rows",
+      "type": "weighted",
+      "component": "n_rows",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy csr_weighted_bipartite_graph n_rows.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_rows component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "weighted_n_cols",
+      "type": "weighted",
+      "component": "n_cols",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy csr_weighted_bipartite_graph n_cols.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native n_cols component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "weighted_indptr",
+      "type": "weighted",
+      "component": "indptr",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_weighted_bipartite_graph indptr.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indptr component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "weighted_indices",
+      "type": "weighted",
+      "component": "indices",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_weighted_bipartite_graph indices.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native indices component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "weighted_data",
+      "type": "weighted",
+      "component": "data",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy csr_weighted_bipartite_graph data.",
+      "argument_docs": {
+        "state": "live native graph owner",
+        "values": "copied native data component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    }
+  ]
+}

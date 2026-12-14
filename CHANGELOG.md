@@ -1,3 +1,12 @@
+## 2026-12-14 - Generated sparse graph foreign interfaces
+
+- Expose all 34 public graph procedures through 56 generated entries, including
+  three owner types and copied-field constructors/getters.
+- Add `api.sparse.graph` with zero-based vertex/CSR conventions, path and
+  matching queries, owned Laplacians and exact signed-int64 flow totals.
+- Validate references, strict C/C++ clients, six native programs, failed-output
+  preservation and concurrent independent owners in checked/optimized builds.
+
 ## 2026-12-14 - Graph procedure contracts and native re-entry
 
 - Document purpose and constrained-array relationships for 55 graph procedures,

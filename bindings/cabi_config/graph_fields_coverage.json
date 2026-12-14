@@ -1,0 +1,724 @@
+{
+  "generated_symbol_count": 16,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n_rows",
+        "n_cols",
+        "indptr",
+        "indices",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_pointer",
+        "n_edge"
+      ],
+      "dimensions": {
+        "n_edge": 0,
+        "n_pointer": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_from_fields",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_edge": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_pointer": {
+            "argument": "indptr",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_edge": 0,
+          "n_pointer": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "indices": [
+          "n_edge"
+        ],
+        "indptr": [
+          "n_pointer"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_from_fields"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_indices",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_indices"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_indptr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_indptr"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_n_cols",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_n_cols"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_bipartite_destroy",
+          "type": "graph_bipartite"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "bipartite_n_rows",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bipartite_n_rows"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_data",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_data"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "indptr",
+        "indices",
+        "data",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_pointer",
+        "n_edge"
+      ],
+      "dimensions": {
+        "n_edge": 0,
+        "n_pointer": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_from_fields",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_edge": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_pointer": {
+            "argument": "indptr",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_edge": 0,
+          "n_pointer": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n_edge"
+        ],
+        "indices": [
+          "n_edge"
+        ],
+        "indptr": [
+          "n_pointer"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_from_fields"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_indices",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_indices"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_indptr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_indptr"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "csr_n",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_csr_n"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_data",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_data"
+      ]
+    },
+    {
+      "arguments": [
+        "n_rows",
+        "n_cols",
+        "indptr",
+        "indices",
+        "data",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_pointer",
+        "n_edge"
+      ],
+      "dimensions": {
+        "n_edge": 0,
+        "n_pointer": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_from_fields",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_edge": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_pointer": {
+            "argument": "indptr",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_edge": 0,
+          "n_pointer": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n_edge"
+        ],
+        "indices": [
+          "n_edge"
+        ],
+        "indptr": [
+          "n_pointer"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_from_fields"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_indices",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_indices"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_indptr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_indptr"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_n_cols",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_n_cols"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_graph_weighted_destroy",
+          "type": "graph_weighted"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "weighted_n_rows",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_weighted_n_rows"
+      ]
+    }
+  ],
+  "public_api_count": 16,
+  "source": "src/c_api/generated/graph_fields_bridge.f90",
+  "source_sha256": "07cae9305a93544424a2fcd6ade8b65d5c04744d59eb691414ef9bc9d49fd20e"
+}

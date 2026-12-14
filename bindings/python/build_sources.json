@@ -90,6 +90,11 @@
     "generalized_eig_cr",
     "generalized_eig_rc",
     "generalized_eig_rr",
+    "graph_bipartite",
+    "graph_core",
+    "graph_fields",
+    "graph_ownership",
+    "graph_paths",
     "hankel_values",
     "hermitian_complex",
     "hermitian_real",
@@ -2176,6 +2181,49 @@
     ],
     "src/c_api/generated/gompertz_generated.f90": [
       "src/c_api/gompertz_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/graph_bipartite_bridge.f90": [
+      "src/c_api/generated/graph_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_csgraph.f90"
+    ],
+    "src/c_api/generated/graph_bipartite_generated.f90": [
+      "src/c_api/generated/graph_bipartite_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/graph_core_bridge.f90": [
+      "src/c_api/generated/graph_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_csgraph.f90"
+    ],
+    "src/c_api/generated/graph_core_generated.f90": [
+      "src/c_api/generated/graph_core_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/graph_fields_bridge.f90": [
+      "src/c_api/generated/graph_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_csgraph.f90"
+    ],
+    "src/c_api/generated/graph_fields_generated.f90": [
+      "src/c_api/generated/graph_fields_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/graph_ownership.f90": [
+      "src/sparse_csgraph.f90"
+    ],
+    "src/c_api/generated/graph_ownership_generated.f90": [
+      "src/c_api/generated/graph_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/graph_paths_bridge.f90": [
+      "src/c_api/generated/graph_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_csgraph.f90"
+    ],
+    "src/c_api/generated/graph_paths_generated.f90": [
+      "src/c_api/generated/graph_paths_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/gumbel_l_generated.f90": [
@@ -7739,6 +7787,9 @@
       "src/sparse.f90",
       "src/sparse_coo_nd.f90"
     ],
+    "src/sparse_csgraph.f90": [
+      "src/kinds.f90"
+    ],
     "src/sparse_dok_lil.f90": [
       "src/kinds.f90",
       "src/sparse.f90",
@@ -9598,6 +9649,11 @@
     "scifort_c_api_generated_geometric": "src/c_api/generated/geometric_generated.f90",
     "scifort_c_api_generated_gibrat": "src/c_api/generated/gibrat_generated.f90",
     "scifort_c_api_generated_gompertz": "src/c_api/generated/gompertz_generated.f90",
+    "scifort_c_api_generated_graph_bipartite": "src/c_api/generated/graph_bipartite_generated.f90",
+    "scifort_c_api_generated_graph_core": "src/c_api/generated/graph_core_generated.f90",
+    "scifort_c_api_generated_graph_fields": "src/c_api/generated/graph_fields_generated.f90",
+    "scifort_c_api_generated_graph_ownership": "src/c_api/generated/graph_ownership_generated.f90",
+    "scifort_c_api_generated_graph_paths": "src/c_api/generated/graph_paths_generated.f90",
     "scifort_c_api_generated_gumbel_l": "src/c_api/generated/gumbel_l_generated.f90",
     "scifort_c_api_generated_gumbel_r": "src/c_api/generated/gumbel_r_generated.f90",
     "scifort_c_api_generated_halfcauchy": "src/c_api/generated/halfcauchy_generated.f90",
@@ -10380,6 +10436,11 @@
     "scifort_gompertz": "src/stats/gompertz.f90",
     "scifort_gompertz_probability_bridge": "src/c_api/gompertz_probability_bridge.f90",
     "scifort_goodness_of_fit": "src/goodness_of_fit.f90",
+    "scifort_graph_bipartite_bridge": "src/c_api/generated/graph_bipartite_bridge.f90",
+    "scifort_graph_core_bridge": "src/c_api/generated/graph_core_bridge.f90",
+    "scifort_graph_fields_bridge": "src/c_api/generated/graph_fields_bridge.f90",
+    "scifort_graph_ownership": "src/c_api/generated/graph_ownership.f90",
+    "scifort_graph_paths_bridge": "src/c_api/generated/graph_paths_bridge.f90",
     "scifort_gumbel_l": "src/stats/gumbel_l.f90",
     "scifort_gumbel_l_probability_bridge": "src/c_api/gumbel_l_probability_bridge.f90",
     "scifort_gumbel_r": "src/stats/gumbel_r.f90",
@@ -10949,6 +11010,7 @@
     "scifort_sparse_coo_nd_ops_bridge": "src/c_api/generated/sparse_coo_nd_ops_bridge.f90",
     "scifort_sparse_coo_record_bridge": "src/c_api/generated/sparse_coo_record_bridge.f90",
     "scifort_sparse_core_bridge": "src/c_api/generated/sparse_core_bridge.f90",
+    "scifort_sparse_csgraph": "src/sparse_csgraph.f90",
     "scifort_sparse_dok_lil": "src/sparse_dok_lil.f90",
     "scifort_sparse_dok_lil_bridge": "src/c_api/generated/sparse_dok_lil_bridge.f90",
     "scifort_sparse_fields_bridge": "src/c_api/generated/sparse_fields_bridge.f90",
@@ -11466,6 +11528,16 @@
     "src/c_api/generated/geometric_generated.f90": "74f2a9403297e3b62d97a93899c00a642f5372e66ae69a9129dc73203dd2c073",
     "src/c_api/generated/gibrat_generated.f90": "78c9bee0b1b41b41643ffa0117ee0803046ee540f425300d2007711c109cfa1c",
     "src/c_api/generated/gompertz_generated.f90": "e4044fef99d34f854ecc8b9ed93da20605f2eb5728e5ba66d7151ecfcb324f0f",
+    "src/c_api/generated/graph_bipartite_bridge.f90": "41d0822bec92d1df51054cf256871f190352627ad5b9508cb59921d0c6b7a41f",
+    "src/c_api/generated/graph_bipartite_generated.f90": "9e93caf83fa046d3a97729ad1321db4155c47d4e4e64ef2fbd73f229fa844e4b",
+    "src/c_api/generated/graph_core_bridge.f90": "0f4b0d6c2fdd6da39ddadb8986ec48e41a34daf810045236909f7ed833b9270f",
+    "src/c_api/generated/graph_core_generated.f90": "a5290c6f9fcd349a4090101ea33cd52c02842f9fff33c026460845085b5a740e",
+    "src/c_api/generated/graph_fields_bridge.f90": "07cae9305a93544424a2fcd6ade8b65d5c04744d59eb691414ef9bc9d49fd20e",
+    "src/c_api/generated/graph_fields_generated.f90": "5484b1068df7c9fc7726cd803b3b1ab08f4c776830b17430131131451891dbd8",
+    "src/c_api/generated/graph_ownership.f90": "be8110c9b89476cefa57e05302465ea3bc699f4d0e17253e003ab5b795534f34",
+    "src/c_api/generated/graph_ownership_generated.f90": "7f36f95db1f0de7613cd302b032af929a1ce8c5e71025c739f1d7ee93f9f7986",
+    "src/c_api/generated/graph_paths_bridge.f90": "9965bf41f9c639da3f2d4c578516db7b6191daacc9bba1139716d48f097e0eae",
+    "src/c_api/generated/graph_paths_generated.f90": "7911d564b57f05a23065f285c1ca726dac693b837b516eb14780f5de467392e9",
     "src/c_api/generated/gumbel_l_generated.f90": "d537d7997592f37cd6fe6176a3c4c30cb198093bf16c9baa6f4b2729377a072b",
     "src/c_api/generated/gumbel_r_generated.f90": "e417ebe5f1113e01c58fd1de8e950f7839f8756d5d50bc0bb9300f2ce1688713",
     "src/c_api/generated/halfcauchy_generated.f90": "09d568b7ee7542818d035522355baf252d0c9f5efbe78be4a0a1e11e717eedd6",
@@ -12656,6 +12728,7 @@
     "src/sparse_coo_nd_filter.f90": "c5e7ffebb9eaf77b2a6297d436de1f47a35b7517206499b8c94ebda11133ac3d",
     "src/sparse_coo_nd_index.f90": "9b5301e2593f228e7b0c5027064b97be4929c19e2e85321321147f18ac78b851",
     "src/sparse_coo_nd_ops.f90": "0db1a78e1a85e1cd71b886a447945c87172bfb62c602a8e13c5b5b54348483b0",
+    "src/sparse_csgraph.f90": "5bb36ddde9bcf7955a96ede5188b841903689bded2a823a715e25f72639f91d2",
     "src/sparse_dok_lil.f90": "958e6d71d56114ef4424127e6b0297c9be4ccc7a6f09f40f478f1a67ba8560f5",
     "src/sparse_laplacian_nd.f90": "7d09138fea42031fca142c9d69ebd4d7cf6f6f682000cec2b49da0cbd00928c0",
     "src/spatial_convex_hull.f90": "d3ef79bbd62346d8b2fe85f2ad4166b7ff7bed63b773322c9be6a41ad136b4ea",
@@ -13655,6 +13728,17 @@
     "src/c_api/generated/geometric_generated.f90",
     "src/c_api/generated/gibrat_generated.f90",
     "src/c_api/generated/gompertz_generated.f90",
+    "src/sparse_csgraph.f90",
+    "src/c_api/generated/graph_ownership.f90",
+    "src/c_api/generated/graph_bipartite_bridge.f90",
+    "src/c_api/generated/graph_bipartite_generated.f90",
+    "src/c_api/generated/graph_core_bridge.f90",
+    "src/c_api/generated/graph_core_generated.f90",
+    "src/c_api/generated/graph_fields_bridge.f90",
+    "src/c_api/generated/graph_fields_generated.f90",
+    "src/c_api/generated/graph_ownership_generated.f90",
+    "src/c_api/generated/graph_paths_bridge.f90",
+    "src/c_api/generated/graph_paths_generated.f90",
     "src/c_api/generated/gumbel_l_generated.f90",
     "src/c_api/generated/gumbel_r_generated.f90",
     "src/c_api/generated/halfcauchy_generated.f90",

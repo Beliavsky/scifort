@@ -6047,3 +6047,8 @@ Coordinate matrices remain dimension-first; Python indices/axes are zero-based.
 add `api.sparse.boolean`, DOK/LIL editing, ragged diagonal construction,
 explicit-state random CSR matrices and grid Laplacian operators. Sparse counts
 retain exact int64 values; complement masks retain their implicit background.
+
+[Sparse graph interfaces](../../docs/sparse_graph_c_api.md) add `api.sparse.graph`
+with square/rectangular owners, zero-based vertices, traversal, shortest paths,
+Laplacians, exact int64 flow totals and structural/weighted matching. Raw generated
+groups retain the native one-based conventions and explicit capacity protocols.

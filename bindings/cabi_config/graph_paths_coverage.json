@@ -1,0 +1,685 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "graph",
+        "source",
+        "distances",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "used_distances1",
+        "used_predecessors1"
+      ],
+      "dimension_order": [
+        "n_distances1",
+        "n_predecessors1"
+      ],
+      "dimensions": {
+        "n_distances1": 0,
+        "n_predecessors1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed"
+      },
+      "procedure": "bellman_ford",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_distances1": 0,
+          "n_predecessors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distances": [
+          "n_distances1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_bellman_ford"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "source",
+        "distances",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "has_limit",
+        "limit",
+        "used_distances1",
+        "used_predecessors1"
+      ],
+      "dimension_order": [
+        "n_distances1",
+        "n_predecessors1"
+      ],
+      "dimensions": {
+        "n_distances1": 0,
+        "n_predecessors1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed",
+        "limit": "has_limit"
+      },
+      "procedure": "dijkstra",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_distances1": 0,
+          "n_predecessors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distances": [
+          "n_distances1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_dijkstra"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "distances",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "has_unweighted",
+        "unweighted",
+        "used_distances1",
+        "used_distances2",
+        "used_predecessors1",
+        "used_predecessors2"
+      ],
+      "dimension_order": [
+        "n_distances1",
+        "n_distances2",
+        "n_predecessors1",
+        "n_predecessors2"
+      ],
+      "dimensions": {
+        "n_distances1": 0,
+        "n_distances2": 0,
+        "n_predecessors1": 0,
+        "n_predecessors2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        },
+        "unweighted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed",
+        "unweighted": "has_unweighted"
+      },
+      "procedure": "floyd_warshall",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_distances2": {
+            "argument": "distances",
+            "axis": 2
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          },
+          "n_predecessors2": {
+            "argument": "predecessors",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_distances1": 0,
+          "n_distances2": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distances": [
+          "n_distances1",
+          "n_distances2"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_floyd_warshall"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "distances",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "has_unweighted",
+        "unweighted",
+        "has_indices",
+        "indices",
+        "used_distances1",
+        "used_distances2",
+        "used_predecessors1",
+        "used_predecessors2"
+      ],
+      "dimension_order": [
+        "n_distances1",
+        "n_distances2",
+        "n_predecessors1",
+        "n_predecessors2",
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_distances1": 0,
+        "n_distances2": 0,
+        "n_indices1": 0,
+        "n_predecessors1": 0,
+        "n_predecessors2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        },
+        "unweighted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_arrays": {
+        "indices": "has_indices"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed",
+        "unweighted": "has_unweighted"
+      },
+      "procedure": "johnson",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_distances2": {
+            "argument": "distances",
+            "axis": 2
+          },
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          },
+          "n_predecessors2": {
+            "argument": "predecessors",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_distances1": 0,
+          "n_distances2": 0,
+          "n_indices1": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distances": [
+          "n_distances1",
+          "n_distances2"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_johnson"
+      ]
+    },
+    {
+      "arguments": [
+        "source",
+        "target",
+        "predecessors",
+        "path",
+        "status",
+        "used_path1"
+      ],
+      "dimension_order": [
+        "n_predecessors1",
+        "n_path1"
+      ],
+      "dimensions": {
+        "n_path1": 0,
+        "n_predecessors1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "path_from_predecessors",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_path1": {
+            "argument": "path",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_path1": 0,
+          "n_predecessors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "path": [
+          "n_path1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_path_from_predecessors"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_predecessors1"
+      ],
+      "dimensions": {
+        "n_predecessors1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        },
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed"
+      },
+      "procedure": "reconstruct_path",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_predecessors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_reconstruct_path"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "distances",
+        "predecessors",
+        "status",
+        "has_method",
+        "method",
+        "has_directed",
+        "directed",
+        "has_unweighted",
+        "unweighted",
+        "has_indices",
+        "indices",
+        "used_distances1",
+        "used_distances2",
+        "used_predecessors1",
+        "used_predecessors2"
+      ],
+      "character_inputs": {
+        "method": {
+          "BF": 3,
+          "D": 2,
+          "FW": 1,
+          "J": 4,
+          "auto": 0
+        }
+      },
+      "dimension_order": [
+        "n_distances1",
+        "n_distances2",
+        "n_predecessors1",
+        "n_predecessors2",
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_distances1": 0,
+        "n_distances2": 0,
+        "n_indices1": 0,
+        "n_predecessors1": 0,
+        "n_predecessors2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        },
+        "unweighted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_arrays": {
+        "indices": "has_indices"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed",
+        "method": "has_method",
+        "unweighted": "has_unweighted"
+      },
+      "procedure": "shortest_path",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_distances2": {
+            "argument": "distances",
+            "axis": 2
+          },
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          },
+          "n_predecessors2": {
+            "argument": "predecessors",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_distances1": 0,
+          "n_distances2": 0,
+          "n_indices1": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distances": [
+          "n_distances1",
+          "n_distances2"
+        ],
+        "indices": [
+          "n_indices1"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_shortest_path"
+      ]
+    },
+    {
+      "arguments": [
+        "graph",
+        "source",
+        "sink",
+        "k",
+        "distances",
+        "predecessors",
+        "status",
+        "has_directed",
+        "directed",
+        "has_unweighted",
+        "unweighted",
+        "used_distances1",
+        "used_predecessors1",
+        "used_predecessors2"
+      ],
+      "dimension_order": [
+        "n_distances1",
+        "n_predecessors1",
+        "n_predecessors2"
+      ],
+      "dimensions": {
+        "n_distances1": 0,
+        "n_predecessors1": 0,
+        "n_predecessors2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "directed": {
+          "false": 0,
+          "true": 1
+        },
+        "unweighted": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "graph": {
+          "release_symbol": "scifort_graph_csr_destroy",
+          "type": "graph_csr"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "directed": "has_directed",
+        "unweighted": "has_unweighted"
+      },
+      "procedure": "yen",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_distances1": {
+            "argument": "distances",
+            "axis": 1
+          },
+          "n_predecessors1": {
+            "argument": "predecessors",
+            "axis": 1
+          },
+          "n_predecessors2": {
+            "argument": "predecessors",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_distances1": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "distances": [
+          "n_distances1"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_graph_yen"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/graph_paths_bridge.f90",
+  "source_sha256": "9965bf41f9c639da3f2d4c578516db7b6191daacc9bba1139716d48f097e0eae"
+}

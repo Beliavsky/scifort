@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "module": "scifort_graph_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "csr": {
+      "source": "src/sparse_csgraph.f90",
+      "module": "scifort_sparse_csgraph",
+      "type": "csr_graph",
+      "create": "csr_create",
+      "destroy": "csr_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "bipartite": {
+      "source": "src/sparse_csgraph.f90",
+      "module": "scifort_sparse_csgraph",
+      "type": "csr_bipartite_graph",
+      "create": "bipartite_create",
+      "destroy": "bipartite_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "weighted": {
+      "source": "src/sparse_csgraph.f90",
+      "module": "scifort_sparse_csgraph",
+      "type": "csr_weighted_bipartite_graph",
+      "create": "weighted_create",
+      "destroy": "weighted_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/graph_ownership.f90"
+}

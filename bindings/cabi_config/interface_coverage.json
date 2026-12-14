@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5381,
+    "array_adapters": 5437,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6817,
-    "python": 6573,
+    "exports": 6879,
+    "python": 6629,
     "scalar": 1192
   },
   "procedures": [
@@ -18090,6 +18090,384 @@
       "python": "gompertz.sf",
       "scalar": "scifort_gompertz_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_from_csgraph",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "bipartite_from_csgraph",
+      "python": "graph_bipartite.bipartite_from_csgraph"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_from_dense",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "bipartite_from_dense",
+      "python": "graph_bipartite.bipartite_from_dense"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_from_edges",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "bipartite_from_edges",
+      "python": "graph_bipartite.bipartite_from_edges"
+    },
+    {
+      "array_adapter": "scifort_graph_maximum_bipartite_matching",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "maximum_bipartite_matching",
+      "python": "graph_bipartite.maximum_bipartite_matching"
+    },
+    {
+      "array_adapter": "scifort_graph_min_weight_full_bipartite_matching",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "min_weight_full_bipartite_matching",
+      "python": "graph_bipartite.min_weight_full_bipartite_matching"
+    },
+    {
+      "array_adapter": "scifort_graph_minimum_weight_full_bipartite_matching",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "minimum_weight_full_bipartite_matching",
+      "python": "graph_bipartite.minimum_weight_full_bipartite_matching"
+    },
+    {
+      "array_adapter": "scifort_graph_structural_rank",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "structural_rank",
+      "python": "graph_bipartite.structural_rank"
+    },
+    {
+      "array_adapter": "scifort_graph_valid_bipartite_graph",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "valid_bipartite_graph",
+      "python": "graph_bipartite.valid_bipartite_graph"
+    },
+    {
+      "array_adapter": "scifort_graph_valid_weighted_bipartite_graph",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "valid_weighted_bipartite_graph",
+      "python": "graph_bipartite.valid_weighted_bipartite_graph"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_bipartite_from_csgraph",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "weighted_bipartite_from_csgraph",
+      "python": "graph_bipartite.weighted_bipartite_from_csgraph"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_bipartite_from_dense",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "weighted_bipartite_from_dense",
+      "python": "graph_bipartite.weighted_bipartite_from_dense"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_bipartite_from_edges",
+      "module": "scifort_graph_bipartite_bridge",
+      "procedure": "weighted_bipartite_from_edges",
+      "python": "graph_bipartite.weighted_bipartite_from_edges"
+    },
+    {
+      "array_adapter": "scifort_graph_breadth_first_order",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "breadth_first_order",
+      "python": "graph_core.breadth_first_order"
+    },
+    {
+      "array_adapter": "scifort_graph_breadth_first_tree",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "breadth_first_tree",
+      "python": "graph_core.breadth_first_tree"
+    },
+    {
+      "array_adapter": "scifort_graph_connected_components",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "connected_components",
+      "python": "graph_core.connected_components"
+    },
+    {
+      "array_adapter": "scifort_graph_csgraph_from_dense",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "csgraph_from_dense",
+      "python": "graph_core.csgraph_from_dense"
+    },
+    {
+      "array_adapter": "scifort_graph_csgraph_from_edges",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "csgraph_from_edges",
+      "python": "graph_core.csgraph_from_edges"
+    },
+    {
+      "array_adapter": "scifort_graph_csgraph_to_dense",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "csgraph_to_dense",
+      "python": "graph_core.csgraph_to_dense"
+    },
+    {
+      "array_adapter": "scifort_graph_depth_first_order",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "depth_first_order",
+      "python": "graph_core.depth_first_order"
+    },
+    {
+      "array_adapter": "scifort_graph_depth_first_tree",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "depth_first_tree",
+      "python": "graph_core.depth_first_tree"
+    },
+    {
+      "array_adapter": "scifort_graph_laplacian",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "laplacian",
+      "python": "graph_core.laplacian"
+    },
+    {
+      "array_adapter": "scifort_graph_laplacian_sparse",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "laplacian_sparse",
+      "python": "graph_core.laplacian_sparse"
+    },
+    {
+      "array_adapter": "scifort_graph_maximum_flow",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "maximum_flow",
+      "python": "graph_core.maximum_flow"
+    },
+    {
+      "array_adapter": "scifort_graph_minimum_spanning_tree",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "minimum_spanning_tree",
+      "python": "graph_core.minimum_spanning_tree"
+    },
+    {
+      "array_adapter": "scifort_graph_reverse_cuthill_mckee",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "reverse_cuthill_mckee",
+      "python": "graph_core.reverse_cuthill_mckee"
+    },
+    {
+      "array_adapter": "scifort_graph_valid_csgraph",
+      "module": "scifort_graph_core_bridge",
+      "procedure": "valid_csgraph",
+      "python": "graph_core.valid_csgraph"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_from_fields",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "bipartite_from_fields",
+      "python": "graph_fields.bipartite_from_fields"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_indices",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "bipartite_indices",
+      "python": "graph_fields.bipartite_indices"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_indptr",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "bipartite_indptr",
+      "python": "graph_fields.bipartite_indptr"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_n_cols",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "bipartite_n_cols",
+      "python": "graph_fields.bipartite_n_cols"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_n_rows",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "bipartite_n_rows",
+      "python": "graph_fields.bipartite_n_rows"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_data",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "csr_data",
+      "python": "graph_fields.csr_data"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_from_fields",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "csr_from_fields",
+      "python": "graph_fields.csr_from_fields"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_indices",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "csr_indices",
+      "python": "graph_fields.csr_indices"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_indptr",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "csr_indptr",
+      "python": "graph_fields.csr_indptr"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_n",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "csr_n",
+      "python": "graph_fields.csr_n"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_data",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "weighted_data",
+      "python": "graph_fields.weighted_data"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_from_fields",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "weighted_from_fields",
+      "python": "graph_fields.weighted_from_fields"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_indices",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "weighted_indices",
+      "python": "graph_fields.weighted_indices"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_indptr",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "weighted_indptr",
+      "python": "graph_fields.weighted_indptr"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_n_cols",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "weighted_n_cols",
+      "python": "graph_fields.weighted_n_cols"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_n_rows",
+      "module": "scifort_graph_fields_bridge",
+      "procedure": "weighted_n_rows",
+      "python": "graph_fields.weighted_n_rows"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_create",
+      "module": "scifort_graph_ownership",
+      "procedure": "bipartite_create",
+      "python": "graph_ownership.bipartite_create"
+    },
+    {
+      "array_adapter": "scifort_graph_bipartite_destroy",
+      "module": "scifort_graph_ownership",
+      "procedure": "bipartite_destroy",
+      "python": "graph_ownership.bipartite_destroy"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_create",
+      "module": "scifort_graph_ownership",
+      "procedure": "csr_create",
+      "python": "graph_ownership.csr_create"
+    },
+    {
+      "array_adapter": "scifort_graph_csr_destroy",
+      "module": "scifort_graph_ownership",
+      "procedure": "csr_destroy",
+      "python": "graph_ownership.csr_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_graph_ownership",
+      "procedure": "fb_owned_box_bipartite",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_graph_ownership",
+      "procedure": "fb_owned_box_csr",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_graph_ownership",
+      "procedure": "fb_owned_box_weighted",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_graph_ownership",
+      "procedure": "fb_owned_type_bipartite",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_graph_ownership",
+      "procedure": "fb_owned_type_csr",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_graph_ownership",
+      "procedure": "fb_owned_type_weighted",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_create",
+      "module": "scifort_graph_ownership",
+      "procedure": "weighted_create",
+      "python": "graph_ownership.weighted_create"
+    },
+    {
+      "array_adapter": "scifort_graph_weighted_destroy",
+      "module": "scifort_graph_ownership",
+      "procedure": "weighted_destroy",
+      "python": "graph_ownership.weighted_destroy"
+    },
+    {
+      "array_adapter": "scifort_graph_bellman_ford",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "bellman_ford",
+      "python": "graph_paths.bellman_ford"
+    },
+    {
+      "array_adapter": "scifort_graph_dijkstra",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "dijkstra",
+      "python": "graph_paths.dijkstra"
+    },
+    {
+      "array_adapter": "scifort_graph_floyd_warshall",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "floyd_warshall",
+      "python": "graph_paths.floyd_warshall"
+    },
+    {
+      "array_adapter": "scifort_graph_johnson",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "johnson",
+      "python": "graph_paths.johnson"
+    },
+    {
+      "array_adapter": "scifort_graph_path_from_predecessors",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "path_from_predecessors",
+      "python": "graph_paths.path_from_predecessors"
+    },
+    {
+      "array_adapter": "scifort_graph_reconstruct_path",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "reconstruct_path",
+      "python": "graph_paths.reconstruct_path"
+    },
+    {
+      "array_adapter": "scifort_graph_shortest_path",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "shortest_path",
+      "python": "graph_paths.shortest_path"
+    },
+    {
+      "array_adapter": "scifort_graph_yen",
+      "module": "scifort_graph_paths_bridge",
+      "procedure": "yen",
+      "python": "graph_paths.yen"
     },
     {
       "bulk": "scifort_gumbel_l_cdf_vec_f64",

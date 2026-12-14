@@ -261,6 +261,9 @@ class Sparse:
         if 'sparse_storage_fields' in groups:
             from .sparse_storage import BooleanMasks
             self.boolean=BooleanMasks(self)
+        if 'graph_core' in groups:
+            from .sparse_graph import Graphs
+            self.graph=Graphs(groups)
     def _value(self,label,handle):
         if label in ('bool_mask','bool_count','dok','lil','laplacian'):
             from .sparse_storage import SparseMask,SparseCounts,EditableSparseMatrix,GridLaplacian

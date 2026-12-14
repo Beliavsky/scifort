@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_csgraph.f90",
+  "native_module": "scifort_sparse_csgraph",
+  "module": "scifort_graph_paths_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "bellman_ford",
+      "target": "bellman_ford",
+      "description": "Apply native bellman_ford with caller-owned graph storage.",
+      "shapes": {
+        "distances": [
+          "n_distances1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Finite-weight CSR graph; negative edges allowed.",
+        "source": "One-based starting vertex.",
+        "distances": "shortest distances, infinity when unreachable",
+        "used_distances1": "required native output extent",
+        "predecessors": "parents; zero for source or unreachable vertices",
+        "used_predecessors1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false follows arcs in both directions."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "distances": {
+          "sizes": [
+            "used_distances1"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "dijkstra",
+      "target": "dijkstra",
+      "description": "Apply native dijkstra with caller-owned graph storage.",
+      "shapes": {
+        "distances": [
+          "n_distances1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Nonnegative-weight CSR graph.",
+        "source": "One-based source vertex.",
+        "distances": "shortest distances, infinity when unreachable",
+        "used_distances1": "required native output extent",
+        "predecessors": "parents; zero for source or unreachable vertices",
+        "used_predecessors1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false uses arcs both directions.",
+        "limit": "Maximum path length, default infinity."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "distances": {
+          "sizes": [
+            "used_distances1"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "floyd_warshall",
+      "target": "floyd_warshall",
+      "description": "Apply native floyd_warshall with caller-owned graph storage.",
+      "shapes": {
+        "distances": [
+          "n_distances1",
+          "n_distances2"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid one-based CSR graph.",
+        "distances": "all-pairs distances",
+        "used_distances1": "required native output extent",
+        "used_distances2": "required native output extent",
+        "predecessors": "one-based parents, with zero for absent links",
+        "used_predecessors1": "required native output extent",
+        "used_predecessors2": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false allows both arc directions.",
+        "unweighted": "Default false; true gives every arc unit cost."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "distances": {
+          "sizes": [
+            "used_distances1",
+            "used_distances2"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1",
+            "used_predecessors2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "johnson",
+      "target": "johnson",
+      "description": "Apply native johnson with caller-owned graph storage.",
+      "shapes": {
+        "distances": [
+          "n_distances1",
+          "n_distances2"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid one-based CSR graph.",
+        "distances": "selected-source path costs",
+        "used_distances1": "required native output extent",
+        "used_distances2": "required native output extent",
+        "predecessors": "parents; zero denotes a root or absent path",
+        "used_predecessors1": "required native output extent",
+        "used_predecessors2": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false uses arcs in either direction.",
+        "unweighted": "Default false; true makes each arc unit weight.",
+        "indices": "ordered one-based sources in 1:n; repeats and empty selections are permitted"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "distances": {
+          "sizes": [
+            "used_distances1",
+            "used_distances2"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1",
+            "used_predecessors2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "path_from_predecessors",
+      "target": "path_from_predecessors",
+      "description": "Apply native path_from_predecessors with caller-owned graph storage.",
+      "shapes": {
+        "predecessors": [
+          "n_predecessors1"
+        ],
+        "path": [
+          "n_path1"
+        ]
+      },
+      "argument_docs": {
+        "source": "One-based source vertex.",
+        "target": "One-based target vertex.",
+        "predecessors": "one-based parent vector; zero denotes absence",
+        "path": "source-to-target vertices or empty if unreachable",
+        "used_path1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9"
+      },
+      "output_capacity": {
+        "path": {
+          "sizes": [
+            "used_path1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "reconstruct_path",
+      "target": "reconstruct_path",
+      "description": "Apply native reconstruct_path with caller-owned graph storage.",
+      "shapes": {
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid original weighted CSR graph.",
+        "predecessors": "parents; zero marks a root",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false allows reverse arcs.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_csgraph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "shortest_path",
+      "target": "shortest_path",
+      "description": "Apply native shortest_path with caller-owned graph storage.",
+      "shapes": {
+        "distances": [
+          "n_distances1",
+          "n_distances2"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ],
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid one-based CSR graph.",
+        "distances": "selected-source path costs",
+        "used_distances1": "required native output extent",
+        "used_distances2": "required native output extent",
+        "predecessors": "parents; zero denotes a root or absent path",
+        "used_predecessors1": "required native output extent",
+        "used_predecessors2": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "method": "'auto', 'FW', 'D', 'BF', 'J'.",
+        "directed": "Default true; false allows reverse arcs.",
+        "unweighted": "Default false; each arc costs one if true.",
+        "indices": "ordered one-based sources in 1:n; repeats and empty selections are permitted"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "distances": {
+          "sizes": [
+            "used_distances1",
+            "used_distances2"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1",
+            "used_predecessors2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "yen",
+      "target": "yen",
+      "description": "Apply native yen with caller-owned graph storage.",
+      "shapes": {
+        "distances": [
+          "n_distances1"
+        ],
+        "predecessors": [
+          "n_predecessors1",
+          "n_predecessors2"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Finite, one-based CSR graph.",
+        "source": "One-based starting vertex.",
+        "sink": "One-based ending vertex.",
+        "k": "Maximum number of simple paths; may be zero.",
+        "distances": "nondecreasing simple-path costs",
+        "used_distances1": "required native output extent",
+        "predecessors": "per-path parents; zero for source or off-path vertices",
+        "used_predecessors1": "required native output extent",
+        "used_predecessors2": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false follows either arc orientation.",
+        "unweighted": "Default false; true assigns every edge unit cost."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "distances": {
+          "sizes": [
+            "used_distances1"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1",
+            "used_predecessors2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/graph_paths_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/graph_ownership.json"
+}

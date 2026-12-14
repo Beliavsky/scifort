@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_csgraph.f90",
+  "native_module": "scifort_sparse_csgraph",
+  "module": "scifort_graph_bipartite_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "bipartite_from_csgraph",
+      "target": "bipartite_from_csgraph",
+      "description": "Apply native bipartite_from_csgraph with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "square": "Square CSR graph; stored zeros remain edges.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "square": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bipartite",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_bipartite_graph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "bipartite_from_dense",
+      "target": "bipartite_from_dense",
+      "description": "Apply native bipartite_from_dense with caller-owned graph storage.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ]
+      },
+      "argument_docs": {
+        "a": "finite rectangular values; zero denotes an absent edge",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bipartite",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_bipartite_graph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "bipartite_from_edges",
+      "target": "bipartite_from_edges",
+      "description": "Apply native bipartite_from_edges with caller-owned graph storage.",
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ]
+      },
+      "argument_docs": {
+        "n_rows": "Number of left vertices; >= 0.",
+        "n_cols": "Number of right vertices; >= 0.",
+        "rows": "one-based left endpoints in 1:r",
+        "columns": "paired right endpoints in 1:c",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bipartite",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_bipartite_graph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "maximum_bipartite_matching",
+      "target": "maximum_bipartite_matching",
+      "description": "Apply native maximum_bipartite_matching with caller-owned graph storage.",
+      "shapes": {
+        "matching": [
+          "n_matching1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Bipartite CSR pattern, rows vs columns.",
+        "matching": "one-based partners, zero for unmatched vertices",
+        "used_matching1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "perm_type": "'row' (default) or 'column'."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "bipartite",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "matching": {
+          "sizes": [
+            "used_matching1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "min_weight_full_bipartite_matching",
+      "target": "min_weight_full_bipartite_matching",
+      "description": "Apply native min_weight_full_bipartite_matching with caller-owned graph storage.",
+      "shapes": {
+        "row_ind": [
+          "n_row_ind1"
+        ],
+        "col_ind": [
+          "n_col_ind1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Finite weighted rectangular CSR.",
+        "row_ind": "ascending one-based matched rows",
+        "used_row_ind1": "required native output extent",
+        "col_ind": "paired one-based matched columns",
+        "used_col_ind1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "maximize": "Maximize total weight; default false.",
+        "total_weight": "Sum of selected original costs; 0 on failure."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "weighted",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "row_ind": {
+          "sizes": [
+            "used_row_ind1"
+          ],
+          "allow_unallocated": false
+        },
+        "col_ind": {
+          "sizes": [
+            "used_col_ind1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "minimum_weight_full_bipartite_matching",
+      "target": "minimum_weight_full_bipartite_matching",
+      "description": "Apply native minimum_weight_full_bipartite_matching with caller-owned graph storage.",
+      "shapes": {
+        "row_ind": [
+          "n_row_ind1"
+        ],
+        "col_ind": [
+          "n_col_ind1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Finite weighted rectangular CSR.",
+        "row_ind": "ascending one-based matched rows",
+        "used_row_ind1": "required native output extent",
+        "col_ind": "paired one-based matched columns",
+        "used_col_ind1": "required native output extent",
+        "total_weight": "Sum of original selected edge costs.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "maximize": "If true, find maximum-weight full matching."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "weighted",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "row_ind": {
+          "sizes": [
+            "used_row_ind1"
+          ],
+          "allow_unallocated": false
+        },
+        "col_ind": {
+          "sizes": [
+            "used_col_ind1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "structural_rank",
+      "target": "structural_rank",
+      "description": "Apply native structural_rank with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Rectangular structural CSR pattern.",
+        "rank": "Maximum transversal cardinality.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "bipartite",
+          "access": "read"
+        }
+      }
+    },
+    {
+      "name": "valid_bipartite_graph",
+      "target": "valid_bipartite_graph",
+      "description": "Apply native valid_bipartite_graph with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Rectangular one-based CSR pattern.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "bipartite",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "valid_weighted_bipartite_graph",
+      "target": "valid_weighted_bipartite_graph",
+      "description": "Apply native valid_weighted_bipartite_graph with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Weighted rectangular CSR graph.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "weighted",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "weighted_bipartite_from_csgraph",
+      "target": "weighted_bipartite_from_csgraph",
+      "description": "Apply native weighted_bipartite_from_csgraph with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "square": "Valid CSR graph, including explicit zero arcs.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "square": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "weighted",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_weighted_bipartite_graph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "weighted_bipartite_from_dense",
+      "target": "weighted_bipartite_from_dense",
+      "description": "Apply native weighted_bipartite_from_dense with caller-owned graph storage.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ]
+      },
+      "argument_docs": {
+        "a": "finite rectangular values; zero denotes an absent edge",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "weighted",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_weighted_bipartite_graph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "weighted_bipartite_from_edges",
+      "target": "weighted_bipartite_from_edges",
+      "description": "Apply native weighted_bipartite_from_edges with caller-owned graph storage.",
+      "shapes": {
+        "rows": [
+          "n_rows1"
+        ],
+        "columns": [
+          "n_columns1"
+        ],
+        "weights": [
+          "n_weights1"
+        ]
+      },
+      "argument_docs": {
+        "n_rows": "Number of left vertices (>= 0).",
+        "n_cols": "Number of right vertices (>= 0).",
+        "rows": "one-based left endpoints in 1:r",
+        "columns": "paired right endpoints in 1:c",
+        "weights": "costs for the paired edges",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "weighted",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_weighted_bipartite_graph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/graph_bipartite_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/graph_ownership.json"
+}

@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_csgraph.f90",
+  "native_module": "scifort_sparse_csgraph",
+  "module": "scifort_graph_core_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "breadth_first_order",
+      "target": "breadth_first_order",
+      "description": "Apply native breadth_first_order with caller-owned graph storage.",
+      "shapes": {
+        "order": [
+          "n_order1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid graph in one-based CSR format.",
+        "start": "One-based start node.",
+        "order": "visited vertices in discovery order",
+        "used_order1": "required native output extent",
+        "predecessors": "one-based parents; zero denotes a root or unvisited vertex",
+        "used_predecessors1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false follows reverse arcs too."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "order": {
+          "sizes": [
+            "used_order1"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "breadth_first_tree",
+      "target": "breadth_first_tree",
+      "description": "Apply native breadth_first_tree with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Valid one-based CSR graph.",
+        "start": "One-based root.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_csgraph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "connected_components",
+      "target": "connected_components",
+      "description": "Apply native connected_components with caller-owned graph storage.",
+      "shapes": {
+        "labels": [
+          "n_labels1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid directed or undirected CSR graph.",
+        "n_components": "Number of weak/strong components.",
+        "labels": "one-based component IDs",
+        "used_labels1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true.",
+        "connection": "'weak' (default) or 'strong'."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "labels": {
+          "sizes": [
+            "used_labels1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "csgraph_from_dense",
+      "target": "csgraph_from_dense",
+      "description": "Apply native csgraph_from_dense with caller-owned graph storage.",
+      "shapes": {
+        "a": [
+          "n_a1",
+          "n_a2"
+        ]
+      },
+      "argument_docs": {
+        "a": "finite adjacency; zero entries are absent arcs",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_csgraph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "csgraph_from_edges",
+      "target": "csgraph_from_edges",
+      "description": "Apply native csgraph_from_edges with caller-owned graph storage.",
+      "shapes": {
+        "source": [
+          "n_source1"
+        ],
+        "target": [
+          "n_target1"
+        ],
+        "weight": [
+          "n_weight1"
+        ]
+      },
+      "argument_docs": {
+        "n": "Number of vertices; 0 <= n < huge(n) leaves room for n+1 offsets.",
+        "source": "one-based source vertices in 1:n",
+        "target": "paired destination vertices in 1:n",
+        "weight": "finite weights, including explicit zeros",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_csgraph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "csgraph_to_dense",
+      "target": "csgraph_to_dense",
+      "description": "Apply native csgraph_to_dense with caller-owned graph storage.",
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid compressed-sparse-row graph.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out",
+      "result_capacity": {
+        "sizes": [
+          "used_values_out1",
+          "used_values_out2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "depth_first_order",
+      "target": "depth_first_order",
+      "description": "Apply native depth_first_order with caller-owned graph storage.",
+      "shapes": {
+        "order": [
+          "n_order1"
+        ],
+        "predecessors": [
+          "n_predecessors1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid one-based CSR graph.",
+        "start": "One-based initial vertex.",
+        "order": "visited vertices in discovery order",
+        "used_order1": "required native output extent",
+        "predecessors": "one-based parents; zero denotes a root or unvisited vertex",
+        "used_predecessors1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true; false follows incoming arcs too."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "order": {
+          "sizes": [
+            "used_order1"
+          ],
+          "allow_unallocated": false
+        },
+        "predecessors": {
+          "sizes": [
+            "used_predecessors1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "depth_first_tree",
+      "target": "depth_first_tree",
+      "description": "Apply native depth_first_tree with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Valid one-based CSR graph.",
+        "start": "One-based root.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "directed": "Default true.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_csgraph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "laplacian",
+      "target": "laplacian",
+      "description": "Apply native laplacian with caller-owned graph storage.",
+      "shapes": {
+        "lap": [
+          "n_lap1",
+          "n_lap2"
+        ],
+        "diagonal": [
+          "n_diagonal1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Finite CSR edge weights.",
+        "lap": "dense graph Laplacian",
+        "used_lap1": "required native output extent",
+        "used_lap2": "required native output extent",
+        "diagonal": "degrees or normalization scales",
+        "used_diagonal1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "normed": "Default false; symmetric normalization if true.",
+        "use_out_degree": "Default false uses incoming degrees.",
+        "symmetrized": "Default false; true adds A and transpose(A)."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "lap": {
+          "sizes": [
+            "used_lap1",
+            "used_lap2"
+          ],
+          "allow_unallocated": false
+        },
+        "diagonal": {
+          "sizes": [
+            "used_diagonal1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "laplacian_sparse",
+      "target": "laplacian_sparse",
+      "description": "Apply native laplacian_sparse with caller-owned graph storage.",
+      "shapes": {
+        "diagonal": [
+          "n_diagonal1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid one-based weighted square CSR graph.",
+        "lap": "distinct live destination; preserved on failure",
+        "diagonal": "degrees or normalization scales",
+        "used_diagonal1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "normed": "If true, normalize by degree square roots.",
+        "use_out_degree": "If true, sum row degrees (default columns).",
+        "symmetrized": "If true, use A + transpose(A)."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        },
+        "lap": {
+          "type": "csr",
+          "access": "output",
+          "completion": {
+            "function": {
+              "source": "src/sparse_csgraph.f90",
+              "module": "scifort_sparse_csgraph",
+              "procedure": "valid_csgraph"
+            },
+            "success": true,
+            "failure_status": 1
+          }
+        }
+      },
+      "output_capacity": {
+        "diagonal": {
+          "sizes": [
+            "used_diagonal1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "maximum_flow",
+      "target": "maximum_flow",
+      "description": "Apply native maximum_flow with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Directed CSR with nonnegative integral capacities.",
+        "source": "One-based source, distinct from sink.",
+        "sink": "One-based sink.",
+        "flow_value": "Maximum integral source-to-sink flow.",
+        "flow": "distinct live destination; preserved on failure",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        },
+        "flow": {
+          "type": "csr",
+          "access": "output",
+          "completion": {
+            "function": {
+              "source": "src/sparse_csgraph.f90",
+              "module": "scifort_sparse_csgraph",
+              "procedure": "valid_csgraph"
+            },
+            "success": true,
+            "failure_status": 1
+          }
+        }
+      },
+      "integer_kinds": {
+        "flow_value": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    {
+      "name": "minimum_spanning_tree",
+      "target": "minimum_spanning_tree",
+      "description": "Apply native minimum_spanning_tree with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "Finite-weight directed or undirected graph.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse_csgraph.f90",
+            "module": "scifort_sparse_csgraph",
+            "procedure": "valid_csgraph"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "reverse_cuthill_mckee",
+      "target": "reverse_cuthill_mckee",
+      "description": "Apply native reverse_cuthill_mckee with caller-owned graph storage.",
+      "shapes": {
+        "permutation": [
+          "n_permutation1"
+        ]
+      },
+      "argument_docs": {
+        "graph": "Valid square CSR; only structural entries count.",
+        "permutation": "one-based new-to-old vertex order",
+        "used_permutation1": "required native output extent",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "symmetric_mode": "True: input already structurally symmetric."
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "permutation": {
+          "sizes": [
+            "used_permutation1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "valid_csgraph",
+      "target": "valid_csgraph",
+      "description": "Apply native valid_csgraph with caller-owned graph storage.",
+      "shapes": {},
+      "argument_docs": {
+        "graph": "CSR with one-based indices and offsets.",
+        "status": "zero success; native errors 1/2/3; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "graph": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    }
+  ],
+  "output": "src/c_api/generated/graph_core_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/graph_ownership.json"
+}

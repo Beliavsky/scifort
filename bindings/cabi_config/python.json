@@ -39919,6 +39919,152 @@
       },
       "dimension_defaults": {},
       "input_names": {}
+    },
+    "graph_ownership": {
+      "manifests": [
+        "bindings/cabi_config/graph_ownership.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {}
+    },
+    "graph_core": {
+      "manifests": [
+        "bindings/cabi_config/graph_core.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "breadth_first_order": {
+          "n_order1": 0,
+          "n_predecessors1": 0
+        },
+        "connected_components": {
+          "n_labels1": 0
+        },
+        "csgraph_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "depth_first_order": {
+          "n_order1": 0,
+          "n_predecessors1": 0
+        },
+        "laplacian": {
+          "n_lap1": 0,
+          "n_lap2": 0,
+          "n_diagonal1": 0
+        },
+        "laplacian_sparse": {
+          "n_diagonal1": 0
+        },
+        "reverse_cuthill_mckee": {
+          "n_permutation1": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "graph_paths": {
+      "manifests": [
+        "bindings/cabi_config/graph_paths.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "bellman_ford": {
+          "n_distances1": 0,
+          "n_predecessors1": 0
+        },
+        "dijkstra": {
+          "n_distances1": 0,
+          "n_predecessors1": 0
+        },
+        "floyd_warshall": {
+          "n_distances1": 0,
+          "n_distances2": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "johnson": {
+          "n_distances1": 0,
+          "n_distances2": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "path_from_predecessors": {
+          "n_path1": 0
+        },
+        "shortest_path": {
+          "n_distances1": 0,
+          "n_distances2": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        },
+        "yen": {
+          "n_distances1": 0,
+          "n_predecessors1": 0,
+          "n_predecessors2": 0
+        }
+      },
+      "dimension_defaults": {
+        "johnson": {
+          "n_indices1": 0
+        },
+        "shortest_path": {
+          "n_indices1": 0
+        }
+      }
+    },
+    "graph_bipartite": {
+      "manifests": [
+        "bindings/cabi_config/graph_bipartite.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "maximum_bipartite_matching": {
+          "n_matching1": 0
+        },
+        "min_weight_full_bipartite_matching": {
+          "n_row_ind1": 0,
+          "n_col_ind1": 0
+        },
+        "minimum_weight_full_bipartite_matching": {
+          "n_row_ind1": 0,
+          "n_col_ind1": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "graph_fields": {
+      "manifests": [
+        "bindings/cabi_config/graph_fields.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "csr_indptr": {
+          "n_values1": 0
+        },
+        "csr_indices": {
+          "n_values1": 0
+        },
+        "csr_data": {
+          "n_values1": 0
+        },
+        "bipartite_indptr": {
+          "n_values1": 0
+        },
+        "bipartite_indices": {
+          "n_values1": 0
+        },
+        "weighted_indptr": {
+          "n_values1": 0
+        },
+        "weighted_indices": {
+          "n_values1": 0
+        },
+        "weighted_data": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {}
     }
   },
   "reduction_facades": {

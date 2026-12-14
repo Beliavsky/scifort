@@ -16363,6 +16363,22 @@ inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
 
+## Sparse graph foreign interfaces (2026-12-14)
+
+The graph ownership/core/path/bipartite/field configurations, generated
+Fortran/C/Python adapters, Python conveniences and foreign-interface tests are
+original MIT integration code. They call the existing independent algorithms
+in `src/sparse_csgraph.f90`; numerical statements remain unchanged except for
+the separately recorded square-graph offset guards. Native numerical provenance
+and notices remain intact. No SciPy implementation is imported into the wrappers.
+
+Installed SciPy/NumPy operations and six existing native programs provide
+reference checks. A small explicit simple-path set and independent integral
+flow/conservation certificates check results without relying on tie-specific
+upstream permutations or floating-point flow totals. The odd int64 flow total
+`2**54-3` is transported directly. See `docs/sparse_graph_c_api.md` for
+ownership, shape, indexing, capacity and compatibility contracts.
+
 ## Graph procedure documentation and re-entry (2026-12-14)
 
 Original MIT maintenance adds purpose and constrained-array comments to the
