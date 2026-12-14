@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5277,
+    "array_adapters": 5381,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6701,
-    "python": 6469,
+    "exports": 6817,
+    "python": 6573,
     "scalar": 1192
   },
   "procedures": [
@@ -39145,6 +39145,30 @@
       "python": "sparse_complex.valid_csr_complex"
     },
     {
+      "array_adapter": "scifort_sparse_constructors_csr_diags_array",
+      "module": "scifort_sparse_constructors_bridge",
+      "procedure": "csr_diags_array",
+      "python": "sparse_constructors.csr_diags_array"
+    },
+    {
+      "array_adapter": "scifort_sparse_constructors_csr_rand",
+      "module": "scifort_sparse_constructors_bridge",
+      "procedure": "csr_rand",
+      "python": "sparse_constructors.csr_rand"
+    },
+    {
+      "array_adapter": "scifort_sparse_constructors_csr_random",
+      "module": "scifort_sparse_constructors_bridge",
+      "procedure": "csr_random",
+      "python": "sparse_constructors.csr_random"
+    },
+    {
+      "array_adapter": "scifort_sparse_constructors_csr_random_array",
+      "module": "scifort_sparse_constructors_bridge",
+      "procedure": "csr_random_array",
+      "python": "sparse_constructors.csr_random_array"
+    },
+    {
       "array_adapter": "scifort_sparse_coo_coo_eliminate_zeros",
       "module": "scifort_sparse_coo_bridge",
       "procedure": "coo_eliminate_zeros",
@@ -39317,6 +39341,156 @@
       "module": "scifort_sparse_coo_fields_bridge",
       "procedure": "coo_row",
       "python": "sparse_coo_fields.coo_row"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_and",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_and",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_and"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_compare_scalar",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_compare_scalar",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_compare_scalar"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_count_true",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_count_true",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_count_true"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_difference",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_difference",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_difference"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_filter",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_filter",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_filter"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_from_coo",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_from_coo",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_from_coo"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_from_points",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_from_points",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_from_points"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_get",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_get",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_get"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_not",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_not",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_not"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_or",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_or",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_or"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_to_coo",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_to_coo",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_to_coo"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_xor",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "coo_nd_bool_xor",
+      "python": "sparse_coo_nd_bool.coo_nd_bool_xor"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_valid_coo_nd_bool_mask",
+      "module": "scifort_sparse_coo_nd_bool_bridge",
+      "procedure": "valid_coo_nd_bool_mask",
+      "python": "sparse_coo_nd_bool.valid_coo_nd_bool_mask"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_all",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_all",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_all"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_all_axis",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_all_axis",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_all_axis"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_and_broadcast",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_and_broadcast",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_and_broadcast"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_any",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_any",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_any"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_any_axis",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_any_axis",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_any_axis"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_broadcast_to",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_broadcast_to",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_broadcast_to"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_count_axis",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_count_axis",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_count_axis"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_count_get",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_count_get",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_count_get"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_difference_broadcast",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_difference_broadcast",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_difference_broadcast"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_or_broadcast",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_or_broadcast",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_or_broadcast"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_coo_nd_bool_xor_broadcast",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "coo_nd_bool_xor_broadcast",
+      "python": "sparse_coo_nd_bool_reduce.coo_nd_bool_xor_broadcast"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_valid_coo_nd_bool_count_array",
+      "module": "scifort_sparse_coo_nd_bool_reduce_bridge",
+      "procedure": "valid_coo_nd_bool_count_array",
+      "python": "sparse_coo_nd_bool_reduce.valid_coo_nd_bool_count_array"
     },
     {
       "array_adapter": "scifort_sparse_coo_nd_coo_nd_eliminate_zeros",
@@ -40027,6 +40201,246 @@
       "python": "sparse_core.valid_dia"
     },
     {
+      "array_adapter": "scifort_sparse_dok_lil_dok_add",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_add",
+      "python": "sparse_dok_lil.dok_add"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_clear",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_clear",
+      "python": "sparse_dok_lil.dok_clear"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_delete",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_delete",
+      "python": "sparse_dok_lil.dok_delete"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_eliminate_zeros",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_eliminate_zeros",
+      "python": "sparse_dok_lil.dok_eliminate_zeros"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_empty",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_empty",
+      "python": "sparse_dok_lil.dok_empty"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_from_coo",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_from_coo",
+      "python": "sparse_dok_lil.dok_from_coo"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_from_csc",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_from_csc",
+      "python": "sparse_dok_lil.dok_from_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_from_csr",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_from_csr",
+      "python": "sparse_dok_lil.dok_from_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_from_dense",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_from_dense",
+      "python": "sparse_dok_lil.dok_from_dense"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_from_lil",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_from_lil",
+      "python": "sparse_dok_lil.dok_from_lil"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_get",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_get",
+      "python": "sparse_dok_lil.dok_get"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_matvec",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_matvec",
+      "python": "sparse_dok_lil.dok_matvec"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_nnz",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_nnz",
+      "python": "sparse_dok_lil.dok_nnz"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_set",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_set",
+      "python": "sparse_dok_lil.dok_set"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_to_coo",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_to_coo",
+      "python": "sparse_dok_lil.dok_to_coo"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_to_csc",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_to_csc",
+      "python": "sparse_dok_lil.dok_to_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_to_csr",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_to_csr",
+      "python": "sparse_dok_lil.dok_to_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_to_dense",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_to_dense",
+      "python": "sparse_dok_lil.dok_to_dense"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_dok_transpose",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "dok_transpose",
+      "python": "sparse_dok_lil.dok_transpose"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_add",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_add",
+      "python": "sparse_dok_lil.lil_add"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_clear",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_clear",
+      "python": "sparse_dok_lil.lil_clear"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_delete",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_delete",
+      "python": "sparse_dok_lil.lil_delete"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_eliminate_zeros",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_eliminate_zeros",
+      "python": "sparse_dok_lil.lil_eliminate_zeros"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_empty",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_empty",
+      "python": "sparse_dok_lil.lil_empty"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_from_coo",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_from_coo",
+      "python": "sparse_dok_lil.lil_from_coo"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_from_csc",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_from_csc",
+      "python": "sparse_dok_lil.lil_from_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_from_csr",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_from_csr",
+      "python": "sparse_dok_lil.lil_from_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_from_dense",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_from_dense",
+      "python": "sparse_dok_lil.lil_from_dense"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_from_dok",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_from_dok",
+      "python": "sparse_dok_lil.lil_from_dok"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_get",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_get",
+      "python": "sparse_dok_lil.lil_get"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_matvec",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_matvec",
+      "python": "sparse_dok_lil.lil_matvec"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_nnz",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_nnz",
+      "python": "sparse_dok_lil.lil_nnz"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_set",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_set",
+      "python": "sparse_dok_lil.lil_set"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_to_coo",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_to_coo",
+      "python": "sparse_dok_lil.lil_to_coo"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_to_csc",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_to_csc",
+      "python": "sparse_dok_lil.lil_to_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_to_csr",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_to_csr",
+      "python": "sparse_dok_lil.lil_to_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_to_dense",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_to_dense",
+      "python": "sparse_dok_lil.lil_to_dense"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_lil_transpose",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "lil_transpose",
+      "python": "sparse_dok_lil.lil_transpose"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_valid_dok",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "valid_dok",
+      "python": "sparse_dok_lil.valid_dok"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_lil_valid_lil",
+      "module": "scifort_sparse_dok_lil_bridge",
+      "procedure": "valid_lil",
+      "python": "sparse_dok_lil.valid_lil"
+    },
+    {
       "array_adapter": "scifort_sparse_fields_bsr_block_cols",
       "module": "scifort_sparse_fields_bridge",
       "procedure": "bsr_block_cols",
@@ -40273,6 +40687,78 @@
       "python": "sparse_fields.dia_offsets"
     },
     {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd",
+      "python": "sparse_laplacian_nd.laplacian_nd"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd_eigenvalues",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd_eigenvalues",
+      "python": "sparse_laplacian_nd.laplacian_nd_eigenvalues"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd_eigenvectors",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd_eigenvectors",
+      "python": "sparse_laplacian_nd.laplacian_nd_eigenvectors"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd_matmat",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd_matmat",
+      "python": "sparse_laplacian_nd.laplacian_nd_matmat"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd_matvec",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd_matvec",
+      "python": "sparse_laplacian_nd.laplacian_nd_matvec"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd_shape",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd_shape",
+      "python": "sparse_laplacian_nd.laplacian_nd_shape"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_laplacian_nd_tocsr",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "laplacian_nd_tocsr",
+      "python": "sparse_laplacian_nd.laplacian_nd_tocsr"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_nd_valid_laplacian_nd",
+      "module": "scifort_sparse_laplacian_nd_bridge",
+      "procedure": "valid_laplacian_nd",
+      "python": "sparse_laplacian_nd.valid_laplacian_nd"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_count_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "bool_count_create",
+      "python": "sparse_ownership.bool_count_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_count_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "bool_count_destroy",
+      "python": "sparse_ownership.bool_count_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_mask_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "bool_mask_create",
+      "python": "sparse_ownership.bool_mask_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_bool_mask_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "bool_mask_destroy",
+      "python": "sparse_ownership.bool_mask_destroy"
+    },
+    {
       "array_adapter": "scifort_sparse_bsr_create",
       "module": "scifort_sparse_ownership",
       "procedure": "bsr_create",
@@ -40393,6 +40879,44 @@
       "python": "sparse_ownership.dia_destroy"
     },
     {
+      "array_adapter": "scifort_sparse_diagonal_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "diagonal_create",
+      "python": "sparse_ownership.diagonal_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_diagonal_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "diagonal_destroy",
+      "python": "sparse_ownership.diagonal_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "dok_create",
+      "python": "sparse_ownership.dok_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_dok_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "dok_destroy",
+      "python": "sparse_ownership.dok_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_bool_count",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_bool_mask",
+      "scalar_generated": false
+    },
+    {
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
@@ -40466,6 +40990,48 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_diagonal",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_dok",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_laplacian",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_lil",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_bool_count",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_bool_mask",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_bsr",
       "scalar_generated": false
     },
@@ -40531,6 +41097,148 @@
       "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_dia",
       "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_diagonal",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_dok",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_laplacian",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_lil",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "laplacian_create",
+      "python": "sparse_ownership.laplacian_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_laplacian_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "laplacian_destroy",
+      "python": "sparse_ownership.laplacian_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_lil_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "lil_create",
+      "python": "sparse_ownership.lil_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_lil_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "lil_destroy",
+      "python": "sparse_ownership.lil_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_count_coords",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_count_coords",
+      "python": "sparse_storage_fields.bool_count_coords"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_count_default_count",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_count_default_count",
+      "python": "sparse_storage_fields.bool_count_default_count"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_count_from_fields",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_count_from_fields",
+      "python": "sparse_storage_fields.bool_count_from_fields"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_count_shape",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_count_shape",
+      "python": "sparse_storage_fields.bool_count_shape"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_count_values",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_count_values",
+      "python": "sparse_storage_fields.bool_count_values"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_mask_coords",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_mask_coords",
+      "python": "sparse_storage_fields.bool_mask_coords"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_mask_default_value",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_mask_default_value",
+      "python": "sparse_storage_fields.bool_mask_default_value"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_mask_from_fields",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_mask_from_fields",
+      "python": "sparse_storage_fields.bool_mask_from_fields"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_bool_mask_shape",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "bool_mask_shape",
+      "python": "sparse_storage_fields.bool_mask_shape"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_diagonal_from_fields",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "diagonal_from_fields",
+      "python": "sparse_storage_fields.diagonal_from_fields"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_diagonal_values",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "diagonal_values",
+      "python": "sparse_storage_fields.diagonal_values"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_dok_n_cols",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "dok_n_cols",
+      "python": "sparse_storage_fields.dok_n_cols"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_dok_n_rows",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "dok_n_rows",
+      "python": "sparse_storage_fields.dok_n_rows"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_lil_n_cols",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "lil_n_cols",
+      "python": "sparse_storage_fields.lil_n_cols"
+    },
+    {
+      "array_adapter": "scifort_sparse_storage_fields_lil_n_rows",
+      "module": "scifort_sparse_storage_fields_bridge",
+      "procedure": "lil_n_rows",
+      "python": "sparse_storage_fields.lil_n_rows"
     },
     {
       "array_adapter": "scifort_spatial_distance_cdist",

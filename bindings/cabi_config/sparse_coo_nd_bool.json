@@ -1,0 +1,563 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_coo_nd_bool_bridge.f90",
+  "module": "scifort_sparse_coo_nd_bool_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_coo_nd_bool",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COO_ND_BOOL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid_coo_nd_bool_mask": {
+      "symbol": "scifort_sparse_bool_valid_coo_nd_bool_mask",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_coo_nd_bool_mask with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "mask": "Candidate sparse Boolean mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "mask": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "coo_nd_bool_from_points": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_from_points",
+      "dimensions": [
+        {
+          "name": "n_dims1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points1",
+          "minimum": 0
+        },
+        {
+          "name": "n_points2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_from_points with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dims": "Nonnegative shape extents.",
+        "points": "One-based (ndim,npoints) exceptions; duplicates allowed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "default_value": "Uniform background; default false.",
+        "max_exceptions": "Maximum unique exceptions; default 1e6.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_default_value": "zero absent; one present",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "logical_inputs": {
+        "default_value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "default_value": "has_default_value",
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_from_coo": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_from_coo",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_from_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Real COO mask; duplicates are summed first.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "complement": "True returns logical NOT of numerical nonzero mask.",
+        "max_exceptions": "Maximum stored exception coordinates.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_complement": "zero absent; one present",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "logical_inputs": {
+        "complement": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "complement": "has_complement",
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_to_coo": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_to_coo",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_to_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "mask": "Boolean mask to materialize.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum stored COO entries; default 1e6.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_nnz": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "mask": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_nnz": "has_max_nnz"
+      }
+    },
+    "coo_nd_bool_not": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_not",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_not with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "mask": "Input Boolean mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "mask": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "coo_nd_bool_and": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_and",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_and with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "b": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_or": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_or",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_or with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "b": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_xor": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_xor",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_xor with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "b": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_difference": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_difference",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_difference with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "b": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_get": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_get",
+      "dimensions": [
+        {
+          "name": "n_point1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "point": [
+          "n_point1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_get with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "mask": "Boolean mask.",
+        "point": "One-based coordinate tuple.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "mask": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "coo_nd_bool_count_true": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_count_true",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_count_true with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "mask": "Boolean mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "mask": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "values_out": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true
+    },
+    "coo_nd_bool_compare_scalar": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_compare_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_compare_scalar with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Real COO array, possibly with duplicates/zeros.",
+        "op": "One of >, >=, <, <=, ==, /=, abs>.",
+        "threshold": "Finite scalar threshold.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_exceptions": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        },
+        "destination": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "character_inputs": {
+        "op": {
+          ">": 0,
+          ">=": 1,
+          "<": 2,
+          "<=": 3,
+          "==": 4,
+          "/=": 5,
+          "abs>": 6
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      }
+    },
+    "coo_nd_bool_filter": {
+      "symbol": "scifort_sparse_bool_coo_nd_bool_filter",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_bool_filter with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Real COO source; duplicates and zeros preserved.",
+        "mask": "Boolean mask with matching shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum output stored entries; default 1e6.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_max_nnz": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        },
+        "mask": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        },
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "max_nnz": "has_max_nnz"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_dims1": "explicit buffer extent",
+    "n_points1": "explicit buffer extent",
+    "n_points2": "explicit buffer extent",
+    "n_point1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_coo_nd_bool_generated.f90",
+    "header": "include/scifort_generated_sparse_coo_nd_bool.h",
+    "coverage": "bindings/cabi_config/sparse_coo_nd_bool_coverage.json",
+    "shape_documentation": "docs/sparse_coo_nd_bool_shapes.md"
+  }
+}

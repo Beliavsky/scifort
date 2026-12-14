@@ -1,0 +1,433 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "grid_shape",
+        "has_boundary_conditions",
+        "boundary_conditions",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "boundary_conditions": {
+          "dirichlet": 1,
+          "neumann": 0,
+          "periodic": 2
+        }
+      },
+      "dimension_order": [
+        "n_grid_shape1"
+      ],
+      "dimensions": {
+        "n_grid_shape1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "boundary_conditions": "has_boundary_conditions"
+      },
+      "procedure": "laplacian_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_grid_shape1": {
+            "argument": "grid_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_grid_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "grid_shape": [
+          "n_grid_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "eigenvalues",
+        "status",
+        "has_m",
+        "m",
+        "used_eigenvalues1"
+      ],
+      "dimension_order": [
+        "n_eigenvalues1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "m": "has_m"
+      },
+      "procedure": "laplacian_nd_eigenvalues",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd_eigenvalues"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "eigenvectors",
+        "status",
+        "has_m",
+        "m",
+        "used_eigenvectors1",
+        "used_eigenvectors2"
+      ],
+      "dimension_order": [
+        "n_eigenvectors1",
+        "n_eigenvectors2"
+      ],
+      "dimensions": {
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "m": "has_m"
+      },
+      "procedure": "laplacian_nd_eigenvectors",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd_eigenvectors"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "x",
+        "y",
+        "status",
+        "used_y1",
+        "used_y2"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_x2",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_x2": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "laplacian_nd_matmat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_x2": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd_matmat"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "x",
+        "y",
+        "status",
+        "used_y1"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "laplacian_nd_matvec",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd_matvec"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "grid_shape",
+        "size_total",
+        "status",
+        "used_shape1"
+      ],
+      "dimension_order": [
+        "n_shape1"
+      ],
+      "dimensions": {
+        "n_shape1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "laplacian_nd_shape",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_shape1": {
+            "argument": "grid_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "grid_shape": [
+          "n_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd_shape"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_csr_destroy",
+          "type": "sparse_csr"
+        },
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "laplacian_nd_tocsr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_laplacian_nd_tocsr"
+      ]
+    },
+    {
+      "arguments": [
+        "op",
+        "values_out",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "op": {
+          "release_symbol": "scifort_sparse_laplacian_destroy",
+          "type": "sparse_laplacian"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid_laplacian_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_laplacian_nd_valid_laplacian_nd"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/generated/sparse_laplacian_nd_bridge.f90",
+  "source_sha256": "9798497809783912a02952f9381c84b8c9c3919ff31618ca0b879fe435ba78e0"
+}

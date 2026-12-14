@@ -46,7 +46,8 @@ class SparseMatrix:
 
     def _field(self,name):
         with self._handle._lock:
-            group='sparse_coo_fields' if self._label in ('coo','coo_nd') else 'sparse_fields'
+            group=('sparse_storage_fields' if self._label in ('bool_mask','bool_count','diagonal','dok','lil')
+                   else 'sparse_coo_fields' if self._label in ('coo','coo_nd') else 'sparse_fields')
             return _capacity(self._groups[group],self._label+'_'+name,self._handle)['values']
 
     @property
@@ -257,7 +258,15 @@ class Sparse:
         if 'sparse_coo_nd' in groups:
             from .sparse_coo import SparseArrays
             self.nd=SparseArrays(self)
+        if 'sparse_storage_fields' in groups:
+            from .sparse_storage import BooleanMasks
+            self.boolean=BooleanMasks(self)
     def _value(self,label,handle):
+        if label in ('bool_mask','bool_count','dok','lil','laplacian'):
+            from .sparse_storage import SparseMask,SparseCounts,EditableSparseMatrix,GridLaplacian
+            cls={'bool_mask':SparseMask,'bool_count':SparseCounts,'dok':EditableSparseMatrix,
+                 'lil':EditableSparseMatrix,'laplacian':GridLaplacian}[label]
+            return cls(self._groups,label,handle)
         if label.startswith('coo_nd') and 'sparse_coo_nd' in self._groups:
             from .sparse_coo import SparseND
             return SparseND(self._groups,label,handle)
@@ -271,7 +280,8 @@ class Sparse:
 
     def _from_native_fields(self,label,fields):
         h=_owner(self._groups,label)
-        group='sparse_coo_fields' if label in ('coo','coo_nd') else 'sparse_fields'
+        group=('sparse_storage_fields' if label in ('bool_mask','bool_count','diagonal')
+               else 'sparse_coo_fields' if label in ('coo','coo_nd') else 'sparse_fields')
         try:_checked(getattr(self._groups[group],label+'_from_fields')(**fields,destination=h))
         except BaseException:h.close();raise
         return self._value(label,h)
@@ -280,9 +290,10 @@ class Sparse:
         a=np.asarray(data,dtype=np.complex128 if np.iscomplexobj(data) else np.float64)
         if a.ndim!=2:raise ValueError('sparse matrices require rank-two dense input')
         label=format+('_complex' if np.iscomplexobj(a) else '')
-        if label not in _FIELDS or label=='coo_nd_complex':raise ValueError('unsupported native sparse format')
+        if label not in _FIELDS and label not in ('dok','lil') or label=='coo_nd_complex':raise ValueError('unsupported native sparse format')
         options=dict(block_rows=blocksize[0],block_cols=blocksize[1]) if label=='bsr' else {}
-        return self._owned(label+'_from_dense',label,a,**options)
+        return self._owned(label+'_from_dense',label,a,
+            group='sparse_dok_lil' if label in ('dok','lil') else None,**options)
 
     def from_coo(self,rows,columns,values,shape,*,format='csr'):
         values=np.asarray(values,dtype=np.complex128 if np.iscomplexobj(values) else np.float64)
@@ -324,3 +335,14 @@ class Sparse:
                                row_sizes=row_sizes,col_sizes=col_sizes)
     def kron(self,a,b):return a._binary('csr_kron',b)
     def kronsum(self,a,b):return a._binary('csr_kronsum',b)
+    def dok(self,shape):return self._owned('dok_empty','dok',*shape,group='sparse_dok_lil')
+    def lil(self,shape):return self._owned('lil_empty','lil',*shape,group='sparse_dok_lil')
+    def laplacian(self,grid_shape,*,boundary_conditions=None):
+        return self._owned('laplacian_nd','laplacian',grid_shape,
+            boundary_conditions=boundary_conditions,group='sparse_laplacian_nd')
+    def diags_array(self,diagonals,offsets,shape=None):
+        from .sparse_storage import diags_array
+        return diags_array(self,diagonals,offsets,shape)
+    def random(self,rows,columns,density,state,*,distribution=None,data_values=None):
+        return self._owned('csr_random','csr',group='sparse_constructors',state=state,
+            n_rows=rows,n_cols=columns,density=density,distribution=distribution,data_values=data_values)

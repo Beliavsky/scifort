@@ -12,8 +12,18 @@ module scifort_sparse_ownership
     use scifort_sparse_coo, only: fb_owned_type_coo => coo_matrix
     use scifort_sparse_coo_nd, only: fb_owned_type_coo_nd => coo_nd_array
     use scifort_sparse_coo_nd_index, only: fb_owned_type_coo_selector => coo_nd_selector
+    use scifort_sparse_coo_nd_bool, only: fb_owned_type_bool_mask => coo_nd_bool_mask
+    use scifort_sparse_coo_nd_bool_reduce, only: fb_owned_type_bool_count => coo_nd_bool_count_array
+    use scifort_sparse_dok_lil, only: fb_owned_type_dok => dok_matrix
+    use scifort_sparse_dok_lil, only: fb_owned_type_lil => lil_matrix
+    use scifort_sparse_constructors, only: fb_owned_type_diagonal => sparse_diagonal
+    use scifort_sparse_laplacian_nd, only: fb_owned_type_laplacian => laplacian_nd_operator
     implicit none
     private
+    public :: bool_count_create
+    public :: bool_count_destroy
+    public :: bool_mask_create
+    public :: bool_mask_destroy
     public :: bsr_create
     public :: bsr_destroy
     public :: coo_create
@@ -34,6 +44,12 @@ module scifort_sparse_ownership
     public :: csr_destroy
     public :: dia_create
     public :: dia_destroy
+    public :: diagonal_create
+    public :: diagonal_destroy
+    public :: dok_create
+    public :: dok_destroy
+    public :: fb_owned_box_bool_count
+    public :: fb_owned_box_bool_mask
     public :: fb_owned_box_bsr
     public :: fb_owned_box_coo
     public :: fb_owned_box_coo_nd
@@ -44,6 +60,12 @@ module scifort_sparse_ownership
     public :: fb_owned_box_csr
     public :: fb_owned_box_csr_complex
     public :: fb_owned_box_dia
+    public :: fb_owned_box_diagonal
+    public :: fb_owned_box_dok
+    public :: fb_owned_box_laplacian
+    public :: fb_owned_box_lil
+    public :: fb_owned_type_bool_count
+    public :: fb_owned_type_bool_mask
     public :: fb_owned_type_bsr
     public :: fb_owned_type_coo
     public :: fb_owned_type_coo_nd
@@ -54,6 +76,14 @@ module scifort_sparse_ownership
     public :: fb_owned_type_csr
     public :: fb_owned_type_csr_complex
     public :: fb_owned_type_dia
+    public :: fb_owned_type_diagonal
+    public :: fb_owned_type_dok
+    public :: fb_owned_type_laplacian
+    public :: fb_owned_type_lil
+    public :: laplacian_create
+    public :: laplacian_destroy
+    public :: lil_create
+    public :: lil_destroy
     type :: fb_owned_box_csr
         type(fb_owned_type_csr), allocatable :: value
     end type fb_owned_box_csr
@@ -84,6 +114,24 @@ module scifort_sparse_ownership
     type :: fb_owned_box_coo_selector
         type(fb_owned_type_coo_selector), allocatable :: value
     end type fb_owned_box_coo_selector
+    type :: fb_owned_box_bool_mask
+        type(fb_owned_type_bool_mask), allocatable :: value
+    end type fb_owned_box_bool_mask
+    type :: fb_owned_box_bool_count
+        type(fb_owned_type_bool_count), allocatable :: value
+    end type fb_owned_box_bool_count
+    type :: fb_owned_box_dok
+        type(fb_owned_type_dok), allocatable :: value
+    end type fb_owned_box_dok
+    type :: fb_owned_box_lil
+        type(fb_owned_type_lil), allocatable :: value
+    end type fb_owned_box_lil
+    type :: fb_owned_box_diagonal
+        type(fb_owned_type_diagonal), allocatable :: value
+    end type fb_owned_box_diagonal
+    type :: fb_owned_box_laplacian
+        type(fb_owned_type_laplacian), allocatable :: value
+    end type fb_owned_box_laplacian
 contains
     recursive subroutine csr_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -385,4 +433,184 @@ contains
         end if
         status=0
     end subroutine coo_selector_destroy
+    recursive subroutine bool_mask_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_bool_mask), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine bool_mask_create
+    recursive subroutine bool_mask_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_bool_mask), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine bool_mask_destroy
+    recursive subroutine bool_count_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_bool_count), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine bool_count_create
+    recursive subroutine bool_count_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_bool_count), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine bool_count_destroy
+    recursive subroutine dok_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_dok), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine dok_create
+    recursive subroutine dok_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_dok), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine dok_destroy
+    recursive subroutine lil_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_lil), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine lil_create
+    recursive subroutine lil_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_lil), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine lil_destroy
+    recursive subroutine diagonal_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_diagonal), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine diagonal_create
+    recursive subroutine diagonal_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_diagonal), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine diagonal_destroy
+    recursive subroutine laplacian_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_laplacian), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine laplacian_create
+    recursive subroutine laplacian_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_laplacian), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine laplacian_destroy
 end module scifort_sparse_ownership

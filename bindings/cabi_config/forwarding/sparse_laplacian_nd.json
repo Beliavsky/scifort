@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_laplacian_nd.f90",
+  "native_module": "scifort_sparse_laplacian_nd",
+  "module": "scifort_sparse_laplacian_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "laplacian_nd",
+      "target": "laplacian_nd",
+      "description": "Apply native laplacian_nd with copied/caller-owned sparse storage.",
+      "shapes": {
+        "grid_shape": [
+          "n_grid_shape1"
+        ]
+      },
+      "argument_docs": {
+        "grid_shape": "Positive grid dimensions; last axis varies fastest.",
+        "boundary_conditions": "'neumann' (default), 'dirichlet', or 'periodic'.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "laplacian",
+        "completion": {
+          "function": {
+            "source": "src/sparse_laplacian_nd.f90",
+            "module": "scifort_sparse_laplacian_nd",
+            "procedure": "valid_laplacian_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid_laplacian_nd",
+      "target": "valid_laplacian_nd",
+      "description": "Apply native valid_laplacian_nd with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "op": "Candidate operator.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "laplacian_nd_shape",
+      "target": "laplacian_nd_shape",
+      "description": "Apply native laplacian_nd_shape with copied/caller-owned sparse storage.",
+      "shapes": {
+        "grid_shape": [
+          "n_shape1"
+        ]
+      },
+      "argument_docs": {
+        "op": "Initialized grid Laplacian.",
+        "used_shape1": "required native output extent",
+        "size_total": "Number of grid points.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "grid_shape": "Grid shape, in C order."
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "grid_shape": {
+          "sizes": [
+            "used_shape1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "argument_names": {
+        "shape": "grid_shape"
+      }
+    },
+    {
+      "name": "laplacian_nd_matvec",
+      "target": "laplacian_nd_matvec",
+      "description": "Apply native laplacian_nd_matvec with copied/caller-owned sparse storage.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "op": "Initialized Laplacian.",
+        "x": "Finite vector of length product(grid_shape).",
+        "y": "Matrix-free Laplacian times x.",
+        "used_y1": "required native output extent",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "laplacian_nd_matmat",
+      "target": "laplacian_nd_matmat",
+      "description": "Apply native laplacian_nd_matmat with copied/caller-owned sparse storage.",
+      "shapes": {
+        "x": [
+          "n_x1",
+          "n_x2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "op": "Initialized Laplacian.",
+        "x": "Finite matrix with product(grid_shape) rows.",
+        "y": "Operator applied independently to each column.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "laplacian_nd_tocsr",
+      "target": "laplacian_nd_tocsr",
+      "description": "Apply native laplacian_nd_tocsr with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "op": "Initialized grid Laplacian.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "laplacian_nd_eigenvalues",
+      "target": "laplacian_nd_eigenvalues",
+      "description": "Apply native laplacian_nd_eigenvalues with copied/caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ]
+      },
+      "argument_docs": {
+        "op": "Initialized grid Laplacian.",
+        "eigenvalues": "Ascending; m selects m largest eigenvalues, like SciPy.",
+        "used_eigenvalues1": "required native output extent",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "m": "Number of largest eigenvalues; default all."
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    },
+    {
+      "name": "laplacian_nd_eigenvectors",
+      "target": "laplacian_nd_eigenvectors",
+      "description": "Apply native laplacian_nd_eigenvectors with copied/caller-owned sparse storage.",
+      "shapes": {
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ]
+      },
+      "argument_docs": {
+        "op": "Initialized grid Laplacian.",
+        "eigenvectors": "Orthonormal columns for ascending largest eigenvalues.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "m": "Number of largest eigenpairs; default all."
+      },
+      "owned_arguments": {
+        "op": {
+          "type": "laplacian",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_laplacian_nd_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

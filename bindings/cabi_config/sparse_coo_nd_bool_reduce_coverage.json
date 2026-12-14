@@ -1,0 +1,616 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "mask",
+        "status",
+        "values_out"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "mask": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_bool_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_all"
+      ]
+    },
+    {
+      "arguments": [
+        "mask",
+        "axis",
+        "status",
+        "has_keepdims",
+        "keepdims",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "keepdims": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "mask": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "keepdims": "has_keepdims",
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_all_axis",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_all_axis"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "status",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "b": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_and_broadcast",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_and_broadcast"
+      ]
+    },
+    {
+      "arguments": [
+        "mask",
+        "status",
+        "values_out"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "mask": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_bool_any",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_any"
+      ]
+    },
+    {
+      "arguments": [
+        "mask",
+        "axis",
+        "status",
+        "has_keepdims",
+        "keepdims",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "keepdims": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "mask": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "keepdims": "has_keepdims",
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_any_axis",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_any_axis"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "target_shape",
+        "status",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_target_shape1"
+      ],
+      "dimensions": {
+        "n_target_shape1": 0
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_broadcast_to",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_target_shape1": {
+            "argument": "target_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_target_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "target_shape": [
+          "n_target_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_broadcast_to"
+      ]
+    },
+    {
+      "arguments": [
+        "mask",
+        "axis",
+        "status",
+        "has_keepdims",
+        "keepdims",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "keepdims": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_count_destroy",
+          "type": "sparse_bool_count"
+        },
+        "mask": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "keepdims": "has_keepdims",
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_count_axis",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_count_axis"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "point",
+        "status",
+        "values_out"
+      ],
+      "dimension_order": [
+        "n_point1"
+      ],
+      "dimensions": {
+        "n_point1": 0
+      },
+      "integer_kinds": {
+        "values_out": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_count_destroy",
+          "type": "sparse_bool_count"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_bool_count_get",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_point1": {
+            "argument": "point",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_point1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "point": [
+          "n_point1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_count_get"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "status",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "b": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_difference_broadcast",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_difference_broadcast"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "status",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "b": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_or_broadcast",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_or_broadcast"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "status",
+        "has_max_exceptions",
+        "max_exceptions",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "max_exceptions": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "b": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_bool_mask_destroy",
+          "type": "sparse_bool_mask"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_exceptions": "has_max_exceptions"
+      },
+      "procedure": "coo_nd_bool_xor_broadcast",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_coo_nd_bool_xor_broadcast"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "values_out",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_bool_count_destroy",
+          "type": "sparse_bool_count"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid_coo_nd_bool_count_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_bool_valid_coo_nd_bool_count_array"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/sparse_coo_nd_bool_reduce_bridge.f90",
+  "source_sha256": "9c9fdd087d6a299ff4a838330f7bb838540131d83829e7b24f12b346d7724e0d"
+}

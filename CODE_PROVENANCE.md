@@ -16363,6 +16363,25 @@ inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
 
+## Sparse Boolean, editable and structured interfaces (2026-12-14)
+
+The six sparse storage configuration groups, generated forwarding/C/Python
+adapters, Python conveniences and foreign-interface tests are original MIT
+integration code. They invoke the existing providers in
+`src/sparse_coo_nd_bool.f90`, `src/sparse_coo_nd_bool_reduce.f90`,
+`src/sparse_dok_lil.f90`, `src/sparse_constructors.f90` and
+`src/sparse_laplacian_nd.f90`. Their numerical implementation provenance and
+license notices remain unchanged. Native edits only add procedure-purpose and
+constrained-array documentation; comment-free parsed source is unchanged.
+
+No upstream implementation was imported for this interface batch. Installed
+SciPy DOK/LIL arrays and LaplacianNd, NumPy Boolean operations and existing native
+programs provide independent reference checks. Exact count transport is checked
+with explicitly chosen signed-int64 integers above binary64's exact range.
+Generator policies explicitly review integer kinds, scalar logical mappings,
+nested allocatable LIL rows and caller-owned RNG value-state copying; numerical
+validity stays in the native providers. See `docs/sparse_storage_c_api.md`.
+
 ## ASCII input transport and owned-result side capacities (2026-12-13)
 
 The explicit-length printable-ASCII protocol, local string decoding, Python text

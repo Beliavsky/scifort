@@ -507,9 +507,12 @@
     "signal_zpk_conversion",
     "signal_zpk_design",
     "sparse_complex",
+    "sparse_constructors",
     "sparse_coo",
     "sparse_coo_fields",
     "sparse_coo_nd",
+    "sparse_coo_nd_bool",
+    "sparse_coo_nd_bool_reduce",
     "sparse_coo_nd_complex",
     "sparse_coo_nd_complex_ops",
     "sparse_coo_nd_edit",
@@ -518,8 +521,11 @@
     "sparse_coo_nd_ops",
     "sparse_coo_record",
     "sparse_core",
+    "sparse_dok_lil",
     "sparse_fields",
+    "sparse_laplacian_nd",
     "sparse_ownership",
+    "sparse_storage_fields",
     "spatial_distance",
     "spatial_geometry_ownership",
     "spatial_halfspace",
@@ -4819,6 +4825,19 @@
       "src/c_api/generated/sparse_complex_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/sparse_constructors_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/random.f90",
+      "src/sparse.f90",
+      "src/sparse_constructors.f90"
+    ],
+    "src/c_api/generated/sparse_constructors_generated.f90": [
+      "src/c_api/generated/sparse_constructors_bridge.f90",
+      "src/c_api/rng_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
     "src/c_api/generated/sparse_coo_bridge.f90": [
       "src/c_api/generated/sparse_ownership.f90",
       "src/kinds.f90",
@@ -4837,6 +4856,26 @@
     ],
     "src/c_api/generated/sparse_coo_generated.f90": [
       "src/c_api/generated/sparse_coo_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_coo_nd_bool_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_coo_nd.f90",
+      "src/sparse_coo_nd_bool.f90"
+    ],
+    "src/c_api/generated/sparse_coo_nd_bool_generated.f90": [
+      "src/c_api/generated/sparse_coo_nd_bool_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_coo_nd_bool_reduce_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_coo_nd_bool.f90",
+      "src/sparse_coo_nd_bool_reduce.f90"
+    ],
+    "src/c_api/generated/sparse_coo_nd_bool_reduce_generated.f90": [
+      "src/c_api/generated/sparse_coo_nd_bool_reduce_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/sparse_coo_nd_bridge.f90": [
@@ -4927,6 +4966,17 @@
       "src/c_api/generated/sparse_core_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/sparse_dok_lil_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_coo.f90",
+      "src/sparse_dok_lil.f90"
+    ],
+    "src/c_api/generated/sparse_dok_lil_generated.f90": [
+      "src/c_api/generated/sparse_dok_lil_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/sparse_fields_bridge.f90": [
       "src/c_api/generated/sparse_ownership.f90",
       "src/kinds.f90",
@@ -4938,16 +4988,41 @@
       "src/c_api/generated/sparse_fields_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/sparse_laplacian_nd_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_laplacian_nd.f90"
+    ],
+    "src/c_api/generated/sparse_laplacian_nd_generated.f90": [
+      "src/c_api/generated/sparse_laplacian_nd_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/sparse_ownership.f90": [
       "src/sparse.f90",
       "src/sparse_complex.f90",
+      "src/sparse_constructors.f90",
       "src/sparse_coo.f90",
       "src/sparse_coo_nd.f90",
+      "src/sparse_coo_nd_bool.f90",
+      "src/sparse_coo_nd_bool_reduce.f90",
       "src/sparse_coo_nd_complex.f90",
-      "src/sparse_coo_nd_index.f90"
+      "src/sparse_coo_nd_index.f90",
+      "src/sparse_dok_lil.f90",
+      "src/sparse_laplacian_nd.f90"
     ],
     "src/c_api/generated/sparse_ownership_generated.f90": [
       "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_storage_fields_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_coo_nd_bool.f90",
+      "src/sparse_coo_nd_bool_reduce.f90"
+    ],
+    "src/c_api/generated/sparse_storage_fields_generated.f90": [
+      "src/c_api/generated/sparse_storage_fields_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/spatial_distance_bridge.f90": [
@@ -7609,6 +7684,11 @@
       "src/sparse.f90",
       "src/sparse_coo_nd_complex.f90"
     ],
+    "src/sparse_constructors.f90": [
+      "src/kinds.f90",
+      "src/random.f90",
+      "src/sparse.f90"
+    ],
     "src/sparse_coo.f90": [
       "src/kinds.f90",
       "src/sparse.f90"
@@ -7617,6 +7697,17 @@
       "src/kinds.f90",
       "src/sparse.f90",
       "src/sparse_coo.f90"
+    ],
+    "src/sparse_coo_nd_bool.f90": [
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_coo_nd.f90"
+    ],
+    "src/sparse_coo_nd_bool_reduce.f90": [
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_coo_nd.f90",
+      "src/sparse_coo_nd_bool.f90"
     ],
     "src/sparse_coo_nd_complex.f90": [
       "src/kinds.f90",
@@ -7647,6 +7738,15 @@
       "src/kinds.f90",
       "src/sparse.f90",
       "src/sparse_coo_nd.f90"
+    ],
+    "src/sparse_dok_lil.f90": [
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_coo.f90"
+    ],
+    "src/sparse_laplacian_nd.f90": [
+      "src/kinds.f90",
+      "src/sparse.f90"
     ],
     "src/spatial_convex_hull.f90": [
       "src/kinds.f90",
@@ -9994,9 +10094,12 @@
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
     "scifort_c_api_generated_sparse_complex": "src/c_api/generated/sparse_complex_generated.f90",
+    "scifort_c_api_generated_sparse_constructors": "src/c_api/generated/sparse_constructors_generated.f90",
     "scifort_c_api_generated_sparse_coo": "src/c_api/generated/sparse_coo_generated.f90",
     "scifort_c_api_generated_sparse_coo_fields": "src/c_api/generated/sparse_coo_fields_generated.f90",
     "scifort_c_api_generated_sparse_coo_nd": "src/c_api/generated/sparse_coo_nd_generated.f90",
+    "scifort_c_api_generated_sparse_coo_nd_bool": "src/c_api/generated/sparse_coo_nd_bool_generated.f90",
+    "scifort_c_api_generated_sparse_coo_nd_bool_reduce": "src/c_api/generated/sparse_coo_nd_bool_reduce_generated.f90",
     "scifort_c_api_generated_sparse_coo_nd_complex": "src/c_api/generated/sparse_coo_nd_complex_generated.f90",
     "scifort_c_api_generated_sparse_coo_nd_complex_ops": "src/c_api/generated/sparse_coo_nd_complex_ops_generated.f90",
     "scifort_c_api_generated_sparse_coo_nd_edit": "src/c_api/generated/sparse_coo_nd_edit_generated.f90",
@@ -10005,8 +10108,11 @@
     "scifort_c_api_generated_sparse_coo_nd_ops": "src/c_api/generated/sparse_coo_nd_ops_generated.f90",
     "scifort_c_api_generated_sparse_coo_record": "src/c_api/generated/sparse_coo_record_generated.f90",
     "scifort_c_api_generated_sparse_core": "src/c_api/generated/sparse_core_generated.f90",
+    "scifort_c_api_generated_sparse_dok_lil": "src/c_api/generated/sparse_dok_lil_generated.f90",
     "scifort_c_api_generated_sparse_fields": "src/c_api/generated/sparse_fields_generated.f90",
+    "scifort_c_api_generated_sparse_laplacian_nd": "src/c_api/generated/sparse_laplacian_nd_generated.f90",
     "scifort_c_api_generated_sparse_ownership": "src/c_api/generated/sparse_ownership_generated.f90",
+    "scifort_c_api_generated_sparse_storage_fields": "src/c_api/generated/sparse_storage_fields_generated.f90",
     "scifort_c_api_generated_spatial_distance": "src/c_api/generated/spatial_distance_generated.f90",
     "scifort_c_api_generated_spatial_geometry_ownership": "src/c_api/generated/spatial_geometry_ownership_generated.f90",
     "scifort_c_api_generated_spatial_halfspace": "src/c_api/generated/spatial_halfspace_generated.f90",
@@ -10818,10 +10924,16 @@
     "scifort_sparse": "src/sparse.f90",
     "scifort_sparse_complex": "src/sparse_complex.f90",
     "scifort_sparse_complex_bridge": "src/c_api/generated/sparse_complex_bridge.f90",
+    "scifort_sparse_constructors": "src/sparse_constructors.f90",
+    "scifort_sparse_constructors_bridge": "src/c_api/generated/sparse_constructors_bridge.f90",
     "scifort_sparse_coo": "src/sparse_coo.f90",
     "scifort_sparse_coo_bridge": "src/c_api/generated/sparse_coo_bridge.f90",
     "scifort_sparse_coo_fields_bridge": "src/c_api/generated/sparse_coo_fields_bridge.f90",
     "scifort_sparse_coo_nd": "src/sparse_coo_nd.f90",
+    "scifort_sparse_coo_nd_bool": "src/sparse_coo_nd_bool.f90",
+    "scifort_sparse_coo_nd_bool_bridge": "src/c_api/generated/sparse_coo_nd_bool_bridge.f90",
+    "scifort_sparse_coo_nd_bool_reduce": "src/sparse_coo_nd_bool_reduce.f90",
+    "scifort_sparse_coo_nd_bool_reduce_bridge": "src/c_api/generated/sparse_coo_nd_bool_reduce_bridge.f90",
     "scifort_sparse_coo_nd_bridge": "src/c_api/generated/sparse_coo_nd_bridge.f90",
     "scifort_sparse_coo_nd_complex": "src/sparse_coo_nd_complex.f90",
     "scifort_sparse_coo_nd_complex_bridge": "src/c_api/generated/sparse_coo_nd_complex_bridge.f90",
@@ -10837,8 +10949,13 @@
     "scifort_sparse_coo_nd_ops_bridge": "src/c_api/generated/sparse_coo_nd_ops_bridge.f90",
     "scifort_sparse_coo_record_bridge": "src/c_api/generated/sparse_coo_record_bridge.f90",
     "scifort_sparse_core_bridge": "src/c_api/generated/sparse_core_bridge.f90",
+    "scifort_sparse_dok_lil": "src/sparse_dok_lil.f90",
+    "scifort_sparse_dok_lil_bridge": "src/c_api/generated/sparse_dok_lil_bridge.f90",
     "scifort_sparse_fields_bridge": "src/c_api/generated/sparse_fields_bridge.f90",
+    "scifort_sparse_laplacian_nd": "src/sparse_laplacian_nd.f90",
+    "scifort_sparse_laplacian_nd_bridge": "src/c_api/generated/sparse_laplacian_nd_bridge.f90",
     "scifort_sparse_ownership": "src/c_api/generated/sparse_ownership.f90",
+    "scifort_sparse_storage_fields_bridge": "src/c_api/generated/sparse_storage_fields_bridge.f90",
     "scifort_spatial_convex_hull": "src/spatial_convex_hull.f90",
     "scifort_spatial_distance": "src/spatial_distance.f90",
     "scifort_spatial_distance_bridge": "src/c_api/generated/spatial_distance_bridge.f90",
@@ -11984,10 +12101,16 @@
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
     "src/c_api/generated/sparse_complex_bridge.f90": "dbba8fe2a80be0ec6d6af80e21999c35b0a894dc8f7ca77157a38a5f1eaeb56f",
     "src/c_api/generated/sparse_complex_generated.f90": "6a83791fe98fa5c946d70dfc97a450e911c0aa3efedf330f0e7f34364759f850",
+    "src/c_api/generated/sparse_constructors_bridge.f90": "a250241f6694a7e0e8cfc5bd4ee2b3638ee24349e9aea13d4215ff636ccdba1c",
+    "src/c_api/generated/sparse_constructors_generated.f90": "91f1ae2ad14a3f3cde799fedc184524038f08bcd40621681b3d8549ef841565b",
     "src/c_api/generated/sparse_coo_bridge.f90": "bf5defadb57a7e4452df029f704a2b0d24131aa036a8b66ef67cd3c5f8c3c2cc",
     "src/c_api/generated/sparse_coo_fields_bridge.f90": "e74e6cc8a532ec4b5d125298bf328f6ec2d21b521de6335c7858f0bf40b64543",
     "src/c_api/generated/sparse_coo_fields_generated.f90": "c7d12e401f8c523be960d0459063ed2280a89a65072a9bc8a9e791869fea8174",
     "src/c_api/generated/sparse_coo_generated.f90": "3eabc8854cdb477315ce730998f69f3a39b5f767f8ea6418cd46881dfe0ac50d",
+    "src/c_api/generated/sparse_coo_nd_bool_bridge.f90": "d73046e8ad77a86dd5ea533b522504819368f0283d3385be82c996375956f814",
+    "src/c_api/generated/sparse_coo_nd_bool_generated.f90": "339ee91a00a62b692a07059928678676143cf0e3a724d266cd327fba7a65ff9b",
+    "src/c_api/generated/sparse_coo_nd_bool_reduce_bridge.f90": "9c9fdd087d6a299ff4a838330f7bb838540131d83829e7b24f12b346d7724e0d",
+    "src/c_api/generated/sparse_coo_nd_bool_reduce_generated.f90": "0fd213d06eb005d33bd01e5b66654d982af8de4df7f7ad387e4f34add7c93f81",
     "src/c_api/generated/sparse_coo_nd_bridge.f90": "6b53f65f6e9de5a631df2e7cfbd56827401abaf9cadb7ab2f43e98ed3f8d7228",
     "src/c_api/generated/sparse_coo_nd_complex_bridge.f90": "c02f5f62ff108bd2d5be310645422d7e001f9c5892cc4c299ebe1d549306f0af",
     "src/c_api/generated/sparse_coo_nd_complex_generated.f90": "c7b0d00ca1af06446974a330875ad35bb6abc3b27a6d3e38f7e089e3ce72c3e3",
@@ -12006,10 +12129,16 @@
     "src/c_api/generated/sparse_coo_record_generated.f90": "197a706d556f2069185af6990eda59684f65bbc66c07a090a321d530d741ee1d",
     "src/c_api/generated/sparse_core_bridge.f90": "28594578d1d093367523ae25a4cf3ef1f86c4704aba7ae874a5b1387504065bb",
     "src/c_api/generated/sparse_core_generated.f90": "c9ecc092605dc27bc87fdc1d3502d0e45660527e3b632b082a0e2ff8f91c5363",
+    "src/c_api/generated/sparse_dok_lil_bridge.f90": "2f3240f7cde4252bfd477a9b6768cd5680f5ff9bfda125cfb9f5db902b75c2c7",
+    "src/c_api/generated/sparse_dok_lil_generated.f90": "a34e1fda3aa78c6af1bb45d98deb385095fc661c632448a5e774e69b5e95e561",
     "src/c_api/generated/sparse_fields_bridge.f90": "9ec56fb70db3f986e16c7b8d6ead735934d226fd648517589fdb87437a1c6e84",
     "src/c_api/generated/sparse_fields_generated.f90": "3c543c122c070e95850216825dffb99ddb0d19736b7466748836c3003f023499",
-    "src/c_api/generated/sparse_ownership.f90": "a81cb5a7b33b2c362ab97c69abba86a776ff6db0b9d6b8d49617b3d42700c116",
-    "src/c_api/generated/sparse_ownership_generated.f90": "11be6547303c217c27c6d33fba34aee5c33d7755e1249c1ccc93b2bff9f4a159",
+    "src/c_api/generated/sparse_laplacian_nd_bridge.f90": "9798497809783912a02952f9381c84b8c9c3919ff31618ca0b879fe435ba78e0",
+    "src/c_api/generated/sparse_laplacian_nd_generated.f90": "605da02973d3f71782ad15f68dfd3db108967c14c9e8610a8200adac64684863",
+    "src/c_api/generated/sparse_ownership.f90": "186bc13f56382c97179233a6b3945c63f22557d3b1f2e98f48becb3bda3105eb",
+    "src/c_api/generated/sparse_ownership_generated.f90": "9b47acabb63c50eb3c193fb3a1cf7f693e332d9386ad3f6c6e85ed0a606c5d93",
+    "src/c_api/generated/sparse_storage_fields_bridge.f90": "d71355e0afbb8df084e9ef74de419d50ef59a3ed9263cb20bc660c1cbd0d81f7",
+    "src/c_api/generated/sparse_storage_fields_generated.f90": "7c0fa85522190cfad896db76889526b4dc715cbe003f66731b5cdcf4d86d6cc0",
     "src/c_api/generated/spatial_distance_bridge.f90": "ece94d8eab32cb0fc87c7b9be6c7daa1f5efb26673dbcebb15688e4d10e6ea55",
     "src/c_api/generated/spatial_distance_generated.f90": "61a53f3b3296d5fd09d72aa564a57d9bca7e3f2c2da5adafe8425b7a9431838a",
     "src/c_api/generated/spatial_geometry_ownership.f90": "1024e07e9c941d6fe06dd9a0d891199178d77f417b2e63ee388924305673208e",
@@ -12516,14 +12645,19 @@
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
     "src/sparse.f90": "108971fe9138044b4713e69627a4ce4bd5e0da5339d576df3860390ce1b5373a",
     "src/sparse_complex.f90": "e3f5a30a943c902c71446b6c117e341a36f3f58a3e3e47aa2c185c1fad50b1af",
+    "src/sparse_constructors.f90": "e721867c39cc774a9d672eab081d84209f4c7570861eea2880108fd60a8f014d",
     "src/sparse_coo.f90": "bd21cb041626331b5583cdab0872e4e3d810897017ab980ea87ec3114824512a",
     "src/sparse_coo_nd.f90": "b24f7cbd359fb252c7648d9a75769640741baf893ee594965c2b281cb0fe4ed7",
+    "src/sparse_coo_nd_bool.f90": "ebc5b2cb5b527999b8758e2ca66e54ecee47b35ce871c535a77642b71ba0eacb",
+    "src/sparse_coo_nd_bool_reduce.f90": "636b48e51207736d82f2aad45a95ab3fb3ba43fb0af29b4b4886a4b23f146f57",
     "src/sparse_coo_nd_complex.f90": "db1c83c702fbf136d5449470c93cb4f7caabcdb15a0c4243e0b3a3bb28afcdca",
     "src/sparse_coo_nd_complex_ops.f90": "646909d5f3554678b2d2901361f5fef8918db5b4ee4c106211966f1568e667f0",
     "src/sparse_coo_nd_edit.f90": "b6a41e9d0f8180f39c5c84e17c4bc0c5d93defeeda1a5104b4383dd17d26f0dd",
     "src/sparse_coo_nd_filter.f90": "1c5d91745ad8b4a55203a4830fc54282a1d2eb914fcf6e103984570d3d59bcb3",
     "src/sparse_coo_nd_index.f90": "afd3893eaa767b218c9c4a6ce1e64f1e33e049c15fc61032bc604a93eca9232c",
     "src/sparse_coo_nd_ops.f90": "8de83475414013ae3c3ad658782b31949692201d7731d86c26485ee84b6bc903",
+    "src/sparse_dok_lil.f90": "bf20c72c833072e025047fc17492fcd5aa9991de3eea2629f13baed014c9ea03",
+    "src/sparse_laplacian_nd.f90": "61234a4811e0c59a6fe978bcbebf802a82909d9bda32c05beb984879dd7f1cc2",
     "src/spatial_convex_hull.f90": "d3ef79bbd62346d8b2fe85f2ad4166b7ff7bed63b773322c9be6a41ad136b4ea",
     "src/spatial_distance.f90": "cc6a87936f8e88c06ae1d1786064b9e5f0a2d822db1a25e181b3c3974293475d",
     "src/spatial_halfspace.f90": "c5e0f005fdb2c119b19b20eda5e8de4b137759bf6d349afd85fa194459020b79",
@@ -14373,14 +14507,25 @@
     "src/sparse_coo_nd.f90",
     "src/sparse_coo_nd_complex.f90",
     "src/sparse_complex.f90",
+    "src/sparse_constructors.f90",
+    "src/sparse_coo_nd_bool.f90",
+    "src/sparse_coo_nd_bool_reduce.f90",
     "src/sparse_coo_nd_index.f90",
+    "src/sparse_dok_lil.f90",
+    "src/sparse_laplacian_nd.f90",
     "src/c_api/generated/sparse_ownership.f90",
     "src/c_api/generated/sparse_complex_bridge.f90",
     "src/c_api/generated/sparse_complex_generated.f90",
+    "src/c_api/generated/sparse_constructors_bridge.f90",
+    "src/c_api/generated/sparse_constructors_generated.f90",
     "src/c_api/generated/sparse_coo_fields_bridge.f90",
     "src/c_api/generated/sparse_coo_fields_generated.f90",
     "src/c_api/generated/sparse_coo_bridge.f90",
     "src/c_api/generated/sparse_coo_generated.f90",
+    "src/c_api/generated/sparse_coo_nd_bool_bridge.f90",
+    "src/c_api/generated/sparse_coo_nd_bool_generated.f90",
+    "src/c_api/generated/sparse_coo_nd_bool_reduce_bridge.f90",
+    "src/c_api/generated/sparse_coo_nd_bool_reduce_generated.f90",
     "src/c_api/generated/sparse_coo_nd_complex_bridge.f90",
     "src/c_api/generated/sparse_coo_nd_complex_generated.f90",
     "src/sparse_coo_nd_complex_ops.f90",
@@ -14403,9 +14548,15 @@
     "src/c_api/generated/sparse_coo_record_generated.f90",
     "src/c_api/generated/sparse_core_bridge.f90",
     "src/c_api/generated/sparse_core_generated.f90",
+    "src/c_api/generated/sparse_dok_lil_bridge.f90",
+    "src/c_api/generated/sparse_dok_lil_generated.f90",
     "src/c_api/generated/sparse_fields_bridge.f90",
     "src/c_api/generated/sparse_fields_generated.f90",
+    "src/c_api/generated/sparse_laplacian_nd_bridge.f90",
+    "src/c_api/generated/sparse_laplacian_nd_generated.f90",
     "src/c_api/generated/sparse_ownership_generated.f90",
+    "src/c_api/generated/sparse_storage_fields_bridge.f90",
+    "src/c_api/generated/sparse_storage_fields_generated.f90",
     "src/c_api/generated/spatial_distance_bridge.f90",
     "src/c_api/generated/spatial_distance_generated.f90",
     "src/spatial_convex_hull.f90",

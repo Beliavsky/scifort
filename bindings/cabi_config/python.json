@@ -39804,6 +39804,121 @@
       },
       "dimension_defaults": {},
       "input_names": {}
+    },
+    "sparse_coo_nd_bool": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_bool.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_nd_bool_reduce": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_bool_reduce.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_dok_lil": {
+      "manifests": [
+        "bindings/cabi_config/sparse_dok_lil.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "dok_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "dok_matvec": {
+          "n_values_out1": 0
+        },
+        "lil_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "lil_matvec": {
+          "n_values_out1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_constructors": {
+      "manifests": [
+        "bindings/cabi_config/sparse_constructors.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {
+        "csr_random": {
+          "n_data_values1": 0
+        },
+        "csr_random_array": {
+          "n_data_values1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "sparse_laplacian_nd": {
+      "manifests": [
+        "bindings/cabi_config/sparse_laplacian_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "laplacian_nd_shape": {
+          "n_shape1": 0
+        },
+        "laplacian_nd_matvec": {
+          "n_y1": 0
+        },
+        "laplacian_nd_matmat": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "laplacian_nd_eigenvalues": {
+          "n_eigenvalues1": 0
+        },
+        "laplacian_nd_eigenvectors": {
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_storage_fields": {
+      "manifests": [
+        "bindings/cabi_config/sparse_storage_fields.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "bool_mask_shape": {
+          "n_values1": 0
+        },
+        "bool_mask_coords": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "bool_count_shape": {
+          "n_values1": 0
+        },
+        "bool_count_coords": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "bool_count_values": {
+          "n_values1": 0
+        },
+        "diagonal_values": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
     }
   },
   "reduction_facades": {

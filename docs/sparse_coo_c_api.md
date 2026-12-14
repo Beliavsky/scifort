@@ -20,8 +20,9 @@ operations and real indexing/editing methods.
 | Existing ownership group | 6 | Create/release real COO, real ND and selector owners |
 | Total | 94 | Additional generated entry points |
 
-Sparse constructors outside these modules, Boolean-valued COO arrays, mutable
-DOK/LIL formats, graph routines and sparse solvers remain separate interface work.
+[Boolean-valued COO arrays, mutable DOK/LIL formats and additional constructors](sparse_storage_c_api.md)
+are covered by the following interface batch. Graph routines and general sparse
+solvers remain separate interface work.
 
 ## Native representation and limits
 

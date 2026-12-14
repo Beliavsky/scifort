@@ -4,28 +4,44 @@ module scifort_c_api_generated_sparse_ownership
     use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t, c_ptr
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
-    use scifort_sparse_ownership, only : cg_native_0 => bsr_create
-    use scifort_sparse_ownership, only : cg_native_1 => bsr_destroy
-    use scifort_sparse_ownership, only : cg_native_2 => coo_create
-    use scifort_sparse_ownership, only : cg_native_3 => coo_destroy
-    use scifort_sparse_ownership, only : cg_native_4 => coo_nd_complex_create
-    use scifort_sparse_ownership, only : cg_native_5 => coo_nd_complex_destroy
-    use scifort_sparse_ownership, only : cg_native_6 => coo_nd_create
-    use scifort_sparse_ownership, only : cg_native_7 => coo_nd_destroy
-    use scifort_sparse_ownership, only : cg_native_8 => coo_selector_create
-    use scifort_sparse_ownership, only : cg_native_9 => coo_selector_destroy
-    use scifort_sparse_ownership, only : cg_native_10 => csc_complex_create
-    use scifort_sparse_ownership, only : cg_native_11 => csc_complex_destroy
-    use scifort_sparse_ownership, only : cg_native_12 => csc_create
-    use scifort_sparse_ownership, only : cg_native_13 => csc_destroy
-    use scifort_sparse_ownership, only : cg_native_14 => csr_complex_create
-    use scifort_sparse_ownership, only : cg_native_15 => csr_complex_destroy
-    use scifort_sparse_ownership, only : cg_native_16 => csr_create
-    use scifort_sparse_ownership, only : cg_native_17 => csr_destroy
-    use scifort_sparse_ownership, only : cg_native_18 => dia_create
-    use scifort_sparse_ownership, only : cg_native_19 => dia_destroy
+    use scifort_sparse_ownership, only : cg_native_0 => bool_count_create
+    use scifort_sparse_ownership, only : cg_native_1 => bool_count_destroy
+    use scifort_sparse_ownership, only : cg_native_2 => bool_mask_create
+    use scifort_sparse_ownership, only : cg_native_3 => bool_mask_destroy
+    use scifort_sparse_ownership, only : cg_native_4 => bsr_create
+    use scifort_sparse_ownership, only : cg_native_5 => bsr_destroy
+    use scifort_sparse_ownership, only : cg_native_6 => coo_create
+    use scifort_sparse_ownership, only : cg_native_7 => coo_destroy
+    use scifort_sparse_ownership, only : cg_native_8 => coo_nd_complex_create
+    use scifort_sparse_ownership, only : cg_native_9 => coo_nd_complex_destroy
+    use scifort_sparse_ownership, only : cg_native_10 => coo_nd_create
+    use scifort_sparse_ownership, only : cg_native_11 => coo_nd_destroy
+    use scifort_sparse_ownership, only : cg_native_12 => coo_selector_create
+    use scifort_sparse_ownership, only : cg_native_13 => coo_selector_destroy
+    use scifort_sparse_ownership, only : cg_native_14 => csc_complex_create
+    use scifort_sparse_ownership, only : cg_native_15 => csc_complex_destroy
+    use scifort_sparse_ownership, only : cg_native_16 => csc_create
+    use scifort_sparse_ownership, only : cg_native_17 => csc_destroy
+    use scifort_sparse_ownership, only : cg_native_18 => csr_complex_create
+    use scifort_sparse_ownership, only : cg_native_19 => csr_complex_destroy
+    use scifort_sparse_ownership, only : cg_native_20 => csr_create
+    use scifort_sparse_ownership, only : cg_native_21 => csr_destroy
+    use scifort_sparse_ownership, only : cg_native_22 => dia_create
+    use scifort_sparse_ownership, only : cg_native_23 => dia_destroy
+    use scifort_sparse_ownership, only : cg_native_24 => diagonal_create
+    use scifort_sparse_ownership, only : cg_native_25 => diagonal_destroy
+    use scifort_sparse_ownership, only : cg_native_26 => dok_create
+    use scifort_sparse_ownership, only : cg_native_27 => dok_destroy
+    use scifort_sparse_ownership, only : cg_native_28 => laplacian_create
+    use scifort_sparse_ownership, only : cg_native_29 => laplacian_destroy
+    use scifort_sparse_ownership, only : cg_native_30 => lil_create
+    use scifort_sparse_ownership, only : cg_native_31 => lil_destroy
     implicit none
     private
+    public :: scifort_sparse_bool_count_create
+    public :: scifort_sparse_bool_count_destroy
+    public :: scifort_sparse_bool_mask_create
+    public :: scifort_sparse_bool_mask_destroy
     public :: scifort_sparse_bsr_create
     public :: scifort_sparse_bsr_destroy
     public :: scifort_sparse_coo_create
@@ -46,7 +62,83 @@ module scifort_c_api_generated_sparse_ownership
     public :: scifort_sparse_csr_destroy
     public :: scifort_sparse_dia_create
     public :: scifort_sparse_dia_destroy
+    public :: scifort_sparse_diagonal_create
+    public :: scifort_sparse_diagonal_destroy
+    public :: scifort_sparse_dok_create
+    public :: scifort_sparse_dok_destroy
+    public :: scifort_sparse_laplacian_create
+    public :: scifort_sparse_laplacian_destroy
+    public :: scifort_sparse_lil_create
+    public :: scifort_sparse_lil_destroy
 contains
+
+    recursive subroutine scifort_sparse_bool_count_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_bool_count_create")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_0( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_bool_count_create
+
+    recursive subroutine scifort_sparse_bool_count_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_bool_count_destroy")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_1( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_bool_count_destroy
+
+    recursive subroutine scifort_sparse_bool_mask_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_bool_mask_create")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_2( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_bool_mask_create
+
+    recursive subroutine scifort_sparse_bool_mask_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_bool_mask_destroy")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_3( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_bool_mask_destroy
 
     recursive subroutine scifort_sparse_bsr_create( &
         handle, status) &
@@ -60,7 +152,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_0( &
+        call cg_native_4( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_bsr_create
@@ -77,7 +169,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_1( &
+        call cg_native_5( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_bsr_destroy
@@ -94,7 +186,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_2( &
+        call cg_native_6( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_create
@@ -111,7 +203,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_3( &
+        call cg_native_7( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_destroy
@@ -128,7 +220,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_4( &
+        call cg_native_8( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_nd_complex_create
@@ -145,7 +237,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_5( &
+        call cg_native_9( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_nd_complex_destroy
@@ -162,7 +254,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_6( &
+        call cg_native_10( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_nd_create
@@ -179,7 +271,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_7( &
+        call cg_native_11( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_nd_destroy
@@ -196,7 +288,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_8( &
+        call cg_native_12( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_selector_create
@@ -213,7 +305,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_9( &
+        call cg_native_13( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_coo_selector_destroy
@@ -230,7 +322,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_10( &
+        call cg_native_14( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csc_complex_create
@@ -247,7 +339,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_11( &
+        call cg_native_15( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csc_complex_destroy
@@ -264,7 +356,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_12( &
+        call cg_native_16( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csc_create
@@ -281,7 +373,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_13( &
+        call cg_native_17( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csc_destroy
@@ -298,7 +390,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_14( &
+        call cg_native_18( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csr_complex_create
@@ -315,7 +407,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_15( &
+        call cg_native_19( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csr_complex_destroy
@@ -332,7 +424,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_16( &
+        call cg_native_20( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csr_create
@@ -349,7 +441,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_17( &
+        call cg_native_21( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_csr_destroy
@@ -366,7 +458,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_18( &
+        call cg_native_22( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_dia_create
@@ -383,9 +475,145 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_19( &
+        call cg_native_23( &
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_dia_destroy
+
+    recursive subroutine scifort_sparse_diagonal_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_diagonal_create")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_24( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_diagonal_create
+
+    recursive subroutine scifort_sparse_diagonal_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_diagonal_destroy")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_25( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_diagonal_destroy
+
+    recursive subroutine scifort_sparse_dok_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_dok_create")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_26( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_dok_create
+
+    recursive subroutine scifort_sparse_dok_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_dok_destroy")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_27( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_dok_destroy
+
+    recursive subroutine scifort_sparse_laplacian_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_laplacian_create")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_28( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_laplacian_create
+
+    recursive subroutine scifort_sparse_laplacian_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_laplacian_destroy")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_29( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_laplacian_destroy
+
+    recursive subroutine scifort_sparse_lil_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_lil_create")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_30( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_lil_create
+
+    recursive subroutine scifort_sparse_lil_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_lil_destroy")
+        !! Manage caller-owned native cubic_scalar values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_31( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_lil_destroy
 
 end module scifort_c_api_generated_sparse_ownership

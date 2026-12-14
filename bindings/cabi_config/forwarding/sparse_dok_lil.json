@@ -1,0 +1,1020 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_dok_lil.f90",
+  "native_module": "scifort_sparse_dok_lil",
+  "module": "scifort_sparse_dok_lil_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid_dok",
+      "target": "valid_dok",
+      "description": "Apply native valid_dok with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Candidate hashed sparse matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "dok_empty",
+      "target": "dok_empty",
+      "description": "Apply native dok_empty with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "n_rows": "Nonnegative number of rows.",
+        "n_cols": "Nonnegative number of columns.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_set",
+      "target": "dok_set",
+      "description": "Apply native dok_set with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix modified in place.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "value": "Finite replacement; zero deletes entry.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "dok_get",
+      "target": "dok_get",
+      "description": "Apply native dok_get with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Initialized DOK matrix.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "dok_add",
+      "target": "dok_add",
+      "description": "Apply native dok_add with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix receiving additive update.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "value": "Finite increment.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "dok_delete",
+      "target": "dok_delete",
+      "description": "Apply native dok_delete with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix from which an entry is removed.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "dok_clear",
+      "target": "dok_clear",
+      "description": "Apply native dok_clear with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix emptied without changing shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "dok_eliminate_zeros",
+      "target": "dok_eliminate_zeros",
+      "description": "Apply native dok_eliminate_zeros with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Remove stored zeros inherited from conversion.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "dok_nnz",
+      "target": "dok_nnz",
+      "description": "Apply native dok_nnz with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Candidate DOK matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "dok_from_csr",
+      "target": "dok_from_csr",
+      "description": "Apply native dok_from_csr with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "csr": "Canonical CSR input with stored zeros.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "csr": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_from_coo",
+      "target": "dok_from_coo",
+      "description": "Apply native dok_from_coo with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "coo": "COO input; duplicates are summed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "coo": {
+          "type": "coo",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_from_csc",
+      "target": "dok_from_csc",
+      "description": "Apply native dok_from_csc with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "csc": "Canonical CSC input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "csc": {
+          "type": "csc",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_from_dense",
+      "target": "dok_from_dense",
+      "description": "Apply native dok_from_dense with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dense": [
+          "n_dense1",
+          "n_dense2"
+        ]
+      },
+      "argument_docs": {
+        "dense": "Finite dense matrix; implicit zeros skipped.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_to_coo",
+      "target": "dok_to_coo",
+      "description": "Apply native dok_to_coo with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid DOK input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo.f90",
+            "module": "scifort_sparse_coo",
+            "procedure": "valid_coo"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_to_csr",
+      "target": "dok_to_csr",
+      "description": "Apply native dok_to_csr with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid DOK input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_to_csc",
+      "target": "dok_to_csc",
+      "description": "Apply native dok_to_csc with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid DOK input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csc",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csc"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_to_dense",
+      "target": "dok_to_dense",
+      "description": "Apply native dok_to_dense with copied/caller-owned sparse storage.",
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Valid DOK input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out",
+      "result_capacity": {
+        "sizes": [
+          "used_values_out1",
+          "used_values_out2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "dok_matvec",
+      "target": "dok_matvec",
+      "description": "Apply native dok_matvec with copied/caller-owned sparse storage.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Valid DOK input.",
+        "x": "Finite vector of length n_cols.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out",
+      "result_capacity": {
+        "sizes": [
+          "used_values_out1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "dok_transpose",
+      "target": "dok_transpose",
+      "description": "Apply native dok_transpose with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid DOK input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "valid_lil",
+      "target": "valid_lil",
+      "description": "Apply native valid_lil with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Candidate sorted-row LIL matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "lil_empty",
+      "target": "lil_empty",
+      "description": "Apply native lil_empty with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "n_rows": "Nonnegative number of rows.",
+        "n_cols": "Nonnegative number of columns.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_set",
+      "target": "lil_set",
+      "description": "Apply native lil_set with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix modified in place.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "value": "Finite replacement; zero deletes the key.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "lil_get",
+      "target": "lil_get",
+      "description": "Apply native lil_get with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Initialized LIL matrix.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "lil_add",
+      "target": "lil_add",
+      "description": "Apply native lil_add with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix receiving additive update.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "value": "Finite increment.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "lil_delete",
+      "target": "lil_delete",
+      "description": "Apply native lil_delete with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Matrix from which an entry is deleted.",
+        "i": "One-based row coordinate.",
+        "j": "One-based column coordinate.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "lil_clear",
+      "target": "lil_clear",
+      "description": "Apply native lil_clear with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Empty all rows, preserving shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "lil_eliminate_zeros",
+      "target": "lil_eliminate_zeros",
+      "description": "Apply native lil_eliminate_zeros with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Remove explicit zeros after conversion.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "lil_nnz",
+      "target": "lil_nnz",
+      "description": "Apply native lil_nnz with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Candidate LIL matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "lil_from_csr",
+      "target": "lil_from_csr",
+      "description": "Apply native lil_from_csr with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "csr": "Canonical CSR input, zeros retained.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "csr": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_from_coo",
+      "target": "lil_from_coo",
+      "description": "Apply native lil_from_coo with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "coo": "COO with duplicates and explicit zeros.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "coo": {
+          "type": "coo",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_from_csc",
+      "target": "lil_from_csc",
+      "description": "Apply native lil_from_csc with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "csc": "Canonical CSC input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "csc": {
+          "type": "csc",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_from_dense",
+      "target": "lil_from_dense",
+      "description": "Apply native lil_from_dense with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dense": [
+          "n_dense1",
+          "n_dense2"
+        ]
+      },
+      "argument_docs": {
+        "dense": "Finite dense matrix; zeros implicit.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_to_csr",
+      "target": "lil_to_csr",
+      "description": "Apply native lil_to_csr with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid sorted-row LIL input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_to_coo",
+      "target": "lil_to_coo",
+      "description": "Apply native lil_to_coo with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid sorted-row LIL input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo.f90",
+            "module": "scifort_sparse_coo",
+            "procedure": "valid_coo"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_to_csc",
+      "target": "lil_to_csc",
+      "description": "Apply native lil_to_csc with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid LIL input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csc",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csc"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_to_dense",
+      "target": "lil_to_dense",
+      "description": "Apply native lil_to_dense with copied/caller-owned sparse storage.",
+      "shapes": {
+        "values_out": [
+          "n_values_out1",
+          "n_values_out2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Valid LIL matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "used_values_out2": "required native result extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out",
+      "result_capacity": {
+        "sizes": [
+          "used_values_out1",
+          "used_values_out2"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "lil_matvec",
+      "target": "lil_matvec",
+      "description": "Apply native lil_matvec with copied/caller-owned sparse storage.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Valid LIL matrix.",
+        "x": "Finite vector of length n_cols.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out",
+      "result_capacity": {
+        "sizes": [
+          "used_values_out1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "lil_transpose",
+      "target": "lil_transpose",
+      "description": "Apply native lil_transpose with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Valid LIL matrix.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "dok_from_lil",
+      "target": "dok_from_lil",
+      "description": "Apply native dok_from_lil with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "LIL matrix to convert to DOK.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "lil",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "dok",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_dok"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "lil_from_dok",
+      "target": "lil_from_dok",
+      "description": "Apply native lil_from_dok with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "DOK matrix to convert to LIL.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "dok",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "lil",
+        "completion": {
+          "function": {
+            "source": "src/sparse_dok_lil.f90",
+            "module": "scifort_sparse_dok_lil",
+            "procedure": "valid_lil"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_dok_lil_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

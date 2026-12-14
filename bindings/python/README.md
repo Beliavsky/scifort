@@ -6042,3 +6042,8 @@ retain native one-based indices, explicit capacities and transactional updates.
 add real COO matrices and `api.sparse.nd` real/complex arrays, including native
 reductions, broadcasting, contractions and real selectors, masks and edits.
 Coordinate matrices remain dimension-first; Python indices/axes are zero-based.
+
+[Boolean and editable sparse interfaces](../../docs/sparse_storage_c_api.md)
+add `api.sparse.boolean`, DOK/LIL editing, ragged diagonal construction,
+explicit-state random CSR matrices and grid Laplacian operators. Sparse counts
+retain exact int64 values; complement masks retain their implicit background.

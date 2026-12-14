@@ -27,7 +27,19 @@
     "fb_owned_type_coo_nd": "Internal owned type; C uses opaque handles.",
     "fb_owned_box_coo_nd": "Internal owned type; C uses opaque handles.",
     "fb_owned_type_coo_selector": "Internal owned type; C uses opaque handles.",
-    "fb_owned_box_coo_selector": "Internal owned type; C uses opaque handles."
+    "fb_owned_box_coo_selector": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_bool_mask": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_bool_mask": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_bool_count": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_bool_count": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_dok": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_dok": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_lil": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_lil": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_diagonal": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_diagonal": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_laplacian": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_laplacian": "Internal owned type; C uses opaque handles."
   },
   "subroutines": {
     "csr_create": {
@@ -443,6 +455,258 @@
         "handle": {
           "type": "sparse_coo_selector",
           "release_symbol": "scifort_sparse_coo_selector_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "bool_mask_create": {
+      "symbol": "scifort_sparse_bool_mask_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "bool_mask_destroy": {
+      "symbol": "scifort_sparse_bool_mask_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_bool_mask",
+          "release_symbol": "scifort_sparse_bool_mask_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "bool_count_create": {
+      "symbol": "scifort_sparse_bool_count_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_bool_count",
+          "release_symbol": "scifort_sparse_bool_count_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "bool_count_destroy": {
+      "symbol": "scifort_sparse_bool_count_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_bool_count",
+          "release_symbol": "scifort_sparse_bool_count_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "dok_create": {
+      "symbol": "scifort_sparse_dok_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_dok",
+          "release_symbol": "scifort_sparse_dok_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "dok_destroy": {
+      "symbol": "scifort_sparse_dok_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_dok",
+          "release_symbol": "scifort_sparse_dok_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "lil_create": {
+      "symbol": "scifort_sparse_lil_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_lil",
+          "release_symbol": "scifort_sparse_lil_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "lil_destroy": {
+      "symbol": "scifort_sparse_lil_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_lil",
+          "release_symbol": "scifort_sparse_lil_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "diagonal_create": {
+      "symbol": "scifort_sparse_diagonal_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_diagonal",
+          "release_symbol": "scifort_sparse_diagonal_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "diagonal_destroy": {
+      "symbol": "scifort_sparse_diagonal_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_diagonal",
+          "release_symbol": "scifort_sparse_diagonal_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "laplacian_create": {
+      "symbol": "scifort_sparse_laplacian_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_laplacian",
+          "release_symbol": "scifort_sparse_laplacian_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "laplacian_destroy": {
+      "symbol": "scifort_sparse_laplacian_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native cubic_scalar values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_laplacian",
+          "release_symbol": "scifort_sparse_laplacian_destroy"
         }
       },
       "argument_docs": {

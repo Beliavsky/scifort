@@ -749,5 +749,11 @@
   "sparse_coo_nd_index.json",
   "sparse_coo_nd_edit.json",
   "sparse_coo_nd_filter.json",
-  "sparse_coo_fields.json"
+  "sparse_coo_fields.json",
+  "sparse_coo_nd_bool.json",
+  "sparse_coo_nd_bool_reduce.json",
+  "sparse_dok_lil.json",
+  "sparse_constructors.json",
+  "sparse_laplacian_nd.json",
+  "sparse_storage_fields.json"
 ]

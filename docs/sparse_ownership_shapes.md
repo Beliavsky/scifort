@@ -7,6 +7,50 @@ Source: `src/c_api/generated/sparse_ownership.f90`; module: `scifort_sparse_owne
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## bool_count_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_bool_count` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_bool_count_destroy`; copied aliases become invalid.
+
+## bool_count_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_bool_count` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_bool_count_destroy`; copied aliases become invalid.
+
+## bool_mask_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_bool_mask` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_bool_mask_destroy`; copied aliases become invalid.
+
+## bool_mask_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_bool_mask` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_bool_mask_destroy`; copied aliases become invalid.
+
 ## bsr_create
 
 Manage caller-owned native cubic_scalar values.
@@ -226,3 +270,91 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `sparse_dia` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_dia_destroy`; copied aliases become invalid.
+
+## diagonal_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_diagonal` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_diagonal_destroy`; copied aliases become invalid.
+
+## diagonal_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_diagonal` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_diagonal_destroy`; copied aliases become invalid.
+
+## dok_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_dok` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_dok_destroy`; copied aliases become invalid.
+
+## dok_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_dok` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_dok_destroy`; copied aliases become invalid.
+
+## laplacian_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_laplacian` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_laplacian_destroy`; copied aliases become invalid.
+
+## laplacian_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_laplacian` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_laplacian_destroy`; copied aliases become invalid.
+
+## lil_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_lil` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_lil_destroy`; copied aliases become invalid.
+
+## lil_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_lil` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_lil_destroy`; copied aliases become invalid.

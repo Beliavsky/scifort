@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_constructors.f90",
+  "native_module": "scifort_sparse_constructors",
+  "module": "scifort_sparse_constructors_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "csr_diags_array",
+      "target": "csr_diags_array",
+      "description": "Apply native csr_diags_array with copied/caller-owned sparse storage.",
+      "shapes": {
+        "diagonals": [
+          "n_diagonals1"
+        ],
+        "offsets": [
+          "n_offsets1"
+        ]
+      },
+      "argument_docs": {
+        "diagonals": "Ragged, unpadded diagonal arrays.",
+        "offsets": "Column-minus-row offsets; must be distinct.",
+        "n_rows": "Explicit number of rows; requires n_cols.",
+        "n_cols": "Explicit number of columns; requires n_rows.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_array_arguments": {
+        "diagonals": {
+          "type": "diagonal",
+          "access": "snapshot"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "csr_random",
+      "target": "csr_random",
+      "description": "Apply native csr_random with copied/caller-owned sparse storage.",
+      "shapes": {
+        "data_values": [
+          "n_data_values1"
+        ]
+      },
+      "argument_docs": {
+        "n_rows": "Matrix rows, nonnegative.",
+        "n_cols": "Matrix columns, nonnegative.",
+        "density": "Fraction of stored positions in [0, 1].",
+        "state": "Explicit RNG, committed only on success.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "distribution": "'uniform' (default) or 'normal'.",
+        "data_values": "Optional explicit stored values, size nnz.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "value_arguments": {
+        "state": {
+          "source": "src/random.f90",
+          "module": "scifort_random",
+          "type": "rng_state",
+          "copy_policy": "allocatable_value",
+          "allocation_status": 8,
+          "component_types": []
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    },
+    {
+      "name": "csr_rand",
+      "target": "csr_rand",
+      "description": "Apply native csr_rand with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "n_rows": "Matrix rows, nonnegative.",
+        "n_cols": "Matrix columns, nonnegative.",
+        "density": "Fraction of stored positions in [0, 1].",
+        "state": "Explicit SciFort RNG.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "value_arguments": {
+        "state": {
+          "source": "src/random.f90",
+          "module": "scifort_random",
+          "type": "rng_state",
+          "copy_policy": "allocatable_value",
+          "allocation_status": 8,
+          "component_types": []
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    },
+    {
+      "name": "csr_random_array",
+      "target": "csr_random_array",
+      "description": "Apply native csr_random with copied/caller-owned sparse storage.",
+      "shapes": {
+        "data_values": [
+          "n_data_values1"
+        ]
+      },
+      "argument_docs": {
+        "n_rows": "Matrix rows, nonnegative.",
+        "n_cols": "Matrix columns, nonnegative.",
+        "density": "Fraction of stored positions in [0, 1].",
+        "state": "Explicit RNG, committed only on success.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "distribution": "'uniform' (default) or 'normal'.",
+        "data_values": "Optional explicit stored values, size nnz.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "specific": "csr_random",
+      "value_arguments": {
+        "state": {
+          "source": "src/random.f90",
+          "module": "scifort_random",
+          "type": "rng_state",
+          "copy_policy": "allocatable_value",
+          "allocation_status": 8,
+          "component_types": []
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "csr",
+        "completion": {
+          "function": {
+            "source": "src/sparse.f90",
+            "module": "scifort_sparse",
+            "procedure": "valid_csr"
+          },
+          "success": true,
+          "failure_status": 1
+        },
+        "commit_inputs": true
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_constructors_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

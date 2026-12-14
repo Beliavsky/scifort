@@ -102,6 +102,72 @@
       "copy_policy": "allocatable_value",
       "allocation_status": 8,
       "component_types": []
+    },
+    "bool_mask": {
+      "source": "src/sparse_coo_nd_bool.f90",
+      "module": "scifort_sparse_coo_nd_bool",
+      "type": "coo_nd_bool_mask",
+      "create": "bool_mask_create",
+      "destroy": "bool_mask_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "bool_count": {
+      "source": "src/sparse_coo_nd_bool_reduce.f90",
+      "module": "scifort_sparse_coo_nd_bool_reduce",
+      "type": "coo_nd_bool_count_array",
+      "create": "bool_count_create",
+      "destroy": "bool_count_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "dok": {
+      "source": "src/sparse_dok_lil.f90",
+      "module": "scifort_sparse_dok_lil",
+      "type": "dok_matrix",
+      "create": "dok_create",
+      "destroy": "dok_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "lil": {
+      "source": "src/sparse_dok_lil.f90",
+      "module": "scifort_sparse_dok_lil",
+      "type": "lil_matrix",
+      "create": "lil_create",
+      "destroy": "lil_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/sparse_dok_lil.f90",
+          "module": "scifort_sparse_dok_lil",
+          "type": "lil_row"
+        }
+      ]
+    },
+    "diagonal": {
+      "source": "src/sparse_constructors.f90",
+      "module": "scifort_sparse_constructors",
+      "type": "sparse_diagonal",
+      "create": "diagonal_create",
+      "destroy": "diagonal_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "laplacian": {
+      "source": "src/sparse_laplacian_nd.f90",
+      "module": "scifort_sparse_laplacian_nd",
+      "type": "laplacian_nd_operator",
+      "create": "laplacian_create",
+      "destroy": "laplacian_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
     }
   },
   "output": "src/c_api/generated/sparse_ownership.f90"

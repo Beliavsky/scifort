@@ -1,3 +1,15 @@
+## 2026-12-14 - Boolean, editable and structured sparse foreign interfaces
+
+- Add 104 generated C/Python entries for Boolean COO masks and exact int64
+  counts, DOK/LIL editing, diagonal/random CSR constructors and grid Laplacians.
+- Add six opaque owner types, copied public fields and Python conveniences for
+  zero-based points/axes, conversion, reduction, editing and matrix products.
+- Preserve RNG state and destination together on failed random construction.
+- Document purpose and constrained-array shapes for 102 procedures in five native providers;
+  parsed numerical code and signatures are unchanged.
+- Add native-provider, C11/C++11 and Python reference/lifetime tests, including
+  implicit-true masks, counts beyond binary64 precision and failed updates.
+
 ## 2026-12-13 - Intrinsic-safe allocated output aliases
 
 - Extend reviewed numeric argument aliases to required outputs and capacity

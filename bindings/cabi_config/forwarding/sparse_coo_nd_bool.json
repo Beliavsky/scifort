@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo_nd_bool.f90",
+  "native_module": "scifort_sparse_coo_nd_bool",
+  "module": "scifort_sparse_coo_nd_bool_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid_coo_nd_bool_mask",
+      "target": "valid_coo_nd_bool_mask",
+      "description": "Apply native valid_coo_nd_bool_mask with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "mask": "Candidate sparse Boolean mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "mask": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "coo_nd_bool_from_points",
+      "target": "coo_nd_bool_from_points",
+      "description": "Apply native coo_nd_bool_from_points with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "argument_docs": {
+        "dims": "Nonnegative shape extents.",
+        "points": "One-based (ndim,npoints) exceptions; duplicates allowed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "default_value": "Uniform background; default false.",
+        "max_exceptions": "Maximum unique exceptions; default 1e6.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_from_coo",
+      "target": "coo_nd_bool_from_coo",
+      "description": "Apply native coo_nd_bool_from_coo with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Real COO mask; duplicates are summed first.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "complement": "True returns logical NOT of numerical nonzero mask.",
+        "max_exceptions": "Maximum stored exception coordinates.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_to_coo",
+      "target": "coo_nd_bool_to_coo",
+      "description": "Apply native coo_nd_bool_to_coo with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "mask": "Boolean mask to materialize.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum stored COO entries; default 1e6.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "mask": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_not",
+      "target": "coo_nd_bool_not",
+      "description": "Apply native coo_nd_bool_not with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "mask": "Input Boolean mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "mask": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_and",
+      "target": "coo_nd_bool_and",
+      "description": "Apply native coo_nd_bool_and with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "bool_mask",
+          "access": "read"
+        },
+        "b": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_or",
+      "target": "coo_nd_bool_or",
+      "description": "Apply native coo_nd_bool_or with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "bool_mask",
+          "access": "read"
+        },
+        "b": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_xor",
+      "target": "coo_nd_bool_xor",
+      "description": "Apply native coo_nd_bool_xor with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "bool_mask",
+          "access": "read"
+        },
+        "b": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_difference",
+      "target": "coo_nd_bool_difference",
+      "description": "Apply native coo_nd_bool_difference with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Left mask.",
+        "b": "Right mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "bool_mask",
+          "access": "read"
+        },
+        "b": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_get",
+      "target": "coo_nd_bool_get",
+      "description": "Apply native coo_nd_bool_get with copied/caller-owned sparse storage.",
+      "shapes": {
+        "point": [
+          "n_point1"
+        ]
+      },
+      "argument_docs": {
+        "mask": "Boolean mask.",
+        "point": "One-based coordinate tuple.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "mask": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "coo_nd_bool_count_true",
+      "target": "coo_nd_bool_count_true",
+      "description": "Apply native coo_nd_bool_count_true with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "mask": "Boolean mask.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "mask": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "result_integer_kind": {
+        "module": "iso_fortran_env",
+        "kind": "int64",
+        "bits": 64
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "coo_nd_bool_compare_scalar",
+      "target": "coo_nd_bool_compare_scalar",
+      "description": "Apply native coo_nd_bool_compare_scalar with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Real COO array, possibly with duplicates/zeros.",
+        "op": "One of >, >=, <, <=, ==, /=, abs>.",
+        "threshold": "Finite scalar threshold.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_exceptions": "Exception storage cap.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_exceptions": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "bool_mask",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_bool.f90",
+            "module": "scifort_sparse_coo_nd_bool",
+            "procedure": "valid_coo_nd_bool_mask"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_bool_filter",
+      "target": "coo_nd_bool_filter",
+      "description": "Apply native coo_nd_bool_filter with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Real COO source; duplicates and zeros preserved.",
+        "mask": "Boolean mask with matching shape.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum output stored entries; default 1e6.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        },
+        "mask": {
+          "type": "bool_mask",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_coo_nd_bool_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}
