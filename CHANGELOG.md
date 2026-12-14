@@ -1,3 +1,10 @@
+## 2026-12-14 - Aggregate score procedure contracts
+
+- Document purpose and observation-vector dimensions for all 151 aggregate
+  score implementations, covering 130 public family APIs and integer overloads.
+- Document independent observation/probability lengths and probability-ordered
+  output components for Poisson-binomial scores; retain the numerical AST.
+
 ## 2026-12-14 - Coverage audit syntax and lexical associations
 
 - Inspect named SELECT RANK associations and recursive elemental function

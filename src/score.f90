@@ -333,7 +333,10 @@ module scifort_score
 contains
 
     pure function normal_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the normal log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -353,7 +356,10 @@ contains
     end function normal_score
 
     pure function uniform_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the uniform log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! support width, > 0 (default 1)
         real(dp) :: score(2)
@@ -375,7 +381,10 @@ contains
     end function uniform_score
 
     pure function exponential_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the exponential log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! inverse rate, > 0 (default 1)
         real(dp) :: score(2)
@@ -396,7 +405,10 @@ contains
     end function exponential_score
 
     pure function laplace_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the laplace log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! center (default 0)
         real(dp), intent(in), optional :: scale !! mean absolute deviation, > 0 (default 1)
         real(dp) :: score(2)
@@ -422,7 +434,10 @@ contains
     end function laplace_score
 
     pure function logistic_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the logistic log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! center (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -444,7 +459,10 @@ contains
     end function logistic_score
 
     pure function cauchy_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the cauchy log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! center (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -466,7 +484,10 @@ contains
     end function cauchy_score
 
     pure function rayleigh_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the rayleigh log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -490,7 +511,10 @@ contains
     end function rayleigh_score
 
     pure function gamma_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gamma log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -518,7 +542,10 @@ contains
     end function gamma_score
 
     pure function chi2_score(data, df, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the chi2 log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -546,7 +573,10 @@ contains
     end function chi2_score
 
     pure function t_score(data, df, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the t log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! center (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -576,7 +606,10 @@ contains
     end function t_score
 
     pure function lognormal_score(data, s, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the lognormal log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: s !! log-space shape, > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -606,7 +639,10 @@ contains
     end function lognormal_score
 
     pure function weibull_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the weibull log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -636,7 +672,10 @@ contains
     end function weibull_score
 
     pure function pareto_score(data, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the pareto log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: b !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -662,7 +701,10 @@ contains
     end function pareto_score
 
     pure function beta_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the beta log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! first shape parameter, > 0
         real(dp), intent(in) :: b !! second shape parameter, > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -692,7 +734,10 @@ contains
     end function beta_score
 
     pure function f_score(data, dfn, dfd, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the f log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: dfn !! numerator degrees of freedom, > 0
         real(dp), intent(in) :: dfd !! denominator degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -730,7 +775,10 @@ contains
     end function f_score
 
     pure function gumbel_r_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gumbel_r log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -752,7 +800,10 @@ contains
     end function gumbel_r_score
 
     pure function gumbel_l_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gumbel_l log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -774,7 +825,10 @@ contains
     end function gumbel_l_score
 
     pure function powerlaw_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the powerlaw log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! finite positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -800,7 +854,10 @@ contains
     end function powerlaw_score
 
     pure function triang_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the triang log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! standardized mode, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -839,7 +896,10 @@ contains
     end function triang_score
 
     pure function genpareto_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the genpareto log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! finite shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -872,7 +932,10 @@ contains
     end function genpareto_score
 
     pure function arcsine_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the arcsine log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
         real(dp) :: score(2)
@@ -896,7 +959,10 @@ contains
     end function arcsine_score
 
     pure function halfnorm_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the halfnorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -917,7 +983,10 @@ contains
     end function halfnorm_score
 
     pure function halfcauchy_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the halfcauchy log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -938,7 +1007,10 @@ contains
     end function halfcauchy_score
 
     pure function lomax_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the lomax log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -961,7 +1033,10 @@ contains
     end function lomax_score
 
     pure function chi_score(data, df, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the chi log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, finite and > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -988,7 +1063,10 @@ contains
     end function chi_score
 
     pure function maxwell_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the maxwell log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1012,7 +1090,10 @@ contains
     end function maxwell_score
 
     pure function cosine_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the cosine log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1034,7 +1115,10 @@ contains
     end function cosine_score
 
     pure function semicircular_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the semicircular log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1056,7 +1140,10 @@ contains
     end function semicircular_score
 
     pure function anglit_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the anglit log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1078,7 +1165,10 @@ contains
     end function anglit_score
 
     pure function moyal_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the moyal log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1100,7 +1190,10 @@ contains
     end function moyal_score
 
     pure function landau_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the landau log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: score(2)
@@ -1131,7 +1224,10 @@ contains
     end function landau_score
 
     pure function hypsecant_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the hypsecant log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1151,7 +1247,10 @@ contains
     end function hypsecant_score
 
     pure function halflogistic_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the halflogistic log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: score(2)
@@ -1189,7 +1288,10 @@ contains
     end function genpareto_shape_term
 
     pure function bernoulli_score_real(data, p, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the bernoulli log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: score(1)
@@ -1208,7 +1310,10 @@ contains
     end function bernoulli_score_real
 
     pure function bernoulli_score_int(data, p, loc) result(score)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the bernoulli log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: score(1)
@@ -1217,7 +1322,10 @@ contains
     end function bernoulli_score_int
 
     pure function poisson_score_real(data, mu, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the poisson log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: mu !! mean, strictly positive for a finite score
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: score(1)
@@ -1235,7 +1343,10 @@ contains
     end function poisson_score_real
 
     pure function poisson_score_int(data, mu, loc) result(score)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the poisson log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: mu !! mean, strictly positive for a finite score
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: score(1)
@@ -1244,7 +1355,10 @@ contains
     end function poisson_score_int
 
     pure function geometric_score_real(data, p, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the geometric log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: score(1)
@@ -1263,7 +1377,10 @@ contains
     end function geometric_score_real
 
     pure function geometric_score_int(data, p, loc) result(score)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the geometric log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: score(1)
@@ -1272,7 +1389,10 @@ contains
     end function geometric_score_int
 
     pure function binomial_score_real(data, n, p, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the binomial log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: n !! number of trials, a nonnegative integer value
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1292,7 +1412,10 @@ contains
     end function binomial_score_real
 
     pure function binomial_score_int(data, n, p, loc) result(score)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the binomial log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent count observations
         integer, intent(in) :: n !! number of trials, >= 0
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1302,7 +1425,10 @@ contains
     end function binomial_score_int
 
     pure function negative_binomial_score_real(data, n, p, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the negative_binomial log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: n !! required successes, > 0
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1323,7 +1449,10 @@ contains
     end function negative_binomial_score_real
 
     pure function negative_binomial_score_int(data, n, p, loc) result(score)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! SciFort extension: gradient of the negative_binomial log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent count observations
         real(dp), intent(in) :: n !! required successes, > 0
         real(dp), intent(in) :: p !! success probability, strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1333,7 +1462,10 @@ contains
     end function negative_binomial_score_int
 
     pure function invgamma_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the invgamma log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive inverse-gamma shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1355,7 +1487,10 @@ contains
     end function invgamma_score
 
     pure function invgauss_score(data, mu_shape, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the invgauss log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: mu_shape !! positive inverse-Gaussian shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1379,7 +1514,10 @@ contains
     end function invgauss_score
 
     pure function levy_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the levy log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: score(2)
@@ -1399,7 +1537,10 @@ contains
     end function levy_score
 
     pure function loglaplace_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the loglaplace log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive log-Laplace shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1438,7 +1579,10 @@ contains
 
 
     pure function bradford_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the bradford log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive Bradford shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -1467,7 +1611,10 @@ contains
     end function bradford_score
 
     pure function truncexpon_score(data, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the truncexpon log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: b !! positive standardized upper endpoint
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1495,7 +1642,10 @@ contains
     end function truncexpon_score
 
     pure function fisk_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the fisk log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive Fisk shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1529,7 +1679,10 @@ contains
     end function fisk_score
 
     pure function dweibull_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the dweibull log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive double-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1566,7 +1719,10 @@ contains
     end function dweibull_score
 
     pure function alpha_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the alpha log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive alpha shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1594,7 +1750,10 @@ contains
     end function alpha_score
 
     pure function fatiguelife_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the fatiguelife log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive fatigue-life shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1623,7 +1782,10 @@ contains
     end function fatiguelife_score
 
     pure function genlogistic_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the genlogistic log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive generalized-logistic shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1649,7 +1811,10 @@ contains
     end function genlogistic_score
 
     pure function gennorm_score(data, beta, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gennorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: beta !! positive generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1688,7 +1853,10 @@ contains
     end function gennorm_score
 
     pure function nakagami_score(data, nu, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the nakagami log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: nu !! positive Nakagami shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1712,7 +1880,10 @@ contains
     end function nakagami_score
 
     pure function powernorm_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the powernorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive power-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1732,7 +1903,10 @@ contains
     end function powernorm_score
 
     pure function loggamma_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the loggamma log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive log-gamma shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1752,7 +1926,10 @@ contains
     end function loggamma_score
 
     pure function wald_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the wald log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: score(2)
@@ -1770,7 +1947,10 @@ contains
 
 
     pure function gompertz_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gompertz log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive Gompertz shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1790,7 +1970,10 @@ contains
     end function gompertz_score
 
     pure function invweibull_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the invweibull log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive inverse-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1815,7 +1998,10 @@ contains
     end function invweibull_score
 
     pure function betaprime_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the betaprime log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive first beta-prime shape parameter
         real(dp), intent(in) :: b !! positive second beta-prime shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1843,7 +2029,10 @@ contains
     end function betaprime_score
 
     pure function burr12_score(data, c, d, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the burr12 log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive first Burr-XII shape parameter
         real(dp), intent(in) :: d !! positive second Burr-XII shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1882,7 +2071,10 @@ contains
     end function burr12_score
 
     pure function genhalflogistic_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the genhalflogistic log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive generalized half-logistic shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1915,7 +2107,10 @@ contains
     end function genhalflogistic_score
 
     pure function exponpow_score(data, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the exponpow log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: b !! positive exponential-power shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1942,7 +2137,10 @@ contains
     end function exponpow_score
 
     pure function exponweib_score(data, a, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the exponweib log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive exponentiation shape parameter
         real(dp), intent(in) :: c !! positive Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1974,7 +2172,10 @@ contains
     end function exponweib_score
 
     pure function powerlognorm_score(data, c, s, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the powerlognorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive power shape parameter
         real(dp), intent(in) :: s !! positive lognormal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2003,7 +2204,10 @@ contains
     end function powerlognorm_score
 
     pure function levy_l_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the levy_l log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: score(2)
@@ -2026,7 +2230,10 @@ contains
     end function levy_l_score
 
     pure function weibull_max_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the weibull_max log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive Weibull-maximum shape parameter
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2052,7 +2259,10 @@ contains
     end function weibull_max_score
 
     pure function rdist_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the rdist log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive R-distribution shape parameter
         real(dp), intent(in), optional :: loc !! center of support (default 0)
         real(dp), intent(in), optional :: scale !! positive half-width (default 1)
@@ -2077,7 +2287,10 @@ contains
     end function rdist_score
 
     pure function skewcauchy_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the skewcauchy log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! skewness parameter strictly between -1 and 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2119,7 +2332,10 @@ contains
 
 
     pure function dgamma_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the dgamma log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive finite shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2145,7 +2361,10 @@ contains
     end function dgamma_score
 
     pure function laplace_asymmetric_score(data, kappa, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the laplace_asymmetric log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: kappa !! positive finite asymmetry parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2176,7 +2395,10 @@ contains
     end function laplace_asymmetric_score
 
     pure function truncnorm_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the truncnorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! finite standardized lower truncation point
         real(dp), intent(in) :: b !! finite standardized upper truncation point greater than a
         real(dp), intent(in), optional :: loc !! parent-normal location (default 0)
@@ -2204,7 +2426,10 @@ contains
     end function truncnorm_score
 
     pure function loguniform_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the loguniform log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive finite standardized lower endpoint
         real(dp), intent(in) :: b !! finite standardized upper endpoint greater than a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2283,7 +2508,10 @@ contains
     end function nan_value
 
     pure function foldnorm_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the foldnorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2314,7 +2542,10 @@ contains
     end function foldnorm_score
 
     pure function foldcauchy_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the foldcauchy log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2350,7 +2581,10 @@ contains
     end function foldcauchy_score
 
     pure function recipinvgauss_score(data, mu_shape, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the recipinvgauss log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: mu_shape !! positive reciprocal inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2378,7 +2612,10 @@ contains
     end function recipinvgauss_score
 
     pure function truncpareto_score(data, b, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the truncpareto log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: b !! finite nonzero Pareto exponent
         real(dp), intent(in) :: c !! standardized upper endpoint greater than one
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2415,7 +2652,10 @@ contains
 
 
     pure function exponnorm_score(data, k, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the exponnorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: k !! positive exponential-to-normal scale ratio
         real(dp), intent(in), optional :: loc !! normal-component location (default 0)
         real(dp), intent(in), optional :: scale !! normal-component scale (default 1)
@@ -2441,7 +2681,10 @@ contains
     end function exponnorm_score
 
     pure function johnsonsb_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the johnsonsb log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! finite first Johnson SB shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SB shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2472,7 +2715,10 @@ contains
     end function johnsonsb_score
 
     pure function johnsonsu_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the johnsonsu log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! finite first Johnson SU shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SU shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2500,7 +2746,10 @@ contains
     end function johnsonsu_score
 
     pure function trapezoid_score(data, c, d, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the trapezoid log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! standardized left plateau edge in [0,1]
         real(dp), intent(in) :: d !! standardized right plateau edge in [c,1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2578,7 +2827,10 @@ contains
     end function inverse_expm1_score
 
     pure function burr_score(data, c, d, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the burr log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive finite first Burr shape parameter
         real(dp), intent(in) :: d !! positive finite second Burr shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2613,7 +2865,10 @@ contains
     end function burr_score
 
     pure function mielke_score(data, k, s, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the mielke log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: k !! positive finite beta-kappa first shape parameter
         real(dp), intent(in) :: s !! positive finite beta-kappa second shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2649,7 +2904,10 @@ contains
     end function mielke_score
 
     pure function gibrat_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gibrat log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: score(2)
@@ -2660,7 +2918,10 @@ contains
     end function gibrat_score
 
     pure function wrapcauchy_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the wrapcauchy log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! wrapped-Cauchy concentration parameter in (0,1)
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2693,7 +2954,10 @@ contains
 
 
     pure function genextreme_score(data, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the genextreme log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! finite generalized-extreme-value shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2732,7 +2996,10 @@ contains
     end function genextreme_score
 
     pure function kappa3_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the kappa3 log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive finite kappa shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2765,7 +3032,10 @@ contains
     end function kappa3_score
 
     pure function kappa4_score(data, h, k, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the kappa4 log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: h !! finite first kappa shape parameter
         real(dp), intent(in) :: k !! finite second kappa shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2819,7 +3089,10 @@ contains
     end function kappa4_score
 
     pure function truncweibull_min_score(data, c, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the truncweibull_min log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: c !! positive finite Weibull shape parameter
         real(dp), intent(in) :: a !! standardized lower truncation point, >= 0
         real(dp), intent(in) :: b !! standardized upper truncation point, > a
@@ -2888,7 +3161,10 @@ contains
     end function logistic01
 
     pure function gengamma_score(data, a, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gengamma log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive finite gamma-shape parameter
         real(dp), intent(in) :: c !! finite nonzero power parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2921,7 +3197,10 @@ contains
     end function gengamma_score
 
     pure function halfgennorm_score(data, beta, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the halfgennorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: beta !! positive finite generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2952,7 +3231,10 @@ contains
     end function halfgennorm_score
 
     pure function argus_score(data, chi, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the argus log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: chi !! positive finite ARGUS shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! support width, > 0 (default 1)
@@ -2987,7 +3269,10 @@ contains
     end function argus_score
 
     pure function erlang_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the erlang log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive shape; conventionally integer-valued
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3001,7 +3286,10 @@ contains
 
 
     pure function crystalball_score(data, beta, m, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the crystalball log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: beta !! positive tail-transition magnitude
         real(dp), intent(in) :: m !! power-law exponent, > 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3045,7 +3333,10 @@ contains
     end function crystalball_score
 
     pure function jf_skew_t_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the jf_skew_t log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive left-shape parameter
         real(dp), intent(in) :: b !! positive right-shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3085,7 +3376,10 @@ contains
     end function jf_skew_t_score
 
     pure function pearson3_score(data, skew, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the pearson3 log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: skew !! finite Pearson III skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3129,7 +3423,10 @@ contains
     end function pearson3_score
 
     pure function rel_breitwigner_score(data, rho, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the rel_breitwigner log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: rho !! positive resonance-to-width ratio
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3161,7 +3458,10 @@ contains
     end function rel_breitwigner_score
 
     pure function genexpon_score(data, a, b, c, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the genexpon log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive first rate parameter
         real(dp), intent(in) :: b !! positive second rate parameter
         real(dp), intent(in) :: c !! positive decay parameter
@@ -3192,7 +3492,10 @@ contains
     end function genexpon_score
 
     pure function skewnorm_score(data, a, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the skewnorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! finite skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3218,7 +3521,10 @@ contains
     end function skewnorm_score
 
     pure function tukeylambda_score(data, lam, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the tukeylambda log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: lam !! finite Tukey lambda shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3262,7 +3568,10 @@ contains
     end function tukeylambda_score
 
     pure function rice_score(data, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the rice log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: b !! nonnegative finite Rice shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3292,7 +3601,10 @@ contains
 
 
     pure function dpareto_lognorm_score(data, u, s, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent positive observations
+        !! SciFort extension: gradient of the dpareto_lognorm log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent positive observations
         real(dp), intent(in) :: u !! finite lognormal location shape parameter
         real(dp), intent(in) :: s !! positive lognormal scale shape parameter
         real(dp), intent(in) :: a !! positive upper-Pareto shape parameter
@@ -3336,7 +3648,10 @@ contains
     end function dpareto_lognorm_score
 
     pure function vonmises_score(data, kappa, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent angular observations
+        !! SciFort extension: gradient of the vonmises log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent angular observations
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! circular location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -3361,7 +3676,10 @@ contains
     end function vonmises_score
 
     pure function vonmises_line_score(data, kappa, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent bounded angular observations
+        !! SciFort extension: gradient of the vonmises_line log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent bounded angular observations
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! support center (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -3390,7 +3708,10 @@ contains
     end function vonmises_line_score
 
     pure function kstwobign_score(data, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent positive observations
+        !! SciFort extension: gradient of the kstwobign log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent positive observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: score(2)
@@ -3417,7 +3738,10 @@ contains
 
 
     pure function irwinhall_score(data, n, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the irwinhall log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: n !! positive integer number of summed uniforms
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -3448,7 +3772,10 @@ contains
     end function irwinhall_score
 
     pure function ksone_score(data, n, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the ksone log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -3479,7 +3806,10 @@ contains
     end function ksone_score
 
     pure function kstwo_score(data, n, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent finite-sample two-sided KS observations
+        !! SciFort extension: gradient of the kstwo log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent finite-sample two-sided KS observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -3510,7 +3840,10 @@ contains
     end function kstwo_score
 
     pure function ncx2_score(data, df, nc, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the ncx2 log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: df !! positive degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -3544,7 +3877,10 @@ contains
     end function ncx2_score
 
     pure function ncf_score(data, dfn, dfd, nc, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the ncf log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: dfn !! positive numerator degrees of freedom
         real(dp), intent(in) :: dfd !! positive denominator degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
@@ -3581,7 +3917,10 @@ contains
 
 
     pure function randint_score_real(data, low, high, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the randint log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: low !! integer lower shape bound, inclusive
         real(dp), intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3594,7 +3933,10 @@ contains
     end function randint_score_real
 
     pure function randint_score_int(data, low, high, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the randint log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: low !! integer lower shape bound, inclusive
         integer, intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3603,7 +3945,10 @@ contains
     end function randint_score_int
 
     pure function planck_score_real(data, lambda, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the planck log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3620,7 +3965,10 @@ contains
     end function planck_score_real
 
     pure function planck_score_int(data, lambda, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the planck log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3628,7 +3976,10 @@ contains
     end function planck_score_int
 
     pure function dlaplace_score_real(data, a, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the dlaplace log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3645,7 +3996,10 @@ contains
     end function dlaplace_score_real
 
     pure function dlaplace_score_int(data, a, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the dlaplace log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3653,7 +4007,10 @@ contains
     end function dlaplace_score_int
 
     pure function logser_score_real(data, p, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the logser log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3672,7 +4029,10 @@ contains
     end function logser_score_real
 
     pure function logser_score_int(data, p, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the logser log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3681,7 +4041,10 @@ contains
 
 
     pure function betabinom_score_real(data, n, a, b, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the betabinom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: n !! nonnegative integer number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -3707,7 +4070,10 @@ contains
     end function betabinom_score_real
 
     pure function betabinom_score_int(data, n, a, b, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the betabinom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: n !! nonnegative number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -3717,7 +4083,10 @@ contains
     end function betabinom_score_int
 
     pure function hypergeom_score_real(data, m, n, draws, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the hypergeom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer Type-I count
         real(dp), intent(in) :: draws !! integer sample size
@@ -3728,7 +4097,10 @@ contains
     end function hypergeom_score_real
 
     pure function hypergeom_score_int(data, m, n, draws, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the hypergeom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! Type-I count
         integer, intent(in) :: draws !! sample size
@@ -3738,7 +4110,10 @@ contains
     end function hypergeom_score_int
 
     pure function nhypergeom_score_real(data, m, n, r, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the nhypergeom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: m !! nonnegative integer population size
         real(dp), intent(in) :: n !! integer success count
         real(dp), intent(in) :: r !! integer failures required
@@ -3749,7 +4124,10 @@ contains
     end function nhypergeom_score_real
 
     pure function nhypergeom_score_int(data, m, n, r, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the nhypergeom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: m !! population size
         integer, intent(in) :: n !! success count
         integer, intent(in) :: r !! failures required
@@ -3759,7 +4137,10 @@ contains
     end function nhypergeom_score_int
 
     pure function boltzmann_score_real(data, lambda, n, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the boltzmann log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in) :: n !! positive integer support size
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3778,7 +4159,10 @@ contains
     end function boltzmann_score_real
 
     pure function boltzmann_score_int(data, lambda, n, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the boltzmann log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         integer, intent(in) :: n !! positive support size
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3788,7 +4172,10 @@ contains
 
 
     pure function betanbinom_score_real(data, n, a, b, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the betanbinom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -3811,7 +4198,10 @@ contains
     end function betanbinom_score_real
 
     pure function betanbinom_score_int(data, n, a, b, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the betanbinom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -3821,7 +4211,10 @@ contains
     end function betanbinom_score_int
 
     pure function yulesimon_score_real(data, alpha, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the yulesimon log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3839,7 +4232,10 @@ contains
     end function yulesimon_score_real
 
     pure function yulesimon_score_int(data, alpha, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the yulesimon log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3847,7 +4243,10 @@ contains
     end function yulesimon_score_int
 
     pure function zipf_score_real(data, a, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the zipf log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3866,7 +4265,10 @@ contains
     end function zipf_score_real
 
     pure function zipf_score_int(data, a, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the zipf log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
         real(dp) :: score(1)
@@ -3874,7 +4276,10 @@ contains
     end function zipf_score_int
 
     pure function zipfian_score_real(data, a, n, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the zipfian log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: a !! nonnegative power exponent
         real(dp), intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3900,7 +4305,10 @@ contains
     end function zipfian_score_real
 
     pure function zipfian_score_int(data, a, n, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the zipfian log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: a !! nonnegative power exponent
         integer, intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3909,7 +4317,10 @@ contains
     end function zipfian_score_int
 
     pure function geninvgauss_score(data, p, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the geninvgauss log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: p !! real generalized-inverse-Gaussian shape
         real(dp), intent(in) :: b !! strictly positive generalized-inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3933,7 +4344,10 @@ contains
     end function geninvgauss_score
 
     pure function norminvgauss_score(data, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the norminvgauss log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive normal-inverse-Gaussian tail shape
         real(dp), intent(in) :: b !! skew shape satisfying abs(b) < a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3957,7 +4371,10 @@ contains
     end function norminvgauss_score
 
     pure function skellam_score_real(data, mu1, mu2, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the skellam log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3977,7 +4394,10 @@ contains
     end function skellam_score_real
 
     pure function skellam_score_int(data, mu1, mu2, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the skellam log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3987,7 +4407,10 @@ contains
 
 
     pure function genhyperbolic_score(data, p, a, b, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the genhyperbolic log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: p !! real generalized-hyperbolic tail shape
         real(dp), intent(in) :: a !! positive generalized-hyperbolic shape
         real(dp), intent(in) :: b !! generalized-hyperbolic skew shape
@@ -4017,7 +4440,10 @@ contains
     end function genhyperbolic_score
 
     pure function nchypergeom_fisher_score_real(data, m, n, draws, odds, loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the nchypergeom_fisher log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -4041,7 +4467,10 @@ contains
     end function nchypergeom_fisher_score_real
 
     pure function nchypergeom_fisher_score_int(data, m, n, draws, odds, loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the nchypergeom_fisher log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! number of Type-I objects
         integer, intent(in) :: draws !! sample size
@@ -4052,7 +4481,10 @@ contains
     end function nchypergeom_fisher_score_int
 
     pure function nct_score(data, df, nc, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the nct log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: df !! positive noncentral-t degrees of freedom
         real(dp), intent(in) :: nc !! finite noncentrality parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -4080,7 +4512,10 @@ contains
     end function nct_score
 
     pure function gausshyper_score(data, a, b, c, zshape, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! SciFort extension: gradient of the gausshyper log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent observations
         real(dp), intent(in) :: a !! positive first beta-shape parameter
         real(dp), intent(in) :: b !! positive second beta-shape parameter
         real(dp), intent(in) :: c !! finite hypergeometric tilt exponent
@@ -4113,7 +4548,10 @@ contains
     end function gausshyper_score
 
     pure function nchypergeom_wallenius_score_real(data,m,n,draws,odds,loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! SciFort extension: gradient of the nchypergeom_wallenius log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -4135,7 +4573,10 @@ contains
     end function nchypergeom_wallenius_score_real
 
     pure function nchypergeom_wallenius_score_int(data,m,n,draws,odds,loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! SciFort extension: gradient of the nchypergeom_wallenius log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! number of Type-I objects
         integer, intent(in) :: draws !! sample size
@@ -4146,8 +4587,13 @@ contains
     end function nchypergeom_wallenius_score_int
 
     pure function poisson_binom_score_real(data,p,loc) result(score)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities
+        !! SciFort extension: gradient of the poisson_binom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        !! nprob = size(p), nprob >= 0; data and probability lengths are independent.
+        !! Return one component for each probability, in input order.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent lattice observations
+        real(dp), intent(in) :: p(:) !! shape (nprob); Bernoulli success probabilities
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: score(size(p))
         real(dp) :: tmp(size(p)), logf, shift
@@ -4164,15 +4610,23 @@ contains
     end function poisson_binom_score_real
 
     pure function poisson_binom_score_int(data,p,loc) result(score)
-        integer, intent(in) :: data(:) !! independent integer observations
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities
+        !! SciFort extension: gradient of the poisson_binom log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        !! nprob = size(p), nprob >= 0; data and probability lengths are independent.
+        !! Return one component for each probability, in input order.
+        integer, intent(in) :: data(:) !! shape (ndata); independent integer observations
+        real(dp), intent(in) :: p(:) !! shape (nprob); Bernoulli success probabilities
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: score(size(p))
         score=poisson_binom_score_real(real(data,dp),p,loc)
     end function poisson_binom_score_int
 
     pure function levy_stable_score(data, alpha, beta, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent Levy-stable observations
+        !! SciFort extension: gradient of the levy_stable log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent Levy-stable observations
         real(dp), intent(in) :: alpha !! stability shape parameter in (0,2]
         real(dp), intent(in) :: beta !! skewness shape parameter in [-1,1]
         real(dp), intent(in), optional :: loc !! S1 location parameter (default 0)
@@ -4230,7 +4684,10 @@ contains
     end function levy_stable_score
 
     pure function studentized_range_score(data, k, df, loc, scale) result(score)
-        real(dp), intent(in) :: data(:) !! independent studentized-range observations
+        !! SciFort extension: gradient of the studentized_range log-likelihood.
+        !! ndata = size(data), ndata >= 0; sum contributions over observations.
+        !! Empty data buffers retain native parameter and support checks.
+        real(dp), intent(in) :: data(:) !! shape (ndata); independent studentized-range observations
         real(dp), intent(in) :: k !! number-of-means shape parameter, > 1
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
