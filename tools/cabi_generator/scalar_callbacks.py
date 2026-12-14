@@ -91,9 +91,10 @@ def declaration(signature, function, rule):
 
 
 def nullable_declaration(signature,pointer,rule):
-    args=['x'+str(i+1) for i in range(rule['arity'])]
+    pure=rule['signature']=='pure_reals_to_real'
+    args=['x'+str(i+1) for i in range(rule['arity'] if pure else 1)]
     return ['        abstract interface',
-        '            pure function '+signature+'('+','.join(args)+') result(value)',
+        '            '+('pure ' if pure else '')+'function '+signature+'('+','.join(args)+') result(value)',
         '                import cg_kind','                implicit none',
         *['                real(cg_kind), intent(in) :: '+a+' !! scalar callback input' for a in args],
         '                real(cg_kind) :: value','            end function','        end interface',

@@ -1,5 +1,41 @@
 # C ABI generator prototype
 
+## Scalar function callback forwarding
+
+For a native `procedure(interface)` taking one working-kind real scalar and
+returning a real scalar, a forwarding entry can review the interface explicitly:
+
+```json
+"callback_adapters": {
+  "f": {
+    "source": "src/solver.f90",
+    "module": "solver_callbacks",
+    "interface": "scalar_function",
+    "category": "real",
+    "rank": 0,
+    "lifetime": "call",
+    "mode": "scalar_function"
+  }
+}
+```
+
+The provider can be local or explicitly imported, including an import alias.
+The generator checks the exact abstract interface: one `intent(in)` scalar,
+a separately declared real result of the configured kind, and no purity or
+procedure-pointer ownership. Numerical bodies are not rewritten.
+
+The forwarding bridge declares `fb_scalar_real_function`, which the C manifest
+can select with a `real_to_real` callback rule and a caller context. Add optional
+function names to the C policy's `nullable_callbacks` list to preserve absence:
+a null C function pointer or Python `None` is passed as an absent native dummy.
+Required null callbacks retain the configured adapter-error behavior.
+
+Optional callbacks are captured in explicitly typed local procedure pointers,
+initialized with `nullify`; no saved pointer or global callback state is added.
+The functions are borrowed until return. Existing callback exception handling,
+caller contexts, ownership restrictions and publication rules still apply.
+Derivative names and solver policies belong in the consuming project.
+
 ## Logical and text fields in scalar record results
 
 A reviewed `result_record` can encode scalar default-logical and fixed-length

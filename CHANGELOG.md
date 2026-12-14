@@ -1,3 +1,10 @@
+## 2026-12-14 - Generated scalar function forwarding
+
+- Forward reviewed scalar-real callbacks, including imported interface aliases
+  and optional derivatives, with explicit interfaces and local pointer capture.
+- Permit reviewed nullable scalar-real C/Python callbacks while preserving native
+  presence, borrowed contexts, reentry and exception behavior.
+
 ## 2026-12-14 - Preserve native record completion details
 
 - Allow an explicit separate output for native numerical completion codes while

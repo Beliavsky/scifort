@@ -111,9 +111,9 @@ def prepare(policy, node, native_args, identifier, kind):
             or len(set(nullable)) != len(nullable) or set(nullable)-optional
             or 'nullable_callbacks' in policy and not nullable):
         raise ValueError('nullable_callbacks must select distinct native optional callbacks')
-    if any(not (predicate_callbacks.is_predicate(callbacks[a]) or complex_callbacks.is_complex(callbacks[a]) or multi_array_callbacks.is_output(callbacks[a]) or callbacks[a]['signature']=='pure_reals_to_real')
+    if any(not (predicate_callbacks.is_predicate(callbacks[a]) or complex_callbacks.is_complex(callbacks[a]) or multi_array_callbacks.is_output(callbacks[a]) or callbacks[a]['signature'] in ('real_to_real','pure_reals_to_real'))
            for a in nullable):
-        raise ValueError('nullable callbacks need a reviewed predicate, complex scalar or multiple-array signature')
+        raise ValueError('nullable callbacks need a reviewed predicate, scalar or multiple-array signature')
     return callbacks, optional
 
 
@@ -219,7 +219,7 @@ def declarations(callbacks):
 
 
 def nullable_declaration(callbacks,arg):
-    if callbacks[arg]['signature']=='pure_reals_to_real':
+    if callbacks[arg]['signature'] in ('real_to_real','pure_reals_to_real'):
         return scalar_callbacks.nullable_declaration(local_name(callbacks,arg,'native_signature'),
             local_name(callbacks,arg,'nullable'),callbacks[arg])
     support = (multi_array_callbacks if multi_array_callbacks.is_output(callbacks[arg]) else
