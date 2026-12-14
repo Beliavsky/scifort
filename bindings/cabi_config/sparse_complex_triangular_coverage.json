@@ -1,0 +1,411 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "has_trans",
+        "trans",
+        "used_x1",
+        "used_x2",
+        "native_info"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 3,
+          "H": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_x1",
+        "n_x2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "trans": "has_trans",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "triangular_csc_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_triangular_triangular_csc_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "has_trans",
+        "trans",
+        "used_x1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 3,
+          "H": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "trans": "has_trans",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "triangular_csc_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_triangular_triangular_csc_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "has_trans",
+        "trans",
+        "used_x1",
+        "used_x2",
+        "native_info"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 3,
+          "H": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_x1",
+        "n_x2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_x1": 0,
+        "n_x2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "trans": "has_trans",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "triangular_csr_matrix",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_x2": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_triangular_triangular_csr_matrix"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "info",
+        "has_lower",
+        "lower",
+        "has_unit_diagonal",
+        "unit_diagonal",
+        "has_trans",
+        "trans",
+        "used_x1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "trans": {
+          "C": 3,
+          "H": 2,
+          "N": 0,
+          "T": 1
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_x1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lower": "has_lower",
+        "trans": "has_trans",
+        "unit_diagonal": "has_unit_diagonal"
+      },
+      "procedure": "triangular_csr_vector",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_triangular_triangular_csr_vector"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/sparse_complex_triangular_bridge.f90",
+  "source_sha256": "36f629af67a5df76cb7d2b806d7a50853236cbb88a9cdbe207f9262d864e0f0f"
+}

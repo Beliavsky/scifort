@@ -1,0 +1,1483 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_iterative_bridge.f90",
+  "module": "scifort_sparse_complex_iterative_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_iterative",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_ITERATIVE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "cg_csr": {
+      "symbol": "scifort_sparse_complex_iterative_cg_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native cg_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Hermitian positive-definite matrix.",
+        "b": "Right-hand side.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative true-residual tolerance.",
+        "atol": "Absolute true-residual tolerance.",
+        "maxiter": "Maximum CG iterations.",
+        "x0": "Starting guess.",
+        "jacobi": "Use diagonal preconditioner.",
+        "iterations": "Number of CG steps.",
+        "residual_norm": "Final true-residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "cg_csc": {
+      "symbol": "scifort_sparse_complex_iterative_cg_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native cg_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Maximum steps.",
+        "x0": "Initial estimate.",
+        "jacobi": "Diagonal preconditioner.",
+        "iterations": "Steps.",
+        "residual_norm": "True residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicg_csr": {
+      "symbol": "scifort_sparse_complex_iterative_bicg_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicg_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "General nonsymmetric CSR matrix.",
+        "b": "RHS of Ax=b.",
+        "x": "Final approximation.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance, default 1e-5.",
+        "atol": "Absolute tolerance, default zero.",
+        "maxiter": "Maximum BiCG iterations.",
+        "x0": "Initial approximation.",
+        "jacobi": "Use Jacobi instead of identity.",
+        "iterations": "Executed iterations.",
+        "residual_norm": "True Euclidean residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicg_csr_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_bicg_csr_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicg_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "General nonsymmetric CSR matrix.",
+        "b": "RHS of Ax=b.",
+        "x": "Final approximation.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance, default 1e-5.",
+        "atol": "Absolute tolerance, default zero.",
+        "maxiter": "Maximum BiCG iterations.",
+        "x0": "Initial approximation.",
+        "jacobi": "Use Jacobi instead of identity.",
+        "iterations": "Executed iterations.",
+        "residual_norm": "True Euclidean residual norm.",
+        "ilu": "Optional ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicg_csc": {
+      "symbol": "scifort_sparse_complex_iterative_bicg_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicg_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Iteration limit.",
+        "x0": "Starting guess.",
+        "jacobi": "Jacobi preconditioner.",
+        "iterations": "Number of iterations.",
+        "residual_norm": "Norm of original residual.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicg_csc_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_bicg_csc_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicg_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Iteration limit.",
+        "x0": "Starting guess.",
+        "jacobi": "Jacobi preconditioner.",
+        "iterations": "Number of iterations.",
+        "residual_norm": "Norm of original residual.",
+        "ilu": "Optional ILU(0) preconditioner.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicgstab_csr": {
+      "symbol": "scifort_sparse_complex_iterative_bicgstab_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicgstab_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Nonsymmetric complex CSR matrix.",
+        "b": "Right-hand side.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative true-residual tolerance.",
+        "atol": "Absolute true-residual tolerance.",
+        "maxiter": "Maximum BiCGSTAB steps.",
+        "x0": "Initial estimate.",
+        "jacobi": "Right Jacobi preconditioner.",
+        "iterations": "Number of steps.",
+        "residual_norm": "Final true-residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicgstab_csr_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_bicgstab_csr_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicgstab_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Nonsymmetric complex CSR matrix.",
+        "b": "Right-hand side.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative true-residual tolerance.",
+        "atol": "Absolute true-residual tolerance.",
+        "maxiter": "Maximum BiCGSTAB steps.",
+        "x0": "Initial estimate.",
+        "jacobi": "Right Jacobi preconditioner.",
+        "iterations": "Number of steps.",
+        "residual_norm": "Final true-residual norm.",
+        "ilu": "Validated ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicgstab_csc": {
+      "symbol": "scifort_sparse_complex_iterative_bicgstab_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicgstab_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Maximum steps.",
+        "x0": "Initial estimate.",
+        "jacobi": "Diagonal preconditioner.",
+        "iterations": "Steps.",
+        "residual_norm": "True residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "bicgstab_csc_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_bicgstab_csc_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native bicgstab_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Maximum steps.",
+        "x0": "Initial estimate.",
+        "jacobi": "Diagonal preconditioner.",
+        "iterations": "Steps.",
+        "residual_norm": "True residual norm.",
+        "ilu": "Validated ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "gmres_csr": {
+      "symbol": "scifort_sparse_complex_iterative_gmres_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gmres_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "General complex CSR matrix.",
+        "b": "Right-hand side.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative true-residual tolerance.",
+        "atol": "Absolute true-residual tolerance.",
+        "maxiter": "Maximum restart cycles.",
+        "restart": "Arnoldi dimension, default min(20,n).",
+        "x0": "Starting guess.",
+        "jacobi": "Apply right Jacobi preconditioner.",
+        "iterations": "Number of Arnoldi steps.",
+        "residual_norm": "Final true-residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_restart": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "restart": "has_restart",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "gmres_csr_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_gmres_csr_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gmres_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "General complex CSR matrix.",
+        "b": "Right-hand side.",
+        "x": "Computed solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative true-residual tolerance.",
+        "atol": "Absolute true-residual tolerance.",
+        "maxiter": "Maximum restart cycles.",
+        "restart": "Arnoldi dimension, default min(20,n).",
+        "x0": "Starting guess.",
+        "jacobi": "Apply right Jacobi preconditioner.",
+        "iterations": "Number of Arnoldi steps.",
+        "residual_norm": "Final true-residual norm.",
+        "ilu": "Validated ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_restart": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "restart": "has_restart",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "gmres_csc": {
+      "symbol": "scifort_sparse_complex_iterative_gmres_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gmres_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Maximum restart cycles.",
+        "restart": "Arnoldi dimension.",
+        "x0": "Initial estimate.",
+        "jacobi": "Diagonal preconditioner.",
+        "iterations": "Total Arnoldi steps.",
+        "residual_norm": "True residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_restart": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "restart": "has_restart",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "gmres_csc_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_gmres_csc_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gmres_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Maximum restart cycles.",
+        "restart": "Arnoldi dimension.",
+        "x0": "Initial estimate.",
+        "jacobi": "Diagonal preconditioner.",
+        "iterations": "Total Arnoldi steps.",
+        "residual_norm": "True residual norm.",
+        "ilu": "Validated ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_restart": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "restart": "has_restart",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "qmr_csr": {
+      "symbol": "scifort_sparse_complex_iterative_qmr_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native qmr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "General nonsymmetric CSR matrix.",
+        "b": "RHS of Ax=b.",
+        "x": "Final approximation.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance, default 1e-5.",
+        "atol": "Absolute tolerance, default zero.",
+        "maxiter": "Maximum QMR iterations.",
+        "x0": "Starting guess.",
+        "jacobi": "Use Jacobi preconditioning.",
+        "iterations": "Number of QMR steps.",
+        "residual_norm": "Final true residual norm.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "qmr_csr_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_qmr_csr_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native qmr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "General nonsymmetric CSR matrix.",
+        "b": "RHS of Ax=b.",
+        "x": "Final approximation.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance, default 1e-5.",
+        "atol": "Absolute tolerance, default zero.",
+        "maxiter": "Maximum QMR iterations.",
+        "x0": "Starting guess.",
+        "jacobi": "Use Jacobi preconditioning.",
+        "iterations": "Number of QMR steps.",
+        "residual_norm": "Final true residual norm.",
+        "ilu": "Optional ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "qmr_csc": {
+      "symbol": "scifort_sparse_complex_iterative_qmr_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native qmr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Iteration limit.",
+        "x0": "Starting guess.",
+        "jacobi": "Jacobi preconditioner.",
+        "iterations": "Number of iterations.",
+        "residual_norm": "Norm of original residual.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    },
+    "qmr_csc_ilu": {
+      "symbol": "scifort_sparse_complex_iterative_qmr_csc_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native qmr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSC matrix.",
+        "b": "Right-hand side.",
+        "x": "Solution.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "maxiter": "Iteration limit.",
+        "x0": "Starting guess.",
+        "jacobi": "Jacobi preconditioner.",
+        "iterations": "Number of iterations.",
+        "residual_norm": "Norm of original residual.",
+        "ilu": "Optional ILU(0) preconditioner.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ]
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x01": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_iterative_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_iterative.h",
+    "coverage": "bindings/cabi_config/sparse_complex_iterative_coverage.json",
+    "shape_documentation": "docs/sparse_complex_iterative_shapes.md"
+  }
+}

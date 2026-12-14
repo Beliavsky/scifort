@@ -21,6 +21,8 @@ module scifort_sparse_ownership
     use scifort_sparse_linalg, only: fb_owned_type_lu => splu_factor
     use scifort_sparse_linalg, only: fb_owned_type_ilu => ilu0_factor
     use scifort_sparse_solver_state, only: fb_owned_type_recycle => sparse_recycle_state
+    use scifort_sparse_linalg_complex_direct, only: fb_owned_type_lu_complex => splu_complex_factor
+    use scifort_sparse_complex_ilu, only: fb_owned_type_ilu_complex => complex_ilu0_factor
     implicit none
     private
     public :: bool_count_create
@@ -66,9 +68,11 @@ module scifort_sparse_ownership
     public :: fb_owned_box_diagonal
     public :: fb_owned_box_dok
     public :: fb_owned_box_ilu
+    public :: fb_owned_box_ilu_complex
     public :: fb_owned_box_laplacian
     public :: fb_owned_box_lil
     public :: fb_owned_box_lu
+    public :: fb_owned_box_lu_complex
     public :: fb_owned_box_recycle
     public :: fb_owned_type_bool_count
     public :: fb_owned_type_bool_mask
@@ -85,16 +89,22 @@ module scifort_sparse_ownership
     public :: fb_owned_type_diagonal
     public :: fb_owned_type_dok
     public :: fb_owned_type_ilu
+    public :: fb_owned_type_ilu_complex
     public :: fb_owned_type_laplacian
     public :: fb_owned_type_lil
     public :: fb_owned_type_lu
+    public :: fb_owned_type_lu_complex
     public :: fb_owned_type_recycle
+    public :: ilu_complex_create
+    public :: ilu_complex_destroy
     public :: ilu_create
     public :: ilu_destroy
     public :: laplacian_create
     public :: laplacian_destroy
     public :: lil_create
     public :: lil_destroy
+    public :: lu_complex_create
+    public :: lu_complex_destroy
     public :: lu_create
     public :: lu_destroy
     public :: recycle_create
@@ -156,6 +166,12 @@ module scifort_sparse_ownership
     type :: fb_owned_box_recycle
         type(fb_owned_type_recycle), allocatable :: value
     end type fb_owned_box_recycle
+    type :: fb_owned_box_lu_complex
+        type(fb_owned_type_lu_complex), allocatable :: value
+    end type fb_owned_box_lu_complex
+    type :: fb_owned_box_ilu_complex
+        type(fb_owned_type_ilu_complex), allocatable :: value
+    end type fb_owned_box_ilu_complex
 contains
     recursive subroutine csr_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -727,4 +743,64 @@ contains
         end if
         status=0
     end subroutine recycle_destroy
+    recursive subroutine lu_complex_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_lu_complex), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine lu_complex_create
+    recursive subroutine lu_complex_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_lu_complex), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine lu_complex_destroy
+    recursive subroutine ilu_complex_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_ilu_complex), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine ilu_complex_create
+    recursive subroutine ilu_complex_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_ilu_complex), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine ilu_complex_destroy
 end module scifort_sparse_ownership

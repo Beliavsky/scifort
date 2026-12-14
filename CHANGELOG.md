@@ -7,6 +7,15 @@
 - Generate component forwarding and transaction checks from consumer policies;
   retain the existing native numerical implementations.
 
+## 2026-12-14 - Generated complex sparse solver interfaces
+
+- Add 38 generated complex CSR/CSC solver/factor entries and four LU/ILU
+  lifecycle exports, retaining native completion codes and capacity contracts.
+- Dispatch existing Python sparse system and least-squares methods by owner
+  type, with independent complex factors and transpose/adjoint solve modes.
+- Keep numerical implementations in native modules and interface policy in
+  SciFort configuration, preserving the generator's project-independent boundary.
+
 ## 2026-12-14 - Complex sparse solver contracts and native re-entry
 
 - Document purpose, dimension relationships and constrained array shapes for

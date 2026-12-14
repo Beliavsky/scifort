@@ -769,5 +769,11 @@
   "sparse_matrix_functions.json",
   "sparse_norms.json",
   "sparse_recycle_state.json",
-  "sparse_recycled.json"
+  "sparse_recycled.json",
+  "sparse_complex_iterative.json",
+  "sparse_complex_lsmr.json",
+  "sparse_complex_lsqr.json",
+  "sparse_complex_direct.json",
+  "sparse_complex_triangular.json",
+  "sparse_complex_factors.json"
 ]

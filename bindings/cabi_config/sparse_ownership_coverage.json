@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 38,
+  "generated_symbol_count": 42,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -918,6 +918,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "fb_owned_box_ilu_complex",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_box_laplacian",
       "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
@@ -929,6 +934,11 @@
     },
     {
       "procedure": "fb_owned_box_lu",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_lu_complex",
       "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
     },
@@ -1013,6 +1023,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "fb_owned_type_ilu_complex",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_type_laplacian",
       "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
@@ -1028,9 +1043,74 @@
       "state": "excluded"
     },
     {
+      "procedure": "fb_owned_type_lu_complex",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_type_recycle",
       "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_sparse_ilu_complex_destroy",
+          "type": "sparse_ilu_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "ilu_complex_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_ilu_complex_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_sparse_ilu_complex_destroy",
+          "type": "sparse_ilu_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "ilu_complex_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_ilu_complex_destroy"
+      ]
     },
     {
       "arguments": [
@@ -1223,6 +1303,66 @@
       "native_shape_documentation_review": [],
       "opaque_handles": {
         "handle": {
+          "release_symbol": "scifort_sparse_lu_complex_destroy",
+          "type": "sparse_lu_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "lu_complex_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_lu_complex_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_sparse_lu_complex_destroy",
+          "type": "sparse_lu_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "lu_complex_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_lu_complex_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
           "release_symbol": "scifort_sparse_lu_destroy",
           "type": "sparse_lu"
         }
@@ -1333,7 +1473,7 @@
       ]
     }
   ],
-  "public_api_count": 76,
+  "public_api_count": 84,
   "source": "src/c_api/generated/sparse_ownership.f90",
-  "source_sha256": "55bc2783581a23e6d0252bd4a64c5347bb91a6a0894524a291f2db1b5a55fc78"
+  "source_sha256": "93400c1b91d778f1c74d8eaa66be4f4b16502684ff043984bd50a18f24a78df4"
 }

@@ -512,6 +512,12 @@
     "signal_zpk_conversion",
     "signal_zpk_design",
     "sparse_complex",
+    "sparse_complex_direct",
+    "sparse_complex_factors",
+    "sparse_complex_iterative",
+    "sparse_complex_lsmr",
+    "sparse_complex_lsqr",
+    "sparse_complex_triangular",
     "sparse_constructors",
     "sparse_coo",
     "sparse_coo_fields",
@@ -4878,8 +4884,62 @@
       "src/sparse_complex.f90",
       "src/sparse_coo_nd_complex.f90"
     ],
+    "src/c_api/generated/sparse_complex_direct_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg_complex_direct.f90"
+    ],
+    "src/c_api/generated/sparse_complex_direct_generated.f90": [
+      "src/c_api/generated/sparse_complex_direct_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_complex_factors_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_complex_ilu.f90"
+    ],
+    "src/c_api/generated/sparse_complex_factors_generated.f90": [
+      "src/c_api/generated/sparse_complex_factors_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/sparse_complex_generated.f90": [
       "src/c_api/generated/sparse_complex_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_complex_iterative_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg_complex.f90"
+    ],
+    "src/c_api/generated/sparse_complex_iterative_generated.f90": [
+      "src/c_api/generated/sparse_complex_iterative_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_complex_lsmr_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg_complex_lsmr.f90"
+    ],
+    "src/c_api/generated/sparse_complex_lsmr_generated.f90": [
+      "src/c_api/generated/sparse_complex_lsmr_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_complex_lsqr_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg_complex_lsqr.f90"
+    ],
+    "src/c_api/generated/sparse_complex_lsqr_generated.f90": [
+      "src/c_api/generated/sparse_complex_lsqr_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_complex_triangular_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg_complex_triangular.f90"
+    ],
+    "src/c_api/generated/sparse_complex_triangular_generated.f90": [
+      "src/c_api/generated/sparse_complex_triangular_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/sparse_constructors_bridge.f90": [
@@ -5114,6 +5174,7 @@
       "src/c_api/sparse_solver_state.f90",
       "src/sparse.f90",
       "src/sparse_complex.f90",
+      "src/sparse_complex_ilu.f90",
       "src/sparse_constructors.f90",
       "src/sparse_coo.f90",
       "src/sparse_coo_nd.f90",
@@ -5123,7 +5184,8 @@
       "src/sparse_coo_nd_index.f90",
       "src/sparse_dok_lil.f90",
       "src/sparse_laplacian_nd.f90",
-      "src/sparse_linalg.f90"
+      "src/sparse_linalg.f90",
+      "src/sparse_linalg_complex_direct.f90"
     ],
     "src/c_api/generated/sparse_ownership_generated.f90": [
       "src/c_api/generated/sparse_ownership.f90",
@@ -7831,6 +7893,10 @@
       "src/sparse.f90",
       "src/sparse_coo_nd_complex.f90"
     ],
+    "src/sparse_complex_ilu.f90": [
+      "src/kinds.f90",
+      "src/sparse_complex.f90"
+    ],
     "src/sparse_constructors.f90": [
       "src/kinds.f90",
       "src/random.f90",
@@ -7902,6 +7968,28 @@
       "src/kinds.f90",
       "src/optimize/lsmr.f90",
       "src/sparse.f90"
+    ],
+    "src/sparse_linalg_complex.f90": [
+      "src/kinds.f90",
+      "src/sparse.f90",
+      "src/sparse_complex.f90",
+      "src/sparse_complex_ilu.f90"
+    ],
+    "src/sparse_linalg_complex_direct.f90": [
+      "src/kinds.f90",
+      "src/sparse_complex.f90"
+    ],
+    "src/sparse_linalg_complex_lsmr.f90": [
+      "src/kinds.f90",
+      "src/sparse_complex.f90"
+    ],
+    "src/sparse_linalg_complex_lsqr.f90": [
+      "src/kinds.f90",
+      "src/sparse_complex.f90"
+    ],
+    "src/sparse_linalg_complex_triangular.f90": [
+      "src/kinds.f90",
+      "src/sparse_complex.f90"
     ],
     "src/spatial_convex_hull.f90": [
       "src/kinds.f90",
@@ -10254,6 +10342,12 @@
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
     "scifort_c_api_generated_sparse_complex": "src/c_api/generated/sparse_complex_generated.f90",
+    "scifort_c_api_generated_sparse_complex_direct": "src/c_api/generated/sparse_complex_direct_generated.f90",
+    "scifort_c_api_generated_sparse_complex_factors": "src/c_api/generated/sparse_complex_factors_generated.f90",
+    "scifort_c_api_generated_sparse_complex_iterative": "src/c_api/generated/sparse_complex_iterative_generated.f90",
+    "scifort_c_api_generated_sparse_complex_lsmr": "src/c_api/generated/sparse_complex_lsmr_generated.f90",
+    "scifort_c_api_generated_sparse_complex_lsqr": "src/c_api/generated/sparse_complex_lsqr_generated.f90",
+    "scifort_c_api_generated_sparse_complex_triangular": "src/c_api/generated/sparse_complex_triangular_generated.f90",
     "scifort_c_api_generated_sparse_constructors": "src/c_api/generated/sparse_constructors_generated.f90",
     "scifort_c_api_generated_sparse_coo": "src/c_api/generated/sparse_coo_generated.f90",
     "scifort_c_api_generated_sparse_coo_fields": "src/c_api/generated/sparse_coo_fields_generated.f90",
@@ -11099,6 +11193,13 @@
     "scifort_sparse": "src/sparse.f90",
     "scifort_sparse_complex": "src/sparse_complex.f90",
     "scifort_sparse_complex_bridge": "src/c_api/generated/sparse_complex_bridge.f90",
+    "scifort_sparse_complex_direct_bridge": "src/c_api/generated/sparse_complex_direct_bridge.f90",
+    "scifort_sparse_complex_factors_bridge": "src/c_api/generated/sparse_complex_factors_bridge.f90",
+    "scifort_sparse_complex_ilu": "src/sparse_complex_ilu.f90",
+    "scifort_sparse_complex_iterative_bridge": "src/c_api/generated/sparse_complex_iterative_bridge.f90",
+    "scifort_sparse_complex_lsmr_bridge": "src/c_api/generated/sparse_complex_lsmr_bridge.f90",
+    "scifort_sparse_complex_lsqr_bridge": "src/c_api/generated/sparse_complex_lsqr_bridge.f90",
+    "scifort_sparse_complex_triangular_bridge": "src/c_api/generated/sparse_complex_triangular_bridge.f90",
     "scifort_sparse_constructors": "src/sparse_constructors.f90",
     "scifort_sparse_constructors_bridge": "src/c_api/generated/sparse_constructors_bridge.f90",
     "scifort_sparse_coo": "src/sparse_coo.f90",
@@ -11135,6 +11236,11 @@
     "scifort_sparse_laplacian_nd_bridge": "src/c_api/generated/sparse_laplacian_nd_bridge.f90",
     "scifort_sparse_least_squares_bridge": "src/c_api/generated/sparse_least_squares_bridge.f90",
     "scifort_sparse_linalg": "src/sparse_linalg.f90",
+    "scifort_sparse_linalg_complex": "src/sparse_linalg_complex.f90",
+    "scifort_sparse_linalg_complex_direct": "src/sparse_linalg_complex_direct.f90",
+    "scifort_sparse_linalg_complex_lsmr": "src/sparse_linalg_complex_lsmr.f90",
+    "scifort_sparse_linalg_complex_lsqr": "src/sparse_linalg_complex_lsqr.f90",
+    "scifort_sparse_linalg_complex_triangular": "src/sparse_linalg_complex_triangular.f90",
     "scifort_sparse_matrix_functions_bridge": "src/c_api/generated/sparse_matrix_functions_bridge.f90",
     "scifort_sparse_norms_bridge": "src/c_api/generated/sparse_norms_bridge.f90",
     "scifort_sparse_ownership": "src/c_api/generated/sparse_ownership.f90",
@@ -12297,7 +12403,19 @@
     "src/c_api/generated/skewcauchy_generated.f90": "ee264af5336e54fef4da943391172451ca242ea88206bdd3f582866fd0cfd80a",
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
     "src/c_api/generated/sparse_complex_bridge.f90": "dbba8fe2a80be0ec6d6af80e21999c35b0a894dc8f7ca77157a38a5f1eaeb56f",
+    "src/c_api/generated/sparse_complex_direct_bridge.f90": "064a81ba22a5b2ce86c1195912c6ba8dc69ce4f95be2480b24bfbb6d1d43ebf5",
+    "src/c_api/generated/sparse_complex_direct_generated.f90": "35306813b2b79588b4b5ec0b43ee10eec903172d36223f325508dfda687bd106",
+    "src/c_api/generated/sparse_complex_factors_bridge.f90": "e58a9531b2b255b118fb70b44e2639ea4f145314413a5de1a510ddbac8cf6a80",
+    "src/c_api/generated/sparse_complex_factors_generated.f90": "e36208af3763d66ed799603eaa5bedf37989ae9bfc6ceda9d2f3621abea38c00",
     "src/c_api/generated/sparse_complex_generated.f90": "6a83791fe98fa5c946d70dfc97a450e911c0aa3efedf330f0e7f34364759f850",
+    "src/c_api/generated/sparse_complex_iterative_bridge.f90": "73dcf3c770c0607953f25ad34d5ace818007418d4310c0bd6b6923962aee519a",
+    "src/c_api/generated/sparse_complex_iterative_generated.f90": "2dcd30d9b349e5d7182265bb77d2470089aedf01a6f08896d87a75384499defb",
+    "src/c_api/generated/sparse_complex_lsmr_bridge.f90": "34487027a29ba49a9f0c29abf8b31cd06ed2588da1f37e4c42bf5ea93b07869f",
+    "src/c_api/generated/sparse_complex_lsmr_generated.f90": "f401edaec33a51681882b59edc7003852bec718676abe8ffe8a7b876ab62f0c7",
+    "src/c_api/generated/sparse_complex_lsqr_bridge.f90": "718abf0c0ff05b0a770a77170317f612bd8ba893755ad11ce9e24e1ac0e95947",
+    "src/c_api/generated/sparse_complex_lsqr_generated.f90": "129801f9d7b6684cf952a2be2790b4e5fa196e6028adc51dd78343374292f556",
+    "src/c_api/generated/sparse_complex_triangular_bridge.f90": "36f629af67a5df76cb7d2b806d7a50853236cbb88a9cdbe207f9262d864e0f0f",
+    "src/c_api/generated/sparse_complex_triangular_generated.f90": "9842062d23266abb2bec0f00f6313b9e427ab109670602964b584e14fcde75db",
     "src/c_api/generated/sparse_constructors_bridge.f90": "a250241f6694a7e0e8cfc5bd4ee2b3638ee24349e9aea13d4215ff636ccdba1c",
     "src/c_api/generated/sparse_constructors_generated.f90": "91f1ae2ad14a3f3cde799fedc184524038f08bcd40621681b3d8549ef841565b",
     "src/c_api/generated/sparse_coo_bridge.f90": "bf5defadb57a7e4452df029f704a2b0d24131aa036a8b66ef67cd3c5f8c3c2cc",
@@ -12344,8 +12462,8 @@
     "src/c_api/generated/sparse_matrix_functions_generated.f90": "6b2e713b7ce02ca6159c743860b979150182e433396e399938f88ada8bfbc0e2",
     "src/c_api/generated/sparse_norms_bridge.f90": "d2331345e30bd1f11445ccb762f0a1e201f0fdc30c3159441e8c1e0744f7d987",
     "src/c_api/generated/sparse_norms_generated.f90": "e1db219e7e4b5dbbf9bc3ab6f1ea1df7637a2877b557ae34bdc6b4f223571f0d",
-    "src/c_api/generated/sparse_ownership.f90": "55bc2783581a23e6d0252bd4a64c5347bb91a6a0894524a291f2db1b5a55fc78",
-    "src/c_api/generated/sparse_ownership_generated.f90": "5cc092b711f77d0db8685e7160f10f8a93e016cd04c6a49f920b7b5a824cd49e",
+    "src/c_api/generated/sparse_ownership.f90": "93400c1b91d778f1c74d8eaa66be4f4b16502684ff043984bd50a18f24a78df4",
+    "src/c_api/generated/sparse_ownership_generated.f90": "8449f21f6f1c63978e1764e75137bc89cf20352dc284912121b434621e8bdb18",
     "src/c_api/generated/sparse_recycle_state_bridge.f90": "541e7a3dde1056a2f85e865a631770b253f7f8b18fdd751145da87f1ba650ca4",
     "src/c_api/generated/sparse_recycle_state_generated.f90": "bdfffd347b0724adc718a83b88732393cd9c67ef4040562da053f88cde46d21d",
     "src/c_api/generated/sparse_recycled_bridge.f90": "eca60b2343492bf2d3f073c86a7c2fe4e0b44b25528837867adb201428a2ff5e",
@@ -12862,6 +12980,7 @@
     "src/signal_zpk_design.f90": "3a7cdd1ec31333b5cd17a7d2fbd586aa5e679f50ed1fafec0ce5131be3a3492c",
     "src/sparse.f90": "901b4d469197372e1da3660b70c28452297dde03f713d33361e65059a84a5232",
     "src/sparse_complex.f90": "9e9672287a07dcd8a4fb36829baa4223c8c5694ed54ca9236a05b8bb0e5e6cd0",
+    "src/sparse_complex_ilu.f90": "8211da758a472a599f02e30b4c721b51fbb284efaa25934ac06c7e6960b0776a",
     "src/sparse_constructors.f90": "2083ce13666e32fead10e476eb9c8490b5ff763804570a619f83b0fb1f8ad940",
     "src/sparse_coo.f90": "0a667a2ab7ed960f03447cc09cb9cc87e250322ac7cbe4546398ef5c162a5164",
     "src/sparse_coo_nd.f90": "e109257298a4961c39d47907b321e996672f8493b059aa8850dad15401f180c1",
@@ -12877,6 +12996,11 @@
     "src/sparse_dok_lil.f90": "958e6d71d56114ef4424127e6b0297c9be4ccc7a6f09f40f478f1a67ba8560f5",
     "src/sparse_laplacian_nd.f90": "7d09138fea42031fca142c9d69ebd4d7cf6f6f682000cec2b49da0cbd00928c0",
     "src/sparse_linalg.f90": "70553787003fba183dda5d38b21014bcbef044ee2bfe5cb412be1b6b8c710f43",
+    "src/sparse_linalg_complex.f90": "c330ae62aed6941dac2c51a97499318dbec9df159151d2f493a7401364aed84e",
+    "src/sparse_linalg_complex_direct.f90": "ec41e22ce9a81616b96ed7bfc5e178e74779217859c67163e1c07027668d365e",
+    "src/sparse_linalg_complex_lsmr.f90": "eb0177b70278ccc8075107e30b7cda6285e9f6a9d11216e835dfa7e6e2501bb3",
+    "src/sparse_linalg_complex_lsqr.f90": "0e7a4958128c8e43d6caa262182b0826ce4cf81cc89ffe8f6d7bf10eff553f85",
+    "src/sparse_linalg_complex_triangular.f90": "8d51b81980ffb53f63336103e991900c64e84ed1bf3631371cc6422dc415babb",
     "src/spatial_convex_hull.f90": "d3ef79bbd62346d8b2fe85f2ad4166b7ff7bed63b773322c9be6a41ad136b4ea",
     "src/spatial_distance.f90": "cc6a87936f8e88c06ae1d1786064b9e5f0a2d822db1a25e181b3c3974293475d",
     "src/spatial_halfspace.f90": "c5e0f005fdb2c119b19b20eda5e8de4b137759bf6d349afd85fa194459020b79",
@@ -14738,6 +14862,7 @@
     "src/sparse_coo_nd.f90",
     "src/sparse_coo_nd_complex.f90",
     "src/sparse_complex.f90",
+    "src/sparse_complex_ilu.f90",
     "src/sparse_constructors.f90",
     "src/sparse_coo_nd_bool.f90",
     "src/sparse_coo_nd_bool_reduce.f90",
@@ -14746,9 +14871,26 @@
     "src/sparse_laplacian_nd.f90",
     "src/optimize/lsmr.f90",
     "src/sparse_linalg.f90",
+    "src/sparse_linalg_complex_direct.f90",
     "src/c_api/generated/sparse_ownership.f90",
+    "src/c_api/generated/sparse_complex_direct_bridge.f90",
+    "src/c_api/generated/sparse_complex_direct_generated.f90",
+    "src/c_api/generated/sparse_complex_factors_bridge.f90",
+    "src/c_api/generated/sparse_complex_factors_generated.f90",
     "src/c_api/generated/sparse_complex_bridge.f90",
     "src/c_api/generated/sparse_complex_generated.f90",
+    "src/sparse_linalg_complex.f90",
+    "src/c_api/generated/sparse_complex_iterative_bridge.f90",
+    "src/c_api/generated/sparse_complex_iterative_generated.f90",
+    "src/sparse_linalg_complex_lsmr.f90",
+    "src/c_api/generated/sparse_complex_lsmr_bridge.f90",
+    "src/c_api/generated/sparse_complex_lsmr_generated.f90",
+    "src/sparse_linalg_complex_lsqr.f90",
+    "src/c_api/generated/sparse_complex_lsqr_bridge.f90",
+    "src/c_api/generated/sparse_complex_lsqr_generated.f90",
+    "src/sparse_linalg_complex_triangular.f90",
+    "src/c_api/generated/sparse_complex_triangular_bridge.f90",
+    "src/c_api/generated/sparse_complex_triangular_generated.f90",
     "src/c_api/generated/sparse_constructors_bridge.f90",
     "src/c_api/generated/sparse_constructors_generated.f90",
     "src/c_api/generated/sparse_coo_fields_bridge.f90",

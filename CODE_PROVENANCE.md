@@ -7,6 +7,15 @@ their recurrences, truncation policies or stopping rules. Existing numerical
 provenance and applicable notices remain in place. No new third-party code or
 dependency is introduced.
 
+## Complex sparse solver foreign interfaces (2026-12-14)
+
+The forwarding/C policies, opaque complex LU/ILU lifecycle integration, Python
+dispatch/factor facade and interface tests are original MIT integration code.
+They call existing native algorithms without importing or reimplementing a
+third-party numerical routine. Existing MIT/BSD notices remain applicable to
+those providers. NumPy/SciPy supply development-time reference comparisons;
+their implementation code is not copied. No dependency is added.
+
 ## Real sparse solver foreign interfaces (2026-12-14)
 
 The reviewed forwarding/C policies, opaque LU/ILU lifecycle adapters, Python

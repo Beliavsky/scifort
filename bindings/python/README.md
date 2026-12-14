@@ -6061,3 +6061,7 @@ norms. Numerical completion codes are retained separately from call-level errors
 [Persistent sparse solver bases](../../docs/sparse_recycling_c_api.md) add
 `recycle_state()`, `lgmres` and `gcrotmk`, including ILU combinations, copied
 directions and transactional state updates.
+
+[Complex sparse solver interfaces](../../docs/sparse_complex_solver_c_api.md)
+use the same `api.sparse.linalg` methods for complex CSR/CSC owners, including
+transpose/adjoint factor solves and rectangular LSMR/LSQR problems.

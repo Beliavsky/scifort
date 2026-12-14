@@ -1,0 +1,291 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "istop",
+        "itn",
+        "r1norm",
+        "r2norm",
+        "has_damp",
+        "damp",
+        "has_atol",
+        "atol",
+        "has_btol",
+        "btol",
+        "has_conlim",
+        "conlim",
+        "has_iter_lim",
+        "iter_lim",
+        "has_x0",
+        "x0",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm",
+        "var",
+        "has_calc_var",
+        "calc_var",
+        "used_x1",
+        "used_var1",
+        "native_info"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01",
+        "n_var1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_var1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "calc_var": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "calc_var": "has_calc_var",
+        "conlim": "has_conlim",
+        "damp": "has_damp",
+        "iter_lim": "has_iter_lim"
+      },
+      "procedure": "lsqr_csc",
+      "required_optional_outputs": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_var1": {
+            "argument": "var",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_var1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "var": [
+          "n_var1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "istop",
+      "symbols": [
+        "scifort_sparse_complex_lsqr_lsqr_csc"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "istop",
+        "itn",
+        "r1norm",
+        "r2norm",
+        "has_damp",
+        "damp",
+        "has_atol",
+        "atol",
+        "has_btol",
+        "btol",
+        "has_conlim",
+        "conlim",
+        "has_iter_lim",
+        "iter_lim",
+        "has_x0",
+        "x0",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm",
+        "var",
+        "has_calc_var",
+        "calc_var",
+        "used_x1",
+        "used_var1",
+        "native_info"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "x": "interleaved_f64",
+        "x0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_x1",
+        "n_x01",
+        "n_var1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_var1": 0,
+        "n_x01": 0,
+        "n_x1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "calc_var": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "optional_promoted_to_required": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ],
+      "optional_scalars": {
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "calc_var": "has_calc_var",
+        "conlim": "has_conlim",
+        "damp": "has_damp",
+        "iter_lim": "has_iter_lim"
+      },
+      "procedure": "lsqr_csr",
+      "required_optional_outputs": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_var1": {
+            "argument": "var",
+            "axis": 1
+          },
+          "n_x01": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_var1": 0,
+          "n_x01": 0,
+          "n_x1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "var": [
+          "n_var1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "istop",
+      "symbols": [
+        "scifort_sparse_complex_lsqr_lsqr_csr"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/sparse_complex_lsqr_bridge.f90",
+  "source_sha256": "718abf0c0ff05b0a770a77170317f612bd8ba893755ad11ce9e24e1ac0e95947"
+}

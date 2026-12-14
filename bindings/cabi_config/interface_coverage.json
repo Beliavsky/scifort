@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5517,
+    "array_adapters": 5559,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6965,
-    "python": 6709,
+    "exports": 7011,
+    "python": 6751,
     "scalar": 1192
   },
   "procedures": [
@@ -39523,6 +39523,234 @@
       "python": "sparse_complex.valid_csr_complex"
     },
     {
+      "array_adapter": "scifort_sparse_complex_direct_splu_csc",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "splu_csc",
+      "python": "sparse_complex_direct.splu_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_splu_csr",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "splu_csr",
+      "python": "sparse_complex_direct.splu_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_splu_solve_matrix",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "splu_solve_matrix",
+      "python": "sparse_complex_direct.splu_solve_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_splu_solve_vector",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "splu_solve_vector",
+      "python": "sparse_complex_direct.splu_solve_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_spsolve_csc_matrix",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "spsolve_csc_matrix",
+      "python": "sparse_complex_direct.spsolve_csc_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_spsolve_csc_vector",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "spsolve_csc_vector",
+      "python": "sparse_complex_direct.spsolve_csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_spsolve_csr_matrix",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "spsolve_csr_matrix",
+      "python": "sparse_complex_direct.spsolve_csr_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_spsolve_csr_vector",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "spsolve_csr_vector",
+      "python": "sparse_complex_direct.spsolve_csr_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_direct_valid_splu",
+      "module": "scifort_sparse_complex_direct_bridge",
+      "procedure": "valid_splu",
+      "python": "sparse_complex_direct.valid_splu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_factors_ilu0",
+      "module": "scifort_sparse_complex_factors_bridge",
+      "procedure": "ilu0",
+      "python": "sparse_complex_factors.ilu0"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_factors_ilu0_solve",
+      "module": "scifort_sparse_complex_factors_bridge",
+      "procedure": "ilu0_solve",
+      "python": "sparse_complex_factors.ilu0_solve"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_factors_valid_ilu0",
+      "module": "scifort_sparse_complex_factors_bridge",
+      "procedure": "valid_ilu0",
+      "python": "sparse_complex_factors.valid_ilu0"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicg_csc",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicg_csc",
+      "python": "sparse_complex_iterative.bicg_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicg_csc_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicg_csc_ilu",
+      "python": "sparse_complex_iterative.bicg_csc_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicg_csr",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicg_csr",
+      "python": "sparse_complex_iterative.bicg_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicg_csr_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicg_csr_ilu",
+      "python": "sparse_complex_iterative.bicg_csr_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicgstab_csc",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicgstab_csc",
+      "python": "sparse_complex_iterative.bicgstab_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicgstab_csc_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicgstab_csc_ilu",
+      "python": "sparse_complex_iterative.bicgstab_csc_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicgstab_csr",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicgstab_csr",
+      "python": "sparse_complex_iterative.bicgstab_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_bicgstab_csr_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "bicgstab_csr_ilu",
+      "python": "sparse_complex_iterative.bicgstab_csr_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_cg_csc",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "cg_csc",
+      "python": "sparse_complex_iterative.cg_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_cg_csr",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "cg_csr",
+      "python": "sparse_complex_iterative.cg_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_gmres_csc",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "gmres_csc",
+      "python": "sparse_complex_iterative.gmres_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_gmres_csc_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "gmres_csc_ilu",
+      "python": "sparse_complex_iterative.gmres_csc_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_gmres_csr",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "gmres_csr",
+      "python": "sparse_complex_iterative.gmres_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_gmres_csr_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "gmres_csr_ilu",
+      "python": "sparse_complex_iterative.gmres_csr_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_qmr_csc",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "qmr_csc",
+      "python": "sparse_complex_iterative.qmr_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_qmr_csc_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "qmr_csc_ilu",
+      "python": "sparse_complex_iterative.qmr_csc_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_qmr_csr",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "qmr_csr",
+      "python": "sparse_complex_iterative.qmr_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_iterative_qmr_csr_ilu",
+      "module": "scifort_sparse_complex_iterative_bridge",
+      "procedure": "qmr_csr_ilu",
+      "python": "sparse_complex_iterative.qmr_csr_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_lsmr_lsmr_csc",
+      "module": "scifort_sparse_complex_lsmr_bridge",
+      "procedure": "lsmr_csc",
+      "python": "sparse_complex_lsmr.lsmr_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_lsmr_lsmr_csr",
+      "module": "scifort_sparse_complex_lsmr_bridge",
+      "procedure": "lsmr_csr",
+      "python": "sparse_complex_lsmr.lsmr_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_lsqr_lsqr_csc",
+      "module": "scifort_sparse_complex_lsqr_bridge",
+      "procedure": "lsqr_csc",
+      "python": "sparse_complex_lsqr.lsqr_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_lsqr_lsqr_csr",
+      "module": "scifort_sparse_complex_lsqr_bridge",
+      "procedure": "lsqr_csr",
+      "python": "sparse_complex_lsqr.lsqr_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_triangular_triangular_csc_matrix",
+      "module": "scifort_sparse_complex_triangular_bridge",
+      "procedure": "triangular_csc_matrix",
+      "python": "sparse_complex_triangular.triangular_csc_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_triangular_triangular_csc_vector",
+      "module": "scifort_sparse_complex_triangular_bridge",
+      "procedure": "triangular_csc_vector",
+      "python": "sparse_complex_triangular.triangular_csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_triangular_triangular_csr_matrix",
+      "module": "scifort_sparse_complex_triangular_bridge",
+      "procedure": "triangular_csr_matrix",
+      "python": "sparse_complex_triangular.triangular_csr_matrix"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_triangular_triangular_csr_vector",
+      "module": "scifort_sparse_complex_triangular_bridge",
+      "procedure": "triangular_csr_vector",
+      "python": "sparse_complex_triangular.triangular_csr_vector"
+    },
+    {
       "array_adapter": "scifort_sparse_constructors_csr_diags_array",
       "module": "scifort_sparse_constructors_bridge",
       "procedure": "csr_diags_array",
@@ -41701,6 +41929,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_ilu_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_box_laplacian",
       "scalar_generated": false
     },
@@ -41716,6 +41951,13 @@
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_box_lu",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_lu_complex",
       "scalar_generated": false
     },
     {
@@ -41834,6 +42076,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_ilu_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_laplacian",
       "scalar_generated": false
     },
@@ -41855,8 +42104,27 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_lu_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_recycle",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_sparse_ilu_complex_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "ilu_complex_create",
+      "python": "sparse_ownership.ilu_complex_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_ilu_complex_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "ilu_complex_destroy",
+      "python": "sparse_ownership.ilu_complex_destroy"
     },
     {
       "array_adapter": "scifort_sparse_ilu_create",
@@ -41893,6 +42161,18 @@
       "module": "scifort_sparse_ownership",
       "procedure": "lil_destroy",
       "python": "sparse_ownership.lil_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_lu_complex_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "lu_complex_create",
+      "python": "sparse_ownership.lu_complex_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_lu_complex_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "lu_complex_destroy",
+      "python": "sparse_ownership.lu_complex_destroy"
     },
     {
       "array_adapter": "scifort_sparse_lu_create",

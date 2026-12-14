@@ -40427,6 +40427,235 @@
           "n_x01": 0
         }
       }
+    },
+    "sparse_complex_iterative": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_iterative.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "cg_csr": {
+          "n_x1": 0
+        },
+        "cg_csc": {
+          "n_x1": 0
+        },
+        "bicg_csr": {
+          "n_x1": 0
+        },
+        "bicg_csr_ilu": {
+          "n_x1": 0
+        },
+        "bicg_csc": {
+          "n_x1": 0
+        },
+        "bicg_csc_ilu": {
+          "n_x1": 0
+        },
+        "bicgstab_csr": {
+          "n_x1": 0
+        },
+        "bicgstab_csr_ilu": {
+          "n_x1": 0
+        },
+        "bicgstab_csc": {
+          "n_x1": 0
+        },
+        "bicgstab_csc_ilu": {
+          "n_x1": 0
+        },
+        "gmres_csr": {
+          "n_x1": 0
+        },
+        "gmres_csr_ilu": {
+          "n_x1": 0
+        },
+        "gmres_csc": {
+          "n_x1": 0
+        },
+        "gmres_csc_ilu": {
+          "n_x1": 0
+        },
+        "qmr_csr": {
+          "n_x1": 0
+        },
+        "qmr_csr_ilu": {
+          "n_x1": 0
+        },
+        "qmr_csc": {
+          "n_x1": 0
+        },
+        "qmr_csc_ilu": {
+          "n_x1": 0
+        }
+      },
+      "dimension_defaults": {
+        "cg_csr": {
+          "n_x01": 0
+        },
+        "cg_csc": {
+          "n_x01": 0
+        },
+        "bicg_csr": {
+          "n_x01": 0
+        },
+        "bicg_csr_ilu": {
+          "n_x01": 0
+        },
+        "bicg_csc": {
+          "n_x01": 0
+        },
+        "bicg_csc_ilu": {
+          "n_x01": 0
+        },
+        "bicgstab_csr": {
+          "n_x01": 0
+        },
+        "bicgstab_csr_ilu": {
+          "n_x01": 0
+        },
+        "bicgstab_csc": {
+          "n_x01": 0
+        },
+        "bicgstab_csc_ilu": {
+          "n_x01": 0
+        },
+        "gmres_csr": {
+          "n_x01": 0
+        },
+        "gmres_csr_ilu": {
+          "n_x01": 0
+        },
+        "gmres_csc": {
+          "n_x01": 0
+        },
+        "gmres_csc_ilu": {
+          "n_x01": 0
+        },
+        "qmr_csr": {
+          "n_x01": 0
+        },
+        "qmr_csr_ilu": {
+          "n_x01": 0
+        },
+        "qmr_csc": {
+          "n_x01": 0
+        },
+        "qmr_csc_ilu": {
+          "n_x01": 0
+        }
+      }
+    },
+    "sparse_complex_lsmr": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_lsmr.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lsmr_csr": {
+          "n_x1": 0
+        },
+        "lsmr_csc": {
+          "n_x1": 0
+        }
+      },
+      "dimension_defaults": {
+        "lsmr_csr": {
+          "n_x01": 0
+        },
+        "lsmr_csc": {
+          "n_x01": 0
+        }
+      }
+    },
+    "sparse_complex_lsqr": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_lsqr.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lsqr_csr": {
+          "n_x1": 0,
+          "n_var1": 0
+        },
+        "lsqr_csc": {
+          "n_x1": 0,
+          "n_var1": 0
+        }
+      },
+      "dimension_defaults": {
+        "lsqr_csr": {
+          "n_x01": 0
+        },
+        "lsqr_csc": {
+          "n_x01": 0
+        }
+      }
+    },
+    "sparse_complex_direct": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_direct.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "splu_solve_vector": {
+          "n_x1": 0
+        },
+        "splu_solve_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "spsolve_csr_vector": {
+          "n_x1": 0
+        },
+        "spsolve_csr_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "spsolve_csc_vector": {
+          "n_x1": 0
+        },
+        "spsolve_csc_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_complex_triangular": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_triangular.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "triangular_csr_vector": {
+          "n_x1": 0
+        },
+        "triangular_csr_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        },
+        "triangular_csc_vector": {
+          "n_x1": 0
+        },
+        "triangular_csc_matrix": {
+          "n_x1": 0,
+          "n_x2": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_complex_factors": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_factors.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "ilu0_solve": {
+          "n_x1": 0
+        }
+      },
+      "dimension_defaults": {}
     }
   },
   "reduction_facades": {

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg_complex_triangular.f90",
+  "native_module": "scifort_sparse_linalg_complex_triangular",
+  "module": "scifort_sparse_complex_triangular_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "triangular_csr_vector",
+      "target": "spsolve_triangular_complex",
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR coefficient matrix.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Length n on success; empty on failure.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "triangular_csr_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "triangular_csr_matrix",
+      "target": "spsolve_triangular_complex",
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR coefficient matrix.",
+        "b": "Finite RHS block (n,nrhs).",
+        "x": "Shape (n,nrhs) on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "triangular_csr_matrix",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1",
+            "used_x2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "triangular_csc_vector",
+      "target": "spsolve_triangular_complex",
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSC coefficient matrix.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Length n on success; empty on failure.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "triangular_csc_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "triangular_csc_matrix",
+      "target": "spsolve_triangular_complex",
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSC coefficient matrix.",
+        "b": "Finite RHS block (n,nrhs).",
+        "x": "Shape (n,nrhs) on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "triangular_csc_matrix",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1",
+            "used_x2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_complex_triangular_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

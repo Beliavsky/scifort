@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_factors_bridge.f90",
+  "module": "scifort_sparse_complex_factors_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_factors",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_FACTORS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "ilu0": {
+      "symbol": "scifort_sparse_complex_factors_ilu0",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native ilu0_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical square complex CSR input.",
+        "factor": "Factor or invalid partial factor on failure.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "diagonal_shift": "Nonnegative real shift added to the stored diagonal.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_diagonal_shift": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "factor": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "diagonal_shift": "has_diagonal_shift"
+      }
+    },
+    "valid_ilu0": {
+      "symbol": "scifort_sparse_complex_factors_valid_ilu0",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_ilu0_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "factor": "Candidate zero-fill LU.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "ilu0_solve": {
+      "symbol": "scifort_sparse_complex_factors_ilu0_solve",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native ilu0_complex_solve with caller-owned sparse storage.",
+      "argument_docs": {
+        "factor": "Complete factorization.",
+        "b": "Right-hand side.",
+        "x": "Solution, empty on invalid input.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "adjoint": "Solve (LU)^H when present and true.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_adjoint": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_ilu_complex",
+          "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "adjoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "adjoint": "has_adjoint"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_factors_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_factors.h",
+    "coverage": "bindings/cabi_config/sparse_complex_factors_coverage.json",
+    "shape_documentation": "docs/sparse_complex_factors_shapes.md"
+  }
+}

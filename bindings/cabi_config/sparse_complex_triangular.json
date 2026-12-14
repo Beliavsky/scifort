@@ -1,0 +1,326 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_triangular_bridge.f90",
+  "module": "scifort_sparse_complex_triangular_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_triangular",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_TRIANGULAR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "triangular_csr_vector": {
+      "symbol": "scifort_sparse_complex_triangular_triangular_csr_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSR coefficient matrix.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Length n on success; empty on failure.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present",
+        "has_trans": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "H": 2,
+          "C": 3
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal",
+        "trans": "has_trans"
+      }
+    },
+    "triangular_csr_matrix": {
+      "symbol": "scifort_sparse_complex_triangular_triangular_csr_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSR coefficient matrix.",
+        "b": "Finite RHS block (n,nrhs).",
+        "x": "Shape (n,nrhs) on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present",
+        "has_trans": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "H": 2,
+          "C": 3
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal",
+        "trans": "has_trans"
+      }
+    },
+    "triangular_csc_vector": {
+      "symbol": "scifort_sparse_complex_triangular_triangular_csc_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC coefficient matrix.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Length n on success; empty on failure.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present",
+        "has_trans": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "H": 2,
+          "C": 3
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal",
+        "trans": "has_trans"
+      }
+    },
+    "triangular_csc_matrix": {
+      "symbol": "scifort_sparse_complex_triangular_triangular_csc_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_triangular_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC coefficient matrix.",
+        "b": "Finite RHS block (n,nrhs).",
+        "x": "Shape (n,nrhs) on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "lower": "Lower triangle if true, default true.",
+        "unit_diagonal": "Treat diagonal as one, default false.",
+        "trans": "N/T/H/C for normal/transpose/adjoint.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_lower": "zero absent; one present",
+        "has_unit_diagonal": "zero absent; one present",
+        "has_trans": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "lower": {
+          "false": 0,
+          "true": 1
+        },
+        "unit_diagonal": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "H": 2,
+          "C": 3
+        }
+      },
+      "optional_scalars": {
+        "lower": "has_lower",
+        "unit_diagonal": "has_unit_diagonal",
+        "trans": "has_trans"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_x2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_triangular_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_triangular.h",
+    "coverage": "bindings/cabi_config/sparse_complex_triangular_coverage.json",
+    "shape_documentation": "docs/sparse_complex_triangular_shapes.md"
+  }
+}

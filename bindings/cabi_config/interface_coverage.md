@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6965 |
+| exports | 7011 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5517 |
+| array_adapters | 5559 |
 | elementwise | 1192 |
-| python | 6709 |
+| python | 6751 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5880,6 +5880,44 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_complex_bridge | csr_complex_transpose |  |  | scifort_sparse_complex_csr_complex_transpose |  | sparse_complex.csr_complex_transpose |
 | scifort_sparse_complex_bridge | valid_csc_complex |  |  | scifort_sparse_complex_valid_csc_complex |  | sparse_complex.valid_csc_complex |
 | scifort_sparse_complex_bridge | valid_csr_complex |  |  | scifort_sparse_complex_valid_csr_complex |  | sparse_complex.valid_csr_complex |
+| scifort_sparse_complex_direct_bridge | splu_csc |  |  | scifort_sparse_complex_direct_splu_csc |  | sparse_complex_direct.splu_csc |
+| scifort_sparse_complex_direct_bridge | splu_csr |  |  | scifort_sparse_complex_direct_splu_csr |  | sparse_complex_direct.splu_csr |
+| scifort_sparse_complex_direct_bridge | splu_solve_matrix |  |  | scifort_sparse_complex_direct_splu_solve_matrix |  | sparse_complex_direct.splu_solve_matrix |
+| scifort_sparse_complex_direct_bridge | splu_solve_vector |  |  | scifort_sparse_complex_direct_splu_solve_vector |  | sparse_complex_direct.splu_solve_vector |
+| scifort_sparse_complex_direct_bridge | spsolve_csc_matrix |  |  | scifort_sparse_complex_direct_spsolve_csc_matrix |  | sparse_complex_direct.spsolve_csc_matrix |
+| scifort_sparse_complex_direct_bridge | spsolve_csc_vector |  |  | scifort_sparse_complex_direct_spsolve_csc_vector |  | sparse_complex_direct.spsolve_csc_vector |
+| scifort_sparse_complex_direct_bridge | spsolve_csr_matrix |  |  | scifort_sparse_complex_direct_spsolve_csr_matrix |  | sparse_complex_direct.spsolve_csr_matrix |
+| scifort_sparse_complex_direct_bridge | spsolve_csr_vector |  |  | scifort_sparse_complex_direct_spsolve_csr_vector |  | sparse_complex_direct.spsolve_csr_vector |
+| scifort_sparse_complex_direct_bridge | valid_splu |  |  | scifort_sparse_complex_direct_valid_splu |  | sparse_complex_direct.valid_splu |
+| scifort_sparse_complex_factors_bridge | ilu0 |  |  | scifort_sparse_complex_factors_ilu0 |  | sparse_complex_factors.ilu0 |
+| scifort_sparse_complex_factors_bridge | ilu0_solve |  |  | scifort_sparse_complex_factors_ilu0_solve |  | sparse_complex_factors.ilu0_solve |
+| scifort_sparse_complex_factors_bridge | valid_ilu0 |  |  | scifort_sparse_complex_factors_valid_ilu0 |  | sparse_complex_factors.valid_ilu0 |
+| scifort_sparse_complex_iterative_bridge | bicg_csc |  |  | scifort_sparse_complex_iterative_bicg_csc |  | sparse_complex_iterative.bicg_csc |
+| scifort_sparse_complex_iterative_bridge | bicg_csc_ilu |  |  | scifort_sparse_complex_iterative_bicg_csc_ilu |  | sparse_complex_iterative.bicg_csc_ilu |
+| scifort_sparse_complex_iterative_bridge | bicg_csr |  |  | scifort_sparse_complex_iterative_bicg_csr |  | sparse_complex_iterative.bicg_csr |
+| scifort_sparse_complex_iterative_bridge | bicg_csr_ilu |  |  | scifort_sparse_complex_iterative_bicg_csr_ilu |  | sparse_complex_iterative.bicg_csr_ilu |
+| scifort_sparse_complex_iterative_bridge | bicgstab_csc |  |  | scifort_sparse_complex_iterative_bicgstab_csc |  | sparse_complex_iterative.bicgstab_csc |
+| scifort_sparse_complex_iterative_bridge | bicgstab_csc_ilu |  |  | scifort_sparse_complex_iterative_bicgstab_csc_ilu |  | sparse_complex_iterative.bicgstab_csc_ilu |
+| scifort_sparse_complex_iterative_bridge | bicgstab_csr |  |  | scifort_sparse_complex_iterative_bicgstab_csr |  | sparse_complex_iterative.bicgstab_csr |
+| scifort_sparse_complex_iterative_bridge | bicgstab_csr_ilu |  |  | scifort_sparse_complex_iterative_bicgstab_csr_ilu |  | sparse_complex_iterative.bicgstab_csr_ilu |
+| scifort_sparse_complex_iterative_bridge | cg_csc |  |  | scifort_sparse_complex_iterative_cg_csc |  | sparse_complex_iterative.cg_csc |
+| scifort_sparse_complex_iterative_bridge | cg_csr |  |  | scifort_sparse_complex_iterative_cg_csr |  | sparse_complex_iterative.cg_csr |
+| scifort_sparse_complex_iterative_bridge | gmres_csc |  |  | scifort_sparse_complex_iterative_gmres_csc |  | sparse_complex_iterative.gmres_csc |
+| scifort_sparse_complex_iterative_bridge | gmres_csc_ilu |  |  | scifort_sparse_complex_iterative_gmres_csc_ilu |  | sparse_complex_iterative.gmres_csc_ilu |
+| scifort_sparse_complex_iterative_bridge | gmres_csr |  |  | scifort_sparse_complex_iterative_gmres_csr |  | sparse_complex_iterative.gmres_csr |
+| scifort_sparse_complex_iterative_bridge | gmres_csr_ilu |  |  | scifort_sparse_complex_iterative_gmres_csr_ilu |  | sparse_complex_iterative.gmres_csr_ilu |
+| scifort_sparse_complex_iterative_bridge | qmr_csc |  |  | scifort_sparse_complex_iterative_qmr_csc |  | sparse_complex_iterative.qmr_csc |
+| scifort_sparse_complex_iterative_bridge | qmr_csc_ilu |  |  | scifort_sparse_complex_iterative_qmr_csc_ilu |  | sparse_complex_iterative.qmr_csc_ilu |
+| scifort_sparse_complex_iterative_bridge | qmr_csr |  |  | scifort_sparse_complex_iterative_qmr_csr |  | sparse_complex_iterative.qmr_csr |
+| scifort_sparse_complex_iterative_bridge | qmr_csr_ilu |  |  | scifort_sparse_complex_iterative_qmr_csr_ilu |  | sparse_complex_iterative.qmr_csr_ilu |
+| scifort_sparse_complex_lsmr_bridge | lsmr_csc |  |  | scifort_sparse_complex_lsmr_lsmr_csc |  | sparse_complex_lsmr.lsmr_csc |
+| scifort_sparse_complex_lsmr_bridge | lsmr_csr |  |  | scifort_sparse_complex_lsmr_lsmr_csr |  | sparse_complex_lsmr.lsmr_csr |
+| scifort_sparse_complex_lsqr_bridge | lsqr_csc |  |  | scifort_sparse_complex_lsqr_lsqr_csc |  | sparse_complex_lsqr.lsqr_csc |
+| scifort_sparse_complex_lsqr_bridge | lsqr_csr |  |  | scifort_sparse_complex_lsqr_lsqr_csr |  | sparse_complex_lsqr.lsqr_csr |
+| scifort_sparse_complex_triangular_bridge | triangular_csc_matrix |  |  | scifort_sparse_complex_triangular_triangular_csc_matrix |  | sparse_complex_triangular.triangular_csc_matrix |
+| scifort_sparse_complex_triangular_bridge | triangular_csc_vector |  |  | scifort_sparse_complex_triangular_triangular_csc_vector |  | sparse_complex_triangular.triangular_csc_vector |
+| scifort_sparse_complex_triangular_bridge | triangular_csr_matrix |  |  | scifort_sparse_complex_triangular_triangular_csr_matrix |  | sparse_complex_triangular.triangular_csr_matrix |
+| scifort_sparse_complex_triangular_bridge | triangular_csr_vector |  |  | scifort_sparse_complex_triangular_triangular_csr_vector |  | sparse_complex_triangular.triangular_csr_vector |
 | scifort_sparse_constructors_bridge | csr_diags_array |  |  | scifort_sparse_constructors_csr_diags_array |  | sparse_constructors.csr_diags_array |
 | scifort_sparse_constructors_bridge | csr_rand |  |  | scifort_sparse_constructors_csr_rand |  | sparse_constructors.csr_rand |
 | scifort_sparse_constructors_bridge | csr_random |  |  | scifort_sparse_constructors_csr_random |  | sparse_constructors.csr_random |
@@ -6240,9 +6278,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_box_diagonal |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_dok |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_ilu |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_ilu_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_laplacian |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_lil |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_lu |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_lu_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_recycle |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_count |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_mask |  |  |  |  |  |
@@ -6259,16 +6299,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_type_diagonal |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_dok |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_ilu |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_ilu_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_laplacian |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_lil |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_lu |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_lu_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_recycle |  |  |  |  |  |
+| scifort_sparse_ownership | ilu_complex_create |  |  | scifort_sparse_ilu_complex_create |  | sparse_ownership.ilu_complex_create |
+| scifort_sparse_ownership | ilu_complex_destroy |  |  | scifort_sparse_ilu_complex_destroy |  | sparse_ownership.ilu_complex_destroy |
 | scifort_sparse_ownership | ilu_create |  |  | scifort_sparse_ilu_create |  | sparse_ownership.ilu_create |
 | scifort_sparse_ownership | ilu_destroy |  |  | scifort_sparse_ilu_destroy |  | sparse_ownership.ilu_destroy |
 | scifort_sparse_ownership | laplacian_create |  |  | scifort_sparse_laplacian_create |  | sparse_ownership.laplacian_create |
 | scifort_sparse_ownership | laplacian_destroy |  |  | scifort_sparse_laplacian_destroy |  | sparse_ownership.laplacian_destroy |
 | scifort_sparse_ownership | lil_create |  |  | scifort_sparse_lil_create |  | sparse_ownership.lil_create |
 | scifort_sparse_ownership | lil_destroy |  |  | scifort_sparse_lil_destroy |  | sparse_ownership.lil_destroy |
+| scifort_sparse_ownership | lu_complex_create |  |  | scifort_sparse_lu_complex_create |  | sparse_ownership.lu_complex_create |
+| scifort_sparse_ownership | lu_complex_destroy |  |  | scifort_sparse_lu_complex_destroy |  | sparse_ownership.lu_complex_destroy |
 | scifort_sparse_ownership | lu_create |  |  | scifort_sparse_lu_create |  | sparse_ownership.lu_create |
 | scifort_sparse_ownership | lu_destroy |  |  | scifort_sparse_lu_destroy |  | sparse_ownership.lu_destroy |
 | scifort_sparse_ownership | recycle_create |  |  | scifort_sparse_recycle_create |  | sparse_ownership.recycle_create |

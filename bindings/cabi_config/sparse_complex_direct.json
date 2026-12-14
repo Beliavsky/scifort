@@ -1,0 +1,437 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_direct_bridge.f90",
+  "module": "scifort_sparse_complex_direct_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_direct",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_DIRECT_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid_splu": {
+      "symbol": "scifort_sparse_complex_direct_valid_splu",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_splu_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "factor": "Candidate LU factors.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_lu_complex",
+          "release_symbol": "scifort_sparse_lu_complex_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "splu_csr": {
+      "symbol": "scifort_sparse_complex_direct_splu_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native splu_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix.",
+        "factor": "Pivoted LU on success.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Absolute minimum pivot magnitude, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "factor": {
+          "type": "sparse_lu_complex",
+          "release_symbol": "scifort_sparse_lu_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "splu_csc": {
+      "symbol": "scifort_sparse_complex_direct_splu_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native splu_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "factor": "Pivoted LU on success.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Absolute minimum pivot magnitude, default 0.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        },
+        "factor": {
+          "type": "sparse_lu_complex",
+          "release_symbol": "scifort_sparse_lu_complex_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "splu_solve_vector": {
+      "symbol": "scifort_sparse_complex_direct_splu_solve_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native splu_complex_solve with caller-owned sparse storage.",
+      "argument_docs": {
+        "factor": "Valid pivoted LU factors.",
+        "b": "Right-hand-side vector of size n.",
+        "x": "Solution, or zero-size on failure.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "trans": "'N', 'T', or 'H'; default 'N'.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_trans": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_lu_complex",
+          "release_symbol": "scifort_sparse_lu_complex_destroy"
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "H": 2
+        }
+      },
+      "optional_scalars": {
+        "trans": "has_trans"
+      }
+    },
+    "splu_solve_matrix": {
+      "symbol": "scifort_sparse_complex_direct_splu_solve_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native splu_complex_solve with caller-owned sparse storage.",
+      "argument_docs": {
+        "factor": "Valid pivoted LU factors.",
+        "b": "Multiple RHS, shape (n,nrhs).",
+        "x": "Solution, or (0,0) on failure.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "trans": "'N', 'T', or 'H'; default 'N'.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_trans": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "factor": {
+          "type": "sparse_lu_complex",
+          "release_symbol": "scifort_sparse_lu_complex_destroy"
+        }
+      },
+      "character_inputs": {
+        "trans": {
+          "N": 0,
+          "T": 1,
+          "H": 2
+        }
+      },
+      "optional_scalars": {
+        "trans": "has_trans"
+      }
+    },
+    "spsolve_csr_vector": {
+      "symbol": "scifort_sparse_complex_direct_spsolve_csr_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square complex CSR matrix.",
+        "b": "Dense RHS vector.",
+        "x": "Direct solution on success.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Absolute minimum pivot magnitude.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "spsolve_csr_matrix": {
+      "symbol": "scifort_sparse_complex_direct_spsolve_csr_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square complex CSR matrix.",
+        "b": "Dense RHS block.",
+        "x": "Direct solution on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Absolute minimum pivot magnitude.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "spsolve_csc_vector": {
+      "symbol": "scifort_sparse_complex_direct_spsolve_csc_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square complex CSC matrix.",
+        "b": "Dense RHS vector.",
+        "x": "Direct solution on success.",
+        "used_x1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Absolute minimum pivot magnitude.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    },
+    "spsolve_csc_matrix": {
+      "symbol": "scifort_sparse_complex_direct_spsolve_csc_matrix",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "x": [
+          "n_x1",
+          "n_x2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native spsolve_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square complex CSC matrix.",
+        "b": "Dense RHS block.",
+        "x": "Direct solution on success.",
+        "used_x1": "required native output extent",
+        "used_x2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "pivot_tol": "Absolute minimum pivot magnitude.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_pivot_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "pivot_tol": "has_pivot_tol"
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_x2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_direct_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_direct.h",
+    "coverage": "bindings/cabi_config/sparse_complex_direct_coverage.json",
+    "shape_documentation": "docs/sparse_complex_direct_shapes.md"
+  }
+}

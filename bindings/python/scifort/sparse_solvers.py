@@ -152,7 +152,7 @@ class SparseRecycle:
 
 
 class SparseSolvers:
-    """Real sparse systems, factorizations, least squares and selected spectra.
+    """Sparse systems, factorizations, least squares and selected real spectra.
 
     Approximate numerical results retain their native ``info``. Transport and
     negative native failures raise ValueError. Native tolerances/defaults remain
@@ -162,6 +162,11 @@ class SparseSolvers:
         self._groups = groups
 
     def iterative(self, method, a, b, *, ilu=None, recycle=None, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            if recycle is not None:
+                raise ValueError('complex iterative solvers have no persistent basis option')
+            from .sparse_complex_solvers import ComplexSparseSolvers
+            return ComplexSparseSolvers(self._groups).iterative(method, a, b, ilu=ilu, **options)
         if method not in ('cg', 'bicg', 'cgs', 'qmr', 'tfqmr', 'bicgstab', 'gmres', 'minres', 'lgmres', 'gcrotmk'):
             raise ValueError('unsupported iterative solver')
         recycling = method in ('lgmres', 'gcrotmk')
@@ -216,6 +221,9 @@ class SparseSolvers:
         return result
 
     def least_squares(self, method, a, b, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_solvers import ComplexSparseSolvers
+            return ComplexSparseSolvers(self._groups).least_squares(method, a, b, **options)
         if method not in ('lsmr', 'lsqr'):
             raise ValueError('expected lsmr or lsqr')
         h = _matrix(a)
@@ -234,6 +242,9 @@ class SparseSolvers:
         return self.least_squares('lsqr', a, b, **options)
 
     def factorize(self, a, *, method='splu', **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_solvers import ComplexSparseSolvers
+            return ComplexSparseSolvers(self._groups).factorize(a, method=method, **options)
         if method not in ('splu', 'spilu', 'ilu0'):
             raise ValueError('expected splu, spilu or ilu0')
         h = _matrix(a, ('csr',) if method == 'ilu0' else ('csr', 'csc'))
@@ -249,6 +260,9 @@ class SparseSolvers:
         return SparseFactor(self._groups, label, dest, n)
 
     def spsolve(self, a, b, *, triangular=False, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_solvers import ComplexSparseSolvers
+            return ComplexSparseSolvers(self._groups).spsolve(a, b, triangular=triangular, **options)
         h = _matrix(a, ('csr', 'csc'))
         array = np.asarray(b)
         if array.ndim not in (1, 2):

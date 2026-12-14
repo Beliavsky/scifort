@@ -267,6 +267,9 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed real sparse iterative/least-squares, direct-solve, LU/ILU factor,
   selected spectral, matrix-function and matrix-norm bridges also opt in.
   Reviewed persistent sparse solver basis/state bridges also opt in.
+
+  Reviewed complex sparse iterative, least-squares, direct/triangular and LU/ILU
+  factor bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

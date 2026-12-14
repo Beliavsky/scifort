@@ -315,6 +315,28 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_dok_destroy`; copied aliases become invalid.
 
+## ilu_complex_create
+
+Manage caller-owned native complex_ilu0_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_ilu_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_ilu_complex_destroy`; copied aliases become invalid.
+
+## ilu_complex_destroy
+
+Manage caller-owned native complex_ilu0_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_ilu_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_ilu_complex_destroy`; copied aliases become invalid.
+
 ## ilu_create
 
 Manage caller-owned native ilu0_factor values.
@@ -380,6 +402,28 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `sparse_lil` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_lil_destroy`; copied aliases become invalid.
+
+## lu_complex_create
+
+Manage caller-owned native splu_complex_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_lu_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_lu_complex_destroy`; copied aliases become invalid.
+
+## lu_complex_destroy
+
+Manage caller-owned native splu_complex_factor values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_lu_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_lu_complex_destroy`; copied aliases become invalid.
 
 ## lu_create
 

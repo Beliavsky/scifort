@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_lsmr_bridge.f90",
+  "module": "scifort_sparse_complex_lsmr_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_lsmr",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_LSMR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "lsmr_csr": {
+      "symbol": "scifort_sparse_complex_lsmr_lsmr_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "istop",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lsmr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSR matrix (m,n).",
+        "b": "Right-hand side, length m.",
+        "x": "Solution, length n; empty on failure.",
+        "used_x1": "required native output extent",
+        "istop": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "itn": "Completed bidiagonalization steps.",
+        "normr": "True augmented residual norm.",
+        "normar": "True normal-equation residual norm.",
+        "norma": "Estimated norm of augmented A.",
+        "conda": "Estimated condition number.",
+        "normx": "True norm of returned x.",
+        "damp": "Tikhonov damping, default zero.",
+        "atol": "Backward-error tolerance, default 1e-6.",
+        "btol": "Backward-error tolerance, default 1e-6.",
+        "conlim": "Condition threshold, default 1e8 (zero disables).",
+        "maxiter": "Iteration limit, default min(m,n).",
+        "x0": "Initial iterate and Tikhonov center.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_damp": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_btol": "zero absent; one present",
+        "has_conlim": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "damp": "has_damp",
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "itn",
+        "normr",
+        "normar",
+        "norma",
+        "conda",
+        "normx"
+      ]
+    },
+    "lsmr_csc": {
+      "symbol": "scifort_sparse_complex_lsmr_lsmr_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "istop",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lsmr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSC matrix (m,n).",
+        "b": "Right-hand side, length m.",
+        "x": "Solution, length n; empty on failure.",
+        "used_x1": "required native output extent",
+        "istop": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "itn": "Completed iterations.",
+        "normr": "True augmented residual norm.",
+        "normar": "True normal-equation residual norm.",
+        "norma": "Estimate of ||[A;damp*I]||.",
+        "conda": "Estimated condition number.",
+        "normx": "Norm of computed solution.",
+        "damp": "Nonnegative regularization, default zero.",
+        "atol": "Matrix backward-error tolerance, default 1e-6.",
+        "btol": "Right-hand-side tolerance, default 1e-6.",
+        "conlim": "Condition threshold, default 1e8.",
+        "maxiter": "Iteration cap, default min(m,n).",
+        "x0": "Initial iterate/regularization center.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_damp": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_btol": "zero absent; one present",
+        "has_conlim": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "damp": "has_damp",
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "itn",
+        "normr",
+        "normar",
+        "norma",
+        "conda",
+        "normx"
+      ]
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x01": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_lsmr_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_lsmr.h",
+    "coverage": "bindings/cabi_config/sparse_complex_lsmr_coverage.json",
+    "shape_documentation": "docs/sparse_complex_lsmr_shapes.md"
+  }
+}

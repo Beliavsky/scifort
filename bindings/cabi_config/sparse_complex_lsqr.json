@@ -1,0 +1,234 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_lsqr_bridge.f90",
+  "module": "scifort_sparse_complex_lsqr_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_lsqr",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_LSQR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "lsqr_csr": {
+      "symbol": "scifort_sparse_complex_lsqr_lsqr_csr",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_var1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "var": [
+          "n_var1"
+        ]
+      },
+      "status_argument": "istop",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lsqr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Complex CSR matrix (m,n).",
+        "b": "Complex right-hand side (m).",
+        "x": "Approximate solution (n), empty on invalid input.",
+        "used_x1": "required native output extent",
+        "istop": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "itn": "Bidiagonalization iteration count.",
+        "r1norm": "True norm of b-A*x.",
+        "r2norm": "Norm of augmented residual.",
+        "damp": "Nonnegative damping, default 0.",
+        "atol": "Relative matrix precision, default 1e-6.",
+        "btol": "Relative RHS precision, default 1e-6.",
+        "conlim": "Condition limit, default 1e8; 0 disables.",
+        "iter_lim": "Maximum steps, default 2*min(m,n).",
+        "x0": "Initial guess/Tikhonov center.",
+        "anorm": "Estimated augmented matrix norm.",
+        "acond": "Estimated augmented condition number.",
+        "arnorm": "True normal-equation residual norm.",
+        "xnorm": "Euclidean norm of solution.",
+        "var": "Real variance estimate diagonal.",
+        "used_var1": "required native output extent",
+        "calc_var": "Enable variance accumulation, default false.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_damp": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_btol": "zero absent; one present",
+        "has_conlim": "zero absent; one present",
+        "has_iter_lim": "zero absent; one present",
+        "has_calc_var": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "calc_var": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "damp": "has_damp",
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "iter_lim": "has_iter_lim",
+        "calc_var": "has_calc_var"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ]
+    },
+    "lsqr_csc": {
+      "symbol": "scifort_sparse_complex_lsqr_lsqr_csc",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        },
+        {
+          "name": "n_var1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ],
+        "var": [
+          "n_var1"
+        ]
+      },
+      "status_argument": "istop",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lsqr_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Complex CSC matrix (m,n).",
+        "b": "Complex right-hand side (m).",
+        "x": "Approximate solution (n), empty on invalid input.",
+        "used_x1": "required native output extent",
+        "istop": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "itn": "Number of bidiagonalization iterations.",
+        "r1norm": "True norm of b-A*x.",
+        "r2norm": "Norm of augmented residual.",
+        "damp": "Nonnegative damping strength, default 0.",
+        "atol": "Relative matrix precision, default 1e-6.",
+        "btol": "Relative right-hand-side precision, default 1e-6.",
+        "conlim": "Condition threshold, default 1e8; 0 disables.",
+        "iter_lim": "Maximum steps, default 2*min(m,n).",
+        "x0": "Initial solution and Tikhonov center (n).",
+        "anorm": "Estimated Frobenius norm of augmented operator.",
+        "acond": "Estimated condition number.",
+        "arnorm": "True augmented normal-equation residual.",
+        "xnorm": "Norm of returned solution.",
+        "var": "Real variance-diagonal estimate.",
+        "used_var1": "required native output extent",
+        "calc_var": "Accumulate variance estimate, default false.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "has_damp": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_btol": "zero absent; one present",
+        "has_conlim": "zero absent; one present",
+        "has_iter_lim": "zero absent; one present",
+        "has_calc_var": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "logical_inputs": {
+        "calc_var": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "damp": "has_damp",
+        "atol": "has_atol",
+        "btol": "has_btol",
+        "conlim": "has_conlim",
+        "iter_lim": "has_iter_lim",
+        "calc_var": "has_calc_var"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "itn",
+        "r1norm",
+        "r2norm",
+        "anorm",
+        "acond",
+        "arnorm",
+        "xnorm"
+      ]
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x01": "explicit buffer extent",
+    "n_var1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_lsqr_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_lsqr.h",
+    "coverage": "bindings/cabi_config/sparse_complex_lsqr_coverage.json",
+    "shape_documentation": "docs/sparse_complex_lsqr_shapes.md"
+  }
+}

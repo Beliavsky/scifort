@@ -210,6 +210,38 @@
       "copy_policy": "allocatable_value",
       "allocation_status": 8,
       "component_types": []
+    },
+    "lu_complex": {
+      "source": "src/sparse_linalg_complex_direct.f90",
+      "module": "scifort_sparse_linalg_complex_direct",
+      "type": "splu_complex_factor",
+      "create": "lu_complex_create",
+      "destroy": "lu_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/sparse_complex.f90",
+          "module": "scifort_sparse_complex",
+          "type": "csr_complex_matrix"
+        }
+      ]
+    },
+    "ilu_complex": {
+      "source": "src/sparse_complex_ilu.f90",
+      "module": "scifort_sparse_complex_ilu",
+      "type": "complex_ilu0_factor",
+      "create": "ilu_complex_create",
+      "destroy": "ilu_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/sparse_complex.f90",
+          "module": "scifort_sparse_complex",
+          "type": "csr_complex_matrix"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/sparse_ownership.f90"
