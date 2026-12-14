@@ -47,6 +47,7 @@ end if''')
             for name,argument in (('code','codes'),('ok','accepted'))})
         record['field_encodings']={'ok':{'false':-3,'true':7}}
         policy=self.config['subroutines']['evaluate']
+        policy['recursive_adapter']=True
         policy['shapes']=copy.deepcopy(entry['shapes'])
         policy['dimensions'] += [dict(name=name,minimum=0) for name in ('s','t')]
         policy['argument_docs'].update(entry['argument_docs'])

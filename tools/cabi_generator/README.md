@@ -2,7 +2,7 @@
 
 ## Record arrays with per-lane status and logical fields
 
-A native function returning an allocated rank-one array of public value records
+A native function returning a rank-one array of public value records
 can expose its individual numerical statuses without an aggregate native status
 argument. Review `"status": null`, `"transport_status": true`, and an
 `array_size` output in `result_record`. Every record component, including its
@@ -17,7 +17,7 @@ per-lane status, must still have a `fields` mapping. For example:
 }
 ```
 
-This opt-in requires an allocated rank-one record-array result and no native
+By default this opt-in requires an allocatable rank-one record-array result and no native
 argument matching the configured adapter status. It cannot suppress an existing
 native completion argument or replace a record's scalar `status_output` policy.
 The adapter status reports transport/projection errors. It is zero when the
@@ -42,6 +42,14 @@ Record arrays remain restricted to scalar numeric components and explicitly
 encoded scalar logical components. Text encodings, allocated components and
 owned nested records inside a record array require separate reviewed support.
 Native record layouts and Fortran logical representations never cross the C ABI.
+
+For an automatic record-array result declared with exact extent `size(x)`, add
+`"automatic_array": {"argument": "x"}` to the same record policy. The extent
+argument must be a required numeric input vector declared with assumed shape
+and `intent(in)`. The generator checks the exact result extent; arbitrary
+expressions, optional extent inputs, fixed literal extents and higher-rank
+results are not inferred. The returned records still use independently checked
+caller capacities and the `array_size` output, including for empty inputs.
 
 ## Scalar function callback forwarding
 

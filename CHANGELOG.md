@@ -1,3 +1,9 @@
+## 2026-12-14 - Input-sized automatic record results
+
+- Review rank-one automatic record-array results with exact extent `size(x)`
+  for a required numeric input vector, retaining per-lane status/flag projection.
+- Preserve independent caller capacities and reject unreviewed extent expressions.
+
 ## 2026-12-14 - Per-lane result record transport
 
 - Support reviewed allocated record arrays with independent numerical status

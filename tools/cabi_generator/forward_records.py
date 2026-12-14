@@ -13,7 +13,7 @@ import forward_record_encodings
 
 def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types=None,objects=None):
     required={'source','module','type','status','fields'}
-    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings','status_output','transport_status'}!=required:
+    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings','status_output','transport_status','automatic_array'}!=required:
         raise ValueError('result_record requires source/module/type/status/fields')
     if not isinstance(policy['source'],str) or not policy['source']:
         raise ValueError('record source must name a plain Fortran source file')
@@ -31,11 +31,28 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             raise ValueError('status_output requires a native integer record status field')
     array_size=policy.get('array_size')
     if 'array_size' in policy:generate.identifier(array_size)
+    automatic='automatic_array' in policy
+    if automatic:
+        rule=policy['automatic_array']
+        if not isinstance(rule,dict) or set(rule)!={'argument'} or not array_size:
+            raise ValueError('automatic_array requires one reviewed extent argument and array_size')
+        argument=generate.identifier(rule['argument'])
+        arguments=audit_parser.arguments(node,discover.arguments)
+        source_argument=next((a for a in arguments if a['name']==argument),None)
+        if (not isinstance(node,F.Function_Subprogram) or source_argument is None
+                or source_argument.get('rank')!=1 or source_argument.get('assumed_rank')
+                or source_argument['optional'] or set(source_argument['attributes'])!={'intent(in)'}
+                or (source_argument.get('shape') or '').replace(' ','')!=':'
+                or not re.match(r'^(real|complex|integer)(\(|$)',source_argument.get('type') or '')
+                or result['rank']!=1 or result['attributes']
+                or (result.get('shape') or '').lower().replace(' ','')!='size('+argument+')'):
+            raise ValueError('automatic record arrays require exact size(required numeric input vector)')
     typename=policy['type'];module=policy['module']
     match=re.fullmatch(r'type\s*\(\s*([a-z][a-z0-9_]*)\s*\)',result['type'])
     if (not match or (not array_size and (result['rank'] or result['attributes']))
             or array_size and (not external_status or result['rank']!=1
-                or result['attributes']!=['allocatable'] or result['shape'].replace(' ','')!=':')):
+                or not automatic and (result['attributes']!=['allocatable']
+                    or result['shape'].replace(' ','')!=':'))):
         raise ValueError('record results require a scalar value or reviewed allocated rank-one array')
     if external_status and config['status_argument'] not in names and not transport_status:
         raise ValueError('status-null record results require a native status argument')
